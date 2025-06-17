@@ -1,0 +1,104 @@
+import 'package:common_base/common_base.dart';
+import 'package:flutter/material.dart';
+
+class GreenThemeBodyTextStyles extends DaisyThemeBodyTextStyles {
+  const GreenThemeBodyTextStyles();
+
+  @override
+  TextStyle get rBody12 => TextStyle(
+    fontSize: 12,
+    fontWeight: FontWeight.w400,
+    color: DaisyThemeColors.white,
+  );
+
+  @override
+  TextStyle get rBody14 => TextStyle(
+    fontSize: 14,
+    fontWeight: FontWeight.w400,
+    color: DaisyThemeColors.white,
+  );
+
+  @override
+  TextStyle get rBody9 => TextStyle(
+    fontSize: 9,
+    fontWeight: FontWeight.w400,
+    color: DaisyThemeColors.white,
+  );
+
+  @override
+  TextStyle get mBody14 => TextStyle(
+    fontSize: 14,
+    fontWeight: FontWeight.w500,
+    color: DaisyThemeColors.white,
+  );
+
+  @override
+  TextStyle get mBody9 => TextStyle(
+    fontSize: 9,
+    fontWeight: FontWeight.w500,
+    color: DaisyThemeColors.white,
+  );
+
+  @override
+  TextStyle get sbBody9 => TextStyle(
+    fontSize: 9,
+    fontWeight: FontWeight.w600,
+    color: DaisyThemeColors.white,
+  );
+
+  @override
+  TextStyle get sbBody12 => TextStyle(
+    fontSize: 12,
+    fontWeight: FontWeight.w600,
+    color: DaisyThemeColors.white,
+  );
+
+  @override
+  TextStyle get sbBody14 => TextStyle(
+    fontSize: 14,
+    fontWeight: FontWeight.w600,
+    color: DaisyThemeColors.white,
+  );
+
+  @override
+  TextStyle get sbBody16 => TextStyle(
+    fontSize: 16,
+    fontWeight: FontWeight.w600,
+    color: DaisyThemeColors.white,
+  );
+
+  @override
+  TextStyle get sbBody19 => TextStyle(
+    fontSize: 19,
+    fontWeight: FontWeight.w600,
+    color: DaisyThemeColors.white,
+  );
+
+  @override
+  TextStyle get sbBody20 => TextStyle(
+    fontSize: 20,
+    fontWeight: FontWeight.w600,
+    color: DaisyThemeColors.white,
+  );
+
+  @override
+  TextStyle get sbBody32 => TextStyle(
+    fontSize: 32,
+    fontWeight: FontWeight.w600,
+    color: DaisyThemeColors.white,
+  );
+
+  @override
+  TextStyle get sbBody52 => TextStyle(
+    fontSize: 52,
+    fontWeight: FontWeight.w600,
+    color: DaisyThemeColors.white,
+  );
+
+  @override
+  TextStyle get bBody9 => TextStyle(
+    fontSize: 9,
+    fontWeight: FontWeight.w700,
+    color: DaisyThemeColors.white,
+  );
+}

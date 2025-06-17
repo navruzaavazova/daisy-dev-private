@@ -1,19 +1,28 @@
 name: daisy_ai
 description: "A new Flutter project."
 publish_to: 'none'
-version: 0.1.0
+version: 1.0.0+1
 
 environment:
-  sdk: ^3.7.2
+  sdk: ">=3.6.0 <4.0.0"
 
 dependencies:
   flutter:
     sdk: flutter
+  common_base:
+    path: modules/common_base
+  flutter_svg: 2.1.0
+
+dependency_overrides:
+  pub_updater: ^0.4.0
+  meta: 1.16.0
+  intl: 0.19.0
 
 dev_dependencies:
   flutter_test:
     sdk: flutter
-  flutter_lints: ^5.0.0
+  flutter_lints: 5.0.0
+  melos: 6.3.2
 
 flutter:
   uses-material-design: true
