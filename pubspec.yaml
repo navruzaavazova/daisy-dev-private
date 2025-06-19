@@ -9,9 +9,13 @@ environment:
 dependencies:
   flutter:
     sdk: flutter
+  flutter_svg: 2.1.0
   common_base:
     path: modules/common_base
-  flutter_svg: 2.1.0
+  navigation:
+    path: modules/common_base/modules/navigation
+
+
 
 dependency_overrides:
   pub_updater: ^0.4.0

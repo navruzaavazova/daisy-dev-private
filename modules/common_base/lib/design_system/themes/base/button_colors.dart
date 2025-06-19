@@ -1,0 +1,13 @@
+import 'package:flutter/material.dart';
+
+abstract class ButtonColors {
+  const ButtonColors();
+
+  Color get bgPrimary;
+
+  Color get bgSecondary;
+
+  Color get greenBorder;
+
+  Color get overlay;
+}

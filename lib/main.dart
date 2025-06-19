@@ -1,3 +1,4 @@
+import 'package:common_base/design_system/themes/green/green.dart';
 import 'package:flutter/material.dart';
 
 void main() {
@@ -9,7 +10,12 @@ class MainApp extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return const MaterialApp(
+    return MaterialApp(
+      theme: ThemeData(
+        extensions: [
+          greenThemeExtension
+        ],
+      ),
       home: Scaffold(
         body: Center(
           child: Text('Hello Daisy'),
