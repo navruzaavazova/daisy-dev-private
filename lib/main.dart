@@ -1,3 +1,4 @@
+import 'package:common_base/common_base.dart';
 import 'package:common_base/design_system/themes/green/green.dart';
 import 'package:flutter/material.dart';
 
@@ -17,8 +18,9 @@ class MainApp extends StatelessWidget {
         ],
       ),
       home: Scaffold(
+        backgroundColor: DaisyThemeColors.darkPastelGreen100,
         body: Center(
-          child: Text('Hello Daisy'),
+          child: Text('Hello Daisy', style: context.themes.textStyles.heading.sbHead20,),
         ),
       ),
     );
