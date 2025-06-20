@@ -1,0 +1,25 @@
+name: tokens
+description: "A new Flutter package project."
+version: 0.0.1
+publish_to: none
+
+environment:
+  sdk: ">=3.6.0 <4.0.0"
+  flutter: ">=1.17.0"
+
+dependencies:
+  flutter:
+    sdk: flutter
+  json_annotation: 4.9.0
+  dio: 5.8.0+1
+  jwt_decoder: 2.0.1
+  talker: 4.8.0
+  common_base:
+    path: ../../
+
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
+  build_runner: 2.4.15
+  flutter_lints: 5.0.0
+  json_serializable: 6.9.5

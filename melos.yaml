@@ -1,6 +1,7 @@
 name: daisy_ai
 packages:
   - modules/*
+  - modules/common_base/modules/*
 
 sdkPath: .fvm/versions/3.29.3
 
