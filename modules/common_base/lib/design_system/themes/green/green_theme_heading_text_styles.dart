@@ -1,0 +1,17 @@
+import 'package:common_base/common_base.dart';
+import 'package:flutter/material.dart';
+
+class GreenThemeHeadingTextStyles extends DaisyThemeHeadingTextStyles {
+  const GreenThemeHeadingTextStyles();
+  @override
+  TextStyle get sbHead16 => TextStyle(
+        fontSize: 16,
+        fontWeight: FontWeight.w600,
+      );
+
+  @override
+  TextStyle get sbHead20 => TextStyle(
+        fontSize: 20,
+        fontWeight: FontWeight.w600,
+      );
+}

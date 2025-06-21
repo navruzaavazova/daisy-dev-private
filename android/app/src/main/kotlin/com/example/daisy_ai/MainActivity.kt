@@ -1,4 +1,4 @@
-package com.example.daisy_ai
+package aidaisy.ai
 
 import io.flutter.embedding.android.FlutterActivity
 
