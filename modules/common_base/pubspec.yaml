@@ -1,6 +1,7 @@
 name: common_base
 description: "A new Flutter package project."
 version: 0.0.1
+publish_to: none
 
 environment:
   sdk: ^3.7.2
@@ -9,8 +10,31 @@ environment:
 dependencies:
   flutter:
     sdk: flutter
+  flutter_svg: 2.1.0
+  navigation:
+    path: modules/navigation
 
 dev_dependencies:
   flutter_test:
     sdk: flutter
-  flutter_lints: ^5.0.0
+  build_runner: 2.4.15
+  flutter_lints: 5.0.0
+  flutter_gen_runner: ^5.10.0
+
+flutter_gen:
+  assets:
+    outputs:
+      package_parameter_enabled: true
+      directory_path_enabled: true
+  output: lib/gen/
+  line_length: 80
+  integrations:
+    image: true
+    flutter_svg: true
+
+flutter:
+  uses-material-design: true
+
+  assets:
+    - assets/icons/
+    - assets/images/

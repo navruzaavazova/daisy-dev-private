@@ -1,0 +1,179 @@
+/// GENERATED CODE - DO NOT MODIFY BY HAND
+/// *****************************************************
+///  FlutterGen
+/// *****************************************************
+
+// coverage:ignore-file
+// ignore_for_file: type=lint
+// ignore_for_file: directives_ordering,unnecessary_import,implicit_dynamic_list_literal,deprecated_member_use
+
+import 'package:flutter/services.dart';
+import 'package:flutter/widgets.dart';
+import 'package:flutter_svg/flutter_svg.dart' as _svg;
+import 'package:vector_graphics/vector_graphics.dart' as _vg;
+
+class $AssetsIconsGen {
+  const $AssetsIconsGen();
+
+  /// File path: assets/icons/forever.svg
+  SvgGenImage get forever => const SvgGenImage('assets/icons/forever.svg');
+
+  /// File path: assets/icons/happy_main_icon.svg
+  SvgGenImage get happyMainIcon =>
+      const SvgGenImage('assets/icons/happy_main_icon.svg');
+
+  /// File path: assets/icons/health_icon.svg
+  SvgGenImage get healthIcon =>
+      const SvgGenImage('assets/icons/health_icon.svg');
+
+  /// File path: assets/icons/home_icon.svg
+  SvgGenImage get homeIcon => const SvgGenImage('assets/icons/home_icon.svg');
+
+  /// File path: assets/icons/kcal_icon.svg
+  SvgGenImage get kcalIcon => const SvgGenImage('assets/icons/kcal_icon.svg');
+
+  /// File path: assets/icons/left_icon.svg
+  SvgGenImage get leftIcon => const SvgGenImage('assets/icons/left_icon.svg');
+
+  /// File path: assets/icons/main_icon.svg
+  SvgGenImage get mainIcon => const SvgGenImage('assets/icons/main_icon.svg');
+
+  /// File path: assets/icons/menu_icon.svg
+  SvgGenImage get menuIcon => const SvgGenImage('assets/icons/menu_icon.svg');
+
+  /// File path: assets/icons/money_icon.svg
+  SvgGenImage get moneyIcon => const SvgGenImage('assets/icons/money_icon.svg');
+
+  /// File path: assets/icons/rest_icon.svg
+  SvgGenImage get restIcon => const SvgGenImage('assets/icons/rest_icon.svg');
+
+  /// File path: assets/icons/right_up_arrow_icon.svg
+  SvgGenImage get rightUpArrowIcon =>
+      const SvgGenImage('assets/icons/right_up_arrow_icon.svg');
+
+  /// File path: assets/icons/run_icon.svg
+  SvgGenImage get runIcon => const SvgGenImage('assets/icons/run_icon.svg');
+
+  /// File path: assets/icons/sleep_icon.svg
+  SvgGenImage get sleepIcon => const SvgGenImage('assets/icons/sleep_icon.svg');
+
+  /// File path: assets/icons/voice_icon.svg
+  SvgGenImage get voiceIcon => const SvgGenImage('assets/icons/voice_icon.svg');
+
+  /// File path: assets/icons/walk_icon.svg
+  SvgGenImage get walkIcon => const SvgGenImage('assets/icons/walk_icon.svg');
+
+  /// File path: assets/icons/work_icon.svg
+  SvgGenImage get workIcon => const SvgGenImage('assets/icons/work_icon.svg');
+
+  /// File path: assets/icons/workout_icon.svg
+  SvgGenImage get workoutIcon =>
+      const SvgGenImage('assets/icons/workout_icon.svg');
+
+  /// Directory path: packages/common_base/assets/icons
+  String get path => 'packages/common_base/assets/icons';
+
+  /// List of all assets
+  List<SvgGenImage> get values => [
+    forever,
+    happyMainIcon,
+    healthIcon,
+    homeIcon,
+    kcalIcon,
+    leftIcon,
+    mainIcon,
+    menuIcon,
+    moneyIcon,
+    restIcon,
+    rightUpArrowIcon,
+    runIcon,
+    sleepIcon,
+    voiceIcon,
+    walkIcon,
+    workIcon,
+    workoutIcon,
+  ];
+}
+
+class Assets {
+  const Assets._();
+
+  static const String package = 'common_base';
+
+  static const $AssetsIconsGen icons = $AssetsIconsGen();
+}
+
+class SvgGenImage {
+  const SvgGenImage(this._assetName, {this.size, this.flavors = const {}})
+    : _isVecFormat = false;
+
+  const SvgGenImage.vec(this._assetName, {this.size, this.flavors = const {}})
+    : _isVecFormat = true;
+
+  final String _assetName;
+  final Size? size;
+  final Set<String> flavors;
+  final bool _isVecFormat;
+
+  static const String package = 'common_base';
+
+  _svg.SvgPicture svg({
+    Key? key,
+    bool matchTextDirection = false,
+    AssetBundle? bundle,
+    @Deprecated('Do not specify package for a generated library asset')
+    String? package = package,
+    double? width,
+    double? height,
+    BoxFit fit = BoxFit.contain,
+    AlignmentGeometry alignment = Alignment.center,
+    bool allowDrawingOutsideViewBox = false,
+    WidgetBuilder? placeholderBuilder,
+    String? semanticsLabel,
+    bool excludeFromSemantics = false,
+    _svg.SvgTheme? theme,
+    ColorFilter? colorFilter,
+    Clip clipBehavior = Clip.hardEdge,
+    @deprecated Color? color,
+    @deprecated BlendMode colorBlendMode = BlendMode.srcIn,
+    @deprecated bool cacheColorFilter = false,
+  }) {
+    final _svg.BytesLoader loader;
+    if (_isVecFormat) {
+      loader = _vg.AssetBytesLoader(
+        _assetName,
+        assetBundle: bundle,
+        packageName: package,
+      );
+    } else {
+      loader = _svg.SvgAssetLoader(
+        _assetName,
+        assetBundle: bundle,
+        packageName: package,
+        theme: theme,
+      );
+    }
+    return _svg.SvgPicture(
+      loader,
+      key: key,
+      matchTextDirection: matchTextDirection,
+      width: width,
+      height: height,
+      fit: fit,
+      alignment: alignment,
+      allowDrawingOutsideViewBox: allowDrawingOutsideViewBox,
+      placeholderBuilder: placeholderBuilder,
+      semanticsLabel: semanticsLabel,
+      excludeFromSemantics: excludeFromSemantics,
+      colorFilter:
+          colorFilter ??
+          (color == null ? null : ColorFilter.mode(color, colorBlendMode)),
+      clipBehavior: clipBehavior,
+      cacheColorFilter: cacheColorFilter,
+    );
+  }
+
+  String get path => _assetName;
+
+  String get keyName => 'packages/common_base/$_assetName';
+}

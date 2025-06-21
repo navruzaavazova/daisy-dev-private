@@ -1,27 +1,47 @@
 import 'package:flutter/material.dart';
 
 abstract class DaisyThemeColors {
+  static const warmBlack20 = Color(0xFF00483f);
 
-  static const warmBlack20 = Color(0x0000483F);
+  static const castletonGreen40 = Color(0xFF00523E);
 
-  static const castletonGreen40 = Color(0x0000523E);
+  static const cadmiumGreen60 = Color(0xFF00683E);
 
-  static const cadmiumGreen60 = Color(0x0000683E);
+  static const pantone80 = Color(0xFF0c9e40);
 
-  static const pantone80 = Color(0x000c9e40);
+  static const darkPastelGreen100 = Color(0xFF10C03B);
 
-  static const darkPastelGreen100 = Color(0x0010C03B);
+  static const darkPastelGreen200 = Color(0xFF0FBA3C);
 
-  static const white = Color(0x00FFFFFF);
+  static const white = Color(0xFFFFFFFF);
 
-  static const grayScale300 = Color(0x00E0E0E0);
+  static const whiteD = Color(0xFFFDFFFF);
 
-  static const greyScale600 = Color(0x00828282);
+  static const lotion = Color(0xFFFFFCFC);
 
-  static const dartmouthGreen100 = Color(0x0004743F);
+  static const greyScale300 = Color(0xFFE0E0E0);
 
-  static const green = Color(0x000AA244);
+  static const greyScale500 = Color(0xFFD9D9D9);
 
-  static const dartmouthGreen200 = Color(0x0006783D);
+  static const greyScale600 = Color(0xFF828282);
 
+  static const dartmouthGreen300 = Color(0xFF04743F);
+
+  static const dartmouthGreen200 = Color(0xFF06783D);
+
+  static const seaGreen = Color(0xFF288D4D);
+
+  static const cadmiumGreenBg = Color(0xFF00683F);
+
+  static const pantoneGreen100 = Color(0xFF0AA244);
+
+  static const pantoneGreen200 = Color(0xFF089F3F);
+
+  static const castletonGreen100 = Color(0xFF03603E);
+
+  static const northTexasGreen = Color(0xFF098B3D);
+
+  static const pantoneGreen400 = Color(0xFF0DAD3C);
+
+  static const fireOral = Color(0xFFDF4F4F);
 }
