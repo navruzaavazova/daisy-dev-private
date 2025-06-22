@@ -17,12 +17,7 @@ class MainApp extends StatelessWidget {
           greenThemeExtension
         ],
       ),
-      home: Scaffold(
-        backgroundColor: DaisyThemeColors.darkPastelGreen100,
-        body: Center(
-          child: Text('Hello Daisy', style: context.themes.textStyles.heading.sbHead20,),
-        ),
-      ),
+      
     );
   }
 }
