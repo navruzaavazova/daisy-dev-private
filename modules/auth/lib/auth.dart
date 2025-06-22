@@ -1,6 +1,5 @@
 library auth;
 
 export 'splash/splash.dart';
-export 'auth.dart';
-export 'package:navigation/navigation.dart';
-export 'utils/utils.dart';
+export 'sign_in/sign_in.dart';
+export 'sign_up/sign_up.dart';

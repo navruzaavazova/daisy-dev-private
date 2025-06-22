@@ -1,0 +1,25 @@
+name: main
+description: "A new Flutter package project."
+version: 0.0.1
+publish_to: none
+
+environment:
+  sdk: ">=3.6.0 <4.0.0"
+  flutter: ">=1.17.0"
+flutter:
+  uses-material-design: true
+
+dependencies:
+  flutter:
+    sdk: flutter
+  auto_route: 10.1.0+1
+  flutter_svg: 2.1.0
+  common_base:
+    path: ../common_base/
+  navigation:
+    path: ../common_base/modules/navigation/
+
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
+  flutter_lints: 5.0.0

@@ -1,1 +1,3 @@
-export 'splash_page_wrapper.dart';
+export 'sign_in_screen_wrapper.dart';
+export 'sign_up_screen_wrapper.dart';
+export 'splash_screen_wrapper.dart';
