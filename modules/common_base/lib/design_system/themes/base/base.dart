@@ -9,3 +9,5 @@ export 'daisy_theme_heading_text_styles.dart';
 export 'input_field_colors.dart';
 export 'top_bar.dart';
 export 'user_avatar_colors.dart';
+export 'bg_colors.dart';
+export 'text_colors.dart';

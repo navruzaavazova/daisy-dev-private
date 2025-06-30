@@ -3,3 +3,4 @@ library auth;
 export 'splash/splash.dart';
 export 'sign_in/sign_in.dart';
 export 'sign_up/sign_up.dart';
+export 'start/start.dart';

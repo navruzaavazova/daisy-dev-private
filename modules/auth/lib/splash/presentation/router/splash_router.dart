@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 
 abstract interface class SplashRouter {
-  void navigateToSignUpScreen(BuildContext context);
+  void navigateToStart(BuildContext context);
+  void navigateToMain(BuildContext context);
 }

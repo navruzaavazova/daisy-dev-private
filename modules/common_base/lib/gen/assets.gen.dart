@@ -15,12 +15,23 @@ import 'package:vector_graphics/vector_graphics.dart' as _vg;
 class $AssetsIconsGen {
   const $AssetsIconsGen();
 
+  /// File path: assets/icons/apple2_icon.svg
+  SvgGenImage get apple2Icon =>
+      const SvgGenImage('assets/icons/apple2_icon.svg');
+
+  /// File path: assets/icons/apple_icon.svg
+  SvgGenImage get appleIcon => const SvgGenImage('assets/icons/apple_icon.svg');
+
   /// File path: assets/icons/daisy_ai_text_icon.svg
   SvgGenImage get daisyAiTextIcon =>
       const SvgGenImage('assets/icons/daisy_ai_text_icon.svg');
 
   /// File path: assets/icons/forever.svg
   SvgGenImage get forever => const SvgGenImage('assets/icons/forever.svg');
+
+  /// File path: assets/icons/google_icon.svg
+  SvgGenImage get googleIcon =>
+      const SvgGenImage('assets/icons/google_icon.svg');
 
   /// File path: assets/icons/happy_main_icon.svg
   SvgGenImage get happyMainIcon =>
@@ -79,8 +90,11 @@ class $AssetsIconsGen {
 
   /// List of all assets
   List<SvgGenImage> get values => [
+    apple2Icon,
+    appleIcon,
     daisyAiTextIcon,
     forever,
+    googleIcon,
     happyMainIcon,
     healthIcon,
     homeIcon,

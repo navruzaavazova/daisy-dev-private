@@ -4,6 +4,8 @@ final greenThemeExtension = DaisyThemeExtension(
   colors: AppThemeColors(
     inputField: GreenInputFieldColors(),
     button: GreenButtonColors(),
+    bgColors: GreenBgColors(),
+    textColors: GreenTextColors(),
   ),
   textStyles: const AppThemeTextStyles(
     heading: GreenThemeHeadingTextStyles(),

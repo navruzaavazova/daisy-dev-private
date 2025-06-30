@@ -1,4 +1,5 @@
 import 'package:auto_route/auto_route.dart';
+import 'package:navigation/navigation.dart';
 
 @AutoRouterConfig(
   replaceInRouteName: 'Wrapper,Route',
@@ -9,6 +10,22 @@ class AppRouter extends RootStackRouter {
 
   @override
   final List<AutoRoute> routes = [
-    
+    AutoRoute(
+      page: SplashScreenRoute.page,
+      path: RoutesPath.splash,
+      initial: true,
+    ),
+    AutoRoute(
+      page: SignInScreenRoute.page,
+      path: RoutesPath.signIn,
+    ),
+    AutoRoute(
+      page: SignUpScreenRoute.page,
+      path: RoutesPath.signUp,
+    ),
+    AutoRoute(
+      page: StartScreenRoute.page,
+      path: RoutesPath.start,
+    )
   ];
 }

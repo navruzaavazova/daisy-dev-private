@@ -30,5 +30,4 @@ abstract class DaisyThemeBodyTextStyles {
   TextStyle get rBody12;
 
   TextStyle get rBody9;
-
 }

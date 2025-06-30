@@ -2,7 +2,6 @@ import 'package:common_base/common_base.dart';
 import 'package:flutter/material.dart';
 
 class DaisyThemeExtension extends ThemeExtension<DaisyThemeExtension> {
-
   const DaisyThemeExtension({
     required this.colors,
     required this.textStyles,
@@ -19,7 +18,6 @@ class DaisyThemeExtension extends ThemeExtension<DaisyThemeExtension> {
       DaisyThemeExtension(
         colors: colors ?? this.colors,
         textStyles: textStyles ?? this.textStyles,
-
       );
 
   @override

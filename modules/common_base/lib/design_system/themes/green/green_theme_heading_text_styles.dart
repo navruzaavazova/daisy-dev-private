@@ -5,15 +5,22 @@ class GreenThemeHeadingTextStyles extends DaisyThemeHeadingTextStyles {
   const GreenThemeHeadingTextStyles();
   @override
   TextStyle get sbHead16 => TextStyle(
-    color: DaisyThemeColors.white,
-    fontSize: 16,
-    fontWeight: FontWeight.w600,
-  );
+        color: DaisyThemeColors.white,
+        fontSize: 16,
+        fontWeight: FontWeight.w600,
+      );
 
   @override
   TextStyle get sbHead20 => TextStyle(
-    color: DaisyThemeColors.white,
-    fontSize: 20,
-    fontWeight: FontWeight.w600,
-  );
+        color: DaisyThemeColors.white,
+        fontSize: 20,
+        fontWeight: FontWeight.w600,
+      );
+
+  @override
+  TextStyle get sbHead40 => TextStyle(
+        color: DaisyThemeColors.white,
+        fontSize: 40,
+        fontWeight: FontWeight.w600,
+      );
 }
