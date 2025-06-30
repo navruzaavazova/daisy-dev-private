@@ -7,3 +7,4 @@ export 'services/services.dart';
 export 'di/di.dart';
 export 'flavor.dart';
 export 'module_urls.dart';
+export 'gen/gen.dart';

@@ -1,5 +1,5 @@
 import 'package:common_base/common_base.dart';
-import 'package:daisy_ai/main.dart';
+import 'package:daisy_ai/app.dart';
 import 'package:flutter/material.dart';
 
 Future<void> initializeApp({Flavor? flavor}) async {
@@ -11,9 +11,8 @@ Future<void> initializeApp({Flavor? flavor}) async {
 
   WidgetsFlutterBinding.ensureInitialized();
   runApp(
-    MainApp()
-    // App(
-    //   coreDiModule: coreDiModule,
-    // ),
+    App(
+      coreDiModule: coreDiModule,
+    ),
   );
 }

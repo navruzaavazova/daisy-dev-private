@@ -7,5 +7,10 @@ abstract class InputFieldColors {
 
   Color get greyBorder;
 
-  Color get borderError;
+  Color get inputError;
+
+  Color get hintTextColor;
+
+  Color get activeColor;
+
 }

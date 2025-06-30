@@ -1,0 +1,17 @@
+import 'dart:ui';
+
+import 'package:common_base/common_base.dart';
+
+class GreenBgColors extends BgColors {
+  @override
+  Color get bgCadmiumGreen => DaisyThemeColors.cadmiumGreen60;
+
+  @override
+  Color get bgDeepJungleGreen => DaisyThemeColors.deepJungleGreen;
+
+  @override
+  List<Color> get bgGradient => DaisyThemeGradientsColors.mainScreenGradient;
+
+  @override
+  Color get bgWarmBlack => DaisyThemeColors.warmBlack20;
+}

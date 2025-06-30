@@ -44,4 +44,8 @@ abstract class DaisyThemeColors {
   static const pantoneGreen400 = Color(0xFF0DAD3C);
 
   static const fireOral = Color(0xFFDF4F4F);
+
+  static const deepJungleGreen = Color(0xFF005046);
+
+  static const oldSilver = Color(0xFF828282);
 }
