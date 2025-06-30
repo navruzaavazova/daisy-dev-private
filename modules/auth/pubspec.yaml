@@ -6,10 +6,10 @@ publish_to: none
 environment:
   sdk: ">=3.6.0 <4.0.0"
   flutter: ">=1.17.0"
-flutter:
-  uses-material-design: true
 
 dependencies:
+  flutter_localizations:
+    sdk: flutter
   flutter:
     sdk: flutter
   auto_route: 10.1.0+1
@@ -19,7 +19,27 @@ dependencies:
   navigation:
     path: ../common_base/modules/navigation/
 
+
+flutter_gen:
+  fonts:
+    outputs:
+      package_parameter_enabled: true
+  assets:
+    outputs:
+      package_parameter_enabled: true
+      directory_path_enabled: true
+  output: lib/gen/
+  line_length: 80
+  integrations:
+    image: true
+    flutter_svg: true
+
 dev_dependencies:
+  build_runner: 2.4.15
   flutter_test:
     sdk: flutter
   flutter_lints: 5.0.0
+
+flutter:
+  uses-material-design: true
+  generate: true

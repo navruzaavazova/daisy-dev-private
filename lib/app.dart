@@ -1,7 +1,9 @@
+import 'package:auth/auth.dart';
 import 'package:auto_route/auto_route.dart';
 import 'package:common_base/common_base.dart';
 import 'package:flutter/material.dart';
 import 'package:navigation/navigation.dart';
+
 
 class App extends StatefulWidget {
   const App({
@@ -35,6 +37,8 @@ class _AppState extends State<App> with WidgetsBindingObserver {
   Widget build(BuildContext context) {
     final delegate = _appRouter.delegate();
     return MaterialApp.router(
+      localizationsDelegates: L10n.localizationsDelegates,
+      supportedLocales: L10n.supportedLocales,
       debugShowCheckedModeBanner: true,
       routerDelegate: AutoRouterDelegate(delegate.controller),
       theme: ThemeData(
