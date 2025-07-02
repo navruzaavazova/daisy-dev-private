@@ -10,5 +10,24 @@ import 'localization.dart';
 class L10nEn extends L10n {
   L10nEn([String locale = 'en']) : super(locale);
 
+  @override
+  String get createAccount => 'Create an account';
 
+  @override
+  String get welcomeBack => 'Welcome back';
+
+  @override
+  String get enterYourEmail => 'Enter your email to sign up for this app';
+
+  @override
+  String get forgotPassword => 'Forgot Password';
+
+  @override
+  String get signIn => 'Sign in';
+
+  @override
+  String get signUp => 'Sign up';
+
+  @override
+  String get dontHaveAccount => 'Don’t have account?';
 }

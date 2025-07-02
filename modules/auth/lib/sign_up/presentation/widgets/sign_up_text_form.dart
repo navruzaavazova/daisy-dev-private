@@ -4,9 +4,16 @@ import 'package:flutter/material.dart';
 class SignUpTextForm extends StatelessWidget {
   const SignUpTextForm({
     super.key,
-    required this.controllerList,
+    required this.nameController,
+    required this.emailController,
+    required this.passwordController,
+    required this.confirmPasswordController,
   });
-  final List<TextEditingController> controllerList;
+
+  final TextEditingController nameController;
+  final TextEditingController emailController;
+  final TextEditingController passwordController;
+  final TextEditingController confirmPasswordController;
 
   @override
   Widget build(BuildContext context) {
@@ -23,7 +30,7 @@ class SignUpTextForm extends StatelessWidget {
         children: [
           CustomInputField(
             hintText: 'Name',
-            controller: controllerList[0],
+            controller: nameController,
             hintTextStyle: textStyle.body.rBody14.copyWith(
               color: color.textColors.textHintOldSilver,
             ),
@@ -35,7 +42,7 @@ class SignUpTextForm extends StatelessWidget {
           ),
           CustomInputField(
             hintText: 'email@domain.com',
-            controller: controllerList[1],
+            controller: emailController,
             hintTextStyle: textStyle.body.rBody14.copyWith(
               color: color.textColors.textHintOldSilver,
             ),
@@ -47,7 +54,7 @@ class SignUpTextForm extends StatelessWidget {
           ),
           CustomInputField(
             hintText: 'Password',
-            controller: controllerList[2],
+            controller: passwordController,
             hintTextStyle: textStyle.body.rBody14.copyWith(
               color: color.textColors.textHintOldSilver,
             ),
@@ -60,7 +67,7 @@ class SignUpTextForm extends StatelessWidget {
           ),
           CustomInputField(
             hintText: 'Confirm password',
-            controller: controllerList[3],
+            controller: confirmPasswordController,
             hintTextStyle: textStyle.body.rBody14.copyWith(
               color: color.textColors.textHintOldSilver,
             ),

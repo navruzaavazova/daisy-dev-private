@@ -1,9 +1,9 @@
-import 'package:auth/auth.dart';
 import 'package:auto_route/auto_route.dart';
 import 'package:common_base/common_base.dart';
+import 'package:daisy_ai/app_localizations.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:navigation/navigation.dart';
-
 
 class App extends StatefulWidget {
   const App({
@@ -33,22 +33,26 @@ class _AppState extends State<App> with WidgetsBindingObserver {
     super.dispose();
   }
 
-
   @override
   Widget build(BuildContext context) {
     final delegate = _appRouter.delegate();
-    return MaterialApp.router(
-      localizationsDelegates: L10n.localizationsDelegates,
-      supportedLocales: L10n.supportedLocales,
-      debugShowCheckedModeBanner: true,
-      routerDelegate: AutoRouterDelegate(delegate.controller),
-      theme: ThemeData(
-        extensions: [greenThemeExtension],
-      ),
-      routeInformationProvider: _appRouter.routeInfoProvider(),
-      routeInformationParser: _appRouter.defaultRouteParser(),
+    return ScreenUtilInit(
+      designSize: const Size(375, 812),
+      minTextAdapt: true,
+      splitScreenMode: true,
+      builder: (_, child) {
+        return MaterialApp.router(
+          localizationsDelegates: AppLocalizations.delegates,
+          supportedLocales: AppLocalizations.supportedLocales,
+          debugShowCheckedModeBanner: true,
+          routerDelegate: AutoRouterDelegate(delegate.controller),
+          theme: ThemeData(
+            extensions: [greenThemeExtension],
+          ),
+          routeInformationProvider: _appRouter.routeInfoProvider(),
+          routeInformationParser: _appRouter.defaultRouteParser(),
+        );
+      },
     );
   }
-
-
 }

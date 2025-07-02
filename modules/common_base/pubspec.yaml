@@ -22,6 +22,7 @@ dependencies:
   talker: 4.8.0
   device_info_plus: 11.4.0
   json_annotation: 4.9.0
+  flutter_screenutil: 5.9.3
 
   navigation:
     path: modules/navigation

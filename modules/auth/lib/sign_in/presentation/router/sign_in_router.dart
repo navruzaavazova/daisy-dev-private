@@ -2,5 +2,6 @@ import 'package:flutter/material.dart';
 
 abstract interface class SignInRouter {
   void navigateToMainScreen(BuildContext context);
+  
   void navigateToSignUp(BuildContext context);
 }

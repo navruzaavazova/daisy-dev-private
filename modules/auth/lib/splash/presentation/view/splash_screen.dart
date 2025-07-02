@@ -1,6 +1,7 @@
 import 'package:auth/auth.dart';
 import 'package:common_base/common_base.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter_screenutil/flutter_screenutil.dart';
 
 class SplashScreen extends StatefulWidget {
   const SplashScreen({
@@ -39,8 +40,8 @@ class _SplashScreenState extends State<SplashScreen> {
           children: [
             assets.mainIcon.svg(),
             Padding(
-              padding: const EdgeInsets.only(
-                top: 25,
+              padding: EdgeInsets.only(
+                top: 25.h,
               ),
               child: assets.daisyAiTextIcon.svg(),
             ),

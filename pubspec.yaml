@@ -11,11 +11,14 @@ dependencies:
   flutter:
     sdk: flutter
   flutter_svg: 2.1.0
+  auto_route: 10.1.0+1
+  flutter_screenutil: 5.9.3
   common_base:
     path: modules/common_base
   navigation:
     path: modules/common_base/modules/navigation
-
+  auth: 
+    path: modules/auth/
 
 
 dependency_overrides:

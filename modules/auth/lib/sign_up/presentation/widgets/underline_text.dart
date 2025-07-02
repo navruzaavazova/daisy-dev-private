@@ -5,7 +5,7 @@ class UnderlineText extends StatelessWidget {
   const UnderlineText({
     super.key,
     required this.underlined,
-    required this.plain,
+    this.plain = '',
     this.underlineOnLeft = true,
     this.textStyle,
     this.underlineColor,
@@ -29,9 +29,8 @@ class UnderlineText extends StatelessWidget {
         decoration: TextDecoration.underline,
         decorationColor: underlineColor ?? baseStyle.color,
       ),
-      recognizer: onTap != null
-          ? (TapGestureRecognizer()..onTap = onTap)
-          : null,
+      recognizer:
+          onTap != null ? (TapGestureRecognizer()..onTap = onTap) : null,
     );
 
     final plainText = TextSpan(

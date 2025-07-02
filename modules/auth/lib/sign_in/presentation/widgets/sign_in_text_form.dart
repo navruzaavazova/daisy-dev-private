@@ -4,9 +4,11 @@ import 'package:flutter/material.dart';
 class SignInTextForm extends StatelessWidget {
   const SignInTextForm({
     super.key,
-    required this.controllerList,
+    required this.emailController,
+    required this.passwordController,
   });
-  final List<TextEditingController> controllerList;
+  final TextEditingController emailController;
+  final TextEditingController passwordController;
   @override
   Widget build(BuildContext context) {
     final textStyle = context.themes.textStyles;
@@ -22,7 +24,7 @@ class SignInTextForm extends StatelessWidget {
         children: [
           CustomInputField(
             hintText: 'email@domain.com',
-            controller: controllerList[0],
+            controller: emailController,
             hintTextStyle: textStyle.body.rBody14.copyWith(
               color: color.textColors.textHintOldSilver,
             ),
@@ -34,7 +36,7 @@ class SignInTextForm extends StatelessWidget {
           ),
           CustomInputField(
             hintText: 'Password',
-            controller: controllerList[1],
+            controller: passwordController,
             hintTextStyle: textStyle.body.rBody14.copyWith(
               color: color.textColors.textHintOldSilver,
             ),

@@ -20,7 +20,14 @@ class _SignUpScreenState extends State<SignUpScreen> {
   final TextEditingController confirmPasswordController =
       TextEditingController();
 
-  void navigateToSignIn() => widget.router.navigateToSignIn(context);
+  @override
+  void dispose() {
+    nameController.dispose();
+    emailController.dispose();
+    passwordController.dispose();
+    confirmPasswordController.dispose();
+    super.dispose();
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -42,12 +49,10 @@ class _SignUpScreenState extends State<SignUpScreen> {
                 subtitle: "Sign up to get started!",
               ),
               SignUpTextForm(
-                controllerList: [
-                  nameController,
-                  emailController,
-                  passwordController,
-                  confirmPasswordController,
-                ],
+                nameController: nameController,
+                emailController: emailController,
+                passwordController: passwordController,
+                confirmPasswordController: confirmPasswordController,
               ),
               Padding(
                 padding: EdgeInsets.only(
@@ -78,7 +83,7 @@ class _SignUpScreenState extends State<SignUpScreen> {
                 plain: "Already member?",
                 textStyle: textStyle.body.rBody14,
                 underlineOnLeft: false,
-                onTap: navigateToSignIn,
+                onTap: () => widget.router.navigateToSignIn(context),
               ),
             ],
           ),

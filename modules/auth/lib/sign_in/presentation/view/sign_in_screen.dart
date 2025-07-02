@@ -1,5 +1,4 @@
 import 'package:auth/auth.dart';
-import 'package:auth/sign_in/presentation/widgets/sign_in_text_form.dart';
 import 'package:common_base/common_base.dart';
 import 'package:flutter/material.dart';
 
@@ -18,12 +17,19 @@ class _SignInScreenState extends State<SignInScreen> {
   final TextEditingController emailController = TextEditingController();
   final TextEditingController passwordController = TextEditingController();
 
-  void navigateToSignUp() => widget.router.navigateToSignUp(context);
+  @override
+  void dispose() {
+    emailController.dispose();
+    passwordController.dispose();
+    super.dispose();
+  }
+
   @override
   Widget build(BuildContext context) {
     final color = context.themes.colors;
     final assets = Assets.icons;
     final textStyle = context.themes.textStyles;
+    final locale = context.appLocale;
     return Scaffold(
       backgroundColor: color.bgColors.bgWarmBlack,
       body: SafeArea(
@@ -46,19 +52,16 @@ class _SignInScreenState extends State<SignInScreen> {
                   ),
                 ),
                 child: AuthTitleText(
-                  title: 'Welcome back',
-                  subtitle: "Enter your credential to continue",
+                  title: locale.welcomeBack,
+                  subtitle: locale.enterYourEmail,
                 ),
               ),
               SignInTextForm(
-                controllerList: [
-                  emailController,
-                  passwordController,
-                ],
+                emailController: emailController,
+                passwordController: passwordController,
               ),
               UnderlineText(
-                underlined: "Forgot Password",
-                plain: "",
+                underlined: locale.forgotPassword,
                 textStyle: textStyle.body.rBody14,
                 underlineOnLeft: false,
                 onTap: () {},
@@ -76,7 +79,7 @@ class _SignInScreenState extends State<SignInScreen> {
                   height: context.responsive(40),
                   width: double.infinity,
                   child: Text(
-                    'Sign in',
+                    locale.signIn,
                     style: textStyle.body.mBody14.copyWith(
                       color: color.textColors.textWarmBlack,
                     ),
@@ -88,11 +91,13 @@ class _SignInScreenState extends State<SignInScreen> {
                 googleFunc: () {},
               ),
               UnderlineText(
-                underlined: "Sign up",
-                plain: "Don’t have account?",
+                underlined: locale.signUp,
+                plain: locale.dontHaveAccount,
                 textStyle: textStyle.body.rBody14,
                 underlineOnLeft: false,
-                onTap: navigateToSignUp,
+                onTap: () => widget.router.navigateToSignUp(
+                  context,
+                ),
               ),
             ],
           ),

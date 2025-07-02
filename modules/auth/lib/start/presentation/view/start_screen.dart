@@ -1,28 +1,15 @@
 import 'package:auth/auth.dart';
 import 'package:common_base/common_base.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter_screenutil/flutter_screenutil.dart';
 
-class StartScreen extends StatefulWidget {
+class StartScreen extends StatelessWidget {
   const StartScreen({
     super.key,
     required this.router,
   });
 
   final StartScreenRouter router;
-
-  @override
-  State<StartScreen> createState() => _StartScreenState();
-}
-
-class _StartScreenState extends State<StartScreen> {
-  @override
-  void initState() {
-    super.initState();
-  }
-
-  void navigateToSignUp() {
-    widget.router.navigateToSignUp(context);
-  }
 
   @override
   Widget build(BuildContext context) {
@@ -34,19 +21,21 @@ class _StartScreenState extends State<StartScreen> {
       body: SafeArea(
         child: Padding(
           padding: EdgeInsets.symmetric(
-              horizontal: context.responsive(
-                24,
-              ),
-              vertical: context.responsive(56)),
+            horizontal: 24.w,
+            vertical: 56.h,
+          ),
           child: Column(
-            spacing: 24,
+            spacing: 24.h,
             children: [
-              asset.happyMainIcon.svg(height: 140, width: 138),
+              asset.happyMainIcon.svg(
+                height: 140.h,
+                width: 138.w,
+              ),
               SizedBox(
-                height: 16,
+                height: 16.h,
               ),
               Text(
-                'Let\’s\nget started',
+                'Let’s\nget started',
                 style: textStyle.heading.sbHead40,
                 textAlign: TextAlign.center,
               ),
@@ -56,32 +45,32 @@ class _StartScreenState extends State<StartScreen> {
                 textAlign: TextAlign.center,
               ),
               CustomButton(
-                onPressed: () => widget.router.navigateToSignIn(context),
-                borderRadius: 28,
+                onPressed: () => router.navigateToSignIn(
+                  context,
+                ),
+                borderRadius: 28.r,
                 buttonColor: color.button.bgSecondary,
-                height: context.responsive(40),
+                height: 40.h,
                 width: double.infinity,
-                child: Center(
-                  child: Text(
-                    'Sign in',
-                    style: textStyle.body.sbBody14.copyWith(
-                      color: color.textColors.textWarmBlack,
-                    ),
+                child: Text(
+                  'Sign in',
+                  style: textStyle.body.sbBody14.copyWith(
+                    color: color.textColors.textWarmBlack,
                   ),
                 ),
               ),
               CustomButton(
-                onPressed: navigateToSignUp,
-                borderRadius: 28,
+                onPressed: () => router.navigateToSignUp(
+                  context,
+                ),
+                borderRadius: 28.r,
                 buttonColor: color.button.bgPrimary,
-                height: context.responsive(40),
+                height: 40.h,
                 width: double.infinity,
-                child: Center(
-                  child: Text(
-                    'Sign up',
-                    style: textStyle.body.sbBody14.copyWith(
-                      color: color.textColors.textWarmBlack,
-                    ),
+                child: Text(
+                  'Sign up',
+                  style: textStyle.body.sbBody14.copyWith(
+                    color: color.textColors.textWarmBlack,
                   ),
                 ),
               ),

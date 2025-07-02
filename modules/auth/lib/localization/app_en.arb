@@ -1,3 +1,10 @@
 {
-  "@@locale": "en"
+  "@@locale": "en",
+  "createAccount": "Create an account",
+  "welcomeBack": "Welcome back",
+  "enterYourEmail": "Enter your email to sign up for this app",
+  "forgotPassword": "Forgot Password",
+  "signIn": "Sign in",
+  "signUp": "Sign up",
+  "dontHaveAccount": "Don’t have account?"
 }

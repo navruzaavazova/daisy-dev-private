@@ -27,7 +27,6 @@ class AuthTitleText extends StatelessWidget {
           subtitle,
           style: textStyle.body.rBody14,
         ),
-
       ],
     );
   }
