@@ -33,6 +33,7 @@ class _AppState extends State<App> with WidgetsBindingObserver {
     super.dispose();
   }
 
+
   @override
   Widget build(BuildContext context) {
     final delegate = _appRouter.delegate();
@@ -48,4 +49,6 @@ class _AppState extends State<App> with WidgetsBindingObserver {
       routeInformationParser: _appRouter.defaultRouteParser(),
     );
   }
+
+
 }
