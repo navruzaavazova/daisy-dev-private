@@ -1,5 +1,4 @@
 import 'package:common_base/common_base.dart';
-import 'package:common_base/design_system/themes/base/petal_colors.dart';
 
 class AppThemeColors {
   const AppThemeColors({
@@ -8,11 +7,16 @@ class AppThemeColors {
     required this.button,
     required this.textColors,
     required this.petalColors,
+    required this.switcherColors,
+    required this.colorTransparent,
+    required this.petalColors,
   });
 
   final InputFieldColors inputField;
   final ButtonColors button;
   final BgColors bgColors;
   final TextColors textColors;
+  final SwitcherColors switcherColors;
+  final ColorTransparent colorTransparent;
   final PetalColors petalColors;
 }

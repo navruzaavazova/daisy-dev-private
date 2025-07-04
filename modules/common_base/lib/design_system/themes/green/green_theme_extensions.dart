@@ -1,5 +1,4 @@
 import 'package:common_base/common_base.dart';
-import 'package:common_base/design_system/themes/green/green_petal_colors.dart';
 
 final greenThemeExtension = DaisyThemeExtension(
   colors: AppThemeColors(
@@ -7,6 +6,10 @@ final greenThemeExtension = DaisyThemeExtension(
     button: GreenButtonColors(),
     bgColors: GreenBgColors(),
     textColors: GreenTextColors(), petalColors: GreenPetalColors(),
+    switcherColors: GreenSwitcherColors(),
+    colorTransparent: GreenColorTransparent(),
+    petalColors: GreenPetalColors(),
+
   ),
   textStyles: const AppThemeTextStyles(
     heading: GreenThemeHeadingTextStyles(),

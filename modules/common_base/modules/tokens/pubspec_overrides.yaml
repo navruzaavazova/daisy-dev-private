@@ -8,3 +8,5 @@ dependency_overrides:
     path: ../../../main
   navigation:
     path: ../navigation
+  network:
+    path: ../network

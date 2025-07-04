@@ -6,13 +6,11 @@ publish_to: none
 environment:
   sdk: ">=3.6.0 <4.0.0"
   flutter: ">=1.17.0"
-flutter:
-  uses-material-design: true
 
 dependencies:
-  flutter_localizations:
-    sdk: flutter
   flutter:
+    sdk: flutter
+  flutter_localizations:
     sdk: flutter
   auto_route: 10.1.0+1
   flutter_svg: 2.1.0

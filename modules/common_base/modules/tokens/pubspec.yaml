@@ -16,6 +16,8 @@ dependencies:
   talker: 4.8.0
   common_base:
     path: ../../
+  network:
+    path: ../network/
 
 dev_dependencies:
   flutter_test:

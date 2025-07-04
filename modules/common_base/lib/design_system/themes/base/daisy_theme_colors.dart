@@ -48,4 +48,6 @@ abstract class DaisyThemeColors {
   static const deepJungleGreen = Color(0xFF005046);
 
   static const oldSilver = Color(0xFF828282);
+
+  static const transparent = Colors.transparent;
 }
