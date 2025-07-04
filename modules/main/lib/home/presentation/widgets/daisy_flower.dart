@@ -1,7 +1,7 @@
 import 'dart:math' as math;
 import 'package:common_base/common_base.dart';
+import 'package:flutter/material.dart';
 
-import 'package:flutter/widgets.dart';
 import 'package:main/main.dart';
 
 class DaisyFlower extends StatefulWidget {
@@ -14,8 +14,8 @@ class DaisyFlower extends StatefulWidget {
 }
 
 class _DaisyFlowerState extends State<DaisyFlower> {
-  final double petalSizeMax = 130;
-  final double gap = -10;
+  final double petalSizeMax = 120;
+  final double gap = -5;
 
   double R(double pS, double gap) {
     final double d = pS + gap;
@@ -34,7 +34,7 @@ class _DaisyFlowerState extends State<DaisyFlower> {
           children: [
             DaisyPetal(
               petalSizeMax: petalSizeMax,
-              petalColor: 50,
+              petalColor: 89,
               angle: 90 + 180,
               gap: -10,
               icon: assets.workIcon.svg(),
@@ -42,35 +42,35 @@ class _DaisyFlowerState extends State<DaisyFlower> {
             ),
             DaisyPetal(
               petalSizeMax: petalSizeMax,
-              petalColor: 50,
+              petalColor: 68,
               angle: 162 + 180,
               gap: -15,
               icon: assets.healthIcon.svg(),
-              targetSize: 81,
+              targetSize: 100,
             ),
             DaisyPetal(
               petalSizeMax: petalSizeMax,
-              petalColor: 50,
+              petalColor: 44,
               angle: 234 + 180,
               gap: -25,
               icon: assets.homeIcon.svg(),
-              targetSize: 60,
+              targetSize: 100,
             ),
             DaisyPetal(
               petalSizeMax: petalSizeMax,
-              petalColor: 50,
+              petalColor: 25,
               angle: 306 + 180,
-              gap: -33,
+              gap: -30,
               icon: assets.moneyIcon.svg(),
-              targetSize: 40,
+              targetSize: 100,
             ),
             DaisyPetal(
               petalSizeMax: petalSizeMax,
-              petalColor: 50,
+              petalColor: 12,
               angle: 18 + 180,
-              gap: -43,
+              gap: -35,
               icon: assets.restIcon.svg(),
-              targetSize: 20,
+              targetSize: 100,
             ),
           ],
         ),
