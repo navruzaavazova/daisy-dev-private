@@ -33,6 +33,7 @@ class _SignUpScreenState extends State<SignUpScreen> {
   Widget build(BuildContext context) {
     final color = context.themes.colors;
     final textStyle = context.themes.textStyles;
+    final locale = context.appLocale;
     return Scaffold(
       backgroundColor: color.bgColors.bgWarmBlack,
       body: Padding(
@@ -45,8 +46,8 @@ class _SignUpScreenState extends State<SignUpScreen> {
             crossAxisAlignment: CrossAxisAlignment.center,
             children: [
               AuthTitleText(
-                title: "Create account",
-                subtitle: "Sign up to get started!",
+                title: locale.createAccount,
+                subtitle: locale.signUpToGetStart,
               ),
               SignUpTextForm(
                 nameController: nameController,
@@ -67,7 +68,7 @@ class _SignUpScreenState extends State<SignUpScreen> {
                   height: context.responsive(40),
                   width: double.infinity,
                   child: Text(
-                    'Sign up',
+                    locale.signUp,
                     style: textStyle.body.mBody14.copyWith(
                       color: color.textColors.textWarmBlack,
                     ),
@@ -79,8 +80,8 @@ class _SignUpScreenState extends State<SignUpScreen> {
                 googleFunc: () {},
               ),
               UnderlineText(
-                underlined: "Log in",
-                plain: "Already member?",
+                underlined: locale.logIn,
+                plain: locale.alreadyMember,
                 textStyle: textStyle.body.rBody14,
                 underlineOnLeft: false,
                 onTap: () => widget.router.navigateToSignIn(context),

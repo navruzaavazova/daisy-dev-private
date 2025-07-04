@@ -1,6 +1,7 @@
 import 'package:auth/auth.dart';
 import 'package:common_base/common_base.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter_screenutil/flutter_screenutil.dart';
 
 class SignInScreen extends StatefulWidget {
   const SignInScreen({
@@ -35,25 +36,19 @@ class _SignInScreenState extends State<SignInScreen> {
       body: SafeArea(
         child: Padding(
           padding: EdgeInsets.symmetric(
-            vertical: context.responsive(
-              29,
-            ),
-            horizontal: context.responsive(
-              24,
-            ),
+            vertical: 29.h,
+            horizontal: 24.h
           ),
           child: Column(
             children: [
               assets.happyMainIcon.svg(),
               Padding(
                 padding: EdgeInsets.only(
-                  top: context.responsive(
-                    30,
-                  ),
+                  top: 30.h
                 ),
                 child: AuthTitleText(
                   title: locale.welcomeBack,
-                  subtitle: locale.enterYourEmail,
+                  subtitle: locale.enterYourCredential,
                 ),
               ),
               SignInTextForm(
@@ -68,15 +63,13 @@ class _SignInScreenState extends State<SignInScreen> {
               ),
               Padding(
                 padding: EdgeInsets.only(
-                  top: context.responsive(
-                    24,
-                  ),
+                  top: 24.h
                 ),
                 child: CustomButton(
                   onPressed: () {},
-                  borderRadius: context.responsive(28),
+                  borderRadius: 28.r,
                   buttonColor: color.button.bgPrimary,
-                  height: context.responsive(40),
+                  height: 40.h,
                   width: double.infinity,
                   child: Text(
                     locale.signIn,

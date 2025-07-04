@@ -16,6 +16,7 @@ class StartScreen extends StatelessWidget {
     final asset = Assets.icons;
     final textStyle = context.themes.textStyles;
     final color = context.themes.colors;
+    final locale = context.appLocale;
     return Scaffold(
       backgroundColor: color.bgColors.bgWarmBlack,
       body: SafeArea(
@@ -35,12 +36,12 @@ class StartScreen extends StatelessWidget {
                 height: 16.h,
               ),
               Text(
-                'Let’s\nget started',
+                locale.letsGetStarted,
                 style: textStyle.heading.sbHead40,
                 textAlign: TextAlign.center,
               ),
               Text(
-                'Everything start from here',
+                locale.everythingStart,
                 style: textStyle.body.rBody12,
                 textAlign: TextAlign.center,
               ),
@@ -53,7 +54,7 @@ class StartScreen extends StatelessWidget {
                 height: 40.h,
                 width: double.infinity,
                 child: Text(
-                  'Sign in',
+                  locale.signIn,
                   style: textStyle.body.sbBody14.copyWith(
                     color: color.textColors.textWarmBlack,
                   ),
@@ -68,7 +69,7 @@ class StartScreen extends StatelessWidget {
                 height: 40.h,
                 width: double.infinity,
                 child: Text(
-                  'Sign up',
+                  locale.signUp,
                   style: textStyle.body.sbBody14.copyWith(
                     color: color.textColors.textWarmBlack,
                   ),

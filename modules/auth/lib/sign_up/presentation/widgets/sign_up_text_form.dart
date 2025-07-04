@@ -1,5 +1,7 @@
+import 'package:auth/auth.dart';
 import 'package:common_base/common_base.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter_screenutil/flutter_screenutil.dart';
 
 class SignUpTextForm extends StatelessWidget {
   const SignUpTextForm({
@@ -19,17 +21,14 @@ class SignUpTextForm extends StatelessWidget {
   Widget build(BuildContext context) {
     final textStyle = context.themes.textStyles;
     final color = context.themes.colors;
+    final locale = context.appLocale;
     return Padding(
-      padding: EdgeInsets.symmetric(
-        vertical: context.responsive(
-          24,
-        ),
-      ),
+      padding: EdgeInsets.symmetric(vertical: 24.h),
       child: Column(
-        spacing: context.responsive(24),
+        spacing: 24.h,
         children: [
           CustomInputField(
-            hintText: 'Name',
+            hintText: locale.name,
             controller: nameController,
             hintTextStyle: textStyle.body.rBody14.copyWith(
               color: color.textColors.textHintOldSilver,
@@ -37,11 +36,11 @@ class SignUpTextForm extends StatelessWidget {
             textStyle: textStyle.body.rBody14.copyWith(
               color: color.textColors.textWarmBlack,
             ),
-            borderRadius: context.responsive(28),
-            height: context.responsive(40),
+            borderRadius: 28.r,
+            height: 28.h,
           ),
           CustomInputField(
-            hintText: 'email@domain.com',
+            hintText: locale.emailDomain,
             controller: emailController,
             hintTextStyle: textStyle.body.rBody14.copyWith(
               color: color.textColors.textHintOldSilver,
@@ -49,11 +48,11 @@ class SignUpTextForm extends StatelessWidget {
             textStyle: textStyle.body.rBody14.copyWith(
               color: color.textColors.textWarmBlack,
             ),
-            borderRadius: context.responsive(28),
-            height: context.responsive(40),
+            borderRadius: 28.r,
+            height: 28.h,
           ),
           CustomInputField(
-            hintText: 'Password',
+            hintText: locale.password,
             controller: passwordController,
             hintTextStyle: textStyle.body.rBody14.copyWith(
               color: color.textColors.textHintOldSilver,
@@ -61,12 +60,12 @@ class SignUpTextForm extends StatelessWidget {
             textStyle: textStyle.body.rBody14.copyWith(
               color: color.textColors.textWarmBlack,
             ),
-            borderRadius: context.responsive(28),
-            height: context.responsive(40),
+            borderRadius: 28.r,
+            height: 28.h,
             obscureToggleEnabled: true,
           ),
           CustomInputField(
-            hintText: 'Confirm password',
+            hintText: locale.confirmPassword,
             controller: confirmPasswordController,
             hintTextStyle: textStyle.body.rBody14.copyWith(
               color: color.textColors.textHintOldSilver,
@@ -74,8 +73,8 @@ class SignUpTextForm extends StatelessWidget {
             textStyle: textStyle.body.rBody14.copyWith(
               color: color.textColors.textWarmBlack,
             ),
-            borderRadius: context.responsive(28),
-            height: context.responsive(40),
+            borderRadius: 28.r,
+            height: 28.h,
             obscureToggleEnabled: true,
           ),
         ],

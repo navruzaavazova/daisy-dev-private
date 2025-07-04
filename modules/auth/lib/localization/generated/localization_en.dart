@@ -17,7 +17,7 @@ class L10nEn extends L10n {
   String get welcomeBack => 'Welcome back';
 
   @override
-  String get enterYourEmail => 'Enter your email to sign up for this app';
+  String get enterYourCredential => 'Enter your credential to continue';
 
   @override
   String get forgotPassword => 'Forgot Password';
@@ -30,4 +30,37 @@ class L10nEn extends L10n {
 
   @override
   String get dontHaveAccount => 'Don’t have account?';
+
+  @override
+  String get letsGetStarted => 'Let’s\nget started';
+
+  @override
+  String get everythingStart => 'Everything start from here';
+
+  @override
+  String get continueGoogle => 'Continue with Google';
+
+  @override
+  String get continueApple => 'Continue with Apple';
+
+  @override
+  String get logIn => 'Log in';
+
+  @override
+  String get alreadyMember => 'Already member?';
+
+  @override
+  String get emailDomain => 'email@domain.com';
+
+  @override
+  String get password => 'Password';
+
+  @override
+  String get confirmPassword => 'Confirm password';
+
+  @override
+  String get name => 'Name';
+
+  @override
+  String get signUpToGetStart => 'Sign up to get started!';
 }

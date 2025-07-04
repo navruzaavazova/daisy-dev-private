@@ -1,5 +1,7 @@
+import 'package:auth/auth.dart';
 import 'package:common_base/common_base.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter_screenutil/flutter_screenutil.dart';
 
 class SignInTextForm extends StatelessWidget {
   const SignInTextForm({
@@ -13,17 +15,16 @@ class SignInTextForm extends StatelessWidget {
   Widget build(BuildContext context) {
     final textStyle = context.themes.textStyles;
     final color = context.themes.colors;
+    final locale = context.appLocale;
     return Padding(
       padding: EdgeInsets.symmetric(
-        vertical: context.responsive(
-          24,
-        ),
+        vertical: 24.h
       ),
       child: Column(
-        spacing: context.responsive(24),
+        spacing: 24.h,
         children: [
           CustomInputField(
-            hintText: 'email@domain.com',
+            hintText: locale.emailDomain,
             controller: emailController,
             hintTextStyle: textStyle.body.rBody14.copyWith(
               color: color.textColors.textHintOldSilver,
@@ -31,11 +32,11 @@ class SignInTextForm extends StatelessWidget {
             textStyle: textStyle.body.rBody14.copyWith(
               color: color.textColors.textWarmBlack,
             ),
-            borderRadius: context.responsive(28),
-            height: context.responsive(40),
+            borderRadius: 28.r,
+            height: 40.h,
           ),
           CustomInputField(
-            hintText: 'Password',
+            hintText: locale.password,
             controller: passwordController,
             hintTextStyle: textStyle.body.rBody14.copyWith(
               color: color.textColors.textHintOldSilver,
@@ -43,8 +44,8 @@ class SignInTextForm extends StatelessWidget {
             textStyle: textStyle.body.rBody14.copyWith(
               color: color.textColors.textWarmBlack,
             ),
-            borderRadius: context.responsive(28),
-            height: context.responsive(40),
+            borderRadius: 28.r,
+            height: 40.h,
             obscureToggleEnabled: true,
           ),
         ],

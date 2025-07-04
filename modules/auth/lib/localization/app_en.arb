@@ -2,9 +2,20 @@
   "@@locale": "en",
   "createAccount": "Create an account",
   "welcomeBack": "Welcome back",
-  "enterYourEmail": "Enter your email to sign up for this app",
+  "enterYourCredential": "Enter your credential to continue",
   "forgotPassword": "Forgot Password",
   "signIn": "Sign in",
   "signUp": "Sign up",
-  "dontHaveAccount": "Don’t have account?"
+  "dontHaveAccount": "Don’t have account?",
+  "letsGetStarted": "Let’s\nget started",
+  "everythingStart":"Everything start from here",
+  "continueGoogle": "Continue with Google",
+  "continueApple": "Continue with Apple",
+  "logIn": "Log in",
+  "alreadyMember": "Already member?",
+  "emailDomain": "email@domain.com",
+  "password": "Password",
+  "confirmPassword": "Confirm password",
+  "name": "Name",
+  "signUpToGetStart": "Sign up to get started!"
 }

@@ -106,11 +106,11 @@ abstract class L10n {
   /// **'Welcome back'**
   String get welcomeBack;
 
-  /// No description provided for @enterYourEmail.
+  /// No description provided for @enterYourCredential.
   ///
   /// In en, this message translates to:
-  /// **'Enter your email to sign up for this app'**
-  String get enterYourEmail;
+  /// **'Enter your credential to continue'**
+  String get enterYourCredential;
 
   /// No description provided for @forgotPassword.
   ///
@@ -135,6 +135,72 @@ abstract class L10n {
   /// In en, this message translates to:
   /// **'Don’t have account?'**
   String get dontHaveAccount;
+
+  /// No description provided for @letsGetStarted.
+  ///
+  /// In en, this message translates to:
+  /// **'Let’s\nget started'**
+  String get letsGetStarted;
+
+  /// No description provided for @everythingStart.
+  ///
+  /// In en, this message translates to:
+  /// **'Everything start from here'**
+  String get everythingStart;
+
+  /// No description provided for @continueGoogle.
+  ///
+  /// In en, this message translates to:
+  /// **'Continue with Google'**
+  String get continueGoogle;
+
+  /// No description provided for @continueApple.
+  ///
+  /// In en, this message translates to:
+  /// **'Continue with Apple'**
+  String get continueApple;
+
+  /// No description provided for @logIn.
+  ///
+  /// In en, this message translates to:
+  /// **'Log in'**
+  String get logIn;
+
+  /// No description provided for @alreadyMember.
+  ///
+  /// In en, this message translates to:
+  /// **'Already member?'**
+  String get alreadyMember;
+
+  /// No description provided for @emailDomain.
+  ///
+  /// In en, this message translates to:
+  /// **'email@domain.com'**
+  String get emailDomain;
+
+  /// No description provided for @password.
+  ///
+  /// In en, this message translates to:
+  /// **'Password'**
+  String get password;
+
+  /// No description provided for @confirmPassword.
+  ///
+  /// In en, this message translates to:
+  /// **'Confirm password'**
+  String get confirmPassword;
+
+  /// No description provided for @name.
+  ///
+  /// In en, this message translates to:
+  /// **'Name'**
+  String get name;
+
+  /// No description provided for @signUpToGetStart.
+  ///
+  /// In en, this message translates to:
+  /// **'Sign up to get started!'**
+  String get signUpToGetStart;
 }
 
 class _L10nDelegate extends LocalizationsDelegate<L10n> {

@@ -1,5 +1,7 @@
+import 'package:auth/auth.dart';
 import 'package:common_base/common_base.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter_screenutil/flutter_screenutil.dart';
 
 class PlatformsForm extends StatelessWidget {
   const PlatformsForm({
@@ -15,30 +17,27 @@ class PlatformsForm extends StatelessWidget {
     final textStyle = context.themes.textStyles.body;
     final color = context.themes.colors;
     final assets = Assets.icons;
+    final locale = context.appLocale;
     return Padding(
-      padding: EdgeInsets.symmetric(
-        vertical: context.responsive(
-          24,
-        ),
-      ),
+      padding: EdgeInsets.symmetric(vertical: 24.h),
       child: Column(
-        spacing: 8,
+        spacing: 8.h,
         children: [
           CustomButton(
-            onPressed: () {},
-            borderRadius: context.responsive(28),
+            onPressed: googleFunc,
+            borderRadius: 28.r,
             buttonColor: color.button.bgSecondary,
             // verticalPadding: 10,
-            height: context.responsive(40),
+            height: 40.h,
             width: double.infinity,
             child: Row(
               crossAxisAlignment: CrossAxisAlignment.center,
               mainAxisAlignment: MainAxisAlignment.center,
-              spacing: 8,
+              spacing: 8.h,
               children: [
                 assets.googleIcon.svg(),
                 Text(
-                  'Continue with Google',
+                  locale.continueGoogle,
                   style: textStyle.mBody14.copyWith(
                     color: color.textColors.textWarmBlack,
                   ),
@@ -47,11 +46,11 @@ class PlatformsForm extends StatelessWidget {
             ),
           ),
           CustomButton(
-            onPressed: () {},
-            borderRadius: context.responsive(28),
+            onPressed: appleFunc,
+            borderRadius: 28.r,
             buttonColor: color.button.bgSecondary,
             // verticalPadding: 10,
-            height: context.responsive(40),
+            height: 40.h,
             width: double.infinity,
             child: Row(
               crossAxisAlignment: CrossAxisAlignment.center,
@@ -59,7 +58,7 @@ class PlatformsForm extends StatelessWidget {
               children: [
                 assets.apple2Icon.svg(),
                 Text(
-                  'Continue with Apple',
+                  locale.continueApple,
                   style: textStyle.mBody14.copyWith(
                     color: color.textColors.textWarmBlack,
                   ),
