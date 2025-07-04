@@ -37,7 +37,7 @@ class SignUpTextForm extends StatelessWidget {
               color: color.textColors.textWarmBlack,
             ),
             borderRadius: 28.r,
-            height: 28.h,
+            height: 40.h,
           ),
           CustomInputField(
             hintText: locale.emailDomain,
@@ -49,7 +49,7 @@ class SignUpTextForm extends StatelessWidget {
               color: color.textColors.textWarmBlack,
             ),
             borderRadius: 28.r,
-            height: 28.h,
+            height: 40.h,
           ),
           CustomInputField(
             hintText: locale.password,
@@ -61,7 +61,7 @@ class SignUpTextForm extends StatelessWidget {
               color: color.textColors.textWarmBlack,
             ),
             borderRadius: 28.r,
-            height: 28.h,
+            height: 40.h,
             obscureToggleEnabled: true,
           ),
           CustomInputField(
@@ -74,7 +74,7 @@ class SignUpTextForm extends StatelessWidget {
               color: color.textColors.textWarmBlack,
             ),
             borderRadius: 28.r,
-            height: 28.h,
+            height: 40.h,
             obscureToggleEnabled: true,
           ),
         ],
