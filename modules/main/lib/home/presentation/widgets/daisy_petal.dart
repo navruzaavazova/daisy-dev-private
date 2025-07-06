@@ -57,12 +57,8 @@ class _DaisyPetalState extends State<DaisyPetal> {
         colorGrade: widget.petalColor,
         icon: widget.icon,
         angleDeg: widget.angle + 380,
-        iconAlignment: Alignment(
-          -0.3 * math.cos(rad(widget.angle)), // X-ось
-          -0.3 * math.sin(rad(widget.angle)),
-        ),
+
         rad: rad(widget.angle),
-        // здесь разворачиваем «нос» к центру
       ),
     );
   }

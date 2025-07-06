@@ -9,14 +9,12 @@ class BuildPetal extends StatelessWidget {
     required this.targetSize,
     required this.colorGrade,
     required this.angleDeg,
-    required this.iconAlignment,
     required this.icon,
     required this.rad,
   });
   final int targetSize;
   final int colorGrade;
   final double angleDeg;
-  final AlignmentGeometry iconAlignment;
   final Widget icon;
   final double rad;
 
@@ -37,7 +35,7 @@ class BuildPetal extends StatelessWidget {
         angle: angleDeg,
         icon: icon,
         iconAlignment: Alignment(
-          -0.3 * math.cos(rad), // X-ось
+          -0.3 * math.cos(rad),
           -0.3 * math.sin(rad),
         ),
         size: 80,
@@ -48,7 +46,7 @@ class BuildPetal extends StatelessWidget {
         angle: angleDeg,
         icon: icon,
         iconAlignment: Alignment(
-          -0.3 * math.cos(rad), // X-ось
+          -0.3 * math.cos(rad), 
           -0.3 * math.sin(rad),
         ),
         size: 90,
@@ -58,7 +56,10 @@ class BuildPetal extends StatelessWidget {
         color: color,
         angle: angleDeg,
         icon: icon,
-        iconAlignment: iconAlignment,
+        iconAlignment:Alignment(
+          -0.3 * math.cos(rad), // X-ось
+          -0.3 * math.sin(rad),
+        ),
         size: 100,
       );
     } else if (targetSize <= 80) {
