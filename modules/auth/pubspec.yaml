@@ -12,8 +12,6 @@ dependencies:
     sdk: flutter
   flutter:
     sdk: flutter
-  flutter_localizations:
-    sdk: flutter
   auto_route: 10.1.0+1
   flutter_svg: 2.1.0
   flutter_screenutil: 5.9.3
