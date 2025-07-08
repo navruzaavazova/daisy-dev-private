@@ -95,19 +95,3 @@ class StartScreenRoute extends _i6.PageRouteInfo<void> {
     },
   );
 }
-
-/// generated route for
-/// [_i4.StartScreenWrapper]
-class StartScreenRoute extends _i5.PageRouteInfo<void> {
-  const StartScreenRoute({List<_i5.PageRouteInfo>? children})
-      : super(StartScreenRoute.name, initialChildren: children);
-
-  static const String name = 'StartScreenRoute';
-
-  static _i5.PageInfo page = _i5.PageInfo(
-    name,
-    builder: (data) {
-      return const _i4.StartScreenWrapper();
-    },
-  );
-}
