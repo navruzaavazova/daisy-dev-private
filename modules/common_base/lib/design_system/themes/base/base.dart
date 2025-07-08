@@ -16,3 +16,5 @@ export 'switcher_colors.dart';
 export 'text_colors.dart';
 export 'top_bar.dart';
 export 'user_avatar_colors.dart';
+export 'bg_colors.dart';
+export 'text_colors.dart';
