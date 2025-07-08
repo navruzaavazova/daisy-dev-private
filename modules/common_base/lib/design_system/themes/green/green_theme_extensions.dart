@@ -5,7 +5,7 @@ final greenThemeExtension = DaisyThemeExtension(
     inputField: GreenInputFieldColors(),
     button: GreenButtonColors(),
     bgColors: GreenBgColors(),
-    textColors: GreenTextColors(), petalColors: GreenPetalColors(),
+    textColors: GreenTextColors(),
     switcherColors: GreenSwitcherColors(),
     colorTransparent: GreenColorTransparent(),
     petalColors: GreenPetalColors(),

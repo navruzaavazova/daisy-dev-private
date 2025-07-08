@@ -9,7 +9,6 @@ class AppThemeColors {
     required this.petalColors,
     required this.switcherColors,
     required this.colorTransparent,
-    required this.petalColors,
   });
 
   final InputFieldColors inputField;
