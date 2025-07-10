@@ -1,6 +1,5 @@
 import 'package:common_base/common_base.dart';
 import 'package:flutter/material.dart';
-import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:main/main.dart';
 
 class HomeScreen extends StatefulWidget {

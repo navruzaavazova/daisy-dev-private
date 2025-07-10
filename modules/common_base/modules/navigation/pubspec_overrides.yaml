@@ -1,4 +1,4 @@
-# melos_managed_dependency_overrides: auth,common_base,main
+# melos_managed_dependency_overrides: auth,common_base,main,network,tokens
 dependency_overrides:
   auth:
     path: ../../../auth
@@ -6,3 +6,7 @@ dependency_overrides:
     path: ../..
   main:
     path: ../../../main
+  network:
+    path: ../network
+  tokens:
+    path: ../tokens

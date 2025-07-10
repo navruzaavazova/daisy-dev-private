@@ -1,7 +1,6 @@
 import 'package:auth/auth.dart';
 import 'package:common_base/common_base.dart';
 import 'package:flutter/material.dart';
-import 'package:flutter_screenutil/flutter_screenutil.dart';
 
 class PlatformsForm extends StatelessWidget {
   const PlatformsForm({
@@ -9,8 +8,8 @@ class PlatformsForm extends StatelessWidget {
     required this.appleFunc,
     required this.googleFunc,
   });
-  final VoidCallback appleFunc;
-  final VoidCallback googleFunc;
+  final VoidCallback? appleFunc;
+  final VoidCallback? googleFunc;
 
   @override
   Widget build(BuildContext context) {

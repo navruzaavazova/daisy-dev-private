@@ -1,4 +1,4 @@
-# melos_managed_dependency_overrides: auth,navigation,main
+# melos_managed_dependency_overrides: auth,navigation,main,network,tokens
 dependency_overrides:
   auth:
     path: ../auth
@@ -6,3 +6,7 @@ dependency_overrides:
     path: ../main
   navigation:
     path: modules/navigation
+  network:
+    path: modules/network
+  tokens:
+    path: modules/tokens

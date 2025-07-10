@@ -31,6 +31,11 @@ class AppRouter extends RootStackRouter {
       page: HomeScreenRoute.page,
       path: RoutesPath.home,
     ),
+     AutoRoute(
+      page: ForgotPasswordScreenRoute.page,
+      path: RoutesPath.forgotPassword,
+    ),
+
 
   ];
 }

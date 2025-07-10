@@ -21,7 +21,7 @@ class AuthTitleText extends StatelessWidget {
           style: textStyle.body.sbBody16,
         ),
         SizedBox(
-          height: context.responsive(2),
+          height: 2.h,
         ),
         Text(
           subtitle,

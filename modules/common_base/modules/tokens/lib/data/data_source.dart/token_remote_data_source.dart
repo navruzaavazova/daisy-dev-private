@@ -16,7 +16,7 @@ class TokenRemoteDataSourceImpl implements TokenRemoteDataSource {
   @override
   Future<UserTokensDto> getNewTokens(String refreshToken) async {
     final response = await _dioClient.post(
-      ModuleUrls.refreshToken,
+      Endpoints.refreshToken,
       data: {
         'refresh': refreshToken,
       },

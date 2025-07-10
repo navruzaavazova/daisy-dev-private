@@ -1,7 +1,6 @@
 import 'package:auth/auth.dart';
 import 'package:common_base/common_base.dart';
 import 'package:flutter/material.dart';
-import 'package:flutter_screenutil/flutter_screenutil.dart';
 
 class SignUpTextForm extends StatelessWidget {
   const SignUpTextForm({

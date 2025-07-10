@@ -38,56 +38,76 @@ class _SignUpScreenState extends State<SignUpScreen> {
       backgroundColor: color.bgColors.bgWarmBlack,
       body: Padding(
         padding: EdgeInsets.symmetric(
-          horizontal: context.responsive(24),
+          horizontal: 24.w,
         ),
         child: SafeArea(
-          child: Column(
-            mainAxisAlignment: MainAxisAlignment.center,
-            crossAxisAlignment: CrossAxisAlignment.center,
-            children: [
-              AuthTitleText(
-                title: locale.createAccount,
-                subtitle: locale.signUpToGetStart,
-              ),
-              SignUpTextForm(
-                nameController: nameController,
-                emailController: emailController,
-                passwordController: passwordController,
-                confirmPasswordController: confirmPasswordController,
-              ),
-              Padding(
-                padding: EdgeInsets.only(
-                  top: context.responsive(
-                    36,
+          child: BlocBuilder<SignUpBloc, SignUpState>(builder: (_, state) {
+            final isLoading = state.signUpStatus.isLoading;
+            return Column(
+              mainAxisAlignment: MainAxisAlignment.center,
+              crossAxisAlignment: CrossAxisAlignment.center,
+              children: [
+                AuthTitleText(
+                  title: locale.createAccount,
+                  subtitle: locale.signUpToGetStart,
+                ),
+                SignUpTextForm(
+                  nameController: nameController,
+                  emailController: emailController,
+                  passwordController: passwordController,
+                  confirmPasswordController: confirmPasswordController,
+                ),
+
+                Padding(
+                  padding: EdgeInsets.only(top: 36.h),
+                  child: CustomButton(
+                    onPressed: isLoading
+                        ? null
+                        : () => context.read<SignUpBloc>().add(
+                              SetSignUpEvent(
+                                firstName: nameController.text,
+                                email: emailController.text,
+                                password: passwordController.text,
+                                confirmPassword: confirmPasswordController.text,
+                              ),
+                            ),
+                    borderRadius: 28.r,
+                    buttonColor: color.button.bgPrimary,
+                    height: 40.h,
+                    width: double.infinity,
+                    child: isLoading
+                        ? SizedBox(
+                            height: 20.h,
+                            width: 20.h,
+                            child: CircularProgressIndicator(
+                              strokeWidth: 2,
+                              valueColor: AlwaysStoppedAnimation<Color>(
+                                color.button.bgSecondary,
+                              ),
+                            ),
+                          )
+                        : Text(
+                            locale.signUp,
+                            style: textStyle.body.mBody14.copyWith(
+                              color: color.textColors.textWarmBlack,
+                            ),
+                          ),
                   ),
                 ),
-                child: CustomButton(
-                  onPressed: () {},
-                  borderRadius: context.responsive(28),
-                  buttonColor: color.button.bgPrimary,
-                  height: context.responsive(40),
-                  width: double.infinity,
-                  child: Text(
-                    locale.signUp,
-                    style: textStyle.body.mBody14.copyWith(
-                      color: color.textColors.textWarmBlack,
-                    ),
-                  ),
+                PlatformsForm(
+                  appleFunc: () {},
+                  googleFunc: () {},
                 ),
-              ),
-              PlatformsForm(
-                appleFunc: () {},
-                googleFunc: () {},
-              ),
-              UnderlineText(
-                underlined: locale.logIn,
-                plain: locale.alreadyMember,
-                textStyle: textStyle.body.rBody14,
-                underlineOnLeft: false,
-                onTap: () => widget.router.navigateToSignIn(context),
-              ),
-            ],
-          ),
+                UnderlineText(
+                  underlined: locale.logIn,
+                  plain: locale.alreadyMember,
+                  textStyle: textStyle.body.rBody14,
+                  underlineOnLeft: false,
+                  onTap: () => widget.router.navigateToSignIn(context),
+                ),
+              ],
+            );
+          }),
         ),
       ),
     );

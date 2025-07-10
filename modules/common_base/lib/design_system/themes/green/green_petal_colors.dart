@@ -1,7 +1,6 @@
 import 'dart:ui';
 
 import 'package:common_base/design_system/design_system.dart';
-import 'package:common_base/design_system/themes/base/petal_colors.dart';
 
 class GreenPetalColors extends PetalColors {
   @override
@@ -28,7 +27,7 @@ class GreenPetalColors extends PetalColors {
     60: DaisyThemeColors.cadmiumGreen60,
 
     80: DaisyThemeColors.pantone80,
-    
+
     100: DaisyThemeColors.darkPastelGreen100,
 
   };

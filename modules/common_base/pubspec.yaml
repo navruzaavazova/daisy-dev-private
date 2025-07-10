@@ -19,20 +19,27 @@ dependencies:
   url_launcher: 6.3.1
   intl: 0.19.0
   mask_text_input_formatter: 2.9.0
-  talker: 4.8.0
+  talker: 4.9.2
   device_info_plus: 11.4.0
   json_annotation: 4.9.0
   flutter_screenutil: 5.9.3
-
+  dio: 5.8.0+1
+  talker_dio_logger: 4.9.2
+  network:
+    path: modules/network/
+  tokens:
+    path: modules/tokens/
   navigation:
     path: modules/navigation
+  connectivity_plus: 6.1.4
+
 
 dev_dependencies:
   flutter_test:
     sdk: flutter
-  build_runner: 2.4.15
+  build_runner: 2.5.4
   flutter_lints: 5.0.0
-  flutter_gen_runner: ^5.10.0
+  flutter_gen_runner: 5.10.0
 
 flutter_gen:
   assets:

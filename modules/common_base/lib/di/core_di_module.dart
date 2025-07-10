@@ -1,6 +1,12 @@
 import 'package:common_base/common_base.dart';
+import 'package:dio/dio.dart';
+import 'package:flutter/foundation.dart';
 import 'package:navigation/navigation.dart';
+import 'package:network/network.dart';
 import 'package:talker/talker.dart';
+import 'package:talker_dio_logger/talker_dio_logger.dart';
+import 'package:tokens/tokens.dart';
+import 'package:connectivity_plus/connectivity_plus.dart';
 
 class CoreDiModule extends BaseDiModule {
   @override
@@ -11,7 +17,101 @@ class CoreDiModule extends BaseDiModule {
 
     getIt.registerLazySingleton<Talker>(
       () => Talker(
-        settings: TalkerSettings(),
+        settings: TalkerSettings(
+          enabled: kDebugMode,
+        ),
+      ),
+    );
+
+    getIt.registerFactory<Dio>(
+      () {
+        final String baseUrl = switch (AppFlavor.flavor ?? Flavor.dev) {
+          Flavor.dev => Endpoints.prodBaseUrl,
+          Flavor.prod => Endpoints.prodBaseUrl,
+          Flavor.test => Endpoints.prodBaseUrl,
+        };
+
+        final client = Dio(
+          BaseOptions(
+            baseUrl: baseUrl,
+            connectTimeout: Duration(
+              minutes: 1,
+            ),
+            receiveTimeout: Duration(
+              minutes: 1,
+            ),
+          ),
+        );
+
+        client.interceptors.addAll([
+          TalkerDioLogger(
+            talker: getIt<Talker>(),
+            settings: TalkerDioLoggerSettings(
+              printRequestHeaders: true,
+              printResponseHeaders: true,
+            ),
+          ),
+        ]);
+
+        return client;
+      },
+    );
+
+    getIt.registerLazySingleton<Connectivity>(
+      () => Connectivity(),
+    );
+
+    getIt.registerLazySingleton<NetworkInfoService>(
+      () => NetworkInfoServiceImpl(
+        getIt<Connectivity>(),
+      ),
+    );
+
+    getIt.registerFactory<TokenRemoteDataSource>(
+      () => TokenRemoteDataSourceImpl(
+        dio: getIt<Dio>(),
+      ),
+    );
+
+    getIt.registerFactory<TokensStorage>(
+      () => TokensStorageImpl(
+        getIt<SecureStorage>(),
+      ),
+    );
+
+    getIt.registerFactory<SecureStorage>(
+      () => SecureStorageImpl(),
+    );
+
+    getIt.registerFactory<TokenRepository>(
+      () => TokenRepositoryImpl(
+        networkInfoService: getIt<NetworkInfoService>(),
+        tokenRemoteDataSource: getIt<TokenRemoteDataSource>(),
+        tokenStorage: getIt<TokensStorage>(),
+      ),
+    );
+
+    getIt.registerLazySingleton<AuthInterceptor>(
+      () => AuthInterceptor(
+        tokensRepository: getIt<TokenRepository>(),
+      ),
+    );
+
+    getIt.registerLazySingleton<NetworkErrorHandler>(
+      () => NetworkErrorHandlerImpl(
+        getIt<TokenRepository>(),
+        getIt<Talker>(),
+      ),
+    );
+
+    getIt.registerLazySingleton<ApiService>(
+      () => ApiServiceImpl(
+        getIt<Dio>(),
+        networkInfo: getIt<NetworkInfoService>(),
+        errorHandler: getIt<NetworkErrorHandler>(),
+        interceptors: [
+          getIt<AuthInterceptor>(),
+        ],
       ),
     );
   }

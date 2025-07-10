@@ -6,7 +6,7 @@ import 'package:navigation/navigation.dart';
 class StartRouterImpl implements StartScreenRouter {
   @override
   void navigateToSignIn(BuildContext context) => context.router.replace(
-        HomeScreenRoute(),
+        SignInScreenRoute(),
       );
 
   @override

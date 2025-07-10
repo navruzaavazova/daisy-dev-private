@@ -13,4 +13,8 @@ class SignInRouterImpl implements SignInRouter {
   void navigateToSignUp(BuildContext context) => context.router.replace(
         SignUpScreenRoute(),
       );
+
+  @override
+  void forgotPassword(BuildContext context) {
+  }
 }
