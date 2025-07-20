@@ -16,9 +16,7 @@ class SignInTextForm extends StatelessWidget {
     final color = context.themes.colors;
     final locale = context.appLocale;
     return Padding(
-      padding: EdgeInsets.symmetric(
-        vertical: 24.h
-      ),
+      padding: EdgeInsets.symmetric(vertical: 24.h),
       child: Column(
         spacing: 24.h,
         children: [
@@ -33,6 +31,9 @@ class SignInTextForm extends StatelessWidget {
             ),
             borderRadius: 28.r,
             height: 40.h,
+            bgColor: color.inputField.bgActive,
+            defaultBorderColor: color.inputField.greyBorder,
+            cursorColor: color.inputField.cursorColor,
           ),
           CustomInputField(
             hintText: locale.password,
@@ -46,6 +47,9 @@ class SignInTextForm extends StatelessWidget {
             borderRadius: 28.r,
             height: 40.h,
             obscureToggleEnabled: true,
+            bgColor: color.inputField.bgActive,
+            defaultBorderColor: color.inputField.greyBorder,
+            cursorColor: color.inputField.cursorColor,
           ),
         ],
       ),

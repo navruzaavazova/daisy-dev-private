@@ -9,25 +9,34 @@
 // coverage:ignore-file
 
 // ignore_for_file: no_leading_underscores_for_library_prefixes
-import 'package:auth/auth.dart' as _i4;
-import 'package:auto_route/auto_route.dart' as _i8;
-import 'package:flutter/material.dart' as _i9;
-import 'package:navigation/wrappers/forgot_password_screen_wrapper.dart' as _i1;
-import 'package:navigation/wrappers/home_screen_wrapper.dart' as _i2;
-import 'package:navigation/wrappers/sign_in_screen_wrapper.dart' as _i3;
-import 'package:navigation/wrappers/sign_up_screen_wrapper.dart' as _i5;
-import 'package:navigation/wrappers/splash_screen_wrapper.dart' as _i6;
-import 'package:navigation/wrappers/start_screen_wrapper.dart' as _i7;
+import 'package:auth/auth.dart' as _i5;
+import 'package:auto_route/auto_route.dart' as _i10;
+import 'package:flutter/material.dart' as _i11;
+import 'package:navigation/wrappers/auth_wrappers/forgot_password_screen_wrapper.dart'
+    as _i1;
+import 'package:navigation/wrappers/auth_wrappers/home_screen_wrapper.dart'
+    as _i2;
+import 'package:navigation/wrappers/auth_wrappers/reset_password_screen_wrapper.dart'
+    as _i3;
+import 'package:navigation/wrappers/auth_wrappers/sign_in_screen_wrapper.dart'
+    as _i4;
+import 'package:navigation/wrappers/auth_wrappers/sign_up_screen_wrapper.dart'
+    as _i6;
+import 'package:navigation/wrappers/auth_wrappers/start_screen_wrapper.dart'
+    as _i8;
+import 'package:navigation/wrappers/auth_wrappers/verify_otp_screen_wrapper.dart'
+    as _i9;
+import 'package:navigation/wrappers/splash_screen_wrapper.dart' as _i7;
 
 /// generated route for
 /// [_i1.ForgotPasswordScreenWrapper]
-class ForgotPasswordScreenRoute extends _i8.PageRouteInfo<void> {
-  const ForgotPasswordScreenRoute({List<_i8.PageRouteInfo>? children})
+class ForgotPasswordScreenRoute extends _i10.PageRouteInfo<void> {
+  const ForgotPasswordScreenRoute({List<_i10.PageRouteInfo>? children})
       : super(ForgotPasswordScreenRoute.name, initialChildren: children);
 
   static const String name = 'ForgotPasswordScreenRoute';
 
-  static _i8.PageInfo page = _i8.PageInfo(
+  static _i10.PageInfo page = _i10.PageInfo(
     name,
     builder: (data) {
       return const _i1.ForgotPasswordScreenWrapper();
@@ -37,13 +46,13 @@ class ForgotPasswordScreenRoute extends _i8.PageRouteInfo<void> {
 
 /// generated route for
 /// [_i2.HomeScreenWrapper]
-class HomeScreenRoute extends _i8.PageRouteInfo<void> {
-  const HomeScreenRoute({List<_i8.PageRouteInfo>? children})
+class HomeScreenRoute extends _i10.PageRouteInfo<void> {
+  const HomeScreenRoute({List<_i10.PageRouteInfo>? children})
       : super(HomeScreenRoute.name, initialChildren: children);
 
   static const String name = 'HomeScreenRoute';
 
-  static _i8.PageInfo page = _i8.PageInfo(
+  static _i10.PageInfo page = _i10.PageInfo(
     name,
     builder: (data) {
       return const _i2.HomeScreenWrapper();
@@ -52,12 +61,28 @@ class HomeScreenRoute extends _i8.PageRouteInfo<void> {
 }
 
 /// generated route for
-/// [_i3.SignInScreenWrapper]
-class SignInScreenRoute extends _i8.PageRouteInfo<SignInScreenRouteArgs> {
+/// [_i3.ResetPasswordScreenWrapper]
+class ResetPasswordScreenRoute extends _i10.PageRouteInfo<void> {
+  const ResetPasswordScreenRoute({List<_i10.PageRouteInfo>? children})
+      : super(ResetPasswordScreenRoute.name, initialChildren: children);
+
+  static const String name = 'ResetPasswordScreenRoute';
+
+  static _i10.PageInfo page = _i10.PageInfo(
+    name,
+    builder: (data) {
+      return const _i3.ResetPasswordScreenWrapper();
+    },
+  );
+}
+
+/// generated route for
+/// [_i4.SignInScreenWrapper]
+class SignInScreenRoute extends _i10.PageRouteInfo<SignInScreenRouteArgs> {
   SignInScreenRoute({
-    _i9.Key? key,
-    _i4.SignInDiModule module = const _i4.SignInDiModule(),
-    List<_i8.PageRouteInfo>? children,
+    _i11.Key? key,
+    _i5.SignInDiModule module = const _i5.SignInDiModule(),
+    List<_i10.PageRouteInfo>? children,
   }) : super(
           SignInScreenRoute.name,
           args: SignInScreenRouteArgs(key: key, module: module),
@@ -66,13 +91,13 @@ class SignInScreenRoute extends _i8.PageRouteInfo<SignInScreenRouteArgs> {
 
   static const String name = 'SignInScreenRoute';
 
-  static _i8.PageInfo page = _i8.PageInfo(
+  static _i10.PageInfo page = _i10.PageInfo(
     name,
     builder: (data) {
       final args = data.argsAs<SignInScreenRouteArgs>(
         orElse: () => const SignInScreenRouteArgs(),
       );
-      return _i3.SignInScreenWrapper(key: args.key, module: args.module);
+      return _i4.SignInScreenWrapper(key: args.key, module: args.module);
     },
   );
 }
@@ -80,12 +105,12 @@ class SignInScreenRoute extends _i8.PageRouteInfo<SignInScreenRouteArgs> {
 class SignInScreenRouteArgs {
   const SignInScreenRouteArgs({
     this.key,
-    this.module = const _i4.SignInDiModule(),
+    this.module = const _i5.SignInDiModule(),
   });
 
-  final _i9.Key? key;
+  final _i11.Key? key;
 
-  final _i4.SignInDiModule module;
+  final _i5.SignInDiModule module;
 
   @override
   String toString() {
@@ -104,12 +129,12 @@ class SignInScreenRouteArgs {
 }
 
 /// generated route for
-/// [_i5.SignUpScreenWrapper]
-class SignUpScreenRoute extends _i8.PageRouteInfo<SignUpScreenRouteArgs> {
+/// [_i6.SignUpScreenWrapper]
+class SignUpScreenRoute extends _i10.PageRouteInfo<SignUpScreenRouteArgs> {
   SignUpScreenRoute({
-    _i9.Key? key,
-    _i4.SignUpDiModule module = const _i4.SignUpDiModule(),
-    List<_i8.PageRouteInfo>? children,
+    _i11.Key? key,
+    _i5.SignUpDiModule module = const _i5.SignUpDiModule(),
+    List<_i10.PageRouteInfo>? children,
   }) : super(
           SignUpScreenRoute.name,
           args: SignUpScreenRouteArgs(key: key, module: module),
@@ -118,13 +143,13 @@ class SignUpScreenRoute extends _i8.PageRouteInfo<SignUpScreenRouteArgs> {
 
   static const String name = 'SignUpScreenRoute';
 
-  static _i8.PageInfo page = _i8.PageInfo(
+  static _i10.PageInfo page = _i10.PageInfo(
     name,
     builder: (data) {
       final args = data.argsAs<SignUpScreenRouteArgs>(
         orElse: () => const SignUpScreenRouteArgs(),
       );
-      return _i5.SignUpScreenWrapper(key: args.key, module: args.module);
+      return _i6.SignUpScreenWrapper(key: args.key, module: args.module);
     },
   );
 }
@@ -132,12 +157,12 @@ class SignUpScreenRoute extends _i8.PageRouteInfo<SignUpScreenRouteArgs> {
 class SignUpScreenRouteArgs {
   const SignUpScreenRouteArgs({
     this.key,
-    this.module = const _i4.SignUpDiModule(),
+    this.module = const _i5.SignUpDiModule(),
   });
 
-  final _i9.Key? key;
+  final _i11.Key? key;
 
-  final _i4.SignUpDiModule module;
+  final _i5.SignUpDiModule module;
 
   @override
   String toString() {
@@ -156,33 +181,81 @@ class SignUpScreenRouteArgs {
 }
 
 /// generated route for
-/// [_i6.SplashScreenWrapper]
-class SplashScreenRoute extends _i8.PageRouteInfo<void> {
-  const SplashScreenRoute({List<_i8.PageRouteInfo>? children})
+/// [_i7.SplashScreenWrapper]
+class SplashScreenRoute extends _i10.PageRouteInfo<void> {
+  const SplashScreenRoute({List<_i10.PageRouteInfo>? children})
       : super(SplashScreenRoute.name, initialChildren: children);
 
   static const String name = 'SplashScreenRoute';
 
-  static _i8.PageInfo page = _i8.PageInfo(
+  static _i10.PageInfo page = _i10.PageInfo(
     name,
     builder: (data) {
-      return const _i6.SplashScreenWrapper();
+      return const _i7.SplashScreenWrapper();
     },
   );
 }
 
 /// generated route for
-/// [_i7.StartScreenWrapper]
-class StartScreenRoute extends _i8.PageRouteInfo<void> {
-  const StartScreenRoute({List<_i8.PageRouteInfo>? children})
+/// [_i8.StartScreenWrapper]
+class StartScreenRoute extends _i10.PageRouteInfo<void> {
+  const StartScreenRoute({List<_i10.PageRouteInfo>? children})
       : super(StartScreenRoute.name, initialChildren: children);
 
   static const String name = 'StartScreenRoute';
 
-  static _i8.PageInfo page = _i8.PageInfo(
+  static _i10.PageInfo page = _i10.PageInfo(
     name,
     builder: (data) {
-      return const _i7.StartScreenWrapper();
+      return const _i8.StartScreenWrapper();
     },
   );
+}
+
+/// generated route for
+/// [_i9.VerifyOtpScreenWrapper]
+class VerifyOtpScreenRoute
+    extends _i10.PageRouteInfo<VerifyOtpScreenRouteArgs> {
+  VerifyOtpScreenRoute({
+    required String email,
+    _i11.Key? key,
+    List<_i10.PageRouteInfo>? children,
+  }) : super(
+          VerifyOtpScreenRoute.name,
+          args: VerifyOtpScreenRouteArgs(email: email, key: key),
+          initialChildren: children,
+        );
+
+  static const String name = 'VerifyOtpScreenRoute';
+
+  static _i10.PageInfo page = _i10.PageInfo(
+    name,
+    builder: (data) {
+      final args = data.argsAs<VerifyOtpScreenRouteArgs>();
+      return _i9.VerifyOtpScreenWrapper(email: args.email, key: args.key);
+    },
+  );
+}
+
+class VerifyOtpScreenRouteArgs {
+  const VerifyOtpScreenRouteArgs({required this.email, this.key});
+
+  final String email;
+
+  final _i11.Key? key;
+
+  @override
+  String toString() {
+    return 'VerifyOtpScreenRouteArgs{email: $email, key: $key}';
+  }
+
+  @override
+  bool operator ==(Object other) {
+    if (identical(this, other)) return true;
+    if (other is! VerifyOtpScreenRouteArgs) return false;
+    return email == other.email && key == other.key;
+  }
+
+  @override
+  int get hashCode => email.hashCode ^ key.hashCode;
 }

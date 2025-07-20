@@ -1,23 +1,24 @@
 import 'package:common_base/common_base.dart';
 import 'package:flutter/material.dart';
 
-class CustomInputField extends StatefulWidget {
+class CustomInputField extends StatelessWidget {
   const CustomInputField({
-    super.key,
     required this.hintText,
-    this.controller,
-    this.borderRadius = 28,
-    this.bgColor = DaisyThemeColors.white,
+    required this.bgColor,
     required this.hintTextStyle,
     required this.textStyle,
-    this.defaultBorderColor = DaisyThemeColors.greyScale300,
+    required this.defaultBorderColor,
+    required this.cursorColor,
+    this.controller,
+    this.borderRadius = 28,
     this.verticalPadding = 10,
     this.horizontalPadding = 16,
     this.height = 40,
     this.width = double.infinity,
     this.obscureToggleEnabled = false,
     this.validationState = ValidationState.normal,
-    this.cursorColor = DaisyThemeColors.warmBlack20,
+    this.validator,
+    super.key,
   });
 
   final String hintText;
@@ -34,20 +35,16 @@ class CustomInputField extends StatefulWidget {
   final bool obscureToggleEnabled;
   final ValidationState validationState;
   final Color cursorColor;
+  final String? Function(String?)? validator;
 
-  @override
-  State<CustomInputField> createState() => _CustomInputFieldState();
-}
-
-class _CustomInputFieldState extends State<CustomInputField> {
   Color _getBorderColor(BuildContext context) {
-    switch (widget.validationState) {
+    switch (validationState) {
       case ValidationState.valid:
         return context.themes.colors.inputField.greenBorder;
       case ValidationState.invalid:
         return context.themes.colors.inputField.inputError;
       case ValidationState.normal:
-        return widget.defaultBorderColor;
+        return defaultBorderColor;
     }
   }
 
@@ -56,30 +53,38 @@ class _CustomInputFieldState extends State<CustomInputField> {
     final borderColor = _getBorderColor(context);
 
     return SizedBox(
-      height: widget.height,
-      width: widget.width,
-      child: TextField(
-        controller: widget.controller,
-        obscureText: widget.obscureToggleEnabled,
-        style: widget.textStyle,
+      height: height,
+      width: width,
+      child: TextFormField(
+        controller: controller,
+        obscureText: obscureToggleEnabled,
+        style: textStyle,
         cursorWidth: 1,
-        cursorColor: widget.cursorColor,
+        cursorColor: cursorColor,
+        validator: validator,
         decoration: InputDecoration(
           contentPadding: EdgeInsets.symmetric(
-            horizontal: widget.horizontalPadding,
-            vertical: widget.verticalPadding,
+            horizontal: horizontalPadding,
+            vertical: verticalPadding,
           ),
-          hintText: widget.hintText,
-          hintStyle: widget.hintTextStyle,
+          hintText: hintText,
+          hintStyle: hintTextStyle,
           filled: true,
-          fillColor: widget.bgColor,
+          fillColor: bgColor,
           enabledBorder: OutlineInputBorder(
-            borderRadius: BorderRadius.circular(widget.borderRadius),
+            borderRadius: BorderRadius.circular(
+              borderRadius,
+            ),
             borderSide: BorderSide(color: borderColor),
           ),
           focusedBorder: OutlineInputBorder(
-            borderRadius: BorderRadius.circular(widget.borderRadius),
-            borderSide: BorderSide(color: borderColor, width: 1),
+            borderRadius: BorderRadius.circular(
+              borderRadius,
+            ),
+            borderSide: BorderSide(
+              color: borderColor,
+              width: 1,
+            ),
           ),
         ),
       ),

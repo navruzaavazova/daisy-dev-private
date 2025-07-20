@@ -201,6 +201,84 @@ abstract class L10n {
   /// In en, this message translates to:
   /// **'Sign up to get started!'**
   String get signUpToGetStart;
+
+  /// No description provided for @isThisCorrectEmail.
+  ///
+  /// In en, this message translates to:
+  /// **'Is this the correct email?'**
+  String get isThisCorrectEmail;
+
+  /// No description provided for @edit.
+  ///
+  /// In en, this message translates to:
+  /// **'Edit'**
+  String get edit;
+
+  /// No description provided for @yes.
+  ///
+  /// In en, this message translates to:
+  /// **'Yes'**
+  String get yes;
+
+  /// No description provided for @verifyYourEmail.
+  ///
+  /// In en, this message translates to:
+  /// **'Verify Your Email'**
+  String get verifyYourEmail;
+
+  /// No description provided for @enterCodeInIndox.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter the code we sent to your inbox'**
+  String get enterCodeInIndox;
+
+  /// No description provided for @checkYourEmail.
+  ///
+  /// In en, this message translates to:
+  /// **'Check Your Email'**
+  String get checkYourEmail;
+
+  /// No description provided for @weHaveSentLink.
+  ///
+  /// In en, this message translates to:
+  /// **'We have sent you a link to verify your email address'**
+  String get weHaveSentLink;
+
+  /// No description provided for @tReturn.
+  ///
+  /// In en, this message translates to:
+  /// **'Return'**
+  String get tReturn;
+
+  /// No description provided for @verify.
+  ///
+  /// In en, this message translates to:
+  /// **'Verify'**
+  String get verify;
+
+  /// No description provided for @tContinue.
+  ///
+  /// In en, this message translates to:
+  /// **'Continue'**
+  String get tContinue;
+
+  /// No description provided for @weHaveSendCode.
+  ///
+  /// In en, this message translates to:
+  /// **'We have sent a code to'**
+  String get weHaveSendCode;
+
+  /// No description provided for @letGetYouBack.
+  ///
+  /// In en, this message translates to:
+  /// **'Let’s Get You Back In'**
+  String get letGetYouBack;
+
+  /// No description provided for @enterQuickCode.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter your email — we’ll send a quick code'**
+  String get enterQuickCode;
 }
 
 class _L10nDelegate extends LocalizationsDelegate<L10n> {

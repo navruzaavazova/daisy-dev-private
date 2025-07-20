@@ -9,6 +9,7 @@ final greenThemeExtension = DaisyThemeExtension(
     switcherColors: GreenSwitcherColors(),
     colorTransparent: GreenColorTransparent(),
     petalColors: GreenPetalColors(),
+    dialogColors: GreenDialogColors()
 
   ),
   textStyles: const AppThemeTextStyles(

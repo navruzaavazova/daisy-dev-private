@@ -5,4 +5,6 @@ abstract class RoutesPath {
   static const String start = '/start';
   static const String home = '/home';
   static const String forgotPassword = '/forgotPassword';
+  static const String verifyOtp = '/verifyOtp';
+  static const String resetPassword = '/resetPassword';
 }

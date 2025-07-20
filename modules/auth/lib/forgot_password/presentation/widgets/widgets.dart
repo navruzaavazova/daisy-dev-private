@@ -1,1 +1,1 @@
-export 'otp_bottom_sheet.dart';
+export 'confirm_email_dialog.dart';

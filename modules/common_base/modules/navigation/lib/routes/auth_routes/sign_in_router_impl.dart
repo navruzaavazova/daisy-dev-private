@@ -15,6 +15,7 @@ class SignInRouterImpl implements SignInRouter {
       );
 
   @override
-  void forgotPassword(BuildContext context) {
-  }
+  void forgotPassword(BuildContext context) => context.router.push(
+        ForgotPasswordScreenRoute(),
+      );
 }

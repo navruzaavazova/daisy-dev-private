@@ -15,7 +15,7 @@ class SignUpDiModule extends BaseDiModule {
         apiService: getIt<ApiService>(),
       ),
     );
-    getIt.registerFactory<SignUpRepositoryImpl>(
+    getIt.registerFactory<SignUpRepository>(
       () => SignUpRepositoryImpl(
         remoteDataSource: getIt<SignUpRemoteDataSource>(),
         localDataSource: getIt<SignUpLocalDataSource>(),

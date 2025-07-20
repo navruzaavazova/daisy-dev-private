@@ -1,4 +1,4 @@
-# melos_managed_dependency_overrides: common_base,navigation,main,network,tokens
+# melos_managed_dependency_overrides: common_base,main,navigation,network,tokens
 dependency_overrides:
   common_base:
     path: ../common_base

@@ -8,7 +8,7 @@
   "signUp": "Sign up",
   "dontHaveAccount": "Don’t have account?",
   "letsGetStarted": "Let’s\nget started",
-  "everythingStart":"Everything start from here",
+  "everythingStart": "Everything start from here",
   "continueGoogle": "Continue with Google",
   "continueApple": "Continue with Apple",
   "logIn": "Log in",
@@ -17,5 +17,18 @@
   "password": "Password",
   "confirmPassword": "Confirm password",
   "name": "Name",
-  "signUpToGetStart": "Sign up to get started!"
+  "signUpToGetStart": "Sign up to get started!",
+  "isThisCorrectEmail": "Is this the correct email?",
+  "edit": "Edit",
+  "yes": "Yes",
+  "verifyYourEmail": "Verify Your Email",
+  "enterCodeInIndox": "Enter the code we sent to your inbox",
+  "checkYourEmail": "Check Your Email",
+  "weHaveSentLink" : "We have sent you a link to verify your email address",
+  "tReturn": "Return",
+  "verify": "Verify",
+  "tContinue": "Continue",
+  "weHaveSendCode": "We have sent a code to",
+  "letGetYouBack": "Let’s Get You Back In",
+  "enterQuickCode": "Enter your email — we’ll send a quick code"
 }

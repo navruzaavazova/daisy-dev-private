@@ -27,15 +27,21 @@ class AppRouter extends RootStackRouter {
       page: StartScreenRoute.page,
       path: RoutesPath.start,
     ),
-     AutoRoute(
+    AutoRoute(
       page: HomeScreenRoute.page,
       path: RoutesPath.home,
     ),
-     AutoRoute(
+    AutoRoute(
       page: ForgotPasswordScreenRoute.page,
       path: RoutesPath.forgotPassword,
     ),
-
-
+    AutoRoute(
+      page: VerifyOtpScreenRoute.page,
+      path: RoutesPath.verifyOtp,
+    ),
+    AutoRoute(
+      page: ResetPasswordScreenRoute.page,
+      path: RoutesPath.resetPassword,
+    ),
   ];
 }

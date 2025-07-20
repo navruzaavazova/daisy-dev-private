@@ -3,17 +3,18 @@ import 'package:flutter/material.dart';
 
 class CustomButton extends StatelessWidget {
   const CustomButton({
-    super.key,
     required this.onPressed,
-    this.state = ButtonState.enabled,
     required this.borderRadius,
     required this.buttonColor,
-    this.borderColor,
-    this.disabledColor,
-    this.overlayColor,
     required this.height,
     required this.width,
     required this.child,
+    this.borderColor,
+    this.disabledColor,
+    this.overlayColor,
+    this.isLoading = false,
+    this.state = ButtonState.enabled,
+    super.key,
   });
   final VoidCallback? onPressed;
   final ButtonState state;
@@ -25,22 +26,38 @@ class CustomButton extends StatelessWidget {
   final double height;
   final double width;
   final Widget child;
+  final bool isLoading;
 
   @override
   Widget build(BuildContext context) {
+    final theme = context.themes;
     return SizedBox(
       height: height,
       width: width,
       child: ElevatedButton(
-        onPressed: state == ButtonState.disabled ? null : onPressed,
+        onPressed:
+            state == ButtonState.disabled || isLoading ? null : onPressed,
         style: ElevatedButton.styleFrom(
           backgroundColor: buttonColor,
           shape: RoundedRectangleBorder(
             borderRadius: BorderRadius.circular(borderRadius),
             side: BorderSide(color: borderColor ?? buttonColor),
           ),
-        ).copyWith(overlayColor: MaterialStateProperty.all(overlayColor)),
-        child: child,
+        ).copyWith(
+          overlayColor: WidgetStateProperty.all(overlayColor),
+        ),
+        child: isLoading
+            ? SizedBox(
+                height: 20.h,
+                width: 20.h,
+                child: CircularProgressIndicator(
+                  strokeWidth: 2,
+                  valueColor: AlwaysStoppedAnimation<Color>(
+                    theme.colors.button.bgSecondary,
+                  ),
+                ),
+              )
+            : child,
       ),
     );
   }

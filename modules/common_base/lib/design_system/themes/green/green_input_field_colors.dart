@@ -10,7 +10,7 @@ class GreenInputFieldColors extends InputFieldColors {
       DaisyThemeColors.darkPastelGreen100.withValues(alpha: 0.07);
 
   @override
-  Color get greyBorder => DaisyThemeColors.greyScale600;
+  Color get greyBorder => DaisyThemeColors.greyScale300;
 
   @override
   Color get inputError => DaisyThemeColors.fireOral;
@@ -20,4 +20,7 @@ class GreenInputFieldColors extends InputFieldColors {
 
   @override
   Color get hintTextColor => DaisyThemeColors.oldSilver;
+
+  @override
+  Color get cursorColor => DaisyThemeColors.warmBlack20;
 }
