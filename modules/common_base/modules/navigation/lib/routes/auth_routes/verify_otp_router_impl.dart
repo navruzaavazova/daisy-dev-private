@@ -5,12 +5,20 @@ import 'package:navigation/navigation.dart';
 
 class VerifyOtpRouterImpl implements VerifyOtpRouter {
   @override
-  void navigateToResetPassword(BuildContext context) => context.router.replace(
-        ResetPasswordScreenRoute(),
+  void navigateToResetPassword({
+    required BuildContext context,
+    required String email,
+    required String otp,
+  }) =>
+      context.router.replace(
+        ResetPasswordScreenRoute(
+          email: email,
+          otp: otp,
+        ),
       );
   @override
-  void navigateToSignIn(BuildContext context) => context.router.replace(
-        SignInScreenRoute(),
+  void navigateToSignUp(BuildContext context) => context.router.replace(
+        SignUpScreenRoute(),
       );
 
   @override

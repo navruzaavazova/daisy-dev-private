@@ -1,7 +1,6 @@
 class Endpoints {
   const Endpoints._();
 
-
   //Base Url
   static const prodBaseUrl = 'https://backend.aidaisy.ai';
 
@@ -23,6 +22,8 @@ class Endpoints {
       '/api/v1/accounts/password/reset/request/';
   static const requestResetPasswordOtpResend =
       '/api/v1/accounts/password/reset/resend-otp/';
-  static const verifyResetPasswordOtp = '/api/v1/accounts/password/reset/verify-otp/';
-  static const resetPassword = '/api/v1/accounts/password/reset/verify-otp/';
+  static const verifyResetPasswordOtp =
+      '/api/v1/accounts/password/reset/verify-otp/';
+  static const resetPasswordConfirm =
+      '/api/v1/accounts/password/reset/confirm/';
 }

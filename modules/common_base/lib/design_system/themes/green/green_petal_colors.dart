@@ -20,15 +20,10 @@ class GreenPetalColors extends PetalColors {
 
   @override
   Map<int, Color> get gradeColors => {
-    20: DaisyThemeColors.warmBlack20,
-
-    40: DaisyThemeColors.castletonGreen40,
-
-    60: DaisyThemeColors.cadmiumGreen60,
-
-    80: DaisyThemeColors.pantone80,
-
-    100: DaisyThemeColors.darkPastelGreen100,
-
-  };
+        20: DaisyThemeColors.warmBlack20,
+        40: DaisyThemeColors.castletonGreen40,
+        60: DaisyThemeColors.cadmiumGreen60,
+        80: DaisyThemeColors.pantone80,
+        100: DaisyThemeColors.darkPastelGreen100,
+      };
 }

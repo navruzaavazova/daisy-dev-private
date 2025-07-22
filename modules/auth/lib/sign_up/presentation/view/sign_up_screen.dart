@@ -41,8 +41,20 @@ class _SignUpScreenState extends State<SignUpScreen> {
           horizontal: 24.w,
         ),
         child: SafeArea(
-          child: BlocBuilder<SignUpBloc, SignUpState>(builder: (_, state) {
+          child:
+              BlocConsumer<SignUpBloc, SignUpState>(listener: (context, state) {
+            if (state.signUpStatus.isSuccess) {
+              widget.router.navigateToEmailSent(context);
+            } else if (state.signUpStatus.isError) {
+              final message = state.error?.message ?? 'Unknown error';
+              showAboutDialog(
+                context: context,
+                children: [Text(message)],
+              );
+            }
+          }, builder: (_, state) {
             final isLoading = state.signUpStatus.isLoading;
+
             return Column(
               mainAxisAlignment: MainAxisAlignment.center,
               crossAxisAlignment: CrossAxisAlignment.center,
@@ -57,46 +69,34 @@ class _SignUpScreenState extends State<SignUpScreen> {
                   passwordController: passwordController,
                   confirmPasswordController: confirmPasswordController,
                 ),
-
                 Padding(
                   padding: EdgeInsets.only(top: 36.h),
                   child: CustomButton(
-                    onPressed: isLoading
-                        ? null
-                        : () => context.read<SignUpBloc>().add(
-                              SetSignUpEvent(
-                                firstName: nameController.text,
-                                email: emailController.text,
-                                password: passwordController.text,
-                                confirmPassword: confirmPasswordController.text,
-                              ),
-                            ),
+                    onPressed: () => context.read<SignUpBloc>().add(
+                          SetSignUpEvent(
+                            firstName: nameController.text,
+                            email: emailController.text,
+                            password: passwordController.text,
+                            confirmPassword: confirmPasswordController.text,
+                          ),
+                        ),
                     borderRadius: 28.r,
                     buttonColor: color.button.bgPrimary,
                     height: 40.h,
                     width: double.infinity,
-                    child: isLoading
-                        ? SizedBox(
-                            height: 20.h,
-                            width: 20.h,
-                            child: CircularProgressIndicator(
-                              strokeWidth: 2,
-                              valueColor: AlwaysStoppedAnimation<Color>(
-                                color.button.bgSecondary,
-                              ),
-                            ),
-                          )
-                        : Text(
-                            locale.signUp,
-                            style: textStyle.body.mBody14.copyWith(
-                              color: color.textColors.textWarmBlack,
-                            ),
-                          ),
+                    isLoading: isLoading,
+                    child: Text(
+                      locale.signUp,
+                      style: textStyle.body.mBody14.copyWith(
+                        color: color.textColors.textWarmBlack,
+                      ),
+                    ),
                   ),
                 ),
                 PlatformsForm(
-                  appleFunc: () {},
-                  googleFunc: () {},
+                  navigate: () {
+                    widget.router.navigateToMainScreen(context);
+                  },
                 ),
                 UnderlineText(
                   underlined: locale.logIn,

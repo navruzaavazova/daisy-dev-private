@@ -11,21 +11,18 @@ class SignInDiModule extends BaseDiModule {
         tokensStorage: getIt<TokensStorage>(),
       ),
     );
+
     getIt.registerFactory<SignInRemoteDataSource>(
       () => SignInRemoteDataSource(
         apiService: getIt<ApiService>(),
       ),
     );
+
     getIt.registerFactory<SignInRepository>(
       () => SignInRepositoryImpl(
         remoteDataSource: getIt<SignInRemoteDataSource>(),
         localDataSource: getIt<SignInLocalDataSource>(),
-        googleAuthService: getIt<GoogleAuthService>(),
       ),
-    );
-
-    getIt.registerFactory<GoogleAuthService>(
-      () => GoogleAuthService(),
     );
 
     getIt.registerFactory<SignInUseCase>(
@@ -34,25 +31,11 @@ class SignInDiModule extends BaseDiModule {
       ),
     );
 
-    getIt.registerFactory<GetGoogleTokenIdUseCase>(
-      () => GetGoogleTokenIdUseCase(
-        repository: getIt<SignInRepository>(),
-      ),
-    );
-    getIt.registerFactory<GoogleAuthUseCase>(
-      () => GoogleAuthUseCase(
-        repository: getIt<SignInRepository>(),
-      ),
-    );
 
     getIt.registerFactory<SignInBloc>(
       () => SignInBloc(
         signInUseCase: getIt<SignInUseCase>(),
-        getGoogleTokenIdUseCase: getIt<GetGoogleTokenIdUseCase>(),
-        googleAuthUseCase: getIt<GoogleAuthUseCase>(),
       ),
     );
-
-
   }
 }

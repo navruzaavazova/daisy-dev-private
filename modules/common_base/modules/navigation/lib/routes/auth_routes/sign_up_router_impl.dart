@@ -11,4 +11,9 @@ class SignUpRouterImpl implements SignUpRouter {
   void navigateToSignIn(BuildContext context) => context.router.replace(
         SignInScreenRoute(),
       );
+
+  @override
+  void navigateToEmailSent(BuildContext context) => context.router.replace(
+        EmailSentScreenRoute(),
+      );
 }

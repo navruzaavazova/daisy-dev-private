@@ -65,21 +65,6 @@ class L10nEn extends L10n {
   String get signUpToGetStart => 'Sign up to get started!';
 
   @override
-  String get isThisCorrectEmail => 'Is this the correct email?';
-
-  @override
-  String get edit => 'Edit';
-
-  @override
-  String get yes => 'Yes';
-
-  @override
-  String get verifyYourEmail => 'Verify Your Email';
-
-  @override
-  String get enterCodeInIndox => 'Enter the code we sent to your inbox';
-
-  @override
   String get checkYourEmail => 'Check Your Email';
 
   @override
@@ -102,4 +87,19 @@ class L10nEn extends L10n {
 
   @override
   String get enterQuickCode => 'Enter your email — we’ll send a quick code';
+
+  @override
+  String get resetPasswordHere => 'Reset password here';
+
+  @override
+  String get nowChangePassword => 'Now you can change your password';
+
+  @override
+  String get wellDone => 'Well Done! Check your email  box';
+
+  @override
+  String get newPassword => 'New password';
+
+  @override
+  String get tConfirm => 'Confirm';
 }

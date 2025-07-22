@@ -4,7 +4,9 @@ import 'package:auth/auth.dart';
 import 'package:common_base/common_base.dart';
 
 class SignInUseCase extends UseCase<void, SignInUseCaseParams> {
-  const SignInUseCase({required SignInRepository repository}) : _repository = repository;
+  const SignInUseCase({
+    required SignInRepository repository,
+  }) : _repository = repository;
 
   final SignInRepository _repository;
   @override

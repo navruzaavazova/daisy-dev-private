@@ -16,7 +16,7 @@ class SignUpRepositoryImpl implements SignUpRepository {
         firstName: params.firstName,
         email: params.email,
         password: params.password,
-        confirmPassword: params.confirmPassword
+        confirmPassword: params.confirmPassword,
       ),
     );
     await _localDataSource.saveUserData(response);

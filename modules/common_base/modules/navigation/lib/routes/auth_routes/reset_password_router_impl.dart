@@ -5,6 +5,10 @@ import 'package:navigation/navigation.dart';
 
 class ResetPasswordRouterImpl implements ResetPasswordRouter {
   @override
-  void navigateToSignIn(BuildContext context) =>
-      context.router.replace(SignInScreenRoute());
+  void navigateToSignIn(BuildContext context) => context.router.replace(
+        SignInScreenRoute(),
+      );
+
+  @override
+  void navigateToBack(BuildContext context) => context.router.pop();
 }

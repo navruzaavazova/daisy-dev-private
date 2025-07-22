@@ -4,10 +4,11 @@ part of 'sign_in_bloc.dart';
 abstract class SignInState with _$SignInState {
   const factory SignInState({
     Failure? error,
-    @Default(Statuses.initial)Statuses signInStatus,
+    @Default(Statuses.initial) Statuses signInStatus,
     @Default(Statuses.initial) Statuses googleSignInStatus,
     @Default(Statuses.initial) Statuses googleIdTokenStatus,
-  }
-  ) = _SignInState;
+    @Default(Statuses.initial) Statuses appleStatus,
+    @Default(Statuses.initial) Statuses appleDataStatus,
+  }) = _SignInState;
   const SignInState._();
 }

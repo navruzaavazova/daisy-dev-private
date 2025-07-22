@@ -202,36 +202,6 @@ abstract class L10n {
   /// **'Sign up to get started!'**
   String get signUpToGetStart;
 
-  /// No description provided for @isThisCorrectEmail.
-  ///
-  /// In en, this message translates to:
-  /// **'Is this the correct email?'**
-  String get isThisCorrectEmail;
-
-  /// No description provided for @edit.
-  ///
-  /// In en, this message translates to:
-  /// **'Edit'**
-  String get edit;
-
-  /// No description provided for @yes.
-  ///
-  /// In en, this message translates to:
-  /// **'Yes'**
-  String get yes;
-
-  /// No description provided for @verifyYourEmail.
-  ///
-  /// In en, this message translates to:
-  /// **'Verify Your Email'**
-  String get verifyYourEmail;
-
-  /// No description provided for @enterCodeInIndox.
-  ///
-  /// In en, this message translates to:
-  /// **'Enter the code we sent to your inbox'**
-  String get enterCodeInIndox;
-
   /// No description provided for @checkYourEmail.
   ///
   /// In en, this message translates to:
@@ -279,6 +249,36 @@ abstract class L10n {
   /// In en, this message translates to:
   /// **'Enter your email — we’ll send a quick code'**
   String get enterQuickCode;
+
+  /// No description provided for @resetPasswordHere.
+  ///
+  /// In en, this message translates to:
+  /// **'Reset password here'**
+  String get resetPasswordHere;
+
+  /// No description provided for @nowChangePassword.
+  ///
+  /// In en, this message translates to:
+  /// **'Now you can change your password'**
+  String get nowChangePassword;
+
+  /// No description provided for @wellDone.
+  ///
+  /// In en, this message translates to:
+  /// **'Well Done! Check your email  box'**
+  String get wellDone;
+
+  /// No description provided for @newPassword.
+  ///
+  /// In en, this message translates to:
+  /// **'New password'**
+  String get newPassword;
+
+  /// No description provided for @tConfirm.
+  ///
+  /// In en, this message translates to:
+  /// **'Confirm'**
+  String get tConfirm;
 }
 
 class _L10nDelegate extends LocalizationsDelegate<L10n> {

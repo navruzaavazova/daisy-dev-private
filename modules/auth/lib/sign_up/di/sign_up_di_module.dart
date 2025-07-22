@@ -7,8 +7,7 @@ class SignUpDiModule extends BaseDiModule {
   @override
   void initModule(GetIt getIt) {
     getIt.registerFactory<SignUpLocalDataSource>(
-      () => SignUpLocalDataSource(
-      ),
+      () => SignUpLocalDataSource(),
     );
     getIt.registerFactory<SignUpRemoteDataSource>(
       () => SignUpRemoteDataSource(

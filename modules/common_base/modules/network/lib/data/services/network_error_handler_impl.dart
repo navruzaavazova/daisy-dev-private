@@ -31,6 +31,7 @@ class NetworkErrorHandlerImpl implements NetworkErrorHandler {
       _talker.error(e, s);
 
       final statusCode = e.response?.statusCode;
+      final errorMessage = ErrorDto.fromJson(e.response?.data);
 
       if (statusCode == null) throw NoConnectionFailure();
 
@@ -40,8 +41,11 @@ class NetworkErrorHandlerImpl implements NetworkErrorHandler {
       }
 
       throw ServerFailure(
+        message: errorMessage.error ?? '',
         statusCode: statusCode,
+        messages: errorMessage.errors,
       );
+      
     } catch (e, s) {
       _talker.error(e, s);
       throw UnhandledFailure(e, s);

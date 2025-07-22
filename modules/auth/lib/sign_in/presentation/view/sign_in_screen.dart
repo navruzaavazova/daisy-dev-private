@@ -38,11 +38,10 @@ class _SignInScreenState extends State<SignInScreen> {
             vertical: 29.h,
             horizontal: 24.h,
           ),
-          child: BlocBuilder<SignInBloc, SignInState>(
+          child: BlocConsumer<SignInBloc, SignInState>(
+            listener: (context, state) {},
             builder: (_, state) {
               final isLoading = state.signInStatus.isLoading;
-              final isGoogleLoading = state.googleIdTokenStatus.isLoading;
-              final signInBloc = context.read<SignInBloc>();
               return Column(
                 children: [
                   assets.happyMainIcon.svg(),
@@ -88,12 +87,9 @@ class _SignInScreenState extends State<SignInScreen> {
                     ),
                   ),
                   PlatformsForm(
-                    appleFunc: () {},
-                    googleFunc: isGoogleLoading
-                        ? null
-                        : () {
-                            signInBloc.add(GetGoogleTokenIdEvent());
-                          },
+                    navigate: () => widget.router.navigateToMainScreen(
+                      context,
+                    ),
                   ),
                   UnderlineText(
                     underlined: locale.signUp,

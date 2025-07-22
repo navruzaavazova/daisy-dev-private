@@ -22,63 +22,13 @@
           }
         },
         {
-          "client_id": "58946162108-svgt6p69oddip88uqdo4a06nadsu445n.apps.googleusercontent.com",
+          "client_id": "58946162108-hqjifbfus9b4fplol80v58di533k80mh.apps.googleusercontent.com",
           "client_type": 3
         }
       ],
       "api_key": [
         {
           "current_key": "AIzaSyAHiSp-7DKs9Pbki3qCs6_q9zSFsIuSOzg"
-        },
-        {
-          "current_key": "AIzaSyAduJOe0soR4hMKJCW1N5pf0yI3OsyhfpM"
-        }
-      ],
-      "services": {
-        "appinvite_service": {
-          "other_platform_oauth_client": [
-            {
-              "client_id": "58946162108-hqjifbfus9b4fplol80v58di533k80mh.apps.googleusercontent.com",
-              "client_type": 3
-            },
-            {
-              "client_id": "58946162108-0off65fa084hk0uag6ffjdaerls0q99a.apps.googleusercontent.com",
-              "client_type": 2,
-              "ios_info": {
-                "bundle_id": "com.daisy.ai.test"
-              }
-            }
-          ]
-        }
-      }
-    },
-    {
-      "client_info": {
-        "mobilesdk_app_id": "1:58946162108:android:3e67f6f943babea6b76fb9",
-        "android_client_info": {
-          "package_name": "com.daisy.ai.dev"
-        }
-      },
-      "oauth_client": [
-        {
-          "client_id": "58946162108-5jrfn6jlohkevl4raqia6e83oecjhe13.apps.googleusercontent.com",
-          "client_type": 1,
-          "android_info": {
-            "package_name": "com.daisy.ai.dev",
-            "certificate_hash": "a3517e315467f90ede7798b8ee480bc79a916117"
-          }
-        },
-        {
-          "client_id": "58946162108-svgt6p69oddip88uqdo4a06nadsu445n.apps.googleusercontent.com",
-          "client_type": 3
-        }
-      ],
-      "api_key": [
-        {
-          "current_key": "AIzaSyAHiSp-7DKs9Pbki3qCs6_q9zSFsIuSOzg"
-        },
-        {
-          "current_key": "AIzaSyAduJOe0soR4hMKJCW1N5pf0yI3OsyhfpM"
         }
       ],
       "services": {

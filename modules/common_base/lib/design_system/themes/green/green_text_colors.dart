@@ -20,6 +20,4 @@ class GreenTextColors extends TextColors {
 
   @override
   Color get textHintOldSilver => DaisyThemeColors.oldSilver;
-
-
 }

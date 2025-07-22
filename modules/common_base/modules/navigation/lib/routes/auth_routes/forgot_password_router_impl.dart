@@ -15,7 +15,10 @@ class ForgotPasswordRouterImpl implements ForgotPasswordRouter {
         ),
       );
   @override
-  void navigateToSignIn(BuildContext context) => context.router.replace(
-        SignInScreenRoute(),
+  void navigateToSignUp(BuildContext context) => context.router.replace(
+        SignUpScreenRoute(),
       );
+
+  @override
+  void navigateToBack(BuildContext context) => context.router.pop();
 }

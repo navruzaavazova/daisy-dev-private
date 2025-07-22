@@ -10,5 +10,4 @@ abstract class BgColors {
   Color get bgWarmBlack;
 
   Color get bgDeepJungleGreen;
-
 }

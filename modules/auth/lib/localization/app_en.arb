@@ -18,11 +18,6 @@
   "confirmPassword": "Confirm password",
   "name": "Name",
   "signUpToGetStart": "Sign up to get started!",
-  "isThisCorrectEmail": "Is this the correct email?",
-  "edit": "Edit",
-  "yes": "Yes",
-  "verifyYourEmail": "Verify Your Email",
-  "enterCodeInIndox": "Enter the code we sent to your inbox",
   "checkYourEmail": "Check Your Email",
   "weHaveSentLink" : "We have sent you a link to verify your email address",
   "tReturn": "Return",
@@ -30,5 +25,11 @@
   "tContinue": "Continue",
   "weHaveSendCode": "We have sent a code to",
   "letGetYouBack": "Let’s Get You Back In",
-  "enterQuickCode": "Enter your email — we’ll send a quick code"
+  "enterQuickCode": "Enter your email — we’ll send a quick code",
+  "resetPasswordHere": "Reset password here",
+  "nowChangePassword": "Now you can change your password",
+  "wellDone": "Well Done! Check your email  box",
+  "newPassword": "New password",
+  "tConfirm": "Confirm"
+
 }

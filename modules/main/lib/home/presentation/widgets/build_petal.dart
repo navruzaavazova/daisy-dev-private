@@ -46,7 +46,7 @@ class BuildPetal extends StatelessWidget {
         angle: angleDeg,
         icon: icon,
         iconAlignment: Alignment(
-          -0.3 * math.cos(rad), 
+          -0.3 * math.cos(rad),
           -0.3 * math.sin(rad),
         ),
         size: 90,
@@ -56,7 +56,7 @@ class BuildPetal extends StatelessWidget {
         color: color,
         angle: angleDeg,
         icon: icon,
-        iconAlignment:Alignment(
+        iconAlignment: Alignment(
           -0.3 * math.cos(rad), // X-ось
           -0.3 * math.sin(rad),
         ),
@@ -83,7 +83,8 @@ class BuildPetal extends StatelessWidget {
           -0.3 * math.sin(rad),
         ),
         size: 120,
-        borderColor: context.themes.colors.petalColors.petal100.withValues(alpha: 0.5),
+        borderColor:
+            context.themes.colors.petalColors.petal100.withValues(alpha: 0.5),
       );
     }
   }

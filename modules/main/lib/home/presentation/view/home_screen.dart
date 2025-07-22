@@ -16,29 +16,26 @@ class _HomeScreenState extends State<HomeScreen> {
     return Container(
       decoration: BoxDecoration(
         gradient: RadialGradient(
-          colors: context.themes.colors.bgColors.bgGradient,
-          center: Alignment(0, -0.3),
-          stops: [0, 1],
-          radius: 1.5
-        ),
+            colors: context.themes.colors.bgColors.bgGradient,
+            center: Alignment(0, -0.3),
+            stops: [0, 1],
+            radius: 1.5),
       ),
       child: Scaffold(
-        appBar: AppBar(
-          backgroundColor: Colors.transparent,
-        ),
-
-        backgroundColor: Colors.transparent,
-        body: SafeArea(
-          child: Padding(
-            padding: EdgeInsets.only(top: 30.h),
-            child: Column(
-              children: [
-                DaisyFlower(),
-              ],
-            ),
+          appBar: AppBar(
+            backgroundColor: Colors.transparent,
           ),
-        )
-      ),
+          backgroundColor: Colors.transparent,
+          body: SafeArea(
+            child: Padding(
+              padding: EdgeInsets.only(top: 30.h),
+              child: Column(
+                children: [
+                  DaisyFlower(),
+                ],
+              ),
+            ),
+          )),
     );
   }
 }

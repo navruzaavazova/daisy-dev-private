@@ -5,5 +5,8 @@ abstract interface class ForgotPasswordRouter {
     required BuildContext context,
     required String email,
   });
-  void navigateToSignIn(BuildContext context);
+
+  void navigateToSignUp(BuildContext context);
+
+  void navigateToBack(BuildContext context);
 }

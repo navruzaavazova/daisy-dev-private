@@ -16,6 +16,9 @@ T _$identity<T>(T value) => value;
 mixin _$SignUpState {
   Failure? get error;
   Statuses get signUpStatus;
+  String? get name;
+  String? get email;
+  String? get isActive;
 
   /// Create a copy of SignUpState
   /// with the given fields replaced by the non-null parameter values.
@@ -31,15 +34,20 @@ mixin _$SignUpState {
             other is SignUpState &&
             (identical(other.error, error) || other.error == error) &&
             (identical(other.signUpStatus, signUpStatus) ||
-                other.signUpStatus == signUpStatus));
+                other.signUpStatus == signUpStatus) &&
+            (identical(other.name, name) || other.name == name) &&
+            (identical(other.email, email) || other.email == email) &&
+            (identical(other.isActive, isActive) ||
+                other.isActive == isActive));
   }
 
   @override
-  int get hashCode => Object.hash(runtimeType, error, signUpStatus);
+  int get hashCode =>
+      Object.hash(runtimeType, error, signUpStatus, name, email, isActive);
 
   @override
   String toString() {
-    return 'SignUpState(error: $error, signUpStatus: $signUpStatus)';
+    return 'SignUpState(error: $error, signUpStatus: $signUpStatus, name: $name, email: $email, isActive: $isActive)';
   }
 }
 
@@ -49,7 +57,12 @@ abstract mixin class $SignUpStateCopyWith<$Res> {
           SignUpState value, $Res Function(SignUpState) _then) =
       _$SignUpStateCopyWithImpl;
   @useResult
-  $Res call({Failure? error, Statuses signUpStatus});
+  $Res call(
+      {Failure? error,
+      Statuses signUpStatus,
+      String? name,
+      String? email,
+      String? isActive});
 }
 
 /// @nodoc
@@ -66,6 +79,9 @@ class _$SignUpStateCopyWithImpl<$Res> implements $SignUpStateCopyWith<$Res> {
   $Res call({
     Object? error = freezed,
     Object? signUpStatus = null,
+    Object? name = freezed,
+    Object? email = freezed,
+    Object? isActive = freezed,
   }) {
     return _then(_self.copyWith(
       error: freezed == error
@@ -76,6 +92,18 @@ class _$SignUpStateCopyWithImpl<$Res> implements $SignUpStateCopyWith<$Res> {
           ? _self.signUpStatus
           : signUpStatus // ignore: cast_nullable_to_non_nullable
               as Statuses,
+      name: freezed == name
+          ? _self.name
+          : name // ignore: cast_nullable_to_non_nullable
+              as String?,
+      email: freezed == email
+          ? _self.email
+          : email // ignore: cast_nullable_to_non_nullable
+              as String?,
+      isActive: freezed == isActive
+          ? _self.isActive
+          : isActive // ignore: cast_nullable_to_non_nullable
+              as String?,
     ));
   }
 }
@@ -173,13 +201,16 @@ extension SignUpStatePatterns on SignUpState {
 
   @optionalTypeArgs
   TResult maybeWhen<TResult extends Object?>(
-    TResult Function(Failure? error, Statuses signUpStatus)? $default, {
+    TResult Function(Failure? error, Statuses signUpStatus, String? name,
+            String? email, String? isActive)?
+        $default, {
     required TResult orElse(),
   }) {
     final _that = this;
     switch (_that) {
       case _SignUpState() when $default != null:
-        return $default(_that.error, _that.signUpStatus);
+        return $default(_that.error, _that.signUpStatus, _that.name,
+            _that.email, _that.isActive);
       case _:
         return orElse();
     }
@@ -200,12 +231,15 @@ extension SignUpStatePatterns on SignUpState {
 
   @optionalTypeArgs
   TResult when<TResult extends Object?>(
-    TResult Function(Failure? error, Statuses signUpStatus) $default,
+    TResult Function(Failure? error, Statuses signUpStatus, String? name,
+            String? email, String? isActive)
+        $default,
   ) {
     final _that = this;
     switch (_that) {
       case _SignUpState():
-        return $default(_that.error, _that.signUpStatus);
+        return $default(_that.error, _that.signUpStatus, _that.name,
+            _that.email, _that.isActive);
       case _:
         throw StateError('Unexpected subclass');
     }
@@ -225,12 +259,15 @@ extension SignUpStatePatterns on SignUpState {
 
   @optionalTypeArgs
   TResult? whenOrNull<TResult extends Object?>(
-    TResult? Function(Failure? error, Statuses signUpStatus)? $default,
+    TResult? Function(Failure? error, Statuses signUpStatus, String? name,
+            String? email, String? isActive)?
+        $default,
   ) {
     final _that = this;
     switch (_that) {
       case _SignUpState() when $default != null:
-        return $default(_that.error, _that.signUpStatus);
+        return $default(_that.error, _that.signUpStatus, _that.name,
+            _that.email, _that.isActive);
       case _:
         return null;
     }
@@ -240,7 +277,12 @@ extension SignUpStatePatterns on SignUpState {
 /// @nodoc
 
 class _SignUpState extends SignUpState {
-  const _SignUpState({this.error, this.signUpStatus = Statuses.initial})
+  const _SignUpState(
+      {this.error,
+      this.signUpStatus = Statuses.initial,
+      this.name,
+      this.email,
+      this.isActive})
       : super._();
 
   @override
@@ -248,6 +290,12 @@ class _SignUpState extends SignUpState {
   @override
   @JsonKey()
   final Statuses signUpStatus;
+  @override
+  final String? name;
+  @override
+  final String? email;
+  @override
+  final String? isActive;
 
   /// Create a copy of SignUpState
   /// with the given fields replaced by the non-null parameter values.
@@ -264,15 +312,20 @@ class _SignUpState extends SignUpState {
             other is _SignUpState &&
             (identical(other.error, error) || other.error == error) &&
             (identical(other.signUpStatus, signUpStatus) ||
-                other.signUpStatus == signUpStatus));
+                other.signUpStatus == signUpStatus) &&
+            (identical(other.name, name) || other.name == name) &&
+            (identical(other.email, email) || other.email == email) &&
+            (identical(other.isActive, isActive) ||
+                other.isActive == isActive));
   }
 
   @override
-  int get hashCode => Object.hash(runtimeType, error, signUpStatus);
+  int get hashCode =>
+      Object.hash(runtimeType, error, signUpStatus, name, email, isActive);
 
   @override
   String toString() {
-    return 'SignUpState(error: $error, signUpStatus: $signUpStatus)';
+    return 'SignUpState(error: $error, signUpStatus: $signUpStatus, name: $name, email: $email, isActive: $isActive)';
   }
 }
 
@@ -284,7 +337,12 @@ abstract mixin class _$SignUpStateCopyWith<$Res>
       __$SignUpStateCopyWithImpl;
   @override
   @useResult
-  $Res call({Failure? error, Statuses signUpStatus});
+  $Res call(
+      {Failure? error,
+      Statuses signUpStatus,
+      String? name,
+      String? email,
+      String? isActive});
 }
 
 /// @nodoc
@@ -301,6 +359,9 @@ class __$SignUpStateCopyWithImpl<$Res> implements _$SignUpStateCopyWith<$Res> {
   $Res call({
     Object? error = freezed,
     Object? signUpStatus = null,
+    Object? name = freezed,
+    Object? email = freezed,
+    Object? isActive = freezed,
   }) {
     return _then(_SignUpState(
       error: freezed == error
@@ -311,6 +372,18 @@ class __$SignUpStateCopyWithImpl<$Res> implements _$SignUpStateCopyWith<$Res> {
           ? _self.signUpStatus
           : signUpStatus // ignore: cast_nullable_to_non_nullable
               as Statuses,
+      name: freezed == name
+          ? _self.name
+          : name // ignore: cast_nullable_to_non_nullable
+              as String?,
+      email: freezed == email
+          ? _self.email
+          : email // ignore: cast_nullable_to_non_nullable
+              as String?,
+      isActive: freezed == isActive
+          ? _self.isActive
+          : isActive // ignore: cast_nullable_to_non_nullable
+              as String?,
     ));
   }
 }

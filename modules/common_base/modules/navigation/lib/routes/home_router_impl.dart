@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:main/main.dart';
 
-class HomeRouterImpl implements HomeRouter{
+class HomeRouterImpl implements HomeRouter {
   @override
   void navigateToAssistant(BuildContext context) {
     // TODO: implement navigateToAssistant

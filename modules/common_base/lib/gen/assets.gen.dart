@@ -90,28 +90,28 @@ class $AssetsIconsGen {
 
   /// List of all assets
   List<SvgGenImage> get values => [
-    apple2Icon,
-    appleIcon,
-    daisyAiTextIcon,
-    forever,
-    googleIcon,
-    happyMainIcon,
-    healthIcon,
-    homeIcon,
-    kcalIcon,
-    leftIcon,
-    mainIcon,
-    menuIcon,
-    moneyIcon,
-    restIcon,
-    rightUpArrowIcon,
-    runIcon,
-    sleepIcon,
-    voiceIcon,
-    walkIcon,
-    workIcon,
-    workoutIcon,
-  ];
+        apple2Icon,
+        appleIcon,
+        daisyAiTextIcon,
+        forever,
+        googleIcon,
+        happyMainIcon,
+        healthIcon,
+        homeIcon,
+        kcalIcon,
+        leftIcon,
+        mainIcon,
+        menuIcon,
+        moneyIcon,
+        restIcon,
+        rightUpArrowIcon,
+        runIcon,
+        sleepIcon,
+        voiceIcon,
+        walkIcon,
+        workIcon,
+        workoutIcon,
+      ];
 }
 
 class Assets {
@@ -124,10 +124,10 @@ class Assets {
 
 class SvgGenImage {
   const SvgGenImage(this._assetName, {this.size, this.flavors = const {}})
-    : _isVecFormat = false;
+      : _isVecFormat = false;
 
   const SvgGenImage.vec(this._assetName, {this.size, this.flavors = const {}})
-    : _isVecFormat = true;
+      : _isVecFormat = true;
 
   final String _assetName;
   final Size? size;
@@ -184,8 +184,7 @@ class SvgGenImage {
       placeholderBuilder: placeholderBuilder,
       semanticsLabel: semanticsLabel,
       excludeFromSemantics: excludeFromSemantics,
-      colorFilter:
-          colorFilter ??
+      colorFilter: colorFilter ??
           (color == null ? null : ColorFilter.mode(color, colorBlendMode)),
       clipBehavior: clipBehavior,
       cacheColorFilter: cacheColorFilter,

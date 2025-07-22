@@ -1,4 +1,5 @@
 import 'package:auth/auth.dart';
+import 'package:common_base/common_base.dart';
 import 'package:flutter/material.dart';
 
 class VerifyOtpScreen extends StatefulWidget {
@@ -25,6 +26,114 @@ class _VerifyOtpScreenState extends State<VerifyOtpScreen> {
 
   @override
   Widget build(BuildContext context) {
-    return const Placeholder();
+    final color = context.themes.colors;
+    final assets = Assets.icons;
+    final textStyle = context.themes.textStyles;
+    final locale = context.appLocale;
+    return Scaffold(
+      appBar: AppBar(
+        backgroundColor: color.bgColors.bgWarmBlack,
+        leading: IconButton(
+          onPressed: () => widget.router.navigateToForgotPassword(
+            context,
+          ),
+          icon: Icon(
+            Icons.arrow_back_ios_new,
+            color: color.button.bgSecondary,
+          ),
+        ),
+      ),
+      backgroundColor: color.bgColors.bgWarmBlack,
+      body: SafeArea(
+        child: Padding(
+          padding: EdgeInsets.symmetric(horizontal: 24.h),
+          child: Align(
+            alignment: Alignment.topCenter,
+            child: BlocConsumer<VerifyOtpBloc, VerifyOtpState>(
+              listener: (context, state) {
+                if (state.status.isSuccess) {
+                  widget.router.navigateToResetPassword(
+                    context: context,
+                    email: widget.email,
+                    otp: state.otpValue ?? otpController.text,
+                  );
+                } else if (state.status.isError) {
+                  final message = state.error?.message ?? 'Unknown error';
+                  showAboutDialog(
+                    context: context,
+                    children: [Text(message)],
+                  );
+                }
+              },
+              builder: (context, state) {
+                return Column(
+                  spacing: 24,
+                  mainAxisSize: MainAxisSize.min,
+                  children: [
+                    SizedBox(height: 50.h),
+                    assets.happyMainIcon.svg(
+                      height: 87.h,
+                      width: 86.w,
+                    ),
+                    AuthTitleText(
+                      title: locale.letGetYouBack,
+                      subtitle: locale.enterQuickCode,
+                    ),
+                    PinputField(
+                      length: 6,
+                      otpController: otpController,
+                      otpFocusNode: FocusNode(),
+                      textStyle: textStyle.body.sbBody16.copyWith(
+                        color: color.textColors.textWarmBlack,
+                      ),
+                      bgColor: color.inputField.bgActive,
+                      borderRadius: 12,
+                      borderColor: color.inputField.greyBorder,
+                      onCompleted: (value) {
+                        context.read<VerifyOtpBloc>().add(
+                              SetOtpCompletedEvent(
+                                otpValue: value,
+                              ),
+                            );
+                      },
+                    ),
+                    CustomButton(
+                      onPressed: () {
+                        if (state.otpValue != null &&
+                            (state.otpValue?.isNotEmpty ?? false)) {
+                          context.read<VerifyOtpBloc>().add(
+                                SetVerifyOtpEvent(
+                                  email: widget.email,
+                                ),
+                              );
+                        }
+                      },
+                      isLoading: state.status.isLoading,
+                      borderRadius: 28.r,
+                      buttonColor: color.button.bgPrimary,
+                      height: 40.h,
+                      width: double.infinity,
+                      child: Text(
+                        locale.verify,
+                        style: textStyle.body.mBody14.copyWith(
+                          color: color.textColors.textWarmBlack,
+                        ),
+                      ),
+                    ),
+                    UnderlineText(
+                      underlined: locale.signUp,
+                      plain: locale.dontHaveAccount,
+                      textStyle: textStyle.body.rBody14,
+                      underlineOnLeft: false,
+                      onTap: () => widget.router.navigateToSignUp(context),
+                    ),
+                  ],
+                );
+              },
+            ),
+          ),
+        ),
+      ),
+    );
   }
 }

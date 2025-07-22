@@ -5,4 +5,3 @@ extension BuildContextEx on BuildContext {
   DaisyThemeExtension get themes =>
       Theme.of(this).extension<DaisyThemeExtension>() ?? greenThemeExtension;
 }
-

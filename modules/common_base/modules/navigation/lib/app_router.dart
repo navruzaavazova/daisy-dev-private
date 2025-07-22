@@ -43,5 +43,9 @@ class AppRouter extends RootStackRouter {
       page: ResetPasswordScreenRoute.page,
       path: RoutesPath.resetPassword,
     ),
+    AutoRoute(
+      page: EmailSentScreenRoute.page,
+      path: RoutesPath.emailSent,
+    )
   ];
 }

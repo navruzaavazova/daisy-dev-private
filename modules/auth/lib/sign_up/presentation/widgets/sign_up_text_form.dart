@@ -1,5 +1,6 @@
 import 'package:auth/auth.dart';
 import 'package:common_base/common_base.dart';
+import 'package:email_validator/email_validator.dart';
 import 'package:flutter/material.dart';
 
 class SignUpTextForm extends StatelessWidget {
@@ -55,6 +56,13 @@ class SignUpTextForm extends StatelessWidget {
             bgColor: color.inputField.bgActive,
             defaultBorderColor: color.inputField.greyBorder,
             cursorColor: color.inputField.cursorColor,
+            validator: (value) {
+              if (!EmailValidator.validate(emailController.text)) {
+                return "Error";
+              } else {
+                return null;
+              }
+            },
           ),
           CustomInputField(
             hintText: locale.password,

@@ -58,13 +58,14 @@ class DefaultFirebaseOptions {
   );
 
   static const FirebaseOptions ios = FirebaseOptions(
-    apiKey: 'AIzaSyDYxZDB-8Gcb90488zPhne3UsxKioEu3O8',
-    appId: '1:58946162108:ios:c3288030ad11cb7cb76fb9',
+    apiKey: 'AIzaSyDX2xhCmR58keLJ9MpRIIXA5GTacvi0vvU',
+    appId: '1:58946162108:ios:65366c154db9e36db76fb9',
     messagingSenderId: '58946162108',
     projectId: 'daisyai-dev-2867a',
     storageBucket: 'daisyai-dev-2867a.firebasestorage.app',
     androidClientId: '58946162108-5jrfn6jlohkevl4raqia6e83oecjhe13.apps.googleusercontent.com',
-    iosClientId: '58946162108-fj5vf9tf2ueh5ih8klbmjjlmh8pjh4k7.apps.googleusercontent.com',
-    iosBundleId: 'com.daisy.ai',
+    iosClientId: '58946162108-89e9aom8nqv541v245agedk1mqoo6s28.apps.googleusercontent.com',
+    iosBundleId: 'com.daisy.ai.dev',
   );
+
 }

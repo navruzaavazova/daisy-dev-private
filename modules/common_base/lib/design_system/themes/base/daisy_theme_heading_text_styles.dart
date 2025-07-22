@@ -8,5 +8,4 @@ abstract class DaisyThemeHeadingTextStyles {
   TextStyle get sbHead20;
 
   TextStyle get sbHead16;
-
 }

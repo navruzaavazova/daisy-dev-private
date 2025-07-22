@@ -28,12 +28,15 @@ class ServerFailure extends NetworkFailure {
   const ServerFailure({
     super.message = 'Server error',
     required super.statusCode,
+    this.messages,
   });
+  final Map<String, List<String>>? messages;
 
   @override
   List<Object?> get props => [
         statusCode,
         message,
+        messages,
       ];
 }
 

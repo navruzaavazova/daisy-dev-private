@@ -1,5 +1,4 @@
 import 'package:auth/auth.dart';
-import 'package:auth/sign_in/data/dto/request/google_auth_request_dto.dart';
 import 'package:common_base/endpoints.dart';
 import 'package:network/network.dart';
 
@@ -8,7 +7,6 @@ class SignInRemoteDataSource {
       : _apiService = apiService;
 
   final ApiService _apiService;
-
 
   Future<UserTokenResponseDto> signIn(SignInRequestDto request) async {
     return _apiService.post(
@@ -20,9 +18,19 @@ class SignInRemoteDataSource {
     );
   }
 
-  Future<UserTokenResponseDto> signInWithGoogle(GoogleAuthRequestDto request) async {
+  Future<UserTokenResponseDto> signInWithGoogle(
+      GoogleAuthRequestDto request) async {
     return _apiService.post(
       Endpoints.authGoogle,
+      body: request.toJson(),
+      parser: ObjectParser(UserTokenResponseDto.fromJson),
+    );
+  }
+
+  Future<UserTokenResponseDto> signInWithApple(
+      AppleAuthRequestDto request) async {
+    return _apiService.post(
+      Endpoints.authApple,
       body: request.toJson(),
       parser: ObjectParser(UserTokenResponseDto.fromJson),
     );

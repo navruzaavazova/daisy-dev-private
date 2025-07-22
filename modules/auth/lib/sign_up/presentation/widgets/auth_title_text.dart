@@ -19,6 +19,7 @@ class AuthTitleText extends StatelessWidget {
         Text(
           title,
           style: textStyle.body.sbBody16,
+          textAlign: TextAlign.center,
         ),
         SizedBox(
           height: 2.h,
@@ -26,6 +27,7 @@ class AuthTitleText extends StatelessWidget {
         Text(
           subtitle,
           style: textStyle.body.rBody14,
+          textAlign: TextAlign.center,
         ),
       ],
     );

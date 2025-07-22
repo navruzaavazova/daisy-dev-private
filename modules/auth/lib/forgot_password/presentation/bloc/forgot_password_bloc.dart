@@ -1,10 +1,49 @@
+import 'package:auth/auth.dart';
 import 'package:common_base/common_base.dart';
-// ignore: depend_on_referenced_packages
-import 'package:meta/meta.dart';
+import 'package:freezed_annotation/freezed_annotation.dart';
+import 'package:network/network.dart';
 
 part 'forgot_password_event.dart';
 part 'forgot_password_state.dart';
+part 'forgot_password_bloc.freezed.dart';
 
-class ForgotPasswordBloc extends BaseBloc<ForgotPasswordEvent, ForgotPasswordState> {
-  ForgotPasswordBloc() : super(ForgotPasswordInitial());
+class ForgotPasswordBloc
+    extends BaseBloc<ForgotPasswordEvent, ForgotPasswordState> {
+  ForgotPasswordBloc({
+    required SendOtpUseCase sendOtpUseCase,
+  })  : _sendOtpUseCase = sendOtpUseCase,
+        super(ForgotPasswordState()) {
+    on<SetSentOtpEvent>(_sendOtp);
+  }
+
+  final SendOtpUseCase _sendOtpUseCase;
+
+  Future<void> _sendOtp(
+      SetSentOtpEvent event, Emitter<ForgotPasswordState> emit) async {
+    emit(
+      state.copyWith(
+        status: Statuses.loading,
+      ),
+    );
+
+    final result = await _sendOtpUseCase(
+      SendOtpUseCaseParams(
+        email: event.email,
+      ),
+    );
+
+    result.fold(
+      onFailure: (f) => emit(
+        state.copyWith(
+          error: f,
+          status: Statuses.error,
+        ),
+      ),
+      onSuccess: (s) => emit(
+        state.copyWith(
+          status: Statuses.success,
+        ),
+      ),
+    );
+  }
 }

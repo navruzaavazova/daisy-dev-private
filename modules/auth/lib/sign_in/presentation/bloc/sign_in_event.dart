@@ -14,14 +14,3 @@ class SetSignInEvent extends SignInEvent {
   final String email;
   final String password;
 }
-
-class SetGoogleAuthEvent extends SignInEvent {
-  const SetGoogleAuthEvent({
-    required this.idToken,
-  });
-  final String idToken;
-}
-
-class GetGoogleTokenIdEvent extends SignInEvent {
-  const GetGoogleTokenIdEvent();
-}

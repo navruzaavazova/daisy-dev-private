@@ -7,7 +7,7 @@
 	<key>CFBundleDevelopmentRegion</key>
 	<string>$(DEVELOPMENT_LANGUAGE)</string>
 	<key>CFBundleDisplayName</key>
-	<string>Daisy Ai</string>
+	<string>Daisy AI</string>
 	<key>CFBundleExecutable</key>
 	<string>$(EXECUTABLE_NAME)</string>
 	<key>CFBundleIdentifier</key>
@@ -45,5 +45,19 @@
 		<string>UIInterfaceOrientationLandscapeLeft</string>
 		<string>UIInterfaceOrientationLandscapeRight</string>
 	</array>
+	<key>CFBundleURLTypes</key>
+	<array>
+  	  <dict>
+        <key>CFBundleTypeRole</key>
+		<string>Editor</string>
+		<key>CFBundleURLSchemes</key>
+		<array>
+		  <string>com.googleusercontent.apps.58946162108-89e9aom8nqv541v245agedk1mqoo6s28</string>
+		  <!-- другие схемы, если есть -->
+		</array>
+  	  </dict>
+	</array>
+	<key>GIDClientID</key>
+	<string>58946162108-89e9aom8nqv541v245agedk1mqoo6s28.apps.googleusercontent.com</string>
 </dict>
 </plist>

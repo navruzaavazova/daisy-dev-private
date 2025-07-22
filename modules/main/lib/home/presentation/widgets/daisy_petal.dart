@@ -25,7 +25,6 @@ class DaisyPetal extends StatefulWidget {
 }
 
 class _DaisyPetalState extends State<DaisyPetal> {
-
   Offset shift(double petalSize, double angle) {
     final double dClose = petalSize + (gapFunc(widget.targetSize));
     final double rClose = dClose / (2 * math.sin(math.pi / 5));
@@ -57,7 +56,6 @@ class _DaisyPetalState extends State<DaisyPetal> {
         colorGrade: widget.petalColor,
         icon: widget.icon,
         angleDeg: widget.angle + 380,
-
         rad: rad(widget.angle),
       ),
     );
