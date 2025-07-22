@@ -19,7 +19,7 @@ class AppleAuthService {
 
       return AppleSignInResult(
         idToken: idToken,
-        name: credential.givenName ?? 'navruza',
+        name: credential.givenName ?? 'Unknown',
       );
     } catch (e) {
       throw UnhandledFailure(

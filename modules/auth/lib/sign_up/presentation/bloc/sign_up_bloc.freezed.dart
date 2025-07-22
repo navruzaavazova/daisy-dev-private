@@ -20,6 +20,9 @@ mixin _$SignUpState {
   List<String>? get email;
   List<String>? get confirmPassword;
   Statuses get signUpStatus;
+  String? get name;
+  String? get email;
+  String? get isActive;
 
   /// Create a copy of SignUpState
   /// with the given fields replaced by the non-null parameter values.
@@ -40,7 +43,11 @@ mixin _$SignUpState {
             const DeepCollectionEquality()
                 .equals(other.confirmPassword, confirmPassword) &&
             (identical(other.signUpStatus, signUpStatus) ||
-                other.signUpStatus == signUpStatus));
+                other.signUpStatus == signUpStatus) &&
+            (identical(other.name, name) || other.name == name) &&
+            (identical(other.email, email) || other.email == email) &&
+            (identical(other.isActive, isActive) ||
+                other.isActive == isActive));
   }
 
   @override
@@ -92,6 +99,9 @@ class _$SignUpStateCopyWithImpl<$Res> implements $SignUpStateCopyWith<$Res> {
     Object? email = freezed,
     Object? confirmPassword = freezed,
     Object? signUpStatus = null,
+    Object? name = freezed,
+    Object? email = freezed,
+    Object? isActive = freezed,
   }) {
     return _then(_self.copyWith(
       error: freezed == error
@@ -118,6 +128,18 @@ class _$SignUpStateCopyWithImpl<$Res> implements $SignUpStateCopyWith<$Res> {
           ? _self.signUpStatus
           : signUpStatus // ignore: cast_nullable_to_non_nullable
               as Statuses,
+      name: freezed == name
+          ? _self.name
+          : name // ignore: cast_nullable_to_non_nullable
+              as String?,
+      email: freezed == email
+          ? _self.email
+          : email // ignore: cast_nullable_to_non_nullable
+              as String?,
+      isActive: freezed == isActive
+          ? _self.isActive
+          : isActive // ignore: cast_nullable_to_non_nullable
+              as String?,
     ));
   }
 }
@@ -364,6 +386,12 @@ class _SignUpState extends SignUpState {
   @override
   @JsonKey()
   final Statuses signUpStatus;
+  @override
+  final String? name;
+  @override
+  final String? email;
+  @override
+  final String? isActive;
 
   /// Create a copy of SignUpState
   /// with the given fields replaced by the non-null parameter values.
@@ -385,7 +413,11 @@ class _SignUpState extends SignUpState {
             const DeepCollectionEquality()
                 .equals(other._confirmPassword, _confirmPassword) &&
             (identical(other.signUpStatus, signUpStatus) ||
-                other.signUpStatus == signUpStatus));
+                other.signUpStatus == signUpStatus) &&
+            (identical(other.name, name) || other.name == name) &&
+            (identical(other.email, email) || other.email == email) &&
+            (identical(other.isActive, isActive) ||
+                other.isActive == isActive));
   }
 
   @override
@@ -439,6 +471,9 @@ class __$SignUpStateCopyWithImpl<$Res> implements _$SignUpStateCopyWith<$Res> {
     Object? email = freezed,
     Object? confirmPassword = freezed,
     Object? signUpStatus = null,
+    Object? name = freezed,
+    Object? email = freezed,
+    Object? isActive = freezed,
   }) {
     return _then(_SignUpState(
       error: freezed == error
@@ -465,6 +500,18 @@ class __$SignUpStateCopyWithImpl<$Res> implements _$SignUpStateCopyWith<$Res> {
           ? _self.signUpStatus
           : signUpStatus // ignore: cast_nullable_to_non_nullable
               as Statuses,
+      name: freezed == name
+          ? _self.name
+          : name // ignore: cast_nullable_to_non_nullable
+              as String?,
+      email: freezed == email
+          ? _self.email
+          : email // ignore: cast_nullable_to_non_nullable
+              as String?,
+      isActive: freezed == isActive
+          ? _self.isActive
+          : isActive // ignore: cast_nullable_to_non_nullable
+              as String?,
     ));
   }
 }
