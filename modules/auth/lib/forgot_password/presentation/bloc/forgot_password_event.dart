@@ -12,3 +12,7 @@ class SetSentOtpEvent extends ForgotPasswordEvent {
 
   final String email;
 }
+
+class ResetEmailEvent extends ForgotPasswordEvent {
+  const ResetEmailEvent();
+}

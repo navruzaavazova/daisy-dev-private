@@ -279,6 +279,36 @@ abstract class L10n {
   /// In en, this message translates to:
   /// **'Confirm'**
   String get tConfirm;
+
+  /// No description provided for @tryGoogleAgain.
+  ///
+  /// In en, this message translates to:
+  /// **'Try Google Again'**
+  String get tryGoogleAgain;
+
+  /// No description provided for @retryWithApple.
+  ///
+  /// In en, this message translates to:
+  /// **'Retry with Apple'**
+  String get retryWithApple;
+
+  /// No description provided for @troubleGoogle.
+  ///
+  /// In en, this message translates to:
+  /// **'Trouble signing in with Google'**
+  String get troubleGoogle;
+
+  /// No description provided for @troubleApple.
+  ///
+  /// In en, this message translates to:
+  /// **'Trouble signing in with Apple'**
+  String get troubleApple;
+
+  /// No description provided for @smthngWentWrong.
+  ///
+  /// In en, this message translates to:
+  /// **'Something went wrong. Please check your connection or try again in a moment.'**
+  String get smthngWentWrong;
 }
 
 class _L10nDelegate extends LocalizationsDelegate<L10n> {

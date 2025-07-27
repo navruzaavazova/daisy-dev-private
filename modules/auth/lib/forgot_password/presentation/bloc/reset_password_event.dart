@@ -18,3 +18,7 @@ class SetResetPasswordEvent extends ResetPasswordEvent {
   final String newPassword;
   final String confirmPassword;
 }
+
+class ResetSendEvent extends ResetPasswordEvent {
+  const ResetSendEvent();
+}

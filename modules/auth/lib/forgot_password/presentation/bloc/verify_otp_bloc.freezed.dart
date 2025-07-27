@@ -15,6 +15,7 @@ T _$identity<T>(T value) => value;
 /// @nodoc
 mixin _$VerifyOtpState {
   Failure? get error;
+  List<String>? get errorDetail;
   Statuses get status;
   bool? get otpValid;
   String? get otpValue;
@@ -33,6 +34,8 @@ mixin _$VerifyOtpState {
         (other.runtimeType == runtimeType &&
             other is VerifyOtpState &&
             (identical(other.error, error) || other.error == error) &&
+            const DeepCollectionEquality()
+                .equals(other.errorDetail, errorDetail) &&
             (identical(other.status, status) || other.status == status) &&
             (identical(other.otpValid, otpValid) ||
                 other.otpValid == otpValid) &&
@@ -41,12 +44,17 @@ mixin _$VerifyOtpState {
   }
 
   @override
-  int get hashCode =>
-      Object.hash(runtimeType, error, status, otpValid, otpValue);
+  int get hashCode => Object.hash(
+      runtimeType,
+      error,
+      const DeepCollectionEquality().hash(errorDetail),
+      status,
+      otpValid,
+      otpValue);
 
   @override
   String toString() {
-    return 'VerifyOtpState(error: $error, status: $status, otpValid: $otpValid, otpValue: $otpValue)';
+    return 'VerifyOtpState(error: $error, errorDetail: $errorDetail, status: $status, otpValid: $otpValid, otpValue: $otpValue)';
   }
 }
 
@@ -57,7 +65,11 @@ abstract mixin class $VerifyOtpStateCopyWith<$Res> {
       _$VerifyOtpStateCopyWithImpl;
   @useResult
   $Res call(
-      {Failure? error, Statuses status, bool? otpValid, String? otpValue});
+      {Failure? error,
+      List<String>? errorDetail,
+      Statuses status,
+      bool? otpValid,
+      String? otpValue});
 }
 
 /// @nodoc
@@ -74,6 +86,7 @@ class _$VerifyOtpStateCopyWithImpl<$Res>
   @override
   $Res call({
     Object? error = freezed,
+    Object? errorDetail = freezed,
     Object? status = null,
     Object? otpValid = freezed,
     Object? otpValue = freezed,
@@ -83,6 +96,10 @@ class _$VerifyOtpStateCopyWithImpl<$Res>
           ? _self.error
           : error // ignore: cast_nullable_to_non_nullable
               as Failure?,
+      errorDetail: freezed == errorDetail
+          ? _self.errorDetail
+          : errorDetail // ignore: cast_nullable_to_non_nullable
+              as List<String>?,
       status: null == status
           ? _self.status
           : status // ignore: cast_nullable_to_non_nullable
@@ -192,16 +209,16 @@ extension VerifyOtpStatePatterns on VerifyOtpState {
 
   @optionalTypeArgs
   TResult maybeWhen<TResult extends Object?>(
-    TResult Function(
-            Failure? error, Statuses status, bool? otpValid, String? otpValue)?
+    TResult Function(Failure? error, List<String>? errorDetail, Statuses status,
+            bool? otpValid, String? otpValue)?
         $default, {
     required TResult orElse(),
   }) {
     final _that = this;
     switch (_that) {
       case _VerifyOtpState() when $default != null:
-        return $default(
-            _that.error, _that.status, _that.otpValid, _that.otpValue);
+        return $default(_that.error, _that.errorDetail, _that.status,
+            _that.otpValid, _that.otpValue);
       case _:
         return orElse();
     }
@@ -222,15 +239,15 @@ extension VerifyOtpStatePatterns on VerifyOtpState {
 
   @optionalTypeArgs
   TResult when<TResult extends Object?>(
-    TResult Function(
-            Failure? error, Statuses status, bool? otpValid, String? otpValue)
+    TResult Function(Failure? error, List<String>? errorDetail, Statuses status,
+            bool? otpValid, String? otpValue)
         $default,
   ) {
     final _that = this;
     switch (_that) {
       case _VerifyOtpState():
-        return $default(
-            _that.error, _that.status, _that.otpValid, _that.otpValue);
+        return $default(_that.error, _that.errorDetail, _that.status,
+            _that.otpValid, _that.otpValue);
       case _:
         throw StateError('Unexpected subclass');
     }
@@ -250,15 +267,15 @@ extension VerifyOtpStatePatterns on VerifyOtpState {
 
   @optionalTypeArgs
   TResult? whenOrNull<TResult extends Object?>(
-    TResult? Function(
-            Failure? error, Statuses status, bool? otpValid, String? otpValue)?
+    TResult? Function(Failure? error, List<String>? errorDetail,
+            Statuses status, bool? otpValid, String? otpValue)?
         $default,
   ) {
     final _that = this;
     switch (_that) {
       case _VerifyOtpState() when $default != null:
-        return $default(
-            _that.error, _that.status, _that.otpValid, _that.otpValue);
+        return $default(_that.error, _that.errorDetail, _that.status,
+            _that.otpValid, _that.otpValue);
       case _:
         return null;
     }
@@ -270,13 +287,25 @@ extension VerifyOtpStatePatterns on VerifyOtpState {
 class _VerifyOtpState extends VerifyOtpState {
   const _VerifyOtpState(
       {this.error,
+      final List<String>? errorDetail,
       this.status = Statuses.initial,
       this.otpValid,
       this.otpValue})
-      : super._();
+      : _errorDetail = errorDetail,
+        super._();
 
   @override
   final Failure? error;
+  final List<String>? _errorDetail;
+  @override
+  List<String>? get errorDetail {
+    final value = _errorDetail;
+    if (value == null) return null;
+    if (_errorDetail is EqualUnmodifiableListView) return _errorDetail;
+    // ignore: implicit_dynamic_type
+    return EqualUnmodifiableListView(value);
+  }
+
   @override
   @JsonKey()
   final Statuses status;
@@ -299,6 +328,8 @@ class _VerifyOtpState extends VerifyOtpState {
         (other.runtimeType == runtimeType &&
             other is _VerifyOtpState &&
             (identical(other.error, error) || other.error == error) &&
+            const DeepCollectionEquality()
+                .equals(other._errorDetail, _errorDetail) &&
             (identical(other.status, status) || other.status == status) &&
             (identical(other.otpValid, otpValid) ||
                 other.otpValid == otpValid) &&
@@ -307,12 +338,17 @@ class _VerifyOtpState extends VerifyOtpState {
   }
 
   @override
-  int get hashCode =>
-      Object.hash(runtimeType, error, status, otpValid, otpValue);
+  int get hashCode => Object.hash(
+      runtimeType,
+      error,
+      const DeepCollectionEquality().hash(_errorDetail),
+      status,
+      otpValid,
+      otpValue);
 
   @override
   String toString() {
-    return 'VerifyOtpState(error: $error, status: $status, otpValid: $otpValid, otpValue: $otpValue)';
+    return 'VerifyOtpState(error: $error, errorDetail: $errorDetail, status: $status, otpValid: $otpValid, otpValue: $otpValue)';
   }
 }
 
@@ -325,7 +361,11 @@ abstract mixin class _$VerifyOtpStateCopyWith<$Res>
   @override
   @useResult
   $Res call(
-      {Failure? error, Statuses status, bool? otpValid, String? otpValue});
+      {Failure? error,
+      List<String>? errorDetail,
+      Statuses status,
+      bool? otpValid,
+      String? otpValue});
 }
 
 /// @nodoc
@@ -342,6 +382,7 @@ class __$VerifyOtpStateCopyWithImpl<$Res>
   @pragma('vm:prefer-inline')
   $Res call({
     Object? error = freezed,
+    Object? errorDetail = freezed,
     Object? status = null,
     Object? otpValid = freezed,
     Object? otpValue = freezed,
@@ -351,6 +392,10 @@ class __$VerifyOtpStateCopyWithImpl<$Res>
           ? _self.error
           : error // ignore: cast_nullable_to_non_nullable
               as Failure?,
+      errorDetail: freezed == errorDetail
+          ? _self._errorDetail
+          : errorDetail // ignore: cast_nullable_to_non_nullable
+              as List<String>?,
       status: null == status
           ? _self.status
           : status // ignore: cast_nullable_to_non_nullable

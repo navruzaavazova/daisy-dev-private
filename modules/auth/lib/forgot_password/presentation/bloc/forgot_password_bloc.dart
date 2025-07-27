@@ -14,6 +14,7 @@ class ForgotPasswordBloc
   })  : _sendOtpUseCase = sendOtpUseCase,
         super(ForgotPasswordState()) {
     on<SetSentOtpEvent>(_sendOtp);
+    on<ResetEmailEvent>(_resetEmail);
   }
 
   final SendOtpUseCase _sendOtpUseCase;
@@ -33,12 +34,15 @@ class ForgotPasswordBloc
     );
 
     result.fold(
-      onFailure: (f) => emit(
-        state.copyWith(
-          error: f,
-          status: Statuses.error,
-        ),
-      ),
+      onFailure: (f) {
+        emit(
+          state.copyWith(
+            emailError: f is ServerFailure ? f.errorDto?.email : null,
+            error: f,
+            status: Statuses.error,
+          ),
+        );
+      },
       onSuccess: (s) => emit(
         state.copyWith(
           status: Statuses.success,
@@ -46,4 +50,11 @@ class ForgotPasswordBloc
       ),
     );
   }
+
+  void _resetEmail(ResetEmailEvent event, Emitter<ForgotPasswordState> emit) =>
+      emit(
+        state.copyWith(
+          status: Statuses.initial,
+        ),
+      );
 }

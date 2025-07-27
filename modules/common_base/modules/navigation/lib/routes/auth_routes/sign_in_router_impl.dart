@@ -6,7 +6,7 @@ import 'package:navigation/navigation.dart';
 class SignInRouterImpl implements SignInRouter {
   @override
   void navigateToMainScreen(BuildContext context) => context.router.replace(
-        SignUpScreenRoute(),
+        HomeScreenRoute(),
       );
 
   @override
@@ -15,7 +15,10 @@ class SignInRouterImpl implements SignInRouter {
       );
 
   @override
-  void forgotPassword(BuildContext context) => context.router.push(
+  void navigateToForgotPassword(BuildContext context) => context.router.push(
         ForgotPasswordScreenRoute(),
       );
+
+  @override
+  void navigateToBack(BuildContext context) => context.router.pop();
 }

@@ -34,6 +34,10 @@ class _SignUpScreenState extends State<SignUpScreen> {
     final color = context.themes.colors;
     final textStyle = context.themes.textStyles;
     final locale = context.appLocale;
+    String? nameError;
+    String? emailError;
+    String? passwordError;
+    String? confirmPasswordError;
     return Scaffold(
       backgroundColor: color.bgColors.bgWarmBlack,
       body: Padding(
@@ -46,11 +50,10 @@ class _SignUpScreenState extends State<SignUpScreen> {
             if (state.signUpStatus.isSuccess) {
               widget.router.navigateToEmailSent(context);
             } else if (state.signUpStatus.isError) {
-              final message = state.error?.message ?? 'Unknown error';
-              showAboutDialog(
-                context: context,
-                children: [Text(message)],
-              );
+              nameError = state.name?.first;
+              emailError = state.email?.first;
+              passwordError = state.password?.first;
+              confirmPasswordError = state.confirmPassword?.first;
             }
           }, builder: (_, state) {
             final isLoading = state.signUpStatus.isLoading;
@@ -68,6 +71,10 @@ class _SignUpScreenState extends State<SignUpScreen> {
                   emailController: emailController,
                   passwordController: passwordController,
                   confirmPasswordController: confirmPasswordController,
+                  nameError: nameError,
+                  emailError: emailError,
+                  passwordError: passwordError,
+                  confirmPasswordError: confirmPasswordError,
                 ),
                 Padding(
                   padding: EdgeInsets.only(top: 36.h),
@@ -94,9 +101,9 @@ class _SignUpScreenState extends State<SignUpScreen> {
                   ),
                 ),
                 PlatformsForm(
-                  navigate: () {
-                    widget.router.navigateToMainScreen(context);
-                  },
+                  navigateToHome: () =>
+                      widget.router.navigateToMainScreen(context),
+                  navigateToBack: () => widget.router.navigateToBack(context),
                 ),
                 UnderlineText(
                   underlined: locale.logIn,

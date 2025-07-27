@@ -1,4 +1,5 @@
 import 'package:equatable/equatable.dart';
+import 'package:network/network.dart';
 
 abstract class Failure extends Equatable {
   const Failure({required this.message});
@@ -28,15 +29,15 @@ class ServerFailure extends NetworkFailure {
   const ServerFailure({
     super.message = 'Server error',
     required super.statusCode,
-    this.messages,
+    this.errorDto,
   });
-  final Map<String, List<String>>? messages;
+  final ErrorDto? errorDto;
 
   @override
   List<Object?> get props => [
         statusCode,
         message,
-        messages,
+        errorDto,
       ];
 }
 

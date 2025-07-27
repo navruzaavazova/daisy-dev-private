@@ -14,6 +14,7 @@ class VerifyOtpBloc extends BaseBloc<VerifyOtpEvent, VerifyOtpState> {
         super(VerifyOtpState()) {
     on<SetVerifyOtpEvent>(_verifyOtp);
     on<SetOtpCompletedEvent>(_otpCompleted);
+    on<ResetVerifyOtpEvent>(_resetOtp);
   }
 
   final VerifyOtpUseCase _verifyOtpUseCase;
@@ -36,6 +37,7 @@ class VerifyOtpBloc extends BaseBloc<VerifyOtpEvent, VerifyOtpState> {
     result.fold(
       onFailure: (f) => emit(
         state.copyWith(
+          errorDetail: f is ServerFailure ? f.errorDto?.detail : null,
           error: f,
           status: Statuses.error,
         ),
@@ -58,4 +60,8 @@ class VerifyOtpBloc extends BaseBloc<VerifyOtpEvent, VerifyOtpState> {
       ),
     );
   }
+
+  void _resetOtp(ResetVerifyOtpEvent event, Emitter<VerifyOtpState> emit) => emit(
+        state.copyWith(status: Statuses.initial),
+      );
 }

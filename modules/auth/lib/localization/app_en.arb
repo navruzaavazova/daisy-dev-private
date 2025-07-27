@@ -30,6 +30,10 @@
   "nowChangePassword": "Now you can change your password",
   "wellDone": "Well Done! Check your email  box",
   "newPassword": "New password",
-  "tConfirm": "Confirm"
-
+  "tConfirm": "Confirm",
+  "tryGoogleAgain": "Try Google Again",
+  "retryWithApple": "Retry with Apple",
+  "troubleGoogle": "Trouble signing in with Google",
+  "troubleApple": "Trouble signing in with Apple",
+  "smthngWentWrong": "Something went wrong. Please check your connection or try again in a moment."
 }

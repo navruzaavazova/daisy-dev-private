@@ -9,7 +9,6 @@ class CustomInputField extends StatelessWidget {
     required this.textStyle,
     required this.defaultBorderColor,
     required this.cursorColor,
-    this.controller,
     this.borderRadius = 28,
     this.verticalPadding = 10,
     this.horizontalPadding = 16,
@@ -17,7 +16,10 @@ class CustomInputField extends StatelessWidget {
     this.width = double.infinity,
     this.obscureToggleEnabled = false,
     this.validationState = ValidationState.normal,
+    this.controller,
     this.validator,
+    this.onChanged,
+    this.errorText,
     super.key,
   });
 
@@ -36,13 +38,15 @@ class CustomInputField extends StatelessWidget {
   final ValidationState validationState;
   final Color cursorColor;
   final String? Function(String?)? validator;
+  final Function(String)? onChanged;
+  final String? errorText;
 
-  Color _getBorderColor(BuildContext context) {
+  Color _getBorderColor(BuildContext context, InputFieldColors color) {
     switch (validationState) {
       case ValidationState.valid:
-        return context.themes.colors.inputField.greenBorder;
+        return color.greenBorder;
       case ValidationState.invalid:
-        return context.themes.colors.inputField.inputError;
+        return color.inputError;
       case ValidationState.normal:
         return defaultBorderColor;
     }
@@ -50,19 +54,28 @@ class CustomInputField extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final borderColor = _getBorderColor(context);
+    final inputColor = context.themes.colors.inputField;
+    final borderColor = _getBorderColor(context, inputColor);
 
     return SizedBox(
       height: height,
       width: width,
       child: TextFormField(
+        onChanged: onChanged,
         controller: controller,
         obscureText: obscureToggleEnabled,
-        style: textStyle,
+        style: textStyle.copyWith(
+          color: validationState == ValidationState.invalid
+              ? inputColor.inputError
+              : textStyle.color,
+        ),
         cursorWidth: 1,
         cursorColor: cursorColor,
         validator: validator,
         decoration: InputDecoration(
+          errorText:
+              validationState == ValidationState.invalid ? errorText : null,
+          errorStyle: TextStyle(color: inputColor.inputError),
           contentPadding: EdgeInsets.symmetric(
             horizontal: horizontalPadding,
             vertical: verticalPadding,
@@ -75,7 +88,9 @@ class CustomInputField extends StatelessWidget {
             borderRadius: BorderRadius.circular(
               borderRadius,
             ),
-            borderSide: BorderSide(color: borderColor),
+            borderSide: BorderSide(
+              color: borderColor,
+            ),
           ),
           focusedBorder: OutlineInputBorder(
             borderRadius: BorderRadius.circular(

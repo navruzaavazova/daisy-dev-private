@@ -8,10 +8,12 @@ class PlatformsForm extends StatelessWidget {
   const PlatformsForm({
     super.key,
     this.module = const SocialAuthDiModule(),
-    required this.navigate,
+    required this.navigateToHome,
+    required this.navigateToBack,
   });
   final SocialAuthDiModule module;
-  final VoidCallback navigate;
+  final VoidCallback navigateToHome;
+  final VoidCallback navigateToBack;
 
   @override
   Widget build(BuildContext context) {
@@ -30,11 +32,40 @@ class PlatformsForm extends StatelessWidget {
                   listener: (context, state) {
                 if (state.appleStatus.isSuccess ||
                     state.googleSignInStatus.isSuccess) {
-                  navigate;
+                  navigateToHome;
                 } else if (state.appleDataStatus.isError ||
-                    state.googleIdTokenStatus.isError) {
+                    state.googleSignInStatus.isError) {
+                  ErrorDialog(
+                    bgColor: color.dialogColors.bgColor,
+                    title: locale.troubleApple,
+                    titleStyle: textStyle.sbBody16.copyWith(
+                      color: color.textColors.textWarmBlack,
+                    ),
+                    subtitle: locale.smthngWentWrong,
+                    subStyle: textStyle.mBody14.copyWith(
+                      color: color.textColors.textWarmBlack,
+                    ),
+                    buttonText: locale.retryWithApple,
+                    buttonBgColor: color.dialogColors.buttonBgColor,
+                    buttonFunc: () => navigateToBack,
+                  );
                 } else if (state.appleStatus.isError ||
-                    state.googleSignInStatus.isError) {}
+                    state.googleIdTokenStatus.isError) {
+                  ErrorDialog(
+                    bgColor: color.dialogColors.bgColor,
+                    title: locale.troubleGoogle,
+                    titleStyle: textStyle.sbBody16.copyWith(
+                      color: color.textColors.textWarmBlack,
+                    ),
+                    subtitle: locale.smthngWentWrong,
+                    subStyle: textStyle.mBody14.copyWith(
+                      color: color.textColors.textWarmBlack,
+                    ),
+                    buttonText: locale.tryGoogleAgain,
+                    buttonBgColor: color.dialogColors.buttonBgColor,
+                    buttonFunc: () => navigateToBack,
+                  );
+                }
               }, builder: (context, state) {
                 return Padding(
                   padding: EdgeInsets.symmetric(vertical: 24.h),

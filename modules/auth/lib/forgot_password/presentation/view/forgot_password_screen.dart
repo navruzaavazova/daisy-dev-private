@@ -29,6 +29,7 @@ class _ForgotPasswordScreenState extends State<ForgotPasswordScreen> {
     final assets = Assets.icons;
     final textStyle = context.themes.textStyles;
     final locale = context.appLocale;
+    String? emailError;
     return Scaffold(
       backgroundColor: color.bgColors.bgWarmBlack,
       body: SafeArea(
@@ -37,12 +38,8 @@ class _ForgotPasswordScreenState extends State<ForgotPasswordScreen> {
           if (state.status.isSuccess) {
             widget.router.navigateToVerifyOtp(
                 context: context, email: emailController.text);
-          } else if (state.status.isError && state.error != null) {
-            final message = "Error";
-            showAdaptiveAboutDialog(
-              context: context,
-              children: [Text(message)],
-            );
+          } else if (state.status.isError) {
+            emailError = state.emailError?.first;
           }
         }, builder: (context, bloc) {
           return Padding(
@@ -82,6 +79,10 @@ class _ForgotPasswordScreenState extends State<ForgotPasswordScreen> {
                         return null;
                       }
                     },
+                    errorText: emailError,
+                    onChanged: (p0) => context.read<ForgotPasswordBloc>().add(
+                          ResetEmailEvent(),
+                        ),
                   ),
                   CustomButton(
                     onPressed: () => context.read<ForgotPasswordBloc>().add(

@@ -15,6 +15,8 @@ T _$identity<T>(T value) => value;
 /// @nodoc
 mixin _$ResetPasswordState {
   Failure? get error;
+  List<String>? get nonFieldErrors;
+  List<String>? get newPassword;
   Statuses get status;
   String? get message;
 
@@ -32,16 +34,26 @@ mixin _$ResetPasswordState {
         (other.runtimeType == runtimeType &&
             other is ResetPasswordState &&
             (identical(other.error, error) || other.error == error) &&
+            const DeepCollectionEquality()
+                .equals(other.nonFieldErrors, nonFieldErrors) &&
+            const DeepCollectionEquality()
+                .equals(other.newPassword, newPassword) &&
             (identical(other.status, status) || other.status == status) &&
             (identical(other.message, message) || other.message == message));
   }
 
   @override
-  int get hashCode => Object.hash(runtimeType, error, status, message);
+  int get hashCode => Object.hash(
+      runtimeType,
+      error,
+      const DeepCollectionEquality().hash(nonFieldErrors),
+      const DeepCollectionEquality().hash(newPassword),
+      status,
+      message);
 
   @override
   String toString() {
-    return 'ResetPasswordState(error: $error, status: $status, message: $message)';
+    return 'ResetPasswordState(error: $error, nonFieldErrors: $nonFieldErrors, newPassword: $newPassword, status: $status, message: $message)';
   }
 }
 
@@ -51,7 +63,12 @@ abstract mixin class $ResetPasswordStateCopyWith<$Res> {
           ResetPasswordState value, $Res Function(ResetPasswordState) _then) =
       _$ResetPasswordStateCopyWithImpl;
   @useResult
-  $Res call({Failure? error, Statuses status, String? message});
+  $Res call(
+      {Failure? error,
+      List<String>? nonFieldErrors,
+      List<String>? newPassword,
+      Statuses status,
+      String? message});
 }
 
 /// @nodoc
@@ -68,6 +85,8 @@ class _$ResetPasswordStateCopyWithImpl<$Res>
   @override
   $Res call({
     Object? error = freezed,
+    Object? nonFieldErrors = freezed,
+    Object? newPassword = freezed,
     Object? status = null,
     Object? message = freezed,
   }) {
@@ -76,6 +95,14 @@ class _$ResetPasswordStateCopyWithImpl<$Res>
           ? _self.error
           : error // ignore: cast_nullable_to_non_nullable
               as Failure?,
+      nonFieldErrors: freezed == nonFieldErrors
+          ? _self.nonFieldErrors
+          : nonFieldErrors // ignore: cast_nullable_to_non_nullable
+              as List<String>?,
+      newPassword: freezed == newPassword
+          ? _self.newPassword
+          : newPassword // ignore: cast_nullable_to_non_nullable
+              as List<String>?,
       status: null == status
           ? _self.status
           : status // ignore: cast_nullable_to_non_nullable
@@ -181,14 +208,16 @@ extension ResetPasswordStatePatterns on ResetPasswordState {
 
   @optionalTypeArgs
   TResult maybeWhen<TResult extends Object?>(
-    TResult Function(Failure? error, Statuses status, String? message)?
+    TResult Function(Failure? error, List<String>? nonFieldErrors,
+            List<String>? newPassword, Statuses status, String? message)?
         $default, {
     required TResult orElse(),
   }) {
     final _that = this;
     switch (_that) {
       case _ResetPasswordState() when $default != null:
-        return $default(_that.error, _that.status, _that.message);
+        return $default(_that.error, _that.nonFieldErrors, _that.newPassword,
+            _that.status, _that.message);
       case _:
         return orElse();
     }
@@ -209,12 +238,15 @@ extension ResetPasswordStatePatterns on ResetPasswordState {
 
   @optionalTypeArgs
   TResult when<TResult extends Object?>(
-    TResult Function(Failure? error, Statuses status, String? message) $default,
+    TResult Function(Failure? error, List<String>? nonFieldErrors,
+            List<String>? newPassword, Statuses status, String? message)
+        $default,
   ) {
     final _that = this;
     switch (_that) {
       case _ResetPasswordState():
-        return $default(_that.error, _that.status, _that.message);
+        return $default(_that.error, _that.nonFieldErrors, _that.newPassword,
+            _that.status, _that.message);
       case _:
         throw StateError('Unexpected subclass');
     }
@@ -234,13 +266,15 @@ extension ResetPasswordStatePatterns on ResetPasswordState {
 
   @optionalTypeArgs
   TResult? whenOrNull<TResult extends Object?>(
-    TResult? Function(Failure? error, Statuses status, String? message)?
+    TResult? Function(Failure? error, List<String>? nonFieldErrors,
+            List<String>? newPassword, Statuses status, String? message)?
         $default,
   ) {
     final _that = this;
     switch (_that) {
       case _ResetPasswordState() when $default != null:
-        return $default(_that.error, _that.status, _that.message);
+        return $default(_that.error, _that.nonFieldErrors, _that.newPassword,
+            _that.status, _that.message);
       case _:
         return null;
     }
@@ -251,11 +285,37 @@ extension ResetPasswordStatePatterns on ResetPasswordState {
 
 class _ResetPasswordState extends ResetPasswordState {
   const _ResetPasswordState(
-      {this.error, this.status = Statuses.initial, this.message})
-      : super._();
+      {this.error,
+      final List<String>? nonFieldErrors,
+      final List<String>? newPassword,
+      this.status = Statuses.initial,
+      this.message})
+      : _nonFieldErrors = nonFieldErrors,
+        _newPassword = newPassword,
+        super._();
 
   @override
   final Failure? error;
+  final List<String>? _nonFieldErrors;
+  @override
+  List<String>? get nonFieldErrors {
+    final value = _nonFieldErrors;
+    if (value == null) return null;
+    if (_nonFieldErrors is EqualUnmodifiableListView) return _nonFieldErrors;
+    // ignore: implicit_dynamic_type
+    return EqualUnmodifiableListView(value);
+  }
+
+  final List<String>? _newPassword;
+  @override
+  List<String>? get newPassword {
+    final value = _newPassword;
+    if (value == null) return null;
+    if (_newPassword is EqualUnmodifiableListView) return _newPassword;
+    // ignore: implicit_dynamic_type
+    return EqualUnmodifiableListView(value);
+  }
+
   @override
   @JsonKey()
   final Statuses status;
@@ -276,16 +336,26 @@ class _ResetPasswordState extends ResetPasswordState {
         (other.runtimeType == runtimeType &&
             other is _ResetPasswordState &&
             (identical(other.error, error) || other.error == error) &&
+            const DeepCollectionEquality()
+                .equals(other._nonFieldErrors, _nonFieldErrors) &&
+            const DeepCollectionEquality()
+                .equals(other._newPassword, _newPassword) &&
             (identical(other.status, status) || other.status == status) &&
             (identical(other.message, message) || other.message == message));
   }
 
   @override
-  int get hashCode => Object.hash(runtimeType, error, status, message);
+  int get hashCode => Object.hash(
+      runtimeType,
+      error,
+      const DeepCollectionEquality().hash(_nonFieldErrors),
+      const DeepCollectionEquality().hash(_newPassword),
+      status,
+      message);
 
   @override
   String toString() {
-    return 'ResetPasswordState(error: $error, status: $status, message: $message)';
+    return 'ResetPasswordState(error: $error, nonFieldErrors: $nonFieldErrors, newPassword: $newPassword, status: $status, message: $message)';
   }
 }
 
@@ -297,7 +367,12 @@ abstract mixin class _$ResetPasswordStateCopyWith<$Res>
       __$ResetPasswordStateCopyWithImpl;
   @override
   @useResult
-  $Res call({Failure? error, Statuses status, String? message});
+  $Res call(
+      {Failure? error,
+      List<String>? nonFieldErrors,
+      List<String>? newPassword,
+      Statuses status,
+      String? message});
 }
 
 /// @nodoc
@@ -314,6 +389,8 @@ class __$ResetPasswordStateCopyWithImpl<$Res>
   @pragma('vm:prefer-inline')
   $Res call({
     Object? error = freezed,
+    Object? nonFieldErrors = freezed,
+    Object? newPassword = freezed,
     Object? status = null,
     Object? message = freezed,
   }) {
@@ -322,6 +399,14 @@ class __$ResetPasswordStateCopyWithImpl<$Res>
           ? _self.error
           : error // ignore: cast_nullable_to_non_nullable
               as Failure?,
+      nonFieldErrors: freezed == nonFieldErrors
+          ? _self._nonFieldErrors
+          : nonFieldErrors // ignore: cast_nullable_to_non_nullable
+              as List<String>?,
+      newPassword: freezed == newPassword
+          ? _self._newPassword
+          : newPassword // ignore: cast_nullable_to_non_nullable
+              as List<String>?,
       status: null == status
           ? _self.status
           : status // ignore: cast_nullable_to_non_nullable

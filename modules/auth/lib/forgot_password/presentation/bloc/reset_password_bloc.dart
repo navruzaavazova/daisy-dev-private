@@ -16,6 +16,7 @@ class ResetPasswordBloc
   })  : _resetPasswordUseCase = resetPasswordUseCase,
         super(ResetPasswordState()) {
     on<SetResetPasswordEvent>(_resetPassword);
+    on<ResetSendEvent>(_resetSend);
   }
   final ResetPasswordUseCase _resetPasswordUseCase;
 
@@ -39,6 +40,9 @@ class ResetPasswordBloc
     result.fold(
       onFailure: (f) => emit(
         state.copyWith(
+          nonFieldErrors:
+              f is ServerFailure ? f.errorDto?.nonFieldErrors : null,
+          newPassword: f is ServerFailure? f.errorDto?.newPassword: null,
           error: f,
           status: Statuses.error,
         ),
@@ -50,4 +54,9 @@ class ResetPasswordBloc
       ),
     );
   }
+
+  void _resetSend(ResetSendEvent event, Emitter<ResetPasswordState> emit) =>
+      emit(
+        state.copyWith(status: Statuses.initial),
+      );
 }

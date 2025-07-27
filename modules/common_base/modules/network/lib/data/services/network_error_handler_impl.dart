@@ -43,9 +43,9 @@ class NetworkErrorHandlerImpl implements NetworkErrorHandler {
       throw ServerFailure(
         message: errorMessage.error ?? '',
         statusCode: statusCode,
-        messages: errorMessage.errors,
+        errorDto: errorMessage,
       );
-      
+
     } catch (e, s) {
       _talker.error(e, s);
       throw UnhandledFailure(e, s);

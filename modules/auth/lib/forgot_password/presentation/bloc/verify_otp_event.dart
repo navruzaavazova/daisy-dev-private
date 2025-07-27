@@ -20,3 +20,7 @@ class SetOtpCompletedEvent extends VerifyOtpEvent {
 
   final String otpValue;
 }
+
+class ResetVerifyOtpEvent extends VerifyOtpEvent {
+  const ResetVerifyOtpEvent();
+}

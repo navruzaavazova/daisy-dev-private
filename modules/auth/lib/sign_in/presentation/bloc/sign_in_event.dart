@@ -14,3 +14,7 @@ class SetSignInEvent extends SignInEvent {
   final String email;
   final String password;
 }
+
+class SignInResetEvent extends SignInEvent {
+  const SignInResetEvent();
+}

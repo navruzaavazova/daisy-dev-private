@@ -5,7 +5,9 @@ import 'package:navigation/navigation.dart';
 
 class SignUpRouterImpl implements SignUpRouter {
   @override
-  void navigateToMainScreen(BuildContext context) {}
+  void navigateToMainScreen(BuildContext context) => context.router.replace(
+        HomeScreenRoute(),
+      );
 
   @override
   void navigateToSignIn(BuildContext context) => context.router.replace(
@@ -16,4 +18,7 @@ class SignUpRouterImpl implements SignUpRouter {
   void navigateToEmailSent(BuildContext context) => context.router.replace(
         EmailSentScreenRoute(),
       );
+
+  @override
+  void navigateToBack(BuildContext context) => context.router.pop();
 }

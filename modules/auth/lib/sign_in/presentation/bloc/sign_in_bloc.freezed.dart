@@ -15,11 +15,8 @@ T _$identity<T>(T value) => value;
 /// @nodoc
 mixin _$SignInState {
   Failure? get error;
+  List<String>? get nonFieldErrors;
   Statuses get signInStatus;
-  Statuses get googleSignInStatus;
-  Statuses get googleIdTokenStatus;
-  Statuses get appleStatus;
-  Statuses get appleDataStatus;
 
   /// Create a copy of SignInState
   /// with the given fields replaced by the non-null parameter values.
@@ -34,25 +31,19 @@ mixin _$SignInState {
         (other.runtimeType == runtimeType &&
             other is SignInState &&
             (identical(other.error, error) || other.error == error) &&
+            const DeepCollectionEquality()
+                .equals(other.nonFieldErrors, nonFieldErrors) &&
             (identical(other.signInStatus, signInStatus) ||
-                other.signInStatus == signInStatus) &&
-            (identical(other.googleSignInStatus, googleSignInStatus) ||
-                other.googleSignInStatus == googleSignInStatus) &&
-            (identical(other.googleIdTokenStatus, googleIdTokenStatus) ||
-                other.googleIdTokenStatus == googleIdTokenStatus) &&
-            (identical(other.appleStatus, appleStatus) ||
-                other.appleStatus == appleStatus) &&
-            (identical(other.appleDataStatus, appleDataStatus) ||
-                other.appleDataStatus == appleDataStatus));
+                other.signInStatus == signInStatus));
   }
 
   @override
-  int get hashCode => Object.hash(runtimeType, error, signInStatus,
-      googleSignInStatus, googleIdTokenStatus, appleStatus, appleDataStatus);
+  int get hashCode => Object.hash(runtimeType, error,
+      const DeepCollectionEquality().hash(nonFieldErrors), signInStatus);
 
   @override
   String toString() {
-    return 'SignInState(error: $error, signInStatus: $signInStatus, googleSignInStatus: $googleSignInStatus, googleIdTokenStatus: $googleIdTokenStatus, appleStatus: $appleStatus, appleDataStatus: $appleDataStatus)';
+    return 'SignInState(error: $error, nonFieldErrors: $nonFieldErrors, signInStatus: $signInStatus)';
   }
 }
 
@@ -63,12 +54,7 @@ abstract mixin class $SignInStateCopyWith<$Res> {
       _$SignInStateCopyWithImpl;
   @useResult
   $Res call(
-      {Failure? error,
-      Statuses signInStatus,
-      Statuses googleSignInStatus,
-      Statuses googleIdTokenStatus,
-      Statuses appleStatus,
-      Statuses appleDataStatus});
+      {Failure? error, List<String>? nonFieldErrors, Statuses signInStatus});
 }
 
 /// @nodoc
@@ -84,36 +70,21 @@ class _$SignInStateCopyWithImpl<$Res> implements $SignInStateCopyWith<$Res> {
   @override
   $Res call({
     Object? error = freezed,
+    Object? nonFieldErrors = freezed,
     Object? signInStatus = null,
-    Object? googleSignInStatus = null,
-    Object? googleIdTokenStatus = null,
-    Object? appleStatus = null,
-    Object? appleDataStatus = null,
   }) {
     return _then(_self.copyWith(
       error: freezed == error
           ? _self.error
           : error // ignore: cast_nullable_to_non_nullable
               as Failure?,
+      nonFieldErrors: freezed == nonFieldErrors
+          ? _self.nonFieldErrors
+          : nonFieldErrors // ignore: cast_nullable_to_non_nullable
+              as List<String>?,
       signInStatus: null == signInStatus
           ? _self.signInStatus
           : signInStatus // ignore: cast_nullable_to_non_nullable
-              as Statuses,
-      googleSignInStatus: null == googleSignInStatus
-          ? _self.googleSignInStatus
-          : googleSignInStatus // ignore: cast_nullable_to_non_nullable
-              as Statuses,
-      googleIdTokenStatus: null == googleIdTokenStatus
-          ? _self.googleIdTokenStatus
-          : googleIdTokenStatus // ignore: cast_nullable_to_non_nullable
-              as Statuses,
-      appleStatus: null == appleStatus
-          ? _self.appleStatus
-          : appleStatus // ignore: cast_nullable_to_non_nullable
-              as Statuses,
-      appleDataStatus: null == appleDataStatus
-          ? _self.appleDataStatus
-          : appleDataStatus // ignore: cast_nullable_to_non_nullable
               as Statuses,
     ));
   }
@@ -212,26 +183,15 @@ extension SignInStatePatterns on SignInState {
 
   @optionalTypeArgs
   TResult maybeWhen<TResult extends Object?>(
-    TResult Function(
-            Failure? error,
-            Statuses signInStatus,
-            Statuses googleSignInStatus,
-            Statuses googleIdTokenStatus,
-            Statuses appleStatus,
-            Statuses appleDataStatus)?
+    TResult Function(Failure? error, List<String>? nonFieldErrors,
+            Statuses signInStatus)?
         $default, {
     required TResult orElse(),
   }) {
     final _that = this;
     switch (_that) {
       case _SignInState() when $default != null:
-        return $default(
-            _that.error,
-            _that.signInStatus,
-            _that.googleSignInStatus,
-            _that.googleIdTokenStatus,
-            _that.appleStatus,
-            _that.appleDataStatus);
+        return $default(_that.error, _that.nonFieldErrors, _that.signInStatus);
       case _:
         return orElse();
     }
@@ -253,24 +213,13 @@ extension SignInStatePatterns on SignInState {
   @optionalTypeArgs
   TResult when<TResult extends Object?>(
     TResult Function(
-            Failure? error,
-            Statuses signInStatus,
-            Statuses googleSignInStatus,
-            Statuses googleIdTokenStatus,
-            Statuses appleStatus,
-            Statuses appleDataStatus)
+            Failure? error, List<String>? nonFieldErrors, Statuses signInStatus)
         $default,
   ) {
     final _that = this;
     switch (_that) {
       case _SignInState():
-        return $default(
-            _that.error,
-            _that.signInStatus,
-            _that.googleSignInStatus,
-            _that.googleIdTokenStatus,
-            _that.appleStatus,
-            _that.appleDataStatus);
+        return $default(_that.error, _that.nonFieldErrors, _that.signInStatus);
       case _:
         throw StateError('Unexpected subclass');
     }
@@ -290,25 +239,14 @@ extension SignInStatePatterns on SignInState {
 
   @optionalTypeArgs
   TResult? whenOrNull<TResult extends Object?>(
-    TResult? Function(
-            Failure? error,
-            Statuses signInStatus,
-            Statuses googleSignInStatus,
-            Statuses googleIdTokenStatus,
-            Statuses appleStatus,
-            Statuses appleDataStatus)?
+    TResult? Function(Failure? error, List<String>? nonFieldErrors,
+            Statuses signInStatus)?
         $default,
   ) {
     final _that = this;
     switch (_that) {
       case _SignInState() when $default != null:
-        return $default(
-            _that.error,
-            _that.signInStatus,
-            _that.googleSignInStatus,
-            _that.googleIdTokenStatus,
-            _that.appleStatus,
-            _that.appleDataStatus);
+        return $default(_that.error, _that.nonFieldErrors, _that.signInStatus);
       case _:
         return null;
     }
@@ -320,30 +258,26 @@ extension SignInStatePatterns on SignInState {
 class _SignInState extends SignInState {
   const _SignInState(
       {this.error,
-      this.signInStatus = Statuses.initial,
-      this.googleSignInStatus = Statuses.initial,
-      this.googleIdTokenStatus = Statuses.initial,
-      this.appleStatus = Statuses.initial,
-      this.appleDataStatus = Statuses.initial})
-      : super._();
+      final List<String>? nonFieldErrors,
+      this.signInStatus = Statuses.initial})
+      : _nonFieldErrors = nonFieldErrors,
+        super._();
 
   @override
   final Failure? error;
+  final List<String>? _nonFieldErrors;
+  @override
+  List<String>? get nonFieldErrors {
+    final value = _nonFieldErrors;
+    if (value == null) return null;
+    if (_nonFieldErrors is EqualUnmodifiableListView) return _nonFieldErrors;
+    // ignore: implicit_dynamic_type
+    return EqualUnmodifiableListView(value);
+  }
+
   @override
   @JsonKey()
   final Statuses signInStatus;
-  @override
-  @JsonKey()
-  final Statuses googleSignInStatus;
-  @override
-  @JsonKey()
-  final Statuses googleIdTokenStatus;
-  @override
-  @JsonKey()
-  final Statuses appleStatus;
-  @override
-  @JsonKey()
-  final Statuses appleDataStatus;
 
   /// Create a copy of SignInState
   /// with the given fields replaced by the non-null parameter values.
@@ -359,25 +293,19 @@ class _SignInState extends SignInState {
         (other.runtimeType == runtimeType &&
             other is _SignInState &&
             (identical(other.error, error) || other.error == error) &&
+            const DeepCollectionEquality()
+                .equals(other._nonFieldErrors, _nonFieldErrors) &&
             (identical(other.signInStatus, signInStatus) ||
-                other.signInStatus == signInStatus) &&
-            (identical(other.googleSignInStatus, googleSignInStatus) ||
-                other.googleSignInStatus == googleSignInStatus) &&
-            (identical(other.googleIdTokenStatus, googleIdTokenStatus) ||
-                other.googleIdTokenStatus == googleIdTokenStatus) &&
-            (identical(other.appleStatus, appleStatus) ||
-                other.appleStatus == appleStatus) &&
-            (identical(other.appleDataStatus, appleDataStatus) ||
-                other.appleDataStatus == appleDataStatus));
+                other.signInStatus == signInStatus));
   }
 
   @override
-  int get hashCode => Object.hash(runtimeType, error, signInStatus,
-      googleSignInStatus, googleIdTokenStatus, appleStatus, appleDataStatus);
+  int get hashCode => Object.hash(runtimeType, error,
+      const DeepCollectionEquality().hash(_nonFieldErrors), signInStatus);
 
   @override
   String toString() {
-    return 'SignInState(error: $error, signInStatus: $signInStatus, googleSignInStatus: $googleSignInStatus, googleIdTokenStatus: $googleIdTokenStatus, appleStatus: $appleStatus, appleDataStatus: $appleDataStatus)';
+    return 'SignInState(error: $error, nonFieldErrors: $nonFieldErrors, signInStatus: $signInStatus)';
   }
 }
 
@@ -390,12 +318,7 @@ abstract mixin class _$SignInStateCopyWith<$Res>
   @override
   @useResult
   $Res call(
-      {Failure? error,
-      Statuses signInStatus,
-      Statuses googleSignInStatus,
-      Statuses googleIdTokenStatus,
-      Statuses appleStatus,
-      Statuses appleDataStatus});
+      {Failure? error, List<String>? nonFieldErrors, Statuses signInStatus});
 }
 
 /// @nodoc
@@ -411,36 +334,21 @@ class __$SignInStateCopyWithImpl<$Res> implements _$SignInStateCopyWith<$Res> {
   @pragma('vm:prefer-inline')
   $Res call({
     Object? error = freezed,
+    Object? nonFieldErrors = freezed,
     Object? signInStatus = null,
-    Object? googleSignInStatus = null,
-    Object? googleIdTokenStatus = null,
-    Object? appleStatus = null,
-    Object? appleDataStatus = null,
   }) {
     return _then(_SignInState(
       error: freezed == error
           ? _self.error
           : error // ignore: cast_nullable_to_non_nullable
               as Failure?,
+      nonFieldErrors: freezed == nonFieldErrors
+          ? _self._nonFieldErrors
+          : nonFieldErrors // ignore: cast_nullable_to_non_nullable
+              as List<String>?,
       signInStatus: null == signInStatus
           ? _self.signInStatus
           : signInStatus // ignore: cast_nullable_to_non_nullable
-              as Statuses,
-      googleSignInStatus: null == googleSignInStatus
-          ? _self.googleSignInStatus
-          : googleSignInStatus // ignore: cast_nullable_to_non_nullable
-              as Statuses,
-      googleIdTokenStatus: null == googleIdTokenStatus
-          ? _self.googleIdTokenStatus
-          : googleIdTokenStatus // ignore: cast_nullable_to_non_nullable
-              as Statuses,
-      appleStatus: null == appleStatus
-          ? _self.appleStatus
-          : appleStatus // ignore: cast_nullable_to_non_nullable
-              as Statuses,
-      appleDataStatus: null == appleDataStatus
-          ? _self.appleDataStatus
-          : appleDataStatus // ignore: cast_nullable_to_non_nullable
               as Statuses,
     ));
   }

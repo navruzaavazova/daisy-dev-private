@@ -5,5 +5,6 @@ abstract interface class SignInRouter {
 
   void navigateToSignUp(BuildContext context);
 
-  void forgotPassword(BuildContext context);
+  void navigateToForgotPassword(BuildContext context);
+  void navigateToBack(BuildContext context);
 }

@@ -14,6 +14,7 @@ class SignUpBloc extends BaseBloc<SignUpEvent, SignUpState> {
       : _signUpUseCase = signUpUseCase,
         super(SignUpState()) {
     on<SetSignUpEvent>(_signUp);
+    on<SignUpResetEvent>(_signUpReset);
   }
   final SignUpUseCase _signUpUseCase;
 
@@ -33,12 +34,21 @@ class SignUpBloc extends BaseBloc<SignUpEvent, SignUpState> {
       ),
     );
     result.fold(
-      onFailure: (f) => emit(
-        state.copyWith(
-          error: f,
-          signUpStatus: Statuses.error,
-        ),
-      ),
+      onFailure: (f) {
+        if ( f is ServerFailure) {
+          emit(
+            state.copyWith(
+              error: f,
+              email: f.errorDto?.email,
+              password: f.errorDto?.password,
+              confirmPassword: f.errorDto?.confirmPassword,
+              name: f.errorDto?.firstName,
+              signUpStatus: Statuses.error,
+            ),
+          );
+        }
+
+      },
       onSuccess: (s) => emit(
         state.copyWith(
           signUpStatus: Statuses.success,
@@ -46,4 +56,10 @@ class SignUpBloc extends BaseBloc<SignUpEvent, SignUpState> {
       ),
     );
   }
+
+  void _signUpReset(SignUpResetEvent event, Emitter<SignUpState> emit) => emit(
+        state.copyWith(
+          signUpStatus: Statuses.initial,
+        ),
+      );
 }

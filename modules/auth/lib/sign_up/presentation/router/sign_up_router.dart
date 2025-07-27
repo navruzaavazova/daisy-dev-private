@@ -6,4 +6,6 @@ abstract interface class SignUpRouter {
   void navigateToSignIn(BuildContext context);
 
   void navigateToEmailSent(BuildContext context);
+
+  void navigateToBack(BuildContext context);
 }

@@ -10,12 +10,20 @@ class SignUpTextForm extends StatelessWidget {
     required this.emailController,
     required this.passwordController,
     required this.confirmPasswordController,
+    this.nameError,
+    this.emailError,
+    this.passwordError,
+    this.confirmPasswordError,
   });
 
   final TextEditingController nameController;
   final TextEditingController emailController;
   final TextEditingController passwordController;
   final TextEditingController confirmPasswordController;
+  final String? nameError;
+  final String? emailError;
+  final String? passwordError;
+  final String? confirmPasswordError;
 
   @override
   Widget build(BuildContext context) {
@@ -41,6 +49,7 @@ class SignUpTextForm extends StatelessWidget {
             bgColor: color.inputField.bgActive,
             defaultBorderColor: color.inputField.greyBorder,
             cursorColor: color.inputField.cursorColor,
+            errorText: nameError,
           ),
           CustomInputField(
             hintText: locale.emailDomain,
@@ -63,6 +72,8 @@ class SignUpTextForm extends StatelessWidget {
                 return null;
               }
             },
+            errorText: emailError,
+
           ),
           CustomInputField(
             hintText: locale.password,
@@ -79,6 +90,7 @@ class SignUpTextForm extends StatelessWidget {
             bgColor: color.inputField.bgActive,
             defaultBorderColor: color.inputField.greyBorder,
             cursorColor: color.inputField.cursorColor,
+            errorText: passwordError,
           ),
           CustomInputField(
             hintText: locale.confirmPassword,
@@ -95,6 +107,7 @@ class SignUpTextForm extends StatelessWidget {
             bgColor: color.inputField.bgActive,
             defaultBorderColor: color.inputField.greyBorder,
             cursorColor: color.inputField.cursorColor,
+            errorText: confirmPasswordError,
           ),
         ],
       ),

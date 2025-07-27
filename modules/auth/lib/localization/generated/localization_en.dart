@@ -102,4 +102,19 @@ class L10nEn extends L10n {
 
   @override
   String get tConfirm => 'Confirm';
+
+  @override
+  String get tryGoogleAgain => 'Try Google Again';
+
+  @override
+  String get retryWithApple => 'Retry with Apple';
+
+  @override
+  String get troubleGoogle => 'Trouble signing in with Google';
+
+  @override
+  String get troubleApple => 'Trouble signing in with Apple';
+
+  @override
+  String get smthngWentWrong => 'Something went wrong. Please check your connection or try again in a moment.';
 }

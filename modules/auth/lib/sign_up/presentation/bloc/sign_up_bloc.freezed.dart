@@ -15,10 +15,11 @@ T _$identity<T>(T value) => value;
 /// @nodoc
 mixin _$SignUpState {
   Failure? get error;
+  List<String>? get name;
+  List<String>? get password;
+  List<String>? get email;
+  List<String>? get confirmPassword;
   Statuses get signUpStatus;
-  String? get name;
-  String? get email;
-  String? get isActive;
 
   /// Create a copy of SignUpState
   /// with the given fields replaced by the non-null parameter values.
@@ -33,21 +34,28 @@ mixin _$SignUpState {
         (other.runtimeType == runtimeType &&
             other is SignUpState &&
             (identical(other.error, error) || other.error == error) &&
+            const DeepCollectionEquality().equals(other.name, name) &&
+            const DeepCollectionEquality().equals(other.password, password) &&
+            const DeepCollectionEquality().equals(other.email, email) &&
+            const DeepCollectionEquality()
+                .equals(other.confirmPassword, confirmPassword) &&
             (identical(other.signUpStatus, signUpStatus) ||
-                other.signUpStatus == signUpStatus) &&
-            (identical(other.name, name) || other.name == name) &&
-            (identical(other.email, email) || other.email == email) &&
-            (identical(other.isActive, isActive) ||
-                other.isActive == isActive));
+                other.signUpStatus == signUpStatus));
   }
 
   @override
-  int get hashCode =>
-      Object.hash(runtimeType, error, signUpStatus, name, email, isActive);
+  int get hashCode => Object.hash(
+      runtimeType,
+      error,
+      const DeepCollectionEquality().hash(name),
+      const DeepCollectionEquality().hash(password),
+      const DeepCollectionEquality().hash(email),
+      const DeepCollectionEquality().hash(confirmPassword),
+      signUpStatus);
 
   @override
   String toString() {
-    return 'SignUpState(error: $error, signUpStatus: $signUpStatus, name: $name, email: $email, isActive: $isActive)';
+    return 'SignUpState(error: $error, name: $name, password: $password, email: $email, confirmPassword: $confirmPassword, signUpStatus: $signUpStatus)';
   }
 }
 
@@ -59,10 +67,11 @@ abstract mixin class $SignUpStateCopyWith<$Res> {
   @useResult
   $Res call(
       {Failure? error,
-      Statuses signUpStatus,
-      String? name,
-      String? email,
-      String? isActive});
+      List<String>? name,
+      List<String>? password,
+      List<String>? email,
+      List<String>? confirmPassword,
+      Statuses signUpStatus});
 }
 
 /// @nodoc
@@ -78,32 +87,37 @@ class _$SignUpStateCopyWithImpl<$Res> implements $SignUpStateCopyWith<$Res> {
   @override
   $Res call({
     Object? error = freezed,
-    Object? signUpStatus = null,
     Object? name = freezed,
+    Object? password = freezed,
     Object? email = freezed,
-    Object? isActive = freezed,
+    Object? confirmPassword = freezed,
+    Object? signUpStatus = null,
   }) {
     return _then(_self.copyWith(
       error: freezed == error
           ? _self.error
           : error // ignore: cast_nullable_to_non_nullable
               as Failure?,
+      name: freezed == name
+          ? _self.name
+          : name // ignore: cast_nullable_to_non_nullable
+              as List<String>?,
+      password: freezed == password
+          ? _self.password
+          : password // ignore: cast_nullable_to_non_nullable
+              as List<String>?,
+      email: freezed == email
+          ? _self.email
+          : email // ignore: cast_nullable_to_non_nullable
+              as List<String>?,
+      confirmPassword: freezed == confirmPassword
+          ? _self.confirmPassword
+          : confirmPassword // ignore: cast_nullable_to_non_nullable
+              as List<String>?,
       signUpStatus: null == signUpStatus
           ? _self.signUpStatus
           : signUpStatus // ignore: cast_nullable_to_non_nullable
               as Statuses,
-      name: freezed == name
-          ? _self.name
-          : name // ignore: cast_nullable_to_non_nullable
-              as String?,
-      email: freezed == email
-          ? _self.email
-          : email // ignore: cast_nullable_to_non_nullable
-              as String?,
-      isActive: freezed == isActive
-          ? _self.isActive
-          : isActive // ignore: cast_nullable_to_non_nullable
-              as String?,
     ));
   }
 }
@@ -201,16 +215,21 @@ extension SignUpStatePatterns on SignUpState {
 
   @optionalTypeArgs
   TResult maybeWhen<TResult extends Object?>(
-    TResult Function(Failure? error, Statuses signUpStatus, String? name,
-            String? email, String? isActive)?
+    TResult Function(
+            Failure? error,
+            List<String>? name,
+            List<String>? password,
+            List<String>? email,
+            List<String>? confirmPassword,
+            Statuses signUpStatus)?
         $default, {
     required TResult orElse(),
   }) {
     final _that = this;
     switch (_that) {
       case _SignUpState() when $default != null:
-        return $default(_that.error, _that.signUpStatus, _that.name,
-            _that.email, _that.isActive);
+        return $default(_that.error, _that.name, _that.password, _that.email,
+            _that.confirmPassword, _that.signUpStatus);
       case _:
         return orElse();
     }
@@ -231,15 +250,20 @@ extension SignUpStatePatterns on SignUpState {
 
   @optionalTypeArgs
   TResult when<TResult extends Object?>(
-    TResult Function(Failure? error, Statuses signUpStatus, String? name,
-            String? email, String? isActive)
+    TResult Function(
+            Failure? error,
+            List<String>? name,
+            List<String>? password,
+            List<String>? email,
+            List<String>? confirmPassword,
+            Statuses signUpStatus)
         $default,
   ) {
     final _that = this;
     switch (_that) {
       case _SignUpState():
-        return $default(_that.error, _that.signUpStatus, _that.name,
-            _that.email, _that.isActive);
+        return $default(_that.error, _that.name, _that.password, _that.email,
+            _that.confirmPassword, _that.signUpStatus);
       case _:
         throw StateError('Unexpected subclass');
     }
@@ -259,15 +283,20 @@ extension SignUpStatePatterns on SignUpState {
 
   @optionalTypeArgs
   TResult? whenOrNull<TResult extends Object?>(
-    TResult? Function(Failure? error, Statuses signUpStatus, String? name,
-            String? email, String? isActive)?
+    TResult? Function(
+            Failure? error,
+            List<String>? name,
+            List<String>? password,
+            List<String>? email,
+            List<String>? confirmPassword,
+            Statuses signUpStatus)?
         $default,
   ) {
     final _that = this;
     switch (_that) {
       case _SignUpState() when $default != null:
-        return $default(_that.error, _that.signUpStatus, _that.name,
-            _that.email, _that.isActive);
+        return $default(_that.error, _that.name, _that.password, _that.email,
+            _that.confirmPassword, _that.signUpStatus);
       case _:
         return null;
     }
@@ -279,23 +308,62 @@ extension SignUpStatePatterns on SignUpState {
 class _SignUpState extends SignUpState {
   const _SignUpState(
       {this.error,
-      this.signUpStatus = Statuses.initial,
-      this.name,
-      this.email,
-      this.isActive})
-      : super._();
+      final List<String>? name,
+      final List<String>? password,
+      final List<String>? email,
+      final List<String>? confirmPassword,
+      this.signUpStatus = Statuses.initial})
+      : _name = name,
+        _password = password,
+        _email = email,
+        _confirmPassword = confirmPassword,
+        super._();
 
   @override
   final Failure? error;
+  final List<String>? _name;
+  @override
+  List<String>? get name {
+    final value = _name;
+    if (value == null) return null;
+    if (_name is EqualUnmodifiableListView) return _name;
+    // ignore: implicit_dynamic_type
+    return EqualUnmodifiableListView(value);
+  }
+
+  final List<String>? _password;
+  @override
+  List<String>? get password {
+    final value = _password;
+    if (value == null) return null;
+    if (_password is EqualUnmodifiableListView) return _password;
+    // ignore: implicit_dynamic_type
+    return EqualUnmodifiableListView(value);
+  }
+
+  final List<String>? _email;
+  @override
+  List<String>? get email {
+    final value = _email;
+    if (value == null) return null;
+    if (_email is EqualUnmodifiableListView) return _email;
+    // ignore: implicit_dynamic_type
+    return EqualUnmodifiableListView(value);
+  }
+
+  final List<String>? _confirmPassword;
+  @override
+  List<String>? get confirmPassword {
+    final value = _confirmPassword;
+    if (value == null) return null;
+    if (_confirmPassword is EqualUnmodifiableListView) return _confirmPassword;
+    // ignore: implicit_dynamic_type
+    return EqualUnmodifiableListView(value);
+  }
+
   @override
   @JsonKey()
   final Statuses signUpStatus;
-  @override
-  final String? name;
-  @override
-  final String? email;
-  @override
-  final String? isActive;
 
   /// Create a copy of SignUpState
   /// with the given fields replaced by the non-null parameter values.
@@ -311,21 +379,28 @@ class _SignUpState extends SignUpState {
         (other.runtimeType == runtimeType &&
             other is _SignUpState &&
             (identical(other.error, error) || other.error == error) &&
+            const DeepCollectionEquality().equals(other._name, _name) &&
+            const DeepCollectionEquality().equals(other._password, _password) &&
+            const DeepCollectionEquality().equals(other._email, _email) &&
+            const DeepCollectionEquality()
+                .equals(other._confirmPassword, _confirmPassword) &&
             (identical(other.signUpStatus, signUpStatus) ||
-                other.signUpStatus == signUpStatus) &&
-            (identical(other.name, name) || other.name == name) &&
-            (identical(other.email, email) || other.email == email) &&
-            (identical(other.isActive, isActive) ||
-                other.isActive == isActive));
+                other.signUpStatus == signUpStatus));
   }
 
   @override
-  int get hashCode =>
-      Object.hash(runtimeType, error, signUpStatus, name, email, isActive);
+  int get hashCode => Object.hash(
+      runtimeType,
+      error,
+      const DeepCollectionEquality().hash(_name),
+      const DeepCollectionEquality().hash(_password),
+      const DeepCollectionEquality().hash(_email),
+      const DeepCollectionEquality().hash(_confirmPassword),
+      signUpStatus);
 
   @override
   String toString() {
-    return 'SignUpState(error: $error, signUpStatus: $signUpStatus, name: $name, email: $email, isActive: $isActive)';
+    return 'SignUpState(error: $error, name: $name, password: $password, email: $email, confirmPassword: $confirmPassword, signUpStatus: $signUpStatus)';
   }
 }
 
@@ -339,10 +414,11 @@ abstract mixin class _$SignUpStateCopyWith<$Res>
   @useResult
   $Res call(
       {Failure? error,
-      Statuses signUpStatus,
-      String? name,
-      String? email,
-      String? isActive});
+      List<String>? name,
+      List<String>? password,
+      List<String>? email,
+      List<String>? confirmPassword,
+      Statuses signUpStatus});
 }
 
 /// @nodoc
@@ -358,32 +434,37 @@ class __$SignUpStateCopyWithImpl<$Res> implements _$SignUpStateCopyWith<$Res> {
   @pragma('vm:prefer-inline')
   $Res call({
     Object? error = freezed,
-    Object? signUpStatus = null,
     Object? name = freezed,
+    Object? password = freezed,
     Object? email = freezed,
-    Object? isActive = freezed,
+    Object? confirmPassword = freezed,
+    Object? signUpStatus = null,
   }) {
     return _then(_SignUpState(
       error: freezed == error
           ? _self.error
           : error // ignore: cast_nullable_to_non_nullable
               as Failure?,
+      name: freezed == name
+          ? _self._name
+          : name // ignore: cast_nullable_to_non_nullable
+              as List<String>?,
+      password: freezed == password
+          ? _self._password
+          : password // ignore: cast_nullable_to_non_nullable
+              as List<String>?,
+      email: freezed == email
+          ? _self._email
+          : email // ignore: cast_nullable_to_non_nullable
+              as List<String>?,
+      confirmPassword: freezed == confirmPassword
+          ? _self._confirmPassword
+          : confirmPassword // ignore: cast_nullable_to_non_nullable
+              as List<String>?,
       signUpStatus: null == signUpStatus
           ? _self.signUpStatus
           : signUpStatus // ignore: cast_nullable_to_non_nullable
               as Statuses,
-      name: freezed == name
-          ? _self.name
-          : name // ignore: cast_nullable_to_non_nullable
-              as String?,
-      email: freezed == email
-          ? _self.email
-          : email // ignore: cast_nullable_to_non_nullable
-              as String?,
-      isActive: freezed == isActive
-          ? _self.isActive
-          : isActive // ignore: cast_nullable_to_non_nullable
-              as String?,
     ));
   }
 }

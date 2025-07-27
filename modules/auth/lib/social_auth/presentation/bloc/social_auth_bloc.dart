@@ -67,7 +67,9 @@ class SocialAuthBloc extends BaseBloc<SocialAuthEvent, SocialAuthState> {
         googleIdTokenStatus: Statuses.loading,
       ),
     );
-    final result = await _getGoogleTokenIdUseCase(NoParams());
+    final result = await _getGoogleTokenIdUseCase(
+      NoParams(),
+    );
 
     result.fold(
       onFailure: (f) => emit(
@@ -88,7 +90,11 @@ class SocialAuthBloc extends BaseBloc<SocialAuthEvent, SocialAuthState> {
         }
 
         emit(state.copyWith(googleIdTokenStatus: Statuses.success));
-        add(SetGoogleAuthEvent(idToken: idToken));
+        add(
+          SetGoogleAuthEvent(
+            idToken: idToken,
+          ),
+        );
       },
     );
   }

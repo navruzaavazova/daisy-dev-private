@@ -35,6 +35,8 @@ class _ResetPasswordScreenState extends State<ResetPasswordScreen> {
     final assets = Assets.icons;
     final textStyle = context.themes.textStyles;
     final locale = context.appLocale;
+    String? newPasswordError;
+    String? confirmPassword;
     return Scaffold(
       appBar: AppBar(
         backgroundColor: color.bgColors.bgWarmBlack,
@@ -56,12 +58,9 @@ class _ResetPasswordScreenState extends State<ResetPasswordScreen> {
             widget.router.navigateToSignIn(
               context,
             );
-          } else if (state.error != null) {
-            final message = "Error";
-            showAboutDialog(
-              context: context,
-              children: [Text(message)],
-            );
+          } else if (state.status.isError) {
+            newPasswordError = state.newPassword?.first;
+            confirmPassword = state.nonFieldErrors?.first;
           }
         }, builder: (context, bloc) {
           return Padding(
@@ -94,6 +93,10 @@ class _ResetPasswordScreenState extends State<ResetPasswordScreen> {
                     bgColor: color.inputField.bgActive,
                     defaultBorderColor: color.inputField.greyBorder,
                     cursorColor: color.inputField.cursorColor,
+                    errorText: newPasswordError,
+                    onChanged: (p0) => context.read<ResetPasswordBloc>().add(
+                          ResetSendEvent(),
+                        ),
                   ),
                   CustomInputField(
                     hintText: locale.confirmPassword,
@@ -109,6 +112,10 @@ class _ResetPasswordScreenState extends State<ResetPasswordScreen> {
                     bgColor: color.inputField.bgActive,
                     defaultBorderColor: color.inputField.greyBorder,
                     cursorColor: color.inputField.cursorColor,
+                    errorText: confirmPassword,
+                    onChanged: (p0) => context.read<ResetPasswordBloc>().add(
+                          ResetSendEvent(),
+                        ),
                   ),
                   CustomButton(
                     onPressed: () => context.read<ResetPasswordBloc>().add(

@@ -10,12 +10,10 @@ part 'sign_in_bloc.freezed.dart';
 class SignInBloc extends BaseBloc<SignInEvent, SignInState> {
   SignInBloc({
     required SignInUseCase signInUseCase,
-
   })  : _signInUseCase = signInUseCase,
-
         super(SignInState()) {
     on<SetSignInEvent>(_signIn);
-
+    on<SignInResetEvent>(_resetSignIn);
   }
 
   final SignInUseCase _signInUseCase;
@@ -37,6 +35,8 @@ class SignInBloc extends BaseBloc<SignInEvent, SignInState> {
       onFailure: (f) => emit(
         state.copyWith(
           error: f,
+          nonFieldErrors:
+              f is ServerFailure ? f.errorDto?.nonFieldErrors : null,
           signInStatus: Statuses.error,
         ),
       ),
@@ -47,4 +47,10 @@ class SignInBloc extends BaseBloc<SignInEvent, SignInState> {
       ),
     );
   }
+
+  void _resetSignIn(SignInResetEvent event, Emitter<SignInState> emit) => emit(
+        state.copyWith(
+          signInStatus: Statuses.initial,
+        ),
+      );
 }
