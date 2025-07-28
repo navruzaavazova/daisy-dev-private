@@ -9,9 +9,6 @@ class CustomPetal100 extends StatelessWidget {
     this.angle = 0,
     this.borderColor,
     this.borderWidth = 0,
-    this.icon,
-    this.iconSize = const Size(24, 24),
-    this.iconAlignment = Alignment.center,
   });
 
   static const double _kBaseSize = 100;
@@ -20,9 +17,6 @@ class CustomPetal100 extends StatelessWidget {
   final double angle;
   final Color? borderColor;
   final double borderWidth;
-  final Widget? icon;
-  final Size iconSize;
-  final AlignmentGeometry iconAlignment;
 
   @override
   Widget build(BuildContext context) {
@@ -36,9 +30,9 @@ class CustomPetal100 extends StatelessWidget {
                   : _kBaseSize,
             );
 
-        final petal = SizedBox(
-          width: side,
-          height: side * 0.87,
+        return SizedBox(
+          width: 132,
+          height: 111,
           child: Transform.rotate(
             angle: angle * math.pi / 180,
             child: CustomPaint(
@@ -48,27 +42,6 @@ class CustomPetal100 extends StatelessWidget {
                 strokeWidth: borderWidth,
               ),
             ),
-          ),
-        );
-
-        if (icon == null) return petal;
-
-        return SizedBox(
-          width: side,
-          height: side * 0.87,
-          child: Stack(
-            alignment: Alignment.center,
-            children: [
-              petal,
-              Align(
-                alignment: iconAlignment,
-                child: SizedBox(
-                  width: iconSize.width,
-                  height: iconSize.height,
-                  child: icon,
-                ),
-              ),
-            ],
           ),
         );
       },

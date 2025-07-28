@@ -1,4 +1,3 @@
-import 'dart:math' as math;
 
 import 'package:common_base/common_base.dart';
 import 'package:flutter/widgets.dart';
@@ -9,14 +8,10 @@ class BuildPetal extends StatelessWidget {
     required this.targetSize,
     required this.colorGrade,
     required this.angleDeg,
-    required this.icon,
-    required this.rad,
   });
   final int targetSize;
   final int colorGrade;
   final double angleDeg;
-  final Widget icon;
-  final double rad;
 
   Color colorFromGrade(int grade, BuildContext context) {
     final gradeColors = context.themes.colors.petalColors.gradeColors;
@@ -33,56 +28,31 @@ class BuildPetal extends StatelessWidget {
       return CustomPetal20(
         color: color,
         angle: angleDeg,
-        icon: icon,
-        iconAlignment: Alignment(
-          -0.3 * math.cos(rad),
-          -0.3 * math.sin(rad),
-        ),
-        size: 80,
+        size: 90,
       );
     } else if (targetSize <= 40) {
       return CustomPetal40(
         color: color,
         angle: angleDeg,
-        icon: icon,
-        iconAlignment: Alignment(
-          -0.3 * math.cos(rad),
-          -0.3 * math.sin(rad),
-        ),
-        size: 90,
+        size: 100,
       );
     } else if (targetSize <= 60) {
       return CustomPetal60(
         color: color,
         angle: angleDeg,
-        icon: icon,
-        iconAlignment: Alignment(
-          -0.3 * math.cos(rad), // X-ось
-          -0.3 * math.sin(rad),
-        ),
-        size: 100,
+        size: 110,
       );
     } else if (targetSize <= 80) {
       return CustomPetal80(
         color: color,
         angle: angleDeg,
-        icon: icon,
-        iconAlignment: Alignment(
-          -0.4 * math.cos(rad),
-          -0.65 * math.sin(rad),
-        ),
-        size: 110,
+        size: 120,
       );
     } else {
       return CustomPetal100(
         color: color,
         angle: angleDeg,
-        icon: icon,
-        iconAlignment: Alignment(
-          -0.25 * math.cos(rad),
-          -0.3 * math.sin(rad),
-        ),
-        size: 120,
+        size: 130,
         borderColor:
             context.themes.colors.petalColors.petal100.withValues(alpha: 0.5),
       );

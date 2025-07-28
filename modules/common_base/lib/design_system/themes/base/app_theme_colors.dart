@@ -10,6 +10,8 @@ class AppThemeColors {
     required this.switcherColors,
     required this.colorTransparent,
     required this.dialogColors,
+    required this.containerColors,
+    required this.progressColors,
   });
 
   final InputFieldColors inputField;
@@ -20,4 +22,6 @@ class AppThemeColors {
   final ColorTransparent colorTransparent;
   final PetalColors petalColors;
   final DialogColors dialogColors;
+  final ContainerColors containerColors;
+  final ProgressColors progressColors;
 }

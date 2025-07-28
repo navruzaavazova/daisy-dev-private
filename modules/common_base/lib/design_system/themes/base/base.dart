@@ -4,6 +4,7 @@ export 'bar_colors.dart';
 export 'bg_colors.dart';
 export 'button_colors.dart';
 export 'color_transparent.dart';
+export 'container_colors.dart';
 export 'daisy_theme_body_text_styles.dart';
 export 'daisy_theme_colors.dart';
 export 'daisy_theme_extensions.dart';

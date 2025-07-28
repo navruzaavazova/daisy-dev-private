@@ -1,5 +1,10 @@
+export 'app_bar/app_bar.dart';
+export 'avatar/avatar.dart';
+export 'bar/bar.dart';
 export 'button/button.dart';
+export 'container/container.dart';
 export 'dialog/dialog.dart';
 export 'flower/flower.dart';
 export 'input_field/input_field.dart';
 export 'segmented_control/segmented_control.dart';
+export 'slider/slider.dart';

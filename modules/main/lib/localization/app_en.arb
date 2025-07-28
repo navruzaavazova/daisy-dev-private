@@ -1,0 +1,20 @@
+{
+  "@@locale": "en",
+  "progress": "Progress",
+  "work": "Work",
+  "rest": "Rest",
+  "family": "Family",
+  "health": "Health",
+  "money": "Money",
+  "dynamics": "Dynamics",
+  "day": "Day",
+  "month": "Month",
+  "efficiencyLevel":"Efficiency level",
+  "s": "S",
+  "m": "M",
+  "t": "T",
+  "w": "W",
+  "f": "F",
+  "hello": "Hello"
+
+}

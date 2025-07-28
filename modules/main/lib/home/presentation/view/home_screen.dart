@@ -13,6 +13,9 @@ class HomeScreen extends StatefulWidget {
 class _HomeScreenState extends State<HomeScreen> {
   @override
   Widget build(BuildContext context) {
+    final color = context.themes.colors;
+    final asset = Assets.icons;
+    final textStyle = context.themes.textStyles;
     return Container(
       decoration: BoxDecoration(
         gradient: RadialGradient(
@@ -22,16 +25,95 @@ class _HomeScreenState extends State<HomeScreen> {
             radius: 1.5),
       ),
       child: Scaffold(
-          appBar: AppBar(
-            backgroundColor: Colors.transparent,
+          appBar: CustomAppBar(
+            title: 'Hello, Navruza!',
+            avatar: CustomAvatar(
+              borderColor: color.button.greenBorder.withValues(alpha: 0.7),
+              size: 24.h,
+              borderWidth: 1.5,
+              imageUrl:
+                  'https://images.unsplash.com/photo-1575936123452-b67c3203c357?fm=jpg&q=60&w=3000&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxzZWFyY2h8Mnx8aW1hZ2V8ZW58MHx8MHx8fDA%3D',
+            ),
+            leftIconPress: () {},
+            leftIcon: asset.menuIcon.svg(
+              width: 24,
+              height: 24,
+            ),
+            textStyle: textStyle.heading.sbHead20,
+            appBarBg: color.bgColors.transparent,
           ),
           backgroundColor: Colors.transparent,
           body: SafeArea(
             child: Padding(
-              padding: EdgeInsets.only(top: 30.h),
+              padding: EdgeInsets.symmetric(horizontal: 10.h),
               child: Column(
                 children: [
-                  DaisyFlower(),
+                  Padding(
+                    padding: EdgeInsets.symmetric(vertical: 15.h),
+                    child: DaisyFlower(),
+                  ),
+                  CustomButton(
+                    onPressed: () {},
+                    borderRadius: 50,
+                    borderColor:
+                        color.button.greenBorder.withValues(alpha: 0.7),
+                    buttonColor: color.button.bgSecondary,
+                    height: 65.h,
+                    width: 65.h,
+                    child: asset.voiceIcon.svg(
+                      width: 20.h,
+                      height: 32.h,
+                    ),
+                  ),
+                  SizedBox(
+                    height: 11.h,
+                  ),
+                  Padding(
+                    padding: EdgeInsets.symmetric(vertical: 10.h),
+                    child: Row(
+                      mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                      children: [
+                        CommonContainer(
+                          width: 173.h,
+                          height: 134.h,
+                          borderRadius: 15,
+                          borderColor:
+                              color.containerColors.greenBorderColor.withValues(
+                            alpha: 0.7,
+                          ),
+                          bgColor: color.containerColors.bgColor,
+                          child: ProgressWidget(
+                              workIndex: "2",
+                              familyIndex: "2",
+                              restIndex: "4",
+                              healthIndex: "5",
+                              moneyIndex: "8"),
+                        ),
+                        CommonContainer(
+                          width: 173.h,
+                          height: 134.h,
+                          borderRadius: 15,
+                          borderColor:
+                              color.containerColors.greenBorderColor.withValues(
+                            alpha: 0.7,
+                          ),
+                          bgColor: color.containerColors.bgColor,
+                          child: DynamicsWidget(),
+                        ),
+                      ],
+                    ),
+                  ),
+                  CommonContainer(
+                    width: double.infinity,
+                    height: 85.h,
+                    borderRadius: 15,
+                    borderColor:
+                        color.containerColors.greenBorderColor.withValues(
+                      alpha: 0.7,
+                    ),
+                    bgColor: color.containerColors.bgColor,
+                    child: EfficiencyLevelWidget(value: '67',),
+                  ),
                 ],
               ),
             ),

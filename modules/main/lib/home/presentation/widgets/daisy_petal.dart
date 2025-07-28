@@ -9,15 +9,11 @@ class DaisyPetal extends StatefulWidget {
     required this.petalSizeMax,
     required this.petalColor,
     required this.angle,
-    required this.gap,
-    required this.icon,
     required this.targetSize,
   });
   final double petalSizeMax;
   final int petalColor;
   final double angle;
-  final double gap;
-  final Widget icon;
   final int targetSize;
 
   @override
@@ -54,9 +50,7 @@ class _DaisyPetalState extends State<DaisyPetal> {
       child: BuildPetal(
         targetSize: widget.targetSize,
         colorGrade: widget.petalColor,
-        icon: widget.icon,
         angleDeg: widget.angle + 380,
-        rad: rad(widget.angle),
       ),
     );
   }

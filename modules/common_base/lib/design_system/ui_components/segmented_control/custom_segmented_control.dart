@@ -6,13 +6,15 @@ class CustomSegmentedControl extends StatefulWidget {
   final String segment2;
   final String? segment3;
   final ValueChanged<String> onSegmentChosen;
+  final double height;
 
   const CustomSegmentedControl({
-    super.key,
     required this.segment1,
     required this.segment2,
-    this.segment3,
     required this.onSegmentChosen,
+    required this.height,
+    this.segment3,
+    super.key,
   });
 
   @override
@@ -36,10 +38,9 @@ class _CustomSegmentedControlState extends State<CustomSegmentedControl> {
 
     return Container(
       height: 20,
-      padding: const EdgeInsets.all(2),
       decoration: BoxDecoration(
         color: color.colorTransparent.transparent,
-        borderRadius: BorderRadius.circular(30),
+        borderRadius: BorderRadius.circular(10.r),
         border: Border.all(
           color: color.switcherColors.white,
         ),
@@ -58,7 +59,7 @@ class _CustomSegmentedControlState extends State<CustomSegmentedControl> {
                 child: Container(
                   decoration: BoxDecoration(
                     color: color.switcherColors.white,
-                    borderRadius: BorderRadius.circular(30),
+                    borderRadius: BorderRadius.circular(10.r),
                   ),
                 ),
               ),
