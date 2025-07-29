@@ -5,7 +5,11 @@ import 'package:flutter/material.dart';
 import 'package:main/main.dart';
 
 class DaisyFlower extends StatelessWidget {
-  const DaisyFlower({super.key});
+  const DaisyFlower({
+    super.key,
+    this.navigateToWork,
+  });
+  final Function()? navigateToWork;
 
   static const double petalSizeMax = 125;
   static const double gap = -5;
@@ -16,17 +20,16 @@ class DaisyFlower extends StatelessWidget {
       (pS + gap) / (2 * math.sin(math.pi / 5));
 
   static const List<double> iconAngles = [
-    270,   // top
-    345,   // top-right
-    54,    // bottom-right
-    129,   // bottom-left
-    198,   // top-left
+    270, // top
+    345, // top-right
+    54, // bottom-right
+    129, // bottom-left
+    198, // top-left
   ];
 
   @override
   Widget build(BuildContext context) {
     final assets = Assets.icons;
-
     final iconWidgets = [
       assets.workIcon.svg(width: 24, height: 24),
       assets.healthIcon.svg(width: iconSize, height: iconSize),
@@ -34,7 +37,13 @@ class DaisyFlower extends StatelessWidget {
       assets.moneyIcon.svg(width: iconSize, height: iconSize),
       assets.restIcon.svg(width: 27, height: 27),
     ];
-
+    final iconCallbacks = [
+      navigateToWork,
+      () {},
+      () {},
+      () {},
+      () {},
+    ];
     final double iconRadius = R(petalSizeMax, gap);
 
     return Center(
@@ -74,13 +83,13 @@ class DaisyFlower extends StatelessWidget {
               angle: 198,
               targetSize: 100,
             ),
-
             for (int i = 0; i < 5; i++)
               _buildPentagonIcon(
                 angleDeg: iconAngles[i],
-                radius: i == 1 ? iconRadius * 0.72: iconRadius * 0.74,
+                radius: i == 1 ? iconRadius * 0.72 : iconRadius * 0.74,
                 center: _center,
-                icon: iconWidgets[i],
+                icon: GestureDetector(
+                    onTap: iconCallbacks[i], child: iconWidgets[i]),
               ),
           ],
         ),

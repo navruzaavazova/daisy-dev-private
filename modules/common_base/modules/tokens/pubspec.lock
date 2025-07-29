@@ -1285,6 +1285,13 @@ packages:
       url: "https://pub.dev"
     source: hosted
     version: "2.1.0"
+  work_study:
+    dependency: "direct overridden"
+    description:
+      path: "../../../work_study"
+      relative: true
+    source: path
+    version: "0.0.1"
   xdg_directories:
     dependency: transitive
     description:

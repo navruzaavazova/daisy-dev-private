@@ -6,98 +6,98 @@ class GreenThemeBodyTextStyles extends DaisyThemeBodyTextStyles {
 
   @override
   TextStyle get rBody12 => TextStyle(
-        fontSize: 12,
+        fontSize: 12.sp,
         fontWeight: FontWeight.w400,
         color: DaisyThemeColors.white,
       );
 
   @override
   TextStyle get rBody14 => TextStyle(
-        fontSize: 14,
+        fontSize: 14.sp,
         fontWeight: FontWeight.w400,
         color: DaisyThemeColors.white,
       );
 
   @override
   TextStyle get rBody9 => TextStyle(
-        fontSize: 9,
+        fontSize: 9.sp,
         fontWeight: FontWeight.w400,
         color: DaisyThemeColors.white,
       );
 
   @override
   TextStyle get mBody14 => TextStyle(
-        fontSize: 14,
+        fontSize: 14.sp,
         fontWeight: FontWeight.w500,
         color: DaisyThemeColors.white,
       );
 
   @override
   TextStyle get mBody9 => TextStyle(
-        fontSize: 9,
+        fontSize: 9.sp,
         fontWeight: FontWeight.w500,
         color: DaisyThemeColors.white,
       );
 
   @override
   TextStyle get sbBody9 => TextStyle(
-        fontSize: 9,
+        fontSize: 9.sp,
         fontWeight: FontWeight.w600,
         color: DaisyThemeColors.white,
       );
 
   @override
   TextStyle get sbBody12 => TextStyle(
-        fontSize: 12,
+        fontSize: 12.sp,
         fontWeight: FontWeight.w600,
         color: DaisyThemeColors.white,
       );
 
   @override
   TextStyle get sbBody14 => TextStyle(
-        fontSize: 14,
+        fontSize: 14.sp,
         fontWeight: FontWeight.w600,
         color: DaisyThemeColors.white,
       );
 
   @override
   TextStyle get sbBody16 => TextStyle(
-        fontSize: 16,
+        fontSize: 16.sp,
         fontWeight: FontWeight.w600,
         color: DaisyThemeColors.white,
       );
 
   @override
   TextStyle get sbBody19 => TextStyle(
-        fontSize: 19,
+        fontSize: 19.sp,
         fontWeight: FontWeight.w600,
         color: DaisyThemeColors.white,
       );
 
   @override
   TextStyle get sbBody20 => TextStyle(
-        fontSize: 20,
+        fontSize: 20.sp,
         fontWeight: FontWeight.w600,
         color: DaisyThemeColors.white,
       );
 
   @override
   TextStyle get sbBody32 => TextStyle(
-        fontSize: 32,
+        fontSize: 32.sp,
         fontWeight: FontWeight.w600,
         color: DaisyThemeColors.white,
       );
 
   @override
   TextStyle get sbBody52 => TextStyle(
-        fontSize: 52,
+        fontSize: 52.sp,
         fontWeight: FontWeight.w600,
         color: DaisyThemeColors.white,
       );
 
   @override
   TextStyle get bBody9 => TextStyle(
-        fontSize: 9,
+        fontSize: 9.sp,
         fontWeight: FontWeight.w700,
         color: DaisyThemeColors.white,
       );

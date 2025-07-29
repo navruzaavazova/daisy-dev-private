@@ -1,4 +1,4 @@
-# melos_managed_dependency_overrides: auth,common_base,main,navigation
+# melos_managed_dependency_overrides: auth,common_base,main,navigation,work_study
 dependency_overrides:
   network:
     path: ../network
@@ -10,3 +10,5 @@ dependency_overrides:
     path: ../../../main
   navigation:
     path: ../navigation
+  work_study:
+    path: ../../../work_study

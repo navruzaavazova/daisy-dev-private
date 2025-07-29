@@ -17,6 +17,8 @@ dependencies:
     path: ../../../auth/
   main:
     path: ../../../main/
+  work_study:
+    path: ../../../work_study/
 
 dev_dependencies:
   flutter_test:

@@ -1,0 +1,16 @@
+{
+  "@@locale": "en",
+  "workStudy": "Work & Study",
+  "statics": "Statistics",
+  "planned": "Planned",
+  "completed": "Completed",
+  "sun": "Sun",
+  "mon": "Mon",
+  "tue": "Tue",
+  "wed": "Wed",
+  "thu": "Thu",
+  "fri": "Fri",
+  "sat": "Sat",
+  "todayChallenges": "Today's challenges",
+  "rememberBalance": "Remember about balance"
+}

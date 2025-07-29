@@ -6,4 +6,8 @@ abstract class ProgressColors {
   Color get mediumColor;
 
   Color get highColor;
+
+  Color get darkIndicatorColor;
+
+  Color get liteIndicatorColor;
 }

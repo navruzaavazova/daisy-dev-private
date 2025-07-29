@@ -26,33 +26,27 @@ class ProgressSlider extends StatelessWidget {
       value,
       contextColor,
     );
-    return Row(
-      children: [
-        Expanded(
-          child: SliderTheme(
-            data: SliderTheme.of(context).copyWith(
-              activeTrackColor: color,
-              inactiveTrackColor: contextColor.lowColor,
-              trackHeight: 5,
-              thumbShape: RoundSliderThumbShape(
-                enabledThumbRadius: 0,
-              ),
-              trackShape: CustomProgressHeightTrackShape(
-                activeTrackHeight: 5,
-                inactiveTrackHeight: 1.h,
-              ),
-              thumbColor: color,
-              overlayShape: RoundSliderOverlayShape(overlayRadius: 0),
-            ),
-            child: Slider(
-              value: value,
-              min: 0,
-              max: 100,
-              onChanged: (_) {},
-            ),
-          ),
+    return SliderTheme(
+      data: SliderTheme.of(context).copyWith(
+        activeTrackColor: color,
+        inactiveTrackColor: contextColor.lowColor,
+        trackHeight: 5.h,
+        thumbShape: RoundSliderThumbShape(
+          enabledThumbRadius: 0,
         ),
-      ],
+        trackShape: CustomProgressHeightTrackShape(
+          activeTrackHeight: 5.h,
+          inactiveTrackHeight: 1.h,
+        ),
+        thumbColor: color,
+        overlayShape: RoundSliderOverlayShape(overlayRadius: 1),
+      ),
+      child: Slider(
+        value: value,
+        min: 0,
+        max: 100,
+        onChanged: (_) {},
+      ),
     );
   }
 }

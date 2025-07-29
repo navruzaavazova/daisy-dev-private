@@ -11,7 +11,7 @@ class DynamicsWidget extends StatelessWidget {
     final textStyle = context.themes.textStyles;
     final asset = Assets.icons;
     return Padding(
-      padding: EdgeInsets.only( bottom: 5.h, right: 12.h, left: 18.h),
+      padding: EdgeInsets.only(bottom: 8.h, right: 12.w, left: 14.w, top: 12.h),
       child: Column(
         mainAxisAlignment: MainAxisAlignment.start,
         crossAxisAlignment: CrossAxisAlignment.start,
@@ -23,33 +23,39 @@ class DynamicsWidget extends StatelessWidget {
                 "${locale.dynamics}:",
                 style: textStyle.body.sbBody14,
               ),
-              IconButton(
-                onPressed: () {},
-                icon: asset.rightUpArrowIcon.svg(
+              GestureDetector(
+                onTap: () {},
+                child: asset.rightUpArrowIcon.svg(
                   width: 9.w,
                   height: 9.h,
                 ),
               ),
-
-
             ],
           ),
-           Row(
+          SizedBox(
+            height: 5.h,
+          ),
+          Row(
             crossAxisAlignment: CrossAxisAlignment.end,
-            spacing: 3,
-                children: [
-                  DynamicsBar(value: 40),
-                  DynamicsBar(value: 60),
-                  DynamicsBar(value: 75),
-                  DynamicsBar(value: 50),
-                  DynamicsBar(value: 100),
-                  DynamicsBar(value: 80),
-                  DynamicsBar(value: 90),
-
-                ],
-              ),
-              DailySegmentedControl(onDaySelected: (i){}, selectedIndex: 6,),
-
+            mainAxisAlignment: MainAxisAlignment.spaceBetween,
+            spacing: 3.h,
+            children: [
+              DynamicsBar(value: 40),
+              DynamicsBar(value: 60),
+              DynamicsBar(value: 75),
+              DynamicsBar(value: 50),
+              DynamicsBar(value: 100),
+              DynamicsBar(value: 80),
+              DynamicsBar(value: 90),
+            ],
+          ),
+          Padding(
+            padding: EdgeInsets.only(top: 9.h),
+            child: DailySegmentedControl(
+              onDaySelected: (i) {},
+              selectedIndex: 6,
+            ),
+          ),
         ],
       ),
     );

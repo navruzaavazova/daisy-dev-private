@@ -1,5 +1,6 @@
 import 'package:auth/auth.dart' as auth;
 import 'package:main/main.dart' as main;
+import 'package:work_study/work_study.dart' as work;
 import 'package:flutter/material.dart';
 
 class AppLocalizations {
@@ -7,11 +8,13 @@ class AppLocalizations {
 
   static final List<LocalizationsDelegate> delegates = [
     ...auth.L10n.localizationsDelegates,
-    ...main.L10n.localizationsDelegates
+    ...main.L10n.localizationsDelegates,
+    ...work.L10n.localizationsDelegates,
   ];
 
   static const List<Locale> supportedLocales = [
     ...auth.L10n.supportedLocales,
-    ...main.L10n.supportedLocales
+    ...main.L10n.supportedLocales,
+    ...work.L10n.supportedLocales
   ];
 }

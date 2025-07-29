@@ -183,6 +183,12 @@ abstract class L10n {
   /// In en, this message translates to:
   /// **'F'**
   String get f;
+
+  /// No description provided for @hello.
+  ///
+  /// In en, this message translates to:
+  /// **'Hello'**
+  String get hello;
 }
 
 class _L10nDelegate extends LocalizationsDelegate<L10n> {

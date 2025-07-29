@@ -50,7 +50,10 @@ class _HomeScreenState extends State<HomeScreen> {
                 children: [
                   Padding(
                     padding: EdgeInsets.symmetric(vertical: 15.h),
-                    child: DaisyFlower(),
+                    child: DaisyFlower(
+                      navigateToWork: () =>
+                          widget.router.navigateToWork(context),
+                    ),
                   ),
                   CustomButton(
                     onPressed: () {},
@@ -75,7 +78,6 @@ class _HomeScreenState extends State<HomeScreen> {
                       children: [
                         CommonContainer(
                           width: 173.h,
-                          height: 134.h,
                           borderRadius: 15,
                           borderColor:
                               color.containerColors.greenBorderColor.withValues(
@@ -91,7 +93,6 @@ class _HomeScreenState extends State<HomeScreen> {
                         ),
                         CommonContainer(
                           width: 173.h,
-                          height: 134.h,
                           borderRadius: 15,
                           borderColor:
                               color.containerColors.greenBorderColor.withValues(
@@ -105,14 +106,15 @@ class _HomeScreenState extends State<HomeScreen> {
                   ),
                   CommonContainer(
                     width: double.infinity,
-                    height: 85.h,
                     borderRadius: 15,
                     borderColor:
                         color.containerColors.greenBorderColor.withValues(
                       alpha: 0.7,
                     ),
                     bgColor: color.containerColors.bgColor,
-                    child: EfficiencyLevelWidget(value: '67',),
+                    child: EfficiencyLevelWidget(
+                      value: '67',
+                    ),
                   ),
                 ],
               ),

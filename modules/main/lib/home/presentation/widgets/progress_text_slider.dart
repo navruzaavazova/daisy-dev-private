@@ -18,19 +18,19 @@ class ProgressTextSlider extends StatelessWidget {
     return Row(
       children: [
         SizedBox(
-          width: 29.h,
+          width: 30.w,
           child: Text(
             name,
             style: textStyle,
           ),
         ),
-        const SizedBox(width: 8),
+        SizedBox(width: 8.w),
         Expanded(
           child: ProgressSlider(
             value: double.parse(value),
           ),
         ),
-        const SizedBox(width: 8),
+         SizedBox(width: 8.w),
         Text(
           "$value%",
           style: valueStyle,

@@ -12,4 +12,10 @@ class GreenProgressColors extends ProgressColors {
 
   @override
   Color get mediumColor => DaisyThemeColors.pantoneGreen200;
+
+  @override
+  Color get darkIndicatorColor => DaisyThemeColors.warmBlack20;
+
+  @override
+  Color get liteIndicatorColor => DaisyThemeColors.dartmouthGreen300;
 }

@@ -24,12 +24,12 @@ class ProgressWidget extends StatelessWidget {
     final textStyle = context.themes.textStyles;
     final color = context.themes.colors;
     return Padding(
-      padding: EdgeInsets.only(top: 12.h, bottom: 8.h, right: 12.h, left: 15.h),
+      padding: EdgeInsets.only(top: 12.h, bottom: 8.h, right: 12.w, left: 15.w),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
           Padding(
-            padding: EdgeInsets.only(bottom: 4),
+            padding: EdgeInsets.only(bottom: 2.h),
             child: Text(
               "${locale.progress}:",
               style: textStyle.body.sbBody14,
@@ -85,9 +85,8 @@ class ProgressWidget extends StatelessWidget {
               color: color.textColors.textDarkPastelGreen,
             ),
           ),
-
           Padding(
-            padding: EdgeInsets.only(top: 10),
+            padding: EdgeInsets.only(top: 2.h),
             child: CustomSegmentedControl(
               segment1: locale.day,
               segment2: locale.month,

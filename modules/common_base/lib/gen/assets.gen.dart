@@ -22,6 +22,9 @@ class $AssetsIconsGen {
   /// File path: assets/icons/apple_icon.svg
   SvgGenImage get appleIcon => const SvgGenImage('assets/icons/apple_icon.svg');
 
+  /// File path: assets/icons/back_main.svg
+  SvgGenImage get backMain => const SvgGenImage('assets/icons/back_main.svg');
+
   /// File path: assets/icons/daisy_ai_text_icon.svg
   SvgGenImage get daisyAiTextIcon =>
       const SvgGenImage('assets/icons/daisy_ai_text_icon.svg');
@@ -90,28 +93,29 @@ class $AssetsIconsGen {
 
   /// List of all assets
   List<SvgGenImage> get values => [
-        apple2Icon,
-        appleIcon,
-        daisyAiTextIcon,
-        forever,
-        googleIcon,
-        happyMainIcon,
-        healthIcon,
-        homeIcon,
-        kcalIcon,
-        leftIcon,
-        mainIcon,
-        menuIcon,
-        moneyIcon,
-        restIcon,
-        rightUpArrowIcon,
-        runIcon,
-        sleepIcon,
-        voiceIcon,
-        walkIcon,
-        workIcon,
-        workoutIcon,
-      ];
+    apple2Icon,
+    appleIcon,
+    backMain,
+    daisyAiTextIcon,
+    forever,
+    googleIcon,
+    happyMainIcon,
+    healthIcon,
+    homeIcon,
+    kcalIcon,
+    leftIcon,
+    mainIcon,
+    menuIcon,
+    moneyIcon,
+    restIcon,
+    rightUpArrowIcon,
+    runIcon,
+    sleepIcon,
+    voiceIcon,
+    walkIcon,
+    workIcon,
+    workoutIcon,
+  ];
 }
 
 class Assets {
@@ -124,10 +128,10 @@ class Assets {
 
 class SvgGenImage {
   const SvgGenImage(this._assetName, {this.size, this.flavors = const {}})
-      : _isVecFormat = false;
+    : _isVecFormat = false;
 
   const SvgGenImage.vec(this._assetName, {this.size, this.flavors = const {}})
-      : _isVecFormat = true;
+    : _isVecFormat = true;
 
   final String _assetName;
   final Size? size;
@@ -184,7 +188,8 @@ class SvgGenImage {
       placeholderBuilder: placeholderBuilder,
       semanticsLabel: semanticsLabel,
       excludeFromSemantics: excludeFromSemantics,
-      colorFilter: colorFilter ??
+      colorFilter:
+          colorFilter ??
           (color == null ? null : ColorFilter.mode(color, colorBlendMode)),
       clipBehavior: clipBehavior,
       cacheColorFilter: cacheColorFilter,

@@ -1,3 +1,4 @@
+import 'package:common_base/common_base.dart';
 import 'package:common_base/extensions/build_context_ex.dart';
 import 'package:flutter/material.dart';
 
@@ -31,42 +32,39 @@ class _DailySegmentedControlState extends State<DailySegmentedControl> {
 
     final days = const ['S', 'M', 'T', 'W', 'T', 'F', 'S'];
 
-    final size = 18.0;
+    final size = 18.0.h;
 
     return Row(
-      mainAxisAlignment: MainAxisAlignment.start,
+      mainAxisAlignment: MainAxisAlignment.spaceBetween,
       children: List.generate(days.length, (i) {
         final isSelected = i == selectedIndex;
-        return Padding(
-          padding: EdgeInsets.only(right: 3, top: 5),
-          child: GestureDetector(
-            onTap: () {
-              setState(() => selectedIndex = i);
-              widget.onDaySelected(i);
-            },
-            child: AnimatedContainer(
-              duration: const Duration(milliseconds: 200),
-              width: size,
-              height: size,
-              decoration: BoxDecoration(
-                color: isSelected
-                    ? color.switcherColors.white
-                    : Colors.transparent,
-                border: Border.all(
-                  color: color.switcherColors.white,
-                  width: 1,
-                ),
-                shape: BoxShape.circle,
+        return GestureDetector(
+          onTap: () {
+            setState(() => selectedIndex = i);
+            widget.onDaySelected(i);
+          },
+          child: AnimatedContainer(
+            duration: const Duration(milliseconds: 200),
+            width: size,
+            height: size,
+            decoration: BoxDecoration(
+              color: isSelected
+                  ? color.switcherColors.white
+                  : Colors.transparent,
+              border: Border.all(
+                color: color.switcherColors.white,
+                width: 1,
               ),
-              child: Center(
-                child: AnimatedDefaultTextStyle(
-                  duration: const Duration(milliseconds: 150),
-                  style: isSelected
-                      ? textStyle.body.sbBody9
-                          .copyWith(color: color.textColors.textWarmBlack)
-                      : textStyle.body.rBody9,
-                  child: Text(days[i]),
-                ),
+              shape: BoxShape.circle,
+            ),
+            child: Center(
+              child: AnimatedDefaultTextStyle(
+                duration: const Duration(milliseconds: 150),
+                style: isSelected
+                    ? textStyle.body.sbBody9
+                        .copyWith(color: color.textColors.textWarmBlack)
+                    : textStyle.body.rBody9,
+                child: Text(days[i]),
               ),
             ),
           ),

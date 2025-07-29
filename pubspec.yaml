@@ -25,6 +25,8 @@ dependencies:
     path: modules/auth/
   main:
     path: modules/main/
+  work_study:
+    path: modules/work_study/
 
 
 dependency_overrides:

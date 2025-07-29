@@ -46,6 +46,10 @@ class AppRouter extends RootStackRouter {
     AutoRoute(
       page: EmailSentScreenRoute.page,
       path: RoutesPath.emailSent,
-    )
+    ),
+    AutoRoute(
+      page: WorkStudyScreenRoute.page,
+      path: RoutesPath.workStudy,
+    ),
   ];
 }
