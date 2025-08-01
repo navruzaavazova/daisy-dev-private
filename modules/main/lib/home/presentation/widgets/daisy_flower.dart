@@ -8,8 +8,10 @@ class DaisyFlower extends StatelessWidget {
   const DaisyFlower({
     super.key,
     this.navigateToWork,
+    this.navigateToFamily,
   });
   final Function()? navigateToWork;
+  final Function()? navigateToFamily;
 
   static const double petalSizeMax = 125;
   static const double gap = -5;
@@ -40,7 +42,7 @@ class DaisyFlower extends StatelessWidget {
     final iconCallbacks = [
       navigateToWork,
       () {},
-      () {},
+      navigateToFamily,
       () {},
       () {},
     ];

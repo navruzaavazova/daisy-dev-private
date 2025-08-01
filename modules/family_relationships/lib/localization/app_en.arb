@@ -1,0 +1,21 @@
+{
+  "@@locale": "en",
+  "familyRelationships": "Family & Relationships",
+  "activity": "Activity",
+  "week": "Week",
+  "month": "Month",
+  "resentInteractions": "Recent Interactions",
+  "upcoming": "UPCOMING",
+  "family": "Family",
+  "friends": "Friends",
+  "parents": "Parents",
+  "sun": "Sun",
+  "mon": "Mon",
+  "tue": "Tue",
+  "wed": "Wed",
+  "thu": "Thu",
+  "fri": "Fri",
+  "sat": "Sat",
+  "daysFor": "days for...",
+  "events": "events"
+}

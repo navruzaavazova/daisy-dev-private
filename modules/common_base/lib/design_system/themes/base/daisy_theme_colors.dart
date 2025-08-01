@@ -50,4 +50,6 @@ abstract class DaisyThemeColors {
   static const oldSilver = Color(0xFF828282);
 
   static const transparent = Colors.transparent;
+
+  static const dartmouthGreen400 = Color(0xFF02733f);
 }

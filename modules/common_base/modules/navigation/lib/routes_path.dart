@@ -9,4 +9,5 @@ abstract class RoutesPath {
   static const String resetPassword = '/resetPassword';
   static const String emailSent = '/emailSent';
   static const String workStudy = '/workStudy';
+  static const String family = '/family';
 }

@@ -1,6 +1,7 @@
 export 'green_bar_colors.dart';
 export 'green_bg_colors.dart';
 export 'green_button_colors.dart';
+export 'green_chart_colors.dart';
 export 'green_color_transparent.dart';
 export 'green_container_colors.dart';
 export 'green_dialog_colors.dart';

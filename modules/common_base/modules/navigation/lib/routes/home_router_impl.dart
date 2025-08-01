@@ -20,9 +20,9 @@ class HomeRouterImpl implements HomeRouter {
   }
 
   @override
-  void navigateToHome(BuildContext context) {
-    // TODO: implement navigateToHome
-  }
+  void navigateToFamily(BuildContext context) => context.router.push(
+        FamilyScreenRoute(),
+      );
 
   @override
   void navigateToLeisure(BuildContext context) {

@@ -39,6 +39,7 @@ command:
       talker_dio_logger: 4.9.2
       firebase_auth: 5.6.2
       email_validator: 3.0.0
+      fl_chart: 1.0.0
     dev_dependencies:
       build_runner: 2.5.4
       flutter_gen_runner: 5.10.0
@@ -61,7 +62,7 @@ scripts:
       dependsOn: build_runner
       noDependsOn: envied
       ignore: localization
-  
+
   format:
     description: Форматирование проекта
     run: fvm dart format -l 120 .

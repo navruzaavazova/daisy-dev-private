@@ -53,6 +53,7 @@ class _HomeScreenState extends State<HomeScreen> {
                     child: DaisyFlower(
                       navigateToWork: () =>
                           widget.router.navigateToWork(context),
+                          navigateToFamily:() => widget.router.navigateToFamily(context),
                     ),
                   ),
                   CustomButton(

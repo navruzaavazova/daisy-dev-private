@@ -1,7 +1,9 @@
-# melos_managed_dependency_overrides: auth,main,navigation,network,tokens,work_study
+# melos_managed_dependency_overrides: auth,main,navigation,network,tokens,work_study,family_relationships
 dependency_overrides:
   auth:
     path: ../auth
+  family_relationships:
+    path: ../family_relationships
   main:
     path: ../main
   navigation:

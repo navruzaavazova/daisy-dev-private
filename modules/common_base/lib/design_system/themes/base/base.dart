@@ -3,6 +3,7 @@ export 'app_theme_text_styles.dart';
 export 'bar_colors.dart';
 export 'bg_colors.dart';
 export 'button_colors.dart';
+export 'chart_colors.dart';
 export 'color_transparent.dart';
 export 'container_colors.dart';
 export 'daisy_theme_body_text_styles.dart';

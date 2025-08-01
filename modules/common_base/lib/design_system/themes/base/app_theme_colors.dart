@@ -1,7 +1,7 @@
 import 'package:common_base/common_base.dart';
 
 class AppThemeColors {
-  const AppThemeColors({
+  const AppThemeColors( {
     required this.bgColors,
     required this.inputField,
     required this.button,
@@ -12,6 +12,7 @@ class AppThemeColors {
     required this.dialogColors,
     required this.containerColors,
     required this.progressColors,
+    required this.chartColors,
   });
 
   final InputFieldColors inputField;
@@ -24,4 +25,5 @@ class AppThemeColors {
   final DialogColors dialogColors;
   final ContainerColors containerColors;
   final ProgressColors progressColors;
+  final ChartColors chartColors;
 }

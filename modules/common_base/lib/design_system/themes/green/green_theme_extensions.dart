@@ -12,6 +12,7 @@ final greenThemeExtension = DaisyThemeExtension(
     dialogColors: GreenDialogColors(),
     containerColors: GreenContainerColors(),
     progressColors: GreenProgressColors(),
+    chartColors: GreenChartColors(),
   ),
   textStyles: const AppThemeTextStyles(
     heading: GreenThemeHeadingTextStyles(),

@@ -19,6 +19,9 @@ dependencies:
     path: ../../../main/
   work_study:
     path: ../../../work_study/
+  family_relationships:
+    path: ../../../family_relationships/
+
 
 dev_dependencies:
   flutter_test:

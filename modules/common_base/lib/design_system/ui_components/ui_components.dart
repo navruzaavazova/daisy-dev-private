@@ -2,6 +2,7 @@ export 'app_bar/app_bar.dart';
 export 'avatar/avatar.dart';
 export 'bar/bar.dart';
 export 'button/button.dart';
+export 'chart/chart.dart';
 export 'container/container.dart';
 export 'dialog/dialog.dart';
 export 'flower/flower.dart';

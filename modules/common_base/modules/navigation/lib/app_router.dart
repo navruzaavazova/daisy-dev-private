@@ -51,5 +51,9 @@ class AppRouter extends RootStackRouter {
       page: WorkStudyScreenRoute.page,
       path: RoutesPath.workStudy,
     ),
+    AutoRoute(
+      page: FamilyScreenRoute.page,
+      path: RoutesPath.family,
+    ),
   ];
 }
