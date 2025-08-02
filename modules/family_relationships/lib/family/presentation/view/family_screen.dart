@@ -17,6 +17,9 @@ class FamilyScreen extends StatelessWidget {
       appBar: CustomAppBar(
         title: locale.familyRelationships,
         avatar: CustomAvatar(
+          onTap: () {
+            
+          },
           borderColor: color.button.greenBorder.withValues(alpha: 0.7),
           size: 24.h,
           borderWidth: 1.5,

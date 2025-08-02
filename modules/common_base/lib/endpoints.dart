@@ -26,4 +26,7 @@ class Endpoints {
       '/api/v1/accounts/password/reset/verify-otp/';
   static const resetPasswordConfirm =
       '/api/v1/accounts/password/reset/confirm/';
+
+  ///Log out
+  static const logOut = '/api/v1/accounts/logout/';
 }

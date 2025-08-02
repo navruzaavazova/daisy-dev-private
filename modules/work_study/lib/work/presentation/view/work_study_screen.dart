@@ -20,6 +20,9 @@ class WorkStudyScreen extends StatelessWidget {
       appBar: CustomAppBar(
         title: locale.workStudy,
         avatar: CustomAvatar(
+          onTap: () {
+            
+          },
           borderColor: color.button.greenBorder.withValues(alpha: 0.7),
           size: 24.h,
           borderWidth: 1.5,

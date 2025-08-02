@@ -29,6 +29,8 @@ dependencies:
     path: modules/work_study/
   family_relationships:
     path: modules/family_relationships/
+  account:
+    path: modules/account/
 
 
 dependency_overrides:

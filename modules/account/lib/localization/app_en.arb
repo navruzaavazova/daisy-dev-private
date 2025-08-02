@@ -1,0 +1,11 @@
+{
+  "@@locale": "en",
+  "language": "Language",
+  "subscription": "Subscription",
+  "export": "Export",
+  "logOut": "Log out",
+  "yes": "Yes",
+  "no": "No",
+  "log_out_title": "Log out",
+  "log_out_subtitle": "Are you sure you want to log out?"
+}

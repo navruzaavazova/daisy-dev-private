@@ -28,6 +28,7 @@ class CustomDialog extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final color = context.themes.colors;
     return Dialog(
       child: SizedBox(
         width: double.maxFinite,
@@ -66,7 +67,7 @@ class CustomDialog extends StatelessWidget {
                     ),
                     child: Text(
                       rightText,
-                      style: subStyle,
+                      style: subStyle.copyWith(color: color.textColors.textWhite),
                     ),
                   )
                 ],

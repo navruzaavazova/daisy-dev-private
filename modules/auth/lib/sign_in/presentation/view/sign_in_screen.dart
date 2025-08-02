@@ -46,6 +46,8 @@ class _SignInScreenState extends State<SignInScreen> {
                 if (message != null) {
                   nonFieldError = message.first;
                 }
+              } else if (state.signInStatus.isSuccess) {
+                widget.router.navigateToMainScreen(context);
               }
             },
             builder: (_, state) {

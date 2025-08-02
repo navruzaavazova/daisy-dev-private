@@ -31,6 +31,7 @@ class _HomeScreenState extends State<HomeScreen> {
               borderColor: color.button.greenBorder.withValues(alpha: 0.7),
               size: 24.h,
               borderWidth: 1.5,
+              onTap:() => widget.router.navigateToAccount(context),
               imageUrl:
                   'https://images.unsplash.com/photo-1575936123452-b67c3203c357?fm=jpg&q=60&w=3000&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxzZWFyY2h8Mnx8aW1hZ2V8ZW58MHx8MHx8fDA%3D',
             ),

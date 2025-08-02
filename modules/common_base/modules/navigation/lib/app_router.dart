@@ -55,5 +55,10 @@ class AppRouter extends RootStackRouter {
       page: FamilyScreenRoute.page,
       path: RoutesPath.family,
     ),
+    AutoRoute(
+      page: AccountOptionsScreenRoute.page,
+      path: RoutesPath.accountOptions,
+    ),
+
   ];
 }

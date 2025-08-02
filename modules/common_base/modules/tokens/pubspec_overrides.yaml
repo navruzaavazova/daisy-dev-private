@@ -1,4 +1,4 @@
-# melos_managed_dependency_overrides: auth,common_base,main,navigation,work_study,family_relationships
+# melos_managed_dependency_overrides: auth,common_base,main,navigation,work_study,family_relationships,account
 dependency_overrides:
   network:
     path: ../network
@@ -14,3 +14,5 @@ dependency_overrides:
     path: ../../../work_study
   family_relationships:
     path: ../../../family_relationships
+  account:
+    path: ../../../account

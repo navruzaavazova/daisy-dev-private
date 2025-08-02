@@ -5,6 +5,7 @@ class CustomAvatar extends StatelessWidget {
   final double size;
   final double borderWidth;
   final Color borderColor;
+  final VoidCallback onTap;
 
   const CustomAvatar({
     super.key,
@@ -12,22 +13,31 @@ class CustomAvatar extends StatelessWidget {
     this.size = 24,
     this.borderWidth = 2,
     this.borderColor = Colors.green,
+    required this.onTap,
   });
 
   @override
   Widget build(BuildContext context) {
-    return Container(
-      width: size,
-      height: size,
-      decoration: BoxDecoration(
-        shape: BoxShape.circle,
-        border: Border.all(color: borderColor, width: borderWidth),
-      ),
-      child: ClipOval(
-        child: Image.network(
-          imageUrl,
-          fit: BoxFit.cover,
-          errorBuilder: (_, __, ___) => const Icon(Icons.person, color: Colors.white, ),
+    return GestureDetector(
+      onTap: onTap,
+      child: SizedBox(
+        width: size,
+        height: size,
+        child: DecoratedBox(
+          decoration: BoxDecoration(
+            shape: BoxShape.circle,
+            border: Border.all(color: borderColor, width: borderWidth),
+          ),
+          child: ClipOval(
+            child: Image.network(
+              imageUrl,
+              fit: BoxFit.cover,
+              errorBuilder: (_, __, ___) => const Icon(
+                Icons.person,
+                color: Colors.white,
+              ),
+            ),
+          ),
         ),
       ),
     );

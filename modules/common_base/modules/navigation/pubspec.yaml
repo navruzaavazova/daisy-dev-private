@@ -21,6 +21,8 @@ dependencies:
     path: ../../../work_study/
   family_relationships:
     path: ../../../family_relationships/
+  account:
+    path: ../../../account/
 
 
 dev_dependencies:

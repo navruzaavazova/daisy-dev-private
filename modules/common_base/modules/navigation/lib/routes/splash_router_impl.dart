@@ -10,5 +10,7 @@ class SplashRouterImpl implements SplashRouter {
       );
 
   @override
-  void navigateToMain(BuildContext context) {}
+  void navigateToMain(BuildContext context) => context.router.replace(
+        HomeScreenRoute(),
+      );
 }
