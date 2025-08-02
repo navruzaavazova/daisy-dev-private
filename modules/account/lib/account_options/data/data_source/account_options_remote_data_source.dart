@@ -1,5 +1,4 @@
 import 'package:account/account.dart';
-import 'package:auth/auth.dart';
 import 'package:common_base/endpoints.dart';
 import 'package:network/network.dart';
 

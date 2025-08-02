@@ -17,34 +17,42 @@ class _SplashScreenState extends State<SplashScreen> {
   @override
   void initState() {
     super.initState();
-    navigateToStart();
-  }
-
-  Future<void> navigateToStart() async {
-    await Future.delayed(Duration(seconds: 3));
-    if (mounted) {
-      widget.router.navigateToStart(context);
-    }
+    context.read<SplashBloc>().add(
+          SetSplashEvent(),
+        );
   }
 
   @override
   Widget build(BuildContext context) {
     final assets = Assets.icons;
     final color = context.themes.colors;
-    return Scaffold(
-      backgroundColor: color.bgColors.bgWarmBlack,
-      body: Center(
-        child: Column(
-          mainAxisAlignment: MainAxisAlignment.center,
-          children: [
-            assets.mainIcon.svg(),
-            Padding(
-              padding: EdgeInsets.only(
-                top: 25.h,
+    return BlocListener<SplashBloc, SplashState>(
+      listener: (context, state) {
+        if (state.status.isSuccess) {
+          if (state.readToken != null) {
+            widget.router.navigateToMain(context);
+          } else {
+            widget.router.navigateToStart(context);
+          }
+        } else if (state.status.isError) {
+          widget.router.navigateToStart(context);
+        }
+      },
+      child: Scaffold(
+        backgroundColor: color.bgColors.bgWarmBlack,
+        body: Center(
+          child: Column(
+            mainAxisAlignment: MainAxisAlignment.center,
+            children: [
+              assets.mainIcon.svg(),
+              Padding(
+                padding: EdgeInsets.only(
+                  top: 25.h,
+                ),
+                child: assets.daisyAiTextIcon.svg(),
               ),
-              child: assets.daisyAiTextIcon.svg(),
-            ),
-          ],
+            ],
+          ),
         ),
       ),
     );

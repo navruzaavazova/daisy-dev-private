@@ -8,10 +8,10 @@ part of 'log_out_request_dto.dart';
 
 LogOutRequestDto _$LogOutRequestDtoFromJson(Map<String, dynamic> json) =>
     LogOutRequestDto(
-      refreshToken: json['refresh_token'] as String,
+      refresh: json['refresh'] as String,
     );
 
 Map<String, dynamic> _$LogOutRequestDtoToJson(LogOutRequestDto instance) =>
     <String, dynamic>{
-      'refresh_token': instance.refreshToken,
+      'refresh': instance.refresh,
     };

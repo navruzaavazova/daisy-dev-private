@@ -16,7 +16,7 @@ class AccountOptionsRepositoryImpl implements AccountOptionsRepository {
     if (readUserTokens != null) {
       await _remoteDataSource.logOut(
         LogOutRequestDto(
-          refreshToken: readUserTokens,
+          refresh: readUserTokens,
         ),
       );
     }

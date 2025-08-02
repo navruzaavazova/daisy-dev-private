@@ -11,7 +11,6 @@ class CustomPetal100 extends StatelessWidget {
     this.borderWidth = 0,
   });
 
-  static const double _kBaseSize = 100;
   final double? size;
   final Color? color;
   final double angle;
@@ -22,14 +21,6 @@ class CustomPetal100 extends StatelessWidget {
   Widget build(BuildContext context) {
     return LayoutBuilder(
       builder: (_, constraints) {
-        final side = size ??
-            math.min(
-              constraints.maxWidth.isFinite ? constraints.maxWidth : _kBaseSize,
-              constraints.maxHeight.isFinite
-                  ? constraints.maxHeight
-                  : _kBaseSize,
-            );
-
         return SizedBox(
           width: 132,
           height: 111,

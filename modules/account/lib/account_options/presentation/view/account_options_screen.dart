@@ -33,13 +33,15 @@ class AccountOptionsScreen extends StatelessWidget {
           if (state.status.isSuccess) {
             router.navigateToStart(context);
           } else {}
-        }, builder: (context, bloc) {
+        }, builder: (context, state) {
+          final isLoading = state.status.isLoading;
           return Center(
             child: Padding(
               padding: EdgeInsets.symmetric(
                 horizontal: 20.h,
               ),
               child: CustomButton(
+                isLoading: isLoading,
                 onPressed: () => showDialog(
                   context: context,
                   builder: (_) => CustomDialog(
@@ -54,7 +56,9 @@ class AccountOptionsScreen extends StatelessWidget {
                     leftText: locale.no,
                     buttonBgColor: color.dialogColors.buttonBgColor,
                     leftButton: () => router.navigateToBack(context),
-                    rightButton: () => router.navigateToStart(context),
+                    rightButton: () => context.read<LogOutBloc>().add(
+                          SetLogOutEvent(),
+                        ),
                   ),
                 ),
                 width: double.infinity,

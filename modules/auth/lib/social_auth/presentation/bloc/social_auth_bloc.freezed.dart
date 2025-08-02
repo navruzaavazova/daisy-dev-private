@@ -15,7 +15,6 @@ T _$identity<T>(T value) => value;
 /// @nodoc
 mixin _$SocialAuthState {
   Failure? get error;
-  Statuses get signInStatus;
   Statuses get googleSignInStatus;
   Statuses get googleIdTokenStatus;
   Statuses get appleStatus;
@@ -35,8 +34,6 @@ mixin _$SocialAuthState {
         (other.runtimeType == runtimeType &&
             other is SocialAuthState &&
             (identical(other.error, error) || other.error == error) &&
-            (identical(other.signInStatus, signInStatus) ||
-                other.signInStatus == signInStatus) &&
             (identical(other.googleSignInStatus, googleSignInStatus) ||
                 other.googleSignInStatus == googleSignInStatus) &&
             (identical(other.googleIdTokenStatus, googleIdTokenStatus) ||
@@ -48,12 +45,12 @@ mixin _$SocialAuthState {
   }
 
   @override
-  int get hashCode => Object.hash(runtimeType, error, signInStatus,
-      googleSignInStatus, googleIdTokenStatus, appleStatus, appleDataStatus);
+  int get hashCode => Object.hash(runtimeType, error, googleSignInStatus,
+      googleIdTokenStatus, appleStatus, appleDataStatus);
 
   @override
   String toString() {
-    return 'SocialAuthState(error: $error, signInStatus: $signInStatus, googleSignInStatus: $googleSignInStatus, googleIdTokenStatus: $googleIdTokenStatus, appleStatus: $appleStatus, appleDataStatus: $appleDataStatus)';
+    return 'SocialAuthState(error: $error, googleSignInStatus: $googleSignInStatus, googleIdTokenStatus: $googleIdTokenStatus, appleStatus: $appleStatus, appleDataStatus: $appleDataStatus)';
   }
 }
 
@@ -65,7 +62,6 @@ abstract mixin class $SocialAuthStateCopyWith<$Res> {
   @useResult
   $Res call(
       {Failure? error,
-      Statuses signInStatus,
       Statuses googleSignInStatus,
       Statuses googleIdTokenStatus,
       Statuses appleStatus,
@@ -86,7 +82,6 @@ class _$SocialAuthStateCopyWithImpl<$Res>
   @override
   $Res call({
     Object? error = freezed,
-    Object? signInStatus = null,
     Object? googleSignInStatus = null,
     Object? googleIdTokenStatus = null,
     Object? appleStatus = null,
@@ -97,10 +92,6 @@ class _$SocialAuthStateCopyWithImpl<$Res>
           ? _self.error
           : error // ignore: cast_nullable_to_non_nullable
               as Failure?,
-      signInStatus: null == signInStatus
-          ? _self.signInStatus
-          : signInStatus // ignore: cast_nullable_to_non_nullable
-              as Statuses,
       googleSignInStatus: null == googleSignInStatus
           ? _self.googleSignInStatus
           : googleSignInStatus // ignore: cast_nullable_to_non_nullable
@@ -216,7 +207,6 @@ extension SocialAuthStatePatterns on SocialAuthState {
   TResult maybeWhen<TResult extends Object?>(
     TResult Function(
             Failure? error,
-            Statuses signInStatus,
             Statuses googleSignInStatus,
             Statuses googleIdTokenStatus,
             Statuses appleStatus,
@@ -229,7 +219,6 @@ extension SocialAuthStatePatterns on SocialAuthState {
       case _SocialAuthState() when $default != null:
         return $default(
             _that.error,
-            _that.signInStatus,
             _that.googleSignInStatus,
             _that.googleIdTokenStatus,
             _that.appleStatus,
@@ -256,7 +245,6 @@ extension SocialAuthStatePatterns on SocialAuthState {
   TResult when<TResult extends Object?>(
     TResult Function(
             Failure? error,
-            Statuses signInStatus,
             Statuses googleSignInStatus,
             Statuses googleIdTokenStatus,
             Statuses appleStatus,
@@ -268,7 +256,6 @@ extension SocialAuthStatePatterns on SocialAuthState {
       case _SocialAuthState():
         return $default(
             _that.error,
-            _that.signInStatus,
             _that.googleSignInStatus,
             _that.googleIdTokenStatus,
             _that.appleStatus,
@@ -294,7 +281,6 @@ extension SocialAuthStatePatterns on SocialAuthState {
   TResult? whenOrNull<TResult extends Object?>(
     TResult? Function(
             Failure? error,
-            Statuses signInStatus,
             Statuses googleSignInStatus,
             Statuses googleIdTokenStatus,
             Statuses appleStatus,
@@ -306,7 +292,6 @@ extension SocialAuthStatePatterns on SocialAuthState {
       case _SocialAuthState() when $default != null:
         return $default(
             _that.error,
-            _that.signInStatus,
             _that.googleSignInStatus,
             _that.googleIdTokenStatus,
             _that.appleStatus,
@@ -322,7 +307,6 @@ extension SocialAuthStatePatterns on SocialAuthState {
 class _SocialAuthState extends SocialAuthState {
   const _SocialAuthState(
       {this.error,
-      this.signInStatus = Statuses.initial,
       this.googleSignInStatus = Statuses.initial,
       this.googleIdTokenStatus = Statuses.initial,
       this.appleStatus = Statuses.initial,
@@ -331,9 +315,6 @@ class _SocialAuthState extends SocialAuthState {
 
   @override
   final Failure? error;
-  @override
-  @JsonKey()
-  final Statuses signInStatus;
   @override
   @JsonKey()
   final Statuses googleSignInStatus;
@@ -361,8 +342,6 @@ class _SocialAuthState extends SocialAuthState {
         (other.runtimeType == runtimeType &&
             other is _SocialAuthState &&
             (identical(other.error, error) || other.error == error) &&
-            (identical(other.signInStatus, signInStatus) ||
-                other.signInStatus == signInStatus) &&
             (identical(other.googleSignInStatus, googleSignInStatus) ||
                 other.googleSignInStatus == googleSignInStatus) &&
             (identical(other.googleIdTokenStatus, googleIdTokenStatus) ||
@@ -374,12 +353,12 @@ class _SocialAuthState extends SocialAuthState {
   }
 
   @override
-  int get hashCode => Object.hash(runtimeType, error, signInStatus,
-      googleSignInStatus, googleIdTokenStatus, appleStatus, appleDataStatus);
+  int get hashCode => Object.hash(runtimeType, error, googleSignInStatus,
+      googleIdTokenStatus, appleStatus, appleDataStatus);
 
   @override
   String toString() {
-    return 'SocialAuthState(error: $error, signInStatus: $signInStatus, googleSignInStatus: $googleSignInStatus, googleIdTokenStatus: $googleIdTokenStatus, appleStatus: $appleStatus, appleDataStatus: $appleDataStatus)';
+    return 'SocialAuthState(error: $error, googleSignInStatus: $googleSignInStatus, googleIdTokenStatus: $googleIdTokenStatus, appleStatus: $appleStatus, appleDataStatus: $appleDataStatus)';
   }
 }
 
@@ -393,7 +372,6 @@ abstract mixin class _$SocialAuthStateCopyWith<$Res>
   @useResult
   $Res call(
       {Failure? error,
-      Statuses signInStatus,
       Statuses googleSignInStatus,
       Statuses googleIdTokenStatus,
       Statuses appleStatus,
@@ -414,7 +392,6 @@ class __$SocialAuthStateCopyWithImpl<$Res>
   @pragma('vm:prefer-inline')
   $Res call({
     Object? error = freezed,
-    Object? signInStatus = null,
     Object? googleSignInStatus = null,
     Object? googleIdTokenStatus = null,
     Object? appleStatus = null,
@@ -425,10 +402,6 @@ class __$SocialAuthStateCopyWithImpl<$Res>
           ? _self.error
           : error // ignore: cast_nullable_to_non_nullable
               as Failure?,
-      signInStatus: null == signInStatus
-          ? _self.signInStatus
-          : signInStatus // ignore: cast_nullable_to_non_nullable
-              as Statuses,
       googleSignInStatus: null == googleSignInStatus
           ? _self.googleSignInStatus
           : googleSignInStatus // ignore: cast_nullable_to_non_nullable

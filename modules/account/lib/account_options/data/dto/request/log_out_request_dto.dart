@@ -7,11 +7,11 @@ part 'log_out_request_dto.g.dart';
 )
 class LogOutRequestDto {
   const LogOutRequestDto({
-    required this.refreshToken,
+    required this.refresh,
 
   });
 
-  final String refreshToken;
+  final String refresh;
 
   Map<String, dynamic> toJson() => _$LogOutRequestDtoToJson(this);
 }

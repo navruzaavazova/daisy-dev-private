@@ -10,6 +10,9 @@ class LogOutUseCase extends UseCase<void, NoParams> {
 
   final AccountOptionsRepository _repository;
   @override
-  FutureOr<void> makeRequest(NoParams params) =>
-      _repository.logOut();
+  FutureOr<void> makeRequest(NoParams params) async{
+    await _repository.logOut();
+
+  }
+
 }
