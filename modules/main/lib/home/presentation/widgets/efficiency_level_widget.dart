@@ -39,7 +39,7 @@ class EfficiencyLevelWidget extends StatelessWidget {
                         return EfficiencyLevel(
                           value: int.parse(value),
                           width: constraints.maxWidth,
-                          height: 17,
+                          height: 17.h,
                           fillColor: color.progressColors.highColor,
                           bgColor: color.bgColors.transparent,
                           borderWidth: 2,

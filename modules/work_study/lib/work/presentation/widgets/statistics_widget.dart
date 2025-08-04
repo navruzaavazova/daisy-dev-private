@@ -23,10 +23,10 @@ class StatisticsWidget extends StatelessWidget {
     final color = context.themes.colors;
     return Padding(
       padding: EdgeInsets.only(
-        top: 7,
-        left: 15,
-        right: 9,
-        bottom: 14,
+        top: 7.h,
+        left: 15.w,
+        right: 9.w,
+        bottom: 14.r,
       ),
       child: Column(
         children: [
@@ -49,9 +49,9 @@ class StatisticsWidget extends StatelessWidget {
           ),
           Padding(
             padding: EdgeInsets.only(
-              right: 4,
-              top: 22,
-              bottom: 9,
+              right: 4.w,
+              top: 22.h,
+              bottom: 9.h,
             ),
             child: Row(
               crossAxisAlignment: CrossAxisAlignment.end,
@@ -70,7 +70,7 @@ class StatisticsWidget extends StatelessWidget {
             ),
           ),
           Padding(
-            padding: EdgeInsets.only(left: 9, right: 15),
+            padding: EdgeInsets.only(left: 9.w, right: 15.w),
             child: WeekList(),
           ),
         ],

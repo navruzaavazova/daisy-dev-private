@@ -1,3 +1,4 @@
+import 'package:common_base/common_base.dart';
 import 'package:flutter/material.dart';
 
 class WorkBarData {
@@ -5,10 +6,10 @@ class WorkBarData {
   final int total;
   final int globalMax;
 
-  static const double maxHeight = 134;
-  static const double minHeight = 32.24;
-  static const double width = 40;
-  static const double borderRadius = 8;
+  static double maxHeight = 134.h;
+  static double minHeight = 32.24.h;
+  static double width = 40.w;
+  static double borderRadius = 8.r;
 
   WorkBarData({
     required this.done,
@@ -17,7 +18,8 @@ class WorkBarData {
   });
 
   double get percent => total == 0 ? 0 : done / total;
-  double get totalHeight => minHeight + (maxHeight - minHeight) * (total / globalMax);
+  double get totalHeight =>
+      minHeight + (maxHeight - minHeight) * (total / globalMax);
   double get doneHeight => total == 0 ? 0 : totalHeight * percent;
 
   String get label => '$done/$total';

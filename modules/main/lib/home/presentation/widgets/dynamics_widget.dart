@@ -11,7 +11,7 @@ class DynamicsWidget extends StatelessWidget {
     final textStyle = context.themes.textStyles;
     final asset = Assets.icons;
     return Padding(
-      padding: EdgeInsets.only(bottom: 8.h, right: 12.w, left: 14.w, top: 12.h),
+      padding: EdgeInsets.only(bottom: 8.h, right: 11.w, left: 10.w, top: 12.h),
       child: Column(
         mainAxisAlignment: MainAxisAlignment.start,
         crossAxisAlignment: CrossAxisAlignment.start,
@@ -40,13 +40,13 @@ class DynamicsWidget extends StatelessWidget {
             mainAxisAlignment: MainAxisAlignment.spaceBetween,
             spacing: 3.h,
             children: [
-              DynamicsBar(value: 40),
-              DynamicsBar(value: 60),
-              DynamicsBar(value: 75),
-              DynamicsBar(value: 50),
-              DynamicsBar(value: 100),
-              DynamicsBar(value: 80),
-              DynamicsBar(value: 90),
+              DynamicsBar(value: 40, maxHeight: 60.h, width: 18.w,),
+              DynamicsBar(value: 60, maxHeight: 60.h, width: 18.w,),
+              DynamicsBar(value: 75, maxHeight: 60.h, width: 18.w,),
+              DynamicsBar(value: 50, maxHeight: 60.h, width: 18.w,),
+              DynamicsBar(value: 100, maxHeight: 60.h, width: 18.w,),
+              DynamicsBar(value: 80, maxHeight: 60.h, width: 18.w,),
+              DynamicsBar(value: 90, maxHeight: 60.h, width: 18.w,),
             ],
           ),
           Padding(

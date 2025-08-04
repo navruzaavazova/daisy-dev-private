@@ -21,7 +21,7 @@ class WorkStudyScreen extends StatelessWidget {
         title: locale.workStudy,
         avatar: CustomAvatar(
           onTap: () {
-            
+
           },
           borderColor: color.button.greenBorder.withValues(alpha: 0.7),
           size: 24.h,
@@ -34,31 +34,31 @@ class WorkStudyScreen extends StatelessWidget {
         textStyle: textStyle.heading.sbHead20,
         appBarBg: color.bgColors.bgWarmBlack,
         centerIcon: asset.workIcon.svg(
-          width: 20,
-          height: 16,
+          width: 20.w,
+          height: 16.h,
         ),
       ),
       body: SingleChildScrollView(
         child: Padding(
           padding: EdgeInsets.all(10.h),
           child: Column(
-            spacing: 10,
+            spacing: 10.h,
             children: [
               CommonContainer(
-                borderRadius: 15,
+                borderRadius: 15.r,
                 borderColor: color.containerColors.bgColor,
                 bgColor: color.containerColors.bgColor,
                 child: StatisticsWidget(),
               ),
               CommonContainer(
-                borderRadius: 15,
+                borderRadius: 15.r,
                 borderColor:
                     color.containerColors.pastelBgColor.withValues(alpha: 0.7),
                 bgColor: color.containerColors.bgColor,
                 child: ChallengesWidget(),
               ),
               CommonContainer(
-                borderRadius: 15,
+                borderRadius: 15.r,
                 borderColor:
                     color.containerColors.pastelBgColor.withValues(alpha: 0.7),
                 bgColor: color.containerColors.bgColor,

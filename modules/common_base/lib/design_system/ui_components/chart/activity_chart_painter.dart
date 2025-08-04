@@ -22,12 +22,12 @@ class ActivityChartPainter extends CustomPainter {
 
   @override
   void paint(Canvas canvas, Size size) {
-    final double padding = 22;
+    final double padding = 22.w;
     final double chartWidth = size.width - padding * 2;
     final double chartHeight = size.height - padding * 2;
     final double maxLineHeight = chartHeight;
-    final double minLineHeight = chartHeight * 0.15;
-    final double extensionLength = 30.6; //
+    final double minLineHeight = chartHeight * 0.15.w;
+    final double extensionLength = 30.w; //
 
     // Calculate main points WITHIN padding boundaries
     List<Offset> mainPoints = [];

@@ -9,8 +9,8 @@ class DynamicsBar extends StatelessWidget {
   const DynamicsBar({
     super.key,
     required this.value,
-    this.maxHeight = 60,
-    this.width = 18,
+    required this.maxHeight,
+    required this.width,
   });
 
   Color getBarColor(double value, ProgressColors color) {

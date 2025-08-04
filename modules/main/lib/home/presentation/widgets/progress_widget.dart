@@ -29,7 +29,7 @@ class ProgressWidget extends StatelessWidget {
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
           Padding(
-            padding: EdgeInsets.only(bottom: 2.h),
+            padding: EdgeInsets.only(bottom: 4.h),
             child: Text(
               "${locale.progress}:",
               style: textStyle.body.sbBody14,
@@ -86,7 +86,7 @@ class ProgressWidget extends StatelessWidget {
             ),
           ),
           Padding(
-            padding: EdgeInsets.only(top: 2.h),
+            padding: EdgeInsets.only(top: 4.h),
             child: CustomSegmentedControl(
               segment1: locale.day,
               segment2: locale.month,

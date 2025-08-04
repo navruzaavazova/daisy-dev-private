@@ -62,7 +62,7 @@ class _ChallengesWidgetState extends State<ChallengesWidget> {
                 ),
                 EfficiencyLevel(
                   value: completed,
-                  width: 322.h,
+                  width: 322.w,
                   height: 11.h,
                   borderWidth: 2.h,
                   fillColor: color.progressColors.darkIndicatorColor,
@@ -76,10 +76,10 @@ class _ChallengesWidgetState extends State<ChallengesWidget> {
         ),
         Padding(
           padding: EdgeInsets.only(
-            top: 13,
-            left: 15,
-            right: 16,
-            bottom: 10,
+            top: 13.h,
+            left: 15.w,
+            right: 16.w,
+            bottom: 10.h,
           ),
           child: Column(
             children: [
@@ -98,8 +98,8 @@ class _ChallengesWidgetState extends State<ChallengesWidget> {
               ),
               if (_tasks.length > 3)
                 SizedBox(
-                  height: 13,
-                  width: 13,
+                  height: 13.h,
+                  width: 13.w,
                   child: GestureDetector(
                     child: Icon(
                         _showAll

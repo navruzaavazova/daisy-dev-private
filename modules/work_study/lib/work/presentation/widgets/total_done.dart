@@ -1,3 +1,4 @@
+import 'package:common_base/common_base.dart';
 import 'package:flutter/material.dart';
 
 class TotalDone extends StatelessWidget {
@@ -14,13 +15,13 @@ class TotalDone extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return SizedBox(
-      width: 112,
-      child: DecoratedBox(
-        decoration: BoxDecoration(
-          borderRadius: BorderRadius.circular(10),
-          color: color,
-        ),
+    return DecoratedBox(
+      decoration: BoxDecoration(
+        borderRadius: BorderRadius.circular(10),
+        color: color,
+      ),
+      child: Padding(
+        padding: EdgeInsets.symmetric(horizontal: 9.w,),
         child: Center(
           child: Text(
             "$done/$total",

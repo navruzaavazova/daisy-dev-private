@@ -109,7 +109,7 @@ class _DynamicActivityChartState extends State<DynamicActivityChart>
                       lowGradient: color.chartColors.lowGradientColor,
                       mediumGradient: color.chartColors.mediumGradientColor,
                     ),
-                    size: Size(double.infinity, 133),
+                    size: Size(double.infinity, 133.h),
                   );
                 },
               ),

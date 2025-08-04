@@ -1,3 +1,4 @@
+import 'package:common_base/common_base.dart';
 import 'package:flutter/material.dart';
 
 class GreenTopRectangle extends StatelessWidget {
@@ -18,10 +19,10 @@ class GreenTopRectangle extends StatelessWidget {
           color: color,
           borderRadius: BorderRadius.only(
             topLeft: Radius.circular(
-              14,
+              14.r,
             ),
             topRight: Radius.circular(
-              14,
+              14.r,
             ),
 
           ),

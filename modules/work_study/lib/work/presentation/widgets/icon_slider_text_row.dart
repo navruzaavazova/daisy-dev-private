@@ -32,7 +32,7 @@ class IconSliderTextRow extends StatelessWidget {
                 height: 11.h,
                 fillColor: sliderFillColor,
                 bgColor: sliderBgColor,
-                borderWidth: 2,
+                borderWidth: 2.w,
                 borderColor: sliderBorderColor,
                 maxValue: 100,
               );

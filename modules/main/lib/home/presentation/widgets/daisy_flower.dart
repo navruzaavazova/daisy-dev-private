@@ -13,9 +13,9 @@ class DaisyFlower extends StatelessWidget {
   final Function()? navigateToWork;
   final Function()? navigateToFamily;
 
-  static const double petalSizeMax = 125;
-  static const double gap = -5;
-  static const double iconSize = 25;
+  static double petalSizeMax = 125.w;
+  static double gap = -5;
+  static double iconSize = 25;
 
   double get _center => R(petalSizeMax, gap) + petalSizeMax / 2;
   static double R(double pS, double gap) =>

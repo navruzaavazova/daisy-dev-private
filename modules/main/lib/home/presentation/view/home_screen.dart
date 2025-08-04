@@ -48,26 +48,24 @@ class _HomeScreenState extends State<HomeScreen> {
             child: Padding(
               padding: EdgeInsets.symmetric(horizontal: 10.h),
               child: Column(
+                mainAxisAlignment: MainAxisAlignment.end,
                 children: [
-                  Padding(
-                    padding: EdgeInsets.symmetric(vertical: 15.h),
-                    child: DaisyFlower(
-                      navigateToWork: () =>
-                          widget.router.navigateToWork(context),
-                          navigateToFamily:() => widget.router.navigateToFamily(context),
-                    ),
+                  DaisyFlower(
+                    navigateToWork: () =>
+                        widget.router.navigateToWork(context),
+                        navigateToFamily:() => widget.router.navigateToFamily(context),
                   ),
                   CustomButton(
                     onPressed: () {},
-                    borderRadius: 50,
+                    borderRadius: 50.r,
                     borderColor:
                         color.button.greenBorder.withValues(alpha: 0.7),
                     buttonColor: color.button.bgSecondary,
                     height: 65.h,
                     width: 65.h,
                     child: asset.voiceIcon.svg(
-                      width: 20.h,
-                      height: 32.h,
+                      width: 25.h,
+                      height: 40.h,
                     ),
                   ),
                   SizedBox(
@@ -80,7 +78,7 @@ class _HomeScreenState extends State<HomeScreen> {
                       children: [
                         CommonContainer(
                           width: 173.h,
-                          borderRadius: 15,
+                          borderRadius: 15.r,
                           borderColor:
                               color.containerColors.greenBorderColor.withValues(
                             alpha: 0.7,
@@ -95,7 +93,7 @@ class _HomeScreenState extends State<HomeScreen> {
                         ),
                         CommonContainer(
                           width: 173.h,
-                          borderRadius: 15,
+                          borderRadius: 15.r,
                           borderColor:
                               color.containerColors.greenBorderColor.withValues(
                             alpha: 0.7,

@@ -37,7 +37,7 @@ class _CustomSegmentedControlState extends State<CustomSegmentedControl> {
     final textStyle = context.themes.textStyles;
 
     return Container(
-      height: 20,
+      height: widget.height,
       decoration: BoxDecoration(
         color: color.colorTransparent.transparent,
         borderRadius: BorderRadius.circular(10.r),

@@ -1,4 +1,5 @@
 import 'dart:math' as math;
+import 'package:common_base/common_base.dart';
 import 'package:flutter/material.dart';
 
 class CustomPetal100 extends StatelessWidget {
@@ -22,8 +23,8 @@ class CustomPetal100 extends StatelessWidget {
     return LayoutBuilder(
       builder: (_, constraints) {
         return SizedBox(
-          width: 132,
-          height: 111,
+          width: 132.w,
+          height: 111.h,
           child: Transform.rotate(
             angle: angle * math.pi / 180,
             child: CustomPaint(
