@@ -17,9 +17,7 @@ class FamilyScreen extends StatelessWidget {
       appBar: CustomAppBar(
         title: locale.familyRelationships,
         avatar: CustomAvatar(
-          onTap: () {
-            
-          },
+          onTap: () {},
           borderColor: color.button.greenBorder.withValues(alpha: 0.7),
           size: 24.h,
           borderWidth: 1.5,
@@ -73,6 +71,70 @@ class FamilyScreen extends StatelessWidget {
                 ],
               ),
             ),
+            Row(
+              mainAxisAlignment: MainAxisAlignment.spaceBetween,
+              children: [
+                CommonContainer(
+                  borderRadius: 15.r,
+                  width: 172.w,
+                  height: 180.h,
+                  borderColor: color.containerColors.pastelBgColor.withValues(
+                    alpha: 0.7,
+                  ),
+                  bgColor: color.containerColors.bgColor,
+                  child: ProportionalBlocks(
+                    height: 180,
+                    width: double.infinity,
+                    sections: [
+                      PercentSection(
+                        label: locale.family,
+                        percent: 30,
+                        color: color
+                            .containerColors.pastelBgColor, // Светло-зелёный
+                        textColor: Colors.white,
+                      ),
+                      PercentSection(
+                        label: locale.parents,
+                        percent: 40,
+                        color: color
+                            .containerColors.pantoneBgColor, // Средне-зелёный
+                        textColor: Colors.white,
+                      ),
+                      PercentSection(
+                        label: locale.friends,
+                        percent: 30,
+                        color: color.containerColors.bgColor,
+                        textColor: Colors.white,
+                      ),
+                    ],
+                  ),
+                ),
+                CommonContainer(
+                  borderRadius: 15.r,
+                  height: 180.h,
+                  width: 172.w,
+                  borderColor: color.containerColors.pastelBgColor.withValues(
+                    alpha: 0.7,
+                  ),
+                  bgColor: color.containerColors.bgColor,
+                  child: AutoTipsWidget(
+                    tips: [
+                      "You rarely communicate with friends, maybe you could arrange a meeting?",
+                      "Remember to keep in touch with your family more often.",
+                      "Try organizing a group activity this weekend!",
+                    ],
+                  ),
+                ),
+              ],
+            ),
+            CommonContainer(
+              borderRadius: 15.r,
+              borderColor: color.containerColors.pastelBgColor.withValues(
+                alpha: 0.7,
+              ),
+              bgColor: color.containerColors.bgColor,
+              child: EventsWidget(),
+            )
           ],
         ),
       ),

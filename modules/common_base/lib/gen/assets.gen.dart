@@ -29,6 +29,10 @@ class $AssetsIconsGen {
   SvgGenImage get daisyAiTextIcon =>
       const SvgGenImage('assets/icons/daisy_ai_text_icon.svg');
 
+  /// File path: assets/icons/dislike_icon.svg
+  SvgGenImage get dislikeIcon =>
+      const SvgGenImage('assets/icons/dislike_icon.svg');
+
   /// File path: assets/icons/forever.svg
   SvgGenImage get forever => const SvgGenImage('assets/icons/forever.svg');
 
@@ -53,6 +57,9 @@ class $AssetsIconsGen {
   /// File path: assets/icons/left_icon.svg
   SvgGenImage get leftIcon => const SvgGenImage('assets/icons/left_icon.svg');
 
+  /// File path: assets/icons/like_icon.svg
+  SvgGenImage get likeIcon => const SvgGenImage('assets/icons/like_icon.svg');
+
   /// File path: assets/icons/main_icon.svg
   SvgGenImage get mainIcon => const SvgGenImage('assets/icons/main_icon.svg');
 
@@ -61,6 +68,9 @@ class $AssetsIconsGen {
 
   /// File path: assets/icons/money_icon.svg
   SvgGenImage get moneyIcon => const SvgGenImage('assets/icons/money_icon.svg');
+
+  /// File path: assets/icons/plus.svg
+  SvgGenImage get plus => const SvgGenImage('assets/icons/plus.svg');
 
   /// File path: assets/icons/rest_icon.svg
   SvgGenImage get restIcon => const SvgGenImage('assets/icons/rest_icon.svg');
@@ -97,6 +107,7 @@ class $AssetsIconsGen {
     appleIcon,
     backMain,
     daisyAiTextIcon,
+    dislikeIcon,
     forever,
     googleIcon,
     happyMainIcon,
@@ -104,9 +115,11 @@ class $AssetsIconsGen {
     homeIcon,
     kcalIcon,
     leftIcon,
+    likeIcon,
     mainIcon,
     menuIcon,
     moneyIcon,
+    plus,
     restIcon,
     rightUpArrowIcon,
     runIcon,

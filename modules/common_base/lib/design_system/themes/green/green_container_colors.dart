@@ -11,4 +11,11 @@ class GreenContainerColors extends ContainerColors {
 
   @override
   Color get pastelBgColor => DaisyThemeColors.darkPastelGreen100;
+
+  @override
+  Color get pantoneBgColor => DaisyThemeColors.pantone80;
+
+
+
+
 }

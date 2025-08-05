@@ -6,4 +6,6 @@ abstract class ContainerColors {
   Color get greenBorderColor;
 
   Color get pastelBgColor;
+
+  Color get pantoneBgColor;
 }

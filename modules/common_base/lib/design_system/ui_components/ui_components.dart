@@ -4,6 +4,7 @@ export 'bar/bar.dart';
 export 'button/button.dart';
 export 'chart/chart.dart';
 export 'container/container.dart';
+export 'dashed_line/dashed_line.dart';
 export 'dialog/dialog.dart';
 export 'flower/flower.dart';
 export 'input_field/input_field.dart';
