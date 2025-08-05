@@ -90,21 +90,18 @@ class FamilyScreen extends StatelessWidget {
                         label: locale.family,
                         percent: 30,
                         color: color
-                            .containerColors.pastelBgColor, // Светло-зелёный
-                        textColor: Colors.white,
+                            .containerColors.pastelBgColor,
                       ),
                       PercentSection(
                         label: locale.parents,
                         percent: 40,
                         color: color
-                            .containerColors.pantoneBgColor, // Средне-зелёный
-                        textColor: Colors.white,
+                            .containerColors.pantoneBgColor,
                       ),
                       PercentSection(
                         label: locale.friends,
                         percent: 30,
                         color: color.containerColors.bgColor,
-                        textColor: Colors.white,
                       ),
                     ],
                   ),

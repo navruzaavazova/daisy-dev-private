@@ -61,7 +61,7 @@ class UpcomingList extends StatelessWidget {
                             style: textStyle.body.sbBody9,
                           ),
                           TextSpan(
-                            text: '+${e.count}',
+                            text: ' +${e.count}',
                             style: textStyle.body.rBody9.copyWith(
                               color: color.textColors.textWhite.withValues(
                                 alpha: 0.7,

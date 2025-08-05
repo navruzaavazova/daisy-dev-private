@@ -13,52 +13,51 @@ class EventsWidget extends StatefulWidget {
 class _EventsWidgetState extends State<EventsWidget> {
   List<UpcomingEventModel> upcomingEvents = [
     UpcomingEventModel(
-    date: "May 29",
-    title: "Mom’s birthday",
-    count: 2,
-    avatars: [
-      "https://randomuser.me/api/portraits/women/81.jpg",
-      "https://randomuser.me/api/portraits/men/11.jpg",
-    ],
-  ),
+      date: "May 29",
+      title: "Mom’s birthday",
+      count: 2,
+      avatars: [
+        "https://randomuser.me/api/portraits/women/81.jpg",
+        "https://randomuser.me/api/portraits/men/11.jpg",
+      ],
+    ),
     UpcomingEventModel(
-    date: "May 29",
-    title: "Jogging with Michael",
-    count: 3,
-    avatars: [
-      "https://randomuser.me/api/portraits/women/81.jpg",
-
-    ],
-  ),
+      date: "May 29",
+      title: "Jogging with Michael",
+      count: 3,
+      avatars: [
+        "https://randomuser.me/api/portraits/women/81.jpg",
+      ],
+    ),
     UpcomingEventModel(
-    date: "June 29",
-    title: "Mom’s birthday",
-    count: 1,
-    avatars: [
-      "https://randomuser.me/api/portraits/women/81.jpg",
-    ],
-  ),
+      date: "June 29",
+      title: "Mom’s birthday",
+      count: 1,
+      avatars: [
+        "https://randomuser.me/api/portraits/women/81.jpg",
+      ],
+    ),
   ];
 
   List<RecentInteractionModel> recentInteractions = [
     RecentInteractionModel(
-    names: "Julia, Michael +1",
-    title: "Meeting at Cafe...",
-    date: "May 29 at 14:00",
-    avatars: [
-      "https://randomuser.me/api/portraits/women/81.jpg",
-      "https://randomuser.me/api/portraits/men/11.jpg",
-    ],
-  ),
-  RecentInteractionModel(
-    names: "Julia, Michael +1",
-    title: "Meeting at Cafe...",
-    date: "May 29 at 14:00",
-    avatars: [
-      "https://randomuser.me/api/portraits/women/81.jpg",
-      "https://randomuser.me/api/portraits/men/11.jpg",
-    ],
-  ),
+      names: "Julia, Michael +1",
+      title: "Meeting at Cafe...",
+      date: "May 29 at 14:00",
+      avatars: [
+        "https://randomuser.me/api/portraits/women/81.jpg",
+        "https://randomuser.me/api/portraits/men/11.jpg",
+      ],
+    ),
+    RecentInteractionModel(
+      names: "Julia, Michael +1",
+      title: "Meeting at Cafe...",
+      date: "May 29 at 14:00",
+      avatars: [
+        "https://randomuser.me/api/portraits/women/81.jpg",
+        "https://randomuser.me/api/portraits/men/11.jpg",
+      ],
+    ),
   ];
 
   @override
@@ -70,17 +69,8 @@ class _EventsWidgetState extends State<EventsWidget> {
       ),
       child: Stack(
         children: [
-          // Блок "+"
           AddEventButton(
-            onPressed: () async {
-              // final res = await showAddEventDialog(context);
-              // if (res != null) {
-              //   setState(() {
-              //     // Добавим в recent interactions — по желанию можно добавить в upcoming
-              //     recentInteractions.add(res);
-              //   });
-              // }
-            },
+            onPressed: () async {},
           ),
           Column(
             crossAxisAlignment: CrossAxisAlignment.start,

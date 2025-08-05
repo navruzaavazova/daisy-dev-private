@@ -1,5 +1,4 @@
 export 'add_event_button.dart';
-export 'add_event_dialog.dart';
 export 'current_date_block.dart';
 export 'event_card.dart';
 export 'events_widget.dart';
