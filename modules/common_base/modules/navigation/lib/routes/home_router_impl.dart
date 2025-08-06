@@ -10,14 +10,14 @@ class HomeRouterImpl implements HomeRouter {
   }
 
   @override
-  void navigateToFinance(BuildContext context) {
-    // TODO: implement navigateToFinance
-  }
+  void navigateToFinance(BuildContext context) => context.router.push(
+        MoneyScreenRoute(),
+      );
 
   @override
-  void navigateToHealth(BuildContext context) {
-    // TODO: implement navigateToHealth
-  }
+  void navigateToHealth(BuildContext context) => context.router.push(
+        HealthScreenRoute(),
+      );
 
   @override
   void navigateToFamily(BuildContext context) => context.router.push(
@@ -25,9 +25,9 @@ class HomeRouterImpl implements HomeRouter {
       );
 
   @override
-  void navigateToLeisure(BuildContext context) {
-    // TODO: implement navigateToLeisure
-  }
+  void navigateToLeisure(BuildContext context) => context.router.push(
+        LeisureScreenRoute(),
+      );
 
   @override
   void navigateToWork(BuildContext context) => context.router.push(

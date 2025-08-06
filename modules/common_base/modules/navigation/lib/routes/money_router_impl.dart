@@ -13,12 +13,12 @@ class MoneyRouterImpl implements MoneyRouter {
       );
 
   @override
-  void navigateToTransaction(BuildContext context) {
-    // TODO: implement navigateToTransaction
-  }
+  void navigateToTransaction(BuildContext context) => context.router.push(
+        MoneyTransactionScreenRoute(),
+      );
 
   @override
-  void navigateToUpcoming(BuildContext context) {
-    // TODO: implement navigateToUpcoming
-  }
+  void navigateToUpcoming(BuildContext context) => context.router.push(
+        MoneyUpcomingScreenRoute(),
+      );
 }

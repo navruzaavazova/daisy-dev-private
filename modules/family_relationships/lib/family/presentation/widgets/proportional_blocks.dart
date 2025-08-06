@@ -25,7 +25,6 @@ class ProportionalBlocks extends StatelessWidget {
     List<double> idealHeights =
         sections.map((e) => height * (e.percent / total)).toList();
 
-    double availableHeight = height;
     List<double> heights = List.filled(sections.length, minHeight);
     double totalMin = minHeight * sections.length;
 

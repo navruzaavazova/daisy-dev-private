@@ -59,6 +59,29 @@ class AppRouter extends RootStackRouter {
       page: AccountOptionsScreenRoute.page,
       path: RoutesPath.accountOptions,
     ),
-
+    AutoRoute(
+      page: MoneyScreenRoute.page,
+      path: RoutesPath.money,
+    ),
+    AutoRoute(
+      page: MoneyTransactionScreenRoute.page,
+      path: RoutesPath.moneyTransaction,
+    ),
+    AutoRoute(
+      page: MoneyUpcomingScreenRoute.page,
+      path: RoutesPath.moneyUpcoming,
+    ),
+    AutoRoute(
+      page: HealthScreenRoute.page,
+      path: RoutesPath.health,
+    ),
+    AutoRoute(
+      page: LeisureScreenRoute.page,
+      path: RoutesPath.leisure,
+    ),
+    AutoRoute(
+      page: LeisureActivityScreenRoute.page,
+      path: RoutesPath.leisureActivity,
+    ),
   ];
 }
