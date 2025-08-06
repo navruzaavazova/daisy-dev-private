@@ -87,7 +87,6 @@ class _AutoTipsWidgetState extends State<AutoTipsWidget> {
                 padding: EdgeInsets.only(
                   left: 2.w,
                   top: 10.h,
-                  bottom: 10.h,
                 ),
                 child: Text(
                   widget.tips[i],

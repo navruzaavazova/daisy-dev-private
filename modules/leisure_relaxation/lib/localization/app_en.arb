@@ -1,0 +1,22 @@
+{
+  "@@locale": "en",
+  "leisure": "Leisure & Relaxation",
+  "restTime": "Rest time",
+  "week": "Week",
+  "month": "Month",
+  "rest": "rest",
+  "active": "Active",
+  "passive": "Passive",
+  "hobbies": "Hobbies",
+  "dailyTasks": "Daily tasks",
+  "lastestActivity": "Latest activity:",
+  "rememberBalance": "Remember about balance",
+  "hour": "hour",
+  "ago": "ago..",
+  "days": "days",
+  "day": "day",
+  "addActivity": "Add activity",
+  "allActivity": "All activity",
+  "edit": "Edit",
+  "remove": "Remove"
+}

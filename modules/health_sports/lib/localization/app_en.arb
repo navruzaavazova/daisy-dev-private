@@ -1,0 +1,23 @@
+{
+  "@@locale": "en",
+  "health": "Health & Sports",
+  "activity": "Activity",
+  "timerPerDay": "Time per day",
+  "todayActivity": "Today activity",
+  "yesterdayActivity": "Yesterday activity",
+  "bm": "B/M",
+  "steps": "STEPS",
+  "kcal": "KCAL",
+  "h": "H",
+  "m": "M",
+  "basicRun": "Basic run",
+  "meditation": "Meditation",
+  "workout": "Workout",
+  "walk": "Walk",
+  "start": "START",
+  "end": "END",
+  "active": "ACTIVE",
+  "total": "TOTAL",
+  "km": "KM",
+  "addWidget": "Add widget"
+}

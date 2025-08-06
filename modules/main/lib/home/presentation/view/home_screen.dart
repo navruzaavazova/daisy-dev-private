@@ -48,7 +48,7 @@ class _HomeScreenState extends State<HomeScreen> {
             child: Padding(
               padding: EdgeInsets.symmetric(horizontal: 10.h),
               child: Column(
-                mainAxisAlignment: MainAxisAlignment.end,
+                mainAxisAlignment: MainAxisAlignment.center,
                 children: [
                   DaisyFlower(
                     navigateToWork: () =>
@@ -62,9 +62,9 @@ class _HomeScreenState extends State<HomeScreen> {
                         color.button.greenBorder.withValues(alpha: 0.7),
                     buttonColor: color.button.bgSecondary,
                     height: 65.h,
-                    width: 65.h,
+                    width: 65.w,
                     child: asset.voiceIcon.svg(
-                      width: 25.h,
+                      width: 25.w,
                       height: 40.h,
                     ),
                   ),
@@ -104,22 +104,25 @@ class _HomeScreenState extends State<HomeScreen> {
                       ],
                     ),
                   ),
-                  CommonContainer(
-                    width: double.infinity,
-                    borderRadius: 15,
-                    borderColor:
-                        color.containerColors.greenBorderColor.withValues(
-                      alpha: 0.7,
-                    ),
-                    bgColor: color.containerColors.bgColor,
-                    child: EfficiencyLevelWidget(
-                      value: '67',
+                  Padding(
+                    padding:EdgeInsets.only(bottom: 4.h),
+                    child: CommonContainer(
+                      width: double.infinity,
+                      borderRadius: 15,
+                      borderColor:
+                          color.containerColors.greenBorderColor.withValues(
+                        alpha: 0.7,
+                      ),
+                      bgColor: color.containerColors.bgColor,
+                      child: EfficiencyLevelWidget(
+                        value: '67',
+                      ),
                     ),
                   ),
                 ],
               ),
             ),
-          )),
+          ),),
     );
   }
 }

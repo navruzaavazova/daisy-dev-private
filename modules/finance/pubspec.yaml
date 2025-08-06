@@ -1,0 +1,32 @@
+name: finance
+description: "A new Flutter package project."
+version: 0.0.1
+publish_to: none
+
+environment:
+  sdk: ">=3.6.0 <4.0.0"
+  flutter: ">=1.17.0"
+flutter:
+  uses-material-design: true
+  generate: true
+
+dependencies:
+  flutter:
+    sdk: flutter
+  flutter_localizations:
+    sdk: flutter
+  auto_route: 10.1.0+1
+  flutter_svg: 2.1.0
+  flutter_screenutil: 5.9.3
+  common_base:
+    path: ../common_base/
+  navigation:
+    path: ../common_base/modules/navigation/
+
+dev_dependencies:
+  build_runner: 2.5.4
+  flutter_test:
+    sdk: flutter
+  flutter_lints: 5.0.0
+  json_serializable: 6.9.5
+  freezed: 3.1.0

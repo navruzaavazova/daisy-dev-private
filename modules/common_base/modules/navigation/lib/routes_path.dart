@@ -11,4 +11,10 @@ abstract class RoutesPath {
   static const String workStudy = '/workStudy';
   static const String family = '/family';
   static const String accountOptions = '/accountOptions';
+  static const String money = '/money';
+  static const String moneyTransaction = '/moneyTransaction';
+  static const String moneyUpcoming = '/moneyUpcoming';
+  static const String leisure = '/leisure';
+  static const String leisureActivity = '/leisureActivity';
+  static const String health = '/health';
 }

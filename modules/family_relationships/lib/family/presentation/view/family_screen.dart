@@ -17,7 +17,7 @@ class FamilyScreen extends StatelessWidget {
       appBar: CustomAppBar(
         title: locale.familyRelationships,
         avatar: CustomAvatar(
-          onTap: () {},
+          onTap: () => router.navigateToProfile(context),
           borderColor: color.button.greenBorder.withValues(alpha: 0.7),
           size: 24.h,
           borderWidth: 1.5,
@@ -83,7 +83,7 @@ class FamilyScreen extends StatelessWidget {
                   ),
                   bgColor: color.containerColors.bgColor,
                   child: ProportionalBlocks(
-                    height: 180,
+                    height: 170.h,
                     width: double.infinity,
                     sections: [
                       PercentSection(

@@ -130,7 +130,6 @@ class _DynamicActivityChartState extends State<DynamicActivityChart>
               ),
             ),
 
-            // 3. Activity line and text (top layer)
           ],
         ),
       ),

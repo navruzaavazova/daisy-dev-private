@@ -23,6 +23,12 @@ dependencies:
     path: ../../../family_relationships/
   account:
     path: ../../../account/
+  finance:
+    path: ../../../finance/
+  health_sports:
+    path: ../../../health_sports/
+  leisure_relaxation:
+    path: ../../../leisure_relaxation/
 
 
 dev_dependencies:

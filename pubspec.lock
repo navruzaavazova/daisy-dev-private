@@ -285,6 +285,13 @@ packages:
       url: "https://pub.dev"
     source: hosted
     version: "7.0.1"
+  finance:
+    dependency: "direct main"
+    description:
+      path: "modules/finance"
+      relative: true
+    source: path
+    version: "0.0.1"
   firebase_auth:
     dependency: transitive
     description:
@@ -529,6 +536,13 @@ packages:
       url: "https://pub.dev"
     source: hosted
     version: "2.3.2"
+  health_sports:
+    dependency: "direct main"
+    description:
+      path: "modules/health_sports"
+      relative: true
+    source: path
+    version: "0.0.1"
   http:
     dependency: transitive
     description:
@@ -609,6 +623,13 @@ packages:
       url: "https://pub.dev"
     source: hosted
     version: "3.0.1"
+  leisure_relaxation:
+    dependency: "direct main"
+    description:
+      path: "modules/leisure_relaxation"
+      relative: true
+    source: path
+    version: "0.0.1"
   lints:
     dependency: transitive
     description:

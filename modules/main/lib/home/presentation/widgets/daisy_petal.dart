@@ -9,7 +9,7 @@ class DaisyPetal extends StatefulWidget {
     required this.petalSizeMax,
     required this.petalColor,
     required this.angle,
-    required this.targetSize,
+    required this.targetSize, 
   });
   final double petalSizeMax;
   final int petalColor;

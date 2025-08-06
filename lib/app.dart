@@ -44,7 +44,7 @@ class _AppState extends State<App> with WidgetsBindingObserver {
         return MaterialApp.router(
           localizationsDelegates: AppLocalizations.delegates,
           supportedLocales: AppLocalizations.supportedLocales,
-          debugShowCheckedModeBanner: true,
+          debugShowCheckedModeBanner: false,
           routerDelegate: AutoRouterDelegate(delegate.controller),
           theme: ThemeData(
             extensions: [greenThemeExtension],

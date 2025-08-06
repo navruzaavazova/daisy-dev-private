@@ -3,6 +3,9 @@ import 'package:main/main.dart' as main;
 import 'package:work_study/work_study.dart' as work;
 import 'package:family_relationships/family_relationships.dart' as family;
 import 'package:account/account.dart' as account;
+import 'package:health_sports/health_sports.dart' as health;
+import 'package:finance/finance.dart' as finance;
+import 'package:leisure_relaxation/leisure_relaxation.dart' as leisure;
 import 'package:flutter/material.dart';
 
 class AppLocalizations {
@@ -14,6 +17,9 @@ class AppLocalizations {
     ...work.L10n.localizationsDelegates,
     ...family.L10n.localizationsDelegates,
     ...account.L10n.localizationsDelegates,
+    ...health.L10n.localizationsDelegates,
+    ...finance.L10n.localizationsDelegates,
+    ...leisure.L10n.localizationsDelegates
   ];
 
   static const List<Locale> supportedLocales = [
@@ -21,6 +27,9 @@ class AppLocalizations {
     ...main.L10n.supportedLocales,
     ...work.L10n.supportedLocales,
     ...family.L10n.supportedLocales,
-    ...account.L10n.supportedLocales
+    ...account.L10n.supportedLocales,
+    ...health.L10n.supportedLocales,
+    ...finance.L10n.supportedLocales,
+    ...leisure.L10n.supportedLocales
   ];
 }

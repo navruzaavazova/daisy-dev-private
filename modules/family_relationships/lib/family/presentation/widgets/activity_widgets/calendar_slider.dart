@@ -22,7 +22,7 @@ class CalendarSlider extends StatelessWidget {
   EdgeInsets _getPaddingForIndex(int index) {
     if (index == 2) return EdgeInsets.only(left: 30.0.w);
     if (index == 3 || index == 4) return EdgeInsets.only(left: 32.0.w);
-    if (index == 5) return EdgeInsets.only(left: 37.0.w, right: 3.w);
+    if (index == 5) return EdgeInsets.only(left: 37.0.w, right: 5.w);
     if (index >= 1) return EdgeInsets.only(left: 30.0.w);
     return EdgeInsets.zero;
   }
@@ -47,11 +47,11 @@ class CalendarSlider extends StatelessWidget {
           ),
         ),
 
-        SizedBox(height: 10.h),
+        SizedBox(height: 14.h),
 
         // Dates and weekdays
         Padding(
-          padding: EdgeInsets.symmetric(horizontal: 13.w),
+          padding: EdgeInsets.symmetric(horizontal: 14.w),
           child: Row(
             children: List.generate(
               dates.length,

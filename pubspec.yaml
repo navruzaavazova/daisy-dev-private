@@ -31,6 +31,12 @@ dependencies:
     path: modules/family_relationships/
   account:
     path: modules/account/
+  finance:
+    path: modules/finance/
+  health_sports:
+    path: modules/health_sports/
+  leisure_relaxation:
+    path: modules/leisure_relaxation/
 
 
 dependency_overrides:
