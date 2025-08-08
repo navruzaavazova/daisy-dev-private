@@ -5,6 +5,13 @@ class GreenThemeBodyTextStyles extends DaisyThemeBodyTextStyles {
   const GreenThemeBodyTextStyles();
 
   @override
+  TextStyle get rBody11 => TextStyle(
+        fontSize: 11.sp,
+        fontWeight: FontWeight.w400,
+        color: DaisyThemeColors.white,
+      );
+
+  @override
   TextStyle get rBody12 => TextStyle(
         fontSize: 12.sp,
         fontWeight: FontWeight.w400,
@@ -98,6 +105,12 @@ class GreenThemeBodyTextStyles extends DaisyThemeBodyTextStyles {
   @override
   TextStyle get bBody9 => TextStyle(
         fontSize: 9.sp,
+        fontWeight: FontWeight.w700,
+        color: DaisyThemeColors.white,
+      );
+  @override
+  TextStyle get bBody11 => TextStyle(
+        fontSize: 11.sp,
         fontWeight: FontWeight.w700,
         color: DaisyThemeColors.white,
       );

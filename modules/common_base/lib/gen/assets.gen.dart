@@ -25,6 +25,14 @@ class $AssetsIconsGen {
   /// File path: assets/icons/back_main.svg
   SvgGenImage get backMain => const SvgGenImage('assets/icons/back_main.svg');
 
+  /// File path: assets/icons/chevron_left.svg
+  SvgGenImage get chevronLeft =>
+      const SvgGenImage('assets/icons/chevron_left.svg');
+
+  /// File path: assets/icons/chevron_right.svg
+  SvgGenImage get chevronRight =>
+      const SvgGenImage('assets/icons/chevron_right.svg');
+
   /// File path: assets/icons/daisy_ai_text_icon.svg
   SvgGenImage get daisyAiTextIcon =>
       const SvgGenImage('assets/icons/daisy_ai_text_icon.svg');
@@ -106,6 +114,8 @@ class $AssetsIconsGen {
     apple2Icon,
     appleIcon,
     backMain,
+    chevronLeft,
+    chevronRight,
     daisyAiTextIcon,
     dislikeIcon,
     forever,

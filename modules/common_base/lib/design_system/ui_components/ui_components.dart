@@ -8,5 +8,6 @@ export 'dashed_line/dashed_line.dart';
 export 'dialog/dialog.dart';
 export 'flower/flower.dart';
 export 'input_field/input_field.dart';
+export 'line/line.dart';
 export 'segmented_control/segmented_control.dart';
 export 'slider/slider.dart';

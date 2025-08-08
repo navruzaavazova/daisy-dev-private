@@ -7,12 +7,14 @@ class CustomSegmentedControl extends StatefulWidget {
   final String? segment3;
   final ValueChanged<String> onSegmentChosen;
   final double height;
+  final double width;
 
   const CustomSegmentedControl({
     required this.segment1,
     required this.segment2,
     required this.onSegmentChosen,
     required this.height,
+    this.width = double.infinity,
     this.segment3,
     super.key,
   });
@@ -38,6 +40,7 @@ class _CustomSegmentedControlState extends State<CustomSegmentedControl> {
 
     return Container(
       height: widget.height,
+      width: widget.width,
       decoration: BoxDecoration(
         color: color.colorTransparent.transparent,
         borderRadius: BorderRadius.circular(10.r),

@@ -3,6 +3,8 @@ import 'package:flutter/material.dart';
 abstract class DaisyThemeBodyTextStyles {
   const DaisyThemeBodyTextStyles();
 
+  TextStyle get bBody11;
+
   TextStyle get bBody9;
 
   TextStyle get sbBody52;
@@ -28,6 +30,8 @@ abstract class DaisyThemeBodyTextStyles {
   TextStyle get rBody14;
 
   TextStyle get rBody12;
+
+  TextStyle get rBody11;
 
   TextStyle get rBody9;
 }

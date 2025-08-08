@@ -3,20 +3,22 @@ import 'package:finance/finance.dart';
 import 'package:flutter/material.dart';
 
 class MoneyScreen extends StatelessWidget {
-  const MoneyScreen({super.key, required this.router,});
+  const MoneyScreen({
+    super.key,
+    required this.router,
+  });
   final MoneyRouter router;
-
 
   @override
   Widget build(BuildContext context) {
     final color = context.themes.colors;
     final asset = Assets.icons;
     final textStyle = context.themes.textStyles;
-    // final locale = context.appLocale;
+    final locale = context.appLocale;
     return Scaffold(
       backgroundColor: color.bgColors.bgCadmiumGreen,
       appBar: CustomAppBar(
-        title: '',
+        title: locale.finance,
         avatar: CustomAvatar(
           onTap: () => router.navigateToProfile(context),
           borderColor: color.button.greenBorder.withValues(alpha: 0.7),
@@ -29,9 +31,9 @@ class MoneyScreen extends StatelessWidget {
         leftIcon: asset.backMain.svg(width: 17, height: 16),
         textStyle: textStyle.heading.sbHead20,
         appBarBg: color.bgColors.bgWarmBlack,
-        centerIcon: asset.workIcon.svg(
-          width: 20.w,
-          height: 16.h,
+        centerIcon: asset.moneyIcon.svg(
+          width: 21.w,
+          height: 21.h,
         ),
       ),
       body: Padding(
@@ -42,14 +44,17 @@ class MoneyScreen extends StatelessWidget {
           spacing: 10.h,
           children: [
             CommonContainer(
+              height: 364.h,
               borderRadius: 15.r,
               borderColor: color.containerColors.pastelBgColor.withValues(
                 alpha: 0.7,
               ),
               bgColor: color.containerColors.bgColor,
-              child: FinancialDashboard()
+              child: FinancialDashboard(
+                navigateToAllTransaction: () =>
+                    router.navigateToTransaction(context),
+              ),
             ),
-
           ],
         ),
       ),
