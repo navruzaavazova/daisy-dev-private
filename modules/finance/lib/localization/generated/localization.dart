@@ -187,7 +187,7 @@ abstract class L10n {
   /// No description provided for @repetitive.
   ///
   /// In en, this message translates to:
-  /// **'Repetitive'**
+  /// **'∞ Repetitive'**
   String get repetitive;
 
   /// No description provided for @tNew.
@@ -202,11 +202,11 @@ abstract class L10n {
   /// **'AED'**
   String get aed;
 
-  /// No description provided for @financialgGoals.
+  /// No description provided for @financialGoals.
   ///
   /// In en, this message translates to:
   /// **'Financial goals'**
-  String get financialgGoals;
+  String get financialGoals;
 
   /// No description provided for @allGoals.
   ///

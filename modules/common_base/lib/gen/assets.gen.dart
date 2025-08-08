@@ -44,6 +44,9 @@ class $AssetsIconsGen {
   /// File path: assets/icons/forever.svg
   SvgGenImage get forever => const SvgGenImage('assets/icons/forever.svg');
 
+  /// File path: assets/icons/goal_icon.svg
+  SvgGenImage get goalIcon => const SvgGenImage('assets/icons/goal_icon.svg');
+
   /// File path: assets/icons/google_icon.svg
   SvgGenImage get googleIcon =>
       const SvgGenImage('assets/icons/google_icon.svg');
@@ -119,6 +122,7 @@ class $AssetsIconsGen {
     daisyAiTextIcon,
     dislikeIcon,
     forever,
+    goalIcon,
     googleIcon,
     happyMainIcon,
     healthIcon,

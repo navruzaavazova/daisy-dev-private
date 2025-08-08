@@ -93,7 +93,7 @@ class _EventsWidgetState extends State<EventsWidget> {
                           title: e.title,
                           date: e.date,
                           avatars: List<String>.from(e.avatars),
-                        ))
+                        ),)
                     .toList(),
               ),
             ],

@@ -44,7 +44,6 @@ class MoneyScreen extends StatelessWidget {
           spacing: 10.h,
           children: [
             CommonContainer(
-              height: 364.h,
               borderRadius: 15.r,
               borderColor: color.containerColors.pastelBgColor.withValues(
                 alpha: 0.7,
@@ -55,6 +54,10 @@ class MoneyScreen extends StatelessWidget {
                     router.navigateToTransaction(context),
               ),
             ),
+            UpcomingWidget(
+              navigateToAllUpcoming: () => router.navigateToUpcoming(context),
+            ),
+            FinancialGoalsWidget(navigateToGoals: (){})
           ],
         ),
       ),

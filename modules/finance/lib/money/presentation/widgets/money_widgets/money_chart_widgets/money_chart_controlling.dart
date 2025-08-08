@@ -92,19 +92,22 @@ class _MoneyChartControllingState extends State<MoneyChartControlling>
           height: 20.h,
           width: 228.w,
         ),
-        SizedBox(height: 9.h),
 
-        AnimatedBuilder(
-          animation: _chartAnimation,
-          builder: (context, child) {
-            return MoneyChart(
-              animation: _chartAnimation.value,
-              height: 62.h,
-              data: chartData,
-            );
-          },
+        Padding(
+          padding: EdgeInsets.symmetric(
+            vertical: 10.h,
+          ),
+          child: AnimatedBuilder(
+            animation: _chartAnimation,
+            builder: (context, child) {
+              return MoneyChart(
+                animation: _chartAnimation.value,
+                height: 62.h,
+                data: chartData,
+              );
+            },
+          ),
         ),
-        SizedBox(height: 11.h),
         // Time Navigation + Calendar
         CalendarRow(
           selectedIndex: selectedTimeIndex,

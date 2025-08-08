@@ -56,7 +56,7 @@ class L10nEn extends L10n {
   String get allUpcomingExpenses => 'All upcoming expenses';
 
   @override
-  String get repetitive => 'Repetitive';
+  String get repetitive => '∞ Repetitive';
 
   @override
   String get tNew => 'New';
@@ -65,7 +65,7 @@ class L10nEn extends L10n {
   String get aed => 'AED';
 
   @override
-  String get financialgGoals => 'Financial goals';
+  String get financialGoals => 'Financial goals';
 
   @override
   String get allGoals => 'All goals';
