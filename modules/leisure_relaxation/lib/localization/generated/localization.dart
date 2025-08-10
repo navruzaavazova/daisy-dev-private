@@ -130,6 +130,18 @@ abstract class L10n {
   /// **'Active'**
   String get active;
 
+  /// No description provided for @activeRest.
+  ///
+  /// In en, this message translates to:
+  /// **'Active rest'**
+  String get activeRest;
+
+  /// No description provided for @passiveRest.
+  ///
+  /// In en, this message translates to:
+  /// **'Passive rest'**
+  String get passiveRest;
+
   /// No description provided for @passive.
   ///
   /// In en, this message translates to:
@@ -148,11 +160,11 @@ abstract class L10n {
   /// **'Daily tasks'**
   String get dailyTasks;
 
-  /// No description provided for @lastestActivity.
+  /// No description provided for @latestActivity.
   ///
   /// In en, this message translates to:
-  /// **'Latest activity:'**
-  String get lastestActivity;
+  /// **'Latest activity'**
+  String get latestActivity;
 
   /// No description provided for @rememberBalance.
   ///

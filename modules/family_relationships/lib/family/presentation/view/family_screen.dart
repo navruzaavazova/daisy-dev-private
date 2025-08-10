@@ -49,9 +49,9 @@ class FamilyScreen extends StatelessWidget {
               child: Stack(
                 children: [
                   Positioned(
-                    bottom: 0,
-                    left: 0,
-                    right: 0,
+                    bottom: 1,
+                    left: 1,
+                    right: 1,
                     child: Container(
                       height: 50.h,
                       decoration: BoxDecoration(

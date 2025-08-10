@@ -29,6 +29,12 @@ class L10nEn extends L10n {
   String get active => 'Active';
 
   @override
+  String get activeRest => 'Active rest';
+
+  @override
+  String get passiveRest => 'Passive rest';
+
+  @override
   String get passive => 'Passive';
 
   @override
@@ -38,7 +44,7 @@ class L10nEn extends L10n {
   String get dailyTasks => 'Daily tasks';
 
   @override
-  String get lastestActivity => 'Latest activity:';
+  String get latestActivity => 'Latest activity';
 
   @override
   String get rememberBalance => 'Remember about balance';

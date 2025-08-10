@@ -64,8 +64,8 @@ class ProportionalBlocks extends StatelessWidget {
         children: [
           for (int i = 0; i < sections.length; i++)
             Positioned(
-              left: 0,
-              right: 0,
+              left: 1,
+              right: 1,
               top: tops[i],
               child: Container(
                 height: height - tops[i],

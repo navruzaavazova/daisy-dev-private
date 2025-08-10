@@ -27,7 +27,7 @@ class ActivityChartPainter extends CustomPainter {
     final double chartHeight = size.height - padding * 2;
     final double maxLineHeight = chartHeight;
     final double minLineHeight = chartHeight * 0.15.w;
-    final double extensionLength = 30.w; //
+    final double extensionLength = 29.w; //
 
     // Calculate main points WITHIN padding boundaries
     List<Offset> mainPoints = [];
