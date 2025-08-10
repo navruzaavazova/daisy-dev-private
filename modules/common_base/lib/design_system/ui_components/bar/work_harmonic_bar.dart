@@ -13,13 +13,13 @@ class WorkHarmonicBar extends StatelessWidget {
         ? color.progressColors.highColor
         : color.progressColors.mediumColor;
     return SizedBox(
-      width: WorkBarData.width,
+      width: data.width,
       height: data.totalHeight,
       child: Stack(
         alignment: Alignment.bottomCenter,
         children: [
           Container(
-            width: WorkBarData.width,
+            width: data.width,
             height: data.totalHeight,
             decoration: BoxDecoration(
               color: color.progressColors.mediumColor.withValues(
@@ -27,25 +27,25 @@ class WorkHarmonicBar extends StatelessWidget {
               ),
               borderRadius: BorderRadius.only(
                 topLeft: Radius.circular(
-                  WorkBarData.borderRadius,
+                  data.borderRadius,
                 ),
                 topRight: Radius.circular(
-                  WorkBarData.borderRadius,
+                   data.borderRadius,
                 ),
               ),
             ),
           ),
           Container(
-            width: WorkBarData.width,
+            width: data.width,
             height: data.doneHeight,
             decoration: BoxDecoration(
               color: doneColor,
               borderRadius: BorderRadius.only(
                 topLeft: Radius.circular(
-                  WorkBarData.borderRadius,
+                  data.borderRadius,
                 ),
                 topRight: Radius.circular(
-                  WorkBarData.borderRadius,
+                  data.borderRadius,
                 ),
               ),
             ),

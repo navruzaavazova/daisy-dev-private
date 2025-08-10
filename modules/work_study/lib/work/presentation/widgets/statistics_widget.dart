@@ -7,17 +7,17 @@ class StatisticsWidget extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final bars = [
-      {'done': 2, 'total': 3},
-      {'done': 5, 'total': 5},
-      {'done': 6, 'total': 6},
-      {'done': 2, 'total': 5},
-      {'done': 2, 'total': 3},
-      {'done': 2, 'total': 2},
-      {'done': 1, 'total': 1},
+    final List<HarmonicBarData> bars = [
+       HarmonicBarData(done: 2, total: 3),
+    HarmonicBarData(done: 5, total: 5),
+    HarmonicBarData(done: 6, total: 6),
+    HarmonicBarData(done: 2, total: 5),
+    HarmonicBarData(done: 2, total: 3),
+    HarmonicBarData(done: 2, total: 2),
+    HarmonicBarData(done: 1, total: 1),
     ];
     final globalMax =
-        bars.map((b) => b['total']!).reduce((a, b) => a > b ? a : b);
+        bars.map((b) => b.total!).reduce((a, b) => a > b ? a : b);
     final locale = context.appLocale;
     final textStyle = context.themes.textStyles;
     final color = context.themes.colors;
@@ -60,8 +60,8 @@ class StatisticsWidget extends StatelessWidget {
                   .map(
                     (bar) => WorkHarmonicBar(
                       data: WorkBarData(
-                        done: bar['done']!,
-                        total: bar['total']!,
+                        done: bar.done,
+                        total: bar.total,
                         globalMax: globalMax,
                       ),
                     ),

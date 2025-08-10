@@ -19,20 +19,22 @@ class CommonContainer extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return Container(
+    return SizedBox(
       height: height,
       width: width,
-      decoration: BoxDecoration(
-        color: bgColor,
-        borderRadius: BorderRadius.circular(
-          borderRadius,
+      child: DecoratedBox(
+        decoration: BoxDecoration(
+          color: bgColor,
+          borderRadius: BorderRadius.circular(
+            borderRadius,
+          ),
+          border: Border.all(
+            color: borderColor,
+            width: 1,
+          ),
         ),
-        border: Border.all(
-          color: borderColor,
-          width: 1,
-        ),
+        child: child,
       ),
-      child: child,
     );
   }
 }

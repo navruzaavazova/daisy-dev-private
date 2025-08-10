@@ -22,6 +22,10 @@ class $AssetsIconsGen {
   /// File path: assets/icons/apple_icon.svg
   SvgGenImage get appleIcon => const SvgGenImage('assets/icons/apple_icon.svg');
 
+  /// File path: assets/icons/arrow_right.svg
+  SvgGenImage get arrowRight =>
+      const SvgGenImage('assets/icons/arrow_right.svg');
+
   /// File path: assets/icons/back_main.svg
   SvgGenImage get backMain => const SvgGenImage('assets/icons/back_main.svg');
 
@@ -58,6 +62,9 @@ class $AssetsIconsGen {
   /// File path: assets/icons/health_icon.svg
   SvgGenImage get healthIcon =>
       const SvgGenImage('assets/icons/health_icon.svg');
+
+  /// File path: assets/icons/heart_icon.svg
+  SvgGenImage get heartIcon => const SvgGenImage('assets/icons/heart_icon.svg');
 
   /// File path: assets/icons/home_icon.svg
   SvgGenImage get homeIcon => const SvgGenImage('assets/icons/home_icon.svg');
@@ -116,6 +123,7 @@ class $AssetsIconsGen {
   List<SvgGenImage> get values => [
     apple2Icon,
     appleIcon,
+    arrowRight,
     backMain,
     chevronLeft,
     chevronRight,
@@ -126,6 +134,7 @@ class $AssetsIconsGen {
     googleIcon,
     happyMainIcon,
     healthIcon,
+    heartIcon,
     homeIcon,
     kcalIcon,
     leftIcon,

@@ -35,94 +35,103 @@ class CalendarRow extends StatelessWidget {
             ),
           ),
         ),
-        Row(
-          children: [
-            GestureDetector(
-              onTap: selectedIndex > 0 ? () => onTap(selectedIndex - 1) : null,
-              child: asset.chevronLeft.svg(
-                width: 6.w,
-                height: 6.h,
-                colorFilter: ColorFilter.mode(
-                  selectedIndex > 0
-                      ? color.button.bgSecondary
-                      : color.button.bgSecondary.withValues(
-                          alpha: 0.4,
-                        ),
-                  BlendMode.dstIn,
+        SizedBox(
+          height: 40.h,
+          width: double.infinity,
+          child: Row(
+            children: [
+              GestureDetector(
+                onTap:
+                    selectedIndex > 0 ? () => onTap(selectedIndex - 1) : null,
+                child: asset.chevronLeft.svg(
+                  width: 6.w,
+                  height: 6.h,
+                  colorFilter: ColorFilter.mode(
+                    selectedIndex > 0
+                        ? color.button.bgSecondary
+                        : color.button.bgSecondary.withValues(
+                            alpha: 0.4,
+                          ),
+                    BlendMode.dstIn,
+                  ),
                 ),
               ),
-            ),
-            Expanded(
-              child: Row(
-                mainAxisAlignment: MainAxisAlignment.spaceEvenly,
-                children: List.generate(points.length, (i) {
-                  final isSelected = i == selectedIndex;
-                  return GestureDetector(
-                    onTap: () => onTap(i),
-                    child: AnimatedContainer(
-                      duration: Duration(milliseconds: 200),
-                      padding: EdgeInsets.symmetric(horizontal: 6.h, vertical: 6.w),
-                      decoration: isSelected
-                          ? BoxDecoration(
-                              color: color.button.bgPrimary.withValues(
-                                alpha: 0.3,
-                              ),
-                              shape: BoxShape.circle,
-                              border: Border.all(
-                                  color: color.button.bgPrimary.withValues(
-                                    alpha: 0.7,
-                                  ),
-                                  width: 1),
-                            )
-                          : null,
-                      child: Column(
-                        children: [
-                          Text(
-                            points[i].label.split('\n')[0],
-                            style: isSelected
-                                ? textStyle.body.sbBody9
-                                : textStyle.body.sbBody9.copyWith(
-                                    color: color.textColors.textWhite.withValues(
-                                      alpha: 0.5,
+              Expanded(
+                child: Row(
+                  mainAxisAlignment: MainAxisAlignment.spaceEvenly,
+                  children: List.generate(points.length, (i) {
+                    final isSelected = i == selectedIndex;
+                    return GestureDetector(
+                      onTap: () => onTap(i),
+                      child: AnimatedContainer(
+                        duration: Duration(milliseconds: 200),
+                        padding: EdgeInsets.symmetric(
+                            horizontal: 6.h, vertical: 3.w),
+                        decoration: isSelected
+                            ? BoxDecoration(
+                                color: color.button.bgPrimary.withValues(
+                                  alpha: 0.3,
+                                ),
+                                shape: BoxShape.circle,
+                                border: Border.all(
+                                    color: color.button.bgPrimary.withValues(
+                                      alpha: 0.7,
                                     ),
-                                  ),
-                          ),
-                          if (points[i].label.contains('\n'))
+                                    width: 1),
+                              )
+                            : null,
+                        child: Column(
+                          mainAxisAlignment: MainAxisAlignment.center,
+                          children: [
                             Text(
-                              points[i].label.split('\n')[1],
+                              points[i].label.split('\n')[0],
                               style: isSelected
                                   ? textStyle.body.sbBody9
                                   : textStyle.body.sbBody9.copyWith(
-                                      color: color.textColors.textWhite.withValues(
+                                      color:
+                                          color.textColors.textWhite.withValues(
                                         alpha: 0.5,
                                       ),
                                     ),
                             ),
-                        ],
-                      ),
-                    ),
-                  );
-                }),
-              ),
-            ),
-            GestureDetector(
-              onTap: selectedIndex < points.length - 1
-                  ? () => onTap(selectedIndex + 1)
-                  : null,
-              child: asset.chevronRight.svg(
-                width: 6.w,
-                height: 6.h,
-                colorFilter: ColorFilter.mode(
-                  selectedIndex > 0
-                      ? color.button.bgSecondary
-                      : color.button.bgSecondary.withValues(
-                          alpha: 0.4,
+                            if (points[i].label.contains('\n'))
+                              Text(
+                                points[i].label.split('\n')[1],
+                                style: isSelected
+                                    ? textStyle.body.sbBody9
+                                    : textStyle.body.sbBody9.copyWith(
+                                        color: color.textColors.textWhite
+                                            .withValues(
+                                          alpha: 0.5,
+                                        ),
+                                      ),
+                              ),
+                          ],
                         ),
-                  BlendMode.dstIn,
+                      ),
+                    );
+                  }),
                 ),
               ),
-            ),
-          ],
+              GestureDetector(
+                onTap: selectedIndex < points.length - 1
+                    ? () => onTap(selectedIndex + 1)
+                    : null,
+                child: asset.chevronRight.svg(
+                  width: 6.w,
+                  height: 6.h,
+                  colorFilter: ColorFilter.mode(
+                    selectedIndex > 0
+                        ? color.button.bgSecondary
+                        : color.button.bgSecondary.withValues(
+                            alpha: 0.4,
+                          ),
+                    BlendMode.dstIn,
+                  ),
+                ),
+              ),
+            ],
+          ),
         ),
       ],
     );
