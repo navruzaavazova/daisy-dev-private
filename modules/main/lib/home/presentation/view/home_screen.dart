@@ -26,7 +26,7 @@ class _HomeScreenState extends State<HomeScreen> {
       ),
       child: Scaffold(
         appBar: CustomAppBar(
-          title: 'Hello, Navruza!',
+          title: 'Hello, User!',
           avatar: CustomAvatar(
             borderColor: color.button.greenBorder.withValues(alpha: 0.7),
             size: 24.h,
@@ -69,8 +69,8 @@ class _HomeScreenState extends State<HomeScreen> {
                   height: 65.h,
                   width: 65.w,
                   child: asset.voiceIcon.svg(
-                    width: 25.w,
-                    height: 40.h,
+                    width: 20.w,
+                    height: 32.h,
                   ),
                 ),
                 SizedBox(

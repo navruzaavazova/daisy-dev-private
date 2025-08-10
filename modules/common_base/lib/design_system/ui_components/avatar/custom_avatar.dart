@@ -28,13 +28,18 @@ class CustomAvatar extends StatelessWidget {
             shape: BoxShape.circle,
             border: Border.all(color: borderColor, width: borderWidth),
           ),
-          child: ClipOval(
-            child: Image.network(
-              imageUrl,
-              fit: BoxFit.cover,
-              errorBuilder: (_, __, ___) => const Icon(
-                Icons.person,
-                color: Colors.white,
+          child: Padding(
+            padding: const EdgeInsets.all(1),
+            child: ClipOval(
+              child: Image.network(
+
+                imageUrl,
+                fit: BoxFit.cover,
+                errorBuilder: (_, __, ___) => Icon(
+                  size: size-5,
+                  Icons.person,
+                  color: Colors.white,
+                ),
               ),
             ),
           ),

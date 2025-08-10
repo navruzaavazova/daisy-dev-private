@@ -42,7 +42,9 @@ class CustomAppBar extends StatelessWidget implements PreferredSizeWidget {
               mainAxisAlignment: MainAxisAlignment.center,
               children: [
                 centerIcon ?? SizedBox(),
-                SizedBox(width: 12.w),
+                SizedBox(
+                  width: 12.w,
+                ),
                 Text(
                   title,
                   style: textStyle,

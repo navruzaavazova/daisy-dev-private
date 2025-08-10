@@ -66,7 +66,7 @@ class CalendarRow extends StatelessWidget {
                       child: AnimatedContainer(
                         duration: Duration(milliseconds: 200),
                         padding: EdgeInsets.symmetric(
-                            horizontal: 6.h, vertical: 3.w),
+                            horizontal: 7.w, vertical: 3.h),
                         decoration: isSelected
                             ? BoxDecoration(
                                 color: color.button.bgPrimary.withValues(
@@ -88,8 +88,8 @@ class CalendarRow extends StatelessWidget {
                               style: isSelected
                                   ? textStyle.body.sbBody9
                                   : textStyle.body.sbBody9.copyWith(
-                                      color:
-                                          color.textColors.textWhite.withValues(
+                                      color: color.textColors.textWhite
+                                          .withValues(
                                         alpha: 0.5,
                                       ),
                                     ),

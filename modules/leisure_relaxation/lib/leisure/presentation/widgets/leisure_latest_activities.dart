@@ -8,8 +8,6 @@ class LeisureLatestActivities extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final color = context.themes.colors;
-    final textStyle = context.themes.textStyles;
     final locale = context.appLocale;
     return Column(
       spacing: 5.h,

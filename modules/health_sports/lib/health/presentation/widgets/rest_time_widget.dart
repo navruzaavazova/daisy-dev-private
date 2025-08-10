@@ -11,7 +11,7 @@ class RestTimeWidget extends StatelessWidget {
       ActivityBarData(
         done: 2,
         total: 3,
-        iconName: Assets.icons.healthIcon.svg(),
+        iconName: Assets.icons.heartIcon.svg(),
       ),
       ActivityBarData(
         done: 5,
@@ -76,7 +76,7 @@ class RestTimeWidget extends StatelessWidget {
               ActivityTimeContainer(
                 firstText: '95',
                 secondText: 'B/M',
-                icon: asset.healthIcon.svg(
+                icon: asset.heartIcon.svg(
                   width: 10.w,
                   height: 9.h,
                 ),

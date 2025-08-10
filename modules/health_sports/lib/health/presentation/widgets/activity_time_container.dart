@@ -42,14 +42,18 @@ class ActivityTimeContainer extends StatelessWidget {
                 shape: BoxShape.circle,
                 color: color.containerColors.pastelBgColor,
               ),
-              child: Padding(
-                padding: EdgeInsets.only(
-                  top: 6.h,
-                  left: 5.w,
-                  right: 5.w,
-                  bottom: 5.h,
+              child: SizedBox(
+                height: 20.h,
+                width: 20.w,
+                child: Padding(
+                  padding: EdgeInsets.only(
+                    top: 6.h,
+                    left: 5.w,
+                    right: 5.w,
+                    bottom: 5.h,
+                  ),
+                  child: icon,
                 ),
-                child: icon,
               ),
             ),
             Padding(
