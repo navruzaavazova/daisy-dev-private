@@ -309,6 +309,12 @@ abstract class L10n {
   /// In en, this message translates to:
   /// **'Something went wrong. Please check your connection or try again in a moment.'**
   String get smthngWentWrong;
+
+  /// No description provided for @serverError.
+  ///
+  /// In en, this message translates to:
+  /// **'500'**
+  String get serverError;
 }
 
 class _L10nDelegate extends LocalizationsDelegate<L10n> {

@@ -25,7 +25,7 @@ class SignInTextForm extends StatelessWidget {
     return Padding(
       padding: EdgeInsets.symmetric(vertical: 24.h),
       child: Column(
-        spacing: 24.h,
+        spacing: 10.h,
         children: [
           CustomInputField(
             hintText: locale.emailDomain,
@@ -73,7 +73,9 @@ class SignInTextForm extends StatelessWidget {
             validationState: state.signInStatus.isError
                 ? ValidationState.invalid
                 : ValidationState.normal,
-            onChanged: onChanged,
+            onChanged: (value) => context.read<SignInBloc>().add(
+                  SignInResetEvent(),
+                ),
             errorText: nonFieldError,
           ),
         ],

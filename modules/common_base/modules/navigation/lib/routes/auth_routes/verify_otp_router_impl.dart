@@ -25,4 +25,7 @@ class VerifyOtpRouterImpl implements VerifyOtpRouter {
   void navigateToForgotPassword(BuildContext context) => context.router.pop(
         ForgotPasswordScreenRoute(),
       );
+
+  @override
+  void navigateToBack(BuildContext context) => context.router.pop();
 }

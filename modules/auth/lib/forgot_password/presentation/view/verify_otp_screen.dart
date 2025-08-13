@@ -30,6 +30,7 @@ class _VerifyOtpScreenState extends State<VerifyOtpScreen> {
     final assets = Assets.icons;
     final textStyle = context.themes.textStyles;
     final locale = context.appLocale;
+    String? errorText;
     return Scaffold(
       appBar: AppBar(
         backgroundColor: color.bgColors.bgWarmBlack,
@@ -58,16 +59,22 @@ class _VerifyOtpScreenState extends State<VerifyOtpScreen> {
                     otp: state.otpValue ?? otpController.text,
                   );
                 } else if (state.status.isError) {
-                  final message = state.error?.message ?? 'Unknown error';
-                  showAboutDialog(
-                    context: context,
-                    children: [Text(message)],
-                  );
+                  final message = state.errorDetail;
+                  errorText = message;
+                  if (state.error?.message == locale.serverError) {
+                    showDialog(
+                      context: context,
+                      builder: (context) => ServerErrorDialog(
+                        navigateToBack: () =>
+                            widget.router.navigateToBack(context),
+                      ),
+                    );
+                  }
                 }
               },
               builder: (context, state) {
                 return Column(
-                  spacing: 24,
+                  spacing: 24.h,
                   mainAxisSize: MainAxisSize.min,
                   children: [
                     SizedBox(height: 50.h),
@@ -80,15 +87,17 @@ class _VerifyOtpScreenState extends State<VerifyOtpScreen> {
                       subtitle: locale.enterQuickCode,
                     ),
                     PinputField(
+                      errorText: errorText,
                       length: 6,
                       otpController: otpController,
                       otpFocusNode: FocusNode(),
                       textStyle: textStyle.body.sbBody16.copyWith(
                         color: color.textColors.textWarmBlack,
                       ),
-                      bgColor: color.inputField.bgActive,
                       borderRadius: 12,
-                      borderColor: color.inputField.greyBorder,
+                      onChanged: (p0) => context.read<VerifyOtpBloc>().add(
+                            ResetVerifyOtpEvent(),
+                          ),
                       onCompleted: (value) {
                         context.read<VerifyOtpBloc>().add(
                               SetOtpCompletedEvent(
@@ -96,6 +105,7 @@ class _VerifyOtpScreenState extends State<VerifyOtpScreen> {
                               ),
                             );
                       },
+                      inputColor: color.inputField,
                     ),
                     CustomButton(
                       onPressed: () {

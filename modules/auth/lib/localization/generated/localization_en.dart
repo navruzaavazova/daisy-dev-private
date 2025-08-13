@@ -117,4 +117,7 @@ class L10nEn extends L10n {
 
   @override
   String get smthngWentWrong => 'Something went wrong. Please check your connection or try again in a moment.';
+
+  @override
+  String get serverError => '500';
 }

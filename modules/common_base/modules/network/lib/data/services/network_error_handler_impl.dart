@@ -31,7 +31,15 @@ class NetworkErrorHandlerImpl implements NetworkErrorHandler {
       _talker.error(e, s);
 
       final statusCode = e.response?.statusCode;
-      final errorMessage = ErrorDto.fromJson(e.response?.data);
+
+      ErrorDto? errorMessage;
+      try {
+        if (e.response?.data is Map<String, dynamic>) {
+          errorMessage = ErrorDto.fromJson(e.response!.data);
+        }
+      } catch (_) {
+        _talker.warning('ErrorDto parsing failed for status code $statusCode');
+      }
 
       if (statusCode == null) throw NoConnectionFailure();
 
@@ -39,13 +47,18 @@ class NetworkErrorHandlerImpl implements NetworkErrorHandler {
         await _tokenRepository.refreshToken();
         return await _tryCall(call, false);
       }
+      String message;
+      if (statusCode >= 502 && statusCode <= 526 ) {
+        message = '500';
+      } else {
+        message = errorMessage?.error ?? '';
+      }
 
       throw ServerFailure(
-        message: errorMessage.error ?? '',
+        message: message,
         statusCode: statusCode,
         errorDto: errorMessage,
       );
-
     } catch (e, s) {
       _talker.error(e, s);
       throw UnhandledFailure(e, s);

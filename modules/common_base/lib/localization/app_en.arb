@@ -1,0 +1,7 @@
+{
+  "@@locale": "en",
+  "serverErrorTitle": "Server Error",
+  "serverErrorSubtitle": "Some trouble with server. Please try again later",
+  "ok": "Ok"
+
+}

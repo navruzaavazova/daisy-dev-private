@@ -32,7 +32,21 @@ class AccountOptionsScreen extends StatelessWidget {
             BlocConsumer<LogOutBloc, LogOutState>(listener: (context, state) {
           if (state.status.isSuccess) {
             router.navigateToStart(context);
-          } else {}
+          } else if (state.status.isError) {
+            showDialog(
+              context: context,
+              builder: (context) => ErrorDialog(
+                bgColor: color.dialogColors.bgColor,
+                title: 'Error',
+                titleStyle: textStyle.body.sbBody14,
+                subtitle: 'Something went wrong',
+                subStyle: textStyle.body.rBody14,
+                buttonText: locale.yes,
+                buttonBgColor: color.dialogColors.buttonBgColor,
+                buttonFunc: () => router.navigateToBack(context),
+              ),
+            );
+          }
         }, builder: (context, state) {
           final isLoading = state.status.isLoading;
           return Center(

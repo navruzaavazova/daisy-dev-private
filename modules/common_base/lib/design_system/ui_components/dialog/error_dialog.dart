@@ -25,37 +25,34 @@ class ErrorDialog extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Dialog(
-      child: SizedBox(
-        width: double.maxFinite,
-        child: Padding(
-          padding: EdgeInsets.all(20.h),
-          child: Column(
-            mainAxisAlignment: MainAxisAlignment.center,
-            mainAxisSize: MainAxisSize.min,
-            spacing: 10.h,
-            children: [
-              Text(
-                textAlign: TextAlign.center,
-                title,
-                style: titleStyle,
+      child: Padding(
+        padding: EdgeInsets.symmetric(horizontal: 10.w, vertical: 20.h,),
+        child: Column(
+          mainAxisAlignment: MainAxisAlignment.center,
+          mainAxisSize: MainAxisSize.min,
+          spacing: 10.h,
+          children: [
+            Text(
+              textAlign: TextAlign.center,
+              title,
+              style: titleStyle,
+            ),
+            Text(
+              textAlign: TextAlign.center,
+              subtitle,
+              style: subStyle,
+            ),
+            ElevatedButton(
+              onPressed: buttonFunc,
+              style: ElevatedButton.styleFrom(
+                backgroundColor: buttonBgColor,
               ),
-              Text(
-                textAlign: TextAlign.center,
-                subtitle,
-                style: subStyle,
+              child: Text(
+                buttonText,
+                style: subStyle.copyWith(color: bgColor),
               ),
-              ElevatedButton(
-                onPressed: buttonFunc,
-                style: ElevatedButton.styleFrom(
-                  backgroundColor: buttonBgColor,
-                ),
-                child: Text(
-                  buttonText,
-                  style: subStyle,
-                ),
-              )
-            ],
-          ),
+            )
+          ],
         ),
       ),
     );

@@ -22,8 +22,7 @@ ErrorDto _$ErrorDtoFromJson(Map<String, dynamic> json) => ErrorDto(
       firstName: (json['first_name'] as List<dynamic>?)
           ?.map((e) => e as String)
           .toList(),
-      detail:
-          (json['detail'] as List<dynamic>?)?.map((e) => e as String).toList(),
+      detail: json['detail'] as String?,
       newPassword: (json['new_password'] as List<dynamic>?)
           ?.map((e) => e as String)
           .toList(),

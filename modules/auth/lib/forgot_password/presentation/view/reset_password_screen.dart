@@ -61,6 +61,14 @@ class _ResetPasswordScreenState extends State<ResetPasswordScreen> {
           } else if (state.status.isError) {
             newPasswordError = state.newPassword?.first;
             confirmPassword = state.nonFieldErrors?.first;
+            if (state.error?.message == locale.serverError) {
+              showDialog(
+                context: context,
+                builder: (context) => ServerErrorDialog(
+                  navigateToBack: () => widget.router.navigateToBack(context),
+                ),
+              );
+            }
           }
         }, builder: (context, bloc) {
           return Padding(
@@ -68,7 +76,7 @@ class _ResetPasswordScreenState extends State<ResetPasswordScreen> {
             child: Align(
               alignment: Alignment.topCenter,
               child: Column(
-                spacing: 24,
+                spacing: 24.h,
                 children: [
                   SizedBox(height: 50.h),
                   assets.happyMainIcon.svg(
@@ -79,43 +87,50 @@ class _ResetPasswordScreenState extends State<ResetPasswordScreen> {
                     title: locale.resetPasswordHere,
                     subtitle: locale.nowChangePassword,
                   ),
-                  CustomInputField(
-                    hintText: locale.newPassword,
-                    controller: passwordController,
-                    hintTextStyle: textStyle.body.rBody14.copyWith(
-                      color: color.textColors.textHintOldSilver,
-                    ),
-                    textStyle: textStyle.body.rBody14.copyWith(
-                      color: color.textColors.textWarmBlack,
-                    ),
-                    borderRadius: 28.r,
-                    height: 40.h,
-                    bgColor: color.inputField.bgActive,
-                    defaultBorderColor: color.inputField.greyBorder,
-                    cursorColor: color.inputField.cursorColor,
-                    errorText: newPasswordError,
-                    onChanged: (p0) => context.read<ResetPasswordBloc>().add(
-                          ResetSendEvent(),
+                  Column(
+                    spacing: 10.h,
+                    children: [
+                      CustomInputField(
+                        hintText: locale.newPassword,
+                        controller: passwordController,
+                        hintTextStyle: textStyle.body.rBody14.copyWith(
+                          color: color.textColors.textHintOldSilver,
                         ),
-                  ),
-                  CustomInputField(
-                    hintText: locale.confirmPassword,
-                    controller: confirmPasswordController,
-                    hintTextStyle: textStyle.body.rBody14.copyWith(
-                      color: color.textColors.textHintOldSilver,
-                    ),
-                    textStyle: textStyle.body.rBody14.copyWith(
-                      color: color.textColors.textWarmBlack,
-                    ),
-                    borderRadius: 28.r,
-                    height: 40.h,
-                    bgColor: color.inputField.bgActive,
-                    defaultBorderColor: color.inputField.greyBorder,
-                    cursorColor: color.inputField.cursorColor,
-                    errorText: confirmPassword,
-                    onChanged: (p0) => context.read<ResetPasswordBloc>().add(
-                          ResetSendEvent(),
+                        textStyle: textStyle.body.rBody14.copyWith(
+                          color: color.textColors.textWarmBlack,
                         ),
+                        borderRadius: 28.r,
+                        height: 40.h,
+                        bgColor: color.inputField.bgActive,
+                        defaultBorderColor: color.inputField.greyBorder,
+                        cursorColor: color.inputField.cursorColor,
+                        errorText: newPasswordError,
+                        onChanged: (p0) =>
+                            context.read<ResetPasswordBloc>().add(
+                                  ResetSendEvent(),
+                                ),
+                      ),
+                      CustomInputField(
+                        hintText: locale.confirmPassword,
+                        controller: confirmPasswordController,
+                        hintTextStyle: textStyle.body.rBody14.copyWith(
+                          color: color.textColors.textHintOldSilver,
+                        ),
+                        textStyle: textStyle.body.rBody14.copyWith(
+                          color: color.textColors.textWarmBlack,
+                        ),
+                        borderRadius: 28.r,
+                        height: 40.h,
+                        bgColor: color.inputField.bgActive,
+                        defaultBorderColor: color.inputField.greyBorder,
+                        cursorColor: color.inputField.cursorColor,
+                        errorText: confirmPassword,
+                        onChanged: (p0) =>
+                            context.read<ResetPasswordBloc>().add(
+                                  ResetSendEvent(),
+                                ),
+                      ),
+                    ],
                   ),
                   CustomButton(
                     onPressed: () => context.read<ResetPasswordBloc>().add(

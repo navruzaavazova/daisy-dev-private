@@ -19,12 +19,11 @@ class AppleAuthService {
 
       return AppleSignInResult(
         idToken: idToken,
-        name: credential.givenName ?? 'navruza',
+        name: credential.givenName ?? 'user',
       );
     } catch (e) {
-      throw UnhandledFailure(
-        'Sign In with Apple error: $e',
-        StackTrace.current
+      throw CustomFailure(
+        title: 'Sign In with Apple error: $e',
       );
     }
   }

@@ -13,7 +13,7 @@ class SignUpTextForm extends StatelessWidget {
     this.nameError,
     this.emailError,
     this.passwordError,
-    this.confirmPasswordError,
+    this.confirmPasswordError, this.onChanged,
   });
 
   final TextEditingController nameController;
@@ -24,6 +24,7 @@ class SignUpTextForm extends StatelessWidget {
   final String? emailError;
   final String? passwordError;
   final String? confirmPasswordError;
+  final Function(String)? onChanged;
 
   @override
   Widget build(BuildContext context) {
@@ -33,7 +34,7 @@ class SignUpTextForm extends StatelessWidget {
     return Padding(
       padding: EdgeInsets.symmetric(vertical: 24.h),
       child: Column(
-        spacing: 24.h,
+        spacing: 10.h,
         children: [
           CustomInputField(
             hintText: locale.name,
@@ -50,6 +51,9 @@ class SignUpTextForm extends StatelessWidget {
             defaultBorderColor: color.inputField.greyBorder,
             cursorColor: color.inputField.cursorColor,
             errorText: nameError,
+            validationState: nameError != null? ValidationState.invalid
+                : ValidationState.normal,
+            onChanged: onChanged,
           ),
           CustomInputField(
             hintText: locale.emailDomain,
@@ -73,6 +77,9 @@ class SignUpTextForm extends StatelessWidget {
               }
             },
             errorText: emailError,
+            validationState: emailError != null? ValidationState.invalid
+                : ValidationState.normal,
+            onChanged: onChanged,
 
           ),
           CustomInputField(
@@ -91,6 +98,9 @@ class SignUpTextForm extends StatelessWidget {
             defaultBorderColor: color.inputField.greyBorder,
             cursorColor: color.inputField.cursorColor,
             errorText: passwordError,
+            validationState: passwordError != null? ValidationState.invalid
+                : ValidationState.normal,
+            onChanged: onChanged,
           ),
           CustomInputField(
             hintText: locale.confirmPassword,
@@ -108,6 +118,9 @@ class SignUpTextForm extends StatelessWidget {
             defaultBorderColor: color.inputField.greyBorder,
             cursorColor: color.inputField.cursorColor,
             errorText: confirmPasswordError,
+            validationState: confirmPasswordError != null? ValidationState.invalid
+                : ValidationState.normal,
+            onChanged: onChanged,
           ),
         ],
       ),

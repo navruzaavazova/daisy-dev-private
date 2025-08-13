@@ -61,7 +61,10 @@ class VerifyOtpBloc extends BaseBloc<VerifyOtpEvent, VerifyOtpState> {
     );
   }
 
-  void _resetOtp(ResetVerifyOtpEvent event, Emitter<VerifyOtpState> emit) => emit(
-        state.copyWith(status: Statuses.initial),
+  void _resetOtp(ResetVerifyOtpEvent event, Emitter<VerifyOtpState> emit) =>
+      emit(
+        state.copyWith(
+          status: Statuses.initial,
+        ),
       );
 }

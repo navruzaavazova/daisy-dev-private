@@ -54,6 +54,14 @@ class _SignUpScreenState extends State<SignUpScreen> {
               emailError = state.email?.first;
               passwordError = state.password?.first;
               confirmPasswordError = state.confirmPassword?.first;
+              if (state.error?.message == locale.serverError) {
+                showDialog(
+                  context: context,
+                  builder: (context) => ServerErrorDialog(
+                    navigateToBack: () => widget.router.navigateToBack(context),
+                  ),
+                );
+              }
             }
           }, builder: (_, state) {
             final isLoading = state.signUpStatus.isLoading;
@@ -75,9 +83,12 @@ class _SignUpScreenState extends State<SignUpScreen> {
                   emailError: emailError,
                   passwordError: passwordError,
                   confirmPasswordError: confirmPasswordError,
+                  onChanged: (value) => context.read<SignUpBloc>().add(
+                        SignUpResetEvent(),
+                      ),
                 ),
                 Padding(
-                  padding: EdgeInsets.only(top: 36.h),
+                  padding: EdgeInsets.only(top: 24.h),
                   child: CustomButton(
                     onPressed: () => context.read<SignUpBloc>().add(
                           SetSignUpEvent(

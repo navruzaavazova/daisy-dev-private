@@ -46,6 +46,15 @@ class _SignInScreenState extends State<SignInScreen> {
                 if (message != null) {
                   nonFieldError = message.first;
                 }
+                if (state.error?.message == locale.serverError) {
+                  showDialog(
+                    context: context,
+                    builder: (context) => ServerErrorDialog(
+                      navigateToBack: () =>
+                          widget.router.navigateToBack(context),
+                    ),
+                  );
+                }
               } else if (state.signInStatus.isSuccess) {
                 widget.router.navigateToMainScreen(context);
               }

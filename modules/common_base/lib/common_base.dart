@@ -16,3 +16,4 @@ export 'common_base.dart';
 export 'package:flutter_screenutil/flutter_screenutil.dart';
 export 'package:equatable/equatable.dart';
 export 'constants/constants.dart';
+export 'localization/localization.dart';

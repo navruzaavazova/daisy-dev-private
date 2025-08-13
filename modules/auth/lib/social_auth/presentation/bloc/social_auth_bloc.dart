@@ -88,7 +88,11 @@ class SocialAuthBloc extends BaseBloc<SocialAuthEvent, SocialAuthState> {
           );
           return;
         }
-        emit(state.copyWith(googleIdTokenStatus: Statuses.success));
+        emit(
+          state.copyWith(
+            googleIdTokenStatus: Statuses.success,
+          ),
+        );
         add(
           SetGoogleAuthEvent(
             idToken: idToken,

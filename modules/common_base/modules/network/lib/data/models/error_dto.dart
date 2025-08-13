@@ -23,7 +23,7 @@ class ErrorDto {
   @JsonKey(name: 'error')
   final String? error;
 
-  final List<String>? detail;
+  final String? detail;
   final List<String>? password;
   @JsonKey(name: 'confirm_password')
   final List<String>? confirmPassword;

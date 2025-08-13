@@ -35,5 +35,6 @@
   "retryWithApple": "Retry with Apple",
   "troubleGoogle": "Trouble signing in with Google",
   "troubleApple": "Trouble signing in with Apple",
-  "smthngWentWrong": "Something went wrong. Please check your connection or try again in a moment."
+  "smthngWentWrong": "Something went wrong. Please check your connection or try again in a moment.",
+  "serverError": "500"
 }

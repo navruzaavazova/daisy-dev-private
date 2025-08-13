@@ -32,6 +32,18 @@ class _ForgotPasswordScreenState extends State<ForgotPasswordScreen> {
     String? emailError;
     return Scaffold(
       backgroundColor: color.bgColors.bgWarmBlack,
+      appBar: AppBar(
+        backgroundColor: color.bgColors.bgWarmBlack,
+        leading: IconButton(
+          onPressed: () => widget.router.navigateToBack(
+            context,
+          ),
+          icon: Icon(
+            Icons.arrow_back_ios_new,
+            color: color.button.bgSecondary,
+          ),
+        ),
+      ),
       body: SafeArea(
         child: BlocConsumer<ForgotPasswordBloc, ForgotPasswordState>(
             listener: (context, state) {
@@ -40,6 +52,14 @@ class _ForgotPasswordScreenState extends State<ForgotPasswordScreen> {
                 context: context, email: emailController.text);
           } else if (state.status.isError) {
             emailError = state.emailError?.first;
+            if (state.error?.message == locale.serverError) {
+              showDialog(
+                context: context,
+                builder: (context) => ServerErrorDialog(
+                  navigateToBack: () => widget.router.navigateToBack(context),
+                ),
+              );
+            }
           }
         }, builder: (context, bloc) {
           return Padding(
@@ -47,16 +67,23 @@ class _ForgotPasswordScreenState extends State<ForgotPasswordScreen> {
             child: Align(
               alignment: Alignment.topCenter,
               child: Column(
-                spacing: 24,
                 children: [
                   SizedBox(height: 50.h),
-                  assets.happyMainIcon.svg(
-                    height: 87.h,
-                    width: 86.w,
+                  Padding(
+                    padding: EdgeInsets.symmetric(
+                      vertical: 24.h,
+                    ),
+                    child: assets.happyMainIcon.svg(
+                      height: 87.h,
+                      width: 86.w,
+                    ),
                   ),
                   AuthTitleText(
                     title: locale.letGetYouBack,
                     subtitle: locale.enterQuickCode,
+                  ),
+                  SizedBox(
+                    height: 24.h,
                   ),
                   CustomInputField(
                     hintText: locale.emailDomain,
@@ -84,18 +111,24 @@ class _ForgotPasswordScreenState extends State<ForgotPasswordScreen> {
                           ResetEmailEvent(),
                         ),
                   ),
-                  CustomButton(
-                    onPressed: () => context.read<ForgotPasswordBloc>().add(
-                          SetSentOtpEvent(email: emailController.text),
+                  Padding(
+                    padding: EdgeInsets.only(
+                      top: 10.h,
+                      bottom: 24.h,
+                    ),
+                    child: CustomButton(
+                      onPressed: () => context.read<ForgotPasswordBloc>().add(
+                            SetSentOtpEvent(email: emailController.text),
+                          ),
+                      borderRadius: 28.r,
+                      buttonColor: color.button.bgPrimary,
+                      height: 40.h,
+                      width: double.infinity,
+                      child: Text(
+                        locale.tContinue,
+                        style: textStyle.body.mBody14.copyWith(
+                          color: color.textColors.textWarmBlack,
                         ),
-                    borderRadius: 28.r,
-                    buttonColor: color.button.bgPrimary,
-                    height: 40.h,
-                    width: double.infinity,
-                    child: Text(
-                      locale.tContinue,
-                      style: textStyle.body.mBody14.copyWith(
-                        color: color.textColors.textWarmBlack,
                       ),
                     ),
                   ),
@@ -112,7 +145,6 @@ class _ForgotPasswordScreenState extends State<ForgotPasswordScreen> {
           );
         }),
       ),
-      
     );
   }
 }

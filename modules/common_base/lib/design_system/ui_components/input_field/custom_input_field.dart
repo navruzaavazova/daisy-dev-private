@@ -57,52 +57,66 @@ class CustomInputField extends StatelessWidget {
     final inputColor = context.themes.colors.inputField;
     final borderColor = _getBorderColor(context, inputColor);
 
-    return SizedBox(
-      height: height,
-      width: width,
-      child: TextFormField(
-        onChanged: onChanged,
-        controller: controller,
-        obscureText: obscureToggleEnabled,
-        style: textStyle.copyWith(
-          color: validationState == ValidationState.invalid
-              ? inputColor.inputError
-              : textStyle.color,
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        SizedBox(
+          height: height,
+          width: width,
+          child: TextFormField(
+            onChanged: onChanged,
+            controller: controller,
+            obscureText: obscureToggleEnabled,
+            style: textStyle.copyWith(
+              color: validationState == ValidationState.invalid
+                  ? inputColor.inputError
+                  : textStyle.color,
+            ),
+            cursorWidth: 1,
+            cursorColor: cursorColor,
+            validator: validator,
+            decoration: InputDecoration(
+              contentPadding: EdgeInsets.symmetric(
+                horizontal: horizontalPadding,
+                vertical: verticalPadding,
+              ),
+              hintText: hintText,
+              hintStyle: hintTextStyle,
+              filled: true,
+              fillColor: bgColor,
+              enabledBorder: OutlineInputBorder(
+                borderRadius: BorderRadius.circular(
+                  borderRadius,
+                ),
+                borderSide: BorderSide(
+                  color: borderColor,
+                ),
+              ),
+              focusedBorder: OutlineInputBorder(
+                borderRadius: BorderRadius.circular(
+                  borderRadius,
+                ),
+                borderSide: BorderSide(
+                  color: borderColor,
+                  width: 1,
+                ),
+              ),
+            ),
+          ),
         ),
-        cursorWidth: 1,
-        cursorColor: cursorColor,
-        validator: validator,
-        decoration: InputDecoration(
-          errorText:
-              validationState == ValidationState.invalid ? errorText : null,
-          errorStyle: TextStyle(color: inputColor.inputError),
-          contentPadding: EdgeInsets.symmetric(
-            horizontal: horizontalPadding,
-            vertical: verticalPadding,
+        Padding(
+          padding: EdgeInsets.only(
+            left: 10.w,
+            top: 4.h
           ),
-          hintText: hintText,
-          hintStyle: hintTextStyle,
-          filled: true,
-          fillColor: bgColor,
-          enabledBorder: OutlineInputBorder(
-            borderRadius: BorderRadius.circular(
-              borderRadius,
-            ),
-            borderSide: BorderSide(
-              color: borderColor,
+          child: Text(
+            errorText ?? '',
+            style: TextStyle(
+              color: inputColor.inputError,
             ),
           ),
-          focusedBorder: OutlineInputBorder(
-            borderRadius: BorderRadius.circular(
-              borderRadius,
-            ),
-            borderSide: BorderSide(
-              color: borderColor,
-              width: 1,
-            ),
-          ),
-        ),
-      ),
+        )
+      ],
     );
   }
 }

@@ -30,41 +30,50 @@ class PlatformsForm extends StatelessWidget {
               create: (_) => bloc,
               child: BlocConsumer<SocialAuthBloc, SocialAuthState>(
                   listener: (context, state) {
-                if (state.appleStatus.isSuccess ||
-                    state.googleSignInStatus.isSuccess) {
-                  navigateToHome;
-                } else if (state.appleDataStatus.isError ||
-                    state.googleSignInStatus.isError) {
-                  ErrorDialog(
-                    bgColor: color.dialogColors.bgColor,
-                    title: locale.troubleApple,
-                    titleStyle: textStyle.sbBody16.copyWith(
-                      color: color.textColors.textWarmBlack,
-                    ),
-                    subtitle: locale.smthngWentWrong,
-                    subStyle: textStyle.mBody14.copyWith(
-                      color: color.textColors.textWarmBlack,
-                    ),
-                    buttonText: locale.retryWithApple,
-                    buttonBgColor: color.dialogColors.buttonBgColor,
-                    buttonFunc: () => navigateToBack,
-                  );
-                } else if (state.appleStatus.isError ||
+                if (state.googleSignInStatus.isError ||
                     state.googleIdTokenStatus.isError) {
-                  ErrorDialog(
-                    bgColor: color.dialogColors.bgColor,
-                    title: locale.troubleGoogle,
-                    titleStyle: textStyle.sbBody16.copyWith(
-                      color: color.textColors.textWarmBlack,
-                    ),
-                    subtitle: locale.smthngWentWrong,
-                    subStyle: textStyle.mBody14.copyWith(
-                      color: color.textColors.textWarmBlack,
-                    ),
-                    buttonText: locale.tryGoogleAgain,
-                    buttonBgColor: color.dialogColors.buttonBgColor,
-                    buttonFunc: () => navigateToBack,
+                  showDialog(
+                    builder: (context) {
+                      return ErrorDialog(
+                        bgColor: color.dialogColors.bgColor,
+                        title: locale.troubleGoogle,
+                        titleStyle: textStyle.sbBody16.copyWith(
+                          color: color.textColors.textWarmBlack,
+                        ),
+                        subtitle: locale.smthngWentWrong,
+                        subStyle: textStyle.mBody14.copyWith(
+                          color: color.textColors.textWarmBlack,
+                        ),
+                        buttonText: locale.tryGoogleAgain,
+                        buttonBgColor: color.dialogColors.buttonBgColor,
+                        buttonFunc: navigateToBack,
+                      );
+                    },
+                    context: context,
                   );
+                } else if (state.appleDataStatus.isError ||
+                    state.appleStatus.isError) {
+                  showDialog(
+                      context: context,
+                      builder: (context) {
+                        return ErrorDialog(
+                          bgColor: color.dialogColors.bgColor,
+                          title: locale.troubleApple,
+                          titleStyle: textStyle.sbBody16.copyWith(
+                            color: color.textColors.textWarmBlack,
+                          ),
+                          subtitle: locale.smthngWentWrong,
+                          subStyle: textStyle.mBody14.copyWith(
+                            color: color.textColors.textWarmBlack,
+                          ),
+                          buttonText: locale.retryWithApple,
+                          buttonBgColor: color.dialogColors.buttonBgColor,
+                          buttonFunc: navigateToBack,
+                        );
+                      });
+                } else if (state.appleStatus.isSuccess ||
+                    state.googleSignInStatus.isSuccess) {
+                  navigateToHome();
                 }
               }, builder: (context, state) {
                 return Padding(
