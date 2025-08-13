@@ -90,11 +90,12 @@ class _HomeScreenState extends State<HomeScreen> {
                         ),
                         bgColor: color.containerColors.bgColor,
                         child: ProgressWidget(
-                            workIndex: "2",
-                            familyIndex: "2",
-                            restIndex: "4",
-                            healthIndex: "5",
-                            moneyIndex: "8"),
+                          workIndex: "2",
+                          familyIndex: "2",
+                          restIndex: "4",
+                          healthIndex: "5",
+                          moneyIndex: "8",
+                        ),
                       ),
                       CommonContainer(
                         width: 173.h,

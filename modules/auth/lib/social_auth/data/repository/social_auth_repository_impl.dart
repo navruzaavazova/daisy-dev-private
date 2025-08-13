@@ -16,8 +16,6 @@ class SocialAuthRepositoryImpl implements SocialAuthRepository {
   final GoogleAuthService _googleAuthService;
   final AppleAuthService _appleAuthService;
 
-
-
   @override
   Future<void> googleAuth(GoogleAuthUseCaseParams params) async {
     final response = await _remoteDataSource.signInWithGoogle(
@@ -32,7 +30,10 @@ class SocialAuthRepositoryImpl implements SocialAuthRepository {
   @override
   Future<void> appleAuth(AppleAuthUseCaseParams params) async {
     final response = await _remoteDataSource.signInWithApple(
-      AppleAuthRequestDto(idToken: params.idToken, firstName: params.firstName),
+      AppleAuthRequestDto(
+        idToken: params.idToken,
+        firstName: params.firstName,
+      ),
     );
     await _localDataSource.saveUserTokens(response);
   }

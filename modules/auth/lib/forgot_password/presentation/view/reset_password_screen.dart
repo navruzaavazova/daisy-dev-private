@@ -35,6 +35,7 @@ class _ResetPasswordScreenState extends State<ResetPasswordScreen> {
     final assets = Assets.icons;
     final textStyle = context.themes.textStyles;
     final locale = context.appLocale;
+    final bloc = context.read<ResetPasswordBloc>();
     String? newPasswordError;
     String? confirmPassword;
     return Scaffold(
@@ -70,7 +71,7 @@ class _ResetPasswordScreenState extends State<ResetPasswordScreen> {
               );
             }
           }
-        }, builder: (context, bloc) {
+        }, builder: (context, state) {
           return Padding(
             padding: EdgeInsets.symmetric(horizontal: 24.h),
             child: Align(
@@ -105,10 +106,9 @@ class _ResetPasswordScreenState extends State<ResetPasswordScreen> {
                         defaultBorderColor: color.inputField.greyBorder,
                         cursorColor: color.inputField.cursorColor,
                         errorText: newPasswordError,
-                        onChanged: (p0) =>
-                            context.read<ResetPasswordBloc>().add(
-                                  ResetSendEvent(),
-                                ),
+                        onChanged: (p0) => bloc.add(
+                          ResetSendEvent(),
+                        ),
                       ),
                       CustomInputField(
                         hintText: locale.confirmPassword,
@@ -125,22 +125,21 @@ class _ResetPasswordScreenState extends State<ResetPasswordScreen> {
                         defaultBorderColor: color.inputField.greyBorder,
                         cursorColor: color.inputField.cursorColor,
                         errorText: confirmPassword,
-                        onChanged: (p0) =>
-                            context.read<ResetPasswordBloc>().add(
-                                  ResetSendEvent(),
-                                ),
+                        onChanged: (p0) => bloc.add(
+                          ResetSendEvent(),
+                        ),
                       ),
                     ],
                   ),
                   CustomButton(
-                    onPressed: () => context.read<ResetPasswordBloc>().add(
-                          SetResetPasswordEvent(
-                            email: widget.email,
-                            otpCode: widget.otp,
-                            newPassword: passwordController.text,
-                            confirmPassword: confirmPasswordController.text,
-                          ),
-                        ),
+                    onPressed: () => bloc.add(
+                      SetResetPasswordEvent(
+                        email: widget.email,
+                        otpCode: widget.otp,
+                        newPassword: passwordController.text,
+                        confirmPassword: confirmPasswordController.text,
+                      ),
+                    ),
                     borderRadius: 28.r,
                     buttonColor: color.button.bgPrimary,
                     height: 40.h,

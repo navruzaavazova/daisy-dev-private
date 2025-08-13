@@ -31,7 +31,11 @@ class EventCard extends StatelessWidget {
         color: color.button.bgPrimary,
         borderRadius: BorderRadius.circular(40),
         boxShadow: [
-          BoxShadow(color: Colors.black12, blurRadius: 6, offset: Offset(2, 2))
+          BoxShadow(
+            color: Colors.black12,
+            blurRadius: 6,
+            offset: Offset(2, 2),
+          )
         ],
       ),
       child: Row(
@@ -56,6 +60,8 @@ class EventCard extends StatelessWidget {
           Container(
               width: 1,
               height: 18,
+
+              /// TODO: исправить
               color: Colors.white.withOpacity(0.2),
               margin: EdgeInsets.symmetric(horizontal: 11)),
           Flexible(
@@ -75,7 +81,10 @@ class EventCard extends StatelessWidget {
                   size: 30,
                   color: color.button.bgSecondary,
                   child: Padding(
-                    padding: EdgeInsets.symmetric(horizontal: 4.w, vertical: 4.h),
+                    padding: EdgeInsets.symmetric(
+                      horizontal: 4.w,
+                      vertical: 4.h,
+                    ),
                     child: asset.dislikeIcon.svg(
                       width: 7.w,
                       height: 7.h,
@@ -86,24 +95,29 @@ class EventCard extends StatelessWidget {
               DecoratedBox(
                 decoration: BoxDecoration(
                   color: color.button.bgSecondary,
-                  shape: BoxShape.circle
+                  shape: BoxShape.circle,
                 ),
                 child: GestureDetector(
                   onTap: onLike,
                   child: Padding(
-                      padding: EdgeInsets.symmetric(horizontal: 4.w, vertical: 4.h),
-                      child: asset.likeIcon.svg(
-                        width: 7.w,
-                        height: 7.h,
-                      ),
+                    padding: EdgeInsets.symmetric(
+                      horizontal: 4.w,
+                      vertical: 4.h,
                     ),
+                    child: asset.likeIcon.svg(
+                      width: 7.w,
+                      height: 7.h,
+                    ),
+                  ),
                 ),
               ),
             ],
           ),
           // Дата/время
           Padding(
-            padding: const EdgeInsets.symmetric(horizontal: 15),
+            padding: const EdgeInsets.symmetric(
+              horizontal: 15,
+            ),
             child: Text(
               date,
               style: textStyle.body.rBody9,

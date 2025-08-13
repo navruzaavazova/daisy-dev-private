@@ -17,7 +17,7 @@ class StatisticsWidget extends StatelessWidget {
     HarmonicBarData(done: 1, total: 1),
     ];
     final globalMax =
-        bars.map((b) => b.total!).reduce((a, b) => a > b ? a : b);
+        bars.map((b) => b.total).reduce((a, b) => a > b ? a : b);
     final locale = context.appLocale;
     final textStyle = context.themes.textStyles;
     final color = context.themes.colors;

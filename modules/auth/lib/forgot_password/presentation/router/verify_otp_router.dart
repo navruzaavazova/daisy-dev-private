@@ -10,5 +10,6 @@ abstract interface class VerifyOtpRouter {
   void navigateToSignUp(BuildContext context);
 
   void navigateToForgotPassword(BuildContext context);
+  
   void navigateToBack(BuildContext context);
 }

@@ -1,4 +1,3 @@
-
 import 'dart:io';
 
 import 'package:common_base/common_base.dart';
@@ -18,8 +17,8 @@ class GoogleAuthService {
   Future<void> _ensureInitialized() async {
     if (!_isInitialized) {
       await _googleSignIn.initialize(
-        clientId:  Platform.isIOS ?
-        Keys.googleAppleClientID: Keys.googleWebClientID,
+        clientId:
+            Platform.isIOS ? Keys.googleAppleClientID : Keys.googleWebClientID,
       );
       _isInitialized = true;
     }

@@ -84,9 +84,10 @@ class UpcomingList extends StatelessWidget {
                     ),
                     DashedCircle(
                       size: 15,
-                      color: color.button.bgSecondary.withValues(alpha: 0.7),
+                      color: color.button.bgSecondary.withValues(
+                        alpha: 0.7,
+                      ),
                       strokeWidth: 0.5,
-
                       child: Padding(
                         padding: EdgeInsets.symmetric(
                           horizontal: 3.w,

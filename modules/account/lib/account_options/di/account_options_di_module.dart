@@ -1,6 +1,7 @@
 import 'package:account/account.dart';
 import 'package:common_base/common_base.dart';
 import 'package:network/network.dart';
+import 'package:tokens/tokens.dart';
 
 class AccountOptionsDiModule extends BaseDiModule {
   const AccountOptionsDiModule();
@@ -27,7 +28,7 @@ class AccountOptionsDiModule extends BaseDiModule {
 
     getIt.registerFactory<LogOutUseCase>(
       () => LogOutUseCase(
-        repository: getIt<AccountOptionsRepository>(),
+        repository: getIt<TokenRepository>(),
       ),
     );
 

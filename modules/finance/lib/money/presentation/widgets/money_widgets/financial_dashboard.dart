@@ -10,7 +10,7 @@ class FinancialDashboard extends StatefulWidget {
   final VoidCallback navigateToAllTransaction;
 
   @override
-  _FinancialDashboardState createState() => _FinancialDashboardState();
+  State<FinancialDashboard> createState() => _FinancialDashboardState();
 }
 
 class _FinancialDashboardState extends State<FinancialDashboard> {

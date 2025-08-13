@@ -17,6 +17,7 @@ class _EmailSentScreenState extends State<EmailSentScreen> {
   @override
   void initState() {
     super.initState();
+    /// TODO: исправить таймер!
     navigateToSignIn();
   }
 

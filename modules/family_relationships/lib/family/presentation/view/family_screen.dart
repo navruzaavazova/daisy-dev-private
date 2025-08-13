@@ -89,14 +89,12 @@ class FamilyScreen extends StatelessWidget {
                       PercentSection(
                         label: locale.family,
                         percent: 30,
-                        color: color
-                            .containerColors.pastelBgColor,
+                        color: color.containerColors.pastelBgColor,
                       ),
                       PercentSection(
                         label: locale.parents,
                         percent: 40,
-                        color: color
-                            .containerColors.pantoneBgColor,
+                        color: color.containerColors.pantoneBgColor,
                       ),
                       PercentSection(
                         label: locale.friends,

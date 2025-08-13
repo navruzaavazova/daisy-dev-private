@@ -29,7 +29,7 @@ class _ForgotPasswordScreenState extends State<ForgotPasswordScreen> {
     final assets = Assets.icons;
     final textStyle = context.themes.textStyles;
     final locale = context.appLocale;
-    String? emailError;
+    final bloc = context.read<ForgotPasswordBloc>();
     return Scaffold(
       backgroundColor: color.bgColors.bgWarmBlack,
       appBar: AppBar(
@@ -46,104 +46,109 @@ class _ForgotPasswordScreenState extends State<ForgotPasswordScreen> {
       ),
       body: SafeArea(
         child: BlocConsumer<ForgotPasswordBloc, ForgotPasswordState>(
-            listener: (context, state) {
-          if (state.status.isSuccess) {
-            widget.router.navigateToVerifyOtp(
-                context: context, email: emailController.text);
-          } else if (state.status.isError) {
-            emailError = state.emailError?.first;
-            if (state.error?.message == locale.serverError) {
-              showDialog(
+          listener: (context, state) {
+            if (state.status.isSuccess) {
+              widget.router.navigateToVerifyOtp(
                 context: context,
-                builder: (context) => ServerErrorDialog(
-                  navigateToBack: () => widget.router.navigateToBack(context),
-                ),
+                email: emailController.text,
               );
+            } else if (state.status.isError) {
+              if (state.error?.message == locale.serverError) {
+                showDialog(
+                  context: context,
+                  builder: (context) => ServerErrorDialog(
+                    navigateToBack: () => widget.router.navigateToBack(context),
+                  ),
+                );
+              }
             }
-          }
-        }, builder: (context, bloc) {
-          return Padding(
-            padding: EdgeInsets.symmetric(horizontal: 24.h),
-            child: Align(
-              alignment: Alignment.topCenter,
-              child: Column(
-                children: [
-                  SizedBox(height: 50.h),
-                  Padding(
-                    padding: EdgeInsets.symmetric(
-                      vertical: 24.h,
+          },
+          builder: (context, state) {
+            return Padding(
+              padding: EdgeInsets.symmetric(horizontal: 24.h),
+              child: Align(
+                alignment: Alignment.topCenter,
+                child: Column(
+                  children: [
+                    SizedBox(height: 50.h),
+                    Padding(
+                      padding: EdgeInsets.symmetric(
+                        vertical: 24.h,
+                      ),
+                      child: assets.happyMainIcon.svg(
+                        height: 87.h,
+                        width: 86.w,
+                      ),
                     ),
-                    child: assets.happyMainIcon.svg(
-                      height: 87.h,
-                      width: 86.w,
+                    AuthTitleText(
+                      title: locale.letGetYouBack,
+                      subtitle: locale.enterQuickCode,
                     ),
-                  ),
-                  AuthTitleText(
-                    title: locale.letGetYouBack,
-                    subtitle: locale.enterQuickCode,
-                  ),
-                  SizedBox(
-                    height: 24.h,
-                  ),
-                  CustomInputField(
-                    hintText: locale.emailDomain,
-                    controller: emailController,
-                    hintTextStyle: textStyle.body.rBody14.copyWith(
-                      color: color.textColors.textHintOldSilver,
+                    SizedBox(
+                      height: 24.h,
                     ),
-                    textStyle: textStyle.body.rBody14.copyWith(
-                      color: color.textColors.textWarmBlack,
-                    ),
-                    borderRadius: 28.r,
-                    height: 40.h,
-                    bgColor: color.inputField.bgActive,
-                    defaultBorderColor: color.inputField.greyBorder,
-                    cursorColor: color.inputField.cursorColor,
-                    validator: (value) {
-                      if (!EmailValidator.validate(emailController.text)) {
-                        return 'Error';
-                      } else {
-                        return null;
-                      }
-                    },
-                    errorText: emailError,
-                    onChanged: (p0) => context.read<ForgotPasswordBloc>().add(
-                          ResetEmailEvent(),
-                        ),
-                  ),
-                  Padding(
-                    padding: EdgeInsets.only(
-                      top: 10.h,
-                      bottom: 24.h,
-                    ),
-                    child: CustomButton(
-                      onPressed: () => context.read<ForgotPasswordBloc>().add(
-                            SetSentOtpEvent(email: emailController.text),
-                          ),
+                    CustomInputField(
+                      hintText: locale.emailDomain,
+                      controller: emailController,
+                      hintTextStyle: textStyle.body.rBody14.copyWith(
+                        color: color.textColors.textHintOldSilver,
+                      ),
+                      textStyle: textStyle.body.rBody14.copyWith(
+                        color: color.textColors.textWarmBlack,
+                      ),
                       borderRadius: 28.r,
-                      buttonColor: color.button.bgPrimary,
                       height: 40.h,
-                      width: double.infinity,
-                      child: Text(
-                        locale.tContinue,
-                        style: textStyle.body.mBody14.copyWith(
-                          color: color.textColors.textWarmBlack,
+                      bgColor: color.inputField.bgActive,
+                      defaultBorderColor: color.inputField.greyBorder,
+                      cursorColor: color.inputField.cursorColor,
+                      validator: (value) {
+                        if (!EmailValidator.validate(value ?? '')) {
+                          return 'Error';
+                        } else {
+                          return null;
+                        }
+                      },
+                      errorText: state.emailError?.first,
+                      onChanged: (p0) => bloc.add(
+                        ResetEmailEvent(),
+                      ),
+                    ),
+                    Padding(
+                      padding: EdgeInsets.only(
+                        top: 10.h,
+                        bottom: 24.h,
+                      ),
+                      child: CustomButton(
+                        onPressed: () => bloc.add(
+                          SetSentOtpEvent(
+                            email: emailController.text,
+                          ),
+                        ),
+                        borderRadius: 28.r,
+                        buttonColor: color.button.bgPrimary,
+                        height: 40.h,
+                        width: double.infinity,
+                        child: Text(
+                          locale.tContinue,
+                          style: textStyle.body.mBody14.copyWith(
+                            color: color.textColors.textWarmBlack,
+                          ),
                         ),
                       ),
                     ),
-                  ),
-                  UnderlineText(
-                    underlined: locale.signUp,
-                    plain: locale.dontHaveAccount,
-                    textStyle: textStyle.body.rBody14,
-                    underlineOnLeft: false,
-                    onTap: () => widget.router.navigateToSignUp(context),
-                  ),
-                ],
+                    UnderlineText(
+                      underlined: locale.signUp,
+                      plain: locale.dontHaveAccount,
+                      textStyle: textStyle.body.rBody14,
+                      underlineOnLeft: false,
+                      onTap: () => widget.router.navigateToSignUp(context),
+                    ),
+                  ],
+                ),
               ),
-            ),
-          );
-        }),
+            );
+          },
+        ),
       ),
     );
   }

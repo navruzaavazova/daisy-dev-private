@@ -24,12 +24,12 @@ class PlatformsForm extends StatelessWidget {
     return DiScopeWidget(
       module: module,
       child: BlocDisposer<SocialAuthBloc>(
-          create: (_) => module.get<SocialAuthBloc>(),
-          builder: (_, bloc) {
-            return BlocProvider<SocialAuthBloc>(
-              create: (_) => bloc,
-              child: BlocConsumer<SocialAuthBloc, SocialAuthState>(
-                  listener: (context, state) {
+        create: (_) => module.get<SocialAuthBloc>(),
+        builder: (_, bloc) {
+          return BlocProvider<SocialAuthBloc>(
+            create: (_) => bloc,
+            child: BlocConsumer<SocialAuthBloc, SocialAuthState>(
+              listener: (context, state) {
                 if (state.googleSignInStatus.isError ||
                     state.googleIdTokenStatus.isError) {
                   showDialog(
@@ -75,7 +75,8 @@ class PlatformsForm extends StatelessWidget {
                     state.googleSignInStatus.isSuccess) {
                   navigateToHome();
                 }
-              }, builder: (context, state) {
+              },
+              builder: (context, state) {
                 return Padding(
                   padding: EdgeInsets.symmetric(vertical: 24.h),
                   child: Column(
@@ -136,9 +137,11 @@ class PlatformsForm extends StatelessWidget {
                     ],
                   ),
                 );
-              }),
-            );
-          }),
+              },
+            ),
+          );
+        },
+      ),
     );
   }
 }

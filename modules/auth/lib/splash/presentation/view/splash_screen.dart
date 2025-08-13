@@ -29,7 +29,8 @@ class _SplashScreenState extends State<SplashScreen> {
     return BlocListener<SplashBloc, SplashState>(
       listener: (context, state) {
         if (state.status.isSuccess) {
-          if (state.readToken != null) {
+          if (state.readToken != null &&
+              (state.readToken?.isNotEmpty ?? false)) {
             widget.router.navigateToMain(context);
           } else {
             widget.router.navigateToStart(context);

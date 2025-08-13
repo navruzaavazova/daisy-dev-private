@@ -44,7 +44,10 @@ class _AutoTipsWidgetState extends State<AutoTipsWidget> {
     final textStyle = context.themes.textStyles;
     final asset = Assets.icons;
     return Padding(
-      padding: EdgeInsets.symmetric(horizontal: 12.w, vertical: 12.h),
+      padding: EdgeInsets.symmetric(
+        horizontal: 12.w,
+        vertical: 12.h,
+      ),
       child: Column(
         children: [
           Row(
@@ -100,25 +103,28 @@ class _AutoTipsWidgetState extends State<AutoTipsWidget> {
           ),
           Row(
             mainAxisAlignment: MainAxisAlignment.center,
-            children: List.generate(widget.tips.length, (i) {
-              return Padding(
-                padding: EdgeInsets.only(
-                  right: 4.w,
-                ),
-                child: SizedBox(
-                  width: 3.w,
-                  height: 17.h,
-                  child: DecoratedBox(
-                    decoration: BoxDecoration(
-                      color: i == _page
-                          ? color.button.bgSecondary
-                          : color.button.bgSecondary.withValues(alpha: 0.3),
-                      shape: BoxShape.circle,
+            children: List.generate(
+              widget.tips.length,
+              (i) {
+                return Padding(
+                  padding: EdgeInsets.only(
+                    right: 4.w,
+                  ),
+                  child: SizedBox(
+                    width: 3.w,
+                    height: 17.h,
+                    child: DecoratedBox(
+                      decoration: BoxDecoration(
+                        color: i == _page
+                            ? color.button.bgSecondary
+                            : color.button.bgSecondary.withValues(alpha: 0.3),
+                        shape: BoxShape.circle,
+                      ),
                     ),
                   ),
-                ),
-              );
-            }),
+                );
+              },
+            ),
           ),
         ],
       ),

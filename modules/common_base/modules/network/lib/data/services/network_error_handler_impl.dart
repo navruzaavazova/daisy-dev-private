@@ -47,6 +47,7 @@ class NetworkErrorHandlerImpl implements NetworkErrorHandler {
         await _tokenRepository.refreshToken();
         return await _tryCall(call, false);
       }
+      /// TODO: надо исправить!
       String message;
       if (statusCode >= 502 && statusCode <= 526 ) {
         message = '500';

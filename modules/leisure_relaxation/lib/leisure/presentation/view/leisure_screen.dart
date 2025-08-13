@@ -1,6 +1,5 @@
 import 'package:common_base/common_base.dart';
 import 'package:flutter/material.dart';
-import 'package:flutter/widgets.dart';
 import 'package:leisure_relaxation/leisure_relaxation.dart';
 
 class LeisureScreen extends StatelessWidget {

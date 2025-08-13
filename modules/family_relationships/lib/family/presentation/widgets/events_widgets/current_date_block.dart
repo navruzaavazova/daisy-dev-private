@@ -39,7 +39,10 @@ class CurrentDateBlock extends StatelessWidget {
               style: textStyle.body.sbBody14,
             ),
             SizedBox(height: 12.h),
-            Text("$days ${locale.daysFor}", style: textStyle.body.rBody9),
+            Text(
+              "$days ${locale.daysFor}",
+              style: textStyle.body.rBody9,
+            ),
             Text(
               "$events ${locale.events}",
               style: textStyle.body.rBody9.copyWith(

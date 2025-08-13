@@ -3,6 +3,7 @@ import 'package:network/network.dart';
 import 'package:sign_in_with_apple/sign_in_with_apple.dart';
 
 class AppleAuthService {
+  /// TODO: убрать AppleSignInResult в domain, и Exception тоже заменить на Failure
   Future<AppleSignInResult> signInWithApple() async {
     try {
       final credential = await SignInWithApple.getAppleIDCredential(
