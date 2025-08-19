@@ -29,7 +29,8 @@ dependencies:
     path: ../../../health_sports/
   leisure_relaxation:
     path: ../../../leisure_relaxation/
-
+  subscription:
+    path: ../../../subscription/
 
 dev_dependencies:
   flutter_test:

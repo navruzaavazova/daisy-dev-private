@@ -29,4 +29,22 @@ class Endpoints {
 
   ///Log out
   static const logOut = '/api/v1/accounts/logout/';
+
+  ///Profile
+  static const profileInfo = '/api/v1/accounts/profile/';
+  static const profileUpdate = '/api/v1/accounts/profile/update/';
+
+  ///Subscription
+  static const subscriptionInfo = '/api/v1/billing/stripe/subscription/';
+  static const stripePrice = '/api/v1/billing/stripe/prices/';
+  static const subscriptionCreate =
+      '/api/v1/billing/stripe/subscription/create/';
+  static const subscriptionResume =
+      '/api/v1/billing/stripe/subscription/resume/';
+  static const subscriptionCancel =
+      '/api/v1/billing/stripe/subscription/cancel/';
+  static const paymentMethodUpdate =
+      '/api/v1/billing/stripe/payment-method/update/';
+  static const invoiceUpcoming = '/api/v1/billing/stripe/invoice/upcoming/';
+  static const stripeWebhook = '/api/v1/billing/stripe/subscription/webhook/';
 }

@@ -3,7 +3,6 @@ import 'package:network/network.dart';
 import 'package:sign_in_with_apple/sign_in_with_apple.dart';
 
 class AppleAuthService {
-  /// TODO: убрать AppleSignInResult в domain, и Exception тоже заменить на Failure
   Future<AppleSignInResult> signInWithApple() async {
     try {
       final credential = await SignInWithApple.getAppleIDCredential(
@@ -15,7 +14,9 @@ class AppleAuthService {
 
       final idToken = credential.identityToken;
       if (idToken == null) {
-        throw Exception('Apple Sign-In failed: identityToken is null');
+        throw CustomFailure(
+          title: 'Apple Sign-In failed: identityToken is null',
+        );
       }
 
       return AppleSignInResult(

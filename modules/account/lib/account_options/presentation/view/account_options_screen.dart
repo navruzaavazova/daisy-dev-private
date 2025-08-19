@@ -55,6 +55,7 @@ class AccountOptionsScreen extends StatelessWidget {
                 horizontal: 20.h,
               ),
               child: CustomButton(
+                
                 isLoading: isLoading,
                 onPressed: () => showDialog(
                   context: context,

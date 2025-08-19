@@ -30,7 +30,6 @@ class _SignInScreenState extends State<SignInScreen> {
     final assets = Assets.icons;
     final textStyle = context.themes.textStyles;
     final locale = context.appLocale;
-    String? nonFieldError;
     return Scaffold(
       backgroundColor: color.bgColors.bgWarmBlack,
       body: SafeArea(
@@ -41,20 +40,13 @@ class _SignInScreenState extends State<SignInScreen> {
           ),
           child: BlocConsumer<SignInBloc, SignInState>(
             listener: (context, state) {
-              if (state.signInStatus.isError) {
-                final message = state.nonFieldErrors;
-                if (message != null) {
-                  nonFieldError = message.first;
-                }
-                if (state.error?.message == locale.serverError) {
-                  showDialog(
-                    context: context,
-                    builder: (context) => ServerErrorDialog(
-                      navigateToBack: () =>
-                          widget.router.navigateToBack(context),
-                    ),
-                  );
-                }
+              if (state.error?.message == '500') {
+                showDialog(
+                  context: context,
+                  builder: (context) => ServerErrorDialog(
+                    navigateToBack: () => widget.router.navigateToBack(context),
+                  ),
+                );
               } else if (state.signInStatus.isSuccess) {
                 widget.router.navigateToMainScreen(context);
               }
@@ -79,7 +71,7 @@ class _SignInScreenState extends State<SignInScreen> {
                     state: state,
                     onChanged: (value) =>
                         context.read<SignInBloc>().add(SignInResetEvent()),
-                    nonFieldError: nonFieldError,
+                    nonFieldError: state.nonFieldErrors?.first,
                   ),
                   UnderlineText(
                     underlined: locale.forgotPassword,

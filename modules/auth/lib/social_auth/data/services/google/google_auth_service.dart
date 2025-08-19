@@ -20,6 +20,7 @@ class GoogleAuthService {
         clientId:
             Platform.isIOS ? Keys.googleAppleClientID : Keys.googleWebClientID,
       );
+
       _isInitialized = true;
     }
   }
@@ -27,7 +28,8 @@ class GoogleAuthService {
   Future<String?> getGoogleIdToken() async {
     try {
       await _ensureInitialized();
-      final account = await _googleSignIn.authenticate(scopeHint: ['email']);
+      final account = await _googleSignIn.authenticate(
+          scopeHint: ['email', ]);
 
       _currentUser = account;
 

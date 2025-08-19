@@ -1,5 +1,6 @@
 import 'package:auto_route/auto_route.dart';
 import 'package:navigation/navigation.dart';
+import 'package:subscription/subscription.dart';
 
 @AutoRouterConfig(
   replaceInRouteName: 'Wrapper,Route',
@@ -82,6 +83,18 @@ class AppRouter extends RootStackRouter {
     AutoRoute(
       page: LeisureActivityScreenRoute.page,
       path: RoutesPath.leisureActivity,
+    ),
+    AutoRoute(
+      page: UpgradePlanScreenRoute.page,
+      path: RoutesPath.upgradePlan,
+    ),
+    AutoRoute(
+      page: SubscriptionStatusScreenRoute.page,
+      path: RoutesPath.subscriptionStatus,
+    ),
+    AutoRoute(
+      page: PaymentResultScreenRoute.page,
+      path: RoutesPath.paymentResult,
     ),
   ];
 }

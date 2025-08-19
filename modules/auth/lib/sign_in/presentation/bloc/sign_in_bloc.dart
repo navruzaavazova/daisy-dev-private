@@ -17,7 +17,7 @@ class SignInBloc extends BaseBloc<SignInEvent, SignInState> {
   }
 
   final SignInUseCase _signInUseCase;
-  
+
   Future<void> _signIn(SetSignInEvent event, Emitter<SignInState> emit) async {
     emit(
       state.copyWith(

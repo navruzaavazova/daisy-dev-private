@@ -1,6 +1,7 @@
 import 'package:auth/auth.dart';
 import 'package:common_base/common_base.dart';
 import 'package:flutter/material.dart';
+import 'package:network/network.dart';
 
 class SignUpScreen extends StatefulWidget {
   const SignUpScreen({
@@ -34,10 +35,7 @@ class _SignUpScreenState extends State<SignUpScreen> {
     final color = context.themes.colors;
     final textStyle = context.themes.textStyles;
     final locale = context.appLocale;
-    String? nameError;
-    String? emailError;
-    String? passwordError;
-    String? confirmPasswordError;
+
     return Scaffold(
       backgroundColor: color.bgColors.bgWarmBlack,
       body: Padding(
@@ -50,11 +48,9 @@ class _SignUpScreenState extends State<SignUpScreen> {
             if (state.signUpStatus.isSuccess) {
               widget.router.navigateToEmailSent(context);
             } else if (state.signUpStatus.isError) {
-              nameError = state.name?.first;
-              emailError = state.email?.first;
-              passwordError = state.password?.first;
-              confirmPasswordError = state.confirmPassword?.first;
-              if (state.error?.message == locale.serverError) {
+              final serverError = state.error;
+              if (serverError is ServerFailure &&
+                  serverError.statusCode == 502) {
                 showDialog(
                   context: context,
                   builder: (context) => ServerErrorDialog(
@@ -79,10 +75,10 @@ class _SignUpScreenState extends State<SignUpScreen> {
                   emailController: emailController,
                   passwordController: passwordController,
                   confirmPasswordController: confirmPasswordController,
-                  nameError: nameError,
-                  emailError: emailError,
-                  passwordError: passwordError,
-                  confirmPasswordError: confirmPasswordError,
+                  nameError: state.name?.first,
+                  emailError: state.email?.first,
+                  passwordError: state.password?.first,
+                  confirmPasswordError: state.confirmPassword?.first,
                   onChanged: (value) => context.read<SignUpBloc>().add(
                         SignUpResetEvent(),
                       ),

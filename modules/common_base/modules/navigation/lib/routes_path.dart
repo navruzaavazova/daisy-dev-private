@@ -17,4 +17,7 @@ abstract class RoutesPath {
   static const String leisure = '/leisure';
   static const String leisureActivity = '/leisureActivity';
   static const String health = '/health';
+  static const String subscriptionStatus = '/subscriptionStatus';
+  static const String upgradePlan = '/upgradePlan';
+  static const String paymentResult = '/paymentResult';
 }

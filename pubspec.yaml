@@ -39,6 +39,8 @@ dependencies:
     path: modules/health_sports/
   leisure_relaxation:
     path: modules/leisure_relaxation/
+  subscription:
+    path: modules/subscription/
 
 
 dependency_overrides:

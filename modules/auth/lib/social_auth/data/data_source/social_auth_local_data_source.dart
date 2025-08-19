@@ -9,13 +9,15 @@ class SocialAuthLocalDataSource {
   final TokensStorage _tokensStorage;
 
   Future<void> saveUserTokens(UserTokenResponseDto response) async {
-    await Future.wait([
-      _tokensStorage.writeAccessToken(
-        response.access,
-      ),
-      _tokensStorage.writeRefreshToken(
-        response.refresh,
-      ),
-    ]);
+    await Future.wait(
+      [
+        _tokensStorage.writeAccessToken(
+          response.access,
+        ),
+        _tokensStorage.writeRefreshToken(
+          response.refresh,
+        ),
+      ],
+    );
   }
 }

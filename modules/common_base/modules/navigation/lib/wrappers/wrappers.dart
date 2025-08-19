@@ -8,5 +8,8 @@ export 'leisure_screen_wrapper.dart';
 export 'money_screen_wrapper.dart';
 export 'money_transaction_screen_wrapper.dart';
 export 'money_upcoming_screen_wrapper.dart';
+export 'payment_result_screen_wrapper.dart';
 export 'splash_screen_wrapper.dart';
+export 'subscription_status_screen_wrapper.dart';
+export 'upgrade_plan_screen_wrapper.dart';
 export 'work_study_screen_wrapper.dart';
