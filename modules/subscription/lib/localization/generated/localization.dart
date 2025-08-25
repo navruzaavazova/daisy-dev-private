@@ -303,6 +303,12 @@ abstract class L10n {
   /// In en, this message translates to:
   /// **'Subscription canceled!'**
   String get subscriptionCanceled;
+
+  /// No description provided for @tReturn.
+  ///
+  /// In en, this message translates to:
+  /// **'Return'**
+  String get tReturn;
 }
 
 class _L10nDelegate extends LocalizationsDelegate<L10n> {

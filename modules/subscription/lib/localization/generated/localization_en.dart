@@ -114,4 +114,7 @@ class L10nEn extends L10n {
 
   @override
   String get subscriptionCanceled => 'Subscription canceled!';
+
+  @override
+  String get tReturn => 'Return';
 }

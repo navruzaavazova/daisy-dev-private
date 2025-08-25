@@ -41,19 +41,16 @@ class _AppState extends State<App> with WidgetsBindingObserver {
       minTextAdapt: true,
       splitScreenMode: true,
       builder: (_, child) {
-        return BlocScope(
-          diModule: widget.coreDiModule,
-          child: MaterialApp.router(
-            localizationsDelegates: AppLocalizations.delegates,
-            supportedLocales: AppLocalizations.supportedLocales,
-            debugShowCheckedModeBanner: false,
-            routerDelegate: AutoRouterDelegate(delegate.controller),
-            theme: ThemeData(
-              extensions: [greenThemeExtension],
-            ),
-            routeInformationProvider: _appRouter.routeInfoProvider(),
-            routeInformationParser: _appRouter.defaultRouteParser(),
+        return MaterialApp.router(
+          localizationsDelegates: AppLocalizations.delegates,
+          supportedLocales: AppLocalizations.supportedLocales,
+          debugShowCheckedModeBanner: false,
+          routerDelegate: AutoRouterDelegate(delegate.controller),
+          theme: ThemeData(
+            extensions: [greenThemeExtension],
           ),
+          routeInformationProvider: _appRouter.routeInfoProvider(),
+          routeInformationParser: _appRouter.defaultRouteParser(),
         );
       },
     );

@@ -40,6 +40,13 @@ class GreenThemeBodyTextStyles extends DaisyThemeBodyTextStyles {
       );
 
   @override
+  TextStyle get mBody24 => TextStyle(
+        fontSize: 24.sp,
+        fontWeight: FontWeight.w500,
+        color: DaisyThemeColors.white,
+      );
+
+  @override
   TextStyle get mBody22 => TextStyle(
         fontSize: 22.sp,
         fontWeight: FontWeight.w500,

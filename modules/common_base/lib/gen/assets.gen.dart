@@ -128,6 +128,10 @@ class $AssetsIconsGen {
   /// File path: assets/icons/sleep_icon.svg
   SvgGenImage get sleepIcon => const SvgGenImage('assets/icons/sleep_icon.svg');
 
+  /// File path: assets/icons/unhappy_main_icon.svg
+  SvgGenImage get unhappyMainIcon =>
+      const SvgGenImage('assets/icons/unhappy_main_icon.svg');
+
   /// File path: assets/icons/voice_icon.svg
   SvgGenImage get voiceIcon => const SvgGenImage('assets/icons/voice_icon.svg');
 
@@ -187,6 +191,7 @@ class $AssetsIconsGen {
     rightUpArrowIcon,
     runIcon,
     sleepIcon,
+    unhappyMainIcon,
     voiceIcon,
     walkIcon,
     workIcon,

@@ -34,6 +34,7 @@
   "noRefunds": "No refunds will be issued if you cancel your subscription ",
   "no": "No",
   "yes": "Yes",
-  "subscriptionCanceled": "Subscription canceled!"
+  "subscriptionCanceled": "Subscription canceled!",
+  "tReturn": "Return"
 
 }
