@@ -5,11 +5,12 @@ import 'package:subscription/subscription.dart';
 
 @RoutePage()
 class SubscriptionStatusScreenWrapper extends StatelessWidget {
-  const SubscriptionStatusScreenWrapper({super.key});
-
+  const SubscriptionStatusScreenWrapper({super.key, required this.isPro});
+  final bool isPro;
   @override
   Widget build(BuildContext context) {
     return SubscriptionStatusScreen(
+      isPro: isPro,
       router: SubscriptionStatusRouterImpl(),
     );
   }

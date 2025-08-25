@@ -21,8 +21,8 @@ class AccountOptionsDiModule extends BaseDiModule {
 
     getIt.registerFactory<AccountOptionsRepository>(
       () => AccountOptionsRepositoryImpl(
-        remoteDataSource: getIt<AccountOptionsRemoteDataSource>(),
         localDataSource: getIt<AccountOptionsLocalDataSource>(),
+        remoteDataSource: getIt<AccountOptionsRemoteDataSource>(),
       ),
     );
 
@@ -31,7 +31,6 @@ class AccountOptionsDiModule extends BaseDiModule {
         repository: getIt<TokenRepository>(),
       ),
     );
-
 
     getIt.registerFactory<LogOutBloc>(
       () => LogOutBloc(

@@ -5,8 +5,8 @@ class CommonContainer extends StatelessWidget {
     super.key,
     required this.borderRadius,
     required this.borderColor,
-    required this.child,
     required this.bgColor,
+    required this.child,
     this.width,
     this.height,
   });
@@ -14,8 +14,8 @@ class CommonContainer extends StatelessWidget {
   final double? height;
   final double borderRadius;
   final Color borderColor;
-  final Widget child;
   final Color bgColor;
+  final Widget child;
 
   @override
   Widget build(BuildContext context) {

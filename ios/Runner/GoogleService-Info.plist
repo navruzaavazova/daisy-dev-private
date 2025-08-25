@@ -7,9 +7,9 @@
 	<key>REVERSED_CLIENT_ID</key>
 	<string>com.googleusercontent.apps.58946162108-89e9aom8nqv541v245agedk1mqoo6s28</string>
 	<key>ANDROID_CLIENT_ID</key>
-	<string>58946162108-5jrfn6jlohkevl4raqia6e83oecjhe13.apps.googleusercontent.com</string>
+	<string>58946162108-q9pvro5q24c5kh7hpo3in04brigitpu1.apps.googleusercontent.com</string>
 	<key>API_KEY</key>
-	<string>AIzaSyDX2xhCmR58keLJ9MpRIIXA5GTacvi0vvU</string>
+	<string>AIzaSyBvi1wPJkYSP1Q-0cahb79tWWnoZiwzSfI</string>
 	<key>GCM_SENDER_ID</key>
 	<string>58946162108</string>
 	<key>PLIST_VERSION</key>
@@ -31,6 +31,6 @@
 	<key>IS_SIGNIN_ENABLED</key>
 	<true></true>
 	<key>GOOGLE_APP_ID</key>
-	<string>1:58946162108:ios:65366c154db9e36db76fb9</string>
+	<string>1:58946162108:ios:ab200a35c835f21ab76fb9</string>
 </dict>
 </plist>

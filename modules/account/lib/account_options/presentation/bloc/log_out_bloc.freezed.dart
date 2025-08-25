@@ -14,8 +14,8 @@ T _$identity<T>(T value) => value;
 
 /// @nodoc
 mixin _$LogOutState {
-  Failure? get error;
   Statuses get status;
+  Failure? get error;
 
   /// Create a copy of LogOutState
   /// with the given fields replaced by the non-null parameter values.
@@ -29,16 +29,16 @@ mixin _$LogOutState {
     return identical(this, other) ||
         (other.runtimeType == runtimeType &&
             other is LogOutState &&
-            (identical(other.error, error) || other.error == error) &&
-            (identical(other.status, status) || other.status == status));
+            (identical(other.status, status) || other.status == status) &&
+            (identical(other.error, error) || other.error == error));
   }
 
   @override
-  int get hashCode => Object.hash(runtimeType, error, status);
+  int get hashCode => Object.hash(runtimeType, status, error);
 
   @override
   String toString() {
-    return 'LogOutState(error: $error, status: $status)';
+    return 'LogOutState(status: $status, error: $error)';
   }
 }
 
@@ -48,7 +48,7 @@ abstract mixin class $LogOutStateCopyWith<$Res> {
           LogOutState value, $Res Function(LogOutState) _then) =
       _$LogOutStateCopyWithImpl;
   @useResult
-  $Res call({Failure? error, Statuses status});
+  $Res call({Statuses status, Failure? error});
 }
 
 /// @nodoc
@@ -63,18 +63,18 @@ class _$LogOutStateCopyWithImpl<$Res> implements $LogOutStateCopyWith<$Res> {
   @pragma('vm:prefer-inline')
   @override
   $Res call({
-    Object? error = freezed,
     Object? status = null,
+    Object? error = freezed,
   }) {
     return _then(_self.copyWith(
-      error: freezed == error
-          ? _self.error
-          : error // ignore: cast_nullable_to_non_nullable
-              as Failure?,
       status: null == status
           ? _self.status
           : status // ignore: cast_nullable_to_non_nullable
               as Statuses,
+      error: freezed == error
+          ? _self.error
+          : error // ignore: cast_nullable_to_non_nullable
+              as Failure?,
     ));
   }
 }
@@ -172,13 +172,13 @@ extension LogOutStatePatterns on LogOutState {
 
   @optionalTypeArgs
   TResult maybeWhen<TResult extends Object?>(
-    TResult Function(Failure? error, Statuses status)? $default, {
+    TResult Function(Statuses status, Failure? error)? $default, {
     required TResult orElse(),
   }) {
     final _that = this;
     switch (_that) {
       case _LogOutState() when $default != null:
-        return $default(_that.error, _that.status);
+        return $default(_that.status, _that.error);
       case _:
         return orElse();
     }
@@ -199,12 +199,12 @@ extension LogOutStatePatterns on LogOutState {
 
   @optionalTypeArgs
   TResult when<TResult extends Object?>(
-    TResult Function(Failure? error, Statuses status) $default,
+    TResult Function(Statuses status, Failure? error) $default,
   ) {
     final _that = this;
     switch (_that) {
       case _LogOutState():
-        return $default(_that.error, _that.status);
+        return $default(_that.status, _that.error);
       case _:
         throw StateError('Unexpected subclass');
     }
@@ -224,12 +224,12 @@ extension LogOutStatePatterns on LogOutState {
 
   @optionalTypeArgs
   TResult? whenOrNull<TResult extends Object?>(
-    TResult? Function(Failure? error, Statuses status)? $default,
+    TResult? Function(Statuses status, Failure? error)? $default,
   ) {
     final _that = this;
     switch (_that) {
       case _LogOutState() when $default != null:
-        return $default(_that.error, _that.status);
+        return $default(_that.status, _that.error);
       case _:
         return null;
     }
@@ -239,13 +239,13 @@ extension LogOutStatePatterns on LogOutState {
 /// @nodoc
 
 class _LogOutState extends LogOutState {
-  const _LogOutState({this.error, this.status = Statuses.initial}) : super._();
+  const _LogOutState({this.status = Statuses.initial, this.error}) : super._();
 
-  @override
-  final Failure? error;
   @override
   @JsonKey()
   final Statuses status;
+  @override
+  final Failure? error;
 
   /// Create a copy of LogOutState
   /// with the given fields replaced by the non-null parameter values.
@@ -260,16 +260,16 @@ class _LogOutState extends LogOutState {
     return identical(this, other) ||
         (other.runtimeType == runtimeType &&
             other is _LogOutState &&
-            (identical(other.error, error) || other.error == error) &&
-            (identical(other.status, status) || other.status == status));
+            (identical(other.status, status) || other.status == status) &&
+            (identical(other.error, error) || other.error == error));
   }
 
   @override
-  int get hashCode => Object.hash(runtimeType, error, status);
+  int get hashCode => Object.hash(runtimeType, status, error);
 
   @override
   String toString() {
-    return 'LogOutState(error: $error, status: $status)';
+    return 'LogOutState(status: $status, error: $error)';
   }
 }
 
@@ -281,7 +281,7 @@ abstract mixin class _$LogOutStateCopyWith<$Res>
       __$LogOutStateCopyWithImpl;
   @override
   @useResult
-  $Res call({Failure? error, Statuses status});
+  $Res call({Statuses status, Failure? error});
 }
 
 /// @nodoc
@@ -296,18 +296,18 @@ class __$LogOutStateCopyWithImpl<$Res> implements _$LogOutStateCopyWith<$Res> {
   @override
   @pragma('vm:prefer-inline')
   $Res call({
-    Object? error = freezed,
     Object? status = null,
+    Object? error = freezed,
   }) {
     return _then(_LogOutState(
-      error: freezed == error
-          ? _self.error
-          : error // ignore: cast_nullable_to_non_nullable
-              as Failure?,
       status: null == status
           ? _self.status
           : status // ignore: cast_nullable_to_non_nullable
               as Statuses,
+      error: freezed == error
+          ? _self.error
+          : error // ignore: cast_nullable_to_non_nullable
+              as Failure?,
     ));
   }
 }

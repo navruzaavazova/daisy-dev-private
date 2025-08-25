@@ -33,6 +33,27 @@ class GreenThemeBodyTextStyles extends DaisyThemeBodyTextStyles {
       );
 
   @override
+  TextStyle get mBody32 => TextStyle(
+        fontSize: 32.sp,
+        fontWeight: FontWeight.w500,
+        color: DaisyThemeColors.white,
+      );
+
+  @override
+  TextStyle get mBody22 => TextStyle(
+        fontSize: 22.sp,
+        fontWeight: FontWeight.w500,
+        color: DaisyThemeColors.white,
+      );
+
+  @override
+  TextStyle get mBody20 => TextStyle(
+        fontSize: 20.sp,
+        fontWeight: FontWeight.w500,
+        color: DaisyThemeColors.white,
+      );
+
+  @override
   TextStyle get mBody14 => TextStyle(
         fontSize: 14.sp,
         fontWeight: FontWeight.w500,
@@ -98,6 +119,13 @@ class GreenThemeBodyTextStyles extends DaisyThemeBodyTextStyles {
   @override
   TextStyle get sbBody32 => TextStyle(
         fontSize: 32.sp,
+        fontWeight: FontWeight.w600,
+        color: DaisyThemeColors.white,
+      );
+
+  @override
+  TextStyle get sbBody40 => TextStyle(
+        fontSize: 40.sp,
         fontWeight: FontWeight.w600,
         color: DaisyThemeColors.white,
       );

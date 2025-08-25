@@ -4,6 +4,8 @@ class Endpoints {
   //Base Url
   static const prodBaseUrl = 'https://backend.aidaisy.ai';
 
+  static const testBaseUrl = 'https://daisyai.jprq.site/';
+
   /// JWT Authentication
   static const refreshToken = '/api/v1/accounts/token/refresh/';
   static const verifyToken = '/api/v1/accounts/token/verify/';

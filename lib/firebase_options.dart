@@ -51,19 +51,19 @@ class DefaultFirebaseOptions {
 
   static const FirebaseOptions android = FirebaseOptions(
     apiKey: 'AIzaSyAHiSp-7DKs9Pbki3qCs6_q9zSFsIuSOzg',
-    appId: '1:58946162108:android:d03dde25486ccfcbb76fb9',
+    appId: '1:58946162108:android:b6e4d6c7419947b1b76fb9',
     messagingSenderId: '58946162108',
     projectId: 'daisyai-dev-2867a',
     storageBucket: 'daisyai-dev-2867a.firebasestorage.app',
   );
 
   static const FirebaseOptions ios = FirebaseOptions(
-    apiKey: 'AIzaSyDX2xhCmR58keLJ9MpRIIXA5GTacvi0vvU',
-    appId: '1:58946162108:ios:65366c154db9e36db76fb9',
+    apiKey: 'AIzaSyBvi1wPJkYSP1Q-0cahb79tWWnoZiwzSfI',
+    appId: '1:58946162108:ios:ab200a35c835f21ab76fb9',
     messagingSenderId: '58946162108',
     projectId: 'daisyai-dev-2867a',
     storageBucket: 'daisyai-dev-2867a.firebasestorage.app',
-    androidClientId: '58946162108-5jrfn6jlohkevl4raqia6e83oecjhe13.apps.googleusercontent.com',
+    androidClientId: '58946162108-q9pvro5q24c5kh7hpo3in04brigitpu1.apps.googleusercontent.com',
     iosClientId: '58946162108-89e9aom8nqv541v245agedk1mqoo6s28.apps.googleusercontent.com',
     iosBundleId: 'com.daisy.ai.dev',
   );

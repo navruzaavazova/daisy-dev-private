@@ -26,9 +26,9 @@ class CoreDiModule extends BaseDiModule {
     getIt.registerFactory<Dio>(
       () {
         final String baseUrl = switch (AppFlavor.flavor ?? Flavor.dev) {
-          Flavor.dev => Endpoints.prodBaseUrl,
+          Flavor.dev => Endpoints.testBaseUrl,
           Flavor.prod => Endpoints.prodBaseUrl,
-          Flavor.test => Endpoints.prodBaseUrl,
+          Flavor.test => Endpoints.testBaseUrl,
         };
 
         final client = Dio(

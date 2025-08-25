@@ -5,7 +5,7 @@ part of 'log_out_request_dto.dart';
 // **************************************************************************
 // JsonSerializableGenerator
 // **************************************************************************
-// ignore: unused_element
+
 LogOutRequestDto _$LogOutRequestDtoFromJson(Map<String, dynamic> json) =>
     LogOutRequestDto(
       refresh: json['refresh'] as String,

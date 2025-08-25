@@ -17,4 +17,15 @@ class AccountOptionsRemoteDataSource {
       ),
     );
   }
+
+  Future<ProfileInfoResponseDto> profileInfo() async {
+    return _apiService.post(
+      Endpoints.profileInfo,
+      parser: ObjectParser(
+        ProfileInfoResponseDto.fromJson,
+      ),
+    );
+  }
+
+
 }

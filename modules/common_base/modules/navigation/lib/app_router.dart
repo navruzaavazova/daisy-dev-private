@@ -1,6 +1,5 @@
 import 'package:auto_route/auto_route.dart';
 import 'package:navigation/navigation.dart';
-import 'package:subscription/subscription.dart';
 
 @AutoRouterConfig(
   replaceInRouteName: 'Wrapper,Route',

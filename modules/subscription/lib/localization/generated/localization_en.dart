@@ -38,7 +38,7 @@ class L10nEn extends L10n {
   String get upgradePlan => 'Upgrade plan';
 
   @override
-  String get toPro => 'to Pro';
+  String get upgradeToPro => 'Upgrade to Pro';
 
   @override
   String get free => 'Free';
@@ -62,7 +62,7 @@ class L10nEn extends L10n {
   String get upgradeToExtend => 'Upgrade to Pro to extend your opportunities';
 
   @override
-  String get subscribeTo => 'Subscribe for';
+  String get subscribeFor => 'Subscribe for';
 
   @override
   String get veryCool => 'Very Cool';
@@ -81,6 +81,9 @@ class L10nEn extends L10n {
 
   @override
   String get requestAI => 'request for AI in a day';
+
+  @override
+  String get unlimitedAIRequest => 'Unlimite AI requests';
 
   @override
   String get agreement => 'Your current data plan is free. By subscribing to the Pro Plan, you agree to Daisy\'s Terms of Service and Privacy Policy.';

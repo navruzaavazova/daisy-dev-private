@@ -10,7 +10,7 @@ class PaymentResultRouterImpl implements PaymentResultRouter {
       );
 
   @override
-  void navigateToUpgradePlan(BuildContext context) {
-    // TODO: implement navigateToUpgradePlan
-  }
+  void navigateToUpgradePlan(BuildContext context) => context.router.push(
+        UpgradePlanScreenRoute(),
+      );
 }

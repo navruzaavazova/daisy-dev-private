@@ -1,25 +1,23 @@
 import 'package:account/account.dart';
 
 class AccountOptionsRepositoryImpl implements AccountOptionsRepository {
-  AccountOptionsRepositoryImpl({
-    required AccountOptionsRemoteDataSource remoteDataSource,
+  const AccountOptionsRepositoryImpl({
     required AccountOptionsLocalDataSource localDataSource,
-  })  : _remoteDataSource = remoteDataSource,
-        _localDataSource = localDataSource;
+    required AccountOptionsRemoteDataSource remoteDataSource,
+  })  : _localDataSource = localDataSource,
+        _remoteDataSource = remoteDataSource;
 
-  final AccountOptionsRemoteDataSource _remoteDataSource;
   final AccountOptionsLocalDataSource _localDataSource;
+  final AccountOptionsRemoteDataSource _remoteDataSource;
 
   @override
   Future<void> logOut() async {
-    // final readUserTokens = await _localDataSource.readUserTokens();
-    // if (readUserTokens != null) {
-    //   await _remoteDataSource.logOut(
-    //     LogOutRequestDto(
-    //       refresh: readUserTokens,
-    //     ),
-    //   );
-    // }
     await _localDataSource.deleteUserTokens();
+  }
+
+  @override
+  Future<ProfileInfo> profileInfo() async {
+    final result = await _remoteDataSource.profileInfo();
+    return result.toDomain();
   }
 }

@@ -303,18 +303,53 @@ class MoneyUpcomingScreenRoute extends _i24.PageRouteInfo<void> {
 
 /// generated route for
 /// [_i14.PaymentResultScreenWrapper]
-class PaymentResultScreenRoute extends _i24.PageRouteInfo<void> {
-  const PaymentResultScreenRoute({List<_i24.PageRouteInfo>? children})
-      : super(PaymentResultScreenRoute.name, initialChildren: children);
+class PaymentResultScreenRoute
+    extends _i24.PageRouteInfo<PaymentResultScreenRouteArgs> {
+  PaymentResultScreenRoute({
+    _i25.Key? key,
+    required bool isSuccess,
+    List<_i24.PageRouteInfo>? children,
+  }) : super(
+          PaymentResultScreenRoute.name,
+          args: PaymentResultScreenRouteArgs(key: key, isSuccess: isSuccess),
+          initialChildren: children,
+        );
 
   static const String name = 'PaymentResultScreenRoute';
 
   static _i24.PageInfo page = _i24.PageInfo(
     name,
     builder: (data) {
-      return const _i14.PaymentResultScreenWrapper();
+      final args = data.argsAs<PaymentResultScreenRouteArgs>();
+      return _i14.PaymentResultScreenWrapper(
+        key: args.key,
+        isSuccess: args.isSuccess,
+      );
     },
   );
+}
+
+class PaymentResultScreenRouteArgs {
+  const PaymentResultScreenRouteArgs({this.key, required this.isSuccess});
+
+  final _i25.Key? key;
+
+  final bool isSuccess;
+
+  @override
+  String toString() {
+    return 'PaymentResultScreenRouteArgs{key: $key, isSuccess: $isSuccess}';
+  }
+
+  @override
+  bool operator ==(Object other) {
+    if (identical(this, other)) return true;
+    if (other is! PaymentResultScreenRouteArgs) return false;
+    return key == other.key && isSuccess == other.isSuccess;
+  }
+
+  @override
+  int get hashCode => key.hashCode ^ isSuccess.hashCode;
 }
 
 /// generated route for
@@ -564,18 +599,53 @@ class StartScreenRoute extends _i24.PageRouteInfo<void> {
 
 /// generated route for
 /// [_i20.SubscriptionStatusScreenWrapper]
-class SubscriptionStatusScreenRoute extends _i24.PageRouteInfo<void> {
-  const SubscriptionStatusScreenRoute({List<_i24.PageRouteInfo>? children})
-      : super(SubscriptionStatusScreenRoute.name, initialChildren: children);
+class SubscriptionStatusScreenRoute
+    extends _i24.PageRouteInfo<SubscriptionStatusScreenRouteArgs> {
+  SubscriptionStatusScreenRoute({
+    _i25.Key? key,
+    required bool isPro,
+    List<_i24.PageRouteInfo>? children,
+  }) : super(
+          SubscriptionStatusScreenRoute.name,
+          args: SubscriptionStatusScreenRouteArgs(key: key, isPro: isPro),
+          initialChildren: children,
+        );
 
   static const String name = 'SubscriptionStatusScreenRoute';
 
   static _i24.PageInfo page = _i24.PageInfo(
     name,
     builder: (data) {
-      return const _i20.SubscriptionStatusScreenWrapper();
+      final args = data.argsAs<SubscriptionStatusScreenRouteArgs>();
+      return _i20.SubscriptionStatusScreenWrapper(
+        key: args.key,
+        isPro: args.isPro,
+      );
     },
   );
+}
+
+class SubscriptionStatusScreenRouteArgs {
+  const SubscriptionStatusScreenRouteArgs({this.key, required this.isPro});
+
+  final _i25.Key? key;
+
+  final bool isPro;
+
+  @override
+  String toString() {
+    return 'SubscriptionStatusScreenRouteArgs{key: $key, isPro: $isPro}';
+  }
+
+  @override
+  bool operator ==(Object other) {
+    if (identical(this, other)) return true;
+    if (other is! SubscriptionStatusScreenRouteArgs) return false;
+    return key == other.key && isPro == other.isPro;
+  }
+
+  @override
+  int get hashCode => key.hashCode ^ isPro.hashCode;
 }
 
 /// generated route for

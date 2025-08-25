@@ -11,7 +11,6 @@ LogOutResponseDto _$LogOutResponseDtoFromJson(Map<String, dynamic> json) =>
       detail: json['detail'] as String,
     );
 
-// ignore: unused_element
 Map<String, dynamic> _$LogOutResponseDtoToJson(LogOutResponseDto instance) =>
     <String, dynamic>{
       'detail': instance.detail,

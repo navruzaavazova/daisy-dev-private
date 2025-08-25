@@ -9,6 +9,8 @@ abstract class DaisyThemeBodyTextStyles {
 
   TextStyle get sbBody52;
 
+  TextStyle get sbBody40;
+
   TextStyle get sbBody32;
 
   TextStyle get sbBody25;
@@ -24,6 +26,12 @@ abstract class DaisyThemeBodyTextStyles {
   TextStyle get sbBody12;
 
   TextStyle get sbBody9;
+
+  TextStyle get mBody32;
+
+  TextStyle get mBody22;
+
+  TextStyle get mBody20;
 
   TextStyle get mBody14;
 

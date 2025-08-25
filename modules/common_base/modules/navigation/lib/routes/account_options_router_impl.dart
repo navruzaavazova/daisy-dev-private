@@ -11,4 +11,12 @@ class AccountOptionsRouterImpl implements AccountOptionsRouter {
   void navigateToStart(BuildContext context) => context.router.replace(
         StartScreenRoute(),
       );
+
+  @override
+  void navigateToSubscriptionStatus({required BuildContext context, required bool isPro}) =>
+      context.router.push(
+        SubscriptionStatusScreenRoute(
+          isPro: isPro
+        ),
+      );
 }

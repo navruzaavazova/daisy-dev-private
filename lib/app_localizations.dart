@@ -6,6 +6,7 @@ import 'package:account/account.dart' as account;
 import 'package:health_sports/health_sports.dart' as health;
 import 'package:finance/finance.dart' as finance;
 import 'package:leisure_relaxation/leisure_relaxation.dart' as leisure;
+import 'package:subscription/subscription.dart' as subscription;
 import 'package:flutter/material.dart';
 
 class AppLocalizations {
@@ -19,7 +20,8 @@ class AppLocalizations {
     ...account.L10n.localizationsDelegates,
     ...health.L10n.localizationsDelegates,
     ...finance.L10n.localizationsDelegates,
-    ...leisure.L10n.localizationsDelegates
+    ...leisure.L10n.localizationsDelegates,
+    ...subscription.L10n.localizationsDelegates
   ];
 
   static const List<Locale> supportedLocales = [
@@ -30,6 +32,7 @@ class AppLocalizations {
     ...account.L10n.supportedLocales,
     ...health.L10n.supportedLocales,
     ...finance.L10n.supportedLocales,
-    ...leisure.L10n.supportedLocales
+    ...leisure.L10n.supportedLocales,
+    ...subscription.L10n.supportedLocales
   ];
 }

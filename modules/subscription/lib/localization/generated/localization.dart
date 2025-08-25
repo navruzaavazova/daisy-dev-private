@@ -148,11 +148,11 @@ abstract class L10n {
   /// **'Upgrade plan'**
   String get upgradePlan;
 
-  /// No description provided for @toPro.
+  /// No description provided for @upgradeToPro.
   ///
   /// In en, this message translates to:
-  /// **'to Pro'**
-  String get toPro;
+  /// **'Upgrade to Pro'**
+  String get upgradeToPro;
 
   /// No description provided for @free.
   ///
@@ -196,11 +196,11 @@ abstract class L10n {
   /// **'Upgrade to Pro to extend your opportunities'**
   String get upgradeToExtend;
 
-  /// No description provided for @subscribeTo.
+  /// No description provided for @subscribeFor.
   ///
   /// In en, this message translates to:
   /// **'Subscribe for'**
-  String get subscribeTo;
+  String get subscribeFor;
 
   /// No description provided for @veryCool.
   ///
@@ -237,6 +237,12 @@ abstract class L10n {
   /// In en, this message translates to:
   /// **'request for AI in a day'**
   String get requestAI;
+
+  /// No description provided for @unlimitedAIRequest.
+  ///
+  /// In en, this message translates to:
+  /// **'Unlimite AI requests'**
+  String get unlimitedAIRequest;
 
   /// No description provided for @agreement.
   ///

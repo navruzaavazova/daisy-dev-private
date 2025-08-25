@@ -13,7 +13,7 @@ class CustomDialog extends StatelessWidget {
     required this.leftText,
     required this.buttonBgColor,
     required this.leftButton,
-    required this.rightButton,
+    required this.rightButton, required this.borderColor,
   });
   final Color bgColor;
   final String title;
@@ -25,11 +25,13 @@ class CustomDialog extends StatelessWidget {
   final VoidCallback leftButton;
   final VoidCallback rightButton;
   final Color buttonBgColor;
+  final Color borderColor;
 
   @override
   Widget build(BuildContext context) {
     final color = context.themes.colors;
     return Dialog(
+      backgroundColor: bgColor,
       child: SizedBox(
         width: double.maxFinite,
         child: Padding(
@@ -50,24 +52,29 @@ class CustomDialog extends StatelessWidget {
                 style: subStyle,
               ),
               Row(
-                mainAxisAlignment: MainAxisAlignment.center,
-                spacing: 20.h,
+                mainAxisAlignment: MainAxisAlignment.spaceEvenly,
                 children: [
                   TextButton(
                     onPressed: leftButton,
                     child: Text(
                       leftText,
-                      style: subStyle,
+                      style: titleStyle,
                     ),
                   ),
                   ElevatedButton(
                     onPressed: rightButton,
                     style: ElevatedButton.styleFrom(
+                      shape: RoundedRectangleBorder(
+                        borderRadius: BorderRadius.circular(
+                          8.r,
+                        ),
+                      ),
                       backgroundColor: buttonBgColor,
                     ),
                     child: Text(
                       rightText,
-                      style: subStyle.copyWith(color: color.textColors.textWhite),
+                      style: titleStyle.copyWith(
+                          color: color.textColors.textWhite),
                     ),
                   )
                 ],
