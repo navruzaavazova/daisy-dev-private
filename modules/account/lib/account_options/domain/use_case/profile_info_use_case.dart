@@ -11,6 +11,6 @@ class ProfileInfoUseCase extends UseCase<ProfileInfo, NoParams> {
   final AccountOptionsRepository _repository;
   @override
   FutureOr<ProfileInfo> makeRequest(NoParams params) async {
-    return _repository.profileInfo();
+    return _repository.getRemoteProfileInfo();
   }
 }

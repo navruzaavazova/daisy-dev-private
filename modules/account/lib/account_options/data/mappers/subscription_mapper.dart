@@ -1,7 +1,7 @@
 import 'package:account/account.dart';
 
 extension SubscriptionDtoMapper on SubscriptionDto {
-  Subscription toDomain() {
+  Subscription toEntity() {
     return Subscription(
       stripeCustomerId: stripeCustomerId,
       stripeSubscriptionId: stripeSubscriptionId,

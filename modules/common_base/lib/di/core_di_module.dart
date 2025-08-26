@@ -3,6 +3,7 @@ import 'package:dio/dio.dart';
 import 'package:flutter/foundation.dart';
 import 'package:navigation/navigation.dart';
 import 'package:network/network.dart';
+import 'package:shared_preferences/shared_preferences.dart';
 import 'package:talker/talker.dart';
 import 'package:talker_dio_logger/talker_dio_logger.dart';
 import 'package:tokens/tokens.dart';
@@ -113,6 +114,16 @@ class CoreDiModule extends BaseDiModule {
           getIt<AuthInterceptor>(),
         ],
       ),
+    );
+
+    getIt.registerLazySingleton<LocalStorage>(
+      () => LocalStorageImpl(
+        preferences: getIt<SharedPreferences>(),
+      ),
+    );
+
+    getIt.registerSingletonAsync<SharedPreferences>(
+      () => SharedPreferences.getInstance(),
     );
   }
 }

@@ -14,4 +14,13 @@ class Subscription {
     this.createdAt,
     this.updatedAt,
   });
+
+  Map<String, dynamic> toJson() => {
+        'stripe_customer_id': stripeCustomerId,
+        'stripe_subscription_id': stripeSubscriptionId,
+        'status': status,
+        'current_period_end': currentPeriodEnd,
+        'created_at': createdAt,
+        'updated_at': updatedAt,
+      };
 }

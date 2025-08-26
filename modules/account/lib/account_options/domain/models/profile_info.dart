@@ -18,4 +18,15 @@ class ProfileInfo {
     required this.subscription,
     required this.authProviders,
   });
+
+  Map<String, dynamic> toJson() {
+    return {
+      'id': id,
+      'first_name': firstName,
+      'last_name': lastName,
+      'profile': profile.toJson(),
+      'subscription': subscription?.toJson(),
+      'auth_providers': authProviders,
+    };
+  }
 }

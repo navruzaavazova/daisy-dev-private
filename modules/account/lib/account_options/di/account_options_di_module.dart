@@ -10,6 +10,7 @@ class AccountOptionsDiModule extends BaseDiModule {
     getIt.registerFactory<AccountOptionsLocalDataSource>(
       () => AccountOptionsLocalDataSource(
         tokensStorage: getIt<TokensStorage>(),
+        localStorage: getIt<LocalStorage>(),
       ),
     );
 

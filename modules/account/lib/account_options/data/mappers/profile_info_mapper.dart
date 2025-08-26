@@ -1,14 +1,14 @@
 import 'package:account/account.dart';
 
 extension ProfileInfoMapper on ProfileInfoResponseDto {
-  ProfileInfo toDomain() {
+  ProfileInfo toEntity() {
     return ProfileInfo(
       id: id,
       email: email,
       firstName: firstName,
       lastName: lastName,
-      profile: profile.toDomain(),
-      subscription: subscription?.toDomain(),
+      profile: profile.toEntity(),
+      subscription: subscription?.toEntity(),
       authProviders: authProviders,
     );
   }

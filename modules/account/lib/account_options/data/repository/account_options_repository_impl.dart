@@ -1,3 +1,5 @@
+import 'dart:async';
+
 import 'package:account/account.dart';
 
 class AccountOptionsRepositoryImpl implements AccountOptionsRepository {
@@ -16,8 +18,17 @@ class AccountOptionsRepositoryImpl implements AccountOptionsRepository {
   }
 
   @override
-  Future<ProfileInfo> profileInfo() async {
+  Future<ProfileInfo> getRemoteProfileInfo() async {
     final result = await _remoteDataSource.profileInfo();
-    return result.toDomain();
+    unawaited(
+      _localDataSource.saveProfileInfo(
+        result,
+      ),
+    );
+    return result.toEntity();
   }
+
+  @override
+  ProfileInfo? getLocalProfileInfo() =>
+      _localDataSource.getProfileInfo()?.toEntity();
 }

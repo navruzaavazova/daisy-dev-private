@@ -9,10 +9,4 @@ part 'profile_info_state.dart';
 class ProfileInfoBloc extends BaseBloc<ProfileInfoEvent, ProfileInfoState> {
   ProfileInfoBloc() : super(ProfileInfoInitial());
 
-  @override
-  Stream<ProfileInfoState> mapEventToState(
-    ProfileInfoEvent event,
-  ) async* {
-    // TODO: implement mapEventToState
-  }
 }
