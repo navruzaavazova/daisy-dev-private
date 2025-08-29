@@ -32,7 +32,8 @@ class L10nEn extends L10n {
   String get multipleApiIntegration => 'Integration with multiple API sources';
 
   @override
-  String get subscriptionActivated => 'Subscription activated. Thank you for supporting the project!';
+  String get subscriptionActivated =>
+      'Subscription activated. Thank you for supporting the project!';
 
   @override
   String get upgradePlan => 'Upgrade plan';
@@ -56,7 +57,8 @@ class L10nEn extends L10n {
   String get subscribe => 'Subscribe';
 
   @override
-  String get subscriptionHasNotBeenActivated => 'The subscription has not been activated. Please try again later!';
+  String get subscriptionHasNotBeenActivated =>
+      'The subscription has not been activated. Please try again later!';
 
   @override
   String get upgradeToExtend => 'Upgrade to Pro to extend your opportunities';
@@ -86,7 +88,8 @@ class L10nEn extends L10n {
   String get unlimitedAIRequest => 'Unlimite AI requests';
 
   @override
-  String get agreement => 'Your current data plan is free. By subscribing to the Pro Plan, you agree to Daisy\'s Terms of Service and Privacy Policy.';
+  String get agreement =>
+      'Your current data plan is free. By subscribing to the Pro Plan, you agree to Daisy\'s Terms of Service and Privacy Policy.';
 
   @override
   String get renewMySubscription => 'Renew my subscription';
@@ -101,10 +104,12 @@ class L10nEn extends L10n {
   String get renew => 'Renew';
 
   @override
-  String get areYouSureCancel => 'Are you sure you want to cancel your subscription?';
+  String get areYouSureCancel =>
+      'Are you sure you want to cancel your subscription?';
 
   @override
-  String get noRefunds => 'No refunds will be issued if you cancel your subscription ';
+  String get noRefunds =>
+      'No refunds will be issued if you cancel your subscription ';
 
   @override
   String get no => 'No';

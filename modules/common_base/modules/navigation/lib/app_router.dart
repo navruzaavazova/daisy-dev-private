@@ -95,5 +95,6 @@ class AppRouter extends RootStackRouter {
       page: PaymentResultScreenRoute.page,
       path: RoutesPath.paymentResult,
     ),
+   
   ];
 }

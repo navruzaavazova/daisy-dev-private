@@ -19,8 +19,7 @@ class UpgradePlanScreen extends StatelessWidget {
         automaticallyImplyLeading: false,
         title: GestureDetector(
           onTap: () => router.navigateToBack(context),
-          child: icon.backMain.svg(
-          ),
+          child: icon.backMain.svg(),
         ),
         centerTitle: false,
       ),
@@ -53,8 +52,7 @@ class UpgradePlanScreen extends StatelessWidget {
                 child: OpportunityContainer(),
               ),
               CustomButton(
-                onPressed: () => router.navigateToPaymentResult(
-                    context: context, isSuccess: false),
+                onPressed: (){},
                 borderRadius: 15.r,
                 buttonColor: color.button.bgPrimary,
                 height: 48.h,

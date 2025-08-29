@@ -35,6 +35,9 @@
   "no": "No",
   "yes": "Yes",
   "subscriptionCanceled": "Subscription canceled!",
-  "tReturn": "Return"
+  "tReturn": "Return",
+  "enterCardDetails": "Enter your card details",
+  "youWillBilledAutomatially": "You’ll be billed automatically every month until you cancel.",
+  "byTappingSubscribe": "By tapping “Subscribe”, you agree to automatic monthly payments. If the price changes, we’ll notify you in advance. You can cancel anytime in your account settings. See our Terms of Use and Privacy Policy for more details"
 
 }

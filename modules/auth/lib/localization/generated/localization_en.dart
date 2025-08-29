@@ -68,7 +68,8 @@ class L10nEn extends L10n {
   String get checkYourEmail => 'Check Your Email';
 
   @override
-  String get weHaveSentLink => 'We have sent you a link to verify your email address';
+  String get weHaveSentLink =>
+      'We have sent you a link to verify your email address';
 
   @override
   String get tReturn => 'Return';
@@ -116,7 +117,8 @@ class L10nEn extends L10n {
   String get troubleApple => 'Trouble signing in with Apple';
 
   @override
-  String get smthngWentWrong => 'Something went wrong. Please check your connection or try again in a moment.';
+  String get smthngWentWrong =>
+      'Something went wrong. Please check your connection or try again in a moment.';
 
   @override
   String get serverError => '500';

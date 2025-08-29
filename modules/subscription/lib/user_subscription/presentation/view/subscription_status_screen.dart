@@ -12,7 +12,7 @@ class SubscriptionStatusScreen extends StatelessWidget {
   Widget build(BuildContext context) {
     final color = context.themes.colors;
     final locale = context.appLocale;
-    final textSyle = context.themes.textStyles;
+    final textStyle = context.themes.textStyles;
     return Scaffold(
       backgroundColor: color.bgColors.bgWarmBlack,
       appBar: AppBar(
@@ -21,7 +21,7 @@ class SubscriptionStatusScreen extends StatelessWidget {
         title: UnderlineText(
           underlined: isPro ? locale.pro : locale.free,
           plain: '${locale.subscription} ',
-          textStyle: textSyle.body.mBody32,
+          textStyle: textStyle.body.mBody32,
           underlineOnLeft: false,
         ),
       ),
