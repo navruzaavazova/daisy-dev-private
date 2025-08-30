@@ -33,8 +33,8 @@ migrate_working_dir/
 .pub/
 /build/
 
-#Stripe env
-modules/subscription/lib/create_subscription/data/services/.env.daisy.dart
+#Daisy environment
+modules/common_base/lib/environment/.env.daisy.ai.dart
 # Symbolication related
 app.*.symbols
 

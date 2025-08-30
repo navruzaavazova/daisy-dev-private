@@ -1,1 +1,1 @@
-export 'subscription_plan_mapper.dart';
+export 'subscription_plans_mapper.dart';

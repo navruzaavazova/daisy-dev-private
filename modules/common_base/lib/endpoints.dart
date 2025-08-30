@@ -39,8 +39,8 @@ class Endpoints {
   ///Subscription
   static const subscriptionInfo = '/api/v1/billing/stripe/subscription/';
   static const stripePrice = '/api/v1/billing/stripe/prices/';
-  static const subscriptionCreate =
-      '/api/v1/billing/stripe/subscription/';
+  static const stripeSecrets = '/api/v1/billing/stripe/secrets/';
+  static const subscriptionCreate = '/api/v1/billing/stripe/subscription/';
   static const subscriptionResume =
       '/api/v1/billing/stripe/subscription/resume/';
   static const subscriptionCancel =

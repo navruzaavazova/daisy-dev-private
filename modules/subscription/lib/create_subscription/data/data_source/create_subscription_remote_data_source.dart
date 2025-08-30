@@ -18,4 +18,17 @@ class CreateSubscriptionRemoteDataSource {
       ),
     );
   }
+  Future<CreateSubscriptionResponseDto> getSecrets() async {
+    return _apiService.post(
+      Endpoints.subscriptionCreate,
+      parser: ObjectParser(
+        CreateSubscriptionResponseDto.fromJson
+      ),
+      options: Options(
+        headers: {
+          'X-Stripe-Version': stripeAPIVersion
+        }
+      )
+    );
+  }
 }

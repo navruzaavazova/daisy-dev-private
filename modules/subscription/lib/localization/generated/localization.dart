@@ -309,6 +309,24 @@ abstract class L10n {
   /// In en, this message translates to:
   /// **'Return'**
   String get tReturn;
+
+  /// No description provided for @enterCardDetails.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter your card details'**
+  String get enterCardDetails;
+
+  /// No description provided for @youWillBilledAutomatially.
+  ///
+  /// In en, this message translates to:
+  /// **'You’ll be billed automatically every month until you cancel.'**
+  String get youWillBilledAutomatially;
+
+  /// No description provided for @byTappingSubscribe.
+  ///
+  /// In en, this message translates to:
+  /// **'By tapping “Subscribe”, you agree to automatic monthly payments. If the price changes, we’ll notify you in advance. You can cancel anytime in your account settings. See our Terms of Use and Privacy Policy for more details'**
+  String get byTappingSubscribe;
 }
 
 class _L10nDelegate extends LocalizationsDelegate<L10n> {

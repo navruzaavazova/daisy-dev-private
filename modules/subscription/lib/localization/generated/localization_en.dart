@@ -122,4 +122,15 @@ class L10nEn extends L10n {
 
   @override
   String get tReturn => 'Return';
+
+  @override
+  String get enterCardDetails => 'Enter your card details';
+
+  @override
+  String get youWillBilledAutomatially =>
+      'You’ll be billed automatically every month until you cancel.';
+
+  @override
+  String get byTappingSubscribe =>
+      'By tapping “Subscribe”, you agree to automatic monthly payments. If the price changes, we’ll notify you in advance. You can cancel anytime in your account settings. See our Terms of Use and Privacy Policy for more details';
 }

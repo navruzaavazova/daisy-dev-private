@@ -37,6 +37,7 @@ class CreateSubscriptionBloc
       onFailure: (f) => emit(
         state.copyWith(
           error: f,
+          errorDetail: f.message,
           status: Statuses.error,
         ),
       ),

@@ -5,6 +5,7 @@ part of 'create_subscription_request_dto.dart';
 // **************************************************************************
 // JsonSerializableGenerator
 // **************************************************************************
+
 // ignore: unused_element
 CreateSubscriptionRequestDto _$CreateSubscriptionRequestDtoFromJson(
         Map<String, dynamic> json) =>

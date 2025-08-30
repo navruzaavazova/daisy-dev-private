@@ -30,8 +30,8 @@ class GoogleAuthService {
     if (!_isInitialized) {
       await _googleSignIn.initialize(
         clientId: Platform.isIOS
-            ? Keys.googleAppleClientID
-            : Keys.googleaAndroidClientID,
+            ? googleIosClientID
+            : googleAndroidClientID,
       );
 
       _isInitialized = true;
@@ -41,8 +41,8 @@ class GoogleAuthService {
   Future<GoogleSignInAccount> _ensureInitializedWithServer() async {
     if (!_isInitialized) {
       await _googleSignIn.initialize(
-        clientId: Keys.googleAppleClientID,
-        serverClientId: Keys.googleWebClientID);
+        clientId: googleIosClientID,
+        serverClientId: googleWebClientID);
 
       _isInitialized = true;
     }
