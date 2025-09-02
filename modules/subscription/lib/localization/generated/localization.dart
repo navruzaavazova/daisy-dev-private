@@ -327,6 +327,12 @@ abstract class L10n {
   /// In en, this message translates to:
   /// **'By tapping “Subscribe”, you agree to automatic monthly payments. If the price changes, we’ll notify you in advance. You can cancel anytime in your account settings. See our Terms of Use and Privacy Policy for more details'**
   String get byTappingSubscribe;
+
+  /// No description provided for @somethingWentWrong.
+  ///
+  /// In en, this message translates to:
+  /// **'Something went wrong. Please check your connection or try again'**
+  String get somethingWentWrong;
 }
 
 class _L10nDelegate extends LocalizationsDelegate<L10n> {

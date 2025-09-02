@@ -21,10 +21,10 @@ class SubscriptionStatusDiModule extends BaseDiModule {
         repository: getIt<SubscriptionStatusRepository>(),
       ),
     );
-    // getIt.registerFactory<CreateSubscriptionBloc>(
-    //   () => CreateSubscriptionBloc(
-    //     createSubscriptionUseCase: getIt<CreateSubscriptionUseCase>(),
-    //   ),
-    // );
+    getIt.registerFactory<SubscriptionStatusBloc>(
+      () => SubscriptionStatusBloc(
+        subscriptionStatusUseCase: getIt<SubscriptionStatusUseCase>(),
+      ),
+    );
   }
 }

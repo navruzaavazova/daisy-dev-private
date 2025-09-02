@@ -17,3 +17,4 @@ export 'package:flutter_screenutil/flutter_screenutil.dart';
 export 'package:equatable/equatable.dart';
 export 'environment/environment.dart';
 export 'localization/localization.dart';
+export 'constants/constants.dart';

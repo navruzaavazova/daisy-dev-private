@@ -16,6 +16,7 @@ T _$identity<T>(T value) => value;
 mixin _$CreateSubscriptionState {
   Failure? get error;
   String? get errorDetail;
+  UserPaymentSecretsModel? get paymentSecrets;
   CreateSubscriptionModel? get createSubscriptionModel;
   Statuses get status;
 
@@ -35,6 +36,8 @@ mixin _$CreateSubscriptionState {
             (identical(other.error, error) || other.error == error) &&
             (identical(other.errorDetail, errorDetail) ||
                 other.errorDetail == errorDetail) &&
+            (identical(other.paymentSecrets, paymentSecrets) ||
+                other.paymentSecrets == paymentSecrets) &&
             (identical(
                     other.createSubscriptionModel, createSubscriptionModel) ||
                 other.createSubscriptionModel == createSubscriptionModel) &&
@@ -42,12 +45,12 @@ mixin _$CreateSubscriptionState {
   }
 
   @override
-  int get hashCode => Object.hash(
-      runtimeType, error, errorDetail, createSubscriptionModel, status);
+  int get hashCode => Object.hash(runtimeType, error, errorDetail,
+      paymentSecrets, createSubscriptionModel, status);
 
   @override
   String toString() {
-    return 'CreateSubscriptionState(error: $error, errorDetail: $errorDetail, createSubscriptionModel: $createSubscriptionModel, status: $status)';
+    return 'CreateSubscriptionState(error: $error, errorDetail: $errorDetail, paymentSecrets: $paymentSecrets, createSubscriptionModel: $createSubscriptionModel, status: $status)';
   }
 }
 
@@ -60,6 +63,7 @@ abstract mixin class $CreateSubscriptionStateCopyWith<$Res> {
   $Res call(
       {Failure? error,
       String? errorDetail,
+      UserPaymentSecretsModel? paymentSecrets,
       CreateSubscriptionModel? createSubscriptionModel,
       Statuses status});
 }
@@ -79,6 +83,7 @@ class _$CreateSubscriptionStateCopyWithImpl<$Res>
   $Res call({
     Object? error = freezed,
     Object? errorDetail = freezed,
+    Object? paymentSecrets = freezed,
     Object? createSubscriptionModel = freezed,
     Object? status = null,
   }) {
@@ -91,6 +96,10 @@ class _$CreateSubscriptionStateCopyWithImpl<$Res>
           ? _self.errorDetail
           : errorDetail // ignore: cast_nullable_to_non_nullable
               as String?,
+      paymentSecrets: freezed == paymentSecrets
+          ? _self.paymentSecrets
+          : paymentSecrets // ignore: cast_nullable_to_non_nullable
+              as UserPaymentSecretsModel?,
       createSubscriptionModel: freezed == createSubscriptionModel
           ? _self.createSubscriptionModel
           : createSubscriptionModel // ignore: cast_nullable_to_non_nullable
@@ -196,15 +205,19 @@ extension CreateSubscriptionStatePatterns on CreateSubscriptionState {
 
   @optionalTypeArgs
   TResult maybeWhen<TResult extends Object?>(
-    TResult Function(Failure? error, String? errorDetail,
-            CreateSubscriptionModel? createSubscriptionModel, Statuses status)?
+    TResult Function(
+            Failure? error,
+            String? errorDetail,
+            UserPaymentSecretsModel? paymentSecrets,
+            CreateSubscriptionModel? createSubscriptionModel,
+            Statuses status)?
         $default, {
     required TResult orElse(),
   }) {
     final _that = this;
     switch (_that) {
       case _CreateSubscriptionState() when $default != null:
-        return $default(_that.error, _that.errorDetail,
+        return $default(_that.error, _that.errorDetail, _that.paymentSecrets,
             _that.createSubscriptionModel, _that.status);
       case _:
         return orElse();
@@ -226,14 +239,18 @@ extension CreateSubscriptionStatePatterns on CreateSubscriptionState {
 
   @optionalTypeArgs
   TResult when<TResult extends Object?>(
-    TResult Function(Failure? error, String? errorDetail,
-            CreateSubscriptionModel? createSubscriptionModel, Statuses status)
+    TResult Function(
+            Failure? error,
+            String? errorDetail,
+            UserPaymentSecretsModel? paymentSecrets,
+            CreateSubscriptionModel? createSubscriptionModel,
+            Statuses status)
         $default,
   ) {
     final _that = this;
     switch (_that) {
       case _CreateSubscriptionState():
-        return $default(_that.error, _that.errorDetail,
+        return $default(_that.error, _that.errorDetail, _that.paymentSecrets,
             _that.createSubscriptionModel, _that.status);
       case _:
         throw StateError('Unexpected subclass');
@@ -254,14 +271,18 @@ extension CreateSubscriptionStatePatterns on CreateSubscriptionState {
 
   @optionalTypeArgs
   TResult? whenOrNull<TResult extends Object?>(
-    TResult? Function(Failure? error, String? errorDetail,
-            CreateSubscriptionModel? createSubscriptionModel, Statuses status)?
+    TResult? Function(
+            Failure? error,
+            String? errorDetail,
+            UserPaymentSecretsModel? paymentSecrets,
+            CreateSubscriptionModel? createSubscriptionModel,
+            Statuses status)?
         $default,
   ) {
     final _that = this;
     switch (_that) {
       case _CreateSubscriptionState() when $default != null:
-        return $default(_that.error, _that.errorDetail,
+        return $default(_that.error, _that.errorDetail, _that.paymentSecrets,
             _that.createSubscriptionModel, _that.status);
       case _:
         return null;
@@ -275,6 +296,7 @@ class _CreateSubscriptionState extends CreateSubscriptionState {
   const _CreateSubscriptionState(
       {this.error,
       this.errorDetail,
+      this.paymentSecrets,
       this.createSubscriptionModel,
       this.status = Statuses.initial})
       : super._();
@@ -283,6 +305,8 @@ class _CreateSubscriptionState extends CreateSubscriptionState {
   final Failure? error;
   @override
   final String? errorDetail;
+  @override
+  final UserPaymentSecretsModel? paymentSecrets;
   @override
   final CreateSubscriptionModel? createSubscriptionModel;
   @override
@@ -306,6 +330,8 @@ class _CreateSubscriptionState extends CreateSubscriptionState {
             (identical(other.error, error) || other.error == error) &&
             (identical(other.errorDetail, errorDetail) ||
                 other.errorDetail == errorDetail) &&
+            (identical(other.paymentSecrets, paymentSecrets) ||
+                other.paymentSecrets == paymentSecrets) &&
             (identical(
                     other.createSubscriptionModel, createSubscriptionModel) ||
                 other.createSubscriptionModel == createSubscriptionModel) &&
@@ -313,12 +339,12 @@ class _CreateSubscriptionState extends CreateSubscriptionState {
   }
 
   @override
-  int get hashCode => Object.hash(
-      runtimeType, error, errorDetail, createSubscriptionModel, status);
+  int get hashCode => Object.hash(runtimeType, error, errorDetail,
+      paymentSecrets, createSubscriptionModel, status);
 
   @override
   String toString() {
-    return 'CreateSubscriptionState(error: $error, errorDetail: $errorDetail, createSubscriptionModel: $createSubscriptionModel, status: $status)';
+    return 'CreateSubscriptionState(error: $error, errorDetail: $errorDetail, paymentSecrets: $paymentSecrets, createSubscriptionModel: $createSubscriptionModel, status: $status)';
   }
 }
 
@@ -333,6 +359,7 @@ abstract mixin class _$CreateSubscriptionStateCopyWith<$Res>
   $Res call(
       {Failure? error,
       String? errorDetail,
+      UserPaymentSecretsModel? paymentSecrets,
       CreateSubscriptionModel? createSubscriptionModel,
       Statuses status});
 }
@@ -352,6 +379,7 @@ class __$CreateSubscriptionStateCopyWithImpl<$Res>
   $Res call({
     Object? error = freezed,
     Object? errorDetail = freezed,
+    Object? paymentSecrets = freezed,
     Object? createSubscriptionModel = freezed,
     Object? status = null,
   }) {
@@ -364,6 +392,10 @@ class __$CreateSubscriptionStateCopyWithImpl<$Res>
           ? _self.errorDetail
           : errorDetail // ignore: cast_nullable_to_non_nullable
               as String?,
+      paymentSecrets: freezed == paymentSecrets
+          ? _self.paymentSecrets
+          : paymentSecrets // ignore: cast_nullable_to_non_nullable
+              as UserPaymentSecretsModel?,
       createSubscriptionModel: freezed == createSubscriptionModel
           ? _self.createSubscriptionModel
           : createSubscriptionModel // ignore: cast_nullable_to_non_nullable

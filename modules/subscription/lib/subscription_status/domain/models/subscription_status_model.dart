@@ -2,9 +2,9 @@ class SubscriptionStatusModel {
   final String? stripeCustomerId;
   final String? stripeSubscriptionId;
   final String? status;
-  final String? currentPeriodEnd;
-  final String? createdAt;
-  final String? updatedAt;
+  final DateTime? currentPeriodEnd;
+  final DateTime? createdAt;
+  final DateTime? updatedAt;
 
   const SubscriptionStatusModel({
     this.stripeCustomerId,

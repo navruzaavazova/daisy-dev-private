@@ -12,4 +12,11 @@ class SetCreateSubscriptionEvent extends CreateSubscriptionEvent {
   final String paymentMethodId;
 }
 
+class GetUserPaymentSecretsEvent extends CreateSubscriptionEvent {
+  const GetUserPaymentSecretsEvent({
+    required this.paymentMethodId,
+  });
+  final String paymentMethodId;
+}
+
 class ResetCreateSubscriptionEvent extends CreateSubscriptionEvent {}

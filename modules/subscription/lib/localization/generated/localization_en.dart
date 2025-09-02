@@ -133,4 +133,8 @@ class L10nEn extends L10n {
   @override
   String get byTappingSubscribe =>
       'By tapping “Subscribe”, you agree to automatic monthly payments. If the price changes, we’ll notify you in advance. You can cancel anytime in your account settings. See our Terms of Use and Privacy Policy for more details';
+
+  @override
+  String get somethingWentWrong =>
+      'Something went wrong. Please check your connection or try again';
 }

@@ -1,4 +1,3 @@
-import 'dart:async';
 
 import 'package:common_base/common_base.dart';
 import 'package:freezed_annotation/freezed_annotation.dart';

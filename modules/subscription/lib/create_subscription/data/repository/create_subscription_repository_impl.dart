@@ -16,4 +16,10 @@ class CreateSubscriptionRepositoryImpl implements CreateSubscriptionRepository {
     );
     return response.toEntity();
   }
+
+  @override
+  Future<UserPaymentSecretsModel> getPaymentSecrets() async {
+    final response = await _remoteDataSource.getSecrets();
+    return response.toEntity();
+  }
 }

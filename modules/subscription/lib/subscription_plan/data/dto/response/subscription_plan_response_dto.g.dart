@@ -18,6 +18,7 @@ SubscriptionPlanResponseDto _$SubscriptionPlanResponseDtoFromJson(
       description: json['description'] as String,
     );
 
+// ignore: unused_element
 Map<String, dynamic> _$SubscriptionPlanResponseDtoToJson(
         SubscriptionPlanResponseDto instance) =>
     <String, dynamic>{

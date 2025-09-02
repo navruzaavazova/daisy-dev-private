@@ -68,18 +68,8 @@ class _UpgradePlanScreenState extends State<UpgradePlanScreen> {
                     bgColor: color.containerColors.bgColor,
                     child: OpportunityContainer(),
                   ),
-                  CustomButton(
-                    onPressed: () {},
-                    borderRadius: 15.r,
-                    buttonColor: color.button.bgPrimary,
-                    height: 48.h,
-                    width: double.infinity,
-                    child: Text(
-                      '${locale.subscribeFor}\$${state.plans?.pro.amount ?? '5'}',
-                      style: textStyle.body.mBody20.copyWith(
-                        color: color.textColors.textWarmBlack,
-                      ),
-                    ),
+                  CreateSubscriptionWidget(
+                    amount: state.plans?.pro.amount,
                   ),
                   Text(
                     locale.agreement,
@@ -91,7 +81,9 @@ class _UpgradePlanScreenState extends State<UpgradePlanScreen> {
             } else if (state.status.isError) {
               return Text('Error with loading data');
             }
-            return CircularProgressIndicator(color: color.button.bgSecondary,);
+            return CircularProgressIndicator(
+              color: color.button.bgSecondary,
+            );
           }),
         ),
       ),

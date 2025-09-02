@@ -8,24 +8,24 @@ class SubscriptionResumeCancelRemoteDataSource {
 
   final ApiService _apiService;
 
-  // Future<SubscriptionResultResponseDto> resume(
-  //     ) async {
-  //   return _apiService.post(
-  //     Endpoints.subscriptionResume,
-  //     parser: ObjectParser(
-  //       SubscriptionResultResponseDto.fromJson
-  //     ),
-  //   );
-  // }
+  Future<ResumeSubscriptionResponseDto> resume(
+      ) async {
+    return _apiService.post(
+      Endpoints.subscriptionResume,
+      parser: ObjectParser(
+        ResumeSubscriptionResponseDto.fromJson
+      ),
+    );
+  }
 
-  // Future<SubscriptionResultResponseDto> cancel(
-  //     CancelSubscriptionRequestDto request) async {
-  //   return _apiService.post(
-  //     Endpoints.subscriptionCreate,
-  //     body: request.toJson(),
-  //     parser: ObjectParser(
-  //       SubscriptionResultResponseDto.fromJson
-  //     ),
-  //   );
-  // }
+  Future<CancelSubscriptionResponseDto> cancel(
+      CancelSubscriptionRequestDto request) async {
+    return _apiService.post(
+      Endpoints.subscriptionCancel,
+      body: request.toJson(),
+      parser: ObjectParser(
+        CancelSubscriptionResponseDto.fromJson
+      ),
+    );
+  }
 }

@@ -18,7 +18,7 @@ class TokenRemoteDataSourceImpl implements TokenRemoteDataSource {
     final response = await _dioClient.post(
       Endpoints.refreshToken,
       data: {
-        'refresh': refreshToken,
+        "refresh": refreshToken,
       },
     );
 

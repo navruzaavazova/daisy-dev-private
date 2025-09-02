@@ -13,13 +13,17 @@ class CreateSubscriptionBloc
     extends BaseBloc<CreateSubscriptionEvent, CreateSubscriptionState> {
   CreateSubscriptionBloc({
     required CreateSubscriptionUseCase createSubscriptionUseCase,
+    required UserPaymentSecretsUseCase paymentSecretsUseCase,
   })  : _createSubscriptionUseCase = createSubscriptionUseCase,
+        _paymentSecretsUseCase = paymentSecretsUseCase,
         super(CreateSubscriptionState()) {
     on<SetCreateSubscriptionEvent>(_createSubscription);
     on<ResetCreateSubscriptionEvent>(_resetCreateSubscription);
+    on<GetUserPaymentSecretsEvent>(_getPaymentSecrets);
   }
 
   final CreateSubscriptionUseCase _createSubscriptionUseCase;
+  final UserPaymentSecretsUseCase _paymentSecretsUseCase;
 
   Future<void> _createSubscription(SetCreateSubscriptionEvent event,
       Emitter<CreateSubscriptionState> emit) async {
@@ -51,6 +55,41 @@ class CreateSubscriptionBloc
           status: Statuses.success,
         ),
       ),
+    );
+  }
+
+  Future<void> _getPaymentSecrets(GetUserPaymentSecretsEvent event,
+      Emitter<CreateSubscriptionState> emit) async {
+    emit(
+      state.copyWith(
+        status: Statuses.loading,
+      ),
+    );
+    final secrets = await _paymentSecretsUseCase(
+      NoParams(),
+    );
+
+    secrets.fold(
+      onFailure: (f) => emit(
+        state.copyWith(
+          error: f,
+          errorDetail: f.message,
+          status: Statuses.error,
+        ),
+      ),
+      onSuccess: (s) {
+        emit(
+          state.copyWith(
+            paymentSecrets: s,
+            status: Statuses.success,
+          ),
+        );
+        add(
+          SetCreateSubscriptionEvent(
+            paymentMethodId: event.paymentMethodId,
+          ),
+        );
+      },
     );
   }
 

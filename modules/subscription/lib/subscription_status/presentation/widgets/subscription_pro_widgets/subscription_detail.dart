@@ -3,16 +3,13 @@ import 'package:flutter/material.dart';
 import 'package:subscription/subscription.dart';
 
 class SubscriptionDetail extends StatelessWidget {
-  const SubscriptionDetail(
-      {super.key,
-      required this.expirationDate,
-      required this.back,
-      required this.cancelFunc,
-      required this.renewFunc});
+  const SubscriptionDetail({
+    super.key,
+    required this.expirationDate,
+    required this.back,
+  });
   final String expirationDate;
   final VoidCallback back;
-  final VoidCallback cancelFunc;
-  final VoidCallback renewFunc;
 
   @override
   Widget build(BuildContext context) {
@@ -23,7 +20,7 @@ class SubscriptionDetail extends StatelessWidget {
     return Column(
       children: [
         DetailRow(
-          text: locale.planExpirationDate,
+          text: '${locale.planExpirationDate}:',
           child: Text(
             expirationDate,
             style: textStyle.body.sbBody14,
@@ -47,9 +44,7 @@ class SubscriptionDetail extends StatelessWidget {
             ),
             context: context,
             builder: (context) {
-              return RenewSheet(
-                renewFunc: renewFunc,
-              );
+              return RenewSheet();
             },
           ),
           child: DetailRow(
@@ -69,18 +64,8 @@ class SubscriptionDetail extends StatelessWidget {
           onTap: () => showDialog(
             context: context,
             builder: (context) {
-              return CustomDialog(
-                borderColor: color.containerColors.greenBorderColor,
-                bgColor: color.containerColors.bgColor,
-                title: locale.areYouSureCancel,
-                titleStyle: textStyle.body.sbBody14,
-                subtitle: locale.noRefunds,
-                subStyle: textStyle.body.rBody14,
-                rightText: locale.yes,
-                leftText: locale.no,
-                buttonBgColor: color.button.bgPrimary,
-                leftButton: back,
-                rightButton: cancelFunc,
+              return CancelDialog(
+                back: back,
               );
             },
           ),

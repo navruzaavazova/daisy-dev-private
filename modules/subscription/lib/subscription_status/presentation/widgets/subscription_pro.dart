@@ -3,8 +3,18 @@ import 'package:common_base/common_base.dart';
 import 'package:subscription/subscription.dart';
 
 class SubscriptionPro extends StatelessWidget {
-  const SubscriptionPro({super.key, required this.back});
+  const SubscriptionPro({
+    super.key,
+    required this.back,
+    required this.expirationDate,
+  });
   final VoidCallback back;
+  final DateTime? expirationDate;
+
+  String formatter(DateTime date) {
+    final format = Formatter.shortDateFormat.format(date);
+    return format;
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -62,7 +72,10 @@ class SubscriptionPro extends StatelessWidget {
                 horizontal: 20.w,
               ),
               child: SubscriptionDetail(
-                expirationDate: '27/07/2025', renewFunc: () {  }, cancelFunc: (){}, back: back,
+                expirationDate: formatter(
+                  expirationDate ?? DateTime.now(),
+                ),
+                back: back,
               ),
             ),
           )

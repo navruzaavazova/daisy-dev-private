@@ -33,9 +33,7 @@ class ApiServiceImpl implements ApiService {
           url,
           queryParameters: params,
           cancelToken: cancelToken,
-          options: Options(
-            headers: CustomOptions().headers
-          ),
+          options: options,
         ),
         parser: parser,
       );

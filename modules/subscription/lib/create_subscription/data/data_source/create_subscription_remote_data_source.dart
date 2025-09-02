@@ -18,11 +18,11 @@ class CreateSubscriptionRemoteDataSource {
       ),
     );
   }
-  Future<CreateSubscriptionResponseDto> getSecrets() async {
+  Future<UserPaymentSecretsResponseDto> getSecrets() async {
     return _apiService.post(
       Endpoints.subscriptionCreate,
       parser: ObjectParser(
-        CreateSubscriptionResponseDto.fromJson
+        UserPaymentSecretsResponseDto.fromJson
       ),
       options: Options(
         headers: {

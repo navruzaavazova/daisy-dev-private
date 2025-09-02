@@ -21,9 +21,15 @@ class CreateSubscriptionDiModule extends BaseDiModule {
         repository: getIt<CreateSubscriptionRepository>(),
       ),
     );
+     getIt.registerFactory<UserPaymentSecretsUseCase>(
+      () => UserPaymentSecretsUseCase(
+        repository: getIt<CreateSubscriptionRepository>(),
+      ),
+    );
     getIt.registerFactory<CreateSubscriptionBloc>(
       () => CreateSubscriptionBloc(
         createSubscriptionUseCase: getIt<CreateSubscriptionUseCase>(),
+        paymentSecretsUseCase: getIt<UserPaymentSecretsUseCase>(),
       ),
     );
   }
