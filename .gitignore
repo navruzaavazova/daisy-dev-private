@@ -34,7 +34,6 @@ migrate_working_dir/
 /build/
 
 #Daisy environment
-modules/common_base/lib/environment/.env.daisy.ai.dart
 # Symbolication related
 app.*.symbols
 
