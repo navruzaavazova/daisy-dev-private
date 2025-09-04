@@ -6,7 +6,6 @@ part of 'cancel_subscription_request_dto.dart';
 // JsonSerializableGenerator
 // **************************************************************************
 
-// ignore: unused_element
 CancelSubscriptionRequestDto _$CancelSubscriptionRequestDtoFromJson(
         Map<String, dynamic> json) =>
     CancelSubscriptionRequestDto(

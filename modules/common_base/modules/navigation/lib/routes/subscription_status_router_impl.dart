@@ -11,4 +11,9 @@ class SubscriptionStatusRouterImpl implements SubscriptionStatusRouter {
   void navigateToUpgradePlan(BuildContext context) => context.router.push(
         UpgradePlanScreenRoute(),
       );
+
+  @override
+  void navigateToHome(BuildContext context) => context.router.replace(
+        HomeScreenRoute(),
+      );
 }

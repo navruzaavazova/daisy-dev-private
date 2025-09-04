@@ -49,21 +49,25 @@ class _SubscriptionStatusScreenState extends State<SubscriptionStatusScreen> {
           );
         } else if (state.status.isError) {
           return Center(
-            child: Text(
-              locale.somethingWentWrong,
-              style: textStyle.body.mBody24.copyWith(
-                color: color.button.bgSecondary,
+            child: Padding(
+              padding:  EdgeInsets.all(20.0),
+              child: Text(
+                locale.somethingWentWrong,
+                style: textStyle.body.mBody24.copyWith(
+                  color: color.button.bgSecondary,
+                ),
               ),
             ),
           );
         }
         return state.subscriptionStatus?.subStatus ==
-                SubscriptionStatus.trialing
+                SubscriptionStatus.inactive
             ? SubscriptionFree(
                 upgradePlanFunc: () =>
                     widget.router.navigateToUpgradePlan(context),
               )
             : SubscriptionPro(
+              navigateToHome: () =>widget.router.navigateToHome(context),
                 back: () => widget.router.back(context),
                 expirationDate: state.subscriptionStatus?.currentPeriodEnd,
               );

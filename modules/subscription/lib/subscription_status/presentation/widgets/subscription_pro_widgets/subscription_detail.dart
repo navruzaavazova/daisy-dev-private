@@ -7,9 +7,11 @@ class SubscriptionDetail extends StatelessWidget {
     super.key,
     required this.expirationDate,
     required this.back,
+    required this.navigateToHome,
   });
   final String expirationDate;
   final VoidCallback back;
+  final VoidCallback navigateToHome;
 
   @override
   Widget build(BuildContext context) {
@@ -66,6 +68,7 @@ class SubscriptionDetail extends StatelessWidget {
             builder: (context) {
               return CancelDialog(
                 back: back,
+                navigateToHome: navigateToHome,
               );
             },
           ),

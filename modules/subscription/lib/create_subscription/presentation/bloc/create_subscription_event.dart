@@ -13,10 +13,16 @@ class SetCreateSubscriptionEvent extends CreateSubscriptionEvent {
 }
 
 class GetUserPaymentSecretsEvent extends CreateSubscriptionEvent {
-  const GetUserPaymentSecretsEvent({
-    required this.paymentMethodId,
-  });
-  final String paymentMethodId;
+  const GetUserPaymentSecretsEvent();
 }
 
-class ResetCreateSubscriptionEvent extends CreateSubscriptionEvent {}
+class SetCreatePmEvent extends CreateSubscriptionEvent {
+  const SetCreatePmEvent();
+}
+
+class SetPlatformPmEvent extends CreateSubscriptionEvent {
+  const SetPlatformPmEvent({
+    required this.paymentResult,
+  });
+  final Map<String, dynamic> paymentResult;
+}

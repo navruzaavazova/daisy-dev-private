@@ -68,8 +68,26 @@ class _UpgradePlanScreenState extends State<UpgradePlanScreen> {
                     bgColor: color.containerColors.bgColor,
                     child: OpportunityContainer(),
                   ),
-                  CreateSubscriptionWidget(
-                    amount: state.plans?.pro.amount,
+                  CustomButton(
+                    onPressed: () {
+                      showModalBottomSheet(
+                        backgroundColor: color.bgColors.bgWarmBlack,
+                        context: context,
+                        builder: (_) => CreateSubscriptionWidget(
+                          router: widget.router,
+                        ),
+                      );
+                    },
+                    borderRadius: 15.r,
+                    buttonColor: color.button.bgPrimary,
+                    height: 48.h,
+                    width: double.infinity,
+                    child: Text(
+                      '${locale.subscribeFor} \$${((state.plans?.pro.amount ?? 500) / 100).toStringAsFixed(2)}',
+                      style: textStyle.body.mBody20.copyWith(
+                        color: color.textColors.textWarmBlack,
+                      ),
+                    ),
                   ),
                   Text(
                     locale.agreement,

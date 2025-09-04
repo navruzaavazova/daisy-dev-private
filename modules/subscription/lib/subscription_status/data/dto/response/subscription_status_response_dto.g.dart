@@ -23,7 +23,6 @@ SubscriptionStatusResponseDto _$SubscriptionStatusResponseDtoFromJson(
           : DateTime.parse(json['updated_at'] as String),
     );
 
-// ignore: unused_element
 Map<String, dynamic> _$SubscriptionStatusResponseDtoToJson(
         SubscriptionStatusResponseDto instance) =>
     <String, dynamic>{

@@ -12,7 +12,6 @@ CancelSubscriptionResponseDto _$CancelSubscriptionResponseDtoFromJson(
       detail: json['detail'] as String?,
     );
 
-// ignore: unused_element
 Map<String, dynamic> _$CancelSubscriptionResponseDtoToJson(
         CancelSubscriptionResponseDto instance) =>
     <String, dynamic>{

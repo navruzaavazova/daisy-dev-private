@@ -1,11 +1,15 @@
 import 'package:subscription/subscription.dart';
 
 class CreateSubscriptionRepositoryImpl implements CreateSubscriptionRepository {
-  final CreateSubscriptionRemoteDataSource _remoteDataSource;
+  const CreateSubscriptionRepositoryImpl(
+      {required CreateSubscriptionRemoteDataSource remoteDataSource,
+      required PaymentService paymentService})
+      : _remoteDataSource = remoteDataSource,
+        _paymentService = paymentService;
 
-  CreateSubscriptionRepositoryImpl(
-      {required CreateSubscriptionRemoteDataSource remoteDataSource})
-      : _remoteDataSource = remoteDataSource;
+  final CreateSubscriptionRemoteDataSource _remoteDataSource;
+  final PaymentService _paymentService;
+
   @override
   Future<CreateSubscriptionModel> createSubscription(
       CreateSubscriptionUseCaseParams params) async {
@@ -21,5 +25,19 @@ class CreateSubscriptionRepositoryImpl implements CreateSubscriptionRepository {
   Future<UserPaymentSecretsModel> getPaymentSecrets() async {
     final response = await _remoteDataSource.getSecrets();
     return response.toEntity();
+  }
+
+  @override
+  Future<String?> cardPayResult() {
+    final result = _paymentService.createPaymentMethodFromCard();
+    return result;
+  }
+
+  @override
+  Future<String?> platformPayResult(PlatformPayResultUseCaseParams params) {
+    final result = _paymentService.platformPayResult(
+      params,
+    );
+    return result;
   }
 }

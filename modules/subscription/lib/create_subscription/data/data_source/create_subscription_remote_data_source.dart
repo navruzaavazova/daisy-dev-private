@@ -20,7 +20,7 @@ class CreateSubscriptionRemoteDataSource {
   }
   Future<UserPaymentSecretsResponseDto> getSecrets() async {
     return _apiService.post(
-      Endpoints.subscriptionCreate,
+      Endpoints.stripeSecrets,
       parser: ObjectParser(
         UserPaymentSecretsResponseDto.fromJson
       ),

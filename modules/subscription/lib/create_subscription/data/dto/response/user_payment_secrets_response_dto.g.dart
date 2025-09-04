@@ -16,7 +16,6 @@ UserPaymentSecretsResponseDto _$UserPaymentSecretsResponseDtoFromJson(
       merchantCountryCode: json['merchantCountryCode'] as String,
     );
 
-// ignore: unused_element
 Map<String, dynamic> _$UserPaymentSecretsResponseDtoToJson(
         UserPaymentSecretsResponseDto instance) =>
     <String, dynamic>{

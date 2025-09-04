@@ -16,7 +16,6 @@ CreateSubscriptionResponseDto _$CreateSubscriptionResponseDtoFromJson(
       message: json['message'] as String,
     );
 
-// ignore: unused_element
 Map<String, dynamic> _$CreateSubscriptionResponseDtoToJson(
         CreateSubscriptionResponseDto instance) =>
     <String, dynamic>{

@@ -12,6 +12,7 @@ flutter:
 
   assets:
     - assets/apple_pay.json
+    - assets/google_pay.json
 
 dependencies:
   flutter:

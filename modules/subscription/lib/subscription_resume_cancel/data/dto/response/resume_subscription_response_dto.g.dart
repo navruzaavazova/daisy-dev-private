@@ -13,7 +13,6 @@ ResumeSubscriptionResponseDto _$ResumeSubscriptionResponseDtoFromJson(
       status: json['status'] as String,
     );
 
-// ignore: unused_element
 Map<String, dynamic> _$ResumeSubscriptionResponseDtoToJson(
         ResumeSubscriptionResponseDto instance) =>
     <String, dynamic>{

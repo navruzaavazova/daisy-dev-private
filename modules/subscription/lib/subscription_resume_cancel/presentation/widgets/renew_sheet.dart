@@ -31,7 +31,6 @@ class RenewSheet extends StatelessWidget {
               child:
                   BlocBuilder<ResumeSubscriptionBloc, ResumeSubscriptionState>(
                 builder: (context, state) {
-
                   return Column(
                     spacing: 15.h,
                     mainAxisSize: MainAxisSize.min,
@@ -41,11 +40,11 @@ class RenewSheet extends StatelessWidget {
                         height: 91.h,
                       ),
                       Text(
-                        state.status.isSuccess? state.resumeSubscriptionModel!.detail: locale.renewYourSubscription,
+                        locale.renewYourSubscription,
                         style: textStyle.body.sbBody20,
                       ),
                       Text(
-                        state.status.isSuccess? state.resumeSubscriptionModel!.status: locale.keepEnjoying,
+                        locale.keepEnjoying,
                         style: textStyle.body.rBody14,
                       ),
                       CustomButton(

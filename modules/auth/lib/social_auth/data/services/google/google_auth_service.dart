@@ -10,7 +10,7 @@ class GoogleOauthTokens {
   final String? accessToken;
   final String? serverAuthCode;
 
-  GoogleOauthTokens({
+  const GoogleOauthTokens({
     this.idToken,
     this.accessToken,
     this.serverAuthCode,

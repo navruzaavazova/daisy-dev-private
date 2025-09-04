@@ -7,8 +7,10 @@ class SubscriptionPro extends StatelessWidget {
     super.key,
     required this.back,
     required this.expirationDate,
+    required this.navigateToHome,
   });
   final VoidCallback back;
+  final VoidCallback navigateToHome;
   final DateTime? expirationDate;
 
   String formatter(DateTime date) {
@@ -72,6 +74,7 @@ class SubscriptionPro extends StatelessWidget {
                 horizontal: 20.w,
               ),
               child: SubscriptionDetail(
+                navigateToHome: navigateToHome,
                 expirationDate: formatter(
                   expirationDate ?? DateTime.now(),
                 ),

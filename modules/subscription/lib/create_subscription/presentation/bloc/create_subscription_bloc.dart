@@ -13,23 +13,26 @@ class CreateSubscriptionBloc
     extends BaseBloc<CreateSubscriptionEvent, CreateSubscriptionState> {
   CreateSubscriptionBloc({
     required CreateSubscriptionUseCase createSubscriptionUseCase,
-    required UserPaymentSecretsUseCase paymentSecretsUseCase,
-  })  : _createSubscriptionUseCase = createSubscriptionUseCase,
-        _paymentSecretsUseCase = paymentSecretsUseCase,
+    required CardPayResultUseCase cardPayResultUseCase,
+    required PlatformPayResultUseCase platformPayResultUseCase,
+  })  : _platformPayResultUseCase = platformPayResultUseCase,
+        _createSubscriptionUseCase = createSubscriptionUseCase,
+        _cardPayResultUseCase = cardPayResultUseCase,
         super(CreateSubscriptionState()) {
     on<SetCreateSubscriptionEvent>(_createSubscription);
-    on<ResetCreateSubscriptionEvent>(_resetCreateSubscription);
-    on<GetUserPaymentSecretsEvent>(_getPaymentSecrets);
+    on<SetCreatePmEvent>(_createPm);
+    on<SetPlatformPmEvent>(_platformPay);
   }
 
   final CreateSubscriptionUseCase _createSubscriptionUseCase;
-  final UserPaymentSecretsUseCase _paymentSecretsUseCase;
+  final CardPayResultUseCase _cardPayResultUseCase;
+  final PlatformPayResultUseCase _platformPayResultUseCase;
 
   Future<void> _createSubscription(SetCreateSubscriptionEvent event,
       Emitter<CreateSubscriptionState> emit) async {
     emit(
       state.copyWith(
-        status: Statuses.loading,
+        createStatus: Statuses.loading,
       ),
     );
     final result = await _createSubscriptionUseCase(
@@ -42,7 +45,7 @@ class CreateSubscriptionBloc
         state.copyWith(
           error: f,
           errorDetail: f.message,
-          status: Statuses.error,
+          createStatus: Statuses.error,
         ),
       ),
       onSuccess: (s) => emit(
@@ -52,52 +55,93 @@ class CreateSubscriptionBloc
             status: s.status,
             currentPeriodEnd: s.currentPeriodEnd,
           ),
-          status: Statuses.success,
+          createStatus: Statuses.success,
         ),
       ),
     );
   }
 
-  Future<void> _getPaymentSecrets(GetUserPaymentSecretsEvent event,
-      Emitter<CreateSubscriptionState> emit) async {
+  Future<void> _createPm(
+      SetCreatePmEvent event, Emitter<CreateSubscriptionState> emit) async {
     emit(
       state.copyWith(
-        status: Statuses.loading,
+        cardPayStatus: Statuses.loading,
       ),
     );
-    final secrets = await _paymentSecretsUseCase(
+    final result = await _cardPayResultUseCase(
       NoParams(),
     );
-
-    secrets.fold(
+    result.fold(
       onFailure: (f) => emit(
         state.copyWith(
           error: f,
           errorDetail: f.message,
-          status: Statuses.error,
+          cardPayStatus: Statuses.error,
         ),
       ),
       onSuccess: (s) {
+        if (s == null) {
+          emit(
+            state.copyWith(
+              cardPayStatus: Statuses.error,
+            ),
+          );
+          return;
+        }
         emit(
           state.copyWith(
-            paymentSecrets: s,
-            status: Statuses.success,
+            cardPayStatus: Statuses.success,
           ),
         );
         add(
           SetCreateSubscriptionEvent(
-            paymentMethodId: event.paymentMethodId,
+            paymentMethodId: s,
           ),
         );
       },
     );
   }
 
-  void _resetCreateSubscription(ResetCreateSubscriptionEvent event,
-          Emitter<CreateSubscriptionState> emit) =>
-      emit(
+  Future<void> _platformPay(
+      SetPlatformPmEvent event, Emitter<CreateSubscriptionState> emit) async {
+    emit(
+      state.copyWith(
+        cardPayStatus: Statuses.loading,
+      ),
+    );
+    final result = await _platformPayResultUseCase(
+      PlatformPayResultUseCaseParams(
+        paymentResult: event.paymentResult,
+      ),
+    );
+    result.fold(
+      onFailure: (f) => emit(
         state.copyWith(
-          status: Statuses.initial,
+          error: f,
+          errorDetail: f.message,
+          cardPayStatus: Statuses.error,
         ),
-      );
+      ),
+      onSuccess: (s) {
+        if (s == null) {
+          emit(
+            state.copyWith(
+              cardPayStatus: Statuses.error,
+            ),
+          );
+          return;
+        }
+        emit(
+          state.copyWith(
+            cardPayStatus: Statuses.success,
+          ),
+        );
+        add(
+          SetCreateSubscriptionEvent(
+            paymentMethodId: s,
+          ),
+        );
+      },
+    );
+  }
 }

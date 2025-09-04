@@ -6,9 +6,11 @@ class CancelDialog extends StatelessWidget {
   const CancelDialog({
     super.key,
     required this.back,
+    required this.navigateToHome,
     this.module = const SubscriptionResumeCancelDiModule(),
   });
   final VoidCallback back;
+  final VoidCallback navigateToHome;
 
   final SubscriptionResumeCancelDiModule module;
 
@@ -41,18 +43,27 @@ class CancelDialog extends StatelessWidget {
                           ),
                         );
                       } else if (state.status.isSuccess) {
-                        Column(
-                          mainAxisAlignment: MainAxisAlignment.center,
-                          mainAxisSize: MainAxisSize.min,
-                          children: [
-                            Text('Success'),
-                          ],
+                        navigateToHome;
+                        ScaffoldMessenger.of(context).showSnackBar(
+                          SnackBar(
+                            backgroundColor: color.button.bgPrimary,
+                            content: Text(
+                              locale.subscriptionCanceled,
+                              style: textStyle.body.mBody14,
+                            ),
+                            duration: Duration(seconds: 2),
+                          ),
                         );
                       } else if (state.status.isError) {
-                        Column(
-                          children: [
-                            Text('Error'),
-                          ],
+                        ScaffoldMessenger.of(context).showSnackBar(
+                          SnackBar(
+                            backgroundColor: color.button.bgPrimary,
+                            content: Text(
+                              locale.somethingWentWrong,
+                              style: textStyle.body.mBody14,
+                            ),
+                            duration: Duration(seconds: 2),
+                          ),
                         );
                       }
                       return Column(
@@ -84,7 +95,7 @@ class CancelDialog extends StatelessWidget {
                                 onPressed: () =>
                                     context.read<CancelSubscriptionBloc>().add(
                                           SetCancelSubscriptionEvent(
-                                            deferredCancellation: true,
+                                            deferredCancellation: false,
                                           ),
                                         ),
                                 style: ElevatedButton.styleFrom(
