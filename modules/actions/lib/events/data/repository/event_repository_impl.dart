@@ -1,0 +1,88 @@
+import 'package:actions/actions.dart';
+import 'package:actions/events/data/mappers/events_list_mapper.dart';
+
+class EventRepositoryImpl implements EventRepository {
+  const EventRepositoryImpl({
+    required EventsRemoteDataSource eventsRemoteDataSource,
+  }) : _eventsRemoteDataSource = eventsRemoteDataSource;
+
+  final EventsRemoteDataSource _eventsRemoteDataSource;
+
+  @override
+  Future<EventResponseModel> createEvent(EventUseCaseParams params) async {
+    final result = await _eventsRemoteDataSource.createEvent(
+      EventRequestDto(
+        title: params.title,
+        description: params.description,
+        startTime: params.startTime,
+        endTime: params.endTime,
+        subCategory: params.subCategory,
+        status: params.status,
+        isSyncedWithGoogleCalendar: params.isSyncedWithGoogleCalendar,
+      ),
+    );
+    return result.onEntity();
+  }
+
+  @override
+  Future<void> deleteEvent({required EventId params}) async {
+    await _eventsRemoteDataSource.deleteEvent(
+      id: params,
+    );
+  }
+
+  @override
+  Future<EventResponseModel> getEventInfo({required EventId id}) async {
+    final result = await _eventsRemoteDataSource.getEventInfo(id: id);
+    return result.onEntity();
+  }
+
+  @override
+  Future<EventsListResponseModel> getEventsList({
+    EventQueryUseCaseParams? query,
+  }) async {
+    final result =
+        await _eventsRemoteDataSource.getEventsList(EventsQueryRequestDto(
+      startDateTo: query?.startDateTo,
+      ordering: query?.ordering,
+      startDateFrom: query?.startDateFrom,
+      endDateTo: query?.endDateTo,
+      endDateFrom: query?.endDateFrom,
+      category: query?.category,
+      subCategory: query?.subCategory,
+      status: query?.status,
+      source: query?.source,
+      isVoiceAdded: query?.isVoiceAdded,
+      isSyncedWithGoogleCalendar: query?.isSyncedWithGoogleCalendar,
+      page: query?.page,
+      pageSize: query?.pageSize,
+    ));
+    return result.toEntity();
+  }
+
+  @override
+  Future<EventResponseModel> patchEvent(
+      {required PatchEventUseCasParams params, required EventId id}) async {
+    final result = await _eventsRemoteDataSource.patchEvent(
+      request: EventPatchRequestDto(
+        title: params.title,
+        description: params.description,
+        startTime: params.startTime,
+        endTime: params.endTime,
+        subCategory: params.subCategory,
+        status: params.status,
+        isSyncedWithGoogleCalendar: params.isSyncedWithGoogleCalendar,
+        relatedPeople: params.relatedPeople,
+      ),
+      id: id,
+    );
+    return result.onEntity();
+  }
+
+  @override
+  Future<EventResponseModel> putEvent(
+      {required EventUseCaseParams params, required EventId id}) {
+    // TODO: implement putEvent
+    throw UnimplementedError();
+  }
+}

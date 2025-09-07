@@ -28,6 +28,6 @@ const gPayJson = {
           }
         }
       ],
-      "transactionInfo": {"countryCode": "US", "currencyCode": "USD"}
+      "transactionInfo": {"countryCode": "AE", "currencyCode": "USD"}
     }
   };

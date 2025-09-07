@@ -42,6 +42,9 @@ android {
 }
 dependencies {
     implementation("com.google.android.gms:play-services-wallet:19.4.0")
+    implementation("androidx.credentials:credentials:1.5.0")
+    implementation("androidx.credentials:credentials-play-services-auth:1.5.0")
+    implementation("com.google.android.gms:play-services-auth:21.2.0")
 }
 
 flutter {

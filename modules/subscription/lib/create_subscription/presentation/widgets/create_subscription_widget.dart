@@ -30,7 +30,7 @@ class _CreateSubscriptionWidgetState extends State<CreateSubscriptionWidget> {
   void initState() {
     super.initState();
     Stripe.publishableKey = stripePublishableKey;
-    // Stripe.merchantIdentifier = merchantId;
+    Stripe.merchantIdentifier = merchantId;
     applySet();
   }
 
@@ -74,108 +74,115 @@ class _CreateSubscriptionWidgetState extends State<CreateSubscriptionWidget> {
                   return Padding(
                     padding: EdgeInsets.only(
                       top: 20.h,
-                      bottom: 40.h,
+                      bottom: context.viewInsets.bottom + 40.h,
                       left: 18.w,
                       right: 18.w,
                     ),
-                    child: Column(
-                      spacing: 15.h,
-                      mainAxisSize: MainAxisSize.min,
-                      children: [
-                        icon.happyMainIcon.svg(
-                          width: 98.w,
-                          height: 91.h,
-                        ),
-                        Text(
-                          locale.enterCardDetails,
-                          style: textStyle.body.mBody22,
-                        ),
-                        CardField(
-                          cursorColor: color.inputField.bgActive,
-                          decoration: InputDecoration(
-                            iconColor: color.button.bgSecondary,
-                            enabledBorder: UnderlineInputBorder(
-                              borderSide: BorderSide(
-                                color: color.switcherColors.white,
-                              ),
-                            ),
-                            focusedBorder: UnderlineInputBorder(
-                              borderSide: BorderSide(
-                                color: color.switcherColors.white,
-                              ),
-                            ),
-                            disabledBorder: UnderlineInputBorder(
-                              borderSide: BorderSide(
-                                color: color.switcherColors.white,
-                              ),
-                            ),
-                            hintStyle: textStyle.body.mBody14.copyWith(
-                              color: color.textColors.textWhite,
-                            ),
+                    child: SingleChildScrollView(
+                      child: Column(
+                        spacing: 15.h,
+                        mainAxisSize: MainAxisSize.min,
+                        children: [
+                          icon.happyMainIcon.svg(
+                            width: 98.w,
+                            height: 91.h,
                           ),
-                          style: textStyle.body.mBody14
-                              .copyWith(color: color.textColors.textWhite),
-                          onCardChanged: (d) => d?.complete,
-                        ),
-                        CustomButton(
-                          onPressed: () {
-                            bloc.add(
-                              SetCreatePmEvent(),
-                            );
-                          },
-                          borderRadius: 15.r,
-                          buttonColor: color.button.bgPrimary,
-                          height: 48.h,
-                          width: double.infinity,
-                          isLoading: state.cardPayStatus.isLoading,
-                          child: Text(
-                            locale.subscribe,
-                            style: textStyle.body.mBody20.copyWith(
-                              color: color.textColors.textWarmBlack,
-                            ),
+                          Text(
+                            locale.enterCardDetails,
+                            style: textStyle.body.mBody22,
                           ),
-                        ),
-                        if (Platform.isAndroid)
-                          pay.GooglePayButton(
-                            paymentConfiguration:
-                                pay.PaymentConfiguration.fromJsonString(
-                              jsonEncode(gPayJson),
-                            ),
-                            paymentItems: [
-                              pay.PaymentItem(
-                                amount: widget.amount!.toStringAsFixed(2),
-                                label: "Monthly pay",
-                              ),
-                            ],
-                            onPaymentResult: (paymentResult) async {
-                              bloc.add(
-                                SetPlatformPmEvent(
-                                  paymentResult: paymentResult,
+                          CardField(
+                            cursorColor: color.inputField.bgActive,
+                            decoration: InputDecoration(
+                              iconColor: color.button.bgSecondary,
+                              enabledBorder: UnderlineInputBorder(
+                                borderSide: BorderSide(
+                                  color: color.switcherColors.white,
                                 ),
+                              ),
+                              focusedBorder: UnderlineInputBorder(
+                                borderSide: BorderSide(
+                                  color: color.switcherColors.white,
+                                ),
+                              ),
+                              disabledBorder: UnderlineInputBorder(
+                                borderSide: BorderSide(
+                                  color: color.switcherColors.white,
+                                ),
+                              ),
+                              hintStyle: textStyle.body.mBody14.copyWith(
+                                color: color.textColors.textWhite,
+                              ),
+                            ),
+                            style: textStyle.body.mBody14
+                                .copyWith(color: color.textColors.textWhite),
+                            onCardChanged: (d) => d?.complete,
+                          ),
+                          CustomButton(
+                            onPressed: () async {
+                              bloc.add(
+                                SetCreatePmEvent(),
                               );
                             },
+                            borderRadius: 15.r,
+                            buttonColor: color.button.bgPrimary,
+                            height: 48.h,
+                            width: double.infinity,
+                            isLoading: state.cardPayStatus.isLoading,
+                            child: Text(
+                              locale.subscribe,
+                              style: textStyle.body.mBody20.copyWith(
+                                color: color.textColors.textWarmBlack,
+                              ),
+                            ),
                           ),
-                        // if (Platform.isIOS)
-                        //   pay.ApplePayButton(
-                        //     paymentConfiguration:
-                        //         pay.PaymentConfiguration.fromJsonString(
-                        //       jsonEncode(gPayJson),
-                        //     ),
-                        //     paymentItems: [
-                        //       pay.PaymentItem(
-                        //         amount: widget.amount?.toStringAsFixed(2) ?? '5',
-                        //         label: "Monthly pay",
-                        //       ),
-                        //     ],
-                        //     onPaymentResult: (paymentResult) async {
-                        //       bloc.add(
-                        //         SetPlatformPmEvent(
-                        //           paymentResult: paymentResult,
-                        //         ),
-                        //       );
-                        //     },
-                        //   ),
-                      ],
+                          if (Platform.isAndroid)
+                            pay.GooglePayButton(
+                              paymentConfiguration:
+                                  pay.PaymentConfiguration.fromJsonString(
+                                jsonEncode(gPayJson),
+                              ),
+                              paymentItems: [
+                                pay.PaymentItem(
+                                  amount: '5.00',
+                                  label: "Monthly pay",
+                                ),
+                              ],
+                              onPaymentResult: (paymentResult) async {
+                                bloc.add(
+                                  SetPlatformPmEvent(
+                                    paymentResult: paymentResult,
+                                  ),
+                                );
+                              },
+                            ),
+                          if (Platform.isIOS)
+                            pay.ApplePayButton(
+                              width: double.infinity,
+                              height: 48.h,
+                              style: pay.ApplePayButtonStyle.black,
+                              type: pay.ApplePayButtonType.subscribe,
+                              cornerRadius: 15.r,
+                              paymentConfiguration:
+                                  pay.PaymentConfiguration.fromJsonString(
+                                jsonEncode(apple_pay),
+                              ),
+                              paymentItems: [
+                                pay.PaymentItem(
+                                  amount: '5.00',
+                                  label: "Monthly pay",
+                                ),
+                              ],
+                              onPaymentResult: (paymentResult) async {
+                                bloc.add(
+                                  SetPlatformPmEvent(
+                                    paymentResult: paymentResult,
+                                  ),
+                                );
+                              },
+                            ),
+                        ],
+                      ),
                     ),
                   );
                 },

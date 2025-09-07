@@ -29,10 +29,7 @@ class GoogleAuthService {
   Future<void> _ensureInitialized() async {
     if (!_isInitialized) {
       await _googleSignIn.initialize(
-        clientId: Platform.isIOS
-            ? googleIosClientID
-            : googleAndroidClientID,
-      );
+          clientId: Platform.isIOS ? googleIosClientID : null);
 
       _isInitialized = true;
     }
@@ -41,8 +38,8 @@ class GoogleAuthService {
   Future<GoogleSignInAccount> _ensureInitializedWithServer() async {
     if (!_isInitialized) {
       await _googleSignIn.initialize(
-        clientId: googleIosClientID,
-        serverClientId: googleWebClientID);
+          clientId: Platform.isIOS ? googleIosClientID : null,
+          serverClientId: googleWebClientID);
 
       _isInitialized = true;
     }
@@ -123,9 +120,7 @@ class GoogleAuthService {
     try {
       await _ensureInitialized();
       final account = await _googleSignIn.authenticate(
-        scopeHint: [
-          'email',
-        ],
+        scopeHint: ['email'],
       );
 
       _currentUser = account;

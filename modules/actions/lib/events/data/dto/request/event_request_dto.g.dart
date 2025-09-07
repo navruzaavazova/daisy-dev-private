@@ -1,0 +1,38 @@
+// GENERATED CODE - DO NOT MODIFY BY HAND
+
+part of 'event_request_dto.dart';
+
+// **************************************************************************
+// JsonSerializableGenerator
+// **************************************************************************
+
+EventRequestDto _$EventRequestDtoFromJson(Map<String, dynamic> json) =>
+    EventRequestDto(
+      customEventId: json['custom_event_id'] as String?,
+      task: (json['task'] as num?)?.toInt(),
+      title: json['title'] as String,
+      description: json['description'] as String,
+      startTime: DateTime.parse(json['start_time'] as String),
+      endTime: DateTime.parse(json['end_time'] as String),
+      subCategory: (json['sub_category'] as num).toInt(),
+      status: json['status'] as String,
+      isSyncedWithGoogleCalendar:
+          json['is_synced_with_google_calendar'] as bool,
+      relatedPeople: (json['related_people'] as List<dynamic>?)
+          ?.map((e) => (e as num).toInt())
+          .toList(),
+    );
+
+Map<String, dynamic> _$EventRequestDtoToJson(EventRequestDto instance) =>
+    <String, dynamic>{
+      'custom_event_id': instance.customEventId,
+      'task': instance.task,
+      'title': instance.title,
+      'description': instance.description,
+      'start_time': instance.startTime.toIso8601String(),
+      'end_time': instance.endTime.toIso8601String(),
+      'sub_category': instance.subCategory,
+      'status': instance.status,
+      'is_synced_with_google_calendar': instance.isSyncedWithGoogleCalendar,
+      'related_people': instance.relatedPeople,
+    };

@@ -1,0 +1,55 @@
+// GENERATED CODE - DO NOT MODIFY BY HAND
+
+part of 'activity_response_dto.dart';
+
+// **************************************************************************
+// JsonSerializableGenerator
+// **************************************************************************
+
+ActivityResponseDto _$ActivityResponseDtoFromJson(Map<String, dynamic> json) =>
+    ActivityResponseDto(
+      id: (json['id'] as num).toInt(),
+      user: (json['user'] as num).toInt(),
+      event: (json['event'] as num).toInt(),
+      title: json['title'] as String,
+      startTime: DateTime.parse(json['start_time'] as String),
+      endTime: DateTime.parse(json['end_time'] as String),
+      duration: json['duration'] as String,
+      durationSeconds: (json['duration_seconds'] as num).toInt(),
+      durationMinutes: (json['duration_minutes'] as num).toInt(),
+      durationHours: (json['duration_hours'] as num).toInt(),
+      category: (json['category'] as num).toInt(),
+      categoryDisplay: json['category_display'] as String,
+      subCategory: (json['sub_category'] as num).toInt(),
+      subCategoryDisplay: json['sub_category_display'] as String,
+      status: json['status'] as String,
+      statusDisplay: json['status_display'] as String,
+      isVoiceAdded: json['is_voice_added'] as bool,
+      createdAt: DateTime.parse(json['created_at'] as String),
+      updatedAt: DateTime.parse(json['updated_at'] as String),
+    );
+
+// ignore: unused_element
+Map<String, dynamic> _$ActivityResponseDtoToJson(
+        ActivityResponseDto instance) =>
+    <String, dynamic>{
+      'id': instance.id,
+      'user': instance.user,
+      'event': instance.event,
+      'title': instance.title,
+      'start_time': instance.startTime.toIso8601String(),
+      'end_time': instance.endTime.toIso8601String(),
+      'duration': instance.duration,
+      'duration_seconds': instance.durationSeconds,
+      'duration_minutes': instance.durationMinutes,
+      'duration_hours': instance.durationHours,
+      'category': instance.category,
+      'category_display': instance.categoryDisplay,
+      'sub_category': instance.subCategory,
+      'sub_category_display': instance.subCategoryDisplay,
+      'status': instance.status,
+      'status_display': instance.statusDisplay,
+      'is_voice_added': instance.isVoiceAdded,
+      'created_at': instance.createdAt.toIso8601String(),
+      'updated_at': instance.updatedAt.toIso8601String(),
+    };

@@ -1,7 +1,6 @@
 import 'dart:io';
 
 import 'package:auth/auth.dart';
-import 'package:auth/social_auth/presentation/widgets/test.dart';
 import 'package:common_base/common_base.dart';
 import 'package:flutter/material.dart';
 
@@ -22,7 +21,6 @@ class PlatformsForm extends StatelessWidget {
     final color = context.themes.colors;
     final assets = Assets.icons;
     final locale = context.appLocale;
-    final auth = GoogleAuthService();
     return DiScopeWidget(
       module: module,
       child: BlocDisposer<SocialAuthBloc>(
@@ -137,26 +135,8 @@ class PlatformsForm extends StatelessWidget {
                           ),
                         ),
                       CustomButton(
-                        onPressed: () async {
-                          final tokens =
-                              await auth.signInAndAuthorizeCalendar();
-                          final serverCode = tokens.serverAuthCode;
+                        onPressed: () {
 
-                          final api = AuthApi(
-                              baseUrl:
-                                  'https://backend.aidaisy.ai/api/v1/accounts/auth/google/authorization-token/',
-                              defaultHeaders: {
-                                'Authorization':
-                                    'Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ0b2tlbl90eXBlIjoiYWNjZXNzIiwiZXhwIjoxNzU1Njg3Mjc3LCJpYXQiOjE3NTU2NzI4NzcsImp0aSI6IjczOTc2NjM2MWQ1ZDQ0ODg5NjEyNzAzMTM0OWRiZjFmIiwidXNlcl9pZCI6MzV9.VeC6QESsJQsucpSUdA6sKuPWV9fp-A7dKztGishI6o8'
-                              });
-
-                          final result =
-                              await api.exchangeServerCode(serverCode ?? '');
-
-                          showDialog(
-                            context: context,
-                            builder: (context) => Text('$result'),
-                          );
                         },
                         borderRadius: 28.r,
                         buttonColor: color.button.bgSecondary,

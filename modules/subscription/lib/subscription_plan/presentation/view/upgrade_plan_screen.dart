@@ -71,6 +71,7 @@ class _UpgradePlanScreenState extends State<UpgradePlanScreen> {
                   CustomButton(
                     onPressed: () {
                       showModalBottomSheet(
+                        isScrollControlled: true,
                         backgroundColor: color.bgColors.bgWarmBlack,
                         context: context,
                         builder: (_) => CreateSubscriptionWidget(
