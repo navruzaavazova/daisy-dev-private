@@ -1,5 +1,8 @@
 export 'account_options_router_impl.dart';
+export 'activities_router_impl.dart';
+export 'add_event_router_impl.dart';
 export 'auth_routes/auth_routes.dart';
+export 'events_router_impl.dart';
 export 'family_router_impl.dart';
 export 'health_router_impl.dart';
 export 'home_router_impl.dart';

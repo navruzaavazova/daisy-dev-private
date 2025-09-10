@@ -54,8 +54,7 @@ class _CreateSubscriptionWidgetState extends State<CreateSubscriptionWidget> {
               child:
                   BlocConsumer<CreateSubscriptionBloc, CreateSubscriptionState>(
                 listener: (context, state) {
-                  if (state.cardPayStatus.isSuccess ||
-                      state.platformPayStatus.isSuccess) {
+                  if (state.createStatus.isSuccess) {
                     widget.router.navigateToPaymentResult(
                       context: context,
                       isSuccess: true,

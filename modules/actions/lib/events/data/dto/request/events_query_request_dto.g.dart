@@ -17,7 +17,7 @@ EventsQueryRequestDto _$EventsQueryRequestDtoFromJson(
       isSyncedWithGoogleCalendar:
           json['is_synced_with_google_calendar'] as bool?,
       isVoiceAdded: json['is_voice_added'] as bool?,
-      ordering: json['ordering'] as String? ?? "-start_time",
+      ordering: json['ordering'] as String?,
       page: (json['page'] as num?)?.toInt(),
       pageSize: (json['page_size'] as num?)?.toInt(),
       q: json['q'] as String?,

@@ -40,7 +40,7 @@ class IconSliderTextRow extends StatelessWidget {
           ),
         ),
         SizedBox(
-          width: 22.w,
+          width: 35.w,
           child: Text(
             "$value%",
             style: textStyle,

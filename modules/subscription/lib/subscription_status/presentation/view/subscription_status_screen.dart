@@ -60,8 +60,8 @@ class _SubscriptionStatusScreenState extends State<SubscriptionStatusScreen> {
             ),
           );
         }
-        return state.subscriptionStatus?.subStatus ==
-                SubscriptionStatus.inactive
+        return (state.subscriptionStatus?.subStatus == SubscriptionStatus.inactive ||
+                state.subscriptionStatus?.subStatus == SubscriptionStatus.canceled)
             ? SubscriptionFree(
                 upgradePlanFunc: () =>
                     widget.router.navigateToUpgradePlan(context),

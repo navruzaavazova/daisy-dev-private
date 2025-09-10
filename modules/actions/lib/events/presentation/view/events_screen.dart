@@ -1,0 +1,186 @@
+import 'package:actions/actions.dart';
+import 'package:common_base/common_base.dart';
+import 'package:flutter/material.dart';
+
+class EventsScreen extends StatefulWidget {
+  const EventsScreen({super.key, required this.router});
+
+  final EventsRouter router;
+
+  @override
+  State<EventsScreen> createState() => _EventsScreenState();
+}
+
+class _EventsScreenState extends State<EventsScreen> {
+  @override
+  void initState() {
+    super.initState();
+    context.read<GetEventsListBloc>().add(
+          FetchEventsListEvent(),
+        );
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final color = context.themes.colors;
+    final textStyle = context.themes.textStyles;
+    final locale = context.actionLocale;
+    final asset = Assets.icons;
+    return Scaffold(
+      backgroundColor: color.bgColors.bgDeepJungleGreen,
+      appBar: AppBar(
+        automaticallyImplyLeading: false,
+        backgroundColor: color.bgColors.bgWarmBlack,
+        title: Row(
+          children: [
+            GestureDetector(
+              onTap: () => widget.router.navigateToBack(context),
+              child: asset.chevronLeft.svg(
+                width: 17.w,
+                height: 16.h,
+              ),
+            ),
+            Spacer(
+              flex: 1,
+            ),
+            asset.workIcon.svg(
+              width: 20.w,
+              height: 16.h,
+            ),
+            Padding(
+              padding: EdgeInsets.only(left: 12.w),
+              child: Text(
+                locale.workStudy,
+                style: textStyle.heading.sbHead20,
+              ),
+            ),
+            Spacer(
+              flex: 1,
+            ),
+          ],
+        ),
+      ),
+      body: BlocBuilder<GetEventsListBloc, GetEventsListState>(
+        builder: (context, state) {
+          if (state.status.isLoading) {
+            return Center(
+              child: CircularProgressIndicator(),
+            );
+          } else if (state.status.isError) {
+            return Center(
+              child: Column(
+                spacing: 35.h,
+                mainAxisAlignment: MainAxisAlignment.center,
+                crossAxisAlignment: CrossAxisAlignment.center,
+                children: [
+                  asset.unhappyMainIcon.svg(
+                    height: 118.h,
+                    width: 115.w,
+                  ),
+                  Padding(
+                    padding: EdgeInsetsGeometry.symmetric(
+                      horizontal: 20.w,
+                    ),
+                    child: Text(
+                      locale.failed,
+                      style: textStyle.body.mBody24,
+                    ),
+                  ),
+                ],
+              ),
+            );
+          } else if (state.status.isSuccess) {
+            return SingleChildScrollView(
+              child: Padding(
+                padding: EdgeInsets.only(
+                  top: 22.h,
+                  left: 10.w,
+                  right: 10.w,
+                  bottom: 10.h,
+                ),
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  spacing: 10.h,
+                  children: [
+                    Padding(
+                      padding: EdgeInsets.only(
+                        left: 15.w,
+                      ),
+                      child: Text(
+                        '${locale.allEvent}:',
+                        style: textStyle.body.sbBody16,
+                      ),
+                    ),
+                    CommonContainer(
+                      borderRadius: 15.r,
+                      height: 80.h,
+                      width: double.infinity,
+                      borderColor: color.containerColors.greenBorderColor,
+                      bgColor: color.containerColors.bgColor,
+                      child: AddEventTile(
+                        toAddEvent: () => widget.router.navigateToAddEvent(
+                          context: context,
+                          isEdit: false,
+                        ),
+                      ),
+                    ),
+                    ...(state.eventsList?.results ?? []).map((event) {
+                      return CommonContainer(
+                        borderRadius: 15.r,
+                        width: double.infinity,
+                        borderColor: color.containerColors.greenBorderColor,
+                        bgColor: color.containerColors.bgColor,
+                        child: EventTile(
+                          editRemove: locale.editRemove,
+                          title: event.title,
+                          description: event.description,
+                          toCreateActivity: () {},
+                          category: event.subCategoryDisplay,
+                          status: event.statusDisplay,
+                          toEditRemoveEvent: () =>
+                              widget.router.navigateToAddEvent(
+                            context: context,
+                            isEdit: true,
+                            eventId: event.id,
+                          ),
+                        ),
+                      );
+                    })
+                  ],
+                ),
+              ),
+            );
+          }
+          return Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            spacing: 10.h,
+            children: [
+              Padding(
+                padding: EdgeInsets.only(
+                  left: 15.w,
+                ),
+                child: Text(
+                  '${locale.allEvent}:',
+                  style: textStyle.body.sbBody16,
+                ),
+              ),
+              CommonContainer(
+                borderRadius: 15.r,
+                height: 80.h,
+                width: double.infinity,
+                borderColor: color.containerColors.greenBorderColor,
+                bgColor: color.containerColors.bgColor,
+                child: AddEventTile(
+                  toAddEvent: () => widget.router.navigateToAddEvent(
+                    context: context,
+                    isEdit: false,
+                  ),
+                ),
+              ),
+            ],
+          );
+        },
+      ),
+    );
+  }
+}

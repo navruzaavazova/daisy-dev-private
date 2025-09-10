@@ -41,6 +41,8 @@ dependencies:
     path: modules/leisure_relaxation/
   subscription:
     path: modules/subscription/
+  actions:
+    path: modules/actions/
 
 
 dependency_overrides:

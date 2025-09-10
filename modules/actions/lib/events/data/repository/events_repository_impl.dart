@@ -1,8 +1,8 @@
 import 'package:actions/actions.dart';
 import 'package:actions/events/data/mappers/events_list_mapper.dart';
 
-class EventRepositoryImpl implements EventRepository {
-  const EventRepositoryImpl({
+class EventsRepositoryImpl implements EventsRepository {
+  const EventsRepositoryImpl({
     required EventsRemoteDataSource eventsRemoteDataSource,
   }) : _eventsRemoteDataSource = eventsRemoteDataSource;
 

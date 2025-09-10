@@ -1,1 +1,1 @@
-export 'event_repository_impl.dart';
+export 'events_repository_impl.dart';

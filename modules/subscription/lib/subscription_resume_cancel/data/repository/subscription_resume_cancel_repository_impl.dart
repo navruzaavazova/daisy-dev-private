@@ -3,11 +3,11 @@ import 'package:subscription/subscription_resume_cancel/data/mappers/resume_subs
 
 class SubscriptionResumeCancelRepositoryImpl
     implements SubscriptionResumeCancelRepository {
-  final SubscriptionResumeCancelRemoteDataSource _remoteDataSource;
 
-  SubscriptionResumeCancelRepositoryImpl(
+  const SubscriptionResumeCancelRepositoryImpl(
       {required SubscriptionResumeCancelRemoteDataSource remoteDataSource})
       : _remoteDataSource = remoteDataSource;
+  final SubscriptionResumeCancelRemoteDataSource _remoteDataSource;
 
   @override
   Future<void> cancelSubscription(CancelSubscriptionUseCaseParams params) =>

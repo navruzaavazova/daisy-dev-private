@@ -26,7 +26,7 @@ class TitleCompletedPlanned extends StatelessWidget {
         ),
         Text(
           "$completed/$planned",
-          style: textStyle.body.rBody9.copyWith(
+          style: textStyle.body.rBody12.copyWith(
             color: subtitleColor,
           ),
         ),

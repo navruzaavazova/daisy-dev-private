@@ -43,28 +43,10 @@ class CancelDialog extends StatelessWidget {
                           ),
                         );
                       } else if (state.status.isSuccess) {
-                        navigateToHome;
-                        ScaffoldMessenger.of(context).showSnackBar(
-                          SnackBar(
-                            backgroundColor: color.button.bgPrimary,
-                            content: Text(
-                              locale.subscriptionCanceled,
-                              style: textStyle.body.mBody14,
-                            ),
-                            duration: Duration(seconds: 2),
-                          ),
-                        );
+                        navigateToHome();
+
                       } else if (state.status.isError) {
-                        ScaffoldMessenger.of(context).showSnackBar(
-                          SnackBar(
-                            backgroundColor: color.button.bgPrimary,
-                            content: Text(
-                              locale.somethingWentWrong,
-                              style: textStyle.body.mBody14,
-                            ),
-                            duration: Duration(seconds: 2),
-                          ),
-                        );
+
                       }
                       return Column(
                         mainAxisAlignment: MainAxisAlignment.center,

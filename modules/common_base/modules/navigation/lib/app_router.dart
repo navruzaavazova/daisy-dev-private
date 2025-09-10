@@ -95,6 +95,17 @@ class AppRouter extends RootStackRouter {
       page: PaymentResultScreenRoute.page,
       path: RoutesPath.paymentResult,
     ),
-   
+    AutoRoute(
+      page: EventsScreenRoute.page,
+      path: RoutesPath.events,
+    ),
+    AutoRoute(
+      page: AddEventScreenRoute.page,
+      path: RoutesPath.addEvent,
+    ),
+    AutoRoute(
+      page: ActivitiesScreenRoute.page,
+      path: RoutesPath.activities,
+    ),
   ];
 }

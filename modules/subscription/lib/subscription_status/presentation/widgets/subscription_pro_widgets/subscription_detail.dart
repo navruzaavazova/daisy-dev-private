@@ -34,35 +34,6 @@ class SubscriptionDetail extends StatelessWidget {
           color: color.button.bgSecondary,
         ),
         GestureDetector(
-          onTap: () => showModalBottomSheet(
-            backgroundColor: color.containerColors.bgColor,
-            shape: RoundedRectangleBorder(
-              borderRadius: BorderRadius.only(
-                topLeft: Radius.circular(
-                  28.r,
-                ),
-                topRight: Radius.circular(28.r),
-              ),
-            ),
-            context: context,
-            builder: (context) {
-              return RenewSheet();
-            },
-          ),
-          child: DetailRow(
-            text: locale.renewMySubscription,
-            child: asset.chevronRight.svg(
-              width: 10.w,
-              height: 10.h,
-            ),
-          ),
-        ),
-        SingleLine(
-          width: double.infinity,
-          height: 1.h,
-          color: color.button.bgSecondary,
-        ),
-        GestureDetector(
           onTap: () => showDialog(
             context: context,
             builder: (context) {

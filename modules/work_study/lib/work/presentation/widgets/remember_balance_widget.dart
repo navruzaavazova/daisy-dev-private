@@ -7,7 +7,7 @@ class RememberBalanceWidget extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final locale = context.appLocale;
+    final locale = context.workLocale;
     final textStyle = context.themes.textStyles;
     final color = context.themes.colors;
     final asset = Assets.icons;
@@ -37,7 +37,7 @@ class RememberBalanceWidget extends StatelessWidget {
                   sliderBorderColor: color.progressColors.darkIndicatorColor,
                   sliderFillColor: color.progressColors.darkIndicatorColor,
                   sliderBgColor: color.bgColors.transparent,
-                  textStyle: textStyle.body.sbBody9,
+                  textStyle: textStyle.body.sbBody12,
                 )
               ],
             ),
@@ -61,7 +61,7 @@ class RememberBalanceWidget extends StatelessWidget {
                 sliderBorderColor: color.progressColors.highColor,
                 sliderFillColor: color.progressColors.liteIndicatorColor,
                 sliderBgColor: color.bgColors.transparent,
-                textStyle: textStyle.body.sbBody9,
+                textStyle: textStyle.body.sbBody12,
               ),
               IconSliderTextRow(
                 icon: asset.homeIcon.svg(
@@ -72,7 +72,7 @@ class RememberBalanceWidget extends StatelessWidget {
                 sliderBorderColor: color.progressColors.highColor,
                 sliderFillColor: color.progressColors.liteIndicatorColor,
                 sliderBgColor: color.bgColors.transparent,
-                textStyle: textStyle.body.sbBody9,
+                textStyle:  textStyle.body.sbBody12,
               ),
               IconSliderTextRow(
                 icon: asset.moneyIcon.svg(
@@ -83,7 +83,7 @@ class RememberBalanceWidget extends StatelessWidget {
                 sliderBorderColor: color.progressColors.highColor,
                 sliderFillColor: color.progressColors.liteIndicatorColor,
                 sliderBgColor: color.bgColors.transparent,
-                textStyle: textStyle.body.sbBody9,
+                textStyle:  textStyle.body.sbBody12,
               ),
               IconSliderTextRow(
                 icon: asset.restIcon.svg(
@@ -94,7 +94,7 @@ class RememberBalanceWidget extends StatelessWidget {
                 sliderBorderColor: color.progressColors.highColor,
                 sliderFillColor: color.progressColors.liteIndicatorColor,
                 sliderBgColor: color.bgColors.transparent,
-                textStyle: textStyle.body.sbBody9,
+                textStyle:  textStyle.body.sbBody12,
               ),
             ],
           ),

@@ -20,4 +20,7 @@ abstract class RoutesPath {
   static const String subscriptionStatus = '/subscriptionStatus';
   static const String upgradePlan = '/upgradePlan';
   static const String paymentResult = '/paymentResult';
+  static const String events = '/events';
+  static const String addEvent = '/addEvent';
+  static const String activities = '/activities';
 }

@@ -16,6 +16,13 @@ packages:
       relative: true
     source: path
     version: "0.0.1"
+  actions:
+    dependency: "direct main"
+    description:
+      path: "modules/actions"
+      relative: true
+    source: path
+    version: "0.0.1"
   animated_text_kit:
     dependency: transitive
     description:

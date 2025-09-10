@@ -1,6 +1,6 @@
 import 'package:actions/actions.dart';
 
-abstract interface class EventRepository {
+abstract interface class EventsRepository {
   Future<EventResponseModel> createEvent(EventUseCaseParams params);
   Future<EventResponseModel> getEventInfo({required EventId id});
   Future<EventResponseModel> putEvent({

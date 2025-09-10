@@ -132,7 +132,6 @@ class ApiServiceImpl implements ApiService {
     Map<String, dynamic>? body,
     Options? options,
     DataParser<T>? parser,
-    Map<String, dynamic>? params,
     Function(int, int)? onSendProgress,
   }) =>
       _request(
@@ -140,7 +139,6 @@ class ApiServiceImpl implements ApiService {
           url,
           data: body,
           options: options,
-          queryParameters: params,
           onSendProgress: onSendProgress,
         ),
         parser: parser,

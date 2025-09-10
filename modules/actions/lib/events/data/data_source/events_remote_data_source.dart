@@ -22,7 +22,7 @@ class EventsRemoteDataSource {
     required EventId id,
   }) async {
     return _apiService.get(
-      '${Endpoints.events}/${id.id}/',
+      '${Endpoints.events}${id.id}/',
       parser: ObjectParser(
         EventResponseDto.fromJson,
       ),
@@ -34,7 +34,7 @@ class EventsRemoteDataSource {
     required EventId id,
   }) async {
     return _apiService.put(
-      '${Endpoints.events}/${id.id}/',
+      '${Endpoints.events}${id.id}/',
       body: request.toJson(),
       parser: ObjectParser(
         EventResponseDto.fromJson,
@@ -47,7 +47,7 @@ class EventsRemoteDataSource {
     required EventId id,
   }) async {
     return _apiService.patch(
-      '${Endpoints.events}/${id.id}/',
+      '${Endpoints.events}${id.id}/',
       body: request.toJson(),
       parser: ObjectParser(
         EventResponseDto.fromJson,
@@ -59,7 +59,7 @@ class EventsRemoteDataSource {
     required EventId id,
   }) async {
     _apiService.delete(
-      '${Endpoints.events}/${id.id}/',
+      '${Endpoints.events}${id.id}/',
     );
   }
 
@@ -67,7 +67,6 @@ class EventsRemoteDataSource {
       EventsQueryRequestDto query) async {
     return _apiService.get(
       Endpoints.events,
-      params: query.toJson(),
       parser: ObjectParser(
         EventsListResponseDto.fromJson,
       ),

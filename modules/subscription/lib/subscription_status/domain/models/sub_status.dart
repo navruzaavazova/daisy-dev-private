@@ -8,9 +8,10 @@ extension SubStatus on SubscriptionStatusModel {
         return SubscriptionStatus.active;
       case 'trialing':
         return SubscriptionStatus.trialing;
+      case 'canceled':
+        return SubscriptionStatus.canceled;
       default:
         return SubscriptionStatus.inactive;
     }
   }
 }
-

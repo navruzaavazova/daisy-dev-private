@@ -7,7 +7,7 @@ class WeekList extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final locale = context.appLocale;
+    final locale = context.workLocale;
     final textStyle = context.themes.textStyles;
     final weekList = [
       locale.sun,

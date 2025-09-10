@@ -1,13 +1,16 @@
-
+import 'package:actions/actions.dart';
 import 'package:common_base/common_base.dart';
 import 'package:flutter/material.dart';
-import 'package:work_study/work_study.dart';
 
 class ChallengeTaskTile extends StatelessWidget {
   final ChallengeTask task;
   final VoidCallback onTap;
 
-  const ChallengeTaskTile({required this.task, required this.onTap});
+  const ChallengeTaskTile({
+    super.key,
+    required this.task,
+    required this.onTap,
+  });
 
   @override
   Widget build(BuildContext context) {
@@ -24,9 +27,14 @@ class ChallengeTaskTile extends StatelessWidget {
 
     return InkWell(
       onTap: onTap,
-      borderRadius: BorderRadius.circular(24),
+      borderRadius: BorderRadius.circular(
+        24.r,
+      ),
       child: Padding(
-        padding: const EdgeInsets.symmetric(vertical: 4, horizontal: 2),
+        padding: EdgeInsets.symmetric(
+          vertical: 4.h,
+          horizontal: 2.w,
+        ),
         child: Row(
           crossAxisAlignment: CrossAxisAlignment.center,
           children: [

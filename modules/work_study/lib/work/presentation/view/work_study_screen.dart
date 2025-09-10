@@ -1,3 +1,4 @@
+import 'package:actions/actions.dart';
 import 'package:flutter/material.dart';
 import 'package:work_study/work_study.dart';
 import 'package:common_base/common_base.dart';
@@ -14,20 +15,17 @@ class WorkStudyScreen extends StatelessWidget {
     final color = context.themes.colors;
     final asset = Assets.icons;
     final textStyle = context.themes.textStyles;
-    final locale = context.appLocale;
+    final locale = context.workLocale;
     return Scaffold(
       backgroundColor: color.bgColors.bgCadmiumGreen,
       appBar: CustomAppBar(
         title: locale.workStudy,
         avatar: CustomAvatar(
-          onTap: () {
-
-          },
+          onTap: () {},
           borderColor: color.button.greenBorder.withValues(alpha: 0.7),
           size: 24.h,
           borderWidth: 1.5,
-          imageUrl:
-              'https://images.unsplash.com/photo-1575936123452-b67c3203c357?fm=jpg&q=60&w=3000&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxzZWFyY2h8Mnx8aW1hZ2V8ZW58MHx8MHx8fDA%3D',
+          imageUrl: '',
         ),
         leftIconPress: () => router.navigateToBack(context),
         leftIcon: asset.backMain.svg(width: 17, height: 16),
@@ -40,7 +38,12 @@ class WorkStudyScreen extends StatelessWidget {
       ),
       body: SingleChildScrollView(
         child: Padding(
-          padding: EdgeInsets.all(10.h),
+          padding: EdgeInsetsGeometry.only(
+            top: 10.h,
+            left: 10.w,
+            right: 10.w,
+            bottom: 10.h,
+          ),
           child: Column(
             spacing: 10.h,
             children: [
@@ -55,7 +58,14 @@ class WorkStudyScreen extends StatelessWidget {
                 borderColor:
                     color.containerColors.pastelBgColor.withValues(alpha: 0.7),
                 bgColor: color.containerColors.bgColor,
-                child: ChallengesWidget(),
+                child: ChallengesWidget(
+                  toActivities: () => router.navigateToActivities(
+                    context,
+                  ),
+                  todayChallenges: locale.todayChallenges,
+                  completed: locale.completed,
+                  planned: locale.planned,
+                ),
               ),
               CommonContainer(
                 borderRadius: 15.r,
@@ -68,6 +78,17 @@ class WorkStudyScreen extends StatelessWidget {
           ),
         ),
       ),
+      floatingActionButton: FloatingActionButton(
+        onPressed: () => router.navigateToEvents(context),
+        backgroundColor: color.button.bgSecondary,
+        shape: CircleBorder(),
+        child: asset.plus.svg(
+          width: 24.w,
+          height: 24.h,
+          color: color.button.bgPrimary,
+        ),
+      ),
+      floatingActionButtonLocation: FloatingActionButtonLocation.endFloat,
     );
   }
 }

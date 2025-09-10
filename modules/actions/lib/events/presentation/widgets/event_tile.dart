@@ -1,0 +1,121 @@
+import 'package:common_base/common_base.dart';
+import 'package:flutter/material.dart';
+
+class EventTile extends StatelessWidget {
+  const EventTile({
+    super.key,
+    required this.title,
+    required this.description,
+    required this.toCreateActivity,
+    required this.category,
+    required this.status,
+    required this.toEditRemoveEvent,
+    required this.editRemove,
+  });
+  final String title;
+  final String description;
+  final VoidCallback toCreateActivity;
+  final String category;
+  final String status;
+  final String editRemove;
+  final VoidCallback toEditRemoveEvent;
+
+  @override
+  Widget build(BuildContext context) {
+    final color = context.themes.colors;
+    final textStyle = context.themes.textStyles;
+    final asset = Assets.icons;
+    return Padding(
+      padding: EdgeInsetsGeometry.only(
+        top: 7.h,
+        bottom: 12.h,
+        left: 14.w,
+        right: 14.w,
+      ),
+      child: Row(
+        mainAxisAlignment: MainAxisAlignment.spaceBetween,
+        children: [
+          Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              Row(
+                children: [
+                  Text(
+                    category,
+                    style: textStyle.body.sbBody9,
+                  ),
+                  SizedBox(
+                    width: 26.w,
+                  ),
+                  Text(
+                    status.toString(),
+                    style: textStyle.body.sbBody9.copyWith(
+                      color: color.textColors.textWhite.withValues(
+                        alpha: 0.5,
+                      ),
+                    ),
+                  ),
+                ],
+              ),
+              Padding(
+                padding: EdgeInsetsGeometry.only(
+                  top: 5.h,
+                  bottom: 9.h,
+                ),
+                child: Text(
+                  title,
+                  style: textStyle.body.sbBody14.copyWith(
+                    color: color.textColors.textDarkPastelGreen,
+                  ),
+                ),
+              ),
+              SizedBox(
+                width: 200.w,
+                child: Text(
+                  description,
+                  style: textStyle.body.sbBody9,
+                ),
+              ),
+            ],
+          ),
+          Column(
+            crossAxisAlignment: CrossAxisAlignment.end,
+            spacing: 7.h,
+            children: [
+
+               GestureDetector(
+            onTap: toCreateActivity,
+            child: CommonContainer(
+              borderRadius: 8.r,
+              width: 37.w,
+              height: 37.h,
+              borderColor: color.colorTransparent.transparent,
+              bgColor: color.button.bgPrimary,
+              child: Padding(
+                padding: const EdgeInsets.all(10.0),
+                child: asset.plus.svg(),
+              ),
+            ),
+          ),
+              GestureDetector(
+                onTap: toEditRemoveEvent,
+                child: Text(
+                  editRemove,
+                  style: textStyle.body.rBody12.copyWith(
+                    color: color.textColors.textWhite.withValues(
+                      alpha: 0.5,
+                    ),
+                    decoration: TextDecoration.underline,
+                    decorationColor: color.textColors.textWhite.withValues(
+                      alpha: 0.5,
+                    ),
+                  ),
+                ),
+              ),
+            ],
+          ),
+        ],
+      ),
+    );
+  }
+}

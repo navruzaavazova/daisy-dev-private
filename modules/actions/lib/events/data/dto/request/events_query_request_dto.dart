@@ -13,7 +13,7 @@ class EventsQueryRequestDto {
     this.endDateTo,
     this.isSyncedWithGoogleCalendar,
     this.isVoiceAdded,
-    this.ordering = "-start_time",
+    this.ordering,
     this.page,
     this.pageSize,
     this.q,

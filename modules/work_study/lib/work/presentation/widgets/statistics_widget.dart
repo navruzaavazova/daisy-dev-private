@@ -18,7 +18,7 @@ class StatisticsWidget extends StatelessWidget {
     ];
     final globalMax =
         bars.map((b) => b.total).reduce((a, b) => a > b ? a : b);
-    final locale = context.appLocale;
+    final locale = context.workLocale;
     final textStyle = context.themes.textStyles;
     final color = context.themes.colors;
     return Padding(

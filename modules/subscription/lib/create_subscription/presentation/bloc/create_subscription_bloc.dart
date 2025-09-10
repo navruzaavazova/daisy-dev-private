@@ -106,7 +106,7 @@ class CreateSubscriptionBloc
       SetPlatformPmEvent event, Emitter<CreateSubscriptionState> emit) async {
     emit(
       state.copyWith(
-        cardPayStatus: Statuses.loading,
+        platformPayStatus: Statuses.loading,
       ),
     );
     final result = await _platformPayResultUseCase(
@@ -119,21 +119,21 @@ class CreateSubscriptionBloc
         state.copyWith(
           error: f,
           errorDetail: f.message,
-          cardPayStatus: Statuses.error,
+          platformPayStatus: Statuses.error,
         ),
       ),
       onSuccess: (s) {
         if (s == null) {
           emit(
             state.copyWith(
-              cardPayStatus: Statuses.error,
+              platformPayStatus: Statuses.error,
             ),
           );
           return;
         }
         emit(
           state.copyWith(
-            cardPayStatus: Statuses.success,
+            platformPayStatus: Statuses.success,
           ),
         );
         add(

@@ -1,5 +1,4 @@
-import 'package:common_base/bloc/base_bloc.dart';
-import 'package:common_base/di/core_di_module.dart';
+import 'package:common_base/common_base.dart';
 import 'package:flutter/material.dart';
 
 class BlocScope extends StatelessWidget {
