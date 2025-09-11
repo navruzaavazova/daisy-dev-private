@@ -6,15 +6,15 @@ import 'package:google_sign_in/google_sign_in.dart';
 import 'package:network/network.dart';
 
 class GoogleOauthTokens {
-  final String? idToken;
-  final String? accessToken;
-  final String? serverAuthCode;
 
   const GoogleOauthTokens({
     this.idToken,
     this.accessToken,
     this.serverAuthCode,
   });
+  final String? idToken;
+  final String? accessToken;
+  final String? serverAuthCode;
 }
 
 class GoogleAuthService {

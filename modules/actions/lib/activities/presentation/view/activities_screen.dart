@@ -92,6 +92,7 @@ class _ActivitiesScreenState extends State<ActivitiesScreen> {
             ),
           );
         } else if (state.status.isSuccess) {
+          final activities = state.activities?.results ?? [];
           return SingleChildScrollView(
             child: Padding(
               padding: EdgeInsets.only(
@@ -113,7 +114,27 @@ class _ActivitiesScreenState extends State<ActivitiesScreen> {
                       style: textStyle.body.sbBody16,
                     ),
                   ),
-                  ...(state.activities?.results ?? []).map((activity) {
+                  if (activities.isEmpty) ...[
+                    Center(
+                      child: Column(
+                        spacing: 20.h,
+                        children: [
+                          SizedBox(
+                            height: 40.h,
+                          ),
+                          asset.mainIcon.svg(
+                            height: 118.h,
+                            width: 115.w,
+                          ),
+                          Text(
+                            'No activities yet',
+                            style: textStyle.body.sbBody32,
+                          ),
+                        ],
+                      ),
+                    ),
+                  ],
+                  ...(activities).map((activity) {
                     return GestureDetector(
                       onTap: () {
                         showDialog(
@@ -143,14 +164,33 @@ class _ActivitiesScreenState extends State<ActivitiesScreen> {
                         borderColor: color.containerColors.greenBorderColor,
                         bgColor: color.containerColors.bgColor,
                         child: ActivityTile(
-                            editRemove: locale.editRemove,
-                            title: activity.title,
-                            duration: activity.duration,
-                            category: activity.subCategoryDisplay,
-                            status: activity.statusDisplay,
-                            endDate: activity.endTime,
-                            endTime: locale.endDate,
-                            toEditRemoveEvent: () {}),
+                          editRemove: locale.editRemove,
+                          title: activity.title,
+                          duration: activity.duration,
+                          category: activity.subCategoryDisplay,
+                          status: activity.statusDisplay,
+                          endDate: activity.endTime,
+                          endTime: locale.endDate,
+                          toEditRemoveEvent: () => showDialog(
+                            context: context,
+                            builder: (_) => EditActivity(
+                              toActivities: () =>
+                                  widget.router.navigateToWork(context),
+                              activityId: ActivityId(
+                                id: activity.id,
+                              ),
+                              eventId: activity.event,
+                              title: activity.title,
+                              startTime: activity.startTime,
+                              ednTime: activity.endTime,
+                              subCategory: activity.subCategory,
+                              status: activity.status,
+                              back: () => widget.router.back(
+                                context,
+                              ),
+                            ),
+                          ),
+                        ),
                       ),
                     );
                   })

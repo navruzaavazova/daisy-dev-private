@@ -22,6 +22,7 @@ class _WorkStudyScreenState extends State<WorkStudyScreen> {
           FetchActivitiesEvent(),
         );
   }
+
   @override
   Widget build(BuildContext context) {
     final color = context.themes.colors;
@@ -39,7 +40,7 @@ class _WorkStudyScreenState extends State<WorkStudyScreen> {
           borderWidth: 1.5,
           imageUrl: '',
         ),
-        leftIconPress: () => widget.router.navigateToBack(context),
+        leftIconPress: () => widget.router.navigateToHome(context),
         leftIcon: asset.backMain.svg(width: 17, height: 16),
         textStyle: textStyle.heading.sbHead20,
         appBarBg: color.bgColors.bgWarmBlack,
@@ -65,15 +66,28 @@ class _WorkStudyScreenState extends State<WorkStudyScreen> {
                 bgColor: color.containerColors.bgColor,
                 child: StatisticsWidget(),
               ),
+              Align(
+                alignment: Alignment.topRight,
+                child: Padding(
+                  padding: EdgeInsetsGeometry.symmetric(
+                    horizontal: 10.h,
+                  ),
+                  child: GestureDetector(
+                    onTap: () => widget.router.navigateToActivities(context),
+                    child: Text('All Activity',
+                        style: textStyle.body.mBody14.copyWith(
+                          decoration: TextDecoration.underline,
+                          decorationColor: color.textColors.textWhite,
+                        )),
+                  ),
+                ),
+              ),
               CommonContainer(
                 borderRadius: 15.r,
                 borderColor:
                     color.containerColors.pastelBgColor.withValues(alpha: 0.7),
                 bgColor: color.containerColors.bgColor,
                 child: ActivityWrapper(
-                  toActivities: () => widget.router.navigateToActivities(
-                    context,
-                  ),
                   todayChallenges: locale.todayChallenges,
                   completed: locale.completed,
                   planned: locale.planned,

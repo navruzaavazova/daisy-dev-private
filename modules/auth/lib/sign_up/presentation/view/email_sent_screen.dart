@@ -33,6 +33,12 @@ class _EmailSentScreenState extends State<EmailSentScreen> {
   }
 
   @override
+  void dispose() {
+    
+    super.dispose();
+  }
+
+  @override
   Widget build(BuildContext context) {
     final color = context.themes.colors;
     final assets = Assets.icons;
@@ -49,7 +55,7 @@ class _EmailSentScreenState extends State<EmailSentScreen> {
             child: Column(
               spacing: 24,
               mainAxisSize: MainAxisSize.min,
-              
+
               children: [
                 SizedBox(height: 50.h),
                 assets.happyMainIcon.svg(

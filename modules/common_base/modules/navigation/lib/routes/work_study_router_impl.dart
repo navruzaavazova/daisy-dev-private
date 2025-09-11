@@ -16,4 +16,8 @@ class WorkStudyRouterImpl implements WorkStudyRouter {
   void navigateToEvents(BuildContext context) => context.router.push(
         EventsScreenRoute(),
       );
+
+  @override
+  void navigateToHome(BuildContext context) =>
+      context.router.replace(HomeScreenRoute());
 }

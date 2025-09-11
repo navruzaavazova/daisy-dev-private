@@ -1,8 +1,6 @@
 import 'package:actions/actions.dart';
-import 'package:bloc/bloc.dart';
 import 'package:common_base/common_base.dart';
 import 'package:freezed_annotation/freezed_annotation.dart';
-import 'package:meta/meta.dart';
 import 'package:network/network.dart';
 
 part 'get_activities_event.dart';

@@ -24,6 +24,13 @@ class SetEditActivityEvent extends EditActivityEvent {
   final ActivityId activityId;
 }
 
+class DeleteActivityEvent extends EditActivityEvent {
+  const DeleteActivityEvent({
+    required this.activityId,
+  });
+  final ActivityId activityId;
+}
+
 class EditStartDate extends EditActivityEvent {
   const EditStartDate({required this.date});
   final DateTime date;

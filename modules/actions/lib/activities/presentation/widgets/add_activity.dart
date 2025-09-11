@@ -28,6 +28,14 @@ class _AddActivityState extends State<AddActivity> {
   String? _startTime;
   String? _endTime;
 
+   @override
+  void dispose() {
+    _titleController.dispose();
+    _startTimeController.dispose();
+    _endTimeController.dispose();
+    super.dispose();
+  }
+
   @override
   Widget build(BuildContext context) {
     final color = context.themes.colors;
@@ -49,6 +57,7 @@ class _AddActivityState extends State<AddActivity> {
                 ),
                 child: BlocConsumer<CreateActivityBloc, CreateActivityState>(
                   listener: (context, state) {
+
                     if (state.status.isSuccess) {
                       widget.back();
                       ScaffoldMessenger.of(context).showSnackBar(
@@ -67,6 +76,7 @@ class _AddActivityState extends State<AddActivity> {
                     }
                   },
                   builder: (context, state) {
+                     final bloc = context.read<CreateActivityBloc>();
                     return Column(
                       mainAxisSize: MainAxisSize.min,
                       crossAxisAlignment: CrossAxisAlignment.start,
@@ -93,9 +103,8 @@ class _AddActivityState extends State<AddActivity> {
                           hintText: "Enter start time",
                           readOnly: true,
                           onTap: () async {
-                            final fullDate = await showDateTime(context);
-                            context
-                                .read<CreateActivityBloc>()
+                            final fullDate = await showDateTime(context, DateTime.now());
+                            bloc
                                 .add(StartDate(date: fullDate));
                             _startTime =
                                 "${Formatter.shortDateFormat.format(fullDate)}  ${Formatter.hoursDateFormat.format(
@@ -112,9 +121,8 @@ class _AddActivityState extends State<AddActivity> {
                           hintText: "Enter end time",
                           readOnly: true,
                           onTap: () async {
-                            final fullDate = await showDateTime(context);
-                            context
-                                .read<CreateActivityBloc>()
+                            final fullDate = await showDateTime(context,  DateTime.now());
+                            bloc
                                 .add(EndDate(date: fullDate));
 
                             _endTime =
@@ -195,7 +203,7 @@ class _AddActivityState extends State<AddActivity> {
                                   ScaffoldMessenger.of(context)
                                       .showSnackBar(SnackBar(
                                     content: Text(
-                                        'Title ${locale.canNotBeEmpty}', // добавь в locale
+                                        'Title ${locale.canNotBeEmpty}',
                                         style: textStyle.body.mBody14),
                                     behavior: SnackBarBehavior.fixed,
                                     backgroundColor: color.button.bgPrimary,
@@ -208,7 +216,7 @@ class _AddActivityState extends State<AddActivity> {
                                   ScaffoldMessenger.of(context).showSnackBar(
                                     SnackBar(
                                       content: Text(
-                                          'Date ${locale.canNotBeEmpty}', // добавь в locale
+                                          'Date ${locale.canNotBeEmpty}',
                                           style: textStyle.body.mBody14),
                                       behavior: SnackBarBehavior.fixed,
                                       backgroundColor: color.button.bgPrimary,
@@ -218,7 +226,7 @@ class _AddActivityState extends State<AddActivity> {
                                   return;
                                 }
 
-                                context.read<CreateActivityBloc>().add(
+                                bloc.add(
                                       SetCreateActivityEvent(
                                         event: widget.eventId,
                                         title: _titleController.text,

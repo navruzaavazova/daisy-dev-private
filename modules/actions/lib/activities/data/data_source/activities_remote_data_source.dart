@@ -55,11 +55,11 @@ class ActivitiesRemoteDataSource {
     );
   }
 
-  Future<ActivityResponseDto> deleteActivity({
+  Future<void> deleteActivity({
     required ActivityId activityId,
   }) async {
     return _apiService.delete(
-      '${Endpoints.activities}/${activityId.id}/',
+      '${Endpoints.activities}${activityId.id}/',
     );
   }
 

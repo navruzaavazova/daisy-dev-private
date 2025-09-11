@@ -26,6 +26,14 @@ class _AddEventScreenState extends State<AddEventScreen> {
   String? _endTime;
 
   @override
+  void dispose() {
+    _titleController.dispose();
+    _startTimeController.dispose();
+    _endTimeController.dispose();
+    super.dispose();
+  }
+
+  @override
   Widget build(BuildContext context) {
     final color = context.themes.colors;
     final textStyle = context.themes.textStyles;
@@ -124,7 +132,8 @@ class _AddEventScreenState extends State<AddEventScreen> {
                   hintText: "Enter start time",
                   readOnly: true,
                   onTap: () async {
-                    final fullDate = await showDateTime(context);
+                    final fullDate =
+                        await showDateTime(context, DateTime.now());
                     context.read<CreateEventBloc>().add(
                           SelectStartDate(
                             date: fullDate,
@@ -145,21 +154,20 @@ class _AddEventScreenState extends State<AddEventScreen> {
                   hintText: "Enter end time",
                   readOnly: true,
                   onTap: () async {
-                    final fullDate = await showDateTime(context);
+                    final fullDate =
+                        await showDateTime(context, DateTime.now());
 
-                        context.read<CreateEventBloc>().add(
-                              SelectEndDate(
-                                date: fullDate,
-                              ),
-                            );
+                    context.read<CreateEventBloc>().add(
+                          SelectEndDate(
+                            date: fullDate,
+                          ),
+                        );
 
-                        _endTime =
-                            "${Formatter.shortDateFormat.format(fullDate)}  ${Formatter.hoursDateFormat.format(
-                          fullDate,
-                        )}";
-                        _endTimeController.text = fullDate.toIso8601String();
-                    
-
+                    _endTime =
+                        "${Formatter.shortDateFormat.format(fullDate)}  ${Formatter.hoursDateFormat.format(
+                      fullDate,
+                    )}";
+                    _endTimeController.text = fullDate.toIso8601String();
                   },
                 ),
                 const SizedBox(height: 12),
@@ -316,6 +324,44 @@ class _AddEventScreenState extends State<AddEventScreen> {
                     CustomButton(
                       isLoading: state.status.isLoading,
                       onPressed: () {
+                        final title = _titleController.text.trim();
+                        final description = _descriptionController.text.trim();
+                        final start = _startTimeController.text.trim();
+                        final end = _endTimeController.text.trim();
+
+                        if (title.isEmpty) {
+                          ScaffoldMessenger.of(context).showSnackBar(SnackBar(
+                            content: Text('Title${locale.canNotBeEmpty}',
+                                style: textStyle.body.mBody14),
+                            behavior: SnackBarBehavior.fixed,
+                            backgroundColor: color.button.bgPrimary,
+                            duration: Duration(seconds: 3),
+                          ));
+                          return;
+                        }
+                         if (description.isEmpty) {
+                          ScaffoldMessenger.of(context).showSnackBar(SnackBar(
+                            content: Text('Description ${locale.canNotBeEmpty}',
+                                style: textStyle.body.mBody14),
+                            behavior: SnackBarBehavior.fixed,
+                            backgroundColor: color.button.bgPrimary,
+                            duration: Duration(seconds: 3),
+                          ));
+                          return;
+                        }
+
+                        if (start.isEmpty || end.isEmpty) {
+                          ScaffoldMessenger.of(context).showSnackBar(
+                            SnackBar(
+                              content: Text('Date ${locale.canNotBeEmpty}',
+                                  style: textStyle.body.mBody14),
+                              behavior: SnackBarBehavior.fixed,
+                              backgroundColor: color.button.bgPrimary,
+                              duration: Duration(seconds: 3),
+                            ),
+                          );
+                          return;
+                        }
                         context.read<CreateEventBloc>().add(
                               SetCreateEventEvent(
                                 customId:

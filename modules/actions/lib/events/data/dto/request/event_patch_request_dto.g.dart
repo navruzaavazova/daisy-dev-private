@@ -19,7 +19,7 @@ EventPatchRequestDto _$EventPatchRequestDtoFromJson(
       endTime: json['end_time'] == null
           ? null
           : DateTime.parse(json['end_time'] as String),
-      subCategory: json['sub_category'] as String?,
+      subCategory: (json['sub_category'] as num?)?.toInt(),
       status: json['status'] as String?,
       isSyncedWithGoogleCalendar:
           json['is_synced_with_google_calendar'] as bool?,

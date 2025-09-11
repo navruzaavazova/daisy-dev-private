@@ -11,7 +11,7 @@ abstract interface class ActivitiesRepository {
     required PatchActivityUseCaseParams params,
     required ActivityId id,
   });
-  Future<ActivityResponseModel> delete({
+  Future<void> delete({
     required ActivityId id,
   });
   Future<ActivityResponseModel> info({

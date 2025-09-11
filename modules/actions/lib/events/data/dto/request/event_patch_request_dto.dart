@@ -25,7 +25,7 @@ class EventPatchRequestDto {
     final String? description;
     final DateTime? startTime;
     final DateTime? endTime;
-    final String? subCategory;
+    final int? subCategory;
     final String? status;
     final String? source = "manual";
     final bool? isVoiceAdded = false;

@@ -19,4 +19,9 @@ class EventsRouterImpl implements EventsRouter {
 
   @override
   void navigateToBack(BuildContext context) => context.router.pop();
+
+  @override
+  void navigateToWork(BuildContext context) => context.router.replace(
+        WorkStudyScreenRoute(),
+      );
 }

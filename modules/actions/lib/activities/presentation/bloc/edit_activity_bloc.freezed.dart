@@ -14,8 +14,9 @@ T _$identity<T>(T value) => value;
 
 /// @nodoc
 mixin _$EditActivityState {
-  Statuses get status;
+  Statuses get editStatus;
   ActivityResponseModel? get activities;
+  Statuses get deleteStatus;
   DateTime? get startDate;
   DateTime? get endDate;
   List<String>? get eventError;
@@ -34,9 +35,12 @@ mixin _$EditActivityState {
     return identical(this, other) ||
         (other.runtimeType == runtimeType &&
             other is EditActivityState &&
-            (identical(other.status, status) || other.status == status) &&
+            (identical(other.editStatus, editStatus) ||
+                other.editStatus == editStatus) &&
             (identical(other.activities, activities) ||
                 other.activities == activities) &&
+            (identical(other.deleteStatus, deleteStatus) ||
+                other.deleteStatus == deleteStatus) &&
             (identical(other.startDate, startDate) ||
                 other.startDate == startDate) &&
             (identical(other.endDate, endDate) || other.endDate == endDate) &&
@@ -46,12 +50,19 @@ mixin _$EditActivityState {
   }
 
   @override
-  int get hashCode => Object.hash(runtimeType, status, activities, startDate,
-      endDate, const DeepCollectionEquality().hash(eventError), error);
+  int get hashCode => Object.hash(
+      runtimeType,
+      editStatus,
+      activities,
+      deleteStatus,
+      startDate,
+      endDate,
+      const DeepCollectionEquality().hash(eventError),
+      error);
 
   @override
   String toString() {
-    return 'EditActivityState(status: $status, activities: $activities, startDate: $startDate, endDate: $endDate, eventError: $eventError, error: $error)';
+    return 'EditActivityState(editStatus: $editStatus, activities: $activities, deleteStatus: $deleteStatus, startDate: $startDate, endDate: $endDate, eventError: $eventError, error: $error)';
   }
 }
 
@@ -62,8 +73,9 @@ abstract mixin class $EditActivityStateCopyWith<$Res> {
       _$EditActivityStateCopyWithImpl;
   @useResult
   $Res call(
-      {Statuses status,
+      {Statuses editStatus,
       ActivityResponseModel? activities,
+      Statuses deleteStatus,
       DateTime? startDate,
       DateTime? endDate,
       List<String>? eventError,
@@ -83,22 +95,27 @@ class _$EditActivityStateCopyWithImpl<$Res>
   @pragma('vm:prefer-inline')
   @override
   $Res call({
-    Object? status = null,
+    Object? editStatus = null,
     Object? activities = freezed,
+    Object? deleteStatus = null,
     Object? startDate = freezed,
     Object? endDate = freezed,
     Object? eventError = freezed,
     Object? error = freezed,
   }) {
     return _then(_self.copyWith(
-      status: null == status
-          ? _self.status
-          : status // ignore: cast_nullable_to_non_nullable
+      editStatus: null == editStatus
+          ? _self.editStatus
+          : editStatus // ignore: cast_nullable_to_non_nullable
               as Statuses,
       activities: freezed == activities
           ? _self.activities
           : activities // ignore: cast_nullable_to_non_nullable
               as ActivityResponseModel?,
+      deleteStatus: null == deleteStatus
+          ? _self.deleteStatus
+          : deleteStatus // ignore: cast_nullable_to_non_nullable
+              as Statuses,
       startDate: freezed == startDate
           ? _self.startDate
           : startDate // ignore: cast_nullable_to_non_nullable
@@ -213,8 +230,9 @@ extension EditActivityStatePatterns on EditActivityState {
   @optionalTypeArgs
   TResult maybeWhen<TResult extends Object?>(
     TResult Function(
-            Statuses status,
+            Statuses editStatus,
             ActivityResponseModel? activities,
+            Statuses deleteStatus,
             DateTime? startDate,
             DateTime? endDate,
             List<String>? eventError,
@@ -225,8 +243,8 @@ extension EditActivityStatePatterns on EditActivityState {
     final _that = this;
     switch (_that) {
       case _EditActivityState() when $default != null:
-        return $default(_that.status, _that.activities, _that.startDate,
-            _that.endDate, _that.eventError, _that.error);
+        return $default(_that.editStatus, _that.activities, _that.deleteStatus,
+            _that.startDate, _that.endDate, _that.eventError, _that.error);
       case _:
         return orElse();
     }
@@ -248,8 +266,9 @@ extension EditActivityStatePatterns on EditActivityState {
   @optionalTypeArgs
   TResult when<TResult extends Object?>(
     TResult Function(
-            Statuses status,
+            Statuses editStatus,
             ActivityResponseModel? activities,
+            Statuses deleteStatus,
             DateTime? startDate,
             DateTime? endDate,
             List<String>? eventError,
@@ -259,8 +278,8 @@ extension EditActivityStatePatterns on EditActivityState {
     final _that = this;
     switch (_that) {
       case _EditActivityState():
-        return $default(_that.status, _that.activities, _that.startDate,
-            _that.endDate, _that.eventError, _that.error);
+        return $default(_that.editStatus, _that.activities, _that.deleteStatus,
+            _that.startDate, _that.endDate, _that.eventError, _that.error);
       case _:
         throw StateError('Unexpected subclass');
     }
@@ -281,8 +300,9 @@ extension EditActivityStatePatterns on EditActivityState {
   @optionalTypeArgs
   TResult? whenOrNull<TResult extends Object?>(
     TResult? Function(
-            Statuses status,
+            Statuses editStatus,
             ActivityResponseModel? activities,
+            Statuses deleteStatus,
             DateTime? startDate,
             DateTime? endDate,
             List<String>? eventError,
@@ -292,8 +312,8 @@ extension EditActivityStatePatterns on EditActivityState {
     final _that = this;
     switch (_that) {
       case _EditActivityState() when $default != null:
-        return $default(_that.status, _that.activities, _that.startDate,
-            _that.endDate, _that.eventError, _that.error);
+        return $default(_that.editStatus, _that.activities, _that.deleteStatus,
+            _that.startDate, _that.endDate, _that.eventError, _that.error);
       case _:
         return null;
     }
@@ -304,8 +324,9 @@ extension EditActivityStatePatterns on EditActivityState {
 
 class _EditActivityState extends EditActivityState {
   const _EditActivityState(
-      {this.status = Statuses.initial,
+      {this.editStatus = Statuses.initial,
       this.activities,
+      this.deleteStatus = Statuses.initial,
       this.startDate,
       this.endDate,
       final List<String>? eventError,
@@ -315,9 +336,12 @@ class _EditActivityState extends EditActivityState {
 
   @override
   @JsonKey()
-  final Statuses status;
+  final Statuses editStatus;
   @override
   final ActivityResponseModel? activities;
+  @override
+  @JsonKey()
+  final Statuses deleteStatus;
   @override
   final DateTime? startDate;
   @override
@@ -348,9 +372,12 @@ class _EditActivityState extends EditActivityState {
     return identical(this, other) ||
         (other.runtimeType == runtimeType &&
             other is _EditActivityState &&
-            (identical(other.status, status) || other.status == status) &&
+            (identical(other.editStatus, editStatus) ||
+                other.editStatus == editStatus) &&
             (identical(other.activities, activities) ||
                 other.activities == activities) &&
+            (identical(other.deleteStatus, deleteStatus) ||
+                other.deleteStatus == deleteStatus) &&
             (identical(other.startDate, startDate) ||
                 other.startDate == startDate) &&
             (identical(other.endDate, endDate) || other.endDate == endDate) &&
@@ -360,12 +387,19 @@ class _EditActivityState extends EditActivityState {
   }
 
   @override
-  int get hashCode => Object.hash(runtimeType, status, activities, startDate,
-      endDate, const DeepCollectionEquality().hash(_eventError), error);
+  int get hashCode => Object.hash(
+      runtimeType,
+      editStatus,
+      activities,
+      deleteStatus,
+      startDate,
+      endDate,
+      const DeepCollectionEquality().hash(_eventError),
+      error);
 
   @override
   String toString() {
-    return 'EditActivityState(status: $status, activities: $activities, startDate: $startDate, endDate: $endDate, eventError: $eventError, error: $error)';
+    return 'EditActivityState(editStatus: $editStatus, activities: $activities, deleteStatus: $deleteStatus, startDate: $startDate, endDate: $endDate, eventError: $eventError, error: $error)';
   }
 }
 
@@ -378,8 +412,9 @@ abstract mixin class _$EditActivityStateCopyWith<$Res>
   @override
   @useResult
   $Res call(
-      {Statuses status,
+      {Statuses editStatus,
       ActivityResponseModel? activities,
+      Statuses deleteStatus,
       DateTime? startDate,
       DateTime? endDate,
       List<String>? eventError,
@@ -399,22 +434,27 @@ class __$EditActivityStateCopyWithImpl<$Res>
   @override
   @pragma('vm:prefer-inline')
   $Res call({
-    Object? status = null,
+    Object? editStatus = null,
     Object? activities = freezed,
+    Object? deleteStatus = null,
     Object? startDate = freezed,
     Object? endDate = freezed,
     Object? eventError = freezed,
     Object? error = freezed,
   }) {
     return _then(_EditActivityState(
-      status: null == status
-          ? _self.status
-          : status // ignore: cast_nullable_to_non_nullable
+      editStatus: null == editStatus
+          ? _self.editStatus
+          : editStatus // ignore: cast_nullable_to_non_nullable
               as Statuses,
       activities: freezed == activities
           ? _self.activities
           : activities // ignore: cast_nullable_to_non_nullable
               as ActivityResponseModel?,
+      deleteStatus: null == deleteStatus
+          ? _self.deleteStatus
+          : deleteStatus // ignore: cast_nullable_to_non_nullable
+              as Statuses,
       startDate: freezed == startDate
           ? _self.startDate
           : startDate // ignore: cast_nullable_to_non_nullable

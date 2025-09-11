@@ -7,14 +7,12 @@ class ActivityWrapper extends StatelessWidget {
     required this.todayChallenges,
     required this.completed,
     required this.planned,
-    required this.toActivities,
     this.module = const ActivitiesDiModule(),
     super.key,
   });
   final String todayChallenges;
   final String completed;
   final String planned;
-  final VoidCallback toActivities;
   final ActivitiesDiModule module;
 
   @override
@@ -30,12 +28,10 @@ class ActivityWrapper extends StatelessWidget {
               todayChallenges: todayChallenges,
               completed: completed,
               planned: planned,
-              toActivities: toActivities,
             ),
           );
         },
       ),
     );
-    ;
   }
 }

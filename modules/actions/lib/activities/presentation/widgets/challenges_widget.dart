@@ -9,12 +9,10 @@ class ChallengesWidget extends StatefulWidget {
     required this.todayChallenges,
     required this.completed,
     required this.planned,
-    required this.toActivities,
   });
   final String todayChallenges;
   final String completed;
   final String planned;
-  final VoidCallback toActivities;
 
   @override
   State<ChallengesWidget> createState() => _ChallengesWidgetState();
@@ -60,47 +58,44 @@ class _ChallengesWidgetState extends State<ChallengesWidget> {
           return Column(
             mainAxisAlignment: MainAxisAlignment.start,
             children: [
-              GestureDetector(
-                onTap: widget.toActivities,
-                child: GreenTopRectangle(
-                  color: color.containerColors.pastelBgColor,
-                  child: Padding(
-                    padding: EdgeInsets.only(
-                      left: 15.w,
-                      top: 7.h,
-                      right: 18.w,
-                      bottom: 10.h,
-                    ),
-                    child: Column(
-                      spacing: 4.h,
-                      children: [
-                        Row(
-                          mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                          children: [
-                            TitleCompletedPlanned(
-                              title: widget.todayChallenges,
-                              completed: widget.completed,
-                              planned: widget.planned,
-                              subtitleColor: color.textColors.textWarmBlack,
-                            ),
-                            Text(
-                              "$completed/${activitiesToday.length}",
-                              style: textStyle.body.sbBody32,
-                            ),
-                          ],
-                        ),
-                        EfficiencyLevel(
-                          value: completed,
-                          width: 322.w,
-                          height: 11.h,
-                          borderWidth: 2.h,
-                          fillColor: color.progressColors.darkIndicatorColor,
-                          bgColor: color.bgColors.transparent,
-                          borderColor: color.progressColors.darkIndicatorColor,
-                          maxValue: activitiesToday.length,
-                        ),
-                      ],
-                    ),
+              GreenTopRectangle(
+                color: color.containerColors.pastelBgColor,
+                child: Padding(
+                  padding: EdgeInsets.only(
+                    left: 15.w,
+                    top: 7.h,
+                    right: 18.w,
+                    bottom: 10.h,
+                  ),
+                  child: Column(
+                    spacing: 4.h,
+                    children: [
+                      Row(
+                        mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                        children: [
+                          TitleCompletedPlanned(
+                            title: widget.todayChallenges,
+                            completed: widget.completed,
+                            planned: widget.planned,
+                            subtitleColor: color.textColors.textWarmBlack,
+                          ),
+                          Text(
+                            "$completed/${activitiesToday.length}",
+                            style: textStyle.body.sbBody32,
+                          ),
+                        ],
+                      ),
+                      EfficiencyLevel(
+                        value: completed,
+                        width: 322.w,
+                        height: 11.h,
+                        borderWidth: 2.h,
+                        fillColor: color.progressColors.darkIndicatorColor,
+                        bgColor: color.bgColors.transparent,
+                        borderColor: color.progressColors.darkIndicatorColor,
+                        maxValue: activitiesToday.length,
+                      ),
+                    ],
                   ),
                 ),
               ),

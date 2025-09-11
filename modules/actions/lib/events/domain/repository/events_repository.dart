@@ -4,7 +4,7 @@ abstract interface class EventsRepository {
   Future<EventResponseModel> createEvent(EventUseCaseParams params);
   Future<EventResponseModel> getEventInfo({required EventId id});
   Future<EventResponseModel> putEvent({
-    required EventUseCaseParams params,
+    required PatchEventUseCasParams params,
     required EventId id,
   });
   Future<EventResponseModel> patchEvent({

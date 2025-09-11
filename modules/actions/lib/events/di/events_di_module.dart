@@ -43,6 +43,11 @@ class EventsDiModule extends BaseDiModule {
         repository: getIt<EventsRepository>(),
       ),
     );
+     getIt.registerFactory<PutEventUseCase>(
+      () => PutEventUseCase(
+        repository: getIt<EventsRepository>(),
+      ),
+    );
 
     getIt.registerFactory<GetEventsListBloc>(
       () => GetEventsListBloc(
@@ -52,6 +57,12 @@ class EventsDiModule extends BaseDiModule {
     getIt.registerFactory<CreateEventBloc>(
       () => CreateEventBloc(
         createEventUseCase: getIt<CreateEventUseCase>(),
+      ),
+    );
+    getIt.registerFactory<EditRemoveEventBloc>(
+      () => EditRemoveEventBloc(
+        putEventUseCase: getIt<PutEventUseCase>(),
+        deleteEventUseCase: getIt<DeleteEventUseCase>(),
       ),
     );
   }

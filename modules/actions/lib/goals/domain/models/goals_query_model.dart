@@ -1,15 +1,5 @@
 class GoalsQueryModel {
-  final String? category;
-  final String? endDateFrom;
-  final String? endDateTo;
-  final bool? isVoiceAdded;
-  final String? ordering;
-  final String? q;
-  final String? startDateFrom;
-  final String? startDateTo;
-  final String? status;
-
-  GoalsQueryModel({
+  const GoalsQueryModel({
     this.category,
     this.endDateFrom,
     this.endDateTo,
@@ -20,6 +10,15 @@ class GoalsQueryModel {
     this.startDateTo,
     this.status,
   });
+  final String? category;
+  final String? endDateFrom;
+  final String? endDateTo;
+  final bool? isVoiceAdded;
+  final String? ordering;
+  final String? q;
+  final String? startDateFrom;
+  final String? startDateTo;
+  final String? status;
 
   Map<String, dynamic> toMap() {
     return {

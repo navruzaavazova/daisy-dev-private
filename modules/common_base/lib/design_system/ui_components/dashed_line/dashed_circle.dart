@@ -1,12 +1,6 @@
 import 'package:flutter/material.dart';
 
 class DashedCircle extends StatelessWidget {
-  final double size;
-  final Color color;
-  final double dashLength;
-  final double gapLength;
-  final double strokeWidth;
-  final Widget child;
 
   const DashedCircle({
     super.key,
@@ -18,6 +12,12 @@ class DashedCircle extends StatelessWidget {
     this.strokeWidth = 1,
 
   });
+  final double size;
+  final Color color;
+  final double dashLength;
+  final double gapLength;
+  final double strokeWidth;
+  final Widget child;
 
   @override
   Widget build(BuildContext context) {

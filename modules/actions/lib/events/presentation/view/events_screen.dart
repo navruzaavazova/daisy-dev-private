@@ -170,11 +170,22 @@ class _EventsScreenState extends State<EventsScreen> {
                             ),
                             category: event.subCategoryDisplay,
                             status: event.statusDisplay,
-                            toEditRemoveEvent: () =>
-                                widget.router.navigateToAddEvent(
+                            toEditRemoveEvent: () => showDialog(
                               context: context,
-                              isEdit: true,
-                              eventId: event.id,
+                              builder: (_) => EditEvent(
+                                eventId: EventId(id: event.id),
+                                title: event.title,
+                                description: event.description,
+                                startTime: event.startTime,
+                                ednTime: event.endTime,
+                                subCategory: event.subCategory,
+                                status: event.status,
+                                back: () =>
+                                    widget.router.navigateToBack(context),
+                                toWork: () => widget.router.navigateToWork(
+                                  context,
+                                ),
+                              ),
                             ),
                           ),
                         ),

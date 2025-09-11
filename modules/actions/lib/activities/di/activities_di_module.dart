@@ -28,7 +28,7 @@ class ActivitiesDiModule extends BaseDiModule {
         repository: getIt<ActivitiesRepository>(),
       ),
     );
-     getIt.registerFactory<GetActivitiesUseCase>(
+    getIt.registerFactory<GetActivitiesUseCase>(
       () => GetActivitiesUseCase(
         repository: getIt<ActivitiesRepository>(),
       ),
@@ -38,8 +38,13 @@ class ActivitiesDiModule extends BaseDiModule {
         repository: getIt<ActivitiesRepository>(),
       ),
     );
-     getIt.registerFactory<EditActivityUseCase>(
+    getIt.registerFactory<EditActivityUseCase>(
       () => EditActivityUseCase(
+        repository: getIt<ActivitiesRepository>(),
+      ),
+    );
+    getIt.registerFactory<PutActivityUseCase>(
+      () => PutActivityUseCase(
         repository: getIt<ActivitiesRepository>(),
       ),
     );
@@ -53,6 +58,12 @@ class ActivitiesDiModule extends BaseDiModule {
     getIt.registerFactory<CreateActivityBloc>(
       () => CreateActivityBloc(
         createActivityUseCase: getIt<CreateActivityUseCase>(),
+      ),
+    );
+    getIt.registerFactory<EditActivityBloc>(
+      () => EditActivityBloc(
+        putActivityUseCase: getIt<PutActivityUseCase>(),
+        deleteActivityUseCase: getIt<DeleteActivityUseCase>(),
       ),
     );
   }

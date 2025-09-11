@@ -32,13 +32,7 @@ class DaisyFlower extends StatelessWidget {
 
   double get _center => R(petalSizeMax, gap) + petalSizeMax / 2;
 
-  static const List<double> _petalAngles = [
-    271, // верх
-    345, // верх-право
-    54, // низ-право
-    126, // низ-лево
-    198, // верх-лево
-  ];
+
     static const List<double> iconAngles = [
     272.6, // top
     347, // top-right

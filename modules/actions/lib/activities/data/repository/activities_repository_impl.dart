@@ -23,16 +23,15 @@ class ActivitiesRepositoryImpl implements ActivitiesRepository {
   }
 
   @override
-  Future<ActivityResponseModel> delete({required ActivityId id}) async {
-    final result = await _remoteDataSource.getActivityInfo(
+  Future<void> delete({required ActivityId id}) async {
+     await _remoteDataSource.deleteActivity(
       activityId: id,
     );
-    return result.toEntity();
   }
 
   @override
   Future<ActivityResponseModel> info({required ActivityId id}) async {
-    final result = await _remoteDataSource.deleteActivity(
+    final result = await _remoteDataSource.getActivityInfo(
       activityId: id,
     );
     return result.toEntity();

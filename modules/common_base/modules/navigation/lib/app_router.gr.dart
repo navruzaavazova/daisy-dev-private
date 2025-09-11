@@ -10,13 +10,13 @@
 
 // ignore_for_file: no_leading_underscores_for_library_prefixes
 import 'package:account/account.dart' as _i2;
-import 'package:actions/actions.dart' as _i5;
+import 'package:actions/actions.dart' as _i4;
 import 'package:auth/auth.dart' as _i10;
 import 'package:auto_route/auto_route.dart' as _i29;
 import 'package:flutter/material.dart' as _i30;
 import 'package:navigation/wrappers/account_options_screen_wrapper.dart' as _i1;
 import 'package:navigation/wrappers/activities_screen_wrapper.dart' as _i3;
-import 'package:navigation/wrappers/add_event_screen_wrapper.dart' as _i4;
+import 'package:navigation/wrappers/add_event_screen_wrapper.dart' as _i5;
 import 'package:navigation/wrappers/auth_wrappers/email_sent_screen_wrapper.dart'
     as _i6;
 import 'package:navigation/wrappers/auth_wrappers/forgot_password_screen_wrapper.dart'
@@ -108,26 +108,63 @@ class AccountOptionsScreenRouteArgs {
 
 /// generated route for
 /// [_i3.ActivitiesScreenWrapper]
-class ActivitiesScreenRoute extends _i29.PageRouteInfo<void> {
-  const ActivitiesScreenRoute({List<_i29.PageRouteInfo>? children})
-      : super(ActivitiesScreenRoute.name, initialChildren: children);
+class ActivitiesScreenRoute
+    extends _i29.PageRouteInfo<ActivitiesScreenRouteArgs> {
+  ActivitiesScreenRoute({
+    _i30.Key? key,
+    _i4.ActivitiesDiModule module = const _i4.ActivitiesDiModule(),
+    List<_i29.PageRouteInfo>? children,
+  }) : super(
+          ActivitiesScreenRoute.name,
+          args: ActivitiesScreenRouteArgs(key: key, module: module),
+          initialChildren: children,
+        );
 
   static const String name = 'ActivitiesScreenRoute';
 
   static _i29.PageInfo page = _i29.PageInfo(
     name,
     builder: (data) {
-      return const _i3.ActivitiesScreenWrapper();
+      final args = data.argsAs<ActivitiesScreenRouteArgs>(
+        orElse: () => const ActivitiesScreenRouteArgs(),
+      );
+      return _i3.ActivitiesScreenWrapper(key: args.key, module: args.module);
     },
   );
 }
 
+class ActivitiesScreenRouteArgs {
+  const ActivitiesScreenRouteArgs({
+    this.key,
+    this.module = const _i4.ActivitiesDiModule(),
+  });
+
+  final _i30.Key? key;
+
+  final _i4.ActivitiesDiModule module;
+
+  @override
+  String toString() {
+    return 'ActivitiesScreenRouteArgs{key: $key, module: $module}';
+  }
+
+  @override
+  bool operator ==(Object other) {
+    if (identical(this, other)) return true;
+    if (other is! ActivitiesScreenRouteArgs) return false;
+    return key == other.key && module == other.module;
+  }
+
+  @override
+  int get hashCode => key.hashCode ^ module.hashCode;
+}
+
 /// generated route for
-/// [_i4.AddEventScreenWrapper]
+/// [_i5.AddEventScreenWrapper]
 class AddEventScreenRoute extends _i29.PageRouteInfo<AddEventScreenRouteArgs> {
   AddEventScreenRoute({
     required bool isEdit,
-    _i5.EventsDiModule module = const _i5.EventsDiModule(),
+    _i4.EventsDiModule module = const _i4.EventsDiModule(),
     int? eventId,
     _i30.Key? key,
     List<_i29.PageRouteInfo>? children,
@@ -148,7 +185,7 @@ class AddEventScreenRoute extends _i29.PageRouteInfo<AddEventScreenRouteArgs> {
     name,
     builder: (data) {
       final args = data.argsAs<AddEventScreenRouteArgs>();
-      return _i4.AddEventScreenWrapper(
+      return _i5.AddEventScreenWrapper(
         isEdit: args.isEdit,
         module: args.module,
         eventId: args.eventId,
@@ -161,14 +198,14 @@ class AddEventScreenRoute extends _i29.PageRouteInfo<AddEventScreenRouteArgs> {
 class AddEventScreenRouteArgs {
   const AddEventScreenRouteArgs({
     required this.isEdit,
-    this.module = const _i5.EventsDiModule(),
+    this.module = const _i4.EventsDiModule(),
     this.eventId,
     this.key,
   });
 
   final bool isEdit;
 
-  final _i5.EventsDiModule module;
+  final _i4.EventsDiModule module;
 
   final int? eventId;
 
@@ -215,7 +252,7 @@ class EmailSentScreenRoute extends _i29.PageRouteInfo<void> {
 class EventsScreenRoute extends _i29.PageRouteInfo<EventsScreenRouteArgs> {
   EventsScreenRoute({
     _i30.Key? key,
-    _i5.EventsDiModule module = const _i5.EventsDiModule(),
+    _i4.EventsDiModule module = const _i4.EventsDiModule(),
     List<_i29.PageRouteInfo>? children,
   }) : super(
           EventsScreenRoute.name,
@@ -239,12 +276,12 @@ class EventsScreenRoute extends _i29.PageRouteInfo<EventsScreenRouteArgs> {
 class EventsScreenRouteArgs {
   const EventsScreenRouteArgs({
     this.key,
-    this.module = const _i5.EventsDiModule(),
+    this.module = const _i4.EventsDiModule(),
   });
 
   final _i30.Key? key;
 
-  final _i5.EventsDiModule module;
+  final _i4.EventsDiModule module;
 
   @override
   String toString() {
@@ -922,16 +959,53 @@ class VerifyOtpScreenRouteArgs {
 
 /// generated route for
 /// [_i28.WorkStudyScreenWrapper]
-class WorkStudyScreenRoute extends _i29.PageRouteInfo<void> {
-  const WorkStudyScreenRoute({List<_i29.PageRouteInfo>? children})
-      : super(WorkStudyScreenRoute.name, initialChildren: children);
+class WorkStudyScreenRoute
+    extends _i29.PageRouteInfo<WorkStudyScreenRouteArgs> {
+  WorkStudyScreenRoute({
+    _i30.Key? key,
+    _i4.ActivitiesDiModule module = const _i4.ActivitiesDiModule(),
+    List<_i29.PageRouteInfo>? children,
+  }) : super(
+          WorkStudyScreenRoute.name,
+          args: WorkStudyScreenRouteArgs(key: key, module: module),
+          initialChildren: children,
+        );
 
   static const String name = 'WorkStudyScreenRoute';
 
   static _i29.PageInfo page = _i29.PageInfo(
     name,
     builder: (data) {
-      return const _i28.WorkStudyScreenWrapper();
+      final args = data.argsAs<WorkStudyScreenRouteArgs>(
+        orElse: () => const WorkStudyScreenRouteArgs(),
+      );
+      return _i28.WorkStudyScreenWrapper(key: args.key, module: args.module);
     },
   );
+}
+
+class WorkStudyScreenRouteArgs {
+  const WorkStudyScreenRouteArgs({
+    this.key,
+    this.module = const _i4.ActivitiesDiModule(),
+  });
+
+  final _i30.Key? key;
+
+  final _i4.ActivitiesDiModule module;
+
+  @override
+  String toString() {
+    return 'WorkStudyScreenRouteArgs{key: $key, module: $module}';
+  }
+
+  @override
+  bool operator ==(Object other) {
+    if (identical(this, other)) return true;
+    if (other is! WorkStudyScreenRouteArgs) return false;
+    return key == other.key && module == other.module;
+  }
+
+  @override
+  int get hashCode => key.hashCode ^ module.hashCode;
 }

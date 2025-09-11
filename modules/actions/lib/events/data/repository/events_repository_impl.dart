@@ -82,8 +82,20 @@ class EventsRepositoryImpl implements EventsRepository {
 
   @override
   Future<EventResponseModel> putEvent(
-      {required EventUseCaseParams params, required EventId id}) {
-    // TODO: implement putEvent
-    throw UnimplementedError();
+      {required PatchEventUseCasParams params, required EventId id})async {
+final result = await _eventsRemoteDataSource.putEvent(
+      request: EventPatchRequestDto(
+        title: params.title,
+        description: params.description,
+        startTime: params.startTime,
+        endTime: params.endTime,
+        subCategory: params.subCategory,
+        status: params.status,
+        isSyncedWithGoogleCalendar: params.isSyncedWithGoogleCalendar,
+        relatedPeople: params.relatedPeople,
+      ),
+      id: id,
+    );
+    return result.onEntity();
   }
 }

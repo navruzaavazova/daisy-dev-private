@@ -7,7 +7,7 @@ class PatchEventUseCasParams {
   final String? description;
   final DateTime? startTime;
   final DateTime? endTime;
-  final String? subCategory;
+  final int? subCategory;
   final String? status;
   final bool? isSyncedWithGoogleCalendar;
   final List<int>? relatedPeople;

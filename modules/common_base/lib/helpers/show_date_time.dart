@@ -1,13 +1,13 @@
 import 'package:common_base/common_base.dart';
 import 'package:flutter/material.dart';
 
-Future<DateTime> showDateTime(BuildContext context) async {
+Future<DateTime> showDateTime(BuildContext context, DateTime? initialDate) async {
   final color = context.themes.colors;
 
   final date = await showDatePicker(
     barrierColor: color.button.bgPrimary,
     context: context,
-    initialDate: DateTime.now(),
+    initialDate: initialDate ?? DateTime.now(),
     firstDate: DateTime(2000),
     lastDate: DateTime(2100),
     builder: (context, child) {
@@ -18,7 +18,6 @@ Future<DateTime> showDateTime(BuildContext context) async {
             onPrimary: color.textColors.textWhite,
             onSurface: color.textColors.textWarmBlack,
           ),
-          dialogBackgroundColor: color.button.bgPrimary,
         ),
         child: child!,
       );
@@ -26,7 +25,7 @@ Future<DateTime> showDateTime(BuildContext context) async {
   );
 
   if (date == null) {
-    return DateTime.now(); 
+    return DateTime.now();
   }
 
   final time = await showTimePicker(

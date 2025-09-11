@@ -30,7 +30,7 @@ class EventsRemoteDataSource {
   }
 
   Future<EventResponseDto> putEvent({
-    required EventRequestDto request,
+    required EventPatchRequestDto request,
     required EventId id,
   }) async {
     return _apiService.put(
