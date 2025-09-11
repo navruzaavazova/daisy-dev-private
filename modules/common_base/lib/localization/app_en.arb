@@ -2,6 +2,9 @@
   "@@locale": "en",
   "serverErrorTitle": "Server Error",
   "serverErrorSubtitle": "Some trouble with server. Please try again later",
+  "notCompleted": "Not completed",
+  "inProgress": "In progress",
+  "completed": "Completed",
   "ok": "Ok"
 
 }

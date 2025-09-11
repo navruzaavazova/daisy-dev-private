@@ -1,6 +1,6 @@
 class EventUseCaseParams {
   const EventUseCaseParams({
-    required this.customEventId,
+    this.customEventId,
     required this.title,
     required this.description,
     required this.startTime,
@@ -11,7 +11,7 @@ class EventUseCaseParams {
     this.task,
     this.relatedPeople,
   });
-  final String customEventId;
+  final String? customEventId;
   final int? task;
   final String title;
   final String description;

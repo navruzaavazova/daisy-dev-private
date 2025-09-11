@@ -64,7 +64,9 @@ class _EventsScreenState extends State<EventsScreen> {
         builder: (context, state) {
           if (state.status.isLoading) {
             return Center(
-              child: CircularProgressIndicator(),
+              child: CircularProgressIndicator(
+                color: color.button.bgSecondary,
+              ),
             );
           } else if (state.status.isError) {
             return Center(
@@ -125,23 +127,55 @@ class _EventsScreenState extends State<EventsScreen> {
                       ),
                     ),
                     ...(state.eventsList?.results ?? []).map((event) {
-                      return CommonContainer(
-                        borderRadius: 15.r,
-                        width: double.infinity,
-                        borderColor: color.containerColors.greenBorderColor,
-                        bgColor: color.containerColors.bgColor,
-                        child: EventTile(
-                          editRemove: locale.editRemove,
-                          title: event.title,
-                          description: event.description,
-                          toCreateActivity: () {},
-                          category: event.subCategoryDisplay,
-                          status: event.statusDisplay,
-                          toEditRemoveEvent: () =>
-                              widget.router.navigateToAddEvent(
+                      return GestureDetector(
+                        onTap: () {
+                          showDialog(
                             context: context,
-                            isEdit: true,
-                            eventId: event.id,
+                            builder: (_) => Dialog(
+                              shape: RoundedRectangleBorder(
+                                  borderRadius: BorderRadius.circular(16)),
+                              backgroundColor: color.bgColors.bgWarmBlack,
+                              child: ActionInfo(
+                                title: event.title,
+                                description: event.description,
+                                startTime: event.startTime,
+                                endTime: event.endTime,
+                                category: event.categoryDisplay,
+                                subCategory: event.subCategoryDisplay,
+                                status: event.statusDisplay,
+                                duration: event.duration,
+                                back: () => widget.router.navigateToBack(
+                                  context,
+                                ),
+                              ),
+                            ),
+                          );
+                        },
+                        child: CommonContainer(
+                          borderRadius: 15.r,
+                          width: double.infinity,
+                          borderColor: color.containerColors.greenBorderColor,
+                          bgColor: color.containerColors.bgColor,
+                          child: EventTile(
+                            editRemove: locale.editRemove,
+                            title: event.title,
+                            description: event.description,
+                            toCreateActivity: () => showDialog(
+                              context: context,
+                              builder: (_) => AddActivity(
+                                eventId: event.id,
+                                back: () =>
+                                    widget.router.navigateToBack(context),
+                              ),
+                            ),
+                            category: event.subCategoryDisplay,
+                            status: event.statusDisplay,
+                            toEditRemoveEvent: () =>
+                                widget.router.navigateToAddEvent(
+                              context: context,
+                              isEdit: true,
+                              eventId: event.id,
+                            ),
                           ),
                         ),
                       );

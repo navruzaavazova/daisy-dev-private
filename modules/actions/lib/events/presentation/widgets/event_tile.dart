@@ -42,14 +42,14 @@ class EventTile extends StatelessWidget {
                 children: [
                   Text(
                     category,
-                    style: textStyle.body.sbBody9,
+                    style: textStyle.body.sbBody12,
                   ),
                   SizedBox(
                     width: 26.w,
                   ),
                   Text(
                     status.toString(),
-                    style: textStyle.body.sbBody9.copyWith(
+                    style: textStyle.body.mBody12.copyWith(
                       color: color.textColors.textWhite.withValues(
                         alpha: 0.5,
                       ),
@@ -59,12 +59,12 @@ class EventTile extends StatelessWidget {
               ),
               Padding(
                 padding: EdgeInsetsGeometry.only(
-                  top: 5.h,
-                  bottom: 9.h,
+                  top: 3.h,
+                  bottom: 5.h,
                 ),
                 child: Text(
                   title,
-                  style: textStyle.body.sbBody14.copyWith(
+                  style: textStyle.body.sbBody16.copyWith(
                     color: color.textColors.textDarkPastelGreen,
                   ),
                 ),
@@ -73,7 +73,7 @@ class EventTile extends StatelessWidget {
                 width: 200.w,
                 child: Text(
                   description,
-                  style: textStyle.body.sbBody9,
+                  style: textStyle.body.rBody12,
                 ),
               ),
             ],

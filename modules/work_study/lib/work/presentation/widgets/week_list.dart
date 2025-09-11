@@ -3,12 +3,18 @@ import 'package:flutter/material.dart';
 import 'package:work_study/work_study.dart';
 
 class WeekList extends StatelessWidget {
-  const WeekList({super.key});
+  const WeekList({
+    super.key,
+    required this.startDayIndex,
+  });
+
+  final int startDayIndex;
 
   @override
   Widget build(BuildContext context) {
     final locale = context.workLocale;
     final textStyle = context.themes.textStyles;
+
     final weekList = [
       locale.sun,
       locale.mon,
@@ -18,11 +24,17 @@ class WeekList extends StatelessWidget {
       locale.fri,
       locale.sat,
     ];
+
+    final rotatedWeek = [
+      ...weekList.sublist(startDayIndex),
+      ...weekList.sublist(0, startDayIndex),
+    ];
+
     return Row(
       mainAxisAlignment: MainAxisAlignment.spaceBetween,
-      children: List.generate(weekList.length, (i) {
+      children: List.generate(rotatedWeek.length, (i) {
         return Text(
-          weekList[i],
+          rotatedWeek[i],
           style: textStyle.body.rBody9,
           textAlign: TextAlign.center,
         );

@@ -8,6 +8,7 @@ import 'package:finance/finance.dart' as finance;
 import 'package:leisure_relaxation/leisure_relaxation.dart' as leisure;
 import 'package:subscription/subscription.dart' as subscription;
 import 'package:actions/actions.dart' as actions;
+import 'package:common_base/common_base.dart' as common;
 import 'package:flutter/material.dart';
 
 class AppLocalizations {
@@ -24,6 +25,7 @@ class AppLocalizations {
     ...leisure.L10n.localizationsDelegates,
     ...subscription.L10n.localizationsDelegates,
     ...actions.L10n.localizationsDelegates,
+    ...common.L10n.localizationsDelegates,
   ];
 
   static const List<Locale> supportedLocales = [
@@ -36,6 +38,7 @@ class AppLocalizations {
     ...finance.L10n.supportedLocales,
     ...leisure.L10n.supportedLocales,
     ...subscription.L10n.supportedLocales,
-    ...actions.L10n.supportedLocales
+    ...actions.L10n.supportedLocales,
+    ...common.L10n.supportedLocales,
   ];
 }

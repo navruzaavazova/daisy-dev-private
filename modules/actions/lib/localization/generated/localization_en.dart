@@ -50,10 +50,10 @@ class L10nEn extends L10n {
   String get status => 'Status';
 
   @override
-  String get notCompleted => 'notCompleted';
+  String get notCompleted => 'Not completed';
 
   @override
-  String get inProgress => 'inProgress';
+  String get inProgress => 'In progress';
 
   @override
   String get tasks => 'Tasks';
@@ -83,5 +83,27 @@ class L10nEn extends L10n {
   String get edit => 'Edit';
 
   @override
+  String get allActivity => 'All activity';
+
+  @override
   String get failed => 'Failed to load data. Please try again';
+
+  @override
+  String get eventAdded => 'Event added. You can see it on the Events page';
+
+  @override
+  String get activtiyAdded =>
+      'Activity added. You can see it on the Activities page';
+
+  @override
+  String get addActivity => 'Add Activity';
+
+  @override
+  String get noActivitiesYet => 'No activities yet, add one by pressing +';
+
+  @override
+  String get oops => 'Oops! Something went wrong. Try again.';
+
+  @override
+  String get canNotBeEmpty => 'is cannot be empty';
 }

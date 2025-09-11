@@ -18,7 +18,7 @@ class ActivityRequestDto {
   final String title;
   final DateTime startTime;
   final DateTime endTime;
-  final String subCategory;
+  final int subCategory;
   final String status;
   final bool isVoiceAdded = false;
 

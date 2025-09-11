@@ -4,16 +4,16 @@ part 'error_dto.g.dart';
 
 @JsonSerializable()
 class ErrorDto {
-  const ErrorDto({
-    this.error,
-    this.password,
-    this.confirmPassword,
-    this.nonFieldErrors,
-    this.email,
-    this.firstName,
-    this.detail,
-    this.newPassword
-  });
+  const ErrorDto(
+      {this.error,
+      this.password,
+      this.confirmPassword,
+      this.nonFieldErrors,
+      this.email,
+      this.firstName,
+      this.detail,
+      this.newPassword,
+      this.event});
 
   factory ErrorDto.fromJson(Map<String, dynamic> json) =>
       _$ErrorDtoFromJson(json);
@@ -24,6 +24,7 @@ class ErrorDto {
   final String? error;
 
   final String? detail;
+  final List<String>? event;
   final List<String>? password;
   @JsonKey(name: 'confirm_password')
   final List<String>? confirmPassword;

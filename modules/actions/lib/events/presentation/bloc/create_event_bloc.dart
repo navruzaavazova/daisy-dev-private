@@ -7,12 +7,30 @@ part 'create_event_event.dart';
 part 'create_event_state.dart';
 part 'create_event_bloc.freezed.dart';
 
-class CreateEventBloc extends Bloc<CreateEventEvent, CreateEventState> {
+class CreateEventBloc extends BaseBloc<CreateEventEvent, CreateEventState> {
   CreateEventBloc({
     required CreateEventUseCase createEventUseCase,
   })  : _createEventUseCase = createEventUseCase,
         super(CreateEventState()) {
     on<SetCreateEventEvent>(_createEvent);
+    on<SelectStartDate>(
+      (event, emit) {
+        emit(
+          state.copyWith(
+            startDate: event.date,
+          ),
+        );
+      },
+    );
+    on<SelectEndDate>(
+      (event, emit) {
+        emit(
+          state.copyWith(
+            endDate: event.date,
+          ),
+        );
+      },
+    );
   }
 
   final CreateEventUseCase _createEventUseCase;

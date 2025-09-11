@@ -14,7 +14,6 @@ CategoriesResponseDto _$CategoriesResponseDtoFromJson(
       slug: json['slug'] as String,
     );
 
-// ignore: unused_element
 Map<String, dynamic> _$CategoriesResponseDtoToJson(
         CategoriesResponseDto instance) =>
     <String, dynamic>{

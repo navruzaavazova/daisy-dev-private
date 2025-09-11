@@ -19,10 +19,10 @@ class AddEventScreenWrapper extends StatelessWidget {
   Widget build(BuildContext context) {
     return DiScopeWidget(
       module: module,
-      child: BlocDisposer<GetEventsListBloc>(
-        create: (context) => module.get<GetEventsListBloc>(),
+      child: BlocDisposer<CreateEventBloc>(
+        create: (context) => module.get<CreateEventBloc>(),
         builder: (_, bloc) {
-          return BlocProvider<GetEventsListBloc>(
+          return BlocProvider<CreateEventBloc>(
             create: (_) => bloc,
             child: AddEventScreen(
               isEdit: isEdit,

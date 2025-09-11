@@ -1,5 +1,4 @@
 import 'package:actions/actions.dart';
-import 'package:actions/events/data/mappers/events_list_mapper.dart';
 
 class EventsRepositoryImpl implements EventsRepository {
   const EventsRepositoryImpl({
@@ -12,6 +11,7 @@ class EventsRepositoryImpl implements EventsRepository {
   Future<EventResponseModel> createEvent(EventUseCaseParams params) async {
     final result = await _eventsRemoteDataSource.createEvent(
       EventRequestDto(
+        customEventId: params.customEventId,
         title: params.title,
         description: params.description,
         startTime: params.startTime,
@@ -19,6 +19,7 @@ class EventsRepositoryImpl implements EventsRepository {
         subCategory: params.subCategory,
         status: params.status,
         isSyncedWithGoogleCalendar: params.isSyncedWithGoogleCalendar,
+        relatedPeople: params.relatedPeople
       ),
     );
     return result.onEntity();

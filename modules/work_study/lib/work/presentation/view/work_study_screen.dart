@@ -3,13 +3,25 @@ import 'package:flutter/material.dart';
 import 'package:work_study/work_study.dart';
 import 'package:common_base/common_base.dart';
 
-class WorkStudyScreen extends StatelessWidget {
+class WorkStudyScreen extends StatefulWidget {
   const WorkStudyScreen({
     super.key,
     required this.router,
   });
   final WorkStudyRouter router;
 
+  @override
+  State<WorkStudyScreen> createState() => _WorkStudyScreenState();
+}
+
+class _WorkStudyScreenState extends State<WorkStudyScreen> {
+  @override
+  void initState() {
+    super.initState();
+    context.read<GetActivitiesBloc>().add(
+          FetchActivitiesEvent(),
+        );
+  }
   @override
   Widget build(BuildContext context) {
     final color = context.themes.colors;
@@ -27,7 +39,7 @@ class WorkStudyScreen extends StatelessWidget {
           borderWidth: 1.5,
           imageUrl: '',
         ),
-        leftIconPress: () => router.navigateToBack(context),
+        leftIconPress: () => widget.router.navigateToBack(context),
         leftIcon: asset.backMain.svg(width: 17, height: 16),
         textStyle: textStyle.heading.sbHead20,
         appBarBg: color.bgColors.bgWarmBlack,
@@ -58,8 +70,8 @@ class WorkStudyScreen extends StatelessWidget {
                 borderColor:
                     color.containerColors.pastelBgColor.withValues(alpha: 0.7),
                 bgColor: color.containerColors.bgColor,
-                child: ChallengesWidget(
-                  toActivities: () => router.navigateToActivities(
+                child: ActivityWrapper(
+                  toActivities: () => widget.router.navigateToActivities(
                     context,
                   ),
                   todayChallenges: locale.todayChallenges,
@@ -79,7 +91,7 @@ class WorkStudyScreen extends StatelessWidget {
         ),
       ),
       floatingActionButton: FloatingActionButton(
-        onPressed: () => router.navigateToEvents(context),
+        onPressed: () => widget.router.navigateToEvents(context),
         backgroundColor: color.button.bgSecondary,
         shape: CircleBorder(),
         child: asset.plus.svg(

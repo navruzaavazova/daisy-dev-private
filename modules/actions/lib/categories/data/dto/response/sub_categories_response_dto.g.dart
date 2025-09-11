@@ -13,7 +13,6 @@ SubCategoriesResponseDto _$SubCategoriesResponseDtoFromJson(
       name: json['name'] as String,
     );
 
-// ignore: unused_element
 Map<String, dynamic> _$SubCategoriesResponseDtoToJson(
         SubCategoriesResponseDto instance) =>
     <String, dynamic>{

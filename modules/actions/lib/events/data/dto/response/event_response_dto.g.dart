@@ -42,7 +42,6 @@ EventResponseDto _$EventResponseDtoFromJson(Map<String, dynamic> json) =>
       updatedAt: DateTime.parse(json['updated_at'] as String),
     );
 
-// ignore: unused_element
 Map<String, dynamic> _$EventResponseDtoToJson(EventResponseDto instance) =>
     <String, dynamic>{
       'id': instance.id,

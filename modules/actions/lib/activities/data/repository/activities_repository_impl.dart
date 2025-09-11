@@ -1,0 +1,81 @@
+import 'package:actions/actions.dart';
+
+class ActivitiesRepositoryImpl implements ActivitiesRepository {
+  ActivitiesRepositoryImpl(
+      {required ActivitiesRemoteDataSource remoteDataSource})
+      : _remoteDataSource = remoteDataSource;
+
+  final ActivitiesRemoteDataSource _remoteDataSource;
+  @override
+  Future<ActivityResponseModel> createActivity(
+      ActivityUseCaseParams params) async {
+    final result = await _remoteDataSource.createActivity(
+      ActivityRequestDto(
+          event: params.event,
+          title: params.title,
+          startTime: params.startTime,
+          endTime: params.endTime,
+          subCategory: params.subCategory,
+          status: params.status),
+    );
+
+    return result.toEntity();
+  }
+
+  @override
+  Future<ActivityResponseModel> delete({required ActivityId id}) async {
+    final result = await _remoteDataSource.getActivityInfo(
+      activityId: id,
+    );
+    return result.toEntity();
+  }
+
+  @override
+  Future<ActivityResponseModel> info({required ActivityId id}) async {
+    final result = await _remoteDataSource.deleteActivity(
+      activityId: id,
+    );
+    return result.toEntity();
+  }
+
+  @override
+  Future<ActivityResponseModel> edit(
+      {required PatchActivityUseCaseParams params,
+      required ActivityId id}) async {
+    final result = await _remoteDataSource.patchActivity(
+      request: PatchActivityDto(
+          event: params.eventId,
+          title: params.title,
+          startTime: params.startTime,
+          endTime: params.endTime,
+          subCategory: params.subCategory,
+          status: params.status),
+      activityId: id,
+    );
+    return result.toEntity();
+  }
+
+  @override
+  Future<ActivityListModel> getActivities() async {
+    final result = await _remoteDataSource.getActivitiesList(
+      ActivitiesQueryModel(),
+    );
+    return result.toEntity();
+  }
+
+  @override
+  Future<ActivityResponseModel> put(
+      {required PatchActivityUseCaseParams params, required ActivityId id}) async {
+    final result = await _remoteDataSource.putActivity(
+      request: PatchActivityDto(
+          event: params.eventId,
+          title: params.title,
+          startTime: params.startTime,
+          endTime: params.endTime,
+          subCategory: params.subCategory,
+          status: params.status),
+      activityId: id,
+    );
+    return result.toEntity();
+  }
+}

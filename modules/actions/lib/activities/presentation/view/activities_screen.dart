@@ -1,13 +1,167 @@
 import 'package:actions/actions.dart';
+import 'package:common_base/common_base.dart';
 import 'package:flutter/material.dart';
 
-class ActivitiesScreen extends StatelessWidget {
+class ActivitiesScreen extends StatefulWidget {
   const ActivitiesScreen({super.key, required this.router});
 
   final ActivitiesRouter router;
 
   @override
+  State<ActivitiesScreen> createState() => _ActivitiesScreenState();
+}
+
+class _ActivitiesScreenState extends State<ActivitiesScreen> {
+  @override
+  void initState() {
+    super.initState();
+    context.read<GetActivitiesBloc>().add(
+          FetchActivitiesEvent(),
+        );
+  }
+
+  @override
   Widget build(BuildContext context) {
-    return const Placeholder();
+    final color = context.themes.colors;
+    final textStyle = context.themes.textStyles;
+    final locale = context.actionLocale;
+    final asset = Assets.icons;
+    return Scaffold(
+      backgroundColor: color.bgColors.bgDeepJungleGreen,
+      appBar: AppBar(
+        automaticallyImplyLeading: false,
+        backgroundColor: color.bgColors.bgWarmBlack,
+        title: Row(
+          children: [
+            GestureDetector(
+              onTap: () => widget.router.back(context),
+              child: asset.chevronLeft.svg(
+                width: 17.w,
+                height: 16.h,
+              ),
+            ),
+            Spacer(
+              flex: 1,
+            ),
+            asset.workIcon.svg(
+              width: 20.w,
+              height: 16.h,
+            ),
+            Padding(
+              padding: EdgeInsets.only(left: 12.w),
+              child: Text(
+                locale.workStudy,
+                style: textStyle.heading.sbHead20,
+              ),
+            ),
+            Spacer(
+              flex: 1,
+            ),
+          ],
+        ),
+      ),
+      body: BlocBuilder<GetActivitiesBloc, GetActivitiesState>(
+          builder: (context, state) {
+        if (state.status.isLoading) {
+          return Center(
+            child: CircularProgressIndicator(
+              color: color.button.bgSecondary,
+            ),
+          );
+        } else if (state.status.isError) {
+          return Center(
+            child: Column(
+              spacing: 35.h,
+              mainAxisAlignment: MainAxisAlignment.center,
+              crossAxisAlignment: CrossAxisAlignment.center,
+              children: [
+                asset.unhappyMainIcon.svg(
+                  height: 118.h,
+                  width: 115.w,
+                ),
+                Padding(
+                  padding: EdgeInsetsGeometry.symmetric(
+                    horizontal: 20.w,
+                  ),
+                  child: Text(
+                    locale.failed,
+                    style: textStyle.body.mBody24,
+                  ),
+                ),
+              ],
+            ),
+          );
+        } else if (state.status.isSuccess) {
+          return SingleChildScrollView(
+            child: Padding(
+              padding: EdgeInsets.only(
+                top: 22.h,
+                left: 10.w,
+                right: 10.w,
+                bottom: 10.h,
+              ),
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                spacing: 10.h,
+                children: [
+                  Padding(
+                    padding: EdgeInsets.only(
+                      left: 15.w,
+                    ),
+                    child: Text(
+                      '${locale.allActivity}:',
+                      style: textStyle.body.sbBody16,
+                    ),
+                  ),
+                  ...(state.activities?.results ?? []).map((activity) {
+                    return GestureDetector(
+                      onTap: () {
+                        showDialog(
+                          context: context,
+                          builder: (_) => Dialog(
+                            shape: RoundedRectangleBorder(
+                                borderRadius: BorderRadius.circular(16)),
+                            backgroundColor: color.bgColors.bgWarmBlack,
+                            child: ActionInfo(
+                              title: activity.title,
+                              startTime: activity.startTime,
+                              endTime: activity.endTime,
+                              category: activity.categoryDisplay,
+                              subCategory: activity.subCategoryDisplay,
+                              status: activity.statusDisplay,
+                              duration: activity.duration,
+                              back: () => widget.router.back(
+                                context,
+                              ),
+                            ),
+                          ),
+                        );
+                      },
+                      child: CommonContainer(
+                        borderRadius: 15.r,
+                        width: double.infinity,
+                        borderColor: color.containerColors.greenBorderColor,
+                        bgColor: color.containerColors.bgColor,
+                        child: ActivityTile(
+                            editRemove: locale.editRemove,
+                            title: activity.title,
+                            duration: activity.duration,
+                            category: activity.subCategoryDisplay,
+                            status: activity.statusDisplay,
+                            endDate: activity.endTime,
+                            endTime: locale.endDate,
+                            toEditRemoveEvent: () {}),
+                      ),
+                    );
+                  })
+                ],
+              ),
+            ),
+          );
+        }
+
+        return SizedBox();
+      }),
+    );
   }
 }

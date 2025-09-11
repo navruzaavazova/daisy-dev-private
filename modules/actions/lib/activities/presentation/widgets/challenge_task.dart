@@ -1,6 +1,11 @@
+import 'package:common_base/common_base.dart';
+
 class ChallengeTask {
   final String title;
-  bool done;
+  final ActionStatus status;
 
-  ChallengeTask({required this.title, this.done = false});
+  ChallengeTask({
+    required this.title,
+    required this.status,
+  });
 }

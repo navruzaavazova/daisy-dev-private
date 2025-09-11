@@ -26,11 +26,14 @@ ErrorDto _$ErrorDtoFromJson(Map<String, dynamic> json) => ErrorDto(
       newPassword: (json['new_password'] as List<dynamic>?)
           ?.map((e) => e as String)
           .toList(),
+      event:
+          (json['event'] as List<dynamic>?)?.map((e) => e as String).toList(),
     );
 
 Map<String, dynamic> _$ErrorDtoToJson(ErrorDto instance) => <String, dynamic>{
       'error': instance.error,
       'detail': instance.detail,
+      'event': instance.event,
       'password': instance.password,
       'confirm_password': instance.confirmPassword,
       'new_password': instance.newPassword,

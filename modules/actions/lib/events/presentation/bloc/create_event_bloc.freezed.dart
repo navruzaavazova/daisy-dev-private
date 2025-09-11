@@ -16,6 +16,8 @@ T _$identity<T>(T value) => value;
 mixin _$CreateEventState {
   Statuses get status;
   EventResponseModel? get eventModel;
+  DateTime? get startDate;
+  DateTime? get endDate;
   Failure? get error;
 
   /// Create a copy of CreateEventState
@@ -34,15 +36,19 @@ mixin _$CreateEventState {
             (identical(other.status, status) || other.status == status) &&
             (identical(other.eventModel, eventModel) ||
                 other.eventModel == eventModel) &&
+            (identical(other.startDate, startDate) ||
+                other.startDate == startDate) &&
+            (identical(other.endDate, endDate) || other.endDate == endDate) &&
             (identical(other.error, error) || other.error == error));
   }
 
   @override
-  int get hashCode => Object.hash(runtimeType, status, eventModel, error);
+  int get hashCode =>
+      Object.hash(runtimeType, status, eventModel, startDate, endDate, error);
 
   @override
   String toString() {
-    return 'CreateEventState(status: $status, eventModel: $eventModel, error: $error)';
+    return 'CreateEventState(status: $status, eventModel: $eventModel, startDate: $startDate, endDate: $endDate, error: $error)';
   }
 }
 
@@ -52,7 +58,12 @@ abstract mixin class $CreateEventStateCopyWith<$Res> {
           CreateEventState value, $Res Function(CreateEventState) _then) =
       _$CreateEventStateCopyWithImpl;
   @useResult
-  $Res call({Statuses status, EventResponseModel? eventModel, Failure? error});
+  $Res call(
+      {Statuses status,
+      EventResponseModel? eventModel,
+      DateTime? startDate,
+      DateTime? endDate,
+      Failure? error});
 }
 
 /// @nodoc
@@ -70,6 +81,8 @@ class _$CreateEventStateCopyWithImpl<$Res>
   $Res call({
     Object? status = null,
     Object? eventModel = freezed,
+    Object? startDate = freezed,
+    Object? endDate = freezed,
     Object? error = freezed,
   }) {
     return _then(_self.copyWith(
@@ -81,6 +94,14 @@ class _$CreateEventStateCopyWithImpl<$Res>
           ? _self.eventModel
           : eventModel // ignore: cast_nullable_to_non_nullable
               as EventResponseModel?,
+      startDate: freezed == startDate
+          ? _self.startDate
+          : startDate // ignore: cast_nullable_to_non_nullable
+              as DateTime?,
+      endDate: freezed == endDate
+          ? _self.endDate
+          : endDate // ignore: cast_nullable_to_non_nullable
+              as DateTime?,
       error: freezed == error
           ? _self.error
           : error // ignore: cast_nullable_to_non_nullable
@@ -182,15 +203,16 @@ extension CreateEventStatePatterns on CreateEventState {
 
   @optionalTypeArgs
   TResult maybeWhen<TResult extends Object?>(
-    TResult Function(
-            Statuses status, EventResponseModel? eventModel, Failure? error)?
+    TResult Function(Statuses status, EventResponseModel? eventModel,
+            DateTime? startDate, DateTime? endDate, Failure? error)?
         $default, {
     required TResult orElse(),
   }) {
     final _that = this;
     switch (_that) {
       case _CreateEventState() when $default != null:
-        return $default(_that.status, _that.eventModel, _that.error);
+        return $default(_that.status, _that.eventModel, _that.startDate,
+            _that.endDate, _that.error);
       case _:
         return orElse();
     }
@@ -211,14 +233,15 @@ extension CreateEventStatePatterns on CreateEventState {
 
   @optionalTypeArgs
   TResult when<TResult extends Object?>(
-    TResult Function(
-            Statuses status, EventResponseModel? eventModel, Failure? error)
+    TResult Function(Statuses status, EventResponseModel? eventModel,
+            DateTime? startDate, DateTime? endDate, Failure? error)
         $default,
   ) {
     final _that = this;
     switch (_that) {
       case _CreateEventState():
-        return $default(_that.status, _that.eventModel, _that.error);
+        return $default(_that.status, _that.eventModel, _that.startDate,
+            _that.endDate, _that.error);
       case _:
         throw StateError('Unexpected subclass');
     }
@@ -238,14 +261,15 @@ extension CreateEventStatePatterns on CreateEventState {
 
   @optionalTypeArgs
   TResult? whenOrNull<TResult extends Object?>(
-    TResult? Function(
-            Statuses status, EventResponseModel? eventModel, Failure? error)?
+    TResult? Function(Statuses status, EventResponseModel? eventModel,
+            DateTime? startDate, DateTime? endDate, Failure? error)?
         $default,
   ) {
     final _that = this;
     switch (_that) {
       case _CreateEventState() when $default != null:
-        return $default(_that.status, _that.eventModel, _that.error);
+        return $default(_that.status, _that.eventModel, _that.startDate,
+            _that.endDate, _that.error);
       case _:
         return null;
     }
@@ -256,7 +280,11 @@ extension CreateEventStatePatterns on CreateEventState {
 
 class _CreateEventState extends CreateEventState {
   const _CreateEventState(
-      {this.status = Statuses.initial, this.eventModel, this.error})
+      {this.status = Statuses.initial,
+      this.eventModel,
+      this.startDate,
+      this.endDate,
+      this.error})
       : super._();
 
   @override
@@ -264,6 +292,10 @@ class _CreateEventState extends CreateEventState {
   final Statuses status;
   @override
   final EventResponseModel? eventModel;
+  @override
+  final DateTime? startDate;
+  @override
+  final DateTime? endDate;
   @override
   final Failure? error;
 
@@ -283,15 +315,19 @@ class _CreateEventState extends CreateEventState {
             (identical(other.status, status) || other.status == status) &&
             (identical(other.eventModel, eventModel) ||
                 other.eventModel == eventModel) &&
+            (identical(other.startDate, startDate) ||
+                other.startDate == startDate) &&
+            (identical(other.endDate, endDate) || other.endDate == endDate) &&
             (identical(other.error, error) || other.error == error));
   }
 
   @override
-  int get hashCode => Object.hash(runtimeType, status, eventModel, error);
+  int get hashCode =>
+      Object.hash(runtimeType, status, eventModel, startDate, endDate, error);
 
   @override
   String toString() {
-    return 'CreateEventState(status: $status, eventModel: $eventModel, error: $error)';
+    return 'CreateEventState(status: $status, eventModel: $eventModel, startDate: $startDate, endDate: $endDate, error: $error)';
   }
 }
 
@@ -303,7 +339,12 @@ abstract mixin class _$CreateEventStateCopyWith<$Res>
       __$CreateEventStateCopyWithImpl;
   @override
   @useResult
-  $Res call({Statuses status, EventResponseModel? eventModel, Failure? error});
+  $Res call(
+      {Statuses status,
+      EventResponseModel? eventModel,
+      DateTime? startDate,
+      DateTime? endDate,
+      Failure? error});
 }
 
 /// @nodoc
@@ -321,6 +362,8 @@ class __$CreateEventStateCopyWithImpl<$Res>
   $Res call({
     Object? status = null,
     Object? eventModel = freezed,
+    Object? startDate = freezed,
+    Object? endDate = freezed,
     Object? error = freezed,
   }) {
     return _then(_CreateEventState(
@@ -332,6 +375,14 @@ class __$CreateEventStateCopyWithImpl<$Res>
           ? _self.eventModel
           : eventModel // ignore: cast_nullable_to_non_nullable
               as EventResponseModel?,
+      startDate: freezed == startDate
+          ? _self.startDate
+          : startDate // ignore: cast_nullable_to_non_nullable
+              as DateTime?,
+      endDate: freezed == endDate
+          ? _self.endDate
+          : endDate // ignore: cast_nullable_to_non_nullable
+              as DateTime?,
       error: freezed == error
           ? _self.error
           : error // ignore: cast_nullable_to_non_nullable

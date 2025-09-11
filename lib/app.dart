@@ -4,7 +4,6 @@ import 'package:daisy_ai/app_localizations.dart';
 import 'package:flutter/material.dart';
 import 'package:navigation/navigation.dart';
 
-
 class App extends StatefulWidget {
   const App({
     required this.coreDiModule,
@@ -41,16 +40,18 @@ class _AppState extends State<App> with WidgetsBindingObserver {
       minTextAdapt: true,
       splitScreenMode: true,
       builder: (_, child) {
-        return MaterialApp.router(
-          localizationsDelegates: AppLocalizations.delegates,
-          supportedLocales: AppLocalizations.supportedLocales,
-          debugShowCheckedModeBanner: false,
-          routerDelegate: AutoRouterDelegate(delegate.controller),
-          theme: ThemeData(
-            extensions: [greenThemeExtension],
+        return MediaQuery.withNoTextScaling(
+          child: MaterialApp.router(
+            localizationsDelegates: AppLocalizations.delegates,
+            supportedLocales: AppLocalizations.supportedLocales,
+            debugShowCheckedModeBanner: false,
+            routerDelegate: AutoRouterDelegate(delegate.controller),
+            theme: ThemeData(
+              extensions: [greenThemeExtension],
+            ),
+            routeInformationProvider: _appRouter.routeInfoProvider(),
+            routeInformationParser: _appRouter.defaultRouteParser(),
           ),
-          routeInformationProvider: _appRouter.routeInfoProvider(),
-          routeInformationParser: _appRouter.defaultRouteParser(),
         );
       },
     );

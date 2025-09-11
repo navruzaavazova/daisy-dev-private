@@ -6,14 +6,13 @@ part of 'activity_request_dto.dart';
 // JsonSerializableGenerator
 // **************************************************************************
 
-// ignore: unused_element
 ActivityRequestDto _$ActivityRequestDtoFromJson(Map<String, dynamic> json) =>
     ActivityRequestDto(
       event: (json['event'] as num).toInt(),
       title: json['title'] as String,
       startTime: DateTime.parse(json['start_time'] as String),
       endTime: DateTime.parse(json['end_time'] as String),
-      subCategory: json['sub_category'] as String,
+      subCategory: (json['sub_category'] as num).toInt(),
       status: json['status'] as String,
     );
 

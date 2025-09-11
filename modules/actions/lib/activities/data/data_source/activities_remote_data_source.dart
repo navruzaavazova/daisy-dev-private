@@ -22,7 +22,7 @@ class ActivitiesRemoteDataSource {
     required ActivityId activityId,
   }) async {
     return _apiService.get(
-       '${Endpoints.activities}/${activityId.id}/',
+      '${Endpoints.activities}${activityId.id}/',
       parser: ObjectParser(
         ActivityResponseDto.fromJson,
       ),
@@ -30,12 +30,11 @@ class ActivitiesRemoteDataSource {
   }
 
   Future<ActivityResponseDto> putActivity({
-    required ActivityRequestDto request,
+    required PatchActivityDto request,
     required ActivityId activityId,
   }) async {
     return _apiService.put(
-      Endpoints.activities,
-      params: activityId.toMap(),
+      '${Endpoints.activities}${activityId.id}/',
       body: request.toJson(),
       parser: ObjectParser(
         ActivityResponseDto.fromJson,
@@ -44,11 +43,11 @@ class ActivitiesRemoteDataSource {
   }
 
   Future<ActivityResponseDto> patchActivity({
-    required ActivityRequestDto request,
+    required PatchActivityDto request,
     required ActivityId activityId,
   }) async {
     return _apiService.patch(
-      '${Endpoints.activities}/${activityId.id}/',
+      '${Endpoints.activities}${activityId.id}/',
       body: request.toJson(),
       parser: ObjectParser(
         ActivityResponseDto.fromJson,
@@ -60,7 +59,7 @@ class ActivitiesRemoteDataSource {
     required ActivityId activityId,
   }) async {
     return _apiService.delete(
-       '${Endpoints.activities}/${activityId.id}/',
+      '${Endpoints.activities}/${activityId.id}/',
     );
   }
 

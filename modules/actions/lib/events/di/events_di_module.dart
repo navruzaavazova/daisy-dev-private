@@ -49,5 +49,10 @@ class EventsDiModule extends BaseDiModule {
         getEventsListUseCase: getIt<GetEventsListUseCase>(),
       ),
     );
+    getIt.registerFactory<CreateEventBloc>(
+      () => CreateEventBloc(
+        createEventUseCase: getIt<CreateEventUseCase>(),
+      ),
+    );
   }
 }

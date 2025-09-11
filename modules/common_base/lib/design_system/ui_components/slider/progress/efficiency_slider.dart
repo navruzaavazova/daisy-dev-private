@@ -8,7 +8,7 @@ class EfficiencyLevel extends StatelessWidget {
   final Color fillColor;
   final Color bgColor;
   final Color borderColor;
-  final int maxValue;
+  final int? maxValue;
   final Widget? child;
 
   const EfficiencyLevel({
@@ -20,14 +20,16 @@ class EfficiencyLevel extends StatelessWidget {
     required this.fillColor,
     required this.bgColor,
     required this.borderColor,
-    required this.maxValue,
+    this.maxValue,
     this.child,
   });
 
   @override
   Widget build(BuildContext context) {
     double borderRadius = height / 2;
-    final double progress = (value.clamp(0, maxValue)) / maxValue;
+    final double? progress = maxValue == null
+        ? null
+        : (value.clamp(0, maxValue!)) / maxValue!.clamp(1, double.infinity);
 
     return LayoutBuilder(
       builder: (context, constraints) {
@@ -38,6 +40,7 @@ class EfficiencyLevel extends StatelessWidget {
           child: Stack(
             alignment: Alignment.center,
             children: [
+              // рамка
               Container(
                 width: width,
                 height: height,
@@ -47,6 +50,7 @@ class EfficiencyLevel extends StatelessWidget {
                   border: Border.all(color: borderColor, width: borderWidth),
                 ),
               ),
+              // фон
               Positioned.fill(
                 child: Padding(
                   padding: EdgeInsets.all(borderWidth),
@@ -58,29 +62,30 @@ class EfficiencyLevel extends StatelessWidget {
                   ),
                 ),
               ),
-              Positioned(
-                left: borderWidth,
-                top: borderWidth,
-                bottom: borderWidth,
-                child: progress == 0
-                    ? const SizedBox.shrink()
-                    : ClipRRect(
-                        borderRadius: BorderRadius.horizontal(
-                          left: Radius.circular(borderRadius - borderWidth),
-                          right: Radius.circular(
-                              progress >= 1 ? (borderRadius - borderWidth) : 0),
-                        ),
-                        child: Container(
-                          width: (effectiveWidth - borderWidth * 2) * progress,
-                          color: fillColor,
-                        ),
+              // прогресс (только если maxValue != null)
+              if (progress != null && progress > 0)
+                Positioned(
+                  left: borderWidth,
+                  top: borderWidth,
+                  bottom: borderWidth,
+                  child: ClipRRect(
+                    borderRadius: BorderRadius.horizontal(
+                      left: Radius.circular(borderRadius - borderWidth),
+                      right: Radius.circular(
+                        progress >= 1 ? (borderRadius - borderWidth) : 0,
                       ),
-              ),
+                    ),
+                    child: Container(
+                      width: (effectiveWidth - borderWidth * 2) * progress,
+                      color: fillColor,
+                    ),
+                  ),
+                ),
               if (child != null) child!,
             ],
           ),
         );
-      }
+      },
     );
   }
 }

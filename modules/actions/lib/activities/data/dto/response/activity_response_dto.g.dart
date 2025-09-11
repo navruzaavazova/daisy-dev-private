@@ -29,7 +29,6 @@ ActivityResponseDto _$ActivityResponseDtoFromJson(Map<String, dynamic> json) =>
       updatedAt: DateTime.parse(json['updated_at'] as String),
     );
 
-// ignore: unused_element
 Map<String, dynamic> _$ActivityResponseDtoToJson(
         ActivityResponseDto instance) =>
     <String, dynamic>{

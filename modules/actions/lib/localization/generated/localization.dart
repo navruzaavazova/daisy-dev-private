@@ -175,13 +175,13 @@ abstract class L10n {
   /// No description provided for @notCompleted.
   ///
   /// In en, this message translates to:
-  /// **'notCompleted'**
+  /// **'Not completed'**
   String get notCompleted;
 
   /// No description provided for @inProgress.
   ///
   /// In en, this message translates to:
-  /// **'inProgress'**
+  /// **'In progress'**
   String get inProgress;
 
   /// No description provided for @tasks.
@@ -238,11 +238,53 @@ abstract class L10n {
   /// **'Edit'**
   String get edit;
 
+  /// No description provided for @allActivity.
+  ///
+  /// In en, this message translates to:
+  /// **'All activity'**
+  String get allActivity;
+
   /// No description provided for @failed.
   ///
   /// In en, this message translates to:
   /// **'Failed to load data. Please try again'**
   String get failed;
+
+  /// No description provided for @eventAdded.
+  ///
+  /// In en, this message translates to:
+  /// **'Event added. You can see it on the Events page'**
+  String get eventAdded;
+
+  /// No description provided for @activtiyAdded.
+  ///
+  /// In en, this message translates to:
+  /// **'Activity added. You can see it on the Activities page'**
+  String get activtiyAdded;
+
+  /// No description provided for @addActivity.
+  ///
+  /// In en, this message translates to:
+  /// **'Add Activity'**
+  String get addActivity;
+
+  /// No description provided for @noActivitiesYet.
+  ///
+  /// In en, this message translates to:
+  /// **'No activities yet, add one by pressing +'**
+  String get noActivitiesYet;
+
+  /// No description provided for @oops.
+  ///
+  /// In en, this message translates to:
+  /// **'Oops! Something went wrong. Try again.'**
+  String get oops;
+
+  /// No description provided for @canNotBeEmpty.
+  ///
+  /// In en, this message translates to:
+  /// **'is cannot be empty'**
+  String get canNotBeEmpty;
 }
 
 class _L10nDelegate extends LocalizationsDelegate<L10n> {
