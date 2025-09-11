@@ -79,9 +79,8 @@ class _SignUpScreenState extends State<SignUpScreen> {
                   emailError: state.email?.first,
                   passwordError: state.password?.first,
                   confirmPasswordError: state.confirmPassword?.first,
-                  onChanged: (value) => context.read<SignUpBloc>().add(
-                        SignUpResetEvent(),
-                      ),
+                  state: state,
+
                 ),
                 Padding(
                   padding: EdgeInsets.only(top: 24.h),

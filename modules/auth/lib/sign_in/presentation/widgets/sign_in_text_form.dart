@@ -10,13 +10,15 @@ class SignInTextForm extends StatelessWidget {
     required this.passwordController,
     required this.state,
     this.onChanged,
-    this.nonFieldError,
+    this.email,
+    this.password,
   });
   final TextEditingController emailController;
   final TextEditingController passwordController;
   final SignInState state;
   final Function(String)? onChanged;
-  final String? nonFieldError;
+  final String? email;
+  final String? password;
   @override
   Widget build(BuildContext context) {
     final textStyle = context.themes.textStyles;
@@ -48,6 +50,7 @@ class SignInTextForm extends StatelessWidget {
                 return null;
               }
             },
+            errorText: email,
             validationState: state.signInStatus.isError
                 ? ValidationState.invalid
                 : ValidationState.normal,
@@ -76,7 +79,7 @@ class SignInTextForm extends StatelessWidget {
             onChanged: (value) => context.read<SignInBloc>().add(
                   SignInResetEvent(),
                 ),
-            errorText: nonFieldError,
+            errorText: password,
           ),
         ],
       ),

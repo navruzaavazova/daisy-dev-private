@@ -1,4 +1,3 @@
-
 import 'package:common_base/common_base.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_stripe/flutter_stripe.dart';
@@ -50,8 +49,10 @@ class _CreateSubscriptionWidgetState extends State<CreateSubscriptionWidget> {
               create: (_) => bloc,
               child:
                   BlocConsumer<CreateSubscriptionBloc, CreateSubscriptionState>(
+                listenWhen: (previous, current) =>
+                    previous.cardPayStatus != current.cardPayStatus,
                 listener: (context, state) {
-                  if (state.createStatus.isSuccess) {
+                  if (state.cardPayStatus.isSuccess) {
                     widget.router.navigateToPaymentResult(
                       context: context,
                       isSuccess: true,

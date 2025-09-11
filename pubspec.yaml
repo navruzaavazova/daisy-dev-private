@@ -1,7 +1,7 @@
 name: daisy_ai
 description: "A new Flutter project."
-publish_to: 'none'
-version: 1.0.0+4
+publish_to: "none"
+version: 1.0.0+5
 
 environment:
   sdk: ">=3.6.0 <4.0.0"
@@ -44,12 +44,10 @@ dependencies:
   actions:
     path: modules/actions/
 
-
 dependency_overrides:
   pub_updater: ^0.4.0
   meta: 1.16.0
   intl: 0.20.2
-
 
 dev_dependencies:
   flutter_test:

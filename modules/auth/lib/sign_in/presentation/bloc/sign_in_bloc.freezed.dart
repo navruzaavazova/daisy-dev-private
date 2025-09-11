@@ -16,6 +16,8 @@ T _$identity<T>(T value) => value;
 mixin _$SignInState {
   Failure? get error;
   List<String>? get nonFieldErrors;
+  List<String>? get email;
+  List<String>? get password;
   Statuses get signInStatus;
 
   /// Create a copy of SignInState
@@ -33,17 +35,24 @@ mixin _$SignInState {
             (identical(other.error, error) || other.error == error) &&
             const DeepCollectionEquality()
                 .equals(other.nonFieldErrors, nonFieldErrors) &&
+            const DeepCollectionEquality().equals(other.email, email) &&
+            const DeepCollectionEquality().equals(other.password, password) &&
             (identical(other.signInStatus, signInStatus) ||
                 other.signInStatus == signInStatus));
   }
 
   @override
-  int get hashCode => Object.hash(runtimeType, error,
-      const DeepCollectionEquality().hash(nonFieldErrors), signInStatus);
+  int get hashCode => Object.hash(
+      runtimeType,
+      error,
+      const DeepCollectionEquality().hash(nonFieldErrors),
+      const DeepCollectionEquality().hash(email),
+      const DeepCollectionEquality().hash(password),
+      signInStatus);
 
   @override
   String toString() {
-    return 'SignInState(error: $error, nonFieldErrors: $nonFieldErrors, signInStatus: $signInStatus)';
+    return 'SignInState(error: $error, nonFieldErrors: $nonFieldErrors, email: $email, password: $password, signInStatus: $signInStatus)';
   }
 }
 
@@ -54,7 +63,11 @@ abstract mixin class $SignInStateCopyWith<$Res> {
       _$SignInStateCopyWithImpl;
   @useResult
   $Res call(
-      {Failure? error, List<String>? nonFieldErrors, Statuses signInStatus});
+      {Failure? error,
+      List<String>? nonFieldErrors,
+      List<String>? email,
+      List<String>? password,
+      Statuses signInStatus});
 }
 
 /// @nodoc
@@ -71,6 +84,8 @@ class _$SignInStateCopyWithImpl<$Res> implements $SignInStateCopyWith<$Res> {
   $Res call({
     Object? error = freezed,
     Object? nonFieldErrors = freezed,
+    Object? email = freezed,
+    Object? password = freezed,
     Object? signInStatus = null,
   }) {
     return _then(_self.copyWith(
@@ -81,6 +96,14 @@ class _$SignInStateCopyWithImpl<$Res> implements $SignInStateCopyWith<$Res> {
       nonFieldErrors: freezed == nonFieldErrors
           ? _self.nonFieldErrors
           : nonFieldErrors // ignore: cast_nullable_to_non_nullable
+              as List<String>?,
+      email: freezed == email
+          ? _self.email
+          : email // ignore: cast_nullable_to_non_nullable
+              as List<String>?,
+      password: freezed == password
+          ? _self.password
+          : password // ignore: cast_nullable_to_non_nullable
               as List<String>?,
       signInStatus: null == signInStatus
           ? _self.signInStatus
@@ -184,14 +207,15 @@ extension SignInStatePatterns on SignInState {
   @optionalTypeArgs
   TResult maybeWhen<TResult extends Object?>(
     TResult Function(Failure? error, List<String>? nonFieldErrors,
-            Statuses signInStatus)?
+            List<String>? email, List<String>? password, Statuses signInStatus)?
         $default, {
     required TResult orElse(),
   }) {
     final _that = this;
     switch (_that) {
       case _SignInState() when $default != null:
-        return $default(_that.error, _that.nonFieldErrors, _that.signInStatus);
+        return $default(_that.error, _that.nonFieldErrors, _that.email,
+            _that.password, _that.signInStatus);
       case _:
         return orElse();
     }
@@ -212,14 +236,15 @@ extension SignInStatePatterns on SignInState {
 
   @optionalTypeArgs
   TResult when<TResult extends Object?>(
-    TResult Function(
-            Failure? error, List<String>? nonFieldErrors, Statuses signInStatus)
+    TResult Function(Failure? error, List<String>? nonFieldErrors,
+            List<String>? email, List<String>? password, Statuses signInStatus)
         $default,
   ) {
     final _that = this;
     switch (_that) {
       case _SignInState():
-        return $default(_that.error, _that.nonFieldErrors, _that.signInStatus);
+        return $default(_that.error, _that.nonFieldErrors, _that.email,
+            _that.password, _that.signInStatus);
       case _:
         throw StateError('Unexpected subclass');
     }
@@ -240,13 +265,14 @@ extension SignInStatePatterns on SignInState {
   @optionalTypeArgs
   TResult? whenOrNull<TResult extends Object?>(
     TResult? Function(Failure? error, List<String>? nonFieldErrors,
-            Statuses signInStatus)?
+            List<String>? email, List<String>? password, Statuses signInStatus)?
         $default,
   ) {
     final _that = this;
     switch (_that) {
       case _SignInState() when $default != null:
-        return $default(_that.error, _that.nonFieldErrors, _that.signInStatus);
+        return $default(_that.error, _that.nonFieldErrors, _that.email,
+            _that.password, _that.signInStatus);
       case _:
         return null;
     }
@@ -259,8 +285,12 @@ class _SignInState extends SignInState {
   const _SignInState(
       {this.error,
       final List<String>? nonFieldErrors,
+      final List<String>? email,
+      final List<String>? password,
       this.signInStatus = Statuses.initial})
       : _nonFieldErrors = nonFieldErrors,
+        _email = email,
+        _password = password,
         super._();
 
   @override
@@ -271,6 +301,26 @@ class _SignInState extends SignInState {
     final value = _nonFieldErrors;
     if (value == null) return null;
     if (_nonFieldErrors is EqualUnmodifiableListView) return _nonFieldErrors;
+    // ignore: implicit_dynamic_type
+    return EqualUnmodifiableListView(value);
+  }
+
+  final List<String>? _email;
+  @override
+  List<String>? get email {
+    final value = _email;
+    if (value == null) return null;
+    if (_email is EqualUnmodifiableListView) return _email;
+    // ignore: implicit_dynamic_type
+    return EqualUnmodifiableListView(value);
+  }
+
+  final List<String>? _password;
+  @override
+  List<String>? get password {
+    final value = _password;
+    if (value == null) return null;
+    if (_password is EqualUnmodifiableListView) return _password;
     // ignore: implicit_dynamic_type
     return EqualUnmodifiableListView(value);
   }
@@ -295,17 +345,24 @@ class _SignInState extends SignInState {
             (identical(other.error, error) || other.error == error) &&
             const DeepCollectionEquality()
                 .equals(other._nonFieldErrors, _nonFieldErrors) &&
+            const DeepCollectionEquality().equals(other._email, _email) &&
+            const DeepCollectionEquality().equals(other._password, _password) &&
             (identical(other.signInStatus, signInStatus) ||
                 other.signInStatus == signInStatus));
   }
 
   @override
-  int get hashCode => Object.hash(runtimeType, error,
-      const DeepCollectionEquality().hash(_nonFieldErrors), signInStatus);
+  int get hashCode => Object.hash(
+      runtimeType,
+      error,
+      const DeepCollectionEquality().hash(_nonFieldErrors),
+      const DeepCollectionEquality().hash(_email),
+      const DeepCollectionEquality().hash(_password),
+      signInStatus);
 
   @override
   String toString() {
-    return 'SignInState(error: $error, nonFieldErrors: $nonFieldErrors, signInStatus: $signInStatus)';
+    return 'SignInState(error: $error, nonFieldErrors: $nonFieldErrors, email: $email, password: $password, signInStatus: $signInStatus)';
   }
 }
 
@@ -318,7 +375,11 @@ abstract mixin class _$SignInStateCopyWith<$Res>
   @override
   @useResult
   $Res call(
-      {Failure? error, List<String>? nonFieldErrors, Statuses signInStatus});
+      {Failure? error,
+      List<String>? nonFieldErrors,
+      List<String>? email,
+      List<String>? password,
+      Statuses signInStatus});
 }
 
 /// @nodoc
@@ -335,6 +396,8 @@ class __$SignInStateCopyWithImpl<$Res> implements _$SignInStateCopyWith<$Res> {
   $Res call({
     Object? error = freezed,
     Object? nonFieldErrors = freezed,
+    Object? email = freezed,
+    Object? password = freezed,
     Object? signInStatus = null,
   }) {
     return _then(_SignInState(
@@ -345,6 +408,14 @@ class __$SignInStateCopyWithImpl<$Res> implements _$SignInStateCopyWith<$Res> {
       nonFieldErrors: freezed == nonFieldErrors
           ? _self._nonFieldErrors
           : nonFieldErrors // ignore: cast_nullable_to_non_nullable
+              as List<String>?,
+      email: freezed == email
+          ? _self._email
+          : email // ignore: cast_nullable_to_non_nullable
+              as List<String>?,
+      password: freezed == password
+          ? _self._password
+          : password // ignore: cast_nullable_to_non_nullable
               as List<String>?,
       signInStatus: null == signInStatus
           ? _self.signInStatus

@@ -10,10 +10,12 @@ class SignUpTextForm extends StatelessWidget {
     required this.emailController,
     required this.passwordController,
     required this.confirmPasswordController,
+    required this.state,
     this.nameError,
     this.emailError,
     this.passwordError,
-    this.confirmPasswordError, this.onChanged,
+    this.confirmPasswordError,
+
   });
 
   final TextEditingController nameController;
@@ -24,7 +26,7 @@ class SignUpTextForm extends StatelessWidget {
   final String? emailError;
   final String? passwordError;
   final String? confirmPasswordError;
-  final Function(String)? onChanged;
+  final SignUpState state;
 
   @override
   Widget build(BuildContext context) {
@@ -51,9 +53,12 @@ class SignUpTextForm extends StatelessWidget {
             defaultBorderColor: color.inputField.greyBorder,
             cursorColor: color.inputField.cursorColor,
             errorText: nameError,
-            validationState: nameError != null? ValidationState.invalid
+            validationState: state.signUpStatus.isError
+                ? ValidationState.invalid
                 : ValidationState.normal,
-            onChanged: onChanged,
+            onChanged: (value) => context.read<SignUpBloc>().add(
+                  SignUpResetEvent(),
+                ),
           ),
           CustomInputField(
             hintText: locale.emailDomain,
@@ -77,10 +82,12 @@ class SignUpTextForm extends StatelessWidget {
               }
             },
             errorText: emailError,
-            validationState: emailError != null? ValidationState.invalid
+            validationState: state.signUpStatus.isError
+                ? ValidationState.invalid
                 : ValidationState.normal,
-            onChanged: onChanged,
-
+            onChanged: (value) => context.read<SignUpBloc>().add(
+                  SignUpResetEvent(),
+                ),
           ),
           CustomInputField(
             hintText: locale.password,
@@ -98,9 +105,12 @@ class SignUpTextForm extends StatelessWidget {
             defaultBorderColor: color.inputField.greyBorder,
             cursorColor: color.inputField.cursorColor,
             errorText: passwordError,
-            validationState: passwordError != null? ValidationState.invalid
+            validationState: state.signUpStatus.isError
+                ? ValidationState.invalid
                 : ValidationState.normal,
-            onChanged: onChanged,
+            onChanged: (value) => context.read<SignUpBloc>().add(
+                  SignUpResetEvent(),
+                ),
           ),
           CustomInputField(
             hintText: locale.confirmPassword,
@@ -118,9 +128,12 @@ class SignUpTextForm extends StatelessWidget {
             defaultBorderColor: color.inputField.greyBorder,
             cursorColor: color.inputField.cursorColor,
             errorText: confirmPasswordError,
-            validationState: confirmPasswordError != null? ValidationState.invalid
+            validationState: state.signUpStatus.isError
+                ? ValidationState.invalid
                 : ValidationState.normal,
-            onChanged: onChanged,
+            onChanged: (value) => context.read<SignUpBloc>().add(
+                  SignUpResetEvent(),
+                ),
           ),
         ],
       ),

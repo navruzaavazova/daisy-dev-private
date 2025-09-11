@@ -11,6 +11,6 @@ class StartRouterImpl implements StartScreenRouter {
 
   @override
   void navigateToSignUp(BuildContext context) => context.router.replace(
-        HomeScreenRoute(),
+        SignUpScreenRoute(),
       );
 }

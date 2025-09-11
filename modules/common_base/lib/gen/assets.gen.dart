@@ -28,6 +28,9 @@ class $AssetsIconsGen {
   /// File path: assets/icons/api_source.svg
   SvgGenImage get apiSource => const SvgGenImage('assets/icons/api_source.svg');
 
+  /// File path: assets/icons/app_icon.png
+  AssetGenImage get appIcon => const AssetGenImage('assets/icons/app_icon.png');
+
   /// File path: assets/icons/apple2_icon.svg
   SvgGenImage get apple2Icon =>
       const SvgGenImage('assets/icons/apple2_icon.svg');
@@ -99,6 +102,10 @@ class $AssetsIconsGen {
   /// File path: assets/icons/like_icon.svg
   SvgGenImage get likeIcon => const SvgGenImage('assets/icons/like_icon.svg');
 
+  /// File path: assets/icons/logos_apple.svg
+  SvgGenImage get logosApple =>
+      const SvgGenImage('assets/icons/logos_apple.svg');
+
   /// File path: assets/icons/main_icon.svg
   SvgGenImage get mainIcon => const SvgGenImage('assets/icons/main_icon.svg');
 
@@ -157,11 +164,12 @@ class $AssetsIconsGen {
   String get path => 'packages/common_base/assets/icons';
 
   /// List of all assets
-  List<SvgGenImage> get values => [
+  List<dynamic> get values => [
     activityHistory,
     aiReports,
     aiRequest,
     apiSource,
+    appIcon,
     apple2Icon,
     appleIcon,
     arrowRight,
@@ -182,6 +190,7 @@ class $AssetsIconsGen {
     kcalIcon,
     leftIcon,
     likeIcon,
+    logosApple,
     mainIcon,
     menuIcon,
     moneyIcon,

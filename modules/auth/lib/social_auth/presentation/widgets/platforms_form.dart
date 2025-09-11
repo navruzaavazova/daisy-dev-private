@@ -121,10 +121,15 @@ class PlatformsForm extends StatelessWidget {
                           isLoading: true == state.appleDataStatus.isLoading ||
                               state.appleStatus.isLoading,
                           child: Row(
+                            spacing: 8.h,
                             crossAxisAlignment: CrossAxisAlignment.center,
                             mainAxisAlignment: MainAxisAlignment.center,
                             children: [
-                              assets.apple2Icon.svg(),
+                              assets.logosApple.svg(
+                                color: Colors.black,
+                                width: 20.w,
+                                height: 20.h,
+                              ),
                               Text(
                                 locale.continueApple,
                                 style: textStyle.mBody14.copyWith(
@@ -134,30 +139,6 @@ class PlatformsForm extends StatelessWidget {
                             ],
                           ),
                         ),
-                      CustomButton(
-                        onPressed: () {
-
-                        },
-                        borderRadius: 28.r,
-                        buttonColor: color.button.bgSecondary,
-                        // verticalPadding: 10,
-                        height: 40.h,
-                        width: double.infinity,
-                        isLoading: false,
-                        child: Row(
-                          crossAxisAlignment: CrossAxisAlignment.center,
-                          mainAxisAlignment: MainAxisAlignment.center,
-                          children: [
-                            assets.googleIcon.svg(),
-                            Text(
-                              'Calendar test',
-                              style: textStyle.mBody14.copyWith(
-                                color: color.textColors.textWarmBlack,
-                              ),
-                            ),
-                          ],
-                        ),
-                      ),
                     ],
                   ),
                 );

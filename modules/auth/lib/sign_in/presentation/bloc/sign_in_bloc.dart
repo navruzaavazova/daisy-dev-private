@@ -38,6 +38,8 @@ class SignInBloc extends BaseBloc<SignInEvent, SignInState> {
           error: f,
           nonFieldErrors:
               f is ServerFailure ? f.errorDto?.nonFieldErrors : null,
+          email: f is ServerFailure ? f.errorDto?.email : null,
+          password: f is ServerFailure ? f.errorDto?.password : null,
           signInStatus: Statuses.error,
         ),
       ),

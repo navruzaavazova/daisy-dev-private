@@ -33,8 +33,43 @@ class CancelDialog extends StatelessWidget {
                 width: double.maxFinite,
                 child: Padding(
                   padding: EdgeInsets.all(20.h),
-                  child: BlocBuilder<CancelSubscriptionBloc,
+                  child: BlocConsumer<CancelSubscriptionBloc,
                       CancelSubscriptionState>(
+                    listenWhen: (previous, current) =>
+                        previous.status != current.status,
+                    listener: (context, state) {
+                      if (state.status.isSuccess) {
+                        navigateToHome();
+                        Future.microtask(
+                          () => ScaffoldMessenger.of(context).showSnackBar(
+                            SnackBar(
+                              content: Text(
+                                locale.subscriptionCanceled,
+                                style: textStyle.body.rBody14.copyWith(
+                                  color: color.textColors.textWhite,
+                                ),
+                              ),
+                              backgroundColor: color.button.bgPrimary,
+                            ),
+                          ),
+                        );
+                      } else if (state.status.isError) {
+                        back();
+                        Future.microtask(
+                          () => ScaffoldMessenger.of(context).showSnackBar(
+                            SnackBar(
+                              content: Text(
+                                locale.somethingWentWrong,
+                                style: textStyle.body.rBody14.copyWith(
+                                  color: color.textColors.textWhite,
+                                ),
+                              ),
+                              backgroundColor: color.textColors.textFireOral,
+                            ),
+                          ),
+                        );
+                      }
+                    },
                     builder: (context, state) {
                       if (state.status.isLoading) {
                         return Center(
@@ -42,11 +77,6 @@ class CancelDialog extends StatelessWidget {
                             color: color.button.bgSecondary,
                           ),
                         );
-                      } else if (state.status.isSuccess) {
-                        navigateToHome();
-
-                      } else if (state.status.isError) {
-
                       }
                       return Column(
                         mainAxisAlignment: MainAxisAlignment.center,
@@ -74,12 +104,13 @@ class CancelDialog extends StatelessWidget {
                                 ),
                               ),
                               ElevatedButton(
-                                onPressed: () =>
-                                    context.read<CancelSubscriptionBloc>().add(
-                                          SetCancelSubscriptionEvent(
-                                            deferredCancellation: false,
-                                          ),
+                                onPressed: () {
+                                  context.read<CancelSubscriptionBloc>().add(
+                                        SetCancelSubscriptionEvent(
+                                          deferredCancellation: false,
                                         ),
+                                      );
+                                },
                                 style: ElevatedButton.styleFrom(
                                   shape: RoundedRectangleBorder(
                                     borderRadius: BorderRadius.circular(

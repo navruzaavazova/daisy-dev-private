@@ -1,6 +1,7 @@
 import 'package:auth/auth.dart';
 import 'package:common_base/common_base.dart';
 import 'package:flutter/material.dart';
+import 'package:network/network.dart';
 
 class SignInScreen extends StatefulWidget {
   const SignInScreen({
@@ -40,13 +41,18 @@ class _SignInScreenState extends State<SignInScreen> {
           ),
           child: BlocConsumer<SignInBloc, SignInState>(
             listener: (context, state) {
-              if (state.error?.message == '500') {
-                showDialog(
-                  context: context,
-                  builder: (context) => ServerErrorDialog(
-                    navigateToBack: () => widget.router.navigateToBack(context),
-                  ),
-                );
+              if (state.signInStatus.isError) {
+                final serverError = state.error;
+                if (serverError is ServerFailure &&
+                    serverError.statusCode == 502) {
+                  showDialog(
+                    context: context,
+                    builder: (context) => ServerErrorDialog(
+                      navigateToBack: () =>
+                          widget.router.navigateToBack(context),
+                    ),
+                  );
+                }
               } else if (state.signInStatus.isSuccess) {
                 widget.router.navigateToMainScreen(context);
               }
@@ -71,7 +77,8 @@ class _SignInScreenState extends State<SignInScreen> {
                     state: state,
                     onChanged: (value) =>
                         context.read<SignInBloc>().add(SignInResetEvent()),
-                    nonFieldError: state.nonFieldErrors?.first,
+                    email: state.email?.first,
+                    password: state.password?.first,
                   ),
                   UnderlineText(
                     underlined: locale.forgotPassword,
