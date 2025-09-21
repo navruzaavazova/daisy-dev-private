@@ -2,14 +2,14 @@ import 'package:common_base/common_base.dart';
 import 'package:flutter/material.dart';
 
 class DailySegmentedControl extends StatefulWidget {
-  final int selectedIndex;
-  final ValueChanged<int> onDaySelected;
 
   const DailySegmentedControl({
     super.key,
     this.selectedIndex = 0,
     required this.onDaySelected,
   });
+  final int selectedIndex;
+  final ValueChanged<int> onDaySelected;
 
   @override
   State<DailySegmentedControl> createState() => _DailySegmentedControlState();

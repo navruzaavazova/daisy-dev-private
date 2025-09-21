@@ -19,6 +19,24 @@ class EventQueryUseCaseParams {
     this.taskId,
   });
 
+ factory EventQueryUseCaseParams.fromUrl(String url) {
+  final uri = Uri.parse(url);
+  final qp = uri.queryParameters;
+
+  return EventQueryUseCaseParams(
+    category: qp['category'],
+    ordering: qp['ordering'] ?? '-created_at',
+    page: int.tryParse(qp['page'] ?? ''),
+    pageSize: int.tryParse(qp['page_size'] ?? ''),
+    q: qp['q'],
+    source: qp['source'],
+    status: qp['status'],
+    subCategory: qp['sub_category'],
+    taskId: int.tryParse(qp['task_id'] ?? ''),
+  );
+}
+
+
   final String? category;
   final String? completedDateFrom;
   final String? completedDateTo;

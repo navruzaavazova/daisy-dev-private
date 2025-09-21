@@ -13,6 +13,8 @@ class GetEventsListBloc
       : _getEventsListUseCase = getEventsListUseCase,
         super(GetEventsListState()) {
     on<FetchEventsListEvent>(_getEventList);
+    on<FetchNextPageEvent>(_getNextEvents);
+    on<FetchPreviousPageEvent>(_getPreviousEvents);
   }
 
   final GetEventsListUseCase _getEventsListUseCase;
@@ -27,7 +29,6 @@ class GetEventsListBloc
     final result = await _getEventsListUseCase(
       EventQueryUseCaseParams(
         q: event.q,
-        endDateTo: event.endDateTo,
         pageSize: event.pageSize,
       ),
     );
@@ -47,4 +48,52 @@ class GetEventsListBloc
       ),
     );
   }
+  Future<void> _getNextEvents(
+    FetchNextPageEvent event, Emitter<GetEventsListState> emit) async {
+  final nextUrl = state.eventsList?.next;
+  if (nextUrl == null) return;
+
+  final result = await _getEventsListUseCase(
+    EventQueryUseCaseParams.fromUrl(nextUrl), // Use the next URL to fetch the next page
+  );
+
+  result.fold(
+    onFailure: (f) => emit(state.copyWith(error: f, status: Statuses.error)),
+    onSuccess: (s) => emit(
+      state.copyWith(
+        eventsList: state.eventsList?.copyWith(
+          results: [...state.eventsList!.results, ...s.results],
+          next: s.next,
+        ),
+        status: Statuses.success,
+      ),
+    ),
+  );
+}
+
+Future<void> _getPreviousEvents(
+    FetchPreviousPageEvent event, Emitter<GetEventsListState> emit) async {
+  final prevUrl = state.eventsList?.previous;
+  if (prevUrl == null) return;
+
+  final result = await _getEventsListUseCase(
+    EventQueryUseCaseParams.fromUrl(prevUrl),// Use the previous URL to fetch the previous page
+  );
+
+  result.fold(
+    onFailure: (f) => emit(state.copyWith(error: f, status: Statuses.error)),
+    onSuccess: (s) => emit(
+      state.copyWith(
+        eventsList: state.eventsList?.copyWith(
+          results: [...s.results, ...state.eventsList!.results],
+          previous: s.previous,
+        ),
+        status: Statuses.success,
+      ),
+    ),
+  );
+}
+
+
+
 }

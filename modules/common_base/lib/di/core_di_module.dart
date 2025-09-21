@@ -1,5 +1,4 @@
 import 'package:common_base/common_base.dart';
-import 'package:dio/dio.dart';
 import 'package:flutter/foundation.dart';
 import 'package:navigation/navigation.dart';
 import 'package:network/network.dart';

@@ -53,7 +53,7 @@ class EfficiencyLevelWidget extends StatelessWidget {
               ),
               SizedBox(width: 25.w,),
               Text(
-                "${value}%",
+                "$value%",
                 style: textStyle.body.sbBody52,
               ),
             ],

@@ -117,7 +117,7 @@ class _EditActivityState extends State<EditActivity> {
                               flex: 1,
                             ),
                             Text(
-                              "${locale.edit}",
+                              locale.edit,
                               style: textStyle.heading.sbHead20,
                             ),
                             Spacer(

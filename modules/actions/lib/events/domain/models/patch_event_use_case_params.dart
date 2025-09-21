@@ -1,17 +1,6 @@
 import 'package:actions/actions.dart';
 
 class PatchEventUseCasParams {
-  final String? customEventId;
-  final int? task;
-  final String? title;
-  final String? description;
-  final DateTime? startTime;
-  final DateTime? endTime;
-  final int? subCategory;
-  final String? status;
-  final bool? isSyncedWithGoogleCalendar;
-  final List<int>? relatedPeople;
-  final EventId id;
   const PatchEventUseCasParams({
     required this.id,
     this.customEventId,
@@ -25,4 +14,15 @@ class PatchEventUseCasParams {
     this.isSyncedWithGoogleCalendar,
     this.relatedPeople,
   });
+  final String? customEventId;
+  final int? task;
+  final String? title;
+  final String? description;
+  final DateTime? startTime;
+  final DateTime? endTime;
+  final int? subCategory;
+  final String? status;
+  final bool? isSyncedWithGoogleCalendar;
+  final List<int>? relatedPeople;
+  final EventId id;
 }

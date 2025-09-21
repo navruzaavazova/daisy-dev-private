@@ -37,6 +37,9 @@ dependencies:
     path: modules/tokens/
   navigation:
     path: modules/navigation
+  actions:
+    path: ../actions/
+
 
 
 

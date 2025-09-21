@@ -3,6 +3,7 @@ import 'package:freezed_annotation/freezed_annotation.dart';
 part 'events_query_request_dto.g.dart';
 @JsonSerializable(
   fieldRename: FieldRename.snake,
+  includeIfNull: false,
 )
 class EventsQueryRequestDto {
   const EventsQueryRequestDto({

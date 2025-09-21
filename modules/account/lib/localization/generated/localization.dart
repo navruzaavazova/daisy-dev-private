@@ -141,6 +141,12 @@ abstract class L10n {
   /// In en, this message translates to:
   /// **'Are you sure you want to log out?'**
   String get log_out_subtitle;
+
+  /// No description provided for @calendar.
+  ///
+  /// In en, this message translates to:
+  /// **'Manage calendar'**
+  String get calendar;
 }
 
 class _L10nDelegate extends LocalizationsDelegate<L10n> {

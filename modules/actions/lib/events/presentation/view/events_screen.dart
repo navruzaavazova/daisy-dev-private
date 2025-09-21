@@ -12,12 +12,29 @@ class EventsScreen extends StatefulWidget {
 }
 
 class _EventsScreenState extends State<EventsScreen> {
+  final _scrollController = ScrollController();
   @override
   void initState() {
     super.initState();
     context.read<GetEventsListBloc>().add(
           FetchEventsListEvent(),
         );
+        context.read<GetEventsListBloc>().add(
+        FetchEventsListEvent(),
+      );
+
+  _scrollController.addListener(() {
+    if (_scrollController.position.pixels >=
+        _scrollController.position.maxScrollExtent - 200) {
+      final bloc = context.read<GetEventsListBloc>();
+      final state = bloc.state;
+
+      if (state.eventsList?.next != null && !state.status.isLoading) {
+        bloc.add(FetchNextPageEvent(state.eventsList?.next ?? ''));
+      }
+    }
+  });
+
   }
 
   @override
@@ -174,6 +191,7 @@ class _EventsScreenState extends State<EventsScreen> {
                               context: context,
                               builder: (_) => EditEvent(
                                 eventId: EventId(id: event.id),
+                                customEventId: event.customEventId ?? 'fsvdvs',
                                 title: event.title,
                                 description: event.description,
                                 startTime: event.startTime,
@@ -190,7 +208,7 @@ class _EventsScreenState extends State<EventsScreen> {
                           ),
                         ),
                       );
-                    })
+                    }),
                   ],
                 ),
               ),

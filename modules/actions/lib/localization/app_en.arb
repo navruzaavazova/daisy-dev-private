@@ -31,6 +31,23 @@
   "addActivity": "Add Activity",
   "noActivitiesYet": "No activities yet, add one by pressing +",
   "oops": "Oops! Something went wrong. Try again.",
-  "canNotBeEmpty": "is cannot be empty"
-  
+  "canNotBeEmpty": "is cannot be empty",
+  "eventEdited": "Event edited. You can see it on the Events page",
+  "activityEdited": "Activity edited. You can see it on the Activities page",
+  "eventRemoved": "Event removed.",
+  "activityRemoved": "Activity removed.",
+  "eventDidntEdit": "Event didn't edit. Please try again",
+  "activityDidntEdit": "Activity didn't edit. Please try again",
+  "eventDidntRemove": "Event didn't remove. Please try again",
+  "activityDidntRemove": "Activity didn't remove. Please try again",
+  "loadMore": "Load More",
+  "confirmDeletion": "Confirm Deletion",
+  "areYouSure": "Are you sure you want to delete this",
+  "yes": "Yes",
+  "no": "No",
+  "enterTitle": "Enter title",
+  "enterDescription": "Enter description",
+  "enterStartTime": "Enter start time",
+  "enterEndTime": "Enter end time",
+  "date": "Date"
 }

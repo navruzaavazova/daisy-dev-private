@@ -3,10 +3,10 @@ import 'package:network/network.dart';
 import 'package:subscription/subscription.dart';
 
 class SubscriptionPlanRemoteDataSource {
-  final ApiService _apiService;
 
   const SubscriptionPlanRemoteDataSource({required ApiService apiService})
       : _apiService = apiService;
+  final ApiService _apiService;
 
   Future<List<SubscriptionPlanResponseDto>> plans() async {
     return _apiService.get(

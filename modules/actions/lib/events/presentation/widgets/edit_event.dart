@@ -6,6 +6,7 @@ import 'package:flutter/services.dart';
 class EditEvent extends StatefulWidget {
   const EditEvent({
     required this.eventId,
+    required this.customEventId,
     required this.title,
     required this.description,
     required this.startTime,
@@ -18,6 +19,7 @@ class EditEvent extends StatefulWidget {
     super.key,
   });
   final EventsDiModule module;
+  final String customEventId;
   final EventId eventId;
   final String title;
   final String description;
@@ -96,7 +98,7 @@ class _EditEventState extends State<EditEvent> {
                       ScaffoldMessenger.of(context).showSnackBar(
                         SnackBar(
                           content: Text(
-                            locale.activtiyAdded,
+                            locale.eventEdited,
                             style: TextStyle(
                               color: color.textColors.textWhite,
                             ),
@@ -104,6 +106,23 @@ class _EditEventState extends State<EditEvent> {
                           behavior: SnackBarBehavior.fixed,
                           backgroundColor: color.button.bgPrimary,
                           duration: Duration(seconds: 3),
+                        ),
+                      );
+                    } else if (state.editStatus.isError) {
+                      widget.back();
+                      ScaffoldMessenger.of(context).showSnackBar(
+                        SnackBar(
+                          content: Text(
+                            locale.eventDidntEdit,
+                            style: TextStyle(
+                              color: color.textColors.textWhite,
+                            ),
+                          ),
+                          behavior: SnackBarBehavior.fixed,
+                          backgroundColor: color.inputField.inputError,
+                          duration: Duration(
+                            seconds: 3,
+                          ),
                         ),
                       );
                     }
@@ -121,7 +140,7 @@ class _EditEventState extends State<EditEvent> {
                               flex: 1,
                             ),
                             Text(
-                              "${locale.edit}",
+                              locale.edit,
                               style: textStyle.heading.sbHead20,
                             ),
                             Spacer(
@@ -135,7 +154,8 @@ class _EditEventState extends State<EditEvent> {
                                     bgColor: color.bgColors.bgWarmBlack,
                                     title: 'Confirm Deletion',
                                     titleStyle: textStyle.body.sbBody14,
-                                    subtitle: 'Are you sure you want to delete this event?',
+                                    subtitle:
+                                        'Are you sure you want to delete this event?',
                                     subStyle: textStyle.body.rBody14,
                                     rightText: 'Yes',
                                     leftText: 'No',
@@ -337,6 +357,7 @@ class _EditEventState extends State<EditEvent> {
 
                                 bloc.add(
                                   SetEditEventEvent(
+                                    customId: widget.customEventId,
                                     id: widget.eventId,
                                     title: _titleController.text,
                                     description: _descriptionController.text,

@@ -1,15 +1,6 @@
 import 'package:flutter/material.dart';
 
 class EfficiencyLevel extends StatelessWidget {
-  final int value;
-  final double? width;
-  final double height;
-  final double borderWidth;
-  final Color fillColor;
-  final Color bgColor;
-  final Color borderColor;
-  final int? maxValue;
-  final Widget? child;
 
   const EfficiencyLevel({
     super.key,
@@ -23,6 +14,15 @@ class EfficiencyLevel extends StatelessWidget {
     this.maxValue,
     this.child,
   });
+  final int value;
+  final double? width;
+  final double height;
+  final double borderWidth;
+  final Color fillColor;
+  final Color bgColor;
+  final Color borderColor;
+  final int? maxValue;
+  final Widget? child;
 
   @override
   Widget build(BuildContext context) {

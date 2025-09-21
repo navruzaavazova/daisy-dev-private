@@ -107,5 +107,9 @@ class AppRouter extends RootStackRouter {
       page: ActivitiesScreenRoute.page,
       path: RoutesPath.activities,
     ),
+     AutoRoute(
+      page: CalendarScreenRoute.page,
+      path: RoutesPath.calendar,
+    ),
   ];
 }

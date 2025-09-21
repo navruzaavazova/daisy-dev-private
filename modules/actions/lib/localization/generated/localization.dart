@@ -285,6 +285,114 @@ abstract class L10n {
   /// In en, this message translates to:
   /// **'is cannot be empty'**
   String get canNotBeEmpty;
+
+  /// No description provided for @eventEdited.
+  ///
+  /// In en, this message translates to:
+  /// **'Event edited. You can see it on the Events page'**
+  String get eventEdited;
+
+  /// No description provided for @activityEdited.
+  ///
+  /// In en, this message translates to:
+  /// **'Activity edited. You can see it on the Activities page'**
+  String get activityEdited;
+
+  /// No description provided for @eventRemoved.
+  ///
+  /// In en, this message translates to:
+  /// **'Event removed.'**
+  String get eventRemoved;
+
+  /// No description provided for @activityRemoved.
+  ///
+  /// In en, this message translates to:
+  /// **'Activity removed.'**
+  String get activityRemoved;
+
+  /// No description provided for @eventDidntEdit.
+  ///
+  /// In en, this message translates to:
+  /// **'Event didn\'t edit. Please try again'**
+  String get eventDidntEdit;
+
+  /// No description provided for @activityDidntEdit.
+  ///
+  /// In en, this message translates to:
+  /// **'Activity didn\'t edit. Please try again'**
+  String get activityDidntEdit;
+
+  /// No description provided for @eventDidntRemove.
+  ///
+  /// In en, this message translates to:
+  /// **'Event didn\'t remove. Please try again'**
+  String get eventDidntRemove;
+
+  /// No description provided for @activityDidntRemove.
+  ///
+  /// In en, this message translates to:
+  /// **'Activity didn\'t remove. Please try again'**
+  String get activityDidntRemove;
+
+  /// No description provided for @loadMore.
+  ///
+  /// In en, this message translates to:
+  /// **'Load More'**
+  String get loadMore;
+
+  /// No description provided for @confirmDeletion.
+  ///
+  /// In en, this message translates to:
+  /// **'Confirm Deletion'**
+  String get confirmDeletion;
+
+  /// No description provided for @areYouSure.
+  ///
+  /// In en, this message translates to:
+  /// **'Are you sure you want to delete this'**
+  String get areYouSure;
+
+  /// No description provided for @yes.
+  ///
+  /// In en, this message translates to:
+  /// **'Yes'**
+  String get yes;
+
+  /// No description provided for @no.
+  ///
+  /// In en, this message translates to:
+  /// **'No'**
+  String get no;
+
+  /// No description provided for @enterTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter title'**
+  String get enterTitle;
+
+  /// No description provided for @enterDescription.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter description'**
+  String get enterDescription;
+
+  /// No description provided for @enterStartTime.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter start time'**
+  String get enterStartTime;
+
+  /// No description provided for @enterEndTime.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter end time'**
+  String get enterEndTime;
+
+  /// No description provided for @date.
+  ///
+  /// In en, this message translates to:
+  /// **'Date'**
+  String get date;
 }
 
 class _L10nDelegate extends LocalizationsDelegate<L10n> {

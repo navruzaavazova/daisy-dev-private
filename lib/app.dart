@@ -41,16 +41,19 @@ class _AppState extends State<App> with WidgetsBindingObserver {
       splitScreenMode: true,
       builder: (_, child) {
         return MediaQuery.withNoTextScaling(
-          child: MaterialApp.router(
-            localizationsDelegates: AppLocalizations.delegates,
-            supportedLocales: AppLocalizations.supportedLocales,
-            debugShowCheckedModeBanner: false,
-            routerDelegate: AutoRouterDelegate(delegate.controller),
-            theme: ThemeData(
-              extensions: [greenThemeExtension],
+          child: BlocScope(
+            diModule: CoreDiModule(),
+            child: MaterialApp.router(
+              localizationsDelegates: AppLocalizations.delegates,
+              supportedLocales: AppLocalizations.supportedLocales,
+              debugShowCheckedModeBanner: false,
+              routerDelegate: AutoRouterDelegate(delegate.controller),
+              theme: ThemeData(
+                extensions: [greenThemeExtension],
+              ),
+              routeInformationProvider: _appRouter.routeInfoProvider(),
+              routeInformationParser: _appRouter.defaultRouteParser(),
             ),
-            routeInformationProvider: _appRouter.routeInfoProvider(),
-            routeInformationParser: _appRouter.defaultRouteParser(),
           ),
         );
       },

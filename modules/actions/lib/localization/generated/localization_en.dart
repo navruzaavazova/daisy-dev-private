@@ -106,4 +106,59 @@ class L10nEn extends L10n {
 
   @override
   String get canNotBeEmpty => 'is cannot be empty';
+
+  @override
+  String get eventEdited => 'Event edited. You can see it on the Events page';
+
+  @override
+  String get activityEdited =>
+      'Activity edited. You can see it on the Activities page';
+
+  @override
+  String get eventRemoved => 'Event removed.';
+
+  @override
+  String get activityRemoved => 'Activity removed.';
+
+  @override
+  String get eventDidntEdit => 'Event didn\'t edit. Please try again';
+
+  @override
+  String get activityDidntEdit => 'Activity didn\'t edit. Please try again';
+
+  @override
+  String get eventDidntRemove => 'Event didn\'t remove. Please try again';
+
+  @override
+  String get activityDidntRemove => 'Activity didn\'t remove. Please try again';
+
+  @override
+  String get loadMore => 'Load More';
+
+  @override
+  String get confirmDeletion => 'Confirm Deletion';
+
+  @override
+  String get areYouSure => 'Are you sure you want to delete this';
+
+  @override
+  String get yes => 'Yes';
+
+  @override
+  String get no => 'No';
+
+  @override
+  String get enterTitle => 'Enter title';
+
+  @override
+  String get enterDescription => 'Enter description';
+
+  @override
+  String get enterStartTime => 'Enter start time';
+
+  @override
+  String get enterEndTime => 'Enter end time';
+
+  @override
+  String get date => 'Date';
 }

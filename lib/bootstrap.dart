@@ -11,10 +11,10 @@ Future<void> initializeApp({Flavor? flavor}) async {
   AppFlavor.flavor = flavor;
   WidgetsFlutterBinding.ensureInitialized();
 
-
   final coreDiModule = CoreDiModule();
 
   await BaseDiModule.initDi(coreDiModule);
+
 
   await Firebase.initializeApp(
     options: DefaultFirebaseOptions.currentPlatform,

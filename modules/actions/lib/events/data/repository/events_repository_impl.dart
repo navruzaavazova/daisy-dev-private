@@ -85,6 +85,7 @@ class EventsRepositoryImpl implements EventsRepository {
       {required PatchEventUseCasParams params, required EventId id})async {
 final result = await _eventsRemoteDataSource.putEvent(
       request: EventPatchRequestDto(
+        customEventId: params.customEventId,
         title: params.title,
         description: params.description,
         startTime: params.startTime,

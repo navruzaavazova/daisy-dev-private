@@ -1,10 +1,4 @@
 class SubscriptionStatusModel {
-  final String? stripeCustomerId;
-  final String? stripeSubscriptionId;
-  final String? status;
-  final DateTime? currentPeriodEnd;
-  final DateTime? createdAt;
-  final DateTime? updatedAt;
 
   const SubscriptionStatusModel({
     this.stripeCustomerId,
@@ -14,6 +8,12 @@ class SubscriptionStatusModel {
     this.createdAt,
     this.updatedAt,
   });
+  final String? stripeCustomerId;
+  final String? stripeSubscriptionId;
+  final String? status;
+  final DateTime? currentPeriodEnd;
+  final DateTime? createdAt;
+  final DateTime? updatedAt;
 
   Map<String, dynamic> toJson() => {
         'stripe_customer_id': stripeCustomerId,

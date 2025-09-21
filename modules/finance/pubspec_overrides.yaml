@@ -1,4 +1,4 @@
-# melos_managed_dependency_overrides: account,auth,common_base,family_relationships,health_sports,leisure_relaxation,main,navigation,network,tokens,work_study,subscription,actions
+# melos_managed_dependency_overrides: account,auth,common_base,family_relationships,health_sports,leisure_relaxation,main,navigation,network,tokens,work_study,subscription,actions,calendars
 dependency_overrides:
   account:
     path: ../account
@@ -6,6 +6,8 @@ dependency_overrides:
     path: ../actions
   auth:
     path: ../auth
+  calendars:
+    path: ../calendars
   common_base:
     path: ../common_base
   family_relationships:

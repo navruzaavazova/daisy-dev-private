@@ -1,6 +1,5 @@
 import 'dart:async';
 
-import 'package:dio/dio.dart';
 import 'package:network/network.dart';
 
 /// Клиент сетевого слоя, регистрируется в di и далее инжектится в нужные репозитории

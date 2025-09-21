@@ -2,9 +2,6 @@ import 'package:common_base/common_base.dart';
 import 'package:flutter/material.dart';
 
 class DynamicsBar extends StatelessWidget {
-  final double value;
-  final double maxHeight;
-  final double width;
 
   const DynamicsBar({
     super.key,
@@ -12,6 +9,9 @@ class DynamicsBar extends StatelessWidget {
     required this.maxHeight,
     required this.width,
   });
+  final double value;
+  final double maxHeight;
+  final double width;
 
   Color getBarColor(double value, ProgressColors color) {
 

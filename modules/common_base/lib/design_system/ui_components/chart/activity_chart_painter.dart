@@ -2,15 +2,8 @@ import 'package:common_base/common_base.dart';
 import 'package:flutter/material.dart';
 
 class ActivityChartPainter extends CustomPainter {
-  final List<int> completedList;
-  final List<int> totalList;
-  final int selectedIndex;
-  final double animation;
-  final Color highGradient;
-  final Color lowGradient;
-  final Color mediumGradient;
 
-  ActivityChartPainter({
+  const ActivityChartPainter({
     required this.completedList,
     required this.totalList,
     required this.selectedIndex,
@@ -19,6 +12,13 @@ class ActivityChartPainter extends CustomPainter {
     required this.lowGradient,
     required this.mediumGradient,
   });
+  final List<int> completedList;
+  final List<int> totalList;
+  final int selectedIndex;
+  final double animation;
+  final Color highGradient;
+  final Color lowGradient;
+  final Color mediumGradient;
 
   @override
   void paint(Canvas canvas, Size size) {

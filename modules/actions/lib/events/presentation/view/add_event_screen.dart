@@ -111,7 +111,7 @@ class _AddEventScreenState extends State<AddEventScreen> {
                 TextInputField(
                   controller: _titleController,
                   label: locale.title,
-                  hintText: "Enter title",
+                  hintText: locale.enterTitle,
                   maxLength: 30,
                   maxLengthEnforcement: MaxLengthEnforcement.enforced,
                 ),
@@ -121,7 +121,7 @@ class _AddEventScreenState extends State<AddEventScreen> {
                   minLines: 1,
                   maxLines: 3,
                   label: locale.description,
-                  hintText: "Enter description",
+                  hintText: locale.enterDescription,
                   maxLength: 60,
                   maxLengthEnforcement: MaxLengthEnforcement.enforced,
                 ),
@@ -129,7 +129,7 @@ class _AddEventScreenState extends State<AddEventScreen> {
                 TextInputField(
                   controller: TextEditingController(text: _startTime),
                   label: locale.startDate,
-                  hintText: "Enter start time",
+                  hintText: locale.enterStartTime,
                   readOnly: true,
                   onTap: () async {
                     final fullDate =
@@ -151,7 +151,7 @@ class _AddEventScreenState extends State<AddEventScreen> {
                 TextInputField(
                   controller: TextEditingController(text: _endTime),
                   label: locale.endDate,
-                  hintText: "Enter end time",
+                  hintText: locale.enterEndTime,
                   readOnly: true,
                   onTap: () async {
                     final fullDate =

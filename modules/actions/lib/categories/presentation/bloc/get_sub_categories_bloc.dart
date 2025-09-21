@@ -11,12 +11,12 @@ class GetSubCategoriesBloc
     extends BaseBloc<GetSubCategoriesEvent, GetSubCategoriesState> {
   GetSubCategoriesBloc({required SubCategoryUseCase subCategoryUseCase})
       : _subCategoryUseCase = subCategoryUseCase,
-        super(GetSubCategoriesState()) {}
+        super(GetSubCategoriesState());
   final SubCategoryUseCase _subCategoryUseCase;
 
   Future<void> getSubCategories(SetGetSubCategoriesEvent event,
       Emitter<GetSubCategoriesState> emit) async {
-         emit(
+    emit(
       state.copyWith(
         status: Statuses.loading,
       ),

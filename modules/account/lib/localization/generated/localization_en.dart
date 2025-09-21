@@ -33,4 +33,7 @@ class L10nEn extends L10n {
 
   @override
   String get log_out_subtitle => 'Are you sure you want to log out?';
+
+  @override
+  String get calendar => 'Manage calendar';
 }

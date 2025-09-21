@@ -2,12 +2,12 @@ import 'package:common_base/common_base.dart';
 import 'package:flutter/material.dart';
 
 class ProgressSlider extends StatelessWidget {
-  final double value;
 
   const ProgressSlider({
     super.key,
     required this.value,
   });
+  final double value;
 
   Color getSliderColor(double percent, ProgressColors color) {
     if (percent <= 20) {

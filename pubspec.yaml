@@ -43,6 +43,8 @@ dependencies:
     path: modules/subscription/
   actions:
     path: modules/actions/
+  calendars:
+    path: modules/calendars/
 
 dependency_overrides:
   pub_updater: ^0.4.0

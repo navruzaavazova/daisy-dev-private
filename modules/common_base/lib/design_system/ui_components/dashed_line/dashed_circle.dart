@@ -35,10 +35,6 @@ class DashedCircle extends StatelessWidget {
 }
 
 class _DashedCirclePainter extends CustomPainter {
-  final Color color;
-  final double dashLength;
-  final double gapLength;
-  final double strokeWidth;
 
   _DashedCirclePainter({
     required this.color,
@@ -46,6 +42,10 @@ class _DashedCirclePainter extends CustomPainter {
     required this.gapLength,
     required this.strokeWidth,
   });
+  final Color color;
+  final double dashLength;
+  final double gapLength;
+  final double strokeWidth;
 
   @override
   void paint(Canvas canvas, Size size) {

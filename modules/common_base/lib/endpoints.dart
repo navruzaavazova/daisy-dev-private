@@ -15,7 +15,6 @@ class Endpoints {
   static const signIn = '/api/v1/accounts/token/';
   static const resendActivationLink = '/api/v1/accounts/resend-activation/';
 
-
   /// Auth with Apple and Google
   static const authApple = '/api/v1/accounts/auth/apple/';
   static const authGoogle = '/api/v1/accounts/auth/google/';
@@ -54,7 +53,6 @@ class Endpoints {
   static const invoiceUpcoming = '/api/v1/billing/stripe/invoice/upcoming/';
   static const stripeWebhook = '/api/v1/billing/stripe/subscription/webhook/';
 
-
   //Google calendar
   static const calendarList = '/api/v1/billing/stripe/invoice/upcoming/';
 
@@ -70,7 +68,7 @@ class Endpoints {
   //Categories
   static const categories = '/api/v1/categories/';
 
-    //Sub-categories
+  //Sub-categories
   static const subCategories = '/api/v1/sub-categories/';
 
   //Contacts
@@ -79,13 +77,13 @@ class Endpoints {
   static const contactsBulkDelete = '/api/v1/contacts/bulk-delete/';
 
   //Statistics
-  static const statistics = '/api/v1/stats/';
+  static const dailyStats = '/api/v1/stats/';
+  static const commonStats = '/api/v1/stats/summary/';
+  
 
   //Interaction Logs
   static const interactionLogs = '/api/v1/interaction-logs/';
-  static const interactionLogsBulkDelete = '/api/v1/interaction-logs/bulk-delete/';
+  static const interactionLogsBulkDelete =
+      '/api/v1/interaction-logs/bulk-delete/';
   static const interactionLogsStats = '/api/v1/interaction-logs/stats/';
-
-
-
 }

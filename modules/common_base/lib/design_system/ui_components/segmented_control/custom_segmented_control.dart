@@ -2,12 +2,6 @@ import 'package:common_base/common_base.dart';
 import 'package:flutter/material.dart';
 
 class CustomSegmentedControl extends StatefulWidget {
-  final String segment1;
-  final String segment2;
-  final String? segment3;
-  final ValueChanged<String> onSegmentChosen;
-  final double height;
-  final double width;
 
   const CustomSegmentedControl({
     required this.segment1,
@@ -18,6 +12,12 @@ class CustomSegmentedControl extends StatefulWidget {
     this.segment3,
     super.key,
   });
+  final String segment1;
+  final String segment2;
+  final String? segment3;
+  final ValueChanged<String> onSegmentChosen;
+  final double height;
+  final double width;
 
   @override
   State<CustomSegmentedControl> createState() => _CustomSegmentedControlState();

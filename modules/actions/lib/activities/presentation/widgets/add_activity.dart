@@ -91,7 +91,7 @@ class _AddActivityState extends State<AddActivity> {
                         TextInputField(
                           controller: _titleController,
                           label: locale.title,
-                          hintText: "Enter title",
+                          hintText: locale.enterTitle,
                           maxLength: 30,
                           maxLengthEnforcement: MaxLengthEnforcement.enforced,
                         ),
@@ -100,7 +100,7 @@ class _AddActivityState extends State<AddActivity> {
                         TextInputField(
                           controller: TextEditingController(text: _startTime),
                           label: locale.startDate,
-                          hintText: "Enter start time",
+                          hintText: locale.enterStartTime,
                           readOnly: true,
                           onTap: () async {
                             final fullDate = await showDateTime(context, DateTime.now());
@@ -118,7 +118,7 @@ class _AddActivityState extends State<AddActivity> {
                         TextInputField(
                           controller: TextEditingController(text: _endTime),
                           label: locale.endDate,
-                          hintText: "Enter end time",
+                          hintText: locale.enterEndTime,
                           readOnly: true,
                           onTap: () async {
                             final fullDate = await showDateTime(context,  DateTime.now());
@@ -203,7 +203,7 @@ class _AddActivityState extends State<AddActivity> {
                                   ScaffoldMessenger.of(context)
                                       .showSnackBar(SnackBar(
                                     content: Text(
-                                        'Title ${locale.canNotBeEmpty}',
+                                        '${locale.title} ${locale.canNotBeEmpty}',
                                         style: textStyle.body.mBody14),
                                     behavior: SnackBarBehavior.fixed,
                                     backgroundColor: color.button.bgPrimary,
@@ -216,7 +216,7 @@ class _AddActivityState extends State<AddActivity> {
                                   ScaffoldMessenger.of(context).showSnackBar(
                                     SnackBar(
                                       content: Text(
-                                          'Date ${locale.canNotBeEmpty}',
+                                          '${locale.date} ${locale.canNotBeEmpty}',
                                           style: textStyle.body.mBody14),
                                       behavior: SnackBarBehavior.fixed,
                                       backgroundColor: color.button.bgPrimary,

@@ -1,11 +1,11 @@
 import 'package:subscription/subscription.dart';
 
 class SubscriptionPlanRepositoryImpl implements SubscriptionPlanRepository {
-  final SubscriptionPlanRemoteDataSource _remoteDataSource;
 
-  SubscriptionPlanRepositoryImpl(
+  const SubscriptionPlanRepositoryImpl(
       {required SubscriptionPlanRemoteDataSource remoteDataSource})
       : _remoteDataSource = remoteDataSource;
+  final SubscriptionPlanRemoteDataSource _remoteDataSource;
   @override
   Future<SubscriptionPlansModel> getPlans() async {
     final result = await _remoteDataSource.plans();

@@ -1,5 +1,9 @@
 export 'account_options_screen_wrapper.dart';
+export 'activities_screen_wrapper.dart';
+export 'add_event_screen_wrapper.dart';
 export 'auth_wrappers/auth_wrappers.dart';
+export 'calendar_screen_wrapper.dart';
+export 'events_screen_wrapper.dart';
 export 'family_screen_wrapper.dart';
 export 'health_screen_wrapper.dart';
 export 'home_screen_wrapper.dart';

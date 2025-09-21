@@ -10,10 +10,20 @@ class FetchEventsListEvent extends GetEventsListEvent {
     this.q,
     this.ordering,
     this.pageSize,
-    this.endDateTo,
   });
   final String? q;
   final String? ordering;
   final int? pageSize;
-  final String? endDateTo;
+}
+class FetchNextPageEvent extends GetEventsListEvent {
+  const FetchNextPageEvent(this.url);
+
+  /// Link from next in response
+  final String url;
+}
+class FetchPreviousPageEvent extends GetEventsListEvent {
+  const FetchPreviousPageEvent(this.url);
+
+  /// Link from previous in response
+  final String url;
 }

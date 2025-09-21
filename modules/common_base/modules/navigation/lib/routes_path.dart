@@ -3,24 +3,35 @@ abstract class RoutesPath {
   static const String signIn = '/signIn';
   static const String signUp = '/signUp';
   static const String start = '/start';
+
   static const String home = '/home';
+
   static const String forgotPassword = '/forgotPassword';
   static const String verifyOtp = '/verifyOtp';
   static const String resetPassword = '/resetPassword';
   static const String emailSent = '/emailSent';
+
   static const String workStudy = '/workStudy';
   static const String family = '/family';
+
   static const String accountOptions = '/accountOptions';
+
   static const String money = '/money';
   static const String moneyTransaction = '/moneyTransaction';
   static const String moneyUpcoming = '/moneyUpcoming';
+
   static const String leisure = '/leisure';
   static const String leisureActivity = '/leisureActivity';
+
   static const String health = '/health';
+
   static const String subscriptionStatus = '/subscriptionStatus';
   static const String upgradePlan = '/upgradePlan';
   static const String paymentResult = '/paymentResult';
+
   static const String events = '/events';
   static const String addEvent = '/addEvent';
   static const String activities = '/activities';
+
+  static const String calendar = '/calendar';
 }

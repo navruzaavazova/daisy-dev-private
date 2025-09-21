@@ -33,6 +33,8 @@ dependencies:
     path: ../../../subscription/
   actions:
     path: ../../../actions/
+  calendars:
+    path: ../../../calendars/
 
 dev_dependencies:
   flutter_test:

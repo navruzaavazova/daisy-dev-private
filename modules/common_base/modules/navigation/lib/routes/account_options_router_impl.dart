@@ -13,10 +13,14 @@ class AccountOptionsRouterImpl implements AccountOptionsRouter {
       );
 
   @override
-  void navigateToSubscriptionStatus({required BuildContext context, required bool isPro}) =>
+  void navigateToSubscriptionStatus(
+          {required BuildContext context, required bool isPro}) =>
       context.router.push(
-        SubscriptionStatusScreenRoute(
-          isPro: isPro
-        ),
+        SubscriptionStatusScreenRoute(isPro: isPro),
+      );
+
+  @override
+  void navigateToCalendar(BuildContext context) => context.router.push(
+        CalendarScreenRoute(),
       );
 }

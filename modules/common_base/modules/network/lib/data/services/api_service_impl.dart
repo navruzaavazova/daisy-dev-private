@@ -1,4 +1,3 @@
-import 'package:dio/dio.dart';
 import 'package:network/network.dart';
 
 class ApiServiceImpl implements ApiService {

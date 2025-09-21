@@ -1,4 +1,3 @@
-import 'package:dio/dio.dart';
 import 'package:network/network.dart';
 import 'package:talker/talker.dart';
 import 'package:tokens/tokens.dart';

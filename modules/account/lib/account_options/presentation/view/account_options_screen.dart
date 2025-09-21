@@ -28,28 +28,29 @@ class AccountOptionsScreen extends StatelessWidget {
       ),
       backgroundColor: color.bgColors.bgWarmBlack,
       body: SafeArea(
-        child:
-            BlocConsumer<LogOutBloc, LogOutState>(listener: (context, state) {
-          if (state.status.isSuccess) {
-            router.navigateToStart(context);
-          } else if (state.status.isError) {
-            showDialog(
-              context: context,
-              builder: (context) => ErrorDialog(
-                bgColor: color.dialogColors.bgColor,
-                title: 'Error',
-                titleStyle: textStyle.body.sbBody14,
-                subtitle: 'Something went wrong',
-                subStyle: textStyle.body.rBody14,
-                buttonText: locale.yes,
-                buttonBgColor: color.dialogColors.buttonBgColor,
-                buttonFunc: () => router.navigateToBack(context),
-              ),
-            );
-          }
-        }, builder: (context, state) {
-          final isLoading = state.status.isLoading;
-          return Padding(
+        child: BlocConsumer<LogOutBloc, LogOutState>(
+          listener: (context, state) {
+            if (state.status.isSuccess) {
+              router.navigateToStart(context);
+            } else if (state.status.isError) {
+              showDialog(
+                context: context,
+                builder: (context) => ErrorDialog(
+                  bgColor: color.dialogColors.bgColor,
+                  title: 'Error',
+                  titleStyle: textStyle.body.sbBody14,
+                  subtitle: 'Something went wrong',
+                  subStyle: textStyle.body.rBody14,
+                  buttonText: locale.yes,
+                  buttonBgColor: color.dialogColors.buttonBgColor,
+                  buttonFunc: () => router.navigateToBack(context),
+                ),
+              );
+            }
+          },
+          builder: (context, state) {
+            final isLoading = state.status.isLoading;
+            return Padding(
               padding: EdgeInsets.symmetric(
                 horizontal: 20.h,
               ),
@@ -75,7 +76,8 @@ class AccountOptionsScreen extends StatelessWidget {
                         leftButton: () => router.navigateToBack(context),
                         rightButton: () => context.read<LogOutBloc>().add(
                               SetLogOutEvent(),
-                            ), borderColor: color.colorTransparent.transparent,
+                            ),
+                        borderColor: color.colorTransparent.transparent,
                       ),
                     ),
                     width: double.infinity,
@@ -112,9 +114,27 @@ class AccountOptionsScreen extends StatelessWidget {
                       style: textStyle.body.rBody12,
                     ),
                   ),
+                  CustomButton(
+                    onPressed: () => router.navigateToCalendar(context),
+                    width: double.infinity,
+                    height: 40.h,
+                    borderRadius: 15.r,
+                    buttonColor: color.button.bgPrimary.withValues(
+                      alpha: 0.5,
+                    ),
+                    borderColor: color.button.bgPrimary.withValues(
+                      alpha: 0.5,
+                    ),
+                    child: Text(
+                      locale.calendar,
+                      style: textStyle.body.rBody12,
+                    ),
+                  ),
                 ],
-              ));
-        }),
+              ),
+            );
+          },
+        ),
       ),
     );
   }

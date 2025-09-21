@@ -4,13 +4,13 @@ import 'dart:math' as math;
 import 'package:flutter/material.dart';
 
 class CustomProgressHeightTrackShape extends SliderTrackShape {
-  final double activeTrackHeight;
-  final double inactiveTrackHeight;
 
   const CustomProgressHeightTrackShape({
     this.activeTrackHeight = 12,
     this.inactiveTrackHeight = 6,
   });
+  final double activeTrackHeight;
+  final double inactiveTrackHeight;
 
   @override
   Rect getPreferredRect({
