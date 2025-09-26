@@ -22,6 +22,8 @@ dependencies:
     path: ../common_base/
   navigation:
     path: ../common_base/modules/navigation/
+  ai_assistant:
+    path: ../ai_assistant/
 
 dev_dependencies:
   build_runner: 2.5.4

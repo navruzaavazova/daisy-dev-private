@@ -1,0 +1,10 @@
+{
+  "@@locale": "en",
+  "voiceAssistant": "Voice Assistant",
+  "tryToSay": "Try to say your command within 1 minute",
+  "eventExample1": "Create an event for my university project ending on March 12, 2025, at 12:30 PM.",
+  "eventExample2": "I want to create an event called \\'University Project\\' with the deadline set to March 12, 2025, at 12:30 PM.",
+  "activityExample1": "Add an activity called 'Prepare slides' to my 'University Project' event.",
+  "example": "Example"
+
+}

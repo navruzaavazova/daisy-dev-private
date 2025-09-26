@@ -1,7 +1,9 @@
-# melos_managed_dependency_overrides: account,auth,common_base,family_relationships,finance,health_sports,leisure_relaxation,main,navigation,network,subscription,tokens,work_study,calendars
+# melos_managed_dependency_overrides: account,auth,common_base,family_relationships,finance,health_sports,leisure_relaxation,main,navigation,network,subscription,tokens,work_study,calendars,ai_assistant
 dependency_overrides:
   account:
     path: ../account
+  ai_assistant:
+    path: ../ai_assistant
   auth:
     path: ../auth
   calendars:

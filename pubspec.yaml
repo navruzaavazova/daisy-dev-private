@@ -45,6 +45,8 @@ dependencies:
     path: modules/actions/
   calendars:
     path: modules/calendars/
+  ai_assistant:
+    path: modules/ai_assistant/
 
 dependency_overrides:
   pub_updater: ^0.4.0

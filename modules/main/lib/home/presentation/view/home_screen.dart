@@ -1,3 +1,4 @@
+import 'package:ai_assistant/ai_assistant.dart';
 import 'package:common_base/common_base.dart';
 import 'package:flutter/material.dart';
 import 'package:main/main.dart';
@@ -32,8 +33,7 @@ class _HomeScreenState extends State<HomeScreen> {
             size: 24.h,
             borderWidth: 1.5,
             onTap: () => widget.router.navigateToAccount(context),
-            imageUrl:
-                '',
+            imageUrl: '',
           ),
           leftIconPress: () {},
           leftIcon: asset.menuIcon.svg(
@@ -62,7 +62,10 @@ class _HomeScreenState extends State<HomeScreen> {
                       widget.router.navigateToFinance(context),
                 ),
                 CustomButton(
-                  onPressed: () {},
+                  onPressed: () => showModalBottomSheet(
+                    context: context,
+                    builder: (context) => const VoiceAssistantSheet(),
+                  ),
                   borderRadius: 50.r,
                   borderColor: color.button.greenBorder.withValues(alpha: 0.7),
                   buttonColor: color.button.bgSecondary,

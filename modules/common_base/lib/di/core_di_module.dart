@@ -1,3 +1,5 @@
+import 'package:actions/statistics/di/statistics_di_module.dart';
+import 'package:ai_assistant/ai_assistant.dart';
 import 'package:common_base/common_base.dart';
 import 'package:flutter/foundation.dart';
 import 'package:navigation/navigation.dart';
@@ -124,5 +126,8 @@ class CoreDiModule extends BaseDiModule {
     getIt.registerSingletonAsync<SharedPreferences>(
       () => SharedPreferences.getInstance(),
     );
+
+    const VoiceAssistantDiModule().initModule(getIt);
+    const StatisticsDiModule().initModule(getIt);
   }
 }

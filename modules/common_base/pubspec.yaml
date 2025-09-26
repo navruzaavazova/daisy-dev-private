@@ -39,6 +39,8 @@ dependencies:
     path: modules/navigation
   actions:
     path: ../actions/
+  ai_assistant:
+    path: ../ai_assistant/
 
 
 

@@ -5,4 +5,4 @@ void main() {
   initializeApp(
     flavor: Flavor.prod,
   );
-} 
+}

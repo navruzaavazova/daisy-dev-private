@@ -1,4 +1,5 @@
 import 'package:actions/actions.dart';
+import 'package:ai_assistant/ai_assistant.dart';
 import 'package:common_base/common_base.dart';
 import 'package:flutter/material.dart';
 
@@ -7,11 +8,9 @@ class BlocScope extends StatelessWidget {
     required this.child,
     super.key,
     required this.diModule,
-    this.statisticsDiModule = const StatisticsDiModule(),
   });
   final Widget child;
   final CoreDiModule diModule;
-  final StatisticsDiModule statisticsDiModule;
 
   @override
   Widget build(BuildContext context) {
@@ -19,9 +18,21 @@ class BlocScope extends StatelessWidget {
       providers: [
         BlocProvider(
           create: (context) => DailyStatsBloc(
-            dailyStatsUseCase: statisticsDiModule.get<DailyStatsUseCase>(),
+            dailyStatsUseCase: diModule.get<DailyStatsUseCase>(),
           ),
-        )
+        ),
+        BlocProvider(
+          create: (context) => VoiceCrudBloc(
+            voiceCrudUseCase: diModule.get<VoiceCrudUseCase>(),
+          ),
+        ),
+        BlocProvider(
+          create: (context) => VoiceRecordBloc(
+            // startRecordUseCase: diModule.get<StartRecordUseCase>(),
+            // stopRecordUseCase: diModule.get<StopRecordUseCase>(),
+            // getAmplitudeUseCase: diModule.get<GetAmplitudeUseCase>(),
+          ),
+        ),
       ],
       child: child,
     );

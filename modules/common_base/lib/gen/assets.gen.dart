@@ -93,6 +93,13 @@ class $AssetsIconsGen {
   /// File path: assets/icons/home_icon.svg
   SvgGenImage get homeIcon => const SvgGenImage('assets/icons/home_icon.svg');
 
+  /// File path: assets/icons/icon_delete.svg
+  SvgGenImage get iconDelete =>
+      const SvgGenImage('assets/icons/icon_delete.svg');
+
+  /// File path: assets/icons/icon_done.svg
+  SvgGenImage get iconDone => const SvgGenImage('assets/icons/icon_done.svg');
+
   /// File path: assets/icons/kcal_icon.svg
   SvgGenImage get kcalIcon => const SvgGenImage('assets/icons/kcal_icon.svg');
 
@@ -187,6 +194,8 @@ class $AssetsIconsGen {
     healthIcon,
     heartIcon,
     homeIcon,
+    iconDelete,
+    iconDone,
     kcalIcon,
     leftIcon,
     likeIcon,

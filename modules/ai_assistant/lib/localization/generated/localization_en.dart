@@ -1,0 +1,33 @@
+// ignore_for_file: always_use_package_imports
+
+// ignore: unused_import
+import 'package:intl/intl.dart' as intl;
+import 'localization.dart';
+
+// ignore_for_file: type=lint
+
+/// The translations for English (`en`).
+class L10nEn extends L10n {
+  L10nEn([String locale = 'en']) : super(locale);
+
+  @override
+  String get voiceAssistant => 'Voice Assistant';
+
+  @override
+  String get tryToSay => 'Try to say your command within 1 minute';
+
+  @override
+  String get eventExample1 =>
+      'Create an event for my university project ending on March 12, 2025, at 12:30 PM.';
+
+  @override
+  String get eventExample2 =>
+      'I want to create an event called \\\'University Project\\\' with the deadline set to March 12, 2025, at 12:30 PM.';
+
+  @override
+  String get activityExample1 =>
+      'Add an activity called \'Prepare slides\' to my \'University Project\' event.';
+
+  @override
+  String get example => 'Example';
+}
