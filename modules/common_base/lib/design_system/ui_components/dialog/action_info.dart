@@ -93,7 +93,7 @@ class ActionInfo extends StatelessWidget {
             "End:",
             "${Formatter.shortDateFormat.format(endTime)} ${Formatter.hoursDateFormat.format(endTime)}",
           ),
-          buildRow("Duration:", duration),
+          buildRow("Duration:", Formatter.cutAfterDot(duration)),
           buildRow("Status:", status),
           SizedBox(height: 20.h),
           Align(
@@ -102,7 +102,7 @@ class ActionInfo extends StatelessWidget {
               onPressed: back,
               borderRadius: 8.r,
               buttonColor: color.button.bgPrimary,
-              height: 40.w,
+              height: 40.h,
               width: 90.w,
               child: Text(
                 'Close',

@@ -144,17 +144,18 @@ class _VoiceAssistantSheetState extends State<VoiceAssistantSheet> {
                           } else if (isRecording) {
                             recordBloc.add(StopRecord());
                           } else if (isFinished) {
-                            final fakeFile = File("/tmp/fake_audio.wav");
-                            final realFile = File(state.filePath ?? "");
-                            if (realFile.existsSync()) {
-                              fakeFile
-                                  .writeAsBytesSync(realFile.readAsBytesSync());
+                            if (state.filePath != null) {
+                              final realFile = File(state.filePath!);
+                              if (realFile.existsSync()) {
+                                context
+                                    .read<VoiceCrudBloc>()
+                                    .add(SetVoiceCrudEvent(file: realFile));
+                              }
+                              recordBloc.add(ResetRecord());
+                              Navigator.pop(
+                                context,
+                              );
                             }
-                            context
-                                .read<VoiceCrudBloc>()
-                                .add(SetVoiceCrudEvent(file: realFile));
-                            recordBloc.add(ResetRecord());
-                            Navigator.pop(context, "send");
                           }
                         },
                         child: DecoratedBox(
@@ -201,25 +202,26 @@ class _VoiceAssistantSheetState extends State<VoiceAssistantSheet> {
               );
             },
           ),
-
-          const SizedBox(height: 16),
-
-          // Состояние отправки
+          SizedBox(
+            height: 16.h,
+          ),
           BlocConsumer<VoiceCrudBloc, VoiceCrudState>(
             listener: (context, state) {
               if (state.status.isSuccess) {
                 ScaffoldMessenger.of(context).showSnackBar(
-                  const SnackBar(content: Text("Файл отправлен ✅")),
+                 SnackBar(content: Text(state.voiceData?.detail ?? 'Success')),
                 );
               } else if (state.status.isError) {
                 ScaffoldMessenger.of(context).showSnackBar(
-                  SnackBar(content: Text("Ошибка: ${state.error}")),
+                  SnackBar(content: Text("Error: ${state.error}")),
                 );
               }
             },
             builder: (context, state) {
               if (state.status.isLoading) {
-                return const CircularProgressIndicator();
+                return CircularProgressIndicator(
+                  color: color.button.bgSecondary,
+                );
               }
               return const SizedBox.shrink();
             },

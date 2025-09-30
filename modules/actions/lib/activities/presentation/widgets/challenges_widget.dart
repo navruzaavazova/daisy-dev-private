@@ -43,8 +43,8 @@ class _ChallengesWidgetState extends State<ChallengesWidget> {
 
           final activitiesToday =
               (state.activities?.results ?? []).where((activity) {
-            final start = activity.startTime;
-            final end = activity.endTime;
+            final start = activity.startTime ?? DateTime.now();
+            final end = activity.endTime ?? DateTime.now();
             return start.isBefore(todayEnd) && end.isAfter(todayStart);
           }).toList();
 
@@ -121,7 +121,7 @@ class _ChallengesWidgetState extends State<ChallengesWidget> {
                         .map((e) {
                       return ChallengeTaskTile(
                         task: ChallengeTask(
-                          title: e.title,
+                          title: e.title ?? '',
                           status: ActionStatusEx.fromString(
                             e.status,
                           ),

@@ -1,16 +1,14 @@
 import 'package:freezed_annotation/freezed_annotation.dart';
 
 part 'event_response_dto.g.dart';
+
 @JsonSerializable(
   fieldRename: FieldRename.snake,
 )
 class EventResponseDto {
   const EventResponseDto({
     required this.id,
-    this.customEventId,
     required this.user,
-    this.task,
-    required this.title,
     required this.description,
     required this.startTime,
     required this.endTime,
@@ -30,40 +28,46 @@ class EventResponseDto {
     required this.isSyncedWithGoogleCalendar,
     required this.relatedPeople,
     required this.relatedPeopleDetails,
+    this.customEventId,
+    this.task,
+    required this.title,
+    this.hasActivity,
+    this.activityId,
     this.completedAt,
     required this.createdAt,
     required this.updatedAt,
   });
   factory EventResponseDto.fromJson(Map<String, dynamic> json) =>
       _$EventResponseDtoFromJson(json);
-      final int id;
-      final String? customEventId;
-      final int user;
-      final int? task;
-      final String title;
-      final String description;
-      final DateTime startTime;
-      final DateTime endTime;
-      final String duration;
-      final int durationSeconds;
-      final int durationMinutes;
-      final int durationHours;
-      final int category;
-      final String categoryDisplay;
-      final int subCategory;
-      final String subCategoryDisplay;
-      final String status;
-      final String statusDisplay;
-      final String source;
-      final String sourceDisplay;
-      final bool isVoiceAdded;
-      final bool isSyncedWithGoogleCalendar;
-      final List<int>? relatedPeople;
-      final List<dynamic>? relatedPeopleDetails;
-      final DateTime? completedAt;
-      final DateTime createdAt;
-      final DateTime updatedAt;
-
+  final int id;
+  final String? customEventId;
+  final int user;
+  final int? task;
+  final String title;
+  final String description;
+  final DateTime startTime;
+  final DateTime endTime;
+  final String duration;
+  final int durationSeconds;
+  final int durationMinutes;
+  final int durationHours;
+  final int category;
+  final String categoryDisplay;
+  final int subCategory;
+  final String subCategoryDisplay;
+  final String status;
+  final String statusDisplay;
+  final String source;
+  final String sourceDisplay;
+  final String? hasActivity;
+  final int? activityId;
+  final bool isVoiceAdded;
+  final bool isSyncedWithGoogleCalendar;
+  final List<int>? relatedPeople;
+  final List<dynamic>? relatedPeopleDetails;
+  final DateTime? completedAt;
+  final DateTime createdAt;
+  final DateTime updatedAt;
 }
 
 // Example JSON response

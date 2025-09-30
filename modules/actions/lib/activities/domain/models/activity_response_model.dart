@@ -2,11 +2,6 @@ class ActivityResponseModel {
   const ActivityResponseModel({
     required this.id,
     required this.user,
-    required this.event,
-    required this.title,
-    required this.startTime,
-    required this.endTime,
-    required this.duration,
     required this.durationSeconds,
     required this.durationMinutes,
     required this.durationHours,
@@ -19,14 +14,21 @@ class ActivityResponseModel {
     required this.isVoiceAdded,
     required this.createdAt,
     required this.updatedAt,
+    this.customActivityId,
+    this.event,
+    this.title,
+    this.startTime,
+    this.endTime,
+    this.duration,
   });
   final int id;
+  final String? customActivityId;
   final int user;
-  final int event;
-  final String title;
-  final DateTime startTime;
-  final DateTime endTime;
-  final String duration;
+  final int? event;
+  final String? title;
+  final DateTime? startTime;
+  final DateTime? endTime;
+  final String? duration;
   final int durationSeconds;
   final int durationMinutes;
   final int durationHours;

@@ -67,6 +67,7 @@ class EventsRemoteDataSource {
       EventsQueryRequestDto query) async {
     return _apiService.get(
       Endpoints.events,
+      params: query.toJson(),
       parser: ObjectParser(
         EventsListResponseDto.fromJson,
       ),

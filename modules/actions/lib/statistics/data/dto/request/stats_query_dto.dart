@@ -1,22 +1,23 @@
+import 'package:freezed_annotation/freezed_annotation.dart';
+
+part 'stats_query_dto.g.dart';
+
+@JsonSerializable(
+  fieldRename: FieldRename.snake,
+  includeIfNull: false,
+)
 class StatsQueryDto {
   const StatsQueryDto({
     this.startTime,
     this.endTime,
     this.categoryId,
+    this.compact,
   });
+
+  Map<String, dynamic> toJson() => _$StatsQueryDtoToJson(this);
 
   final DateTime? startTime;
   final DateTime? endTime;
   final int? categoryId;
-
-  Map<String, dynamic> toQuery() {
-    final query = <String, dynamic>{
-      'start_time': startTime?.toUtc().toIso8601String(),
-      'end_time': endTime?.toUtc().toIso8601String(),
-      'category_id': categoryId,
-    };
-
-    query.removeWhere((_, v) => v == null);
-    return query;
-  }
+  final bool? compact;
 }

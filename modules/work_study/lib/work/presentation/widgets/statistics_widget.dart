@@ -13,54 +13,46 @@ class StatisticsWidget extends StatefulWidget {
 
 class _StatisticsWidgetState extends State<StatisticsWidget> {
   @override
+  initState() {
+    super.initState();
+    context.read<DailyStatsBloc>().add(
+          SetDailyStatsEvent(
+            startTime: DateTime.now(),
+            endTime: DateTime.now().add(
+              const Duration(
+                days: 6,
+              ),
+            ),
+          ),
+        );
+  }
+
+  @override
   Widget build(BuildContext context) {
     final locale = context.workLocale;
     final textStyle = context.themes.textStyles;
     final color = context.themes.colors;
 
-    return BlocBuilder<GetActivitiesBloc, GetActivitiesState>(
+    return BlocBuilder<DailyStatsBloc, DailyStatsState>(
       builder: (context, state) {
         if (state.status.isSuccess) {
-          final activities = state.activities?.results ?? [];
+          final activities = state.dailyStats ?? [];
 
-          late final List<DateTime> days;
-          late final List<HarmonicBarData> bars;
-          late final int globalMax;
-
-          if (activities.isEmpty) {
-            final now = DateTime.now();
-            days = List.generate(
-              7,
-              (i) => DateTime(now.year, now.month, now.day + i),
+          // Превращаем респонс в удобный формат
+          final bars = activities.map((e) {
+            return HarmonicBarData(
+              done: e.completed,
+              total: e.total,
             );
-            bars = List.generate(7, (_) => HarmonicBarData(done: 0, total: 0));
-            globalMax = 0;
-          } else {
-            final allDates = activities
-              ..sort((a, b) => a.startTime.compareTo(b.startTime));
-            final minDate = allDates.first.startTime;
-            days = List.generate(
-              7,
-              (i) => DateTime(minDate.year, minDate.month, minDate.day + i),
-            );
+          }).toList();
 
-            bars = days.map((day) {
-              final activitiesToday = activities.where((e) {
-                return e.startTime.isBefore(day.add(const Duration(days: 1))) &&
-                    e.endTime.isAfter(day);
-              }).toList();
+          final days = activities.map((e) {
+            return DateTime.parse(e.day); // ISO-строка в DateTime
+          }).toList();
 
-              final total = activitiesToday.length;
-              final done = activitiesToday
-                  .where((e) => ActionStatusEx.fromString(e.status).isCompleted)
-                  .length;
-
-              return HarmonicBarData(done: done, total: total);
-            }).toList();
-
-            globalMax =
-                bars.map((b) => b.total).reduce((a, b) => a > b ? a : b);
-          }
+          final globalMax = bars.isEmpty
+              ? 0
+              : bars.map((b) => b.total).reduce((a, b) => a > b ? a : b);
 
           return Padding(
             padding: EdgeInsets.only(
@@ -132,8 +124,10 @@ class _StatisticsWidgetState extends State<StatisticsWidget> {
             crossAxisAlignment: CrossAxisAlignment.end,
             children: List.generate(7, (index) {
               return Shimmer.fromColors(
-                baseColor: color.containerColors.pantoneBgColor.withValues(alpha: 0.4),
-                highlightColor: color.containerColors.bgColor.withValues(alpha: 0.4),
+                baseColor:
+                    color.containerColors.pantoneBgColor.withValues(alpha: 0.4),
+                highlightColor:
+                    color.containerColors.bgColor.withValues(alpha: 0.4),
                 child: Container(
                   height: 110.h,
                   width: 35.w,

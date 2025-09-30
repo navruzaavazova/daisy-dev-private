@@ -228,6 +228,7 @@ class _AddActivityState extends State<AddActivity> {
 
                                 bloc.add(
                                       SetCreateActivityEvent(
+                                        customActivityId: "custom_activity_${DateTime.now().millisecondsSinceEpoch}",
                                         event: widget.eventId,
                                         title: _titleController.text,
                                         subCategory: _selectedCategory ?? 1,

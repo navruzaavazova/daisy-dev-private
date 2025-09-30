@@ -5,11 +5,16 @@ import 'package:flutter/services.dart';
 
 class AddEventScreen extends StatefulWidget {
   const AddEventScreen(
-      {super.key, required this.router, required this.isEdit, this.eventId});
+      {super.key,
+      required this.router,
+      required this.isEdit,
+      required this.categoryId,
+      this.eventId});
 
   final AddEventRouter router;
   final bool isEdit;
   final int? eventId;
+  final int categoryId;
 
   @override
   State<AddEventScreen> createState() => _AddEventScreenState();
@@ -69,7 +74,7 @@ class _AddEventScreenState extends State<AddEventScreen> {
       body: BlocConsumer<CreateEventBloc, CreateEventState>(
         listener: (context, state) {
           if (state.status.isSuccess) {
-            widget.router.navigateToEvents(context);
+            widget.router.navigateToEvents(categoryId: widget.categoryId, context: context);
             ScaffoldMessenger.of(context).showSnackBar(
               SnackBar(
                 content: Text(
@@ -339,7 +344,7 @@ class _AddEventScreenState extends State<AddEventScreen> {
                           ));
                           return;
                         }
-                         if (description.isEmpty) {
+                        if (description.isEmpty) {
                           ScaffoldMessenger.of(context).showSnackBar(SnackBar(
                             content: Text('Description ${locale.canNotBeEmpty}',
                                 style: textStyle.body.mBody14),

@@ -3,9 +3,21 @@ import 'package:common_base/common_base.dart';
 import 'package:flutter/material.dart';
 import 'package:work_study/work_study.dart';
 
-class RememberBalanceWidget extends StatelessWidget {
+class RememberBalanceWidget extends StatefulWidget {
   const RememberBalanceWidget({super.key});
 
+  @override
+  State<RememberBalanceWidget> createState() => _RememberBalanceWidgetState();
+}
+
+class _RememberBalanceWidgetState extends State<RememberBalanceWidget> {
+  @override
+  initState() {
+    super.initState();
+    context.read<BalanceStatsBloc>().add(
+          SetBalanceStatsEvent(),
+        );
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -14,23 +26,27 @@ class RememberBalanceWidget extends StatelessWidget {
     final color = context.themes.colors;
     final asset = Assets.icons;
 
-    return BlocBuilder<GetActivitiesBloc, GetActivitiesState>(
+    return BlocBuilder<BalanceStatsBloc, BalanceStatsState>(
       builder: (context, state) {
-        final activities = state.activities?.results ?? [];
-
-        final totalAll = activities.length;
-        final doneAll = activities
-            .where((e) => ActionStatusEx.fromString(e.status).isCompleted)
-            .length;
-
-        int percent;
-        if (totalAll == 0) {
-          percent = 0;
-        } else if (doneAll == 0) {
-          // есть задачи, но нет выполненных → минимальный процент
-          percent = 5;
-        } else {
-          percent = ((doneAll / totalAll) * 100).round();
+        if (state.status.isSuccess) {}
+        final workPercentage = state.balanceStats ?? [];
+        double getPercentage(int categoryId) {
+          return workPercentage
+              .firstWhere(
+                (e) => e.categoryId == categoryId,
+                orElse: () => BalanceStatsResponseModel(
+                  categoryId: categoryId,
+                  categoryName: '',
+                  plannedHours: 0,
+                  actualHours: 0,
+                  difference: 0,
+                  percentage: 0,
+                  balanceStatus: '',
+                  startTime: '',
+                  endTime: '',
+                ),
+              )
+              .percentage;
         }
 
         return Column(
@@ -55,7 +71,8 @@ class RememberBalanceWidget extends StatelessWidget {
                     ),
                     IconSliderTextRow(
                       icon: asset.workIcon.svg(width: 13.w, height: 11.h),
-                      value: "$percent", // тут подставляем рассчитанный %
+                      value:
+                          getPercentage(1).toStringAsFixed(0),
                       sliderBorderColor:
                           color.progressColors.darkIndicatorColor,
                       sliderFillColor: color.progressColors.darkIndicatorColor,
@@ -80,7 +97,7 @@ class RememberBalanceWidget extends StatelessWidget {
                       width: 13.w,
                       height: 11.h,
                     ),
-                    value: "0",
+                    value:  getPercentage(2).toStringAsFixed(0),
                     sliderBorderColor: color.progressColors.highColor,
                     sliderFillColor: color.progressColors.liteIndicatorColor,
                     sliderBgColor: color.bgColors.transparent,
@@ -91,7 +108,7 @@ class RememberBalanceWidget extends StatelessWidget {
                       width: 13.w,
                       height: 12.h,
                     ),
-                    value: "0",
+                    value:  getPercentage(3).toStringAsFixed(0),
                     sliderBorderColor: color.progressColors.highColor,
                     sliderFillColor: color.progressColors.liteIndicatorColor,
                     sliderBgColor: color.bgColors.transparent,

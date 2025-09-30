@@ -129,6 +129,18 @@ abstract class L10n {
   /// In en, this message translates to:
   /// **'Example'**
   String get example;
+
+  /// No description provided for @askSomething.
+  ///
+  /// In en, this message translates to:
+  /// **'Ask something...'**
+  String get askSomething;
+
+  /// No description provided for @somethingWentWrong.
+  ///
+  /// In en, this message translates to:
+  /// **'Something went wrong'**
+  String get somethingWentWrong;
 }
 
 class _L10nDelegate extends LocalizationsDelegate<L10n> {

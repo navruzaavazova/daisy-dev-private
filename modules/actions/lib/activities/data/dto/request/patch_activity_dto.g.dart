@@ -8,6 +8,7 @@ part of 'patch_activity_dto.dart';
 
 PatchActivityDto _$PatchActivityDtoFromJson(Map<String, dynamic> json) =>
     PatchActivityDto(
+      customActivityId: json['custom_activity_id'] as String,
       event: (json['event'] as num?)?.toInt(),
       title: json['title'] as String?,
       startTime: json['start_time'] == null
@@ -22,6 +23,7 @@ PatchActivityDto _$PatchActivityDtoFromJson(Map<String, dynamic> json) =>
 
 Map<String, dynamic> _$PatchActivityDtoToJson(PatchActivityDto instance) =>
     <String, dynamic>{
+      'custom_activity_id': instance.customActivityId,
       'event': instance.event,
       'title': instance.title,
       'start_time': instance.startTime?.toIso8601String(),

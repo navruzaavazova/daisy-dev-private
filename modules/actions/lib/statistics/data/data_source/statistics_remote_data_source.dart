@@ -11,8 +11,8 @@ class StatisticsRemoteDataSource {
   Future<List<SummaryStatsResponseDto>> getSummaryStats(
       StatsQueryDto query) async {
     return _apiService.get(
-      Endpoints.activities,
-      params: query.toQuery(),
+      Endpoints.commonStats,
+      params: query.toJson(),
       parser: ListParser(
         SummaryStatsResponseDto.fromJson,
       ),
@@ -22,10 +22,31 @@ class StatisticsRemoteDataSource {
   Future<List<DailyStatsResponseDto>> getDailyStats(
       StatsQueryDto query) async {
     return _apiService.get(
-      Endpoints.activities,
-      params: query.toQuery(),
+      Endpoints.dailyStats,
+      params: query.toJson(),
       parser: ListParser(
         DailyStatsResponseDto.fromJson,
+      ),
+    );
+  }
+  Future<List<BalanceStatsResponseDto>> getBalanceStats(
+      StatsQueryDto query) async {
+    return _apiService.get(
+      Endpoints.balanceStats,
+      params: query.toJson(),
+      parser: ListParser(
+        BalanceStatsResponseDto.fromJson,
+      ),
+    );
+  }
+
+  Future<List<CategoryStatsResponseDto>> getCategoryStats(
+      StatsQueryDto query) async {
+    return _apiService.get(
+      Endpoints.categoryStats,
+      params: query.toJson(),
+      parser: ListParser(
+        CategoryStatsResponseDto.fromJson,
       ),
     );
   }

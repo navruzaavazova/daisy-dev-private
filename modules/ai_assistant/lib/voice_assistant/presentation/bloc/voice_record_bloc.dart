@@ -1,4 +1,5 @@
 import 'dart:async';
+import 'dart:io';
 
 import 'package:ai_assistant/ai_assistant.dart';
 import 'package:common_base/common_base.dart';
@@ -32,7 +33,10 @@ class VoiceRecordBloc extends BaseBloc<VoiceRecordEvent, VoiceRecordState> {
 
   Future<String> _tmpFilePath() async {
     final dir = await getTemporaryDirectory();
-    return '${dir.path}/voice_${DateTime.now().millisecondsSinceEpoch}.m4a';
+    if (Platform.isIOS) {
+      return '${dir.path}/voice_${DateTime.now().millisecondsSinceEpoch}.m4a';
+    }
+    return '${dir.path}/voice_${DateTime.now().millisecondsSinceEpoch}.mp3';
   }
 
   double _dbfsToLinear(double db) {

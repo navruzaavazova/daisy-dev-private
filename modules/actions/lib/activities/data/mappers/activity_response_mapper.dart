@@ -4,6 +4,7 @@ extension ActivityResponseMapper on ActivityResponseDto {
   ActivityResponseModel toEntity() {
     return ActivityResponseModel(
       id: id,
+      customActivityId: customActivityId,
       user: user,
       event: event,
       title: title,

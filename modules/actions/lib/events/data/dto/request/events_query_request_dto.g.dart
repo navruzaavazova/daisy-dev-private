@@ -32,21 +32,24 @@ EventsQueryRequestDto _$EventsQueryRequestDtoFromJson(
 Map<String, dynamic> _$EventsQueryRequestDtoToJson(
         EventsQueryRequestDto instance) =>
     <String, dynamic>{
-      'category': instance.category,
-      'completed_date_from': instance.completedDateFrom,
-      'completed_date_to': instance.completedDateTo,
-      'end_date_from': instance.endDateFrom,
-      'end_date_to': instance.endDateTo,
-      'is_synced_with_google_calendar': instance.isSyncedWithGoogleCalendar,
-      'is_voice_added': instance.isVoiceAdded,
-      'ordering': instance.ordering,
-      'page': instance.page,
-      'page_size': instance.pageSize,
-      'q': instance.q,
-      'source': instance.source,
-      'start_date_from': instance.startDateFrom,
-      'start_date_to': instance.startDateTo,
-      'status': instance.status,
-      'sub_category': instance.subCategory,
-      'task_id': instance.taskId,
+      if (instance.category case final value?) 'category': value,
+      if (instance.completedDateFrom case final value?)
+        'completed_date_from': value,
+      if (instance.completedDateTo case final value?)
+        'completed_date_to': value,
+      if (instance.endDateFrom case final value?) 'end_date_from': value,
+      if (instance.endDateTo case final value?) 'end_date_to': value,
+      if (instance.isSyncedWithGoogleCalendar case final value?)
+        'is_synced_with_google_calendar': value,
+      if (instance.isVoiceAdded case final value?) 'is_voice_added': value,
+      if (instance.ordering case final value?) 'ordering': value,
+      if (instance.page case final value?) 'page': value,
+      if (instance.pageSize case final value?) 'page_size': value,
+      if (instance.q case final value?) 'q': value,
+      if (instance.source case final value?) 'source': value,
+      if (instance.startDateFrom case final value?) 'start_date_from': value,
+      if (instance.startDateTo case final value?) 'start_date_to': value,
+      if (instance.status case final value?) 'status': value,
+      if (instance.subCategory case final value?) 'sub_category': value,
+      if (instance.taskId case final value?) 'task_id': value,
     };

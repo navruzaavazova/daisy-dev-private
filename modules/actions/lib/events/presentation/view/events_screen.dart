@@ -3,9 +3,14 @@ import 'package:common_base/common_base.dart';
 import 'package:flutter/material.dart';
 
 class EventsScreen extends StatefulWidget {
-  const EventsScreen({super.key, required this.router});
+  const EventsScreen({
+    super.key,
+    required this.router,
+    required this.categoryId,
+  });
 
   final EventsRouter router;
+  final int categoryId;
 
   @override
   State<EventsScreen> createState() => _EventsScreenState();
@@ -17,24 +22,22 @@ class _EventsScreenState extends State<EventsScreen> {
   void initState() {
     super.initState();
     context.read<GetEventsListBloc>().add(
-          FetchEventsListEvent(),
+          FetchEventsListEvent(
+            category: "${widget.categoryId}",
+          ),
         );
-        context.read<GetEventsListBloc>().add(
-        FetchEventsListEvent(),
-      );
 
-  _scrollController.addListener(() {
-    if (_scrollController.position.pixels >=
-        _scrollController.position.maxScrollExtent - 200) {
-      final bloc = context.read<GetEventsListBloc>();
-      final state = bloc.state;
+    _scrollController.addListener(() {
+      if (_scrollController.position.pixels >=
+          _scrollController.position.maxScrollExtent - 200) {
+        final bloc = context.read<GetEventsListBloc>();
+        final state = bloc.state;
 
-      if (state.eventsList?.next != null && !state.status.isLoading) {
-        bloc.add(FetchNextPageEvent(state.eventsList?.next ?? ''));
+        if (state.eventsList?.next != null && !state.status.isLoading) {
+          bloc.add(FetchNextPageEvent(state.eventsList?.next ?? ''));
+        }
       }
-    }
-  });
-
+    });
   }
 
   @override
@@ -138,6 +141,7 @@ class _EventsScreenState extends State<EventsScreen> {
                       bgColor: color.containerColors.bgColor,
                       child: AddEventTile(
                         toAddEvent: () => widget.router.navigateToAddEvent(
+                          categoryId: widget.categoryId,
                           context: context,
                           isEdit: false,
                         ),
@@ -235,6 +239,7 @@ class _EventsScreenState extends State<EventsScreen> {
                 bgColor: color.containerColors.bgColor,
                 child: AddEventTile(
                   toAddEvent: () => widget.router.navigateToAddEvent(
+                    categoryId: widget.categoryId,
                     context: context,
                     isEdit: false,
                   ),

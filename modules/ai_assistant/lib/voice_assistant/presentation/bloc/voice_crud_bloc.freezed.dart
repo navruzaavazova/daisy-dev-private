@@ -15,7 +15,7 @@ T _$identity<T>(T value) => value;
 /// @nodoc
 mixin _$VoiceCrudState {
   Statuses get status;
-  VoiceCrudModel? get voiceData;
+  AiCrudModel? get voiceData;
   Failure? get error;
 
   /// Create a copy of VoiceCrudState
@@ -52,7 +52,7 @@ abstract mixin class $VoiceCrudStateCopyWith<$Res> {
           VoiceCrudState value, $Res Function(VoiceCrudState) _then) =
       _$VoiceCrudStateCopyWithImpl;
   @useResult
-  $Res call({Statuses status, VoiceCrudModel? voiceData, Failure? error});
+  $Res call({Statuses status, AiCrudModel? voiceData, Failure? error});
 }
 
 /// @nodoc
@@ -80,7 +80,7 @@ class _$VoiceCrudStateCopyWithImpl<$Res>
       voiceData: freezed == voiceData
           ? _self.voiceData
           : voiceData // ignore: cast_nullable_to_non_nullable
-              as VoiceCrudModel?,
+              as AiCrudModel?,
       error: freezed == error
           ? _self.error
           : error // ignore: cast_nullable_to_non_nullable
@@ -182,8 +182,7 @@ extension VoiceCrudStatePatterns on VoiceCrudState {
 
   @optionalTypeArgs
   TResult maybeWhen<TResult extends Object?>(
-    TResult Function(
-            Statuses status, VoiceCrudModel? voiceData, Failure? error)?
+    TResult Function(Statuses status, AiCrudModel? voiceData, Failure? error)?
         $default, {
     required TResult orElse(),
   }) {
@@ -211,7 +210,7 @@ extension VoiceCrudStatePatterns on VoiceCrudState {
 
   @optionalTypeArgs
   TResult when<TResult extends Object?>(
-    TResult Function(Statuses status, VoiceCrudModel? voiceData, Failure? error)
+    TResult Function(Statuses status, AiCrudModel? voiceData, Failure? error)
         $default,
   ) {
     final _that = this;
@@ -237,8 +236,7 @@ extension VoiceCrudStatePatterns on VoiceCrudState {
 
   @optionalTypeArgs
   TResult? whenOrNull<TResult extends Object?>(
-    TResult? Function(
-            Statuses status, VoiceCrudModel? voiceData, Failure? error)?
+    TResult? Function(Statuses status, AiCrudModel? voiceData, Failure? error)?
         $default,
   ) {
     final _that = this;
@@ -262,7 +260,7 @@ class _VoiceCrudState extends VoiceCrudState {
   @JsonKey()
   final Statuses status;
   @override
-  final VoiceCrudModel? voiceData;
+  final AiCrudModel? voiceData;
   @override
   final Failure? error;
 
@@ -302,7 +300,7 @@ abstract mixin class _$VoiceCrudStateCopyWith<$Res>
       __$VoiceCrudStateCopyWithImpl;
   @override
   @useResult
-  $Res call({Statuses status, VoiceCrudModel? voiceData, Failure? error});
+  $Res call({Statuses status, AiCrudModel? voiceData, Failure? error});
 }
 
 /// @nodoc
@@ -330,7 +328,7 @@ class __$VoiceCrudStateCopyWithImpl<$Res>
       voiceData: freezed == voiceData
           ? _self.voiceData
           : voiceData // ignore: cast_nullable_to_non_nullable
-              as VoiceCrudModel?,
+              as AiCrudModel?,
       error: freezed == error
           ? _self.error
           : error // ignore: cast_nullable_to_non_nullable

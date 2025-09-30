@@ -28,6 +28,7 @@ class GetEventsListBloc
     );
     final result = await _getEventsListUseCase(
       EventQueryUseCaseParams(
+        category: event.category,
         q: event.q,
         pageSize: event.pageSize,
       ),

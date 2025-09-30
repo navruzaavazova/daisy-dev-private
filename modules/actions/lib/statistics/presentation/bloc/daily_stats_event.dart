@@ -7,9 +7,9 @@ abstract class DailyStatsEvent {
 
 class SetDailyStatsEvent extends DailyStatsEvent {
   const SetDailyStatsEvent({
-    required this.startTime,
-    required this.endTime,
-    required this.categoryId,
+    this.startTime,
+    this.endTime,
+    this.categoryId,
   });
   final DateTime? startTime;
   final DateTime? endTime;

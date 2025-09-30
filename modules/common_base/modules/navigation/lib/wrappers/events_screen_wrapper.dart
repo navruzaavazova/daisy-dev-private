@@ -7,9 +7,12 @@ import 'package:navigation/navigation.dart';
 
 @RoutePage()
 class EventsScreenWrapper extends StatelessWidget {
-  const EventsScreenWrapper({super.key, this.module = const EventsDiModule()});
+  const EventsScreenWrapper({
+    required this.categoryId,
+    super.key, this.module = const EventsDiModule()});
 
   final EventsDiModule module;
+  final int categoryId;
 
   @override
   Widget build(BuildContext context) {
@@ -22,6 +25,7 @@ class EventsScreenWrapper extends StatelessWidget {
           return BlocProvider<GetEventsListBloc>(
             create: (_) => bloc,
             child: EventsScreen(
+              categoryId: categoryId,
               router: EventsRouterImpl(),
             ),
           );

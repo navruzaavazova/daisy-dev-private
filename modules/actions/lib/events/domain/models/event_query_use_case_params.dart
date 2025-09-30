@@ -1,5 +1,5 @@
 class EventQueryUseCaseParams {
-  const EventQueryUseCaseParams({
+  EventQueryUseCaseParams({
     this.category,
     this.completedDateFrom,
     this.completedDateTo,
@@ -7,7 +7,7 @@ class EventQueryUseCaseParams {
     this.endDateTo,
     this.isSyncedWithGoogleCalendar,
     this.isVoiceAdded,
-    this.ordering = '-created_at',
+    this.ordering,
     this.page,
     this.pageSize,
     this.q,
@@ -25,7 +25,7 @@ class EventQueryUseCaseParams {
 
   return EventQueryUseCaseParams(
     category: qp['category'],
-    ordering: qp['ordering'] ?? '-created_at',
+    ordering: qp['ordering'],
     page: int.tryParse(qp['page'] ?? ''),
     pageSize: int.tryParse(qp['page_size'] ?? ''),
     q: qp['q'],
@@ -44,7 +44,7 @@ class EventQueryUseCaseParams {
   final String? endDateTo;
   final bool? isSyncedWithGoogleCalendar;
   final bool? isVoiceAdded;
-  final String ordering;
+  final String? ordering;
   final int? page;
   final int? pageSize;
   final String? q;

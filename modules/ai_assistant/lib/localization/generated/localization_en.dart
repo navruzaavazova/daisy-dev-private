@@ -30,4 +30,10 @@ class L10nEn extends L10n {
 
   @override
   String get example => 'Example';
+
+  @override
+  String get askSomething => 'Ask something...';
+
+  @override
+  String get somethingWentWrong => 'Something went wrong';
 }

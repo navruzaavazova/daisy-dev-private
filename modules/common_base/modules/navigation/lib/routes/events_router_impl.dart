@@ -8,11 +8,13 @@ class EventsRouterImpl implements EventsRouter {
   void navigateToAddEvent({
     required BuildContext context,
     required bool isEdit,
+    required int categoryId,
     int? eventId,
   }) =>
       context.router.push(
         AddEventScreenRoute(
           isEdit: isEdit,
+          categoryId: categoryId,
           eventId: eventId,
         ),
       );

@@ -75,7 +75,7 @@ class ActivityTile extends StatelessWidget {
             spacing: 7.h,
             children: [
               Text(
-                duration,
+                Formatter.cutAfterDot(duration),
                 style: textStyle.body.sbBody32.copyWith(
                   fontSize: duration.length > 8
                       ? 24

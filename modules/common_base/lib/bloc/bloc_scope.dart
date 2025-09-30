@@ -22,16 +22,31 @@ class BlocScope extends StatelessWidget {
           ),
         ),
         BlocProvider(
+          create: (context) => BalanceStatsBloc(
+            balanceStatsUseCase: diModule.get<BalanceStatsUseCase>(),
+          ),
+        ),
+        BlocProvider(
+          create: (context) => CategoryStatsBloc(
+            categoryStatsUseCase: diModule.get<CategoryStatsUseCase>(),
+          ),
+        ),
+        BlocProvider(
           create: (context) => VoiceCrudBloc(
             voiceCrudUseCase: diModule.get<VoiceCrudUseCase>(),
           ),
         ),
         BlocProvider(
-          create: (context) => VoiceRecordBloc(
-            // startRecordUseCase: diModule.get<StartRecordUseCase>(),
-            // stopRecordUseCase: diModule.get<StopRecordUseCase>(),
-            // getAmplitudeUseCase: diModule.get<GetAmplitudeUseCase>(),
+          create: (context) => TextCrudBloc(
+            textCrudUseCase: diModule.get<TextCrudUseCase>(),
           ),
+        ),
+        BlocProvider(
+          create: (context) => VoiceRecordBloc(
+              // startRecordUseCase: diModule.get<StartRecordUseCase>(),
+              // stopRecordUseCase: diModule.get<StopRecordUseCase>(),
+              // getAmplitudeUseCase: diModule.get<GetAmplitudeUseCase>(),
+              ),
         ),
       ],
       child: child,

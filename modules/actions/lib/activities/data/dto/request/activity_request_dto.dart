@@ -1,23 +1,25 @@
 import 'package:freezed_annotation/freezed_annotation.dart';
 
 part 'activity_request_dto.g.dart';
+
 @JsonSerializable(
   fieldRename: FieldRename.snake,
 )
 class ActivityRequestDto {
   const ActivityRequestDto({
-    required this.event,
-    required this.title,
-    required this.startTime,
-    required this.endTime,
+    required this.customActivityId,
     required this.subCategory,
     required this.status,
-    });
-
-  final int event;
-  final String title;
-  final DateTime startTime;
-  final DateTime endTime;
+    this.event,
+    this.title,
+    this.startTime,
+    this.endTime,
+  });
+  final String customActivityId;
+  final int? event;
+  final String? title;
+  final DateTime? startTime;
+  final DateTime? endTime;
   final int subCategory;
   final String status;
   final bool isVoiceAdded = false;

@@ -81,6 +81,9 @@ class Endpoints {
 
   static const commonStats = '/api/v1/stats/summary/';
 
+  static const balanceStats = '/api/v1/stats/balance/';
+
+  static const categoryStats = '/api/v1/stats/category/';
 
   //Interaction Logs
   static const interactionLogs = '/api/v1/interaction-logs/';
@@ -88,7 +91,10 @@ class Endpoints {
       '/api/v1/interaction-logs/bulk-delete/';
   static const interactionLogsStats = '/api/v1/interaction-logs/stats/';
 
-
   //Voice Assistant
   static const voiceCrud = '/api/v1/assistant/voice-crud/';
+
+  //Text Assistant
+  static const textCrud = '/api/v1/assistant/text-crud/';
+  
 }

@@ -1,3 +1,4 @@
+import 'package:ai_assistant/ai_assistant.dart';
 import 'package:common_base/common_base.dart';
 import 'package:family_relationships/family_relationships.dart';
 import 'package:flutter/material.dart';
@@ -37,101 +38,117 @@ class FamilyScreen extends StatelessWidget {
         padding: EdgeInsets.all(
           10.h,
         ),
-        child: Column(
-          spacing: 10.h,
-          children: [
-            CommonContainer(
-              borderRadius: 15.r,
-              borderColor: color.containerColors.pastelBgColor.withValues(
-                alpha: 0.7,
-              ),
-              bgColor: color.containerColors.bgColor,
-              child: Stack(
-                children: [
-                  Positioned(
-                    bottom: 1,
-                    left: 1,
-                    right: 1,
-                    child: Container(
-                      height: 50.h,
-                      decoration: BoxDecoration(
-                        color: color.chartColors.lowGradientColor,
-                        borderRadius: BorderRadius.only(
-                          bottomLeft: Radius.circular(
-                            15.r,
-                          ),
-                          bottomRight: Radius.circular(
-                            15.r,
+        child: SingleChildScrollView(
+          child: Column(
+            spacing: 10.h,
+            children: [
+              CommonContainer(
+                borderRadius: 15.r,
+                borderColor: color.containerColors.pastelBgColor.withValues(
+                  alpha: 0.7,
+                ),
+                bgColor: color.containerColors.bgColor,
+                child: Stack(
+                  children: [
+                    Positioned(
+                      bottom: 1,
+                      left: 1,
+                      right: 1,
+                      child: Container(
+                        height: 50.h,
+                        decoration: BoxDecoration(
+                          color: color.chartColors.lowGradientColor,
+                          borderRadius: BorderRadius.only(
+                            bottomLeft: Radius.circular(
+                              15.r,
+                            ),
+                            bottomRight: Radius.circular(
+                              15.r,
+                            ),
                           ),
                         ),
                       ),
                     ),
+                    DynamicActivityChart(),
+                  ],
+                ),
+              ),
+              Row(
+                mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                children: [
+                  CommonContainer(
+                    borderRadius: 15.r,
+                    width: 172.w,
+                    height: 180.h,
+                    borderColor: color.containerColors.pastelBgColor.withValues(
+                      alpha: 0.7,
+                    ),
+                    bgColor: color.containerColors.bgColor,
+                    child: ProportionalBlocks(
+                      height: 170.h,
+                      width: double.infinity,
+                      sections: [
+                        PercentSection(
+                          label: locale.family,
+                          percent: 30,
+                          color: color.containerColors.pastelBgColor,
+                        ),
+                        PercentSection(
+                          label: locale.parents,
+                          percent: 40,
+                          color: color.containerColors.pantoneBgColor,
+                        ),
+                        PercentSection(
+                          label: locale.friends,
+                          percent: 30,
+                          color: color.containerColors.bgColor,
+                        ),
+                      ],
+                    ),
                   ),
-                  DynamicActivityChart(),
+                  CommonContainer(
+                    borderRadius: 15.r,
+                    height: 180.h,
+                    width: 172.w,
+                    borderColor: color.containerColors.pastelBgColor.withValues(
+                      alpha: 0.7,
+                    ),
+                    bgColor: color.containerColors.bgColor,
+                    child: AutoTipsWidget(
+                      tips: [
+                        "You rarely communicate with friends, maybe you could arrange a meeting?",
+                        "Remember to keep in touch with your family more often.",
+                        "Try organizing a group activity this weekend!",
+                      ],
+                    ),
+                  ),
                 ],
               ),
-            ),
-            Row(
-              mainAxisAlignment: MainAxisAlignment.spaceBetween,
-              children: [
-                CommonContainer(
+              GestureDetector(
+                onTap: () => router.navigateToEvents(
+                  context: context,
+                  categoryId: 3,
+                ),
+                child: CommonContainer(
                   borderRadius: 15.r,
-                  width: 172.w,
-                  height: 180.h,
                   borderColor: color.containerColors.pastelBgColor.withValues(
                     alpha: 0.7,
                   ),
                   bgColor: color.containerColors.bgColor,
-                  child: ProportionalBlocks(
-                    height: 170.h,
-                    width: double.infinity,
-                    sections: [
-                      PercentSection(
-                        label: locale.family,
-                        percent: 30,
-                        color: color.containerColors.pastelBgColor,
-                      ),
-                      PercentSection(
-                        label: locale.parents,
-                        percent: 40,
-                        color: color.containerColors.pantoneBgColor,
-                      ),
-                      PercentSection(
-                        label: locale.friends,
-                        percent: 30,
-                        color: color.containerColors.bgColor,
-                      ),
-                    ],
-                  ),
+                  child: EventsWidget(),
                 ),
-                CommonContainer(
-                  borderRadius: 15.r,
-                  height: 180.h,
-                  width: 172.w,
-                  borderColor: color.containerColors.pastelBgColor.withValues(
-                    alpha: 0.7,
-                  ),
-                  bgColor: color.containerColors.bgColor,
-                  child: AutoTipsWidget(
-                    tips: [
-                      "You rarely communicate with friends, maybe you could arrange a meeting?",
-                      "Remember to keep in touch with your family more often.",
-                      "Try organizing a group activity this weekend!",
-                    ],
-                  ),
-                ),
-              ],
-            ),
-            CommonContainer(
-              borderRadius: 15.r,
-              borderColor: color.containerColors.pastelBgColor.withValues(
-                alpha: 0.7,
-              ),
-              bgColor: color.containerColors.bgColor,
-              child: EventsWidget(),
-            )
-          ],
+              )
+            ],
+          ),
         ),
+      ),
+      bottomNavigationBar: Padding(
+        padding: EdgeInsets.only(
+          bottom: 20.h,
+          left: 10.w,
+          right: 10.w,
+        ),
+        child: AssistantTextField(),
       ),
     );
   }

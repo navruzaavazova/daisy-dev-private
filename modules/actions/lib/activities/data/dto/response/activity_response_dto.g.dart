@@ -10,11 +10,6 @@ ActivityResponseDto _$ActivityResponseDtoFromJson(Map<String, dynamic> json) =>
     ActivityResponseDto(
       id: (json['id'] as num).toInt(),
       user: (json['user'] as num).toInt(),
-      event: (json['event'] as num).toInt(),
-      title: json['title'] as String,
-      startTime: DateTime.parse(json['start_time'] as String),
-      endTime: DateTime.parse(json['end_time'] as String),
-      duration: json['duration'] as String,
       durationSeconds: (json['duration_seconds'] as num).toInt(),
       durationMinutes: (json['duration_minutes'] as num).toInt(),
       durationHours: (json['duration_hours'] as num).toInt(),
@@ -27,17 +22,28 @@ ActivityResponseDto _$ActivityResponseDtoFromJson(Map<String, dynamic> json) =>
       isVoiceAdded: json['is_voice_added'] as bool,
       createdAt: DateTime.parse(json['created_at'] as String),
       updatedAt: DateTime.parse(json['updated_at'] as String),
+      customActivityId: json['custom_activity_id'] as String?,
+      event: (json['event'] as num?)?.toInt(),
+      title: json['title'] as String?,
+      startTime: json['start_time'] == null
+          ? null
+          : DateTime.parse(json['start_time'] as String),
+      endTime: json['end_time'] == null
+          ? null
+          : DateTime.parse(json['end_time'] as String),
+      duration: json['duration'] as String?,
     );
 
 Map<String, dynamic> _$ActivityResponseDtoToJson(
         ActivityResponseDto instance) =>
     <String, dynamic>{
       'id': instance.id,
+      'custom_activity_id': instance.customActivityId,
       'user': instance.user,
       'event': instance.event,
       'title': instance.title,
-      'start_time': instance.startTime.toIso8601String(),
-      'end_time': instance.endTime.toIso8601String(),
+      'start_time': instance.startTime?.toIso8601String(),
+      'end_time': instance.endTime?.toIso8601String(),
       'duration': instance.duration,
       'duration_seconds': instance.durationSeconds,
       'duration_minutes': instance.durationMinutes,

@@ -198,4 +198,11 @@ class Formatter {
 
   static double unmaskAmount(String text) =>
       double.tryParse(text.replaceAll(' ', '').replaceAll(',', '.')) ?? 0;
+
+  static String cutAfterDot(String value) {
+    if (value.contains('.')) {
+      return value.split('.').first;
+    }
+    return value;
+  }
 }

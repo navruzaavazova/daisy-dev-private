@@ -11,13 +11,11 @@ class StatisticsDiModule extends BaseDiModule {
         apiService: getIt<ApiService>(),
       ),
     );
-
     getIt.registerFactory<StatisticsRepository>(
       () => StatisticsRepositoryImpl(
         statisticsRemoteDataSource: getIt<StatisticsRemoteDataSource>(),
       ),
     );
-
     getIt.registerFactory<DailyStatsUseCase>(
       () => DailyStatsUseCase(
         repository: getIt<StatisticsRepository>(),
@@ -28,7 +26,16 @@ class StatisticsDiModule extends BaseDiModule {
         repository: getIt<StatisticsRepository>(),
       ),
     );
-
+    getIt.registerFactory<CategoryStatsUseCase>(
+      () => CategoryStatsUseCase(
+        repository: getIt<StatisticsRepository>(),
+      ),
+    );
+    getIt.registerFactory<BalanceStatsUseCase>(
+      () => BalanceStatsUseCase(
+        repository: getIt<StatisticsRepository>(),
+      ),
+    );
     getIt.registerFactory<DailyStatsBloc>(
       () => DailyStatsBloc(
         dailyStatsUseCase: getIt<DailyStatsUseCase>(),
@@ -37,6 +44,16 @@ class StatisticsDiModule extends BaseDiModule {
     getIt.registerFactory<SummaryStatsBloc>(
       () => SummaryStatsBloc(
         summaryStatsUseCase: getIt<SummaryStatsUseCase>(),
+      ),
+    );
+    getIt.registerFactory<CategoryStatsBloc>(
+      () => CategoryStatsBloc(
+        categoryStatsUseCase: getIt<CategoryStatsUseCase>(),
+      ),
+    );
+    getIt.registerFactory<BalanceStatsBloc>(
+      () => BalanceStatsBloc(
+        balanceStatsUseCase: getIt<BalanceStatsUseCase>(),
       ),
     );
   }

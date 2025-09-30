@@ -48,6 +48,7 @@ class EditActivityBloc extends BaseBloc<EditActivityEvent, EditActivityState> {
 
     final result = await _putActivityUseCase(
       PatchActivityUseCaseParams(
+        customActivityId: event.customActivityId,
         activityId: event.activityId,
         eventId: event.event,
         title: event.title,

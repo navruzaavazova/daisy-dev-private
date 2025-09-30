@@ -165,16 +165,18 @@ class ActivitiesScreenRouteArgs {
 class AddEventScreenRoute extends _i30.PageRouteInfo<AddEventScreenRouteArgs> {
   AddEventScreenRoute({
     required bool isEdit,
-    _i4.EventsDiModule module = const _i4.EventsDiModule(),
+    required int categoryId,
     int? eventId,
+    _i4.EventsDiModule module = const _i4.EventsDiModule(),
     _i31.Key? key,
     List<_i30.PageRouteInfo>? children,
   }) : super(
           AddEventScreenRoute.name,
           args: AddEventScreenRouteArgs(
             isEdit: isEdit,
-            module: module,
+            categoryId: categoryId,
             eventId: eventId,
+            module: module,
             key: key,
           ),
           initialChildren: children,
@@ -188,8 +190,9 @@ class AddEventScreenRoute extends _i30.PageRouteInfo<AddEventScreenRouteArgs> {
       final args = data.argsAs<AddEventScreenRouteArgs>();
       return _i5.AddEventScreenWrapper(
         isEdit: args.isEdit,
-        module: args.module,
+        categoryId: args.categoryId,
         eventId: args.eventId,
+        module: args.module,
         key: args.key,
       );
     },
@@ -199,22 +202,25 @@ class AddEventScreenRoute extends _i30.PageRouteInfo<AddEventScreenRouteArgs> {
 class AddEventScreenRouteArgs {
   const AddEventScreenRouteArgs({
     required this.isEdit,
-    this.module = const _i4.EventsDiModule(),
+    required this.categoryId,
     this.eventId,
+    this.module = const _i4.EventsDiModule(),
     this.key,
   });
 
   final bool isEdit;
 
-  final _i4.EventsDiModule module;
+  final int categoryId;
 
   final int? eventId;
+
+  final _i4.EventsDiModule module;
 
   final _i31.Key? key;
 
   @override
   String toString() {
-    return 'AddEventScreenRouteArgs{isEdit: $isEdit, module: $module, eventId: $eventId, key: $key}';
+    return 'AddEventScreenRouteArgs{isEdit: $isEdit, categoryId: $categoryId, eventId: $eventId, module: $module, key: $key}';
   }
 
   @override
@@ -222,14 +228,19 @@ class AddEventScreenRouteArgs {
     if (identical(this, other)) return true;
     if (other is! AddEventScreenRouteArgs) return false;
     return isEdit == other.isEdit &&
-        module == other.module &&
+        categoryId == other.categoryId &&
         eventId == other.eventId &&
+        module == other.module &&
         key == other.key;
   }
 
   @override
   int get hashCode =>
-      isEdit.hashCode ^ module.hashCode ^ eventId.hashCode ^ key.hashCode;
+      isEdit.hashCode ^
+      categoryId.hashCode ^
+      eventId.hashCode ^
+      module.hashCode ^
+      key.hashCode;
 }
 
 /// generated route for
@@ -268,12 +279,17 @@ class EmailSentScreenRoute extends _i30.PageRouteInfo<void> {
 /// [_i8.EventsScreenWrapper]
 class EventsScreenRoute extends _i30.PageRouteInfo<EventsScreenRouteArgs> {
   EventsScreenRoute({
+    required int categoryId,
     _i31.Key? key,
     _i4.EventsDiModule module = const _i4.EventsDiModule(),
     List<_i30.PageRouteInfo>? children,
   }) : super(
           EventsScreenRoute.name,
-          args: EventsScreenRouteArgs(key: key, module: module),
+          args: EventsScreenRouteArgs(
+            categoryId: categoryId,
+            key: key,
+            module: module,
+          ),
           initialChildren: children,
         );
 
@@ -282,19 +298,24 @@ class EventsScreenRoute extends _i30.PageRouteInfo<EventsScreenRouteArgs> {
   static _i30.PageInfo page = _i30.PageInfo(
     name,
     builder: (data) {
-      final args = data.argsAs<EventsScreenRouteArgs>(
-        orElse: () => const EventsScreenRouteArgs(),
+      final args = data.argsAs<EventsScreenRouteArgs>();
+      return _i8.EventsScreenWrapper(
+        categoryId: args.categoryId,
+        key: args.key,
+        module: args.module,
       );
-      return _i8.EventsScreenWrapper(key: args.key, module: args.module);
     },
   );
 }
 
 class EventsScreenRouteArgs {
   const EventsScreenRouteArgs({
+    required this.categoryId,
     this.key,
     this.module = const _i4.EventsDiModule(),
   });
+
+  final int categoryId;
 
   final _i31.Key? key;
 
@@ -302,18 +323,20 @@ class EventsScreenRouteArgs {
 
   @override
   String toString() {
-    return 'EventsScreenRouteArgs{key: $key, module: $module}';
+    return 'EventsScreenRouteArgs{categoryId: $categoryId, key: $key, module: $module}';
   }
 
   @override
   bool operator ==(Object other) {
     if (identical(this, other)) return true;
     if (other is! EventsScreenRouteArgs) return false;
-    return key == other.key && module == other.module;
+    return categoryId == other.categoryId &&
+        key == other.key &&
+        module == other.module;
   }
 
   @override
-  int get hashCode => key.hashCode ^ module.hashCode;
+  int get hashCode => categoryId.hashCode ^ key.hashCode ^ module.hashCode;
 }
 
 /// generated route for

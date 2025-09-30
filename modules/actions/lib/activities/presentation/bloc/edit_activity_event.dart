@@ -7,18 +7,20 @@ abstract class EditActivityEvent {
 
 class SetEditActivityEvent extends EditActivityEvent {
   const SetEditActivityEvent({
-    required this.event,
-    required this.title,
-    required this.startTime,
-    required this.endTime,
+    required this.customActivityId,
     required this.subCategory,
     required this.status,
     required this.activityId,
+    this.event,
+    this.title,
+    this.startTime,
+    this.endTime,
   });
-  final int event;
-  final String title;
-  final DateTime startTime;
-  final DateTime endTime;
+  final String customActivityId;
+  final int? event;
+  final String? title;
+  final DateTime? startTime;
+  final DateTime? endTime;
   final int subCategory;
   final String status;
   final ActivityId activityId;

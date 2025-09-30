@@ -8,11 +8,13 @@ import 'package:navigation/navigation.dart';
 class AddEventScreenWrapper extends StatelessWidget {
   const AddEventScreenWrapper({
     required this.isEdit,
-    this.module = const EventsDiModule(),
+    required this.categoryId,
     this.eventId,
+    this.module = const EventsDiModule(),
     super.key,
   });
   final bool isEdit;
+  final int categoryId;
   final EventsDiModule module;
   final int? eventId;
   @override
@@ -25,6 +27,7 @@ class AddEventScreenWrapper extends StatelessWidget {
           return BlocProvider<CreateEventBloc>(
             create: (_) => bloc,
             child: AddEventScreen(
+              categoryId: categoryId,
               isEdit: isEdit,
               eventId: eventId,
               router: AddEventRouterImpl(),

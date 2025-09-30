@@ -11,6 +11,7 @@ class ActivitiesRepositoryImpl implements ActivitiesRepository {
       ActivityUseCaseParams params) async {
     final result = await _remoteDataSource.createActivity(
       ActivityRequestDto(
+        customActivityId: params.customActivityId,
           event: params.event,
           title: params.title,
           startTime: params.startTime,
@@ -43,6 +44,7 @@ class ActivitiesRepositoryImpl implements ActivitiesRepository {
       required ActivityId id}) async {
     final result = await _remoteDataSource.patchActivity(
       request: PatchActivityDto(
+          customActivityId: params.customActivityId,
           event: params.eventId,
           title: params.title,
           startTime: params.startTime,
@@ -67,6 +69,7 @@ class ActivitiesRepositoryImpl implements ActivitiesRepository {
       {required PatchActivityUseCaseParams params, required ActivityId id}) async {
     final result = await _remoteDataSource.putActivity(
       request: PatchActivityDto(
+          customActivityId: params.customActivityId,
           event: params.eventId,
           title: params.title,
           startTime: params.startTime,

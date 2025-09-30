@@ -7,20 +7,24 @@ abstract class GetEventsListEvent {
 
 class FetchEventsListEvent extends GetEventsListEvent {
   const FetchEventsListEvent({
+    required this.category,
     this.q,
     this.ordering,
     this.pageSize,
   });
+  final String category;
   final String? q;
   final String? ordering;
   final int? pageSize;
 }
+
 class FetchNextPageEvent extends GetEventsListEvent {
   const FetchNextPageEvent(this.url);
 
   /// Link from next in response
   final String url;
 }
+
 class FetchPreviousPageEvent extends GetEventsListEvent {
   const FetchPreviousPageEvent(this.url);
 

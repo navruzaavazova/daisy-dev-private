@@ -1,4 +1,5 @@
 import 'package:actions/actions.dart';
+import 'package:ai_assistant/ai_assistant.dart';
 import 'package:flutter/material.dart';
 import 'package:work_study/work_study.dart';
 import 'package:common_base/common_base.dart';
@@ -73,12 +74,17 @@ class _WorkStudyScreenState extends State<WorkStudyScreen> {
                     horizontal: 10.h,
                   ),
                   child: GestureDetector(
-                    onTap: () => widget.router.navigateToActivities(context),
-                    child: Text('All Activity',
-                        style: textStyle.body.mBody14.copyWith(
-                          decoration: TextDecoration.underline,
-                          decorationColor: color.textColors.textWhite,
-                        )),
+                    onTap: () => widget.router.navigateToActivities(
+                      categoryId: 1,
+                      context: context,
+                    ),
+                    child: Text(
+                      'All Activity',
+                      style: textStyle.body.mBody14.copyWith(
+                        decoration: TextDecoration.underline,
+                        decorationColor: color.textColors.textWhite,
+                      ),
+                    ),
                   ),
                 ),
               ),
@@ -105,7 +111,10 @@ class _WorkStudyScreenState extends State<WorkStudyScreen> {
         ),
       ),
       floatingActionButton: FloatingActionButton(
-        onPressed: () => widget.router.navigateToEvents(context),
+        onPressed: () => widget.router.navigateToEvents(
+          context: context,
+          categoryId: 1,
+        ),
         backgroundColor: color.button.bgSecondary,
         shape: CircleBorder(),
         child: asset.plus.svg(
@@ -115,6 +124,14 @@ class _WorkStudyScreenState extends State<WorkStudyScreen> {
         ),
       ),
       floatingActionButtonLocation: FloatingActionButtonLocation.endFloat,
+      bottomNavigationBar: Padding(
+        padding: EdgeInsets.only(
+          bottom: 20.h,
+          left: 10.w,
+          right: 10.w,
+        ),
+        child: AssistantTextField(),
+      ),
     );
   }
 }

@@ -46,6 +46,7 @@ class CreateActivityBloc
     );
 
     final result = await _createActivityUseCase(ActivityUseCaseParams(
+      customActivityId: event.customActivityId,
       event: event.event,
       title: event.title,
       startTime: event.startTime,

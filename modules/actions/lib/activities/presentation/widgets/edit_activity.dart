@@ -6,7 +6,6 @@ import 'package:flutter/services.dart';
 class EditActivity extends StatefulWidget {
   const EditActivity({
     required this.activityId,
-    required this.eventId,
     required this.title,
     required this.startTime,
     required this.ednTime,
@@ -14,12 +13,16 @@ class EditActivity extends StatefulWidget {
     required this.status,
     required this.back,
     required this.toActivities,
+    this.customActivityId,
+    this.eventId,
     this.module = const ActivitiesDiModule(),
     super.key,
   });
   final ActivitiesDiModule module;
-  final int eventId;
+  final int? eventId;
+  final String? customActivityId;
   final ActivityId activityId;
+
   final String title;
   final DateTime startTime;
   final DateTime ednTime;
@@ -131,14 +134,15 @@ class _EditActivityState extends State<EditActivity> {
                                     bgColor: color.bgColors.bgWarmBlack,
                                     title: 'Confirm Deletion',
                                     titleStyle: textStyle.body.sbBody14,
-                                    subtitle: 'Are you sure you want to delete this activity?',
+                                    subtitle:
+                                        'Are you sure you want to delete this activity?',
                                     subStyle: textStyle.body.rBody14,
                                     rightText: 'Yes',
                                     leftText: 'No',
                                     buttonBgColor: color.button.bgPrimary,
                                     leftButton: widget.back,
-                                    rightButton: () async{
-                                       bloc.add(
+                                    rightButton: () async {
+                                      bloc.add(
                                         DeleteActivityEvent(
                                           activityId: widget.activityId,
                                         ),
@@ -240,11 +244,13 @@ class _EditActivityState extends State<EditActivity> {
                               style: textStyle.body.sbBody16,
                             ),
                             Expanded(
-                                child: CategoryDropdown(
-                                    value: widget.subCategory,
-                                    onChanged: (value) {
-                                      _selectedCategory = value;
-                                    })),
+                              child: CategoryDropdown(
+                                value: widget.subCategory,
+                                onChanged: (value) {
+                                  _selectedCategory = value;
+                                },
+                              ),
+                            ),
                           ],
                         ),
                         const SizedBox(height: 12),
@@ -322,6 +328,7 @@ class _EditActivityState extends State<EditActivity> {
 
                                 bloc.add(
                                   SetEditActivityEvent(
+                                    customActivityId: widget.customActivityId ?? "custom_activity_${DateTime.now().millisecondsSinceEpoch}",
                                     activityId: widget.activityId,
                                     event: widget.eventId,
                                     title: _titleController.text,

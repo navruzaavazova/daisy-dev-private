@@ -14,7 +14,7 @@ class VoiceAssistantDiModule extends BaseDiModule {
         apiService: getIt<ApiService>(),
       ),
     );
-     getIt.registerFactory<VoiceAssistantLocalDataSource>(
+    getIt.registerFactory<VoiceAssistantLocalDataSource>(
       () => VoiceAssistantLocalDataSource(
         audioRecordService: getIt<AudioRecordService>(),
       ),
@@ -48,18 +48,28 @@ class VoiceAssistantDiModule extends BaseDiModule {
         repository: getIt<VoiceCrudRepository>(),
       ),
     );
+    getIt.registerFactory<TextCrudUseCase>(
+      () => TextCrudUseCase(
+        repository: getIt<VoiceCrudRepository>(),
+      ),
+    );
 
     getIt.registerFactory<VoiceCrudBloc>(
       () => VoiceCrudBloc(
         voiceCrudUseCase: getIt<VoiceCrudUseCase>(),
       ),
     );
+    getIt.registerFactory<TextCrudBloc>(
+      () => TextCrudBloc(
+        textCrudUseCase: getIt<TextCrudUseCase>(),
+      ),
+    );
     getIt.registerFactory<VoiceRecordBloc>(
       () => VoiceRecordBloc(
-        // startRecordUseCase: getIt<StartRecordUseCase>(),
-        // stopRecordUseCase: getIt<StopRecordUseCase>(),
-        // getAmplitudeUseCase: getIt<GetAmplitudeUseCase>(),
-      ),
+          // startRecordUseCase: getIt<StartRecordUseCase>(),
+          // stopRecordUseCase: getIt<StopRecordUseCase>(),
+          // getAmplitudeUseCase: getIt<GetAmplitudeUseCase>(),
+          ),
     );
   }
 }
