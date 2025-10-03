@@ -17,7 +17,7 @@ class _AssistantTextFieldState extends State<AssistantTextField>
   late final AnimationController _shakeController;
 
   @override
-  void initState() {
+  void initState() {  
     super.initState();
     _controller = TextEditingController();
     _controller.addListener(() {
@@ -121,13 +121,14 @@ class _AssistantTextFieldState extends State<AssistantTextField>
                 final isLoading = state.status.isLoading;
                 final isError = state.status.isError;
 
+
                 Widget child;
                 if (isLoading) {
                   child = SizedBox(
                     width: 20.w,
                     height: 20.h,
                     child: CircularProgressIndicator(
-                      strokeWidth: 2,
+                      strokeWidth: 2.w,
                       color: color.button.bgPrimary,
                     ),
                   );

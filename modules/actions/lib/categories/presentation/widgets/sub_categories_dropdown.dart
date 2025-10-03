@@ -5,69 +5,101 @@ import 'package:flutter/material.dart';
 class SubCategoriesDropdown extends StatefulWidget {
   const SubCategoriesDropdown({
     super.key,
-    this.module = const CategoriesDiModule(),
     required this.onChanged,
+    required this.categoryId,
+    this.value,
   });
 
-  final CategoriesDiModule module;
-  final ValueChanged<SubCategory?> onChanged;
+  final ValueChanged<int?> onChanged;
+  final int categoryId;
+  final int? value;
 
   @override
   State<SubCategoriesDropdown> createState() => _SubCategoriesDropdownState();
 }
 
 class _SubCategoriesDropdownState extends State<SubCategoriesDropdown> {
-  SubCategory? _selected;
+  int? _selected;
+
+  @override
+  void initState() {
+    super.initState();
+    context.read<GetSubCategoriesBloc>().add(
+          SetGetSubCategoriesEvent(),
+        );
+  }
 
   @override
   Widget build(BuildContext context) {
-    return DiScopeWidget(
-      module: widget.module,
-      child: BlocDisposer<GetSubCategoriesBloc>(
-        create: (context) => widget.module.get<GetSubCategoriesBloc>(),
-        builder: (_, bloc) {
-          return BlocProvider<GetSubCategoriesBloc>(
-            create: (_) => bloc..add(SetGetSubCategoriesEvent()),
-            child: BlocBuilder<GetSubCategoriesBloc, GetSubCategoriesState>(
-              builder: (context, state) {
-                final subCategories = state.subCategoryList;
+    final color = context.themes.colors;
+    final textStyle = context.themes.textStyles;
+    return BlocBuilder<GetSubCategoriesBloc, GetSubCategoriesState>(
+      builder: (context, state) {
+        final subCategories = state.subCategoryList
+                ?.where((sub) => sub.category == widget.categoryId)
+                .toList() ??
+            [];
 
-                if (state.status.isLoading) {
-                  return const Center(child: CircularProgressIndicator());
-                }
+        if (state.status.isLoading) {
+          return const Center(child: CircularProgressIndicator());
+        }
 
-                if (state.status.isError) {
-                  return const Text("Failed to load categories");
-                }
+        if (state.status.isError) {
+          return const Text("Failed to load categories");
+        }
 
-                if (state.status.isSuccess) {
-                  return DropdownButtonFormField<SubCategory>(
-                    value: _selected,
-                    decoration: const InputDecoration(
-                      labelText: "Category",
-                    ),
-                    items: subCategories
-                        ?.map(
-                          (subCat) => DropdownMenuItem(
-                            value: subCat,
-                            child: Text(subCat.name),
-                          ),
-                        )
-                        .toList(),
-                    onChanged: (value) {
-                      setState(() {
-                        _selected = value;
-                      });
-                      widget.onChanged(value); // передаём наверх
-                    },
-                  );
-                }
-                return SizedBox();
-              },
+        if (state.status.isSuccess) {
+          return DropdownButtonFormField<int>(
+            value: _selected ?? widget.value,
+            style: textStyle.body.rBody14,
+            dropdownColor: color.button.bgPrimary,
+            iconEnabledColor: color.button.bgSecondary,
+            decoration: InputDecoration(
+              fillColor: color.button.bgPrimary,
+              enabledBorder: UnderlineInputBorder(
+                borderSide: BorderSide(
+                  color: color.textColors.textWhite.withValues(alpha: 0.7),
+                ),
+              ),
+              focusedBorder: UnderlineInputBorder(
+                borderSide: BorderSide(
+                  color: color.textColors.textWhite.withValues(alpha: 0.5),
+                  width: 2,
+                ),
+              ),
             ),
+            items: subCategories.asMap().entries.map(
+              (entry) {
+                final index = entry.key;
+                final subCat = entry.value;
+
+                int baseOffset;
+                if (widget.categoryId == 1) {
+                  baseOffset = 1; // будут 1,2,3...
+                } else if (widget.categoryId == 3) {
+                  baseOffset = 8; // будут 8,9,10...
+                } else {
+                  baseOffset = 1; // можно задать дефолтное смещение
+                }
+
+                final subCategoryId = baseOffset + index;
+
+                return DropdownMenuItem(
+                  value: subCategoryId,
+                  child: Text(subCat.name),
+                );
+              },
+            ).toList(),
+            onChanged: (value) {
+              setState(() {
+                _selected = value;
+              });
+              widget.onChanged(value);
+            },
           );
-        },
-      ),
+        }
+        return const SizedBox();
+      },
     );
   }
 }

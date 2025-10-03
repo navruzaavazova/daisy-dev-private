@@ -14,18 +14,22 @@ class FamilyScreen extends StatelessWidget {
     final textStyle = context.themes.textStyles;
     final locale = context.appLocale;
     return Scaffold(
+      resizeToAvoidBottomInset: true,
       backgroundColor: color.bgColors.bgCadmiumGreen,
       appBar: CustomAppBar(
         title: locale.familyRelationships,
         avatar: CustomAvatar(
-          onTap: () => router.navigateToProfile(context),
+          onTap: () => router.navigateToProfile(
+            context,
+          ),
           borderColor: color.button.greenBorder.withValues(alpha: 0.7),
           size: 24.h,
           borderWidth: 1.5,
-          imageUrl:
-              'https://images.unsplash.com/photo-1575936123452-b67c3203c357?fm=jpg&q=60&w=3000&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxzZWFyY2h8Mnx8aW1hZ2V8ZW58MHx8MHx8fDA%3D',
+          imageUrl: '',
         ),
-        leftIconPress: () => router.navigateToBack(context),
+        leftIconPress: () => router.navigateToBack(
+          context,
+        ),
         leftIcon: asset.backMain.svg(width: 17, height: 16),
         textStyle: textStyle.heading.sbHead20,
         appBarBg: color.bgColors.bgWarmBlack,
@@ -34,43 +38,27 @@ class FamilyScreen extends StatelessWidget {
           height: 16.h,
         ),
       ),
-      body: Padding(
-        padding: EdgeInsets.all(
-          10.h,
-        ),
-        child: SingleChildScrollView(
+      body: SingleChildScrollView(
+        child: Padding(
+          padding: EdgeInsets.all(
+            10.h,
+          ),
           child: Column(
             spacing: 10.h,
             children: [
-              CommonContainer(
-                borderRadius: 15.r,
-                borderColor: color.containerColors.pastelBgColor.withValues(
-                  alpha: 0.7,
+              GestureDetector(
+                onTap: () => router.navigateToActivities(
+                  context: context,
+                  categoryId: 3,
+                  categoryName: locale.familyRelationships,
                 ),
-                bgColor: color.containerColors.bgColor,
-                child: Stack(
-                  children: [
-                    Positioned(
-                      bottom: 1,
-                      left: 1,
-                      right: 1,
-                      child: Container(
-                        height: 50.h,
-                        decoration: BoxDecoration(
-                          color: color.chartColors.lowGradientColor,
-                          borderRadius: BorderRadius.only(
-                            bottomLeft: Radius.circular(
-                              15.r,
-                            ),
-                            bottomRight: Radius.circular(
-                              15.r,
-                            ),
-                          ),
-                        ),
-                      ),
-                    ),
-                    DynamicActivityChart(),
-                  ],
+                child: CommonContainer(
+                  borderRadius: 15.r,
+                  borderColor: color.containerColors.pastelBgColor.withValues(
+                    alpha: 0.7,
+                  ),
+                  bgColor: color.containerColors.bgColor,
+                  child: const DynamicActivityChart(),
                 ),
               ),
               Row(
@@ -128,6 +116,7 @@ class FamilyScreen extends StatelessWidget {
                 onTap: () => router.navigateToEvents(
                   context: context,
                   categoryId: 3,
+                  categoryName: locale.familyRelationships,
                 ),
                 child: CommonContainer(
                   borderRadius: 15.r,
@@ -142,13 +131,15 @@ class FamilyScreen extends StatelessWidget {
           ),
         ),
       ),
-      bottomNavigationBar: Padding(
+      bottomSheet: Container(
+        color: color.bgColors.bgCadmiumGreen,
         padding: EdgeInsets.only(
-          bottom: 20.h,
           left: 10.w,
           right: 10.w,
+          top: 5.h,
+          bottom: 20.h,
         ),
-        child: AssistantTextField(),
+        child: const AssistantTextField(),
       ),
     );
   }

@@ -6,9 +6,11 @@ abstract class FamilyRouter {
   void navigateToEvents({
     required BuildContext context,
     required int categoryId,
+      required String categoryName,
   });
   void navigateToActivities({
     required BuildContext context,
     required int categoryId,
+     required String categoryName,
   });
 }

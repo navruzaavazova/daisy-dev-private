@@ -7,10 +7,14 @@ import 'package:navigation/navigation.dart';
 @RoutePage()
 class ActivitiesScreenWrapper extends StatelessWidget {
   const ActivitiesScreenWrapper({
-    super.key,
+    required this.categoryId,
+    required this.categoryName,
     this.module = const ActivitiesDiModule(),
+    super.key,
   });
   final ActivitiesDiModule module;
+  final int categoryId;
+  final String categoryName;
   @override
   Widget build(BuildContext context) {
     return DiScopeWidget(
@@ -21,6 +25,8 @@ class ActivitiesScreenWrapper extends StatelessWidget {
           return BlocProvider<GetActivitiesBloc>(
             create: (_) => bloc,
             child: ActivitiesScreen(
+              categoryId: categoryId,
+              categoryName: categoryName,
               router: ActivitiesRouterImpl(),
             ),
           );

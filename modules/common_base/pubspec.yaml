@@ -41,6 +41,8 @@ dependencies:
     path: ../actions/
   ai_assistant:
     path: ../ai_assistant/
+  calendars:
+    path: ../calendars/
 
 
 

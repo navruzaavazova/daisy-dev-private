@@ -12,6 +12,7 @@ class UpcomingList extends StatelessWidget {
     final textStyle = context.themes.textStyles;
     final color = context.themes.colors;
     final asset = Assets.icons;
+
     return Expanded(
       child: Padding(
         padding: EdgeInsets.only(left: 8.w, bottom: 8.h),
@@ -25,7 +26,7 @@ class UpcomingList extends StatelessWidget {
               ),
               child: Text(
                 locale.upcoming,
-                style: textStyle.body.rBody9.copyWith(
+                style: textStyle.body.rBody12.copyWith(
                   color: color.textColors.textWhite.withValues(
                     alpha: 0.7,
                   ),
@@ -47,7 +48,7 @@ class UpcomingList extends StatelessWidget {
                     ),
                     Text(
                       e.date,
-                      style: textStyle.body.rBody9.copyWith(
+                      style: textStyle.body.rBody12.copyWith(
                         color: color.textColors.textWhite.withValues(
                           alpha: 0.7,
                         ),
@@ -58,11 +59,11 @@ class UpcomingList extends StatelessWidget {
                         text: TextSpan(children: [
                           TextSpan(
                             text: e.title,
-                            style: textStyle.body.sbBody9,
+                            style: textStyle.body.sbBody12,
                           ),
                           TextSpan(
                             text: ' +${e.count}',
-                            style: textStyle.body.rBody9.copyWith(
+                            style: textStyle.body.rBody12.copyWith(
                               color: color.textColors.textWhite.withValues(
                                 alpha: 0.7,
                               ),
@@ -75,7 +76,7 @@ class UpcomingList extends StatelessWidget {
                       (url) => Padding(
                         padding: const EdgeInsets.symmetric(horizontal: 2),
                         child: CircleAvatar(
-                          radius: 5.5,
+                          radius: 10,
                           backgroundImage: NetworkImage(
                             url,
                           ),

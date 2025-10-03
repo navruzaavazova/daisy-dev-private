@@ -2,9 +2,7 @@ import 'package:freezed_annotation/freezed_annotation.dart';
 
 part 'event_response_dto.g.dart';
 
-@JsonSerializable(
-  fieldRename: FieldRename.snake,
-)
+@JsonSerializable(fieldRename: FieldRename.snake)
 class EventResponseDto {
   const EventResponseDto({
     required this.id,
@@ -26,19 +24,22 @@ class EventResponseDto {
     required this.sourceDisplay,
     required this.isVoiceAdded,
     required this.isSyncedWithGoogleCalendar,
+    this.isSyncedWithAppleCalendar,
     required this.relatedPeople,
     required this.relatedPeopleDetails,
     this.customEventId,
     this.task,
     required this.title,
-    this.hasActivity,
+    required this.hasActivity,
     this.activityId,
     this.completedAt,
     required this.createdAt,
     required this.updatedAt,
   });
+
   factory EventResponseDto.fromJson(Map<String, dynamic> json) =>
       _$EventResponseDtoFromJson(json);
+
   final int id;
   final String? customEventId;
   final int user;
@@ -49,8 +50,8 @@ class EventResponseDto {
   final DateTime endTime;
   final String duration;
   final int durationSeconds;
-  final int durationMinutes;
-  final int durationHours;
+  final double durationMinutes; // FIXED
+  final double durationHours;   // FIXED
   final int category;
   final String categoryDisplay;
   final int subCategory;
@@ -59,16 +60,18 @@ class EventResponseDto {
   final String statusDisplay;
   final String source;
   final String sourceDisplay;
-  final String? hasActivity;
+  final bool hasActivity;       // FIXED
   final int? activityId;
   final bool isVoiceAdded;
   final bool isSyncedWithGoogleCalendar;
-  final List<int>? relatedPeople;
-  final List<dynamic>? relatedPeopleDetails;
+  final bool? isSyncedWithAppleCalendar;
+  final List<int> relatedPeople;
+  final List<dynamic> relatedPeopleDetails;
   final DateTime? completedAt;
   final DateTime createdAt;
   final DateTime updatedAt;
 }
+
 
 // Example JSON response
 // {

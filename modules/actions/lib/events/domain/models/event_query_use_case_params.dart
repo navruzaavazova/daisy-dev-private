@@ -6,6 +6,7 @@ class EventQueryUseCaseParams {
     this.endDateFrom,
     this.endDateTo,
     this.isSyncedWithGoogleCalendar,
+    this.isSyncedWithAppleCalendar,
     this.isVoiceAdded,
     this.ordering,
     this.page,
@@ -43,6 +44,7 @@ class EventQueryUseCaseParams {
   final String? endDateFrom;
   final String? endDateTo;
   final bool? isSyncedWithGoogleCalendar;
+  final bool? isSyncedWithAppleCalendar;
   final bool? isVoiceAdded;
   final String? ordering;
   final int? page;

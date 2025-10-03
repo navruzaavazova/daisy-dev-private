@@ -16,19 +16,25 @@ class FamilyRouterImpl implements FamilyRouter {
   void navigateToActivities({
     required BuildContext context,
     required int categoryId,
+    required String categoryName,
   }) =>
       context.router.push(
-        ActivitiesScreenRoute(),
+        ActivitiesScreenRoute(
+          categoryId: categoryId,
+          categoryName: categoryName,
+        ),
       );
 
   @override
   void navigateToEvents({
     required BuildContext context,
     required int categoryId,
+    required String categoryName,
   }) =>
       context.router.push(
         EventsScreenRoute(
           categoryId: categoryId,
+          categoryName: categoryName,
         ),
       );
 }

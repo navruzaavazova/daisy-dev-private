@@ -1,3 +1,4 @@
+import 'package:ai_assistant/ai_assistant.dart';
 import 'package:common_base/common_base.dart';
 import 'package:flutter/material.dart';
 import 'package:health_sports/health_sports.dart';
@@ -55,6 +56,16 @@ class HealthScreen extends StatelessWidget {
             sliver: ActivityGrid(),
           ),
         ],
+      ),
+      bottomSheet: Container(
+        color: color.bgColors.bgCadmiumGreen,
+        padding: EdgeInsets.only(
+          left: 10.w,
+          right: 10.w,
+          top: 5.h,
+          bottom: 20.h,
+        ),
+        child: const AssistantTextField(),
       ),
     );
   }

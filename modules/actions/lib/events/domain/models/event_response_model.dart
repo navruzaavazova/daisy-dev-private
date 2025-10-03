@@ -22,8 +22,11 @@ class EventResponseModel {
     required this.isSyncedWithGoogleCalendar,
     required this.createdAt,
     required this.updatedAt,
+    required this.hasActivity,
+    this.activityId,
     this.customEventId,
     this.task,
+    this.isSyncedWithAppleCalendar,
     this.relatedPeople,
     this.relatedPeopleDetails,
     this.completedAt,
@@ -38,8 +41,8 @@ class EventResponseModel {
   final DateTime endTime;
   final String duration;
   final int durationSeconds;
-  final int durationMinutes;
-  final int durationHours;
+  final double durationMinutes;
+  final double durationHours;
   final int category;
   final String categoryDisplay;
   final int subCategory;
@@ -48,8 +51,11 @@ class EventResponseModel {
   final String statusDisplay;
   final String source;
   final String sourceDisplay;
+  final bool hasActivity;
+  final int? activityId;
   final bool isVoiceAdded;
   final bool isSyncedWithGoogleCalendar;
+  final bool? isSyncedWithAppleCalendar;
   final List<int>? relatedPeople;
   final List<dynamic>? relatedPeopleDetails;
   final DateTime? completedAt;

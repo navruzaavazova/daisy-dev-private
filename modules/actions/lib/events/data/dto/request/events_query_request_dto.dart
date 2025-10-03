@@ -4,7 +4,7 @@ part 'events_query_request_dto.g.dart';
 @JsonSerializable(
   fieldRename: FieldRename.snake,
   includeIfNull: false,
-  
+
 )
 class EventsQueryRequestDto {
   const EventsQueryRequestDto({
@@ -14,6 +14,7 @@ class EventsQueryRequestDto {
     this.endDateFrom,
     this.endDateTo,
     this.isSyncedWithGoogleCalendar,
+    this.isSyncedWithAppleCalendar,
     this.isVoiceAdded,
     this.ordering,
     this.page,
@@ -33,6 +34,7 @@ class EventsQueryRequestDto {
   final String? endDateFrom;
   final String? endDateTo;
   final bool? isSyncedWithGoogleCalendar;
+  final bool? isSyncedWithAppleCalendar;
   final bool? isVoiceAdded;
   final String? ordering;
   final int? page;

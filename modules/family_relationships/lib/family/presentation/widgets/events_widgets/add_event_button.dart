@@ -27,8 +27,8 @@ class AddEventButton extends StatelessWidget {
           child: GestureDetector(
             onTap: onPressed,
             child: asset.plus.svg(
-              width: 7.w,
-              height: 7.h,
+              width: 15.w,
+              height: 15.h,
             ),
           ),
         ),

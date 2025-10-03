@@ -64,10 +64,10 @@ class ActivitiesRemoteDataSource {
   }
 
   Future<ActivitiesListResponseDto> getActivitiesList(
-      ActivitiesQueryModel query) async {
+      ActivityQueryRequestDto query) async {
     return _apiService.get(
       Endpoints.activities,
-      params: query.toMap(),
+      params: query.toJson(),
       parser: ObjectParser(
         ActivitiesListResponseDto.fromJson,
       ),

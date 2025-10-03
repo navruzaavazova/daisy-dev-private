@@ -16,6 +16,7 @@ class SetEditEventEvent extends EditRemoveEventEvent {
     required this.status,
     required this.relatedPeople,
     required this.isGoogleSync,
+    required this.isAppleSync,
     required this.id,
   });
   final String? customId;
@@ -27,6 +28,7 @@ class SetEditEventEvent extends EditRemoveEventEvent {
   final DateTime endDate;
   final List<int> relatedPeople;
   final bool isGoogleSync;
+  final bool isAppleSync;
   final EventId id;
 }
 

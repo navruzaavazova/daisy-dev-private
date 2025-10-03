@@ -8,6 +8,7 @@ class EventUseCaseParams {
     required this.subCategory,
     required this.status,
     required this.isSyncedWithGoogleCalendar,
+    required this.isSyncedWithAppleCalendar,
     this.task,
     this.relatedPeople,
   });
@@ -20,5 +21,6 @@ class EventUseCaseParams {
   final int subCategory;
   final String status;
   final bool isSyncedWithGoogleCalendar;
+  final bool isSyncedWithAppleCalendar;
   final List<int>? relatedPeople;
 }

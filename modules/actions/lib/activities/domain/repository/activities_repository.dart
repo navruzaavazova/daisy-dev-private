@@ -1,7 +1,7 @@
 import 'package:actions/actions.dart';
 
 abstract interface class ActivitiesRepository {
-  Future<ActivityListModel> getActivities();
+  Future<ActivityListModel> getActivities(ActivitiesQueryModel query);
   Future<ActivityResponseModel> createActivity(ActivityUseCaseParams params);
   Future<ActivityResponseModel> edit({
     required PatchActivityUseCaseParams params,

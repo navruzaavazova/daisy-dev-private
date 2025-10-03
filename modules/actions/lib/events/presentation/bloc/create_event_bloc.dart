@@ -55,6 +55,7 @@ class CreateEventBloc extends BaseBloc<CreateEventEvent, CreateEventState> {
         subCategory: event.category,
         status: event.status,
         isSyncedWithGoogleCalendar: event.isGoogleSync,
+        isSyncedWithAppleCalendar: event.isAppleSync,
         relatedPeople: event.relatedPeople,
       ),
     );

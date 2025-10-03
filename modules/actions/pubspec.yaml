@@ -21,6 +21,7 @@ dependencies:
   flutter_screenutil: 5.9.3
   freezed_annotation: 3.1.0
   shimmer: 3.0.0
+  device_calendar: 4.3.3
   common_base:
     path: ../common_base/
   navigation:
@@ -31,6 +32,8 @@ dependencies:
     path: ../common_base/modules/tokens/
   work_study:
     path: ../work_study/
+  calendars:
+    path: ../calendars/
 
 dev_dependencies:
   build_runner: 2.5.4

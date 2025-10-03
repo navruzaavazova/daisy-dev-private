@@ -25,11 +25,11 @@ class EventCard extends StatelessWidget {
     final color = context.themes.colors;
     final asset = Assets.icons;
     return Container(
-      height: 28,
-      margin: const EdgeInsets.only(bottom: 10),
+      height: 30.h,
+      margin: EdgeInsets.only(bottom: 10.h),
       decoration: BoxDecoration(
         color: color.button.bgPrimary,
-        borderRadius: BorderRadius.circular(40),
+        borderRadius: BorderRadius.circular(40.r),
         boxShadow: [
           BoxShadow(
             color: Colors.black12,
@@ -42,24 +42,26 @@ class EventCard extends StatelessWidget {
         children: [
           ...avatars.take(1).map(
                 (url) => Padding(
-                  padding: const EdgeInsets.only(
-                    left: 8,
+                  padding: EdgeInsets.only(
+                    left: 8.w,
                   ),
                   child: OverlapAvatar(avatars: avatars),
                 ),
               ),
-          const SizedBox(width: 7),
+          SizedBox(
+            width: 3.w,
+          ),
           Flexible(
             flex: 2,
             child: Text(
               names,
-              style: textStyle.body.rBody9,
+              style: textStyle.body.rBody12,
               overflow: TextOverflow.ellipsis,
             ),
           ),
           Container(
-              width: 1,
-              height: 18,
+              width: 1.w,
+              height: 18.h,
 
               /// TODO: исправить
               color: Colors.white.withOpacity(0.2),
@@ -68,7 +70,7 @@ class EventCard extends StatelessWidget {
             flex: 3,
             child: Text(
               title,
-              style: textStyle.body.sbBody9,
+              style: textStyle.body.sbBody12,
               overflow: TextOverflow.ellipsis,
             ),
           ),
@@ -120,7 +122,7 @@ class EventCard extends StatelessWidget {
             ),
             child: Text(
               date,
-              style: textStyle.body.rBody9,
+              style: textStyle.body.rBody12,
             ),
           ),
         ],

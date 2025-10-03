@@ -393,6 +393,18 @@ abstract class L10n {
   /// In en, this message translates to:
   /// **'Date'**
   String get date;
+
+  /// No description provided for @syncWithAppleCalendar.
+  ///
+  /// In en, this message translates to:
+  /// **'Sync with Apple Calendar'**
+  String get syncWithAppleCalendar;
+
+  /// No description provided for @syncWithGoogleCalendar.
+  ///
+  /// In en, this message translates to:
+  /// **'Sync with Google Calendar'**
+  String get syncWithGoogleCalendar;
 }
 
 class _L10nDelegate extends LocalizationsDelegate<L10n> {

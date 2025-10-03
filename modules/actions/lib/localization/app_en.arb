@@ -49,5 +49,7 @@
   "enterDescription": "Enter description",
   "enterStartTime": "Enter start time",
   "enterEndTime": "Enter end time",
-  "date": "Date"
+  "date": "Date",
+  "syncWithAppleCalendar": "Sync with Apple Calendar",
+  "syncWithGoogleCalendar": "Sync with Google Calendar"
 }

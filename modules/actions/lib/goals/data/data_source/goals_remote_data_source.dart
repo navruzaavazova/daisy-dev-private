@@ -67,11 +67,9 @@ class GoalsRemoteDataSource {
     );
   }
 
-  Future<ActivitiesListResponseDto> getGoalsList(
-      ActivitiesQueryModel query) async {
+  Future<ActivitiesListResponseDto> getGoalsList() async {
     return _apiService.get(
       Endpoints.activities,
-      params: query.toMap(),
       parser: ObjectParser(
         ActivitiesListResponseDto.fromJson,
       ),

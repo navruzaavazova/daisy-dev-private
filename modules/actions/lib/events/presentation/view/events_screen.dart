@@ -4,13 +4,15 @@ import 'package:flutter/material.dart';
 
 class EventsScreen extends StatefulWidget {
   const EventsScreen({
-    super.key,
     required this.router,
     required this.categoryId,
+    required this.categoryName,
+    super.key,
   });
 
   final EventsRouter router;
   final int categoryId;
+  final String categoryName;
 
   @override
   State<EventsScreen> createState() => _EventsScreenState();
@@ -70,7 +72,7 @@ class _EventsScreenState extends State<EventsScreen> {
             Padding(
               padding: EdgeInsets.only(left: 12.w),
               child: Text(
-                locale.workStudy,
+                widget.categoryName,
                 style: textStyle.heading.sbHead20,
               ),
             ),
@@ -178,12 +180,14 @@ class _EventsScreenState extends State<EventsScreen> {
                           borderColor: color.containerColors.greenBorderColor,
                           bgColor: color.containerColors.bgColor,
                           child: EventTile(
+                            hasActivity: event.hasActivity,
                             editRemove: locale.editRemove,
                             title: event.title,
                             description: event.description,
                             toCreateActivity: () => showDialog(
                               context: context,
                               builder: (_) => AddActivity(
+                                categoryId: widget.categoryId,
                                 eventId: event.id,
                                 back: () =>
                                     widget.router.navigateToBack(context),
@@ -194,6 +198,7 @@ class _EventsScreenState extends State<EventsScreen> {
                             toEditRemoveEvent: () => showDialog(
                               context: context,
                               builder: (_) => EditEvent(
+                                categoryId: widget.categoryId,
                                 eventId: EventId(id: event.id),
                                 customEventId: event.customEventId ?? 'fsvdvs',
                                 title: event.title,
@@ -201,6 +206,8 @@ class _EventsScreenState extends State<EventsScreen> {
                                 startTime: event.startTime,
                                 ednTime: event.endTime,
                                 subCategory: event.subCategory,
+                                isSyncWithAppleCalendar:
+                                    event.isSyncedWithAppleCalendar ?? false,
                                 status: event.status,
                                 back: () =>
                                     widget.router.navigateToBack(context),

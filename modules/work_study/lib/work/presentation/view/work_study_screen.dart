@@ -20,7 +20,9 @@ class _WorkStudyScreenState extends State<WorkStudyScreen> {
   void initState() {
     super.initState();
     context.read<GetActivitiesBloc>().add(
-          FetchActivitiesEvent(),
+          FetchActivitiesEvent(
+            categoryId: 1,
+          ),
         );
   }
 
@@ -31,6 +33,7 @@ class _WorkStudyScreenState extends State<WorkStudyScreen> {
     final textStyle = context.themes.textStyles;
     final locale = context.workLocale;
     return Scaffold(
+      resizeToAvoidBottomInset: true,
       backgroundColor: color.bgColors.bgCadmiumGreen,
       appBar: CustomAppBar(
         title: locale.workStudy,
@@ -41,7 +44,7 @@ class _WorkStudyScreenState extends State<WorkStudyScreen> {
           borderWidth: 1.5,
           imageUrl: '',
         ),
-        leftIconPress: () => widget.router.navigateToHome(context),
+        leftIconPress: () => widget.router.navigateToBack(context),
         leftIcon: asset.backMain.svg(width: 17, height: 16),
         textStyle: textStyle.heading.sbHead20,
         appBarBg: color.bgColors.bgWarmBlack,
@@ -50,14 +53,14 @@ class _WorkStudyScreenState extends State<WorkStudyScreen> {
           height: 16.h,
         ),
       ),
-      body: SingleChildScrollView(
-        child: Padding(
-          padding: EdgeInsetsGeometry.only(
-            top: 10.h,
-            left: 10.w,
-            right: 10.w,
-            bottom: 10.h,
-          ),
+      body: Padding(
+        padding: EdgeInsetsGeometry.only(
+          top: 10.h,
+          left: 10.w,
+          right: 10.w,
+          bottom: 10.h,
+        ),
+        child: SingleChildScrollView(
           child: Column(
             spacing: 10.h,
             children: [
@@ -76,6 +79,7 @@ class _WorkStudyScreenState extends State<WorkStudyScreen> {
                   child: GestureDetector(
                     onTap: () => widget.router.navigateToActivities(
                       categoryId: 1,
+                      categoryName: locale.workStudy,
                       context: context,
                     ),
                     child: Text(
@@ -110,27 +114,35 @@ class _WorkStudyScreenState extends State<WorkStudyScreen> {
           ),
         ),
       ),
-      floatingActionButton: FloatingActionButton(
-        onPressed: () => widget.router.navigateToEvents(
-          context: context,
-          categoryId: 1,
+      floatingActionButton: Padding(
+        padding: EdgeInsetsGeometry.only(
+          bottom: 55.h,
         ),
-        backgroundColor: color.button.bgSecondary,
-        shape: CircleBorder(),
-        child: asset.plus.svg(
-          width: 24.w,
-          height: 24.h,
-          color: color.button.bgPrimary,
+        child: FloatingActionButton(
+          onPressed: () => widget.router.navigateToEvents(
+            categoryName: locale.workStudy,
+            context: context,
+            categoryId: 1,
+          ),
+          backgroundColor: color.button.bgSecondary,
+          shape: CircleBorder(),
+          child: asset.plus.svg(
+            width: 24.w,
+            height: 24.h,
+            color: color.button.bgPrimary,
+          ),
         ),
       ),
       floatingActionButtonLocation: FloatingActionButtonLocation.endFloat,
-      bottomNavigationBar: Padding(
+      bottomSheet: Container(
+        color: color.bgColors.bgCadmiumGreen,
         padding: EdgeInsets.only(
-          bottom: 20.h,
           left: 10.w,
           right: 10.w,
+          top: 5.h,
+          bottom: 20.h,
         ),
-        child: AssistantTextField(),
+        child: const AssistantTextField(),
       ),
     );
   }

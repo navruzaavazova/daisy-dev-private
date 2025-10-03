@@ -1,4 +1,5 @@
 enum LocalStorageKey {
   profile,
-  subscription
+  subscription,
+  appleCalendarId,
 }

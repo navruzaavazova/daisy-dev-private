@@ -1,5 +1,6 @@
 import 'package:actions/actions.dart';
 import 'package:ai_assistant/ai_assistant.dart';
+import 'package:calendars/calendars.dart';
 import 'package:common_base/common_base.dart';
 import 'package:flutter/material.dart';
 
@@ -39,6 +40,27 @@ class BlocScope extends StatelessWidget {
         BlocProvider(
           create: (context) => TextCrudBloc(
             textCrudUseCase: diModule.get<TextCrudUseCase>(),
+          ),
+        ),
+        BlocProvider(
+          create: (context) => GetSubCategoriesBloc(
+            subCategoryUseCase: diModule.get<SubCategoryUseCase>(),
+          ),
+        ),
+        BlocProvider(
+          create: (context) => EditAppleCalendarBloc(
+            editAppleCalendarUseCase: diModule.get<EditEventUseCase>(),
+            deleteAppleCalendarUseCase: diModule.get<DeleteAppleEventUseCase>(),
+          ),
+        ),
+        BlocProvider(
+          create: (context) => GetAppleEventsBloc(
+            getEventsUseCase: diModule.get<GetEventsUseCase>(),
+          ),
+        ),
+        BlocProvider(
+          create: (context) => AddAppleEventBloc(
+            addEventsUseCase: diModule.get<AddEventsUseCase>(),
           ),
         ),
         BlocProvider(

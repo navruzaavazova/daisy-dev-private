@@ -161,4 +161,10 @@ class L10nEn extends L10n {
 
   @override
   String get date => 'Date';
+
+  @override
+  String get syncWithAppleCalendar => 'Sync with Apple Calendar';
+
+  @override
+  String get syncWithGoogleCalendar => 'Sync with Google Calendar';
 }

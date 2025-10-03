@@ -25,7 +25,7 @@ class GetActivitiesBloc
       ),
     );
     final result = await _getListUseCase(
-      NoParams(),
+     ActivitiesQueryModel(category: event.categoryId,),
     );
     result;
 

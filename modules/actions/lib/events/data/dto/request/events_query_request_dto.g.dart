@@ -16,6 +16,7 @@ EventsQueryRequestDto _$EventsQueryRequestDtoFromJson(
       endDateTo: json['end_date_to'] as String?,
       isSyncedWithGoogleCalendar:
           json['is_synced_with_google_calendar'] as bool?,
+      isSyncedWithAppleCalendar: json['is_synced_with_apple_calendar'] as bool?,
       isVoiceAdded: json['is_voice_added'] as bool?,
       ordering: json['ordering'] as String?,
       page: (json['page'] as num?)?.toInt(),
@@ -41,6 +42,8 @@ Map<String, dynamic> _$EventsQueryRequestDtoToJson(
       if (instance.endDateTo case final value?) 'end_date_to': value,
       if (instance.isSyncedWithGoogleCalendar case final value?)
         'is_synced_with_google_calendar': value,
+      if (instance.isSyncedWithAppleCalendar case final value?)
+        'is_synced_with_apple_calendar': value,
       if (instance.isVoiceAdded case final value?) 'is_voice_added': value,
       if (instance.ordering case final value?) 'ordering': value,
       if (instance.page case final value?) 'page': value,

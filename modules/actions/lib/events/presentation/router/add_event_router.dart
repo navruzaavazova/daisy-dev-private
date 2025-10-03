@@ -5,5 +5,6 @@ abstract class AddEventRouter {
   void navigateToEvents({
     required BuildContext context,
     required int categoryId,
+    required String categoryName,
   });
 }

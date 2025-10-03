@@ -6,5 +6,8 @@ abstract class GetActivitiesEvent {
 }
 
 class FetchActivitiesEvent extends GetActivitiesEvent {
-  const FetchActivitiesEvent();
+  const FetchActivitiesEvent({
+    required this.categoryId,
+  });
+  final int categoryId;
 }

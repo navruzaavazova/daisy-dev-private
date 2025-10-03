@@ -6,10 +6,9 @@ class OverlapAvatar extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    // Радиус большого и малого аватара
-    const double bigRadius = 10;
-    const double smallRadius = 8;
-    const double overlap = -4; // насколько накладывать
+    const double bigRadius = 15;
+    const double smallRadius = 10;
+    const double overlap = -6;
 
     // Только два аватара поддерживаем для примера
     if (avatars.length < 2) {

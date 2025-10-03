@@ -29,14 +29,7 @@ class _EventsWidgetState extends State<EventsWidget> {
         "https://randomuser.me/api/portraits/women/81.jpg",
       ],
     ),
-    UpcomingEventModel(
-      date: "June 29",
-      title: "Mom’s birthday",
-      count: 1,
-      avatars: [
-        "https://randomuser.me/api/portraits/women/81.jpg",
-      ],
-    ),
+    
   ];
 
   List<RecentInteractionModel> recentInteractions = [

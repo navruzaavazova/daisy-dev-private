@@ -18,6 +18,7 @@ EventRequestDto _$EventRequestDtoFromJson(Map<String, dynamic> json) =>
       status: json['status'] as String,
       isSyncedWithGoogleCalendar:
           json['is_synced_with_google_calendar'] as bool,
+      isSyncedWithAppleCalendar: json['is_synced_with_apple_calendar'] as bool?,
       relatedPeople: (json['related_people'] as List<dynamic>?)
           ?.map((e) => (e as num).toInt())
           .toList(),
@@ -34,5 +35,6 @@ Map<String, dynamic> _$EventRequestDtoToJson(EventRequestDto instance) =>
       'sub_category': instance.subCategory,
       'status': instance.status,
       'is_synced_with_google_calendar': instance.isSyncedWithGoogleCalendar,
+      'is_synced_with_apple_calendar': instance.isSyncedWithAppleCalendar,
       'related_people': instance.relatedPeople,
     };

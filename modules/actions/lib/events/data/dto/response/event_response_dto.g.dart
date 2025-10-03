@@ -9,17 +9,14 @@ part of 'event_response_dto.dart';
 EventResponseDto _$EventResponseDtoFromJson(Map<String, dynamic> json) =>
     EventResponseDto(
       id: (json['id'] as num).toInt(),
-      customEventId: json['custom_event_id'] as String?,
       user: (json['user'] as num).toInt(),
-      task: (json['task'] as num?)?.toInt(),
-      title: json['title'] as String,
       description: json['description'] as String,
       startTime: DateTime.parse(json['start_time'] as String),
       endTime: DateTime.parse(json['end_time'] as String),
       duration: json['duration'] as String,
       durationSeconds: (json['duration_seconds'] as num).toInt(),
-      durationMinutes: (json['duration_minutes'] as num).toInt(),
-      durationHours: (json['duration_hours'] as num).toInt(),
+      durationMinutes: (json['duration_minutes'] as num).toDouble(),
+      durationHours: (json['duration_hours'] as num).toDouble(),
       category: (json['category'] as num).toInt(),
       categoryDisplay: json['category_display'] as String,
       subCategory: (json['sub_category'] as num).toInt(),
@@ -31,10 +28,16 @@ EventResponseDto _$EventResponseDtoFromJson(Map<String, dynamic> json) =>
       isVoiceAdded: json['is_voice_added'] as bool,
       isSyncedWithGoogleCalendar:
           json['is_synced_with_google_calendar'] as bool,
-      relatedPeople: (json['related_people'] as List<dynamic>?)
-          ?.map((e) => (e as num).toInt())
+      isSyncedWithAppleCalendar: json['is_synced_with_apple_calendar'] as bool?,
+      relatedPeople: (json['related_people'] as List<dynamic>)
+          .map((e) => (e as num).toInt())
           .toList(),
-      relatedPeopleDetails: json['related_people_details'] as List<dynamic>?,
+      relatedPeopleDetails: json['related_people_details'] as List<dynamic>,
+      customEventId: json['custom_event_id'] as String?,
+      task: (json['task'] as num?)?.toInt(),
+      title: json['title'] as String,
+      hasActivity: json['has_activity'] as bool,
+      activityId: (json['activity_id'] as num?)?.toInt(),
       completedAt: json['completed_at'] == null
           ? null
           : DateTime.parse(json['completed_at'] as String),
@@ -64,8 +67,11 @@ Map<String, dynamic> _$EventResponseDtoToJson(EventResponseDto instance) =>
       'status_display': instance.statusDisplay,
       'source': instance.source,
       'source_display': instance.sourceDisplay,
+      'has_activity': instance.hasActivity,
+      'activity_id': instance.activityId,
       'is_voice_added': instance.isVoiceAdded,
       'is_synced_with_google_calendar': instance.isSyncedWithGoogleCalendar,
+      'is_synced_with_apple_calendar': instance.isSyncedWithAppleCalendar,
       'related_people': instance.relatedPeople,
       'related_people_details': instance.relatedPeopleDetails,
       'completed_at': instance.completedAt?.toIso8601String(),

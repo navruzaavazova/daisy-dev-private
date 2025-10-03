@@ -16,6 +16,7 @@ class EventPatchRequestDto {
     this.subCategory,
     this.status,
     this.isSyncedWithGoogleCalendar,
+    this.isSyncedWithAppleCalendar,
     this.relatedPeople,
 
     });
@@ -30,6 +31,7 @@ class EventPatchRequestDto {
     final String? source = "manual";
     final bool? isVoiceAdded = false;
     final bool? isSyncedWithGoogleCalendar;
+    final bool? isSyncedWithAppleCalendar;
     final List<int>? relatedPeople;
 
   Map<String, dynamic> toJson() => _$EventPatchRequestDtoToJson(this);

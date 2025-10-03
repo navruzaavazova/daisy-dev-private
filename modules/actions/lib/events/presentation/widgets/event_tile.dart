@@ -11,6 +11,7 @@ class EventTile extends StatelessWidget {
     required this.status,
     required this.toEditRemoveEvent,
     required this.editRemove,
+    required this.hasActivity,
   });
   final String title;
   final String description;
@@ -19,6 +20,7 @@ class EventTile extends StatelessWidget {
   final String status;
   final String editRemove;
   final VoidCallback toEditRemoveEvent;
+  final bool hasActivity;
 
   @override
   Widget build(BuildContext context) {
@@ -82,9 +84,8 @@ class EventTile extends StatelessWidget {
             crossAxisAlignment: CrossAxisAlignment.end,
             spacing: 7.h,
             children: [
-
                GestureDetector(
-            onTap: toCreateActivity,
+            onTap: hasActivity ? null: toCreateActivity,
             child: CommonContainer(
               borderRadius: 8.r,
               width: 37.w,
@@ -93,7 +94,7 @@ class EventTile extends StatelessWidget {
               bgColor: color.button.bgPrimary,
               child: Padding(
                 padding: const EdgeInsets.all(10.0),
-                child: asset.plus.svg(),
+                child: hasActivity ? asset.iconDone.svg(): asset.plus.svg(),
               ),
             ),
           ),

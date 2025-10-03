@@ -7,6 +7,7 @@ class AddActivity extends StatefulWidget {
   const AddActivity({
     required this.eventId,
     required this.back,
+    required this.categoryId,
     this.module = const ActivitiesDiModule(),
     super.key,
   });
@@ -14,6 +15,7 @@ class AddActivity extends StatefulWidget {
 
   final ActivitiesDiModule module;
   final VoidCallback back;
+  final int categoryId;
 
   @override
   State<AddActivity> createState() => _AddActivityState();
@@ -28,7 +30,7 @@ class _AddActivityState extends State<AddActivity> {
   String? _startTime;
   String? _endTime;
 
-   @override
+  @override
   void dispose() {
     _titleController.dispose();
     _startTimeController.dispose();
@@ -57,7 +59,6 @@ class _AddActivityState extends State<AddActivity> {
                 ),
                 child: BlocConsumer<CreateActivityBloc, CreateActivityState>(
                   listener: (context, state) {
-
                     if (state.status.isSuccess) {
                       widget.back();
                       ScaffoldMessenger.of(context).showSnackBar(
@@ -76,7 +77,7 @@ class _AddActivityState extends State<AddActivity> {
                     }
                   },
                   builder: (context, state) {
-                     final bloc = context.read<CreateActivityBloc>();
+                    final bloc = context.read<CreateActivityBloc>();
                     return Column(
                       mainAxisSize: MainAxisSize.min,
                       crossAxisAlignment: CrossAxisAlignment.start,
@@ -103,9 +104,9 @@ class _AddActivityState extends State<AddActivity> {
                           hintText: locale.enterStartTime,
                           readOnly: true,
                           onTap: () async {
-                            final fullDate = await showDateTime(context, DateTime.now());
-                            bloc
-                                .add(StartDate(date: fullDate));
+                            final fullDate =
+                                await showDateTime(context, DateTime.now());
+                            bloc.add(StartDate(date: fullDate));
                             _startTime =
                                 "${Formatter.shortDateFormat.format(fullDate)}  ${Formatter.hoursDateFormat.format(
                               fullDate,
@@ -121,9 +122,9 @@ class _AddActivityState extends State<AddActivity> {
                           hintText: locale.enterEndTime,
                           readOnly: true,
                           onTap: () async {
-                            final fullDate = await showDateTime(context,  DateTime.now());
-                            bloc
-                                .add(EndDate(date: fullDate));
+                            final fullDate =
+                                await showDateTime(context, DateTime.now());
+                            bloc.add(EndDate(date: fullDate));
 
                             _endTime =
                                 "${Formatter.shortDateFormat.format(fullDate)}  ${Formatter.hoursDateFormat.format(
@@ -134,11 +135,12 @@ class _AddActivityState extends State<AddActivity> {
                           },
                         ),
                         const SizedBox(height: 12),
-                        // SubCategoriesDropdown(
-                        //   onChanged: (subCategory) {
-                        //     _selectedCategory = subCategory;
-                        //   },
-                        // ),
+                        SubCategoriesDropdown(
+                          categoryId: widget.categoryId,
+                          onChanged: (subCategory) {
+                            _selectedCategory = subCategory;
+                          },
+                        ),
                         Row(
                           spacing: 20.w,
                           children: [
@@ -147,11 +149,12 @@ class _AddActivityState extends State<AddActivity> {
                               style: textStyle.body.sbBody16,
                             ),
                             Expanded(
-                                child: CategoryDropdown(
-                                    value: 1,
-                                    onChanged: (value) {
-                                      _selectedCategory = value;
-                                    })),
+                              child: CategoryDropdown(
+                                  value: 1,
+                                  onChanged: (value) {
+                                    _selectedCategory = value;
+                                  }),
+                            ),
                           ],
                         ),
                         const SizedBox(height: 12),
@@ -227,21 +230,21 @@ class _AddActivityState extends State<AddActivity> {
                                 }
 
                                 bloc.add(
-                                      SetCreateActivityEvent(
-                                        customActivityId: "custom_activity_${DateTime.now().millisecondsSinceEpoch}",
-                                        event: widget.eventId,
-                                        title: _titleController.text,
-                                        subCategory: _selectedCategory ?? 1,
-                                        startTime: DateTime.parse(
-                                          _startTimeController.text,
-                                        ),
-                                        endTime: DateTime.parse(
-                                          _endTimeController.text,
-                                        ),
-                                        status:
-                                            _selectedStatus ?? "in_progress",
-                                      ),
-                                    );
+                                  SetCreateActivityEvent(
+                                    customActivityId:
+                                        "custom_activity_${DateTime.now().millisecondsSinceEpoch}",
+                                    event: widget.eventId,
+                                    title: _titleController.text,
+                                    subCategory: _selectedCategory ?? 1,
+                                    startTime: DateTime.parse(
+                                      _startTimeController.text,
+                                    ),
+                                    endTime: DateTime.parse(
+                                      _endTimeController.text,
+                                    ),
+                                    status: _selectedStatus ?? "in_progress",
+                                  ),
+                                );
                               },
                               borderRadius: 8.r,
                               buttonColor: color.button.bgPrimary,

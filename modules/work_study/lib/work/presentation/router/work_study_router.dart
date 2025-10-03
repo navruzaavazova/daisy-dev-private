@@ -6,9 +6,11 @@ abstract interface class WorkStudyRouter {
   void navigateToActivities({
     required BuildContext context,
     required int categoryId,
+    required String categoryName,
   });
   void navigateToEvents({
     required BuildContext context,
     required int categoryId,
+    required String categoryName,
   });
 }

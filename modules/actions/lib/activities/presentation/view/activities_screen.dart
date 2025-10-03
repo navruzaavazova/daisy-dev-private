@@ -3,9 +3,11 @@ import 'package:common_base/common_base.dart';
 import 'package:flutter/material.dart';
 
 class ActivitiesScreen extends StatefulWidget {
-  const ActivitiesScreen({super.key, required this.router});
+  const ActivitiesScreen({super.key, required this.router, required this.categoryId, required this.categoryName});
 
   final ActivitiesRouter router;
+  final int categoryId;
+  final String categoryName;
 
   @override
   State<ActivitiesScreen> createState() => _ActivitiesScreenState();
@@ -16,7 +18,9 @@ class _ActivitiesScreenState extends State<ActivitiesScreen> {
   void initState() {
     super.initState();
     context.read<GetActivitiesBloc>().add(
-          FetchActivitiesEvent(),
+          FetchActivitiesEvent(
+            categoryId: widget.categoryId,
+          ),
         );
   }
 
@@ -50,7 +54,7 @@ class _ActivitiesScreenState extends State<ActivitiesScreen> {
             Padding(
               padding: EdgeInsets.only(left: 12.w),
               child: Text(
-                locale.workStudy,
+                widget.categoryName,
                 style: textStyle.heading.sbHead20,
               ),
             ),

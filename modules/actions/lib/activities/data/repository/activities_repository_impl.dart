@@ -11,7 +11,7 @@ class ActivitiesRepositoryImpl implements ActivitiesRepository {
       ActivityUseCaseParams params) async {
     final result = await _remoteDataSource.createActivity(
       ActivityRequestDto(
-        customActivityId: params.customActivityId,
+          customActivityId: params.customActivityId,
           event: params.event,
           title: params.title,
           startTime: params.startTime,
@@ -25,7 +25,7 @@ class ActivitiesRepositoryImpl implements ActivitiesRepository {
 
   @override
   Future<void> delete({required ActivityId id}) async {
-     await _remoteDataSource.deleteActivity(
+    await _remoteDataSource.deleteActivity(
       activityId: id,
     );
   }
@@ -57,16 +57,29 @@ class ActivitiesRepositoryImpl implements ActivitiesRepository {
   }
 
   @override
-  Future<ActivityListModel> getActivities() async {
-    final result = await _remoteDataSource.getActivitiesList(
-      ActivitiesQueryModel(),
-    );
+  Future<ActivityListModel> getActivities(ActivitiesQueryModel query) async {
+    final result =
+        await _remoteDataSource.getActivitiesList(ActivityQueryRequestDto(
+      category: query.category,
+      subCategory: query.subCategory,
+      status: query.status,
+      startDateTo: query.startDateTo,
+      startDateFrom: query.startDateFrom,
+      endToDate: query.endToDate,
+      endDateFrom: query.endDateFrom,
+      isVoiceAdded: query.isVoiceAdded,
+      ordering: query.ordering,
+      page: query.page,
+      pageSize: query.pageSize,
+      q: query.q,
+    ));
     return result.toEntity();
   }
 
   @override
   Future<ActivityResponseModel> put(
-      {required PatchActivityUseCaseParams params, required ActivityId id}) async {
+      {required PatchActivityUseCaseParams params,
+      required ActivityId id}) async {
     final result = await _remoteDataSource.putActivity(
       request: PatchActivityDto(
           customActivityId: params.customActivityId,

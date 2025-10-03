@@ -57,7 +57,8 @@ class EditRemoveEventBloc
       endTime: event.endDate,
       subCategory: event.category,
       status: event.status,
-      isSyncedWithGoogleCalendar: false,
+      isSyncedWithGoogleCalendar: event.isGoogleSync,
+      isSyncedWithAppleCalendar: event.isAppleSync,
       relatedPeople: [],
       id: event.id,
     ));

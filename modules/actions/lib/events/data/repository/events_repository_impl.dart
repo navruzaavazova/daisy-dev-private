@@ -19,6 +19,7 @@ class EventsRepositoryImpl implements EventsRepository {
         subCategory: params.subCategory,
         status: params.status,
         isSyncedWithGoogleCalendar: params.isSyncedWithGoogleCalendar,
+        isSyncedWithAppleCalendar: params.isSyncedWithAppleCalendar,
         relatedPeople: params.relatedPeople
       ),
     );
@@ -55,6 +56,7 @@ class EventsRepositoryImpl implements EventsRepository {
       source: query?.source,
       isVoiceAdded: query?.isVoiceAdded,
       isSyncedWithGoogleCalendar: query?.isSyncedWithGoogleCalendar,
+      isSyncedWithAppleCalendar: query?.isSyncedWithAppleCalendar,
       page: query?.page,
       pageSize: query?.pageSize,
     ));
@@ -73,6 +75,7 @@ class EventsRepositoryImpl implements EventsRepository {
         subCategory: params.subCategory,
         status: params.status,
         isSyncedWithGoogleCalendar: params.isSyncedWithGoogleCalendar,
+        isSyncedWithAppleCalendar: params.isSyncedWithAppleCalendar,
         relatedPeople: params.relatedPeople,
       ),
       id: id,
@@ -93,6 +96,7 @@ final result = await _eventsRemoteDataSource.putEvent(
         subCategory: params.subCategory,
         status: params.status,
         isSyncedWithGoogleCalendar: params.isSyncedWithGoogleCalendar,
+        isSyncedWithAppleCalendar: params.isSyncedWithAppleCalendar,
         relatedPeople: params.relatedPeople,
       ),
       id: id,

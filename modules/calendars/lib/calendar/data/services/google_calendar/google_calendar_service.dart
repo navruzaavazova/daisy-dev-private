@@ -25,16 +25,7 @@ class GoogleAuthService {
 
   GoogleSignInAccount? get currentUser => _currentUser;
   bool get isSignedIn => _firebaseAuth.currentUser != null;
-
-  Future<void> _ensureInitialized() async {
-    if (!_isInitialized) {
-      await _googleSignIn.initialize(
-          clientId: Platform.isIOS ? googleIosClientID : null);
-
-      _isInitialized = true;
-    }
-  }
-
+  
   Future<GoogleSignInAccount> _ensureInitializedWithServer() async {
     if (!_isInitialized) {
       await _googleSignIn.initialize(
@@ -113,42 +104,6 @@ class GoogleAuthService {
       throw CustomFailure(title: '${e.code.name}: ${e.description}');
     } catch (e) {
       throw CustomFailure(title: 'Ошибка авторизации: $e');
-    }
-  }
-
-  Future<String?> getGoogleIdToken() async {
-    try {
-      await _ensureInitialized();
-      final account = await _googleSignIn.authenticate(
-        scopeHint: ['email'],
-      );
-
-      _currentUser = account;
-
-      final auth = account.authentication;
-
-      final credential = GoogleAuthProvider.credential(
-        idToken: auth.idToken,
-      );
-
-      await _firebaseAuth.signInWithCredential(
-        credential,
-      );
-      final idToken = auth.idToken;
-      if (idToken == null) {
-        throw CustomFailure(
-          title: 'Didn\'t get Google ID token',
-        );
-      }
-      return idToken;
-    } on GoogleSignInException catch (e) {
-      throw CustomFailure(
-        title: '${e.code.name}: ${e.description}',
-      );
-    } catch (e) {
-      throw CustomFailure(
-        title: 'Authorization error: $e',
-      );
     }
   }
 }

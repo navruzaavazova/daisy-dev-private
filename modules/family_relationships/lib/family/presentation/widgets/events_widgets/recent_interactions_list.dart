@@ -10,7 +10,7 @@ class RecentInteractionsList extends StatelessWidget {
   Widget build(BuildContext context) {
     final locale = context.appLocale;
     final textStyle = context.themes.textStyles;
-    const cardHeight = 30.0;
+    const cardHeight = 48.0;
     const cardOffset = 18.0;
     const rightShort = 62.0;
 

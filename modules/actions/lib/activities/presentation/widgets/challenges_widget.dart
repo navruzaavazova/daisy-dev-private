@@ -23,7 +23,9 @@ class _ChallengesWidgetState extends State<ChallengesWidget> {
   void initState() {
     super.initState();
     context.read<GetActivitiesBloc>().add(
-          FetchActivitiesEvent(),
+          FetchActivitiesEvent(
+            categoryId: 1,
+          ),
         );
   }
 

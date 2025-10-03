@@ -23,6 +23,7 @@ class _StatisticsWidgetState extends State<StatisticsWidget> {
                 days: 6,
               ),
             ),
+            categoryId: 1,
           ),
         );
   }

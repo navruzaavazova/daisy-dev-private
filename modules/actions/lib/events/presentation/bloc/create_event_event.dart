@@ -7,7 +7,7 @@ abstract class CreateEventEvent {
 
 class SetCreateEventEvent extends CreateEventEvent {
   const SetCreateEventEvent({
-     this.customId,
+    this.customId,
     required this.title,
     required this.description,
     required this.category,
@@ -16,6 +16,7 @@ class SetCreateEventEvent extends CreateEventEvent {
     required this.status,
     required this.relatedPeople,
     required this.isGoogleSync,
+    required this.isAppleSync,
   });
   final String? customId;
   final String title;
@@ -26,6 +27,7 @@ class SetCreateEventEvent extends CreateEventEvent {
   final DateTime endDate;
   final List<int> relatedPeople;
   final bool isGoogleSync;
+  final bool isAppleSync;
 }
 
 class SelectStartDate extends CreateEventEvent {

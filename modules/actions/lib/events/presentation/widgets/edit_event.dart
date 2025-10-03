@@ -1,5 +1,9 @@
+import 'dart:io';
+
 import 'package:actions/actions.dart';
+import 'package:calendars/calendars.dart';
 import 'package:common_base/common_base.dart';
+import 'package:device_calendar/device_calendar.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 
@@ -15,6 +19,8 @@ class EditEvent extends StatefulWidget {
     required this.status,
     required this.back,
     required this.toWork,
+    required this.categoryId,
+    required this.isSyncWithAppleCalendar,
     this.module = const EventsDiModule(),
     super.key,
   });
@@ -27,8 +33,10 @@ class EditEvent extends StatefulWidget {
   final DateTime ednTime;
   final int subCategory;
   final String status;
+  final bool isSyncWithAppleCalendar;
   final VoidCallback back;
   final VoidCallback toWork;
+  final int categoryId;
 
   @override
   State<EditEvent> createState() => _EditEventState();
@@ -39,11 +47,13 @@ class _EditEventState extends State<EditEvent> {
   late final TextEditingController _startTimeController;
   late final TextEditingController _endTimeController;
   late final TextEditingController _descriptionController;
+  final plugin = DeviceCalendarPlugin();
 
   int? _selectedCategory;
   String? _selectedStatus;
   DateTime? _startTime;
   DateTime? _endTime;
+  String? _calendarId;
 
   @override
   void initState() {
@@ -62,6 +72,16 @@ class _EditEventState extends State<EditEvent> {
       text:
           "${Formatter.shortDateFormat.format(widget.ednTime)}  ${Formatter.hoursDateFormat.format(widget.ednTime)}",
     );
+    getCalendarId();
+  }
+
+  Future<void> getCalendarId() async {
+    final calendarsRes = await plugin.retrieveCalendars();
+    final calendars = calendarsRes.data ?? [];
+    final defaultCalendar = calendars.firstWhere(
+      (c) => c.isDefault == true,
+    );
+    _calendarId = defaultCalendar.id;
   }
 
   @override
@@ -167,6 +187,17 @@ class _EditEventState extends State<EditEvent> {
                                           id: widget.eventId,
                                         ),
                                       );
+                                      if (widget.isSyncWithAppleCalendar ==
+                                          true) {
+                                        final editAppleBloc = context
+                                            .read<EditAppleCalendarBloc>();
+                                        editAppleBloc.add(
+                                          DeleteAppleCalendarEvent(
+                                            eventId: widget.customEventId,
+                                            calendarId: _calendarId!,
+                                          ),
+                                        );
+                                      }
                                       widget.toWork();
                                       if (state.deleteStatus.isSuccess) {
                                         ScaffoldMessenger.of(context)
@@ -275,14 +306,17 @@ class _EditEventState extends State<EditEvent> {
                               style: textStyle.body.sbBody16,
                             ),
                             Expanded(
-                                child: CategoryDropdown(
-                                    value: widget.subCategory,
-                                    onChanged: (value) {
-                                      _selectedCategory = value;
-                                    })),
+                              child: SubCategoriesDropdown(
+                                categoryId: widget.categoryId,
+                                onChanged: (subCategory) {
+                                  _selectedCategory = subCategory;
+                                },
+                              ),
+                            ),
                           ],
                         ),
                         const SizedBox(height: 12),
+
                         Row(
                           spacing: 20.w,
                           children: [
@@ -296,6 +330,24 @@ class _EditEventState extends State<EditEvent> {
                                 onChanged: (value) {
                                   _selectedStatus = value;
                                 },
+                              ),
+                            ),
+                          ],
+                        ),
+                        SizedBox(height: 12.h),
+                        Row(
+                          spacing: 20.w,
+                          children: [
+                            Text(
+                              "${Platform.isIOS ? locale.syncWithAppleCalendar : locale.syncWithGoogleCalendar}:",
+                              style: textStyle.body.sbBody16,
+                            ),
+                            Expanded(
+                              child: Text(
+                                widget.isSyncWithAppleCalendar == true
+                                    ? locale.yes
+                                    : locale.no,
+                                style: textStyle.body.rBody16,
                               ),
                             ),
                           ],
@@ -323,7 +375,7 @@ class _EditEventState extends State<EditEvent> {
                             ),
                             CustomButton(
                               isLoading: state.editStatus.isLoading,
-                              onPressed: () {
+                              onPressed: () async {
                                 final title = _titleController.text.trim();
                                 final start = _startTimeController.text.trim();
                                 final end = _endTimeController.text.trim();
@@ -354,7 +406,22 @@ class _EditEventState extends State<EditEvent> {
                                   );
                                   return;
                                 }
-
+                                if (widget.isSyncWithAppleCalendar == true) {
+                                  final editAppleBloc =
+                                      context.read<EditAppleCalendarBloc>();
+                                  editAppleBloc.add(
+                                    EditAppleEvent(
+                                      calendarId: _calendarId!,
+                                      appleEvent: AppleEventModel(
+                                        id: widget.customEventId,
+                                        title: _titleController.text,
+                                        startTime:
+                                            _startTime ?? widget.startTime,
+                                        endTime: _endTime ?? widget.ednTime,
+                                      ),
+                                    ),
+                                  );
+                                }
                                 bloc.add(
                                   SetEditEventEvent(
                                     customId: widget.customEventId,
@@ -368,6 +435,7 @@ class _EditEventState extends State<EditEvent> {
                                     status: _selectedStatus ?? widget.status,
                                     relatedPeople: [],
                                     isGoogleSync: false,
+                                    isAppleSync: widget.isSyncWithAppleCalendar,
                                   ),
                                 );
                               },
