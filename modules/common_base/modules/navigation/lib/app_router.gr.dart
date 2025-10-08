@@ -187,18 +187,14 @@ class ActivitiesScreenRouteArgs {
 /// [_i5.AddEventScreenWrapper]
 class AddEventScreenRoute extends _i30.PageRouteInfo<AddEventScreenRouteArgs> {
   AddEventScreenRoute({
-    required bool isEdit,
     required int categoryId,
-    int? eventId,
     _i4.EventsDiModule module = const _i4.EventsDiModule(),
     _i31.Key? key,
     List<_i30.PageRouteInfo>? children,
   }) : super(
           AddEventScreenRoute.name,
           args: AddEventScreenRouteArgs(
-            isEdit: isEdit,
             categoryId: categoryId,
-            eventId: eventId,
             module: module,
             key: key,
           ),
@@ -212,9 +208,7 @@ class AddEventScreenRoute extends _i30.PageRouteInfo<AddEventScreenRouteArgs> {
     builder: (data) {
       final args = data.argsAs<AddEventScreenRouteArgs>();
       return _i5.AddEventScreenWrapper(
-        isEdit: args.isEdit,
         categoryId: args.categoryId,
-        eventId: args.eventId,
         module: args.module,
         key: args.key,
       );
@@ -224,18 +218,12 @@ class AddEventScreenRoute extends _i30.PageRouteInfo<AddEventScreenRouteArgs> {
 
 class AddEventScreenRouteArgs {
   const AddEventScreenRouteArgs({
-    required this.isEdit,
     required this.categoryId,
-    this.eventId,
     this.module = const _i4.EventsDiModule(),
     this.key,
   });
 
-  final bool isEdit;
-
   final int categoryId;
-
-  final int? eventId;
 
   final _i4.EventsDiModule module;
 
@@ -243,27 +231,20 @@ class AddEventScreenRouteArgs {
 
   @override
   String toString() {
-    return 'AddEventScreenRouteArgs{isEdit: $isEdit, categoryId: $categoryId, eventId: $eventId, module: $module, key: $key}';
+    return 'AddEventScreenRouteArgs{categoryId: $categoryId, module: $module, key: $key}';
   }
 
   @override
   bool operator ==(Object other) {
     if (identical(this, other)) return true;
     if (other is! AddEventScreenRouteArgs) return false;
-    return isEdit == other.isEdit &&
-        categoryId == other.categoryId &&
-        eventId == other.eventId &&
+    return categoryId == other.categoryId &&
         module == other.module &&
         key == other.key;
   }
 
   @override
-  int get hashCode =>
-      isEdit.hashCode ^
-      categoryId.hashCode ^
-      eventId.hashCode ^
-      module.hashCode ^
-      key.hashCode;
+  int get hashCode => categoryId.hashCode ^ module.hashCode ^ key.hashCode;
 }
 
 /// generated route for

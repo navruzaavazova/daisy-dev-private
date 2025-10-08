@@ -43,11 +43,11 @@ class CurrentDateBlock extends StatelessWidget {
             ),
             Text(
               "$days ${locale.daysFor}",
-              style: textStyle.body.rBody9,
+              style: textStyle.body.rBody11,
             ),
             Text(
               "$events ${locale.events}",
-              style: textStyle.body.rBody9.copyWith(
+              style: textStyle.body.rBody11.copyWith(
                 color: color.textColors.textWhite.withValues(
                   alpha: 0.7,
                 ),

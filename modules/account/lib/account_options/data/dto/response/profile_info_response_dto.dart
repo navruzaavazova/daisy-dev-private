@@ -1,4 +1,3 @@
-import 'package:account/account.dart';
 import 'package:freezed_annotation/freezed_annotation.dart';
 part 'profile_info_response_dto.g.dart';
 
@@ -12,9 +11,11 @@ class ProfileInfoResponseDto {
     required this.email,
     required this.firstName,
     required this.lastName,
-    required this.profile,
     required this.authProviders,
-    this.subscription,
+    required this.isAppleCalendarEnabled,
+    required this.isGoogleCalendarEnabled,
+    required this.healthDataProviders,
+    this.profilePicture,
   });
 
   factory ProfileInfoResponseDto.fromJson(Map<String, dynamic> json) =>
@@ -26,7 +27,29 @@ class ProfileInfoResponseDto {
   final String email;
   final String firstName;
   final String lastName;
-  final UserProfileDto profile;
-  final SubscriptionDto? subscription;
+  final String? profilePicture;
+  final bool isAppleCalendarEnabled;
+  final bool isGoogleCalendarEnabled;
   final List<String> authProviders;
+  final List<String?> healthDataProviders;
 }
+
+
+// Example json
+// {
+//     "user": 29,
+//     "first_name": "navruza",
+//     "last_name": "",
+//     "email": "navruza.mobile@gmail.com",
+//     "profile_picture": null,
+//     "date_of_birth": null,
+//     "is_apple_calendar_enabled": false,
+//     "is_google_calendar_enabled": false,
+//     "auth_providers": [
+//         "email",
+//         "google"
+//     ],
+//     "health_data_providers": [],
+//     "created_at": "2025-09-05T09:22:20.455324Z",
+//     "updated_at": "2025-09-05T09:22:49.572033Z"
+// }

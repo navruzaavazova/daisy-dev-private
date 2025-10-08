@@ -24,6 +24,12 @@ dependencies:
     path: ../common_base/modules/navigation/
   ai_assistant:
     path: ../ai_assistant/
+  calendars:
+    path: ../calendars/
+  actions:
+    path: ../actions/
+  auth:
+    path: ../auth/
 
 dev_dependencies:
   build_runner: 2.5.4

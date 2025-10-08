@@ -13,6 +13,7 @@ class EditActivity extends StatefulWidget {
     required this.status,
     required this.back,
     required this.toActivities,
+    required this.categoryId,
     this.customActivityId,
     this.eventId,
     this.module = const ActivitiesDiModule(),
@@ -22,7 +23,7 @@ class EditActivity extends StatefulWidget {
   final int? eventId;
   final String? customActivityId;
   final ActivityId activityId;
-
+  final int categoryId;
   final String title;
   final DateTime startTime;
   final DateTime ednTime;
@@ -244,8 +245,8 @@ class _EditActivityState extends State<EditActivity> {
                               style: textStyle.body.sbBody16,
                             ),
                             Expanded(
-                              child: CategoryDropdown(
-                                value: widget.subCategory,
+                              child: SubCategoriesDropdown(
+                                categoryId: widget.categoryId,
                                 onChanged: (value) {
                                   _selectedCategory = value;
                                 },

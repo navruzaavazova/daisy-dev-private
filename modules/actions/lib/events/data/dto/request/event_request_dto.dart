@@ -13,6 +13,7 @@ class EventRequestDto {
     required this.description,
     required this.startTime,
     required this.endTime,
+    required this.source,
     required this.subCategory,
     required this.status,
     required this.isSyncedWithGoogleCalendar,
@@ -27,7 +28,7 @@ class EventRequestDto {
   final DateTime endTime;
   final int subCategory;
   final String status;
-  final String source = "manual";
+  final String source;
   final bool isVoiceAdded = false;
   final bool isSyncedWithGoogleCalendar;
   final bool? isSyncedWithAppleCalendar;

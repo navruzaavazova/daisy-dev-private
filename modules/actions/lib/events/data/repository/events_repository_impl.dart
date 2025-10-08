@@ -18,6 +18,7 @@ class EventsRepositoryImpl implements EventsRepository {
         endTime: params.endTime,
         subCategory: params.subCategory,
         status: params.status,
+        source: params.source,
         isSyncedWithGoogleCalendar: params.isSyncedWithGoogleCalendar,
         isSyncedWithAppleCalendar: params.isSyncedWithAppleCalendar,
         relatedPeople: params.relatedPeople

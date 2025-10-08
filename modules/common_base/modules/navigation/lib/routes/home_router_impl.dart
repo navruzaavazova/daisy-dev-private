@@ -38,4 +38,9 @@ class HomeRouterImpl implements HomeRouter {
   void navigateToAccount(BuildContext context) => context.router.push(
         AccountOptionsScreenRoute(),
       );
+
+  @override
+  void navigateToSignIn(BuildContext context) => context.router.push(
+        SignInScreenRoute(),
+      );
 }

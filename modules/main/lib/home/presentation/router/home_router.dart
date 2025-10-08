@@ -8,4 +8,5 @@ abstract interface class HomeRouter {
   void navigateToHealth(BuildContext context);
   void navigateToAssistant(BuildContext context);
   void navigateToAccount(BuildContext context);
+  void navigateToSignIn(BuildContext context);
 }

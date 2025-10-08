@@ -7,9 +7,11 @@ extension ProfileInfoMapper on ProfileInfoResponseDto {
       email: email,
       firstName: firstName,
       lastName: lastName,
-      profile: profile.toEntity(),
-      subscription: subscription?.toEntity(),
+      isAppleCalendarEnabled: isAppleCalendarEnabled,
+      isGoogleCalendarEnabled: isGoogleCalendarEnabled,
       authProviders: authProviders,
+      healthDataProviders: healthDataProviders,
+      profilePicture: profilePicture,
     );
   }
 }

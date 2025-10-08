@@ -7,16 +7,15 @@ import 'package:navigation/navigation.dart';
 @RoutePage()
 class AddEventScreenWrapper extends StatelessWidget {
   const AddEventScreenWrapper({
-    required this.isEdit,
     required this.categoryId,
-    this.eventId,
+
     this.module = const EventsDiModule(),
     super.key,
   });
-  final bool isEdit;
+
   final int categoryId;
   final EventsDiModule module;
-  final int? eventId;
+
   @override
   Widget build(BuildContext context) {
     return DiScopeWidget(
@@ -28,8 +27,7 @@ class AddEventScreenWrapper extends StatelessWidget {
             create: (_) => bloc,
             child: AddEventScreen(
               categoryId: categoryId,
-              isEdit: isEdit,
-              eventId: eventId,
+
               router: AddEventRouterImpl(),
             ),
           );

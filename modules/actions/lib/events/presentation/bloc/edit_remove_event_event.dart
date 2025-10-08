@@ -14,6 +14,7 @@ class SetEditEventEvent extends EditRemoveEventEvent {
     required this.startDate,
     required this.endDate,
     required this.status,
+    required this.source,
     required this.relatedPeople,
     required this.isGoogleSync,
     required this.isAppleSync,
@@ -23,6 +24,7 @@ class SetEditEventEvent extends EditRemoveEventEvent {
   final String title;
   final String description;
   final int category;
+  final String source;
   final String status;
   final DateTime startDate;
   final DateTime endDate;

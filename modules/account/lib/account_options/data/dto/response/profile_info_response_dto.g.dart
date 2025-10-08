@@ -13,14 +13,15 @@ ProfileInfoResponseDto _$ProfileInfoResponseDtoFromJson(
       email: json['email'] as String,
       firstName: json['first_name'] as String,
       lastName: json['last_name'] as String,
-      profile: UserProfileDto.fromJson(json['profile'] as Map<String, dynamic>),
       authProviders: (json['auth_providers'] as List<dynamic>)
           .map((e) => e as String)
           .toList(),
-      subscription: json['subscription'] == null
-          ? null
-          : SubscriptionDto.fromJson(
-              json['subscription'] as Map<String, dynamic>),
+      isAppleCalendarEnabled: json['is_apple_calendar_enabled'] as bool,
+      isGoogleCalendarEnabled: json['is_google_calendar_enabled'] as bool,
+      healthDataProviders: (json['health_data_providers'] as List<dynamic>)
+          .map((e) => e as String?)
+          .toList(),
+      profilePicture: json['profile_picture'] as String?,
     );
 
 Map<String, dynamic> _$ProfileInfoResponseDtoToJson(
@@ -30,7 +31,9 @@ Map<String, dynamic> _$ProfileInfoResponseDtoToJson(
       'email': instance.email,
       'first_name': instance.firstName,
       'last_name': instance.lastName,
-      'profile': instance.profile.toJson(),
-      'subscription': instance.subscription?.toJson(),
+      'profile_picture': instance.profilePicture,
+      'is_apple_calendar_enabled': instance.isAppleCalendarEnabled,
+      'is_google_calendar_enabled': instance.isGoogleCalendarEnabled,
       'auth_providers': instance.authProviders,
+      'health_data_providers': instance.healthDataProviders,
     };

@@ -124,7 +124,12 @@ class FamilyScreen extends StatelessWidget {
                     alpha: 0.7,
                   ),
                   bgColor: color.containerColors.bgColor,
-                  child: EventsWidget(),
+                  child: EventsWidget(
+                    onAddEvent: () => router.navigateToAddEvent(
+                      context: context,
+                      categoryId: 3,
+                    ),
+                  ),
                 ),
               )
             ],

@@ -1,4 +1,7 @@
+import 'package:actions/actions.dart';
 import 'package:ai_assistant/ai_assistant.dart';
+import 'package:auth/auth.dart';
+import 'package:calendars/calendars.dart';
 import 'package:common_base/common_base.dart';
 import 'package:flutter/material.dart';
 import 'package:main/main.dart';
@@ -12,6 +15,42 @@ class HomeScreen extends StatefulWidget {
 }
 
 class _HomeScreenState extends State<HomeScreen> {
+  @override
+  void initState() {
+    super.initState();
+    _verifyToken();
+  }
+
+  void _verifyToken() {
+    final verifyTokenBloc = context.read<VerifyTokenBloc>();
+
+    verifyTokenBloc.add(const SetVerifyToken());
+
+    verifyTokenBloc.stream.listen((state) {
+      if (state.status.isError) {
+        WidgetsBinding.instance.addPostFrameCallback((_) {
+          if (mounted) {
+            widget.router.navigateToSignIn(context);
+          }
+        });
+      }
+      if (state.status.isSuccess) {
+        _syncAppleEvents();
+        // Token is valid, proceed as normal
+      }
+    });
+  }
+
+  void _syncAppleEvents() {
+    final syncService = AppleSyncService(
+      eventsBloc: context.read<GetEventsListBloc>(),
+      appleBloc: context.read<GetAppleEventsBloc>(),
+      createBloc: context.read<CreateEventBloc>(),
+    );
+
+    syncService.syncAppleEvents();
+  }
+
   @override
   Widget build(BuildContext context) {
     final color = context.themes.colors;

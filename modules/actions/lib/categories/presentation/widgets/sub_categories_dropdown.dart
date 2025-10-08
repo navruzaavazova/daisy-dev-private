@@ -41,7 +41,10 @@ class _SubCategoriesDropdownState extends State<SubCategoriesDropdown> {
             [];
 
         if (state.status.isLoading) {
-          return const Center(child: CircularProgressIndicator());
+          return Center(
+              child: CircularProgressIndicator(
+            color: color.button.bgSecondary,
+          ));
         }
 
         if (state.status.isError) {
@@ -58,12 +61,16 @@ class _SubCategoriesDropdownState extends State<SubCategoriesDropdown> {
               fillColor: color.button.bgPrimary,
               enabledBorder: UnderlineInputBorder(
                 borderSide: BorderSide(
-                  color: color.textColors.textWhite.withValues(alpha: 0.7),
+                  color: color.textColors.textWhite.withValues(
+                    alpha: 0.7,
+                  ),
                 ),
               ),
               focusedBorder: UnderlineInputBorder(
                 borderSide: BorderSide(
-                  color: color.textColors.textWhite.withValues(alpha: 0.5),
+                  color: color.textColors.textWhite.withValues(
+                    alpha: 0.5,
+                  ),
                   width: 2,
                 ),
               ),
@@ -78,8 +85,10 @@ class _SubCategoriesDropdownState extends State<SubCategoriesDropdown> {
                   baseOffset = 1; // будут 1,2,3...
                 } else if (widget.categoryId == 3) {
                   baseOffset = 8; // будут 8,9,10...
-                } else {
-                  baseOffset = 1; // можно задать дефолтное смещение
+                } else if (widget.categoryId == 2) {
+                  baseOffset = 7;
+                }else {
+                  baseOffset = 11;
                 }
 
                 final subCategoryId = baseOffset + index;

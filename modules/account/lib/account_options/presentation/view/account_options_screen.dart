@@ -23,7 +23,10 @@ class AccountOptionsScreen extends StatelessWidget {
         backgroundColor: color.bgColors.bgWarmBlack,
         title: GestureDetector(
           onTap: () => router.navigateToBack(context),
-          child: asset.backMain.svg(width: 17.w, height: 14.h),
+          child: asset.backMain.svg(
+            width: 17.w,
+            height: 14.h,
+          ),
         ),
       ),
       backgroundColor: color.bgColors.bgWarmBlack,

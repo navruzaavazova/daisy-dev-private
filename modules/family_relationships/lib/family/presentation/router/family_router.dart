@@ -13,4 +13,9 @@ abstract class FamilyRouter {
     required int categoryId,
      required String categoryName,
   });
+
+  void navigateToAddEvent({
+    required BuildContext context,
+    required int categoryId,
+  });
 }

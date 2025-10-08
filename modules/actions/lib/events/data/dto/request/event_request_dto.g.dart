@@ -14,6 +14,7 @@ EventRequestDto _$EventRequestDtoFromJson(Map<String, dynamic> json) =>
       description: json['description'] as String,
       startTime: DateTime.parse(json['start_time'] as String),
       endTime: DateTime.parse(json['end_time'] as String),
+      source: json['source'] as String,
       subCategory: (json['sub_category'] as num).toInt(),
       status: json['status'] as String,
       isSyncedWithGoogleCalendar:
@@ -34,6 +35,7 @@ Map<String, dynamic> _$EventRequestDtoToJson(EventRequestDto instance) =>
       'end_time': instance.endTime.toIso8601String(),
       'sub_category': instance.subCategory,
       'status': instance.status,
+      'source': instance.source,
       'is_synced_with_google_calendar': instance.isSyncedWithGoogleCalendar,
       'is_synced_with_apple_calendar': instance.isSyncedWithAppleCalendar,
       'related_people': instance.relatedPeople,

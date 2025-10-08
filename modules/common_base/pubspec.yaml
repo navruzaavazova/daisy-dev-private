@@ -43,6 +43,8 @@ dependencies:
     path: ../ai_assistant/
   calendars:
     path: ../calendars/
+  auth:
+    path: ../auth/
 
 
 

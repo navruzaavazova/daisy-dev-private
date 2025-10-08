@@ -29,10 +29,15 @@ class _DynamicActivityChartState extends State<DynamicActivityChart>
     );
     _animationController.forward();
 
+
     context.read<DailyStatsBloc>().add(
           SetDailyStatsEvent(
             categoryId: 3,
-            startTime: DateTime.now(),
+            startTime: DateTime.now().subtract(
+          Duration(
+            days: DateTime.now().weekday - 1,
+          ),
+        ),
             endTime: DateTime.now().add(
               const Duration(
                 days: 6,
@@ -110,25 +115,24 @@ class _DynamicActivityChartState extends State<DynamicActivityChart>
         return Stack(
           children: [
             Positioned(
-                      bottom: 1,
-                      left: 1,
-                      right: 1,
-                      child: Container(
-                        height: 50.h,
-                        decoration: BoxDecoration(
-                          color: color.chartColors.lowGradientColor,
-                          borderRadius: BorderRadius.only(
-                            bottomLeft: Radius.circular(
-                              15.r,
-                            ),
-                            bottomRight: Radius.circular(
-                              15.r,
-                            ),
-                          ),
-                        ),
-                      ),
+              bottom: 1,
+              left: 1,
+              right: 1,
+              child: Container(
+                height: 50.h,
+                decoration: BoxDecoration(
+                  color: color.chartColors.lowGradientColor,
+                  borderRadius: BorderRadius.only(
+                    bottomLeft: Radius.circular(
+                      15.r,
                     ),
-
+                    bottomRight: Radius.circular(
+                      15.r,
+                    ),
+                  ),
+                ),
+              ),
+            ),
             SizedBox(
               height: 244.h,
               child: Padding(
@@ -175,7 +179,8 @@ class _DynamicActivityChartState extends State<DynamicActivityChart>
                               animation: _animation.value,
                               highGradient: color.chartColors.highGradientColor,
                               lowGradient: color.chartColors.lowGradientColor,
-                              mediumGradient: color.chartColors.mediumGradientColor,
+                              mediumGradient:
+                                  color.chartColors.mediumGradientColor,
                             ),
                             size: Size(double.infinity, 133.h),
                           );

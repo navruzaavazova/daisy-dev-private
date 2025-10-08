@@ -121,6 +121,7 @@ class Formatter {
   static DateFormat get shortDateFormat => DateFormat('dd.MM.yyyy');
 
   static DateFormat get ddMMDateFormat => DateFormat('dd MMMM', "en");
+  static DateFormat get mMDateFormat => DateFormat('MMMM', "en");
 
   static DateFormat get ddMMyyyyDateFormat => DateFormat('dd MMMM yyyy', "en");
 
@@ -205,4 +206,9 @@ class Formatter {
     }
     return value;
   }
+
+  static DateTime startOfTodayUtc() {
+  final nowUtc = DateTime.now().toUtc();
+  return DateTime.utc(nowUtc.year, nowUtc.month, nowUtc.day);
+}
 }

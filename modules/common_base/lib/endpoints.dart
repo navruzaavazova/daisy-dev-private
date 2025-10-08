@@ -96,5 +96,8 @@ class Endpoints {
 
   //Text Assistant
   static const textCrud = '/api/v1/assistant/text-crud/';
-  
+
+  //AI Insights
+  static const aiInsights = '/api/v1/ai-insights/';
+
 }

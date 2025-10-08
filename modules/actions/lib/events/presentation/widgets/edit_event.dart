@@ -19,6 +19,7 @@ class EditEvent extends StatefulWidget {
     required this.status,
     required this.back,
     required this.toWork,
+    required this.source,
     required this.categoryId,
     required this.isSyncWithAppleCalendar,
     this.module = const EventsDiModule(),
@@ -32,6 +33,7 @@ class EditEvent extends StatefulWidget {
   final DateTime startTime;
   final DateTime ednTime;
   final int subCategory;
+  final String source;
   final String status;
   final bool isSyncWithAppleCalendar;
   final VoidCallback back;
@@ -432,6 +434,7 @@ class _EditEventState extends State<EditEvent> {
                                         _selectedCategory ?? widget.subCategory,
                                     startDate: _startTime ?? widget.startTime,
                                     endDate: _endTime ?? widget.ednTime,
+                                    source: widget.source,
                                     status: _selectedStatus ?? widget.status,
                                     relatedPeople: [],
                                     isGoogleSync: false,

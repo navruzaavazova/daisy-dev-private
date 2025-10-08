@@ -3,7 +3,11 @@ import 'package:common_base/common_base.dart';
 import 'package:flutter/material.dart';
 
 class ActivitiesScreen extends StatefulWidget {
-  const ActivitiesScreen({super.key, required this.router, required this.categoryId, required this.categoryName});
+  const ActivitiesScreen(
+      {super.key,
+      required this.router,
+      required this.categoryId,
+      required this.categoryName});
 
   final ActivitiesRouter router;
   final int categoryId;
@@ -187,6 +191,7 @@ class _ActivitiesScreenState extends State<ActivitiesScreen> {
                               title: activity.title ?? '',
                               startTime: activity.startTime ?? DateTime.now(),
                               ednTime: activity.endTime ?? DateTime.now(),
+                              categoryId: widget.categoryId,
                               subCategory: activity.subCategory,
                               status: activity.status,
                               back: () => widget.router.back(

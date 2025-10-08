@@ -135,12 +135,7 @@ class _AddActivityState extends State<AddActivity> {
                           },
                         ),
                         const SizedBox(height: 12),
-                        SubCategoriesDropdown(
-                          categoryId: widget.categoryId,
-                          onChanged: (subCategory) {
-                            _selectedCategory = subCategory;
-                          },
-                        ),
+                       
                         Row(
                           spacing: 20.w,
                           children: [
@@ -149,11 +144,12 @@ class _AddActivityState extends State<AddActivity> {
                               style: textStyle.body.sbBody16,
                             ),
                             Expanded(
-                              child: CategoryDropdown(
-                                  value: 1,
-                                  onChanged: (value) {
-                                    _selectedCategory = value;
-                                  }),
+                              child: SubCategoriesDropdown(
+                                categoryId: widget.categoryId,
+                                onChanged: (subCategory) {
+                                  _selectedCategory = subCategory;
+                                },
+                              ),
                             ),
                           ],
                         ),

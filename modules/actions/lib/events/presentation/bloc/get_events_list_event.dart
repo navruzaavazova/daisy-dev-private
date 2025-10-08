@@ -7,12 +7,14 @@ abstract class GetEventsListEvent {
 
 class FetchEventsListEvent extends GetEventsListEvent {
   const FetchEventsListEvent({
-    required this.category,
+   this.category,
     this.q,
+    this.isSyncWithAppleCalendar,
     this.ordering,
     this.pageSize,
   });
-  final String category;
+  final String? category;
+  final bool? isSyncWithAppleCalendar;
   final String? q;
   final String? ordering;
   final int? pageSize;

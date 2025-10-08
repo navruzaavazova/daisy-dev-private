@@ -1,6 +1,7 @@
 import 'package:actions/actions.dart';
 import 'package:actions/statistics/di/statistics_di_module.dart';
 import 'package:ai_assistant/ai_assistant.dart';
+import 'package:auth/auth.dart';
 import 'package:calendars/calendar/di/calendar_di_module.dart';
 import 'package:common_base/common_base.dart';
 import 'package:flutter/foundation.dart';
@@ -133,5 +134,7 @@ class CoreDiModule extends BaseDiModule {
     const StatisticsDiModule().initModule(getIt);
     const CategoriesDiModule().initModule(getIt);
     const CalendarDiModule().initModule(getIt);
+    const EventsDiModule().initModule(getIt);
+    const VerifyTokenDiModule().initModule(getIt);
   }
 }

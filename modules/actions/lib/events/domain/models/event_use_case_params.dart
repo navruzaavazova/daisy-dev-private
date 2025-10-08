@@ -7,6 +7,7 @@ class EventUseCaseParams {
     required this.endTime,
     required this.subCategory,
     required this.status,
+    required this.source,
     required this.isSyncedWithGoogleCalendar,
     required this.isSyncedWithAppleCalendar,
     this.task,
@@ -19,6 +20,7 @@ class EventUseCaseParams {
   final DateTime startTime;
   final DateTime endTime;
   final int subCategory;
+  final String source;
   final String status;
   final bool isSyncedWithGoogleCalendar;
   final bool isSyncedWithAppleCalendar;

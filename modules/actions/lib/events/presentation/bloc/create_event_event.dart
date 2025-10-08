@@ -14,6 +14,7 @@ class SetCreateEventEvent extends CreateEventEvent {
     required this.startDate,
     required this.endDate,
     required this.status,
+    required this.source,
     required this.relatedPeople,
     required this.isGoogleSync,
     required this.isAppleSync,
@@ -21,6 +22,7 @@ class SetCreateEventEvent extends CreateEventEvent {
   final String? customId;
   final String title;
   final String description;
+  final String source;
   final int category;
   final String status;
   final DateTime startDate;

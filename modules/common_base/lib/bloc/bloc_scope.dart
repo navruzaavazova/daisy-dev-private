@@ -1,5 +1,6 @@
 import 'package:actions/actions.dart';
 import 'package:ai_assistant/ai_assistant.dart';
+import 'package:auth/auth.dart';
 import 'package:calendars/calendars.dart';
 import 'package:common_base/common_base.dart';
 import 'package:flutter/material.dart';
@@ -28,8 +29,8 @@ class BlocScope extends StatelessWidget {
           ),
         ),
         BlocProvider(
-          create: (context) => CategoryStatsBloc(
-            categoryStatsUseCase: diModule.get<CategoryStatsUseCase>(),
+          create: (context) => GetEventsListBloc(
+            getEventsListUseCase: diModule.get<GetEventsListUseCase>(),
           ),
         ),
         BlocProvider(
@@ -70,6 +71,22 @@ class BlocScope extends StatelessWidget {
               // getAmplitudeUseCase: diModule.get<GetAmplitudeUseCase>(),
               ),
         ),
+         BlocProvider(
+          create: (context) => CreateEventBloc(
+            createEventUseCase: diModule.get<CreateEventUseCase>(),
+              ),
+        ),
+        BlocProvider(
+          create: (context) => GetEventsListBloc(
+            getEventsListUseCase: diModule.get<GetEventsListUseCase>(),
+              ),
+        ),
+         BlocProvider(
+          create: (context) => VerifyTokenBloc(
+            verifyTokenUseCase: diModule.get<VerifyTokenUseCase>(),
+              ),
+        ),
+
       ],
       child: child,
     );

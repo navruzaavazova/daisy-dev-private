@@ -145,7 +145,6 @@ class _EventsScreenState extends State<EventsScreen> {
                         toAddEvent: () => widget.router.navigateToAddEvent(
                           categoryId: widget.categoryId,
                           context: context,
-                          isEdit: false,
                         ),
                       ),
                     ),
@@ -202,6 +201,7 @@ class _EventsScreenState extends State<EventsScreen> {
                                 eventId: EventId(id: event.id),
                                 customEventId: event.customEventId ?? 'fsvdvs',
                                 title: event.title,
+                                source: event.source,
                                 description: event.description,
                                 startTime: event.startTime,
                                 ednTime: event.endTime,
@@ -248,7 +248,6 @@ class _EventsScreenState extends State<EventsScreen> {
                   toAddEvent: () => widget.router.navigateToAddEvent(
                     categoryId: widget.categoryId,
                     context: context,
-                    isEdit: false,
                   ),
                 ),
               ),

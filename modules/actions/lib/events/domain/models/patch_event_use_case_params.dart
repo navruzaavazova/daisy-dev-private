@@ -13,6 +13,7 @@ class PatchEventUseCasParams {
     this.status,
     this.isSyncedWithGoogleCalendar,
     this.isSyncedWithAppleCalendar,
+    this.source,
     this.relatedPeople,
   });
   final String? customEventId;
@@ -23,6 +24,7 @@ class PatchEventUseCasParams {
   final DateTime? endTime;
   final int? subCategory;
   final String? status;
+  final String? source;
   final bool? isSyncedWithGoogleCalendar;
   final bool? isSyncedWithAppleCalendar;
   final List<int>? relatedPeople;

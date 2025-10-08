@@ -72,19 +72,8 @@ class UpcomingList extends StatelessWidget {
                         ]),
                       ),
                     ),
-                    ...e.avatars.map<Widget>(
-                      (url) => Padding(
-                        padding: const EdgeInsets.symmetric(horizontal: 2),
-                        child: CircleAvatar(
-                          radius: 10,
-                          backgroundImage: NetworkImage(
-                            url,
-                          ),
-                        ),
-                      ),
-                    ),
                     DashedCircle(
-                      size: 15,
+                      size: 30,
                       color: color.button.bgSecondary.withValues(
                         alpha: 0.7,
                       ),
@@ -95,8 +84,8 @@ class UpcomingList extends StatelessWidget {
                           vertical: 3.h,
                         ),
                         child: asset.plus.svg(
-                          width: 5.w,
-                          height: 5.h,
+                          width: 10.w,
+                          height: 10.h,
                         ),
                       ),
                     ),

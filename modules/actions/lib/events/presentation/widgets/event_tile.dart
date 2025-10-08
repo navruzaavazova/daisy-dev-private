@@ -57,6 +57,17 @@ class EventTile extends StatelessWidget {
                       ),
                     ),
                   ),
+                   SizedBox(
+                    width: 10.w,
+                  ),
+                  Text(
+                    status.toString(),
+                    style: textStyle.body.mBody12.copyWith(
+                      color: color.textColors.textWhite.withValues(
+                        alpha: 0.5,
+                      ),
+                    ),
+                  ),
                 ],
               ),
               Padding(

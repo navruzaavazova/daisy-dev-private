@@ -11,13 +11,10 @@ class AddEventScreen extends StatefulWidget {
   const AddEventScreen(
       {super.key,
       required this.router,
-      required this.isEdit,
       required this.categoryId,
-      this.eventId});
+      });
 
   final AddEventRouter router;
-  final bool isEdit;
-  final int? eventId;
   final int categoryId;
 
   @override
@@ -104,6 +101,7 @@ class _AddEventScreenState extends State<AddEventScreen> {
                     startDate: DateTime.parse(_startTimeController.text),
                     endDate: DateTime.parse(_endTimeController.text),
                     status: _selectedStatus ?? "in_progress",
+                    source: 'apple_calendar',
                     relatedPeople: [],
                     isAppleSync: true,
                     isGoogleSync: false,
@@ -293,7 +291,6 @@ class _AddEventScreenState extends State<AddEventScreen> {
                               _descriptionController.text.trim();
                           final start = _startTimeController.text.trim();
                           final end = _endTimeController.text.trim();
-
                           if (title.isEmpty ||
                               description.isEmpty ||
                               start.isEmpty ||
@@ -337,9 +334,10 @@ class _AddEventScreenState extends State<AddEventScreen> {
                                 startDate: DateTime.parse(start),
                                 endDate: DateTime.parse(end),
                                 status: _selectedStatus ?? "in_progress",
+                                source: 'manual',
                                 relatedPeople: [],
                                 isAppleSync: false,
-                                isGoogleSync: false,
+                                isGoogleSync: true,
                               ),
                             );
                           }
