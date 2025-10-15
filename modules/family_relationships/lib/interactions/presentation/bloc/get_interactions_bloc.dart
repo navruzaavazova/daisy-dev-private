@@ -8,7 +8,7 @@ part 'get_interactions_state.dart';
 part 'get_interactions_bloc.freezed.dart';
 
 class GetInteractionsBloc
-    extends Bloc<GetInteractionsEvent, GetInteractionsState> {
+    extends BaseBloc<GetInteractionsEvent, GetInteractionsState> {
   GetInteractionsBloc({
     required GetInteractionUseCase getInteractionUseCase,
   })  : _getInteractionUseCase = getInteractionUseCase,

@@ -8,7 +8,6 @@ class EventCard extends StatelessWidget {
     required this.names,
     required this.emotion,
     required this.interactionType,
-
   });
   final String names;
   final String emotion;
@@ -18,10 +17,13 @@ class EventCard extends StatelessWidget {
   Widget build(BuildContext context) {
     final textStyle = context.themes.textStyles;
     final color = context.themes.colors;
+    final locale = context.familyLocale;
     final asset = Assets.icons;
     return Container(
       height: 30.h,
-      margin: EdgeInsets.only(bottom: 10.h),
+      margin: EdgeInsets.only(
+        bottom: 10.h,
+      ),
       decoration: BoxDecoration(
         color: color.button.bgPrimary,
         borderRadius: BorderRadius.circular(40.r),
@@ -34,14 +36,16 @@ class EventCard extends StatelessWidget {
         ],
       ),
       child: Row(
-        mainAxisAlignment: MainAxisAlignment.spaceBetween,
+        spacing: 5.w,
         children: [
           Padding(
-                  padding: EdgeInsets.only(
-                    left: 8.w,
-                  ),
-                  child: OverlapAvatar(),
-                ),
+            padding: EdgeInsets.only(
+              left: 8.w,
+              top: 2.h,
+              bottom: 2.h,
+            ),
+            child: OverlapAvatar(),
+          ),
           SizedBox(
             width: 3.w,
           ),
@@ -54,12 +58,13 @@ class EventCard extends StatelessWidget {
             ),
           ),
           Container(
-              width: 1.w,
-              height: 18.h,
-
-              /// TODO: исправить
-              color: Colors.white.withValues(alpha: 0.2),
-              margin: EdgeInsets.symmetric(horizontal: 11,),),
+            width: 1.w,
+            height: 18.h,
+            color: Colors.white.withValues(alpha: 0.2),
+            margin: EdgeInsets.symmetric(
+              horizontal: 11,
+            ),
+          ),
           Flexible(
             flex: 3,
             child: Text(
@@ -71,45 +76,50 @@ class EventCard extends StatelessWidget {
           Row(
             spacing: 5.w,
             children: [
-              DashedCircle(
-                size: 30,
-                color: color.button.bgSecondary,
-                child: Padding(
-                  padding: EdgeInsets.symmetric(
-                    horizontal: 4.w,
-                    vertical: 4.h,
-                  ),
-                  child: asset.dislikeIcon.svg(
-                    width: 7.w,
-                    height: 7.h,
-                  ),
-                ),
-              ),
-              DecoratedBox(
-                decoration: BoxDecoration(
+              if (emotion.toLowerCase() == 'sad' ||
+                  emotion.toLowerCase() == 'angry')
+                DashedCircle(
+                  size: 30,
                   color: color.button.bgSecondary,
-                  shape: BoxShape.circle,
-                ),
-                child: Padding(
-                  padding: EdgeInsets.symmetric(
-                    horizontal: 4.w,
-                    vertical: 4.h,
+                  child: Padding(
+                    padding: EdgeInsets.symmetric(
+                      horizontal: 4.w,
+                      vertical: 4.h,
+                    ),
+                    child: asset.dislikeIcon.svg(
+                      width: 7.w,
+                      height: 7.h,
+                    ),
                   ),
-                  child: asset.likeIcon.svg(
-                    width: 7.w,
-                    height: 7.h,
+                )
+              else if (emotion.toLowerCase() == 'happy' ||
+                  emotion.toLowerCase() == 'excited')
+                DecoratedBox(
+                  decoration: BoxDecoration(
+                    color: color.button.bgSecondary,
+                    shape: BoxShape.circle,
                   ),
-                ),
-              ),
+                  child: Padding(
+                    padding: EdgeInsets.symmetric(
+                      horizontal: 4.w,
+                      vertical: 4.h,
+                    ),
+                    child: asset.likeIcon.svg(
+                      width: 7.w,
+                      height: 7.h,
+                    ),
+                  ),
+                )
+              else
+                const SizedBox.shrink(),
             ],
           ),
-          // Дата/время
           Padding(
             padding: const EdgeInsets.symmetric(
               horizontal: 15,
             ),
             child: Text(
-              interactionType,
+              "${locale.interactionType}: $interactionType",
               style: textStyle.body.rBody12,
             ),
           ),

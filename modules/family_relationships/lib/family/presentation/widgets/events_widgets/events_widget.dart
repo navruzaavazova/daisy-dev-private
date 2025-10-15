@@ -5,8 +5,10 @@ import 'package:flutter/material.dart';
 
 // 7. Main виджет
 class EventsWidget extends StatefulWidget {
-  const EventsWidget({super.key, required this.onAddEvent});
+  const EventsWidget(
+      {super.key, required this.onAddEvent, required this.toInteractions});
   final VoidCallback onAddEvent;
+  final VoidCallback toInteractions;
 
   @override
   State<EventsWidget> createState() => _EventsWidgetState();
@@ -101,7 +103,8 @@ class _EventsWidgetState extends State<EventsWidget> {
                       ),
                     ],
                   ),
-                  InteractionsWrapper(),
+                  GestureDetector(
+                      onTap: widget.toInteractions, child: InteractionsWrapper()),
                 ],
               ),
             ],

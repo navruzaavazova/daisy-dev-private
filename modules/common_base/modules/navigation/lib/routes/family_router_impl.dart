@@ -48,4 +48,9 @@ class FamilyRouterImpl implements FamilyRouter {
           categoryId: categoryId,
         ),
       );
+
+  @override
+  void navigateToInteractions(BuildContext context) => context.router.push(
+        InteractionsScreenRoute(),
+      );
 }

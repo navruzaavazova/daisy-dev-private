@@ -146,4 +146,19 @@ class L10nEn extends L10n {
   @override
   String get addInteractionDisplayHere =>
       'Add an interaction to display it here';
+
+  @override
+  String get editRemove => 'Edit/Remove';
+
+  @override
+  String get interactions => 'Interactions';
+
+  @override
+  String get allInteraction => 'All interaction';
+
+  @override
+  String get failed => 'Failed to load interactions';
+
+  @override
+  String get loadMore => 'Load more';
 }

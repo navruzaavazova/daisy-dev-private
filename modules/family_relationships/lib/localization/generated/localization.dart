@@ -363,6 +363,36 @@ abstract class L10n {
   /// In en, this message translates to:
   /// **'Add an interaction to display it here'**
   String get addInteractionDisplayHere;
+
+  /// No description provided for @editRemove.
+  ///
+  /// In en, this message translates to:
+  /// **'Edit/Remove'**
+  String get editRemove;
+
+  /// No description provided for @interactions.
+  ///
+  /// In en, this message translates to:
+  /// **'Interactions'**
+  String get interactions;
+
+  /// No description provided for @allInteraction.
+  ///
+  /// In en, this message translates to:
+  /// **'All interaction'**
+  String get allInteraction;
+
+  /// No description provided for @failed.
+  ///
+  /// In en, this message translates to:
+  /// **'Failed to load interactions'**
+  String get failed;
+
+  /// No description provided for @loadMore.
+  ///
+  /// In en, this message translates to:
+  /// **'Load more'**
+  String get loadMore;
 }
 
 class _L10nDelegate extends LocalizationsDelegate<L10n> {

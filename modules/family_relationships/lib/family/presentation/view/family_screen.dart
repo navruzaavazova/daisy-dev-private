@@ -102,9 +102,7 @@ class FamilyScreen extends StatelessWidget {
                       alpha: 0.7,
                     ),
                     bgColor: color.containerColors.bgColor,
-                    child: AutoTipsWidget(
-
-                    ),
+                    child: AutoTipsWidget(),
                   ),
                 ],
               ),
@@ -121,6 +119,9 @@ class FamilyScreen extends StatelessWidget {
                   ),
                   bgColor: color.containerColors.bgColor,
                   child: EventsWidget(
+                    toInteractions: () => router.navigateToInteractions(
+                      context,
+                    ),
                     onAddEvent: () => router.navigateToAddEvent(
                       context: context,
                       categoryId: 3,

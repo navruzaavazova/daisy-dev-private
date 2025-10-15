@@ -149,6 +149,9 @@ class $AssetsIconsGen {
   SvgGenImage get unhappyMainIcon =>
       const SvgGenImage('assets/icons/unhappy_main_icon.svg');
 
+  /// File path: assets/icons/user.svg
+  SvgGenImage get user => const SvgGenImage('assets/icons/user.svg');
+
   /// File path: assets/icons/voice_icon.svg
   SvgGenImage get voiceIcon => const SvgGenImage('assets/icons/voice_icon.svg');
 
@@ -214,6 +217,7 @@ class $AssetsIconsGen {
     send,
     sleepIcon,
     unhappyMainIcon,
+    user,
     voiceIcon,
     walkIcon,
     workIcon,

@@ -1,4 +1,3 @@
-import 'package:actions/actions.dart';
 import 'package:common_base/common_base.dart';
 import 'package:flutter/material.dart';
 
@@ -6,15 +5,16 @@ class AddEventTile extends StatelessWidget {
   const AddEventTile({
     super.key,
     required this.toAddEvent,
+    required this.addEventName
   });
   final VoidCallback toAddEvent;
+  final String addEventName;
 
   @override
   Widget build(BuildContext context) {
     final icon = Assets.icons;
     final color = context.themes.colors;
     final textStyle = context.themes.textStyles;
-    final locale = context.actionLocale;
     return Padding(
       padding: EdgeInsetsGeometry.symmetric(
         vertical: 18.h,
@@ -38,7 +38,7 @@ class AddEventTile extends StatelessWidget {
             ),
           ),
           Text(
-            locale.addEvent,
+            addEventName,
             style: textStyle.body.rBody16.copyWith(
               color: color.textColors.textWhite.withValues(
                 alpha: 0.7,

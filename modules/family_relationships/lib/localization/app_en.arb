@@ -44,5 +44,10 @@
   "requiredField": "field is required",
   "addInteractionSuccess": "Interaction added successfully",
   "failedAddInteraction": "Failed to add interaction",
-  "addInteractionDisplayHere": "Add an interaction to display it here"
+  "addInteractionDisplayHere": "Add an interaction to display it here",
+  "editRemove": "Edit/Remove",
+  "interactions": "Interactions",
+  "allInteraction": "All interaction",
+  "failed": "Failed to load interactions",
+  "loadMore": "Load more"
 }

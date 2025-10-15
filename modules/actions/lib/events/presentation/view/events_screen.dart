@@ -140,6 +140,7 @@ class _EventsScreenState extends State<EventsScreen> {
             borderColor: color.containerColors.greenBorderColor,
             bgColor: color.containerColors.bgColor,
             child: AddEventTile(
+              addEventName: locale.addEvent,
               toAddEvent: () => widget.router.navigateToAddEvent(
                 categoryId: widget.categoryId,
                 context: context,
@@ -267,6 +268,7 @@ class _EventsScreenState extends State<EventsScreen> {
                 borderColor: color.containerColors.greenBorderColor,
                 bgColor: color.containerColors.bgColor,
                 child: AddEventTile(
+                  addEventName: locale.addEvent,
                   toAddEvent: () => widget.router.navigateToAddEvent(
                     categoryId: widget.categoryId,
                     context: context,

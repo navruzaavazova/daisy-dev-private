@@ -59,14 +59,20 @@ class ActivityTile extends StatelessWidget {
                   bottom: 5.h,
                 ),
                 child: SizedBox(
-                  width: 100.w,
+                  width: 160.w,
+                  height: 20.h,
                   child: Marquee(
                     text: title,
                     style: textStyle.body.sbBody16.copyWith(
                       color: color.textColors.textDarkPastelGreen,
                     ),
                     scrollAxis: Axis.horizontal,
-
+                    blankSpace: 20.0,
+                    velocity: 30.0,
+                    pauseAfterRound: Duration(seconds: 1),
+                    startPadding: 10.0,
+                    accelerationDuration: Duration(seconds: 1),
+                    decelerationDuration: Duration(milliseconds: 500),
                   ),
                 ),
               ),

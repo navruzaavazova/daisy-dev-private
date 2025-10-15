@@ -7,6 +7,7 @@ export 'events_router_impl.dart';
 export 'family_router_impl.dart';
 export 'health_router_impl.dart';
 export 'home_router_impl.dart';
+export 'interactions_router_impl.dart';
 export 'leisure_activity_router_impl.dart';
 export 'leisure_router_impl.dart';
 export 'money_router_impl.dart';
