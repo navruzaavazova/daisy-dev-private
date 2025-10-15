@@ -1,23 +1,15 @@
+import 'package:common_base/common_base.dart';
 import 'package:flutter/material.dart';
 
 class OverlapAvatar extends StatelessWidget {
-  final List<String> avatars;
-  const OverlapAvatar({super.key, required this.avatars});
+  const OverlapAvatar({super.key,});
 
   @override
   Widget build(BuildContext context) {
     const double bigRadius = 15;
     const double smallRadius = 10;
     const double overlap = -6;
-
-    // Только два аватара поддерживаем для примера
-    if (avatars.length < 2) {
-      return CircleAvatar(
-        radius: bigRadius,
-        backgroundImage: NetworkImage(avatars.first),
-      );
-    }
-
+    final icon = Assets.icons;
     return SizedBox(
       width: bigRadius * 2 + (bigRadius - overlap),
       height: bigRadius * 2,
@@ -31,14 +23,13 @@ class OverlapAvatar extends StatelessWidget {
               opacity: 0.65,
               child: CircleAvatar(
                 radius: smallRadius,
-                backgroundImage: NetworkImage(avatars[1]),
+                child: icon.mainIcon.svg(),
               ),
             ),
           ),
-          // Первый аватар — спереди и полностью
           CircleAvatar(
             radius: bigRadius,
-            backgroundImage: NetworkImage(avatars[0]),
+            child: icon.mainIcon.svg(),
           ),
         ],
       ),

@@ -8,8 +8,8 @@ class AiInsightsRemoteDataSource {
 
   final ApiService _apiService;
   Future<AiInsightsResponseDto> fetchAiInsights(int category) {
-    return _apiService.post(
-      "${Endpoints.aiInsights}/$category",
+    return _apiService.get(
+      "${Endpoints.aiInsights}/$category/",
       parser: ObjectParser(
         AiInsightsResponseDto.fromJson,
       ),

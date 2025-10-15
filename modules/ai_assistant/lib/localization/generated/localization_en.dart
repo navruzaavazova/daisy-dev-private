@@ -36,4 +36,10 @@ class L10nEn extends L10n {
 
   @override
   String get somethingWentWrong => 'Something went wrong';
+
+  @override
+  String get requestSuccess => 'Your request created successfully';
+
+  @override
+  String get failedCreate => 'Failed to create your request';
 }

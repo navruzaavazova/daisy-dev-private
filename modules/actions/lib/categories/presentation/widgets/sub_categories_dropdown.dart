@@ -27,12 +27,14 @@ class _SubCategoriesDropdownState extends State<SubCategoriesDropdown> {
     context.read<GetSubCategoriesBloc>().add(
           SetGetSubCategoriesEvent(),
         );
+    _selected = widget.value;
   }
 
   @override
   Widget build(BuildContext context) {
     final color = context.themes.colors;
     final textStyle = context.themes.textStyles;
+
     return BlocBuilder<GetSubCategoriesBloc, GetSubCategoriesState>(
       builder: (context, state) {
         final subCategories = state.subCategoryList
@@ -42,9 +44,10 @@ class _SubCategoriesDropdownState extends State<SubCategoriesDropdown> {
 
         if (state.status.isLoading) {
           return Center(
-              child: CircularProgressIndicator(
-            color: color.button.bgSecondary,
-          ));
+            child: CircularProgressIndicator(
+              color: color.button.bgSecondary,
+            ),
+          );
         }
 
         if (state.status.isError) {
@@ -52,8 +55,25 @@ class _SubCategoriesDropdownState extends State<SubCategoriesDropdown> {
         }
 
         if (state.status.isSuccess) {
+          if (_selected == null && subCategories.isNotEmpty) {
+            int baseOffset;
+            if (widget.categoryId == 1) {
+              baseOffset = 1;
+            } else if (widget.categoryId == 2) {
+              baseOffset = 7;
+            } else if (widget.categoryId == 3) {
+              baseOffset = 8;
+            } else {
+              baseOffset = 11;
+            }
+
+            _selected = baseOffset;
+            WidgetsBinding.instance.addPostFrameCallback((_) {
+              widget.onChanged(_selected);
+            });
+          }
           return DropdownButtonFormField<int>(
-            value: _selected ?? widget.value,
+            value: _selected,
             style: textStyle.body.rBody14,
             dropdownColor: color.button.bgPrimary,
             iconEnabledColor: color.button.bgSecondary,
@@ -75,38 +95,41 @@ class _SubCategoriesDropdownState extends State<SubCategoriesDropdown> {
                 ),
               ),
             ),
-            items: subCategories.asMap().entries.map(
-              (entry) {
-                final index = entry.key;
-                final subCat = entry.value;
+            items: subCategories.asMap().entries.map((entry) {
+              final index = entry.key;
+              final subCat = entry.value;
 
-                int baseOffset;
-                if (widget.categoryId == 1) {
-                  baseOffset = 1; // будут 1,2,3...
-                } else if (widget.categoryId == 3) {
-                  baseOffset = 8; // будут 8,9,10...
-                } else if (widget.categoryId == 2) {
-                  baseOffset = 7;
-                }else {
-                  baseOffset = 11;
-                }
+              int baseOffset;
+              if (widget.categoryId == 1) {
+                baseOffset = 1;
+              } else if (widget.categoryId == 2) {
+                baseOffset = 7;
+              } else if (widget.categoryId == 3) {
+                baseOffset = 8;
+              } else {
+                baseOffset = 11;
+              }
 
-                final subCategoryId = baseOffset + index;
+              final subCategoryId = baseOffset + index;
 
-                return DropdownMenuItem(
-                  value: subCategoryId,
-                  child: Text(subCat.name),
-                );
-              },
-            ).toList(),
+              return DropdownMenuItem<int>(
+                value: subCategoryId,
+                child: Text(
+                  subCat.name,
+                ),
+              );
+            }).toList(),
             onChanged: (value) {
               setState(() {
                 _selected = value;
               });
-              widget.onChanged(value);
+              widget.onChanged(
+                value,
+              );
             },
           );
         }
+
         return const SizedBox();
       },
     );

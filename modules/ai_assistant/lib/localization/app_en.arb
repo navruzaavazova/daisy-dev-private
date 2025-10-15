@@ -7,6 +7,8 @@
   "activityExample1": "Add an activity called 'Prepare slides' to my 'University Project' event.",
   "example": "Example",
   "askSomething": "Ask something...",
-  "somethingWentWrong": "Something went wrong"
+  "somethingWentWrong": "Something went wrong",
+  "requestSuccess": "Your request created successfully",
+  "failedCreate": "Failed to create your request"
 
 }

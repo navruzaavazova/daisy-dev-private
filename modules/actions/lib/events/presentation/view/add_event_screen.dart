@@ -8,11 +8,11 @@ import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 
 class AddEventScreen extends StatefulWidget {
-  const AddEventScreen(
-      {super.key,
-      required this.router,
-      required this.categoryId,
-      });
+  const AddEventScreen({
+    super.key,
+    required this.router,
+    required this.categoryId,
+  });
 
   final AddEventRouter router;
   final int categoryId;
@@ -81,7 +81,11 @@ class _AddEventScreenState extends State<AddEventScreen> {
               if (state.status.isSuccess) {
                 widget.router.navigateToBack(context);
                 ScaffoldMessenger.of(context).showSnackBar(
-                  SnackBar(content: Text(locale.eventAdded)),
+                  SnackBar(
+                    content: Text(
+                      locale.eventAdded,
+                    ),
+                  ),
                 );
               }
             },
@@ -110,8 +114,10 @@ class _AddEventScreenState extends State<AddEventScreen> {
               } else if (state.status.isError) {
                 ScaffoldMessenger.of(context).showSnackBar(
                   const SnackBar(
-                      content:
-                          Text("Ошибка при синхронизации с Apple Calendar")),
+                    content: Text(
+                      "Error sync with  Apple Calendar",
+                    ),
+                  ),
                 );
               }
             },
@@ -133,10 +139,10 @@ class _AddEventScreenState extends State<AddEventScreen> {
                     controller: _titleController,
                     label: locale.title,
                     hintText: locale.enterTitle,
-                    maxLength: 30,
+                    maxLength: 20,
                     maxLengthEnforcement: MaxLengthEnforcement.enforced,
                   ),
-                  const SizedBox(height: 12),
+                  SizedBox(height: 12.h),
                   TextInputField(
                     controller: _descriptionController,
                     minLines: 1,
@@ -170,13 +176,17 @@ class _AddEventScreenState extends State<AddEventScreen> {
                   ),
                   const SizedBox(height: 12),
                   TextInputField(
-                    controller: TextEditingController(text: _endTime),
+                    controller: TextEditingController(
+                      text: _endTime,
+                    ),
                     label: locale.endDate,
                     hintText: locale.enterEndTime,
                     readOnly: true,
                     onTap: () async {
-                      final fullDate =
-                          await showDateTime(context, DateTime.now());
+                      final fullDate = await showDateTime(
+                        context,
+                        DateTime.now(),
+                      );
 
                       bloc.add(
                         SelectEndDate(
@@ -201,7 +211,6 @@ class _AddEventScreenState extends State<AddEventScreen> {
                       ),
                       Expanded(
                         child: SubCategoriesDropdown(
-
                           onChanged: (subCategory) {
                             _selectedCategory = subCategory;
                           },
@@ -272,7 +281,9 @@ class _AddEventScreenState extends State<AddEventScreen> {
                       ),
                     ],
                   ),
-                  const SizedBox(height: 24),
+                  SizedBox(
+                    height: 24.h,
+                  ),
                   Row(
                     mainAxisAlignment: MainAxisAlignment.spaceBetween,
                     children: [
@@ -306,7 +317,6 @@ class _AddEventScreenState extends State<AddEventScreen> {
                           }
 
                           if (_isCalendarSync == true && Platform.isIOS) {
-                            // 1. Получаем календари
                             final calendarsRes =
                                 await plugin.retrieveCalendars();
                             final calendars = calendarsRes.data ?? [];
@@ -337,7 +347,7 @@ class _AddEventScreenState extends State<AddEventScreen> {
                                 source: 'manual',
                                 relatedPeople: [],
                                 isAppleSync: false,
-                                isGoogleSync: true,
+                                isGoogleSync: false,
                               ),
                             );
                           }

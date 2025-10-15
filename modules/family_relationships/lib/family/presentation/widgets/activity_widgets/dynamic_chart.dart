@@ -78,7 +78,7 @@ class _DynamicActivityChartState extends State<DynamicActivityChart>
   Widget build(BuildContext context) {
     final color = context.themes.colors;
     final textStyle = context.themes.textStyles;
-    final locale = context.appLocale;
+    final locale = context.familyLocale;
 
     return BlocBuilder<DailyStatsBloc, DailyStatsState>(
       builder: (context, state) {

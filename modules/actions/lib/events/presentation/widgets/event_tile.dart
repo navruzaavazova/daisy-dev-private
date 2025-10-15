@@ -12,12 +12,14 @@ class EventTile extends StatelessWidget {
     required this.toEditRemoveEvent,
     required this.editRemove,
     required this.hasActivity,
+    this.endTime,
   });
   final String title;
   final String description;
   final VoidCallback toCreateActivity;
   final String category;
   final String status;
+  final DateTime? endTime;
   final String editRemove;
   final VoidCallback toEditRemoveEvent;
   final bool hasActivity;
@@ -61,7 +63,7 @@ class EventTile extends StatelessWidget {
                     width: 10.w,
                   ),
                   Text(
-                    status.toString(),
+                    Formatter.shortDateFormat.format(endTime ?? DateTime.now()),
                     style: textStyle.body.mBody12.copyWith(
                       color: color.textColors.textWhite.withValues(
                         alpha: 0.5,

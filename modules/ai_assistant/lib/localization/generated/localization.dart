@@ -141,6 +141,18 @@ abstract class L10n {
   /// In en, this message translates to:
   /// **'Something went wrong'**
   String get somethingWentWrong;
+
+  /// No description provided for @requestSuccess.
+  ///
+  /// In en, this message translates to:
+  /// **'Your request created successfully'**
+  String get requestSuccess;
+
+  /// No description provided for @failedCreate.
+  ///
+  /// In en, this message translates to:
+  /// **'Failed to create your request'**
+  String get failedCreate;
 }
 
 class _L10nDelegate extends LocalizationsDelegate<L10n> {

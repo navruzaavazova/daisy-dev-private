@@ -17,32 +17,11 @@ class _EventsWidgetState extends State<EventsWidget> {
   initState() {
     super.initState();
     context.read<GetEventsListBloc>().add(
-          const FetchEventsListEvent(
+          const FetchEventsListWithUpdateEvent(
             category: "3",
           ),
         );
   }
-
-  List<RecentInteractionModel> recentInteractions = [
-    RecentInteractionModel(
-      names: "Julia, Michael +1",
-      title: "Meeting at Cafe...",
-      date: "May 29 at 14:00",
-      avatars: [
-        "https://randomuser.me/api/portraits/women/81.jpg",
-        "https://randomuser.me/api/portraits/men/11.jpg",
-      ],
-    ),
-    RecentInteractionModel(
-      names: "Julia, Michael +1",
-      title: "Meeting at Cafe...",
-      date: "May 29 at 14:00",
-      avatars: [
-        "https://randomuser.me/api/portraits/women/81.jpg",
-        "https://randomuser.me/api/portraits/men/11.jpg",
-      ],
-    ),
-  ];
 
   @override
   Widget build(BuildContext context) {
@@ -122,18 +101,7 @@ class _EventsWidgetState extends State<EventsWidget> {
                       ),
                     ],
                   ),
-                  RecentInteractionsList(
-                    eventCards: recentInteractions
-                        .map(
-                          (e) => EventCard(
-                            names: e.names,
-                            title: e.title,
-                            date: e.date,
-                            avatars: List<String>.from(e.avatars),
-                          ),
-                        )
-                        .toList(),
-                  ),
+                  InteractionsWrapper(),
                 ],
               ),
             ],

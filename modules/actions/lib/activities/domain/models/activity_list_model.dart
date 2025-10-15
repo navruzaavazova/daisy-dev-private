@@ -11,4 +11,18 @@ class ActivityListModel {
   final String? next;
   final String? previous;
   final List<ActivityResponseModel> results;
+
+  ActivityListModel copyWith({
+    int? count,
+    String? next,
+    String? previous,
+    List<ActivityResponseModel>? results,
+  }) {
+    return ActivityListModel(
+      count: count ?? this.count,
+      next: next ?? this.next,
+      previous: previous ?? this.previous,
+      results: results ?? this.results,
+    );
+  }
 }

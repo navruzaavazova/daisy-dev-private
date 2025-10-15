@@ -54,7 +54,13 @@ class Endpoints {
   static const stripeWebhook = '/api/v1/billing/stripe/subscription/webhook/';
 
   //Google calendar
-  static const calendarList = '/api/v1/billing/stripe/invoice/upcoming/';
+  static const calendarList = '/api/v1/calendars/google/';
+  static const importGoogleCalendarEvents =
+      '/api/v1/calendars/google/{calendar_id}/import-events/';
+  static const googleCalendarSync =
+      '/api/v1/calendars/google/{calendar_id}/sync/';
+  static const googleCalendarUnSync =
+      '/api/v1/calendars/google/{calendar_id}/unsync/';
 
   //Goals
   static const goals = '/api/v1/goals/';
@@ -87,9 +93,9 @@ class Endpoints {
 
   //Interaction Logs
   static const interactionLogs = '/api/v1/interaction-logs/';
+
   static const interactionLogsBulkDelete =
       '/api/v1/interaction-logs/bulk-delete/';
-  static const interactionLogsStats = '/api/v1/interaction-logs/stats/';
 
   //Voice Assistant
   static const voiceCrud = '/api/v1/assistant/voice-crud/';
@@ -100,4 +106,6 @@ class Endpoints {
   //AI Insights
   static const aiInsights = '/api/v1/ai-insights/';
 
+  //Health Records
+  static const healthRecords = '/api/v1/health/records/';
 }

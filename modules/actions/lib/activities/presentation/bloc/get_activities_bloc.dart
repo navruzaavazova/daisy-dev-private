@@ -18,16 +18,25 @@ class GetActivitiesBloc
   final GetActivitiesUseCase _getListUseCase;
 
   Future<void> _getList(
-      FetchActivitiesEvent event, Emitter<GetActivitiesState> emit) async {
-    emit(
-      state.copyWith(
-        status: Statuses.loading,
+    FetchActivitiesEvent event,
+    Emitter<GetActivitiesState> emit,
+  ) async {
+    if (event.page == 1 || event.page == null) {
+      emit(
+        state.copyWith(
+          status: Statuses.loading,
+        ),
+      );
+    }
+
+    final result = await _getListUseCase(
+      ActivitiesQueryModel(
+        category: event.categoryId,
+        page: event.page,
+        pageSize: event.pageSize,
+        ordering: event.ordering,
       ),
     );
-    final result = await _getListUseCase(
-     ActivitiesQueryModel(category: event.categoryId,),
-    );
-    result;
 
     result.fold(
       onFailure: (f) => emit(
@@ -36,12 +45,33 @@ class GetActivitiesBloc
           status: Statuses.error,
         ),
       ),
-      onSuccess: (s) => emit(
-        state.copyWith(
-          activities: s,
-          status: Statuses.success,
-        ),
-      ),
+      onSuccess: (s) {
+        if (event.page == 1 || state.activities == null) {
+          emit(
+            state.copyWith(
+              activities: s,
+              status: Statuses.success,
+            ),
+          );
+        } else {
+          final previousResults = state.activities?.results ?? [];
+          final newResults = s.results;
+
+          final mergedResults = [
+            ...previousResults,
+            ...newResults,
+          ];
+
+          final updatedList = s.copyWith(results: mergedResults);
+
+          emit(
+            state.copyWith(
+              activities: updatedList,
+              status: Statuses.success,
+            ),
+          );
+        }
+      },
     );
   }
 }

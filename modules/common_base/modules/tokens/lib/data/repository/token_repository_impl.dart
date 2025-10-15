@@ -58,8 +58,12 @@ class TokenRepositoryImpl implements TokenRepository {
       final userTokens =
           await _tokenRemoteDataSource.getNewTokens(refreshToken);
       await Future.wait([
-        saveAccessToken(userTokens.access),
-        saveRefreshToken(userTokens.refresh),
+        saveAccessToken(
+          userTokens.access,
+        ),
+        saveRefreshToken(
+          userTokens.refresh,
+        ),
       ]);
     }
   }

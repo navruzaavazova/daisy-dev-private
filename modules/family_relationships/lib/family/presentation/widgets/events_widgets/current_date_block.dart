@@ -16,7 +16,7 @@ class CurrentDateBlock extends StatelessWidget {
   Widget build(BuildContext context) {
     final color = context.themes.colors;
     final textStyle = context.themes.textStyles;
-    final locale = context.appLocale;
+    final locale = context.familyLocale;
     return DecoratedBox(
       decoration: BoxDecoration(
         color: color.button.bgPrimary,

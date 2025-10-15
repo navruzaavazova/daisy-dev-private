@@ -136,5 +136,6 @@ class CoreDiModule extends BaseDiModule {
     const CalendarDiModule().initModule(getIt);
     const EventsDiModule().initModule(getIt);
     const VerifyTokenDiModule().initModule(getIt);
+    const AiInsightsDiModule().initModule(getIt);
   }
 }

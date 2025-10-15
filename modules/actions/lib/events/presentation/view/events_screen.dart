@@ -19,27 +19,15 @@ class EventsScreen extends StatefulWidget {
 }
 
 class _EventsScreenState extends State<EventsScreen> {
-  final _scrollController = ScrollController();
   @override
   void initState() {
     super.initState();
     context.read<GetEventsListBloc>().add(
           FetchEventsListEvent(
             category: "${widget.categoryId}",
+            page: 1,
           ),
         );
-
-    _scrollController.addListener(() {
-      if (_scrollController.position.pixels >=
-          _scrollController.position.maxScrollExtent - 200) {
-        final bloc = context.read<GetEventsListBloc>();
-        final state = bloc.state;
-
-        if (state.eventsList?.next != null && !state.status.isLoading) {
-          bloc.add(FetchNextPageEvent(state.eventsList?.next ?? ''));
-        }
-      }
-    });
   }
 
   @override
@@ -84,6 +72,7 @@ class _EventsScreenState extends State<EventsScreen> {
       ),
       body: BlocBuilder<GetEventsListBloc, GetEventsListState>(
         builder: (context, state) {
+          state.eventsList?.next;
           if (state.status.isLoading) {
             return Center(
               child: CircularProgressIndicator(
@@ -114,116 +103,149 @@ class _EventsScreenState extends State<EventsScreen> {
               ),
             );
           } else if (state.status.isSuccess) {
-            return SingleChildScrollView(
-              child: Padding(
-                padding: EdgeInsets.only(
-                  top: 22.h,
-                  left: 10.w,
-                  right: 10.w,
-                  bottom: 10.h,
-                ),
-                child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  spacing: 10.h,
-                  children: [
-                    Padding(
-                      padding: EdgeInsets.only(
-                        left: 15.w,
-                      ),
-                      child: Text(
-                        '${locale.allEvent}:',
-                        style: textStyle.body.sbBody16,
-                      ),
+  final nextUrl = state.eventsList?.next;
+  int? nextPage;
+
+  if (nextUrl != null) {
+    final uri = Uri.parse(nextUrl);
+    final pageParam = uri.queryParameters['page'];
+    if (pageParam != null) {
+      nextPage = int.tryParse(pageParam);
+    }
+  }
+
+  return SingleChildScrollView(
+    child: Padding(
+      padding: EdgeInsets.only(
+        top: 22.h,
+        left: 10.w,
+        right: 10.w,
+        bottom: 10.h,
+      ),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        spacing: 10.h,
+        children: [
+          Padding(
+            padding: EdgeInsets.only(left: 15.w),
+            child: Text(
+              '${locale.allEvent}:',
+              style: textStyle.body.sbBody16,
+            ),
+          ),
+          CommonContainer(
+            borderRadius: 15.r,
+            height: 80.h,
+            width: double.infinity,
+            borderColor: color.containerColors.greenBorderColor,
+            bgColor: color.containerColors.bgColor,
+            child: AddEventTile(
+              toAddEvent: () => widget.router.navigateToAddEvent(
+                categoryId: widget.categoryId,
+                context: context,
+              ),
+            ),
+          ),
+
+          // Основной список
+          ...(state.eventsList?.results ?? []).map((event) {
+            return GestureDetector(
+              onTap: () {
+                showDialog(
+                  context: context,
+                  builder: (_) => Dialog(
+                    shape: RoundedRectangleBorder(
+                      borderRadius: BorderRadius.circular(16),
                     ),
-                    CommonContainer(
-                      borderRadius: 15.r,
-                      height: 80.h,
-                      width: double.infinity,
-                      borderColor: color.containerColors.greenBorderColor,
-                      bgColor: color.containerColors.bgColor,
-                      child: AddEventTile(
-                        toAddEvent: () => widget.router.navigateToAddEvent(
-                          categoryId: widget.categoryId,
-                          context: context,
-                        ),
-                      ),
+                    backgroundColor: color.bgColors.bgWarmBlack,
+                    child: ActionInfo(
+                      title: event.title,
+                      description: event.description,
+                      startTime: event.startTime,
+                      endTime: event.endTime,
+                      category: event.categoryDisplay,
+                      subCategory: event.subCategoryDisplay,
+                      status: event.statusDisplay,
+                      duration: event.duration,
+                      back: () => widget.router.navigateToBack(context),
                     ),
-                    ...(state.eventsList?.results ?? []).map((event) {
-                      return GestureDetector(
-                        onTap: () {
-                          showDialog(
-                            context: context,
-                            builder: (_) => Dialog(
-                              shape: RoundedRectangleBorder(
-                                  borderRadius: BorderRadius.circular(16)),
-                              backgroundColor: color.bgColors.bgWarmBlack,
-                              child: ActionInfo(
-                                title: event.title,
-                                description: event.description,
-                                startTime: event.startTime,
-                                endTime: event.endTime,
-                                category: event.categoryDisplay,
-                                subCategory: event.subCategoryDisplay,
-                                status: event.statusDisplay,
-                                duration: event.duration,
-                                back: () => widget.router.navigateToBack(
-                                  context,
-                                ),
-                              ),
-                            ),
-                          );
-                        },
-                        child: CommonContainer(
-                          borderRadius: 15.r,
-                          width: double.infinity,
-                          borderColor: color.containerColors.greenBorderColor,
-                          bgColor: color.containerColors.bgColor,
-                          child: EventTile(
-                            hasActivity: event.hasActivity,
-                            editRemove: locale.editRemove,
-                            title: event.title,
-                            description: event.description,
-                            toCreateActivity: () => showDialog(
-                              context: context,
-                              builder: (_) => AddActivity(
-                                categoryId: widget.categoryId,
-                                eventId: event.id,
-                                back: () =>
-                                    widget.router.navigateToBack(context),
-                              ),
-                            ),
-                            category: event.subCategoryDisplay,
-                            status: event.statusDisplay,
-                            toEditRemoveEvent: () => showDialog(
-                              context: context,
-                              builder: (_) => EditEvent(
-                                categoryId: widget.categoryId,
-                                eventId: EventId(id: event.id),
-                                customEventId: event.customEventId ?? 'fsvdvs',
-                                title: event.title,
-                                source: event.source,
-                                description: event.description,
-                                startTime: event.startTime,
-                                ednTime: event.endTime,
-                                subCategory: event.subCategory,
-                                isSyncWithAppleCalendar:
-                                    event.isSyncedWithAppleCalendar ?? false,
-                                status: event.status,
-                                back: () =>
-                                    widget.router.navigateToBack(context),
-                                toWork: () => widget.router.navigateToWork(
-                                  context,
-                                ),
-                              ),
-                            ),
-                          ),
-                        ),
-                      );
-                    }),
-                  ],
+                  ),
+                );
+              },
+              child: CommonContainer(
+                borderRadius: 15.r,
+                width: double.infinity,
+                borderColor: color.containerColors.greenBorderColor,
+                bgColor: color.containerColors.bgColor,
+                child: EventTile(
+                  hasActivity: event.hasActivity,
+                  editRemove: locale.editRemove,
+                  title: event.title,
+                  description: event.description,
+                  toCreateActivity: () => showDialog(
+                    context: context,
+                    builder: (_) => AddActivity(
+                      categoryId: widget.categoryId,
+                      eventId: event.id,
+                      back: () => widget.router.navigateToBack(context),
+                    ),
+                  ),
+                  endTime: event.endTime,
+                  category: event.subCategoryDisplay,
+                  status: event.statusDisplay,
+                  toEditRemoveEvent: () => showDialog(
+                    context: context,
+                    builder: (_) => EditEvent(
+                      categoryId: widget.categoryId,
+                      eventId: EventId(id: event.id),
+                      customEventId: event.customEventId ?? 'fsvdvs',
+                      title: event.title,
+                      source: event.source,
+                      description: event.description,
+                      startTime: event.startTime,
+                      ednTime: event.endTime,
+                      subCategory: event.subCategory,
+                      isSyncWithAppleCalendar:
+                          event.isSyncedWithAppleCalendar ?? false,
+                      status: event.status,
+                      back: () => widget.router.navigateToBack(context),
+                      toWork: () => widget.router.navigateToWork(context),
+                    ),
+                  ),
                 ),
               ),
             );
+          }),
+
+          if (nextPage != null)
+            Center(
+              child: Padding(
+                padding: EdgeInsets.only(top: 12.h,),
+                child: CustomButton(
+                  width: 134.w,
+                  height: 37.h,
+                  borderRadius: 8.r,
+                  borderColor: color.button.bgPrimary,
+                  buttonColor: color.button.bgPrimary,
+                  onPressed: () {
+                    context.read<GetEventsListBloc>().add(
+                          FetchEventsListEvent(
+                            category: "${widget.categoryId}",
+                            page: nextPage,
+                          ),
+                        );
+                  },
+                  child: Text(
+                    locale.loadMore,
+                    style: textStyle.body.sbBody16,
+                  ),
+                ),
+              ),
+            ),
+        ],
+      ),
+    ),
+  );
           }
           return Column(
             crossAxisAlignment: CrossAxisAlignment.start,

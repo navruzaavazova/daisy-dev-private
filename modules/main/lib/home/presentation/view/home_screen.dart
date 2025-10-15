@@ -36,7 +36,6 @@ class _HomeScreenState extends State<HomeScreen> {
       }
       if (state.status.isSuccess) {
         _syncAppleEvents();
-        // Token is valid, proceed as normal
       }
     });
   }

@@ -12,7 +12,7 @@ class FamilyScreen extends StatelessWidget {
     final color = context.themes.colors;
     final asset = Assets.icons;
     final textStyle = context.themes.textStyles;
-    final locale = context.appLocale;
+    final locale = context.familyLocale;
     return Scaffold(
       resizeToAvoidBottomInset: true,
       backgroundColor: color.bgColors.bgCadmiumGreen,
@@ -38,11 +38,11 @@ class FamilyScreen extends StatelessWidget {
           height: 16.h,
         ),
       ),
-      body: SingleChildScrollView(
-        child: Padding(
-          padding: EdgeInsets.all(
-            10.h,
-          ),
+      body: Padding(
+        padding: EdgeInsets.all(
+          10.h,
+        ),
+        child: SingleChildScrollView(
           child: Column(
             spacing: 10.h,
             children: [
@@ -103,11 +103,7 @@ class FamilyScreen extends StatelessWidget {
                     ),
                     bgColor: color.containerColors.bgColor,
                     child: AutoTipsWidget(
-                      tips: [
-                        "You rarely communicate with friends, maybe you could arrange a meeting?",
-                        "Remember to keep in touch with your family more often.",
-                        "Try organizing a group activity this weekend!",
-                      ],
+
                     ),
                   ),
                 ],

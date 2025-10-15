@@ -17,7 +17,7 @@ class _AssistantTextFieldState extends State<AssistantTextField>
   late final AnimationController _shakeController;
 
   @override
-  void initState() {  
+  void initState() {
     super.initState();
     _controller = TextEditingController();
     _controller.addListener(() {
@@ -115,6 +115,19 @@ class _AssistantTextFieldState extends State<AssistantTextField>
                       ),
                     );
                   _shakeController.forward(from: 0);
+                }
+                else if (state.status.isSuccess) {
+                  ScaffoldMessenger.of(context)..hideCurrentSnackBar()..showSnackBar(
+                    SnackBar(
+                      backgroundColor: color.bgColors.bgWarmBlack,
+                      content: Text(
+                      state.aiData!.success ? "" : "",
+                        style: context.themes.textStyles.body.mBody14.copyWith(
+                          color: color.textColors.textWhite,
+                        ),
+                      ),
+                    ),
+                  );
                 }
               },
               builder: (context, state) {

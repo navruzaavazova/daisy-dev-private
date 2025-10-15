@@ -63,4 +63,87 @@ class L10nEn extends L10n {
 
   @override
   String get events => 'events';
+
+  @override
+  String get addInteraction => 'Add Interaction';
+
+  @override
+  String get nohaveUpcomingEvents => 'You don\'t have any upcoming events';
+
+  @override
+  String get nohaveRecentInteractions =>
+      'You don\'t have any recent interactions';
+
+  @override
+  String get createInteraction => 'Create Interaction';
+
+  @override
+  String get somethingWentWrong => 'Something went wrong';
+
+  @override
+  String get noUpcomingEvents => 'No upcoming events';
+
+  @override
+  String get pleaseAddActivity => 'Please add activity, event to see tips';
+
+  @override
+  String get contactName => 'Contact Name';
+
+  @override
+  String get interactionType => 'Interaction Type';
+
+  @override
+  String get selectType => 'Select Type';
+
+  @override
+  String get call => 'Call';
+
+  @override
+  String get meeting => 'Meeting';
+
+  @override
+  String get message => 'Message';
+
+  @override
+  String get email => 'Email';
+
+  @override
+  String get emotion => 'Emotion';
+
+  @override
+  String get sad => 'Sad';
+
+  @override
+  String get happy => 'Happy';
+
+  @override
+  String get neutral => 'Neutral';
+
+  @override
+  String get excited => 'Excited';
+
+  @override
+  String get angry => 'Angry';
+
+  @override
+  String get addComment => 'Add Comment';
+
+  @override
+  String get create => 'Create';
+
+  @override
+  String get cancel => 'Cancel';
+
+  @override
+  String get requiredField => 'field is required';
+
+  @override
+  String get addInteractionSuccess => 'Interaction added successfully';
+
+  @override
+  String get failedAddInteraction => 'Failed to add interaction';
+
+  @override
+  String get addInteractionDisplayHere =>
+      'Add an interaction to display it here';
 }

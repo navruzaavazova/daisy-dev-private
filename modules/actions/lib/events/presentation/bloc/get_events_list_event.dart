@@ -12,24 +12,29 @@ class FetchEventsListEvent extends GetEventsListEvent {
     this.isSyncWithAppleCalendar,
     this.ordering,
     this.pageSize,
+    this.page,
   });
   final String? category;
   final bool? isSyncWithAppleCalendar;
   final String? q;
   final String? ordering;
   final int? pageSize;
+  final int? page;
 }
 
-class FetchNextPageEvent extends GetEventsListEvent {
-  const FetchNextPageEvent(this.url);
-
-  /// Link from next in response
-  final String url;
-}
-
-class FetchPreviousPageEvent extends GetEventsListEvent {
-  const FetchPreviousPageEvent(this.url);
-
-  /// Link from previous in response
-  final String url;
+class FetchEventsListWithUpdateEvent extends GetEventsListEvent {
+  const FetchEventsListWithUpdateEvent({
+   this.category,
+    this.q,
+    this.isSyncWithAppleCalendar,
+    this.ordering,
+    this.pageSize,
+    this.page,
+  });
+  final String? category;
+  final bool? isSyncWithAppleCalendar;
+  final String? q;
+  final String? ordering;
+  final int? pageSize;
+  final int? page;
 }

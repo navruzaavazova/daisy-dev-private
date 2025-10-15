@@ -101,6 +101,16 @@ class _ActivitiesScreenState extends State<ActivitiesScreen> {
           );
         } else if (state.status.isSuccess) {
           final activities = state.activities?.results ?? [];
+          final nextUrl = state.activities?.next;
+          int? nextPage;
+
+          if (nextUrl != null) {
+            final uri = Uri.parse(nextUrl);
+            final pageParam = uri.queryParameters['page'];
+            if (pageParam != null) {
+              nextPage = int.tryParse(pageParam);
+            }
+          }
           return SingleChildScrollView(
             child: Padding(
               padding: EdgeInsets.only(
@@ -202,7 +212,34 @@ class _ActivitiesScreenState extends State<ActivitiesScreen> {
                         ),
                       ),
                     );
-                  })
+                  }),
+                  if (nextPage != null)
+                    Center(
+                      child: Padding(
+                        padding: EdgeInsets.only(
+                          top: 12.h,
+                        ),
+                        child: CustomButton(
+                          width: 134.w,
+                          height: 37.h,
+                          borderRadius: 8.r,
+                          borderColor: color.button.bgPrimary,
+                          buttonColor: color.button.bgPrimary,
+                          onPressed: () {
+                            context.read<GetActivitiesBloc>().add(
+                                  FetchActivitiesEvent(
+                                    categoryId: widget.categoryId,
+                                    page: nextPage,
+                                  ),
+                                );
+                          },
+                          child: Text(
+                            locale.loadMore,
+                            style: textStyle.body.sbBody16,
+                          ),
+                        ),
+                      ),
+                    ),
                 ],
               ),
             ),

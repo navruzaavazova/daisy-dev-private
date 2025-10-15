@@ -86,6 +86,11 @@ class BlocScope extends StatelessWidget {
             verifyTokenUseCase: diModule.get<VerifyTokenUseCase>(),
               ),
         ),
+         BlocProvider(
+          create: (context) => AiInsightsBloc(
+            fetchAiInsightsUseCase: diModule.get<FetchAiInsightsUseCase>(),
+              ),
+        ),
 
       ],
       child: child,

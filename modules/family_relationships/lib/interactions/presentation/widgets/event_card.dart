@@ -3,21 +3,16 @@ import 'package:family_relationships/family_relationships.dart';
 import 'package:flutter/material.dart';
 
 class EventCard extends StatelessWidget {
-  final String names;
-  final String title;
-  final String date;
-  final List<String> avatars;
-  final VoidCallback? onLike;
-  final VoidCallback? onDislike;
   const EventCard({
     super.key,
     required this.names,
-    required this.title,
-    required this.date,
-    required this.avatars,
-    this.onLike,
-    this.onDislike,
+    required this.emotion,
+    required this.interactionType,
+
   });
+  final String names;
+  final String emotion;
+  final String interactionType;
 
   @override
   Widget build(BuildContext context) {
@@ -39,15 +34,14 @@ class EventCard extends StatelessWidget {
         ],
       ),
       child: Row(
+        mainAxisAlignment: MainAxisAlignment.spaceBetween,
         children: [
-          ...avatars.take(1).map(
-                (url) => Padding(
+          Padding(
                   padding: EdgeInsets.only(
                     left: 8.w,
                   ),
-                  child: OverlapAvatar(avatars: avatars),
+                  child: OverlapAvatar(),
                 ),
-              ),
           SizedBox(
             width: 3.w,
           ),
@@ -64,12 +58,12 @@ class EventCard extends StatelessWidget {
               height: 18.h,
 
               /// TODO: исправить
-              color: Colors.white.withOpacity(0.2),
-              margin: EdgeInsets.symmetric(horizontal: 11)),
+              color: Colors.white.withValues(alpha: 0.2),
+              margin: EdgeInsets.symmetric(horizontal: 11,),),
           Flexible(
             flex: 3,
             child: Text(
-              title,
+              emotion,
               style: textStyle.body.sbBody12,
               overflow: TextOverflow.ellipsis,
             ),
@@ -77,20 +71,17 @@ class EventCard extends StatelessWidget {
           Row(
             spacing: 5.w,
             children: [
-              GestureDetector(
-                onTap: onDislike,
-                child: DashedCircle(
-                  size: 30,
-                  color: color.button.bgSecondary,
-                  child: Padding(
-                    padding: EdgeInsets.symmetric(
-                      horizontal: 4.w,
-                      vertical: 4.h,
-                    ),
-                    child: asset.dislikeIcon.svg(
-                      width: 7.w,
-                      height: 7.h,
-                    ),
+              DashedCircle(
+                size: 30,
+                color: color.button.bgSecondary,
+                child: Padding(
+                  padding: EdgeInsets.symmetric(
+                    horizontal: 4.w,
+                    vertical: 4.h,
+                  ),
+                  child: asset.dislikeIcon.svg(
+                    width: 7.w,
+                    height: 7.h,
                   ),
                 ),
               ),
@@ -99,17 +90,14 @@ class EventCard extends StatelessWidget {
                   color: color.button.bgSecondary,
                   shape: BoxShape.circle,
                 ),
-                child: GestureDetector(
-                  onTap: onLike,
-                  child: Padding(
-                    padding: EdgeInsets.symmetric(
-                      horizontal: 4.w,
-                      vertical: 4.h,
-                    ),
-                    child: asset.likeIcon.svg(
-                      width: 7.w,
-                      height: 7.h,
-                    ),
+                child: Padding(
+                  padding: EdgeInsets.symmetric(
+                    horizontal: 4.w,
+                    vertical: 4.h,
+                  ),
+                  child: asset.likeIcon.svg(
+                    width: 7.w,
+                    height: 7.h,
                   ),
                 ),
               ),
@@ -121,7 +109,7 @@ class EventCard extends StatelessWidget {
               horizontal: 15,
             ),
             child: Text(
-              date,
+              interactionType,
               style: textStyle.body.rBody12,
             ),
           ),

@@ -1,5 +1,6 @@
 import 'package:common_base/common_base.dart';
 import 'package:flutter/material.dart';
+import 'package:marquee/marquee.dart';
 
 class ActivityTile extends StatelessWidget {
   const ActivityTile({
@@ -57,10 +58,15 @@ class ActivityTile extends StatelessWidget {
                   top: 3.h,
                   bottom: 5.h,
                 ),
-                child: Text(
-                  title,
-                  style: textStyle.body.sbBody16.copyWith(
-                    color: color.textColors.textDarkPastelGreen,
+                child: SizedBox(
+                  width: 100.w,
+                  child: Marquee(
+                    text: title,
+                    style: textStyle.body.sbBody16.copyWith(
+                      color: color.textColors.textDarkPastelGreen,
+                    ),
+                    scrollAxis: Axis.horizontal,
+
                   ),
                 ),
               ),

@@ -8,10 +8,12 @@ class UpcomingList extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final locale = context.appLocale;
+    final locale = context.familyLocale;
     final textStyle = context.themes.textStyles;
     final color = context.themes.colors;
     final asset = Assets.icons;
+
+    final hasEvents = events.isNotEmpty;
 
     return Expanded(
       child: Padding(
@@ -33,66 +35,77 @@ class UpcomingList extends StatelessWidget {
                 ),
               ),
             ),
-            ...events.map(
-              (e) => Padding(
-                padding: EdgeInsets.only(
-                  bottom: 3.h,
+            if (!hasEvents)
+              Padding(
+                padding: EdgeInsets.only(top: 6.h),
+                child: Text(
+                  'No upcoming event',
+                  style: textStyle.body.rBody12.copyWith(
+                    color: color.textColors.textWhite.withValues(
+                      alpha: 0.5,
+                    ),
+                  ),
                 ),
-                child: Row(
-                  spacing: 4.w,
-                  children: [
-                    Container(
-                      width: 1.w,
-                      height: 10.h,
-                      color: color.button.bgPrimary,
-                    ),
-                    Text(
-                      e.date,
-                      style: textStyle.body.rBody12.copyWith(
-                        color: color.textColors.textWhite.withValues(
-                          alpha: 0.7,
+              )
+            else
+              ...events.map(
+                (e) => Padding(
+                  padding: EdgeInsets.only(bottom: 3.h),
+                  child: Row(
+                    spacing: 4.w,
+                    children: [
+                      Container(
+                        width: 1.w,
+                        height: 10.h,
+                        color: color.button.bgPrimary,
+                      ),
+                      Text(
+                        e.date,
+                        style: textStyle.body.rBody12.copyWith(
+                          color: color.textColors.textWhite.withValues(
+                            alpha: 0.7,
+                          ),
                         ),
                       ),
-                    ),
-                    Expanded(
-                      child: RichText(
-                        text: TextSpan(children: [
-                          TextSpan(
-                            text: e.title,
-                            style: textStyle.body.sbBody12,
-                          ),
-                          TextSpan(
-                            text: ' +${e.count}',
-                            style: textStyle.body.rBody12.copyWith(
-                              color: color.textColors.textWhite.withValues(
-                                alpha: 0.7,
+                      Expanded(
+                        child: RichText(
+                          text: TextSpan(
+                            children: [
+                              TextSpan(
+                                text: e.title,
+                                style: textStyle.body.sbBody12,
                               ),
-                            ),
+                              TextSpan(
+                                text: ' +${e.count}',
+                                style: textStyle.body.rBody12.copyWith(
+                                  color: color.textColors.textWhite.withValues(
+                                    alpha: 0.7,
+                                  ),
+                                ),
+                              ),
+                            ],
                           ),
-                        ]),
-                      ),
-                    ),
-                    DashedCircle(
-                      size: 30,
-                      color: color.button.bgSecondary.withValues(
-                        alpha: 0.7,
-                      ),
-                      strokeWidth: 0.5,
-                      child: Padding(
-                        padding: EdgeInsets.symmetric(
-                          horizontal: 3.w,
-                          vertical: 3.h,
-                        ),
-                        child: asset.plus.svg(
-                          width: 10.w,
-                          height: 10.h,
                         ),
                       ),
-                    ),
-                  ],
+                      DashedCircle(
+                        size: 30,
+                        color: color.button.bgSecondary.withValues(alpha: 0.7),
+                        strokeWidth: 0.5,
+                        child: Padding(
+                          padding: EdgeInsets.symmetric(
+                            horizontal: 3.w,
+                            vertical: 3.h,
+                          ),
+                          child: asset.plus.svg(
+                            width: 10.w,
+                            height: 10.h,
+                          ),
+                        ),
+                      ),
+                    ],
+                  ),
                 ),
               ),
-            ),
           ],
         ),
       ),

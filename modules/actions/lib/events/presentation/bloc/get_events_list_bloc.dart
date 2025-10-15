@@ -13,14 +13,69 @@ class GetEventsListBloc
       : _getEventsListUseCase = getEventsListUseCase,
         super(GetEventsListState()) {
     on<FetchEventsListEvent>(_getEventList);
-    on<FetchNextPageEvent>(_getNextEvents);
-    on<FetchPreviousPageEvent>(_getPreviousEvents);
+    on<FetchEventsListWithUpdateEvent>(_getEventListWithUpdate);
   }
 
   final GetEventsListUseCase _getEventsListUseCase;
+Future<void> _getEventList(
+  FetchEventsListEvent event,
+  Emitter<GetEventsListState> emit,
+) async {
+  if (event.page == 1 || event.page == null) {
+    emit(
+      state.copyWith(status: Statuses.loading),
+    );
+  }
 
-  Future<void> _getEventList(
-      FetchEventsListEvent event, Emitter<GetEventsListState> emit) async {
+  final result = await _getEventsListUseCase(
+    EventQueryUseCaseParams(
+      isSyncedWithAppleCalendar: event.isSyncWithAppleCalendar,
+      category: event.category,
+      q: event.q,
+      pageSize: event.pageSize,
+      page: event.page,
+      ordering: event.ordering,
+    ),
+  );
+
+  result.fold(
+    onFailure: (f) => emit(
+      state.copyWith(
+        error: f,
+        status: Statuses.error,
+      ),
+    ),
+    onSuccess: (s) {
+      if (event.page == 1 || state.eventsList == null) {
+        emit(
+          state.copyWith(
+            eventsList: s,
+            status: Statuses.success,
+          ),
+        );
+      } else {
+        final previousResults = state.eventsList?.results ?? [];
+        final newResults = s.results;
+
+        final mergedResults = [
+          ...previousResults,
+          ...newResults,
+        ];
+
+        final updatedList = s.copyWith(results: mergedResults);
+
+        emit(
+          state.copyWith(
+            eventsList: updatedList,
+            status: Statuses.success,
+          ),
+        );
+      }
+    },
+  );
+}
+  Future<void> _getEventListWithUpdate(
+      FetchEventsListWithUpdateEvent event, Emitter<GetEventsListState> emit) async {
     emit(
       state.copyWith(
         status: Statuses.loading,
@@ -51,59 +106,4 @@ class GetEventsListBloc
     );
   }
 
-  Future<void> _getNextEvents(
-      FetchNextPageEvent event, Emitter<GetEventsListState> emit) async {
-    final nextUrl = state.eventsList?.next;
-    if (nextUrl == null) return;
-
-    final result = await _getEventsListUseCase(
-      EventQueryUseCaseParams.fromUrl(nextUrl),
-    );
-
-    result.fold(
-      onFailure: (f) => emit(
-        state.copyWith(
-          error: f,
-          status: Statuses.error,
-        ),
-      ),
-      onSuccess: (s) => emit(
-        state.copyWith(
-          eventsList: state.eventsList?.copyWith(
-            results: [...state.eventsList!.results, ...s.results],
-            next: s.next,
-          ),
-          status: Statuses.success,
-        ),
-      ),
-    );
-  }
-
-  Future<void> _getPreviousEvents(
-      FetchPreviousPageEvent event, Emitter<GetEventsListState> emit) async {
-    final prevUrl = state.eventsList?.previous;
-    if (prevUrl == null) return;
-
-    final result = await _getEventsListUseCase(
-      EventQueryUseCaseParams.fromUrl(prevUrl),
-    );
-
-    result.fold(
-      onFailure: (f) => emit(
-        state.copyWith(
-          error: f,
-          status: Statuses.error,
-        ),
-      ),
-      onSuccess: (s) => emit(
-        state.copyWith(
-          eventsList: state.eventsList?.copyWith(
-            results: [...s.results, ...state.eventsList!.results],
-            previous: s.previous,
-          ),
-          status: Statuses.success,
-        ),
-      ),
-    );
-  }
 }

@@ -201,6 +201,168 @@ abstract class L10n {
   /// In en, this message translates to:
   /// **'events'**
   String get events;
+
+  /// No description provided for @addInteraction.
+  ///
+  /// In en, this message translates to:
+  /// **'Add Interaction'**
+  String get addInteraction;
+
+  /// No description provided for @nohaveUpcomingEvents.
+  ///
+  /// In en, this message translates to:
+  /// **'You don\'t have any upcoming events'**
+  String get nohaveUpcomingEvents;
+
+  /// No description provided for @nohaveRecentInteractions.
+  ///
+  /// In en, this message translates to:
+  /// **'You don\'t have any recent interactions'**
+  String get nohaveRecentInteractions;
+
+  /// No description provided for @createInteraction.
+  ///
+  /// In en, this message translates to:
+  /// **'Create Interaction'**
+  String get createInteraction;
+
+  /// No description provided for @somethingWentWrong.
+  ///
+  /// In en, this message translates to:
+  /// **'Something went wrong'**
+  String get somethingWentWrong;
+
+  /// No description provided for @noUpcomingEvents.
+  ///
+  /// In en, this message translates to:
+  /// **'No upcoming events'**
+  String get noUpcomingEvents;
+
+  /// No description provided for @pleaseAddActivity.
+  ///
+  /// In en, this message translates to:
+  /// **'Please add activity, event to see tips'**
+  String get pleaseAddActivity;
+
+  /// No description provided for @contactName.
+  ///
+  /// In en, this message translates to:
+  /// **'Contact Name'**
+  String get contactName;
+
+  /// No description provided for @interactionType.
+  ///
+  /// In en, this message translates to:
+  /// **'Interaction Type'**
+  String get interactionType;
+
+  /// No description provided for @selectType.
+  ///
+  /// In en, this message translates to:
+  /// **'Select Type'**
+  String get selectType;
+
+  /// No description provided for @call.
+  ///
+  /// In en, this message translates to:
+  /// **'Call'**
+  String get call;
+
+  /// No description provided for @meeting.
+  ///
+  /// In en, this message translates to:
+  /// **'Meeting'**
+  String get meeting;
+
+  /// No description provided for @message.
+  ///
+  /// In en, this message translates to:
+  /// **'Message'**
+  String get message;
+
+  /// No description provided for @email.
+  ///
+  /// In en, this message translates to:
+  /// **'Email'**
+  String get email;
+
+  /// No description provided for @emotion.
+  ///
+  /// In en, this message translates to:
+  /// **'Emotion'**
+  String get emotion;
+
+  /// No description provided for @sad.
+  ///
+  /// In en, this message translates to:
+  /// **'Sad'**
+  String get sad;
+
+  /// No description provided for @happy.
+  ///
+  /// In en, this message translates to:
+  /// **'Happy'**
+  String get happy;
+
+  /// No description provided for @neutral.
+  ///
+  /// In en, this message translates to:
+  /// **'Neutral'**
+  String get neutral;
+
+  /// No description provided for @excited.
+  ///
+  /// In en, this message translates to:
+  /// **'Excited'**
+  String get excited;
+
+  /// No description provided for @angry.
+  ///
+  /// In en, this message translates to:
+  /// **'Angry'**
+  String get angry;
+
+  /// No description provided for @addComment.
+  ///
+  /// In en, this message translates to:
+  /// **'Add Comment'**
+  String get addComment;
+
+  /// No description provided for @create.
+  ///
+  /// In en, this message translates to:
+  /// **'Create'**
+  String get create;
+
+  /// No description provided for @cancel.
+  ///
+  /// In en, this message translates to:
+  /// **'Cancel'**
+  String get cancel;
+
+  /// No description provided for @requiredField.
+  ///
+  /// In en, this message translates to:
+  /// **'field is required'**
+  String get requiredField;
+
+  /// No description provided for @addInteractionSuccess.
+  ///
+  /// In en, this message translates to:
+  /// **'Interaction added successfully'**
+  String get addInteractionSuccess;
+
+  /// No description provided for @failedAddInteraction.
+  ///
+  /// In en, this message translates to:
+  /// **'Failed to add interaction'**
+  String get failedAddInteraction;
+
+  /// No description provided for @addInteractionDisplayHere.
+  ///
+  /// In en, this message translates to:
+  /// **'Add an interaction to display it here'**
+  String get addInteractionDisplayHere;
 }
 
 class _L10nDelegate extends LocalizationsDelegate<L10n> {
