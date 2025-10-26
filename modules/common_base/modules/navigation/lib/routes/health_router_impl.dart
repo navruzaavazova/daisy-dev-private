@@ -7,9 +7,24 @@ class HealthRouterImpl implements HealthRouter {
   @override
   void navigateToBack(BuildContext context) => context.router.pop();
 
-    @override
+  @override
   void navigateToProfile(BuildContext context) => context.router.push(
         AccountOptionsScreenRoute(),
       );
 
+  @override
+  void navigateToCreateHealthRecord({
+    required BuildContext context,
+    required int activityId,
+  }) =>
+      context.router.push(
+        CreateHealthRecordScreenRoute(
+          activityId: activityId,
+        ),
+      );
+
+  @override
+  void navigateToHealthRecords(BuildContext context) => context.router.push(
+        HealthRecordsScreenRoute(),
+      );
 }

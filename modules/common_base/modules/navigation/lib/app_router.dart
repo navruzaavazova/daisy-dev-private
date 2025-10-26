@@ -115,5 +115,13 @@ class AppRouter extends RootStackRouter {
       page: InteractionsScreenRoute.page,
       path: RoutesPath.interactions,
     ),
+     AutoRoute(
+      page: CreateHealthRecordScreenRoute.page,
+      path: RoutesPath.interactions,
+    ),
+     AutoRoute(
+      page: HealthRecordsScreenRoute.page,
+      path: RoutesPath.interactions,
+    ),
   ];
 }

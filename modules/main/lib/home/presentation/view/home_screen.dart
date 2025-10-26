@@ -5,6 +5,7 @@ import 'package:calendars/calendars.dart';
 import 'package:common_base/common_base.dart';
 import 'package:flutter/material.dart';
 import 'package:main/main.dart';
+import 'package:network/network.dart';
 
 class HomeScreen extends StatefulWidget {
   const HomeScreen({super.key, required this.router});
@@ -18,36 +19,7 @@ class _HomeScreenState extends State<HomeScreen> {
   @override
   void initState() {
     super.initState();
-    _verifyToken();
-  }
-
-  void _verifyToken() {
-    final verifyTokenBloc = context.read<VerifyTokenBloc>();
-
-    verifyTokenBloc.add(const SetVerifyToken());
-
-    verifyTokenBloc.stream.listen((state) {
-      if (state.status.isError) {
-        WidgetsBinding.instance.addPostFrameCallback((_) {
-          if (mounted) {
-            widget.router.navigateToSignIn(context);
-          }
-        });
-      }
-      if (state.status.isSuccess) {
-        _syncAppleEvents();
-      }
-    });
-  }
-
-  void _syncAppleEvents() {
-    final syncService = AppleSyncService(
-      eventsBloc: context.read<GetEventsListBloc>(),
-      appleBloc: context.read<GetAppleEventsBloc>(),
-      createBloc: context.read<CreateEventBloc>(),
-    );
-
-    syncService.syncAppleEvents();
+    context.read<VerifyTokenBloc>().add(const SetVerifyToken());
   }
 
   @override
@@ -55,118 +27,139 @@ class _HomeScreenState extends State<HomeScreen> {
     final color = context.themes.colors;
     final asset = Assets.icons;
     final textStyle = context.themes.textStyles;
-    return Container(
-      decoration: BoxDecoration(
-        gradient: RadialGradient(
-            colors: context.themes.colors.bgColors.bgGradient,
-            center: Alignment(0, -0.3),
-            stops: [0, 1],
-            radius: 1.5),
-      ),
-      child: Scaffold(
-        appBar: CustomAppBar(
-          title: 'Hello, User!',
-          avatar: CustomAvatar(
-            borderColor: color.button.greenBorder.withValues(alpha: 0.7),
-            size: 24.h,
-            borderWidth: 1.5,
-            onTap: () => widget.router.navigateToAccount(context),
-            imageUrl: '',
-          ),
-          leftIconPress: () {},
-          leftIcon: asset.menuIcon.svg(
-            width: 24,
-            height: 24,
-          ),
-          textStyle: textStyle.heading.sbHead20,
-          appBarBg: color.bgColors.transparent,
+    return BlocListener<VerifyTokenBloc, VerifyTokenState>(
+      listener: (context, state) {
+        if (state.status.isError || state.error is InvalidRefreshTokenFailure) {
+          WidgetsBinding.instance.addPostFrameCallback((_) {
+            if (mounted) {
+              widget.router.navigateToSignIn(context);
+            }
+          });
+        }
+        if (state.status.isSuccess) {
+          final syncService = AppleSyncService(
+            eventsBloc: context.read<GetEventsListBloc>(),
+            appleBloc: context.read<GetAppleEventsBloc>(),
+            createBloc: context.read<CreateEventBloc>(),
+          );
+
+          syncService.syncAppleEvents();
+        }
+      },
+      child: Container(
+        decoration: BoxDecoration(
+          gradient: RadialGradient(
+              colors: context.themes.colors.bgColors.bgGradient,
+              center: Alignment(0, -0.3),
+              stops: [0, 1],
+              radius: 1.5),
         ),
-        backgroundColor: Colors.transparent,
-        body: SafeArea(
-          child: Padding(
-            padding: EdgeInsets.symmetric(horizontal: 10.h),
-            child: Column(
-              mainAxisAlignment: MainAxisAlignment.center,
-              children: [
-                DaisyFlower(
-                  navigateToWork: () => widget.router.navigateToWork(context),
-                  navigateToFamily: () =>
-                      widget.router.navigateToFamily(context),
-                  navigateToHealth: () =>
-                      widget.router.navigateToHealth(context),
-                  navigateToLeisure: () =>
-                      widget.router.navigateToLeisure(context),
-                  navigateToMoney: () =>
-                      widget.router.navigateToFinance(context),
-                ),
-                CustomButton(
-                  onPressed: () => showModalBottomSheet(
-                    context: context,
-                    builder: (context) => const VoiceAssistantSheet(),
+        child: Scaffold(
+          appBar: CustomAppBar(
+            title: 'Hello, User!',
+            avatar: CustomAvatar(
+              borderColor: color.button.greenBorder.withValues(alpha: 0.7),
+              size: 24.h,
+              borderWidth: 1.5,
+              onTap: () => widget.router.navigateToAccount(context),
+              imageUrl: '',
+            ),
+            leftIconPress: () {},
+            leftIcon: asset.menuIcon.svg(
+              width: 24,
+              height: 24,
+            ),
+            textStyle: textStyle.heading.sbHead20,
+            appBarBg: color.bgColors.transparent,
+          ),
+          backgroundColor: Colors.transparent,
+          body: SafeArea(
+            child: Padding(
+              padding: EdgeInsets.symmetric(horizontal: 10.h),
+              child: Column(
+                mainAxisAlignment: MainAxisAlignment.center,
+                children: [
+                  DaisyFlower(
+                    navigateToWork: () => widget.router.navigateToWork(context),
+                    navigateToFamily: () =>
+                        widget.router.navigateToFamily(context),
+                    navigateToHealth: () =>
+                        widget.router.navigateToHealth(context),
+                    navigateToLeisure: () =>
+                        widget.router.navigateToLeisure(context),
+                    navigateToMoney: () =>
+                        widget.router.navigateToFinance(context),
                   ),
-                  borderRadius: 50.r,
-                  borderColor: color.button.greenBorder.withValues(alpha: 0.7),
-                  buttonColor: color.button.bgSecondary,
-                  height: 65.h,
-                  width: 65.w,
-                  child: asset.voiceIcon.svg(
-                    width: 20.w,
-                    height: 32.h,
-                  ),
-                ),
-                SizedBox(
-                  height: 11.h,
-                ),
-                Padding(
-                  padding: EdgeInsets.symmetric(vertical: 10.h),
-                  child: Row(
-                    mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                    children: [
-                      CommonContainer(
-                        width: 173.h,
-                        borderRadius: 15.r,
-                        borderColor:
-                            color.containerColors.greenBorderColor.withValues(
-                          alpha: 0.7,
-                        ),
-                        bgColor: color.containerColors.bgColor,
-                        child: ProgressWidget(
-                          workIndex: "2",
-                          familyIndex: "2",
-                          restIndex: "4",
-                          healthIndex: "5",
-                          moneyIndex: "8",
-                        ),
-                      ),
-                      CommonContainer(
-                        width: 173.h,
-                        borderRadius: 15.r,
-                        borderColor:
-                            color.containerColors.greenBorderColor.withValues(
-                          alpha: 0.7,
-                        ),
-                        bgColor: color.containerColors.bgColor,
-                        child: DynamicsWidget(),
-                      ),
-                    ],
-                  ),
-                ),
-                Padding(
-                  padding: EdgeInsets.only(bottom: 4.h),
-                  child: CommonContainer(
-                    width: double.infinity,
-                    borderRadius: 15,
+                  CustomButton(
+                    onPressed: () => showModalBottomSheet(
+                      context: context,
+                      builder: (context) => const VoiceAssistantSheet(),
+                    ),
+                    borderRadius: 50.r,
                     borderColor:
-                        color.containerColors.greenBorderColor.withValues(
-                      alpha: 0.7,
-                    ),
-                    bgColor: color.containerColors.bgColor,
-                    child: EfficiencyLevelWidget(
-                      value: '67',
+                        color.button.greenBorder.withValues(alpha: 0.7),
+                    buttonColor: color.button.bgSecondary,
+                    height: 65.h,
+                    width: 65.w,
+                    child: asset.voiceIcon.svg(
+                      width: 20.w,
+                      height: 32.h,
                     ),
                   ),
-                ),
-              ],
+                  SizedBox(
+                    height: 11.h,
+                  ),
+                  Padding(
+                    padding: EdgeInsets.symmetric(vertical: 10.h),
+                    child: Row(
+                      mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                      children: [
+                        CommonContainer(
+                          width: 173.h,
+                          borderRadius: 15.r,
+                          borderColor:
+                              color.containerColors.greenBorderColor.withValues(
+                            alpha: 0.7,
+                          ),
+                          bgColor: color.containerColors.bgColor,
+                          child: ProgressWidget(
+                            workIndex: "2",
+                            familyIndex: "2",
+                            restIndex: "4",
+                            healthIndex: "5",
+                            moneyIndex: "8",
+                          ),
+                        ),
+                        CommonContainer(
+                          width: 173.h,
+                          borderRadius: 15.r,
+                          borderColor:
+                              color.containerColors.greenBorderColor.withValues(
+                            alpha: 0.7,
+                          ),
+                          bgColor: color.containerColors.bgColor,
+                          child: DynamicsWidget(),
+                        ),
+                      ],
+                    ),
+                  ),
+                  Padding(
+                    padding: EdgeInsets.only(bottom: 4.h),
+                    child: CommonContainer(
+                      width: double.infinity,
+                      borderRadius: 15,
+                      borderColor:
+                          color.containerColors.greenBorderColor.withValues(
+                        alpha: 0.7,
+                      ),
+                      bgColor: color.containerColors.bgColor,
+                      child: EfficiencyLevelWidget(
+                        value: '67',
+                      ),
+                    ),
+                  ),
+                ],
+              ),
             ),
           ),
         ),

@@ -1,3 +1,4 @@
+import 'package:actions/actions.dart';
 import 'package:ai_assistant/ai_assistant.dart';
 import 'package:common_base/common_base.dart';
 import 'package:flutter/material.dart';
@@ -15,7 +16,7 @@ class HealthScreen extends StatelessWidget {
     final color = context.themes.colors;
     final asset = Assets.icons;
     final textStyle = context.themes.textStyles;
-    final locale = context.appLocale;
+    final locale = context.healthLocale;
     return Scaffold(
       backgroundColor: color.bgColors.bgCadmiumGreen,
       appBar: CustomAppBar(
@@ -53,7 +54,16 @@ class HealthScreen extends StatelessWidget {
           ),
           SliverPadding(
             padding: EdgeInsets.symmetric(horizontal: 10.w),
-            sliver: ActivityGrid(),
+            sliver: ActivityGrid(
+              toCreateActivity: () => showDialog(
+                    context: context,
+                    builder: (_) => AddActivity(
+                      toHealthRecords: () {},
+                      categoryId: 2,
+                      back: () => router.navigateToBack(context),
+                    ),
+                  ),
+            ),
           ),
         ],
       ),

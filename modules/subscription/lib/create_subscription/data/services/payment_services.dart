@@ -1,18 +1,15 @@
-import 'dart:convert';
-
 import 'package:flutter_stripe/flutter_stripe.dart';
 import 'package:network/network.dart';
 
 class PaymentService {
   /// Google/Apple Pay → pm.id
-  Future<String?> platformPayResult(paymentResult) async {
+  Future<String?> platformPayResult(Map<String, dynamic> paymentResult) async {
     try {
-      final token =
-          paymentResult['paymentMethodData']['tokenizationData']['token'];
-      final tokenJson = Map.castFrom(json.decode(token));
+      final tokenData =
+          await Stripe.instance.createApplePayToken(paymentResult);
       final params = PaymentMethodParams.cardFromToken(
         paymentMethodData: PaymentMethodDataCardFromToken(
-          token: tokenJson['id'],
+          token: tokenData.id,
         ),
       );
 

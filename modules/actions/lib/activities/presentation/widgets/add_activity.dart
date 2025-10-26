@@ -5,13 +5,15 @@ import 'package:flutter/services.dart';
 
 class AddActivity extends StatefulWidget {
   const AddActivity({
-    required this.eventId,
+    this.eventId,
     required this.back,
     required this.categoryId,
+    this.toHealthRecords,
     this.module = const ActivitiesDiModule(),
     super.key,
   });
-  final int eventId;
+  final int? eventId;
+  final VoidCallback? toHealthRecords;
 
   final ActivitiesDiModule module;
   final VoidCallback back;
@@ -60,20 +62,11 @@ class _AddActivityState extends State<AddActivity> {
                 child: BlocConsumer<CreateActivityBloc, CreateActivityState>(
                   listener: (context, state) {
                     if (state.status.isSuccess) {
-                      widget.back();
-                      ScaffoldMessenger.of(context).showSnackBar(
-                        SnackBar(
-                          content: Text(
-                            locale.activtiyAdded,
-                            style: TextStyle(
-                              color: color.textColors.textWhite,
-                            ),
-                          ),
-                          behavior: SnackBarBehavior.fixed,
-                          backgroundColor: color.button.bgPrimary,
-                          duration: Duration(seconds: 3),
-                        ),
-                      );
+                      if (widget.toHealthRecords != null) {
+                        widget.toHealthRecords!();
+                      } else {
+                        widget.back();
+                      }
                     }
                   },
                   builder: (context, state) {
@@ -96,7 +89,6 @@ class _AddActivityState extends State<AddActivity> {
                           maxLength: 30,
                           maxLengthEnforcement: MaxLengthEnforcement.enforced,
                         ),
-
                         const SizedBox(height: 12),
                         TextInputField(
                           controller: TextEditingController(text: _startTime),
@@ -135,7 +127,6 @@ class _AddActivityState extends State<AddActivity> {
                           },
                         ),
                         const SizedBox(height: 12),
-                       
                         Row(
                           spacing: 20.w,
                           children: [
@@ -179,7 +170,6 @@ class _AddActivityState extends State<AddActivity> {
                             ),
                           ),
                         ],
-
                         const SizedBox(height: 24),
                         Row(
                           mainAxisAlignment: MainAxisAlignment.spaceBetween,

@@ -34,7 +34,7 @@ class CreateSubscriptionRepositoryImpl implements CreateSubscriptionRepository {
   }
 
   @override
-  Future<String?> platformPayResult(PlatformPayResultUseCaseParams params) {
+  Future<String?> platformPayResult(Map<String, dynamic> params) {
     final result = _paymentService.platformPayResult(
       params,
     );

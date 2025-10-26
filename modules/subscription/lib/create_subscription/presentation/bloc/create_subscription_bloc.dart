@@ -110,9 +110,7 @@ class CreateSubscriptionBloc
       ),
     );
     final result = await _platformPayResultUseCase(
-      PlatformPayResultUseCaseParams(
-        paymentResult: event.paymentResult,
-      ),
+      event.paymentResult,
     );
     result.fold(
       onFailure: (f) => emit(

@@ -10,12 +10,15 @@ part 'verify_token_bloc.freezed.dart';
 class VerifyTokenBloc extends BaseBloc<VerifyTokenEvent, VerifyTokenState> {
   VerifyTokenBloc({
     required VerifyTokenUseCase verifyTokenUseCase,
+    required TokensStorage tokensStorage,
   })  : _verifyTokenUseCase = verifyTokenUseCase,
-        super(const VerifyTokenState()){
+        _tokensStorage = tokensStorage,
+        super(const VerifyTokenState()) {
     on<SetVerifyToken>(_onSetVerifyToken);
-        }
+  }
 
   final VerifyTokenUseCase _verifyTokenUseCase;
+  final TokensStorage _tokensStorage;
 
   Future<void> _onSetVerifyToken(
     SetVerifyToken event,
@@ -25,12 +28,19 @@ class VerifyTokenBloc extends BaseBloc<VerifyTokenEvent, VerifyTokenState> {
     final result = await _verifyTokenUseCase(NoParams());
 
     result.fold(
-      onFailure: (f) => emit(
-        state.copyWith(
-          status: Statuses.error,
-          details: f is ServerFailure ? f.errorDto?.detail : null,
-        ),
-      ),
+      onFailure: (f) {
+        if (f is ServerFailure &&
+            (f.statusCode == 400 || f.statusCode == 401)) {
+          _tokensStorage.clear();
+        }
+        emit(
+          state.copyWith(
+            status: Statuses.error,
+            details: f is ServerFailure ? f.errorDto?.detail : null,
+            error: f,
+          ),
+        );
+      },
       onSuccess: (s) => emit(
         state.copyWith(
           status: Statuses.success,

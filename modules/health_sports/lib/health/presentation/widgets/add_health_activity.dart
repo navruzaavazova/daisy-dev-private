@@ -3,14 +3,15 @@ import 'package:flutter/material.dart';
 import 'package:health_sports/health_sports.dart';
 
 class AddHealthActivity extends StatelessWidget {
-  const AddHealthActivity({super.key});
+  const AddHealthActivity({super.key, });
+
 
   @override
   Widget build(BuildContext context) {
     final color = context.themes.colors;
     final asset = Assets.icons;
     final textStyle = context.themes.textStyles;
-    final locale = context.appLocale;
+    final locale = context.healthLocale;
     return CommonContainer(
       width: 172.w,
       height: 113.h,

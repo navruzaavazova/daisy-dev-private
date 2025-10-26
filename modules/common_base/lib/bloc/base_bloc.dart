@@ -43,7 +43,9 @@ abstract class BaseBloc<E, S> extends Bloc<E, S> implements Closable {
     super.onError(error, stackTrace);
     debugPrint("bloc onError $error");
 
-    throw ((error is Failure) ? error : UnhandledFailure(error, stackTrace));
+    throw ((error is Failure)
+        ? error
+        : UnhandledFailure(error, stackTrace));
   }
 
   @mustCallSuper

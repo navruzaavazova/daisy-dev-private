@@ -6,6 +6,7 @@ abstract interface class CreateSubscriptionRepository {
 
   Future<UserPaymentSecretsModel> getPaymentSecrets();
 
-  Future<String?> platformPayResult(PlatformPayResultUseCaseParams params);
+  Future<String?> platformPayResult(Map<String, dynamic> params);
+
   Future<String?> cardPayResult();
 }

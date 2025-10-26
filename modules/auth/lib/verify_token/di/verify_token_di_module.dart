@@ -11,7 +11,7 @@ class VerifyTokenDiModule extends BaseDiModule {
         tokensStorage: getIt<TokensStorage>(),
       ),
     );
-     getIt.registerFactory<VerifyTokenRemoteDataSource>(
+    getIt.registerFactory<VerifyTokenRemoteDataSource>(
       () => VerifyTokenRemoteDataSource(
         apiService: getIt<ApiService>(),
       ),
@@ -29,10 +29,10 @@ class VerifyTokenDiModule extends BaseDiModule {
       ),
     );
 
-
     getIt.registerFactory<VerifyTokenBloc>(
       () => VerifyTokenBloc(
         verifyTokenUseCase: getIt<VerifyTokenUseCase>(),
+        tokensStorage: getIt<TokensStorage>(),
       ),
     );
   }

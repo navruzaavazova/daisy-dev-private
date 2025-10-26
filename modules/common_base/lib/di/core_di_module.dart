@@ -74,7 +74,8 @@ class CoreDiModule extends BaseDiModule {
 
     getIt.registerFactory<TokenRemoteDataSource>(
       () => TokenRemoteDataSourceImpl(
-        dio: getIt<Dio>(),
+        dioClient: getIt<Dio>(),
+        tokensStorage: getIt<TokensStorage>(),
       ),
     );
 

@@ -72,8 +72,9 @@ class CustomFailure extends Failure {
   }) : super(message: title);
 }
 
-class InvalidRefreshTokenFailure {
-  const InvalidRefreshTokenFailure();
+class InvalidRefreshTokenFailure extends Failure {
+  const InvalidRefreshTokenFailure()
+      : super(message: 'InvalidRefreshTokenFailure');
 }
 
 class UnhandledFailure {

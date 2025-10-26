@@ -1,6 +1,10 @@
+import 'dart:convert';
+import 'dart:io';
+
 import 'package:common_base/common_base.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_stripe/flutter_stripe.dart';
+import 'package:pay/pay.dart' as pay;
 import 'package:subscription/subscription.dart';
 
 class CreateSubscriptionWidget extends StatefulWidget {
@@ -133,51 +137,51 @@ class _CreateSubscriptionWidgetState extends State<CreateSubscriptionWidget> {
                               ),
                             ),
                           ),
-                          // if (Platform.isAndroid)
-                          //   pay.GooglePayButton(
-                          //     paymentConfiguration:
-                          //         pay.PaymentConfiguration.fromJsonString(
-                          //       jsonEncode(gPayJson),
-                          //     ),
-                          //     paymentItems: [
-                          //       pay.PaymentItem(
-                          //         amount: '5.00',
-                          //         label: "Monthly pay",
-                          //       ),
-                          //     ],
-                          //     onPaymentResult: (paymentResult) async {
-                          //       bloc.add(
-                          //         SetPlatformPmEvent(
-                          //           paymentResult: paymentResult,
-                          //         ),
-                          //       );
-                          //     },
-                          //   ),
-                          // if (Platform.isIOS)
-                          //   pay.ApplePayButton(
-                          //     width: double.infinity,
-                          //     height: 48.h,
-                          //     style: pay.ApplePayButtonStyle.black,
-                          //     type: pay.ApplePayButtonType.subscribe,
-                          //     cornerRadius: 15.r,
-                          //     paymentConfiguration:
-                          //         pay.PaymentConfiguration.fromJsonString(
-                          //       jsonEncode(apple_pay),
-                          //     ),
-                          //     paymentItems: [
-                          //       pay.PaymentItem(
-                          //         amount: '5.00',
-                          //         label: "Monthly pay",
-                          //       ),
-                          //     ],
-                          //     onPaymentResult: (paymentResult) async {
-                          //       bloc.add(
-                          //         SetPlatformPmEvent(
-                          //           paymentResult: paymentResult,
-                          //         ),
-                          //       );
-                          //     },
-                          //   ),
+                          if (Platform.isAndroid)
+                            pay.GooglePayButton(
+                              paymentConfiguration:
+                                  pay.PaymentConfiguration.fromJsonString(
+                                jsonEncode(gPayJson),
+                              ),
+                              paymentItems: [
+                                pay.PaymentItem(
+                                  amount: '5.00',
+                                  label: "Monthly pay",
+                                ),
+                              ],
+                              onPaymentResult: (paymentResult) async {
+                                bloc.add(
+                                  SetPlatformPmEvent(
+                                    paymentResult: paymentResult,
+                                  ),
+                                );
+                              },
+                            ),
+                          if (Platform.isIOS)
+                            pay.ApplePayButton(
+                              width: double.infinity,
+                              height: 48.h,
+                              style: pay.ApplePayButtonStyle.black,
+                              type: pay.ApplePayButtonType.subscribe,
+                              cornerRadius: 15.r,
+                              paymentConfiguration:
+                                  pay.PaymentConfiguration.fromJsonString(
+                                jsonEncode(apple_pay),
+                              ),
+                              paymentItems: [
+                                pay.PaymentItem(
+                                  amount: '5.00',
+                                  label: "Monthly pay",
+                                ),
+                              ],
+                              onPaymentResult: (paymentResult) async {
+                                bloc.add(
+                                  SetPlatformPmEvent(
+                                    paymentResult: paymentResult,
+                                  ),
+                                );
+                              },
+                            ),
                         ],
                       ),
                     ),

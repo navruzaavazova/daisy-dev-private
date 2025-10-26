@@ -3,12 +3,14 @@ import 'package:flutter/material.dart';
 import 'package:health_sports/health_sports.dart';
 
 class ActivityGrid extends StatelessWidget {
-  const ActivityGrid({super.key});
+  const ActivityGrid({super.key, this.back, this.toCreateActivity});
+  final VoidCallback? back;
+  final VoidCallback? toCreateActivity;
 
   @override
   Widget build(BuildContext context) {
     final asset = Assets.icons;
-    final locale = context.appLocale;
+    final locale = context.healthLocale;
 
     return SliverGrid(
       delegate: SliverChildListDelegate.fixed([
@@ -97,7 +99,7 @@ class ActivityGrid extends StatelessWidget {
             firstBig: true,
           ),
         ),
-        const AddHealthActivity(),
+        GestureDetector(onTap: toCreateActivity, child: AddHealthActivity()),
       ]),
       gridDelegate: const SliverGridDelegateWithFixedCrossAxisCount(
         crossAxisCount: 2,

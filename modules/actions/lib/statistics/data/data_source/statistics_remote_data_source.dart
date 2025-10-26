@@ -50,4 +50,14 @@ class StatisticsRemoteDataSource {
       ),
     );
   }
+  Future<List<CategoryStatsResponseDto>> getSubCategoryStats(
+      StatsQueryDto query) async {
+    return _apiService.get(
+      Endpoints.categoryStats,
+      params: query.toJson(),
+      parser: ListParser(
+        CategoryStatsResponseDto.fromJson,
+      ),
+    );
+  }
 }

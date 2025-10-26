@@ -10,13 +10,13 @@ part 'balance_stats_bloc.freezed.dart';
 class BalanceStatsBloc extends BaseBloc<BalanceStatsEvent, BalanceStatsState> {
   BalanceStatsBloc({
     required BalanceStatsUseCase balanceStatsUseCase,
-  }) : _balanceStatsUseCase = balanceStatsUseCase,
-  super(BalanceStatsState()) {
+  })  : _balanceStatsUseCase = balanceStatsUseCase,
+        super(BalanceStatsState()) {
     on<SetBalanceStatsEvent>(_getBalanceStats);
   }
   final BalanceStatsUseCase _balanceStatsUseCase;
 
-    Future<void> _getBalanceStats(
+  Future<void> _getBalanceStats(
       SetBalanceStatsEvent event, Emitter<BalanceStatsState> emit) async {
     emit(
       state.copyWith(

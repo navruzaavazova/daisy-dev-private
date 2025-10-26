@@ -33,7 +33,7 @@ class RestTimeWidget extends StatelessWidget {
     final color = context.themes.colors;
     final asset = Assets.icons;
     final textStyle = context.themes.textStyles;
-    final locale = context.appLocale;
+    final locale = context.healthLocale;
     return Padding(
       padding: EdgeInsets.only(
         left: 12.w,

@@ -22,6 +22,8 @@ dependencies:
     path: ../common_base/
   navigation:
     path: ../common_base/modules/navigation/
+  network:
+    path: ../common_base/modules/network/
   ai_assistant:
     path: ../ai_assistant/
   calendars:
