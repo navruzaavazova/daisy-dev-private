@@ -31,9 +31,7 @@ class LeisureDashboard extends StatelessWidget {
                     style: textStyle.body.sbBody14,
                   ),
                   ClockFace(
-                    hour: '24',
-                    minute: '12',
-                    seconds: '39',
+                    duration: '14:12:15',
                     textStyle: textStyle.body.sbBody32.copyWith(
                       color: color.textColors.textDarkPastelGreen,
                     ),
@@ -78,27 +76,19 @@ class LeisureDashboard extends StatelessWidget {
               ),
               LeisureDashActivity(
                 title: '${locale.passive} ${locale.rest}',
-                hour: '14',
-                minute: '12',
-                seconds: '15',
+                duration: '14:12:15',
               ),
               LeisureDashActivity(
                 title: '${locale.active} ${locale.rest}',
-                hour: '14',
-                minute: '12',
-                seconds: '15',
+                duration: '14:12:15',
               ),
               LeisureDashActivity(
                 title: locale.hobbies,
-                hour: '14',
-                minute: '12',
-                seconds: '15',
+                duration: '14:12:15',
               ),
               LeisureDashActivity(
                 title: locale.dailyTasks,
-                hour: '14',
-                minute: '12',
-                seconds: '15',
+                duration: '14:12:15',
               ),
             ],
           ),

@@ -8,18 +8,14 @@ class LeisureActivity extends StatelessWidget {
     required this.category,
     required this.days,
     required this.title,
-    required this.hour,
-    required this.minute,
-    required this.seconds,
+    required this.duration,
     required this.onTap,
     required this.description,
   });
   final String category;
   final String days;
   final String title;
-  final String hour;
-  final String minute;
-  final String seconds;
+  final String duration;
   final VoidCallback onTap;
   final String description;
 
@@ -77,9 +73,7 @@ class LeisureActivity extends StatelessWidget {
                   ],
                 ),
                 ClockFace(
-                  hour: hour,
-                  minute: minute,
-                  seconds: seconds,
+                  duration: duration,
                   textStyle: textStyle.body.sbBody32.copyWith(
                     color: color.textColors.textDarkPastelGreen,
                   ),

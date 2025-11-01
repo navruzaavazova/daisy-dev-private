@@ -502,12 +502,17 @@ class ForgotPasswordScreenRouteArgs {
 class HealthRecordsScreenRoute
     extends _i35.PageRouteInfo<HealthRecordsScreenRouteArgs> {
   HealthRecordsScreenRoute({
+    required int activityId,
     _i36.Key? key,
     _i8.HealthRecordDiModule module = const _i8.HealthRecordDiModule(),
     List<_i35.PageRouteInfo>? children,
   }) : super(
           HealthRecordsScreenRoute.name,
-          args: HealthRecordsScreenRouteArgs(key: key, module: module),
+          args: HealthRecordsScreenRouteArgs(
+            activityId: activityId,
+            key: key,
+            module: module,
+          ),
           initialChildren: children,
         );
 
@@ -516,10 +521,9 @@ class HealthRecordsScreenRoute
   static _i35.PageInfo page = _i35.PageInfo(
     name,
     builder: (data) {
-      final args = data.argsAs<HealthRecordsScreenRouteArgs>(
-        orElse: () => const HealthRecordsScreenRouteArgs(),
-      );
+      final args = data.argsAs<HealthRecordsScreenRouteArgs>();
       return _i14.HealthRecordsScreenWrapper(
+        activityId: args.activityId,
         key: args.key,
         module: args.module,
       );
@@ -529,9 +533,12 @@ class HealthRecordsScreenRoute
 
 class HealthRecordsScreenRouteArgs {
   const HealthRecordsScreenRouteArgs({
+    required this.activityId,
     this.key,
     this.module = const _i8.HealthRecordDiModule(),
   });
+
+  final int activityId;
 
   final _i36.Key? key;
 
@@ -539,18 +546,20 @@ class HealthRecordsScreenRouteArgs {
 
   @override
   String toString() {
-    return 'HealthRecordsScreenRouteArgs{key: $key, module: $module}';
+    return 'HealthRecordsScreenRouteArgs{activityId: $activityId, key: $key, module: $module}';
   }
 
   @override
   bool operator ==(Object other) {
     if (identical(this, other)) return true;
     if (other is! HealthRecordsScreenRouteArgs) return false;
-    return key == other.key && module == other.module;
+    return activityId == other.activityId &&
+        key == other.key &&
+        module == other.module;
   }
 
   @override
-  int get hashCode => key.hashCode ^ module.hashCode;
+  int get hashCode => activityId.hashCode ^ key.hashCode ^ module.hashCode;
 }
 
 /// generated route for

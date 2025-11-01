@@ -16,9 +16,9 @@ dependencies:
   auto_route: 10.1.0+1
   flutter_svg: 2.1.0
   flutter_screenutil: 5.9.3
-  firebase_core: 4.0.0
-  firebase_crashlytics: 5.0.0
-  firebase_analytics: 12.0.0
+  firebase_core: 4.2.0
+  firebase_crashlytics: 5.0.3
+  firebase_analytics: 12.0.3
   common_base:
     path: modules/common_base
   navigation:

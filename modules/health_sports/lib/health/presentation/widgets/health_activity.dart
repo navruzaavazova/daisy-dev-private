@@ -7,19 +7,15 @@ class HealthActivity extends StatelessWidget {
     required this.title,
     required this.icon,
     required this.detail1,
-    required this.detail2,
+    this.detail2,
     this.detail3,
-    required this.hour,
-    required this.minute,
-    required this.seconds,
+    required this.duration,
   });
   final String title;
-  final String hour;
-  final String minute;
-  final String seconds;
+  final String duration;
   final Widget icon;
   final Widget detail1;
-  final Widget detail2;
+  final Widget? detail2;
   final Widget? detail3;
 
   @override
@@ -30,7 +26,7 @@ class HealthActivity extends StatelessWidget {
       width: 172.w,
       height: 113.h,
       borderRadius: 15.r,
-      borderColor:color.containerColors.greenBorderColor.withValues(
+      borderColor: color.containerColors.greenBorderColor.withValues(
         alpha: 0.7,
       ),
       bgColor: color.containerColors.bgColor,
@@ -68,23 +64,25 @@ class HealthActivity extends StatelessWidget {
               ],
             ),
             ClockFace(
-              hour: hour,
-              minute: minute,
-              seconds: seconds,
+              duration: duration,
               textStyle: textStyle.body.sbBody25.copyWith(
                 color: color.textColors.textDarkPastelGreen,
               ),
             ),
             Row(
-              mainAxisAlignment: detail3 != null ? MainAxisAlignment.spaceBetween: MainAxisAlignment.spaceAround,
+              mainAxisAlignment: detail3 != null
+                  ? MainAxisAlignment.spaceBetween
+                  : MainAxisAlignment.spaceAround,
               children: [
                 detail1,
-                SingleLine(
-                  width: 1.w,
-                  height: 20.h,
-                  color: color.containerColors.pantoneBgColor,
-                ),
-                detail2,
+                if (detail2 != null) ...[
+                  SingleLine(
+                    width: 1.w,
+                    height: 20.h,
+                    color: color.containerColors.pantoneBgColor,
+                  ),
+                  detail2!,
+                ],
                 if (detail3 != null) ...[
                   SingleLine(
                     width: 1.w,

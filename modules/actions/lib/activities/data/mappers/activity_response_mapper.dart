@@ -8,6 +8,8 @@ extension ActivityResponseMapper on ActivityResponseDto {
       user: user,
       event: event,
       title: title,
+      source: source,
+      sourceDisplay: sourceDisplay,
       startTime: startTime,
       endTime: endTime,
       duration: duration,
@@ -23,6 +25,7 @@ extension ActivityResponseMapper on ActivityResponseDto {
       isVoiceAdded: isVoiceAdded,
       createdAt: createdAt,
       updatedAt: updatedAt,
+      healthRecords: healthRecords?.map((dto) => dto.toEntity()).toList()
     );
   }
 }

@@ -7,5 +7,8 @@ abstract class HealthRouter {
     required BuildContext context,
     required int activityId,
   });
-  void navigateToHealthRecords(BuildContext context);
+  void navigateToHealthRecords({
+    required BuildContext context,
+    required int activityId,
+  });
 }

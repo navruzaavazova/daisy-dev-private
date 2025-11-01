@@ -6,6 +6,8 @@ import 'package:common_base/common_base.dart';
 import 'package:flutter/material.dart';
 import 'package:main/main.dart';
 import 'package:network/network.dart';
+import 'package:notification/notification.dart';
+import 'package:get_it/get_it.dart';
 
 class HomeScreen extends StatefulWidget {
   const HomeScreen({super.key, required this.router});
@@ -37,6 +39,8 @@ class _HomeScreenState extends State<HomeScreen> {
           });
         }
         if (state.status.isSuccess) {
+          final pushService = GetIt.instance<PushNotificationService>();
+          pushService.requestNotificationPermission();
           final syncService = AppleSyncService(
             eventsBloc: context.read<GetEventsListBloc>(),
             appleBloc: context.read<GetAppleEventsBloc>(),

@@ -57,9 +57,7 @@ class RestTimeWidget extends StatelessWidget {
                     style: textStyle.body.sbBody14,
                   ),
                   ClockFace(
-                    hour: '01',
-                    minute: '31',
-                    seconds: '25',
+                    duration: '01:25:32',
                     textStyle: textStyle.body.sbBody32.copyWith(
                       color: color.textColors.textDarkPastelGreen,
                     ),

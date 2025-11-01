@@ -108,4 +108,7 @@ class Endpoints {
 
   //Health Records
   static const healthRecords = '/api/v1/health/records/';
+
+  //Push Notifications
+  static const pushNotification = '/api/v1/push-notifications/devices/';
 }

@@ -72,22 +72,19 @@ class BlocScope extends StatelessWidget {
               ),
         ),
         BlocProvider(
-          create: (context) => CreateEventBloc(
-            createEventUseCase: diModule.get<CreateEventUseCase>(),
-          ),
+          create: (context) => diModule.get<CreateEventBloc>(),
         ),
         BlocProvider(
-          create: (context) => GetEventsListBloc(
-            getEventsListUseCase: diModule.get<GetEventsListUseCase>(),
-          ),
+          create: (context) => diModule.get<GetEventsListBloc>(),
         ),
         BlocProvider(
           create: (context) => diModule.get<VerifyTokenBloc>(),
         ),
         BlocProvider(
-          create: (context) => AiInsightsBloc(
-            fetchAiInsightsUseCase: diModule.get<FetchAiInsightsUseCase>(),
-          ),
+          create: (context) => diModule.get<AiInsightsBloc>(),
+        ),
+        BlocProvider(
+          create: (context) => diModule.get<GetActivitiesBloc>(),
         ),
       ],
       child: child,

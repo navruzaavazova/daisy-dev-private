@@ -5,14 +5,10 @@ class LeisureDashActivity extends StatelessWidget {
   const LeisureDashActivity({
     super.key,
     required this.title,
-    required this.hour,
-    required this.minute,
-    required this.seconds,
+    required this.duration,
   });
   final String title;
-  final String hour;
-  final String minute;
-  final String seconds;
+  final String duration;
 
   @override
   Widget build(BuildContext context) {
@@ -51,9 +47,7 @@ class LeisureDashActivity extends StatelessWidget {
               ),
             ),
             ClockFace(
-              hour: hour,
-              minute: minute,
-              seconds: seconds,
+              duration: duration,
               textStyle: textStyle.body.sbBody14,
             ),
           ],

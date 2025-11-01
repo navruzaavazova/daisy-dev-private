@@ -1,11 +1,11 @@
 class CreateSubscriptionModel {
   const CreateSubscriptionModel({
-    required this.stripeCustomerId,
+    required this.stripeSubscriptionId,
     required this.status,
     required this.currentPeriodEnd,
   });
 
-  final String stripeCustomerId;
+  final String stripeSubscriptionId;
   final String status;
   final String currentPeriodEnd;
 }

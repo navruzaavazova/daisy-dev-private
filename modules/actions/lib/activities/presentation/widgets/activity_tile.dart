@@ -59,7 +59,7 @@ class ActivityTile extends StatelessWidget {
                   bottom: 5.h,
                 ),
                 child: SizedBox(
-                  width: 160.w,
+                  width: 120.w,
                   height: 20.h,
                   child: Marquee(
                     text: title,

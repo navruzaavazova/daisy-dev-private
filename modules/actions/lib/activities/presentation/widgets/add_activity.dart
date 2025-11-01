@@ -66,6 +66,19 @@ class _AddActivityState extends State<AddActivity> {
                         widget.toHealthRecords!();
                       } else {
                         widget.back();
+                        ScaffoldMessenger.of(context).showSnackBar(
+                          SnackBar(
+                            content: Text(
+                              locale.activtiyAdded,
+                              style: textStyle.body.mBody14,
+                            ),
+                            behavior: SnackBarBehavior.fixed,
+                            backgroundColor: color.button.bgPrimary,
+                            duration: Duration(
+                              seconds: 3,
+                            ),
+                          ),
+                        );
                       }
                     }
                   },
@@ -89,7 +102,9 @@ class _AddActivityState extends State<AddActivity> {
                           maxLength: 30,
                           maxLengthEnforcement: MaxLengthEnforcement.enforced,
                         ),
-                        const SizedBox(height: 12),
+                        SizedBox(
+                          height: 12.h,
+                        ),
                         TextInputField(
                           controller: TextEditingController(text: _startTime),
                           label: locale.startDate,
@@ -126,7 +141,9 @@ class _AddActivityState extends State<AddActivity> {
                                 fullDate.toIso8601String();
                           },
                         ),
-                        const SizedBox(height: 12),
+                        SizedBox(
+                          height: 12.h,
+                        ),
                         Row(
                           spacing: 20.w,
                           children: [

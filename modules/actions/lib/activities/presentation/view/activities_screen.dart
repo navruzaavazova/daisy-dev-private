@@ -3,11 +3,12 @@ import 'package:common_base/common_base.dart';
 import 'package:flutter/material.dart';
 
 class ActivitiesScreen extends StatefulWidget {
-  const ActivitiesScreen(
-      {super.key,
-      required this.router,
-      required this.categoryId,
-      required this.categoryName});
+  const ActivitiesScreen({
+    super.key,
+    required this.router,
+    required this.categoryId,
+    required this.categoryName,
+  });
 
   final ActivitiesRouter router;
   final int categoryId;

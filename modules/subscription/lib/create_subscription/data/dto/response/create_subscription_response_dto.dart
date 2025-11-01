@@ -7,18 +7,16 @@ part 'create_subscription_response_dto.g.dart';
 )
 class CreateSubscriptionResponseDto {
   const CreateSubscriptionResponseDto({
-    required this.stripeCustomerId,
+    required this.stripeSubscriptionId,
     required this.status,
     required this.currentPeriodEnd,
-    required this.clientSecret,
-    required this.message,
+
   });
   factory CreateSubscriptionResponseDto.fromJson(Map<String, dynamic> json) =>
       _$CreateSubscriptionResponseDtoFromJson(json);
 
-  final String stripeCustomerId;
+  final String stripeSubscriptionId;
   final String status;
   final String currentPeriodEnd;
-  final String clientSecret;
-  final String message;
+
 }

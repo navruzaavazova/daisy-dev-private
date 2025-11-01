@@ -53,16 +53,21 @@ class HealthScreen extends StatelessWidget {
             ),
           ),
           SliverPadding(
-            padding: EdgeInsets.symmetric(horizontal: 10.w),
-            sliver: ActivityGrid(
+            padding: EdgeInsets.symmetric(
+              horizontal: 10.w,
+            ),
+            sliver: HealthActivityWrapper(
               toCreateActivity: () => showDialog(
-                    context: context,
-                    builder: (_) => AddActivity(
-                      toHealthRecords: () {},
-                      categoryId: 2,
-                      back: () => router.navigateToBack(context),
-                    ),
+                context: context,
+
+                builder: (_) => AddActivity(
+                  toHealthRecords: () {},
+                  categoryId: 2,
+                  back: () => router.navigateToBack(
+                    context,
                   ),
+                ),
+              ),
             ),
           ),
         ],

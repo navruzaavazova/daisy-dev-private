@@ -45,6 +45,8 @@ dependencies:
     path: ../calendars/
   auth:
     path: ../auth/
+  notification:
+    path: ../notification/
 
 
 

@@ -10,9 +10,11 @@ ActivityResponseDto _$ActivityResponseDtoFromJson(Map<String, dynamic> json) =>
     ActivityResponseDto(
       id: (json['id'] as num).toInt(),
       user: (json['user'] as num).toInt(),
+      source: json['source'] as String?,
+      sourceDisplay: json['source_display'] as String?,
       durationSeconds: (json['duration_seconds'] as num).toInt(),
-      durationMinutes: (json['duration_minutes'] as num).toInt(),
-      durationHours: (json['duration_hours'] as num).toInt(),
+      durationMinutes: (json['duration_minutes'] as num).toDouble(),
+      durationHours: (json['duration_hours'] as num).toDouble(),
       category: (json['category'] as num).toInt(),
       categoryDisplay: json['category_display'] as String,
       subCategory: (json['sub_category'] as num).toInt(),
@@ -32,6 +34,10 @@ ActivityResponseDto _$ActivityResponseDtoFromJson(Map<String, dynamic> json) =>
           ? null
           : DateTime.parse(json['end_time'] as String),
       duration: json['duration'] as String?,
+      healthRecords: (json['health_records'] as List<dynamic>?)
+          ?.map((e) => ActivityHealthRecordResponseDto.fromJson(
+              e as Map<String, dynamic>))
+          .toList(),
     );
 
 Map<String, dynamic> _$ActivityResponseDtoToJson(
@@ -41,6 +47,8 @@ Map<String, dynamic> _$ActivityResponseDtoToJson(
       'custom_activity_id': instance.customActivityId,
       'user': instance.user,
       'event': instance.event,
+      'source': instance.source,
+      'source_display': instance.sourceDisplay,
       'title': instance.title,
       'start_time': instance.startTime?.toIso8601String(),
       'end_time': instance.endTime?.toIso8601String(),
@@ -57,4 +65,5 @@ Map<String, dynamic> _$ActivityResponseDtoToJson(
       'is_voice_added': instance.isVoiceAdded,
       'created_at': instance.createdAt.toIso8601String(),
       'updated_at': instance.updatedAt.toIso8601String(),
+      'health_records': instance.healthRecords,
     };

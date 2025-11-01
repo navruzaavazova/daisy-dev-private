@@ -7,14 +7,13 @@ class LeisureLastActivity extends StatelessWidget {
     super.key,
     required this.category,
     required this.days,
-    required this.title, required this.hour, required this.minute, required this.seconds,
+    required this.title,
+    required this.duration,
   });
   final String category;
   final String days;
   final String title;
-  final String hour;
-  final String minute;
-  final String seconds;
+  final String duration;
 
   @override
   Widget build(BuildContext context) {
@@ -59,11 +58,14 @@ class LeisureLastActivity extends StatelessWidget {
                     color: color.textColors.textDarkPastelGreen,
                   ),
                 ),
-
               ],
-
             ),
-            ClockFace(hour: hour, minute: minute, seconds: seconds, textStyle: textStyle.body.sbBody32.copyWith(color: color.textColors.textDarkPastelGreen,),),
+            ClockFace(
+              duration: duration,
+              textStyle: textStyle.body.sbBody32.copyWith(
+                color: color.textColors.textDarkPastelGreen,
+              ),
+            ),
           ],
         ),
       ),

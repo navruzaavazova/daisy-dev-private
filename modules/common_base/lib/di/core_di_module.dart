@@ -7,6 +7,7 @@ import 'package:common_base/common_base.dart';
 import 'package:flutter/foundation.dart';
 import 'package:navigation/navigation.dart';
 import 'package:network/network.dart';
+import 'package:notification/notification.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 import 'package:talker/talker.dart';
 import 'package:talker_dio_logger/talker_dio_logger.dart';
@@ -138,5 +139,7 @@ class CoreDiModule extends BaseDiModule {
     const EventsDiModule().initModule(getIt);
     const VerifyTokenDiModule().initModule(getIt);
     const AiInsightsDiModule().initModule(getIt);
+    const ActivitiesDiModule().initModule(getIt);
+    const PushNotificationDiModule().initModule(getIt);
   }
 }

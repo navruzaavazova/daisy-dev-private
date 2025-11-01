@@ -7,6 +7,7 @@ extension ActivitiesListMapper on ActivitiesListResponseDto {
       next: next,
       previous: previous,
       results: results.map((dto) => dto.toEntity()).toList(),
+  
     );
   }
 }

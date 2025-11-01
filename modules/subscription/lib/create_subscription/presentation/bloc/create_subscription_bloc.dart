@@ -51,7 +51,7 @@ class CreateSubscriptionBloc
       onSuccess: (s) => emit(
         state.copyWith(
           createSubscriptionModel: CreateSubscriptionModel(
-            stripeCustomerId: s.stripeCustomerId,
+            stripeSubscriptionId: s.stripeSubscriptionId,
             status: s.status,
             currentPeriodEnd: s.currentPeriodEnd,
           ),

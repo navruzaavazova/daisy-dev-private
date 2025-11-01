@@ -1,3 +1,4 @@
+import 'package:actions/actions.dart';
 import 'package:freezed_annotation/freezed_annotation.dart';
 
 part 'activity_response_dto.g.dart';
@@ -9,6 +10,8 @@ class ActivityResponseDto {
   const ActivityResponseDto({
     required this.id,
     required this.user,
+    required this.source,
+    required this.sourceDisplay,
     required this.durationSeconds,
     required this.durationMinutes,
     required this.durationHours,
@@ -27,6 +30,7 @@ class ActivityResponseDto {
     this.startTime,
     this.endTime,
     this.duration,
+    this.healthRecords,
   });
   factory ActivityResponseDto.fromJson(Map<String, dynamic> json) =>
       _$ActivityResponseDtoFromJson(json);
@@ -35,13 +39,15 @@ class ActivityResponseDto {
   final String? customActivityId;
   final int user;
   final int? event;
+  final String? source;
+  final String? sourceDisplay;
   final String? title;
   final DateTime? startTime;
   final DateTime? endTime;
   final String? duration;
   final int durationSeconds;
-  final int durationMinutes;
-  final int durationHours;
+  final double durationMinutes;
+  final double durationHours;
   final int category;
   final String categoryDisplay;
   final int subCategory;
@@ -51,6 +57,7 @@ class ActivityResponseDto {
   final bool isVoiceAdded;
   final DateTime createdAt;
   final DateTime updatedAt;
+  final List<ActivityHealthRecordResponseDto>? healthRecords;
 }
 
 
