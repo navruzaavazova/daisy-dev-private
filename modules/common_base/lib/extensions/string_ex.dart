@@ -1,3 +1,5 @@
+import 'package:common_base/common_base.dart';
+
 extension StringEx on String {
   String get clearPhone {
     String phone = replaceAll(RegExp(r'\D'), '');
@@ -33,6 +35,14 @@ extension StringEx on String {
   String reverse() {
     return split('').reversed.join();
   }
+
+  PeriodEnum get toConvertPeriod => switch (toLowerCase()) {
+        'day' => PeriodEnum.day,
+        'week' => PeriodEnum.week,
+        'month' => PeriodEnum.month,
+        'year' => PeriodEnum.year,
+        _ => PeriodEnum.unknown,
+      };
 }
 
 extension StringOptionalEx on String? {

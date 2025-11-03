@@ -112,6 +112,8 @@ class Endpoints {
   //Push Notifications
   static const pushNotification = '/api/v1/push-notifications/devices/';
 
+  static const createReports = '/api/v1/reports/';
+
   static const healthStats = '/api/v1/stats/health-records/';
 
   static const subCategoryStats = '/api/v1/stats/sub-category/';

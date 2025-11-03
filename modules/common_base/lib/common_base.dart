@@ -2,6 +2,7 @@ library common_base;
 
 export 'design_system/design_system.dart';
 export 'extensions/extensions.dart';
+export 'enums/enums.dart';
 export 'services/services.dart';
 export 'usecases/usecases.dart';
 export 'di/di.dart';

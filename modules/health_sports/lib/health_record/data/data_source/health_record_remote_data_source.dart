@@ -1,4 +1,4 @@
-import 'package:common_base/endpoints.dart';
+import 'package:common_base/common_base.dart';
 import 'package:health_sports/health_sports.dart';
 import 'package:network/network.dart';
 
