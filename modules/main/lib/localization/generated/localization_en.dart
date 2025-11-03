@@ -57,4 +57,28 @@ class L10nEn extends L10n {
 
   @override
   String get hello => 'Hello';
+
+  @override
+  String get historyAndReports => 'History and reports';
+
+  @override
+  String get operatingPrinciples => 'Operating principles';
+
+  @override
+  String get settings => 'Settings';
+
+  @override
+  String get review => 'Review';
+
+  @override
+  String get language => 'Language';
+
+  @override
+  String get subscription => 'Subscription';
+
+  @override
+  String get exports => 'Exports';
+
+  @override
+  String get logout => 'Logout';
 }

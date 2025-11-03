@@ -100,6 +100,25 @@ class $AssetsIconsGen {
   /// File path: assets/icons/icon_done.svg
   SvgGenImage get iconDone => const SvgGenImage('assets/icons/icon_done.svg');
 
+  /// File path: assets/icons/icon_history.svg
+  SvgGenImage get iconHistory =>
+      const SvgGenImage('assets/icons/icon_history.svg');
+
+  /// File path: assets/icons/icon_lock.svg
+  SvgGenImage get iconLock => const SvgGenImage('assets/icons/icon_lock.svg');
+
+  /// File path: assets/icons/icon_operating.svg
+  SvgGenImage get iconOperating =>
+      const SvgGenImage('assets/icons/icon_operating.svg');
+
+  /// File path: assets/icons/icon_review.svg
+  SvgGenImage get iconReview =>
+      const SvgGenImage('assets/icons/icon_review.svg');
+
+  /// File path: assets/icons/icon_settings.svg
+  SvgGenImage get iconSettings =>
+      const SvgGenImage('assets/icons/icon_settings.svg');
+
   /// File path: assets/icons/kcal_icon.svg
   SvgGenImage get kcalIcon => const SvgGenImage('assets/icons/kcal_icon.svg');
 
@@ -202,6 +221,11 @@ class $AssetsIconsGen {
     homeIcon,
     iconDelete,
     iconDone,
+    iconHistory,
+    iconLock,
+    iconOperating,
+    iconReview,
+    iconSettings,
     kcalIcon,
     leftIcon,
     likeIcon,

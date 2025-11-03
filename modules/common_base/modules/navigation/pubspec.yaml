@@ -35,6 +35,8 @@ dependencies:
     path: ../../../actions/
   calendars:
     path: ../../../calendars/
+  reports:
+    path: ../../../reports/
 
 dev_dependencies:
   flutter_test:

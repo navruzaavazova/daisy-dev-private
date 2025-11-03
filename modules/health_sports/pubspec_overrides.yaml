@@ -1,4 +1,4 @@
-# melos_managed_dependency_overrides: account,auth,common_base,family_relationships,finance,leisure_relaxation,main,navigation,network,tokens,work_study,subscription,actions,calendars,ai_assistant,notification
+# melos_managed_dependency_overrides: account,auth,common_base,family_relationships,finance,leisure_relaxation,main,navigation,network,tokens,work_study,subscription,actions,calendars,ai_assistant,notification,reports
 dependency_overrides:
   account:
     path: ../account
@@ -26,6 +26,8 @@ dependency_overrides:
     path: ../common_base/modules/network
   notification:
     path: ../notification
+  reports:
+    path: ../reports
   subscription:
     path: ../subscription
   tokens:

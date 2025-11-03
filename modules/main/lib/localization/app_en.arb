@@ -15,6 +15,14 @@
   "t": "T",
   "w": "W",
   "f": "F",
-  "hello": "Hello"
+  "hello": "Hello",
+  "historyAndReports": "History and reports",
+  "operatingPrinciples": "Operating principles",
+  "settings": "Settings",
+  "review": "Review",
+  "language": "Language",
+  "subscription": "Subscription",
+  "exports": "Exports",
+  "logout": "Logout"
 
 }

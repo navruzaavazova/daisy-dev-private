@@ -21,6 +21,7 @@ class CustomAppBar extends StatelessWidget implements PreferredSizeWidget {
   final TextStyle textStyle;
   final Color appBarBg;
 
+
   @override
   Size get preferredSize => const Size.fromHeight(kToolbarHeight);
 
@@ -30,6 +31,7 @@ class CustomAppBar extends StatelessWidget implements PreferredSizeWidget {
       backgroundColor: appBarBg,
       elevation: 0,
       automaticallyImplyLeading: false,
+      
       title: Row(
         mainAxisAlignment: MainAxisAlignment.spaceBetween,
         children: [

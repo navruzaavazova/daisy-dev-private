@@ -20,7 +20,7 @@ class ProgressWidget extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final locale = context.appLocale;
+    final locale = context.mainLocale;
     final textStyle = context.themes.textStyles;
     final color = context.themes.colors;
     return Padding(

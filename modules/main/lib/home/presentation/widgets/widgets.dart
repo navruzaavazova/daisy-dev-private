@@ -3,5 +3,7 @@ export 'daisy_flower.dart';
 export 'daisy_petal.dart';
 export 'dynamics_widget.dart';
 export 'efficiency_level_widget.dart';
+export 'menu_panel.dart';
+export 'menu_tile.dart';
 export 'progress_text_slider.dart';
 export 'progress_widget.dart';

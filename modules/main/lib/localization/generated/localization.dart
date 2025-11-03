@@ -189,6 +189,54 @@ abstract class L10n {
   /// In en, this message translates to:
   /// **'Hello'**
   String get hello;
+
+  /// No description provided for @historyAndReports.
+  ///
+  /// In en, this message translates to:
+  /// **'History and reports'**
+  String get historyAndReports;
+
+  /// No description provided for @operatingPrinciples.
+  ///
+  /// In en, this message translates to:
+  /// **'Operating principles'**
+  String get operatingPrinciples;
+
+  /// No description provided for @settings.
+  ///
+  /// In en, this message translates to:
+  /// **'Settings'**
+  String get settings;
+
+  /// No description provided for @review.
+  ///
+  /// In en, this message translates to:
+  /// **'Review'**
+  String get review;
+
+  /// No description provided for @language.
+  ///
+  /// In en, this message translates to:
+  /// **'Language'**
+  String get language;
+
+  /// No description provided for @subscription.
+  ///
+  /// In en, this message translates to:
+  /// **'Subscription'**
+  String get subscription;
+
+  /// No description provided for @exports.
+  ///
+  /// In en, this message translates to:
+  /// **'Exports'**
+  String get exports;
+
+  /// No description provided for @logout.
+  ///
+  /// In en, this message translates to:
+  /// **'Logout'**
+  String get logout;
 }
 
 class _L10nDelegate extends LocalizationsDelegate<L10n> {

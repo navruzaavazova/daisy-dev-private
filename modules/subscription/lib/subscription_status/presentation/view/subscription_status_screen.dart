@@ -4,9 +4,8 @@ import 'package:subscription/subscription.dart';
 
 class SubscriptionStatusScreen extends StatefulWidget {
   const SubscriptionStatusScreen(
-      {super.key, required this.router, required this.isPro});
+      {super.key, required this.router, });
   final SubscriptionStatusRouter router;
-  final bool isPro;
 
   @override
   State<SubscriptionStatusScreen> createState() =>

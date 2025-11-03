@@ -1,57 +1,56 @@
 import 'package:health/health.dart';
+import 'package:health_sports/health_sports.dart';
 
-class HealthServer {
+class AppleHealthService {
   final Health _health = Health();
 
-  Future<bool> checkAndRequestPermissions() async {
+  /// Проверка разрешений
+  Future<bool> requestPermissions() async {
     final types = _commonTypes;
     final permissions = types.map((e) => HealthDataAccess.READ_WRITE).toList();
-
-    bool granted =
-        await _health.requestAuthorization(types, permissions: permissions);
-    return granted;
+    return _health.requestAuthorization(types, permissions: permissions);
   }
 
-  Future<List<HealthDataPoint>> fetchData() async {
+  /// Получение health-данных (за последние 30 дней)
+  Future<List<ActivityHealthRecord>> fetchHealthData() async {
     final now = DateTime.now();
     final start = now.subtract(
       const Duration(
         days: 30,
       ),
     );
-    final types = _commonTypes;
-
     final data = await _health.getHealthDataFromTypes(
       startTime: start,
       endTime: now,
-      types: types,
+      types: _commonTypes,
     );
-    return _health.removeDuplicates(data);
+    return data
+        .map(
+          (e) => ActivityHealthRecord(
+            id: e.uuid,
+            type: e.typeString,
+            value: e.value,
+            unit: e.unitString,
+            startTime: e.dateFrom,
+            endTime: e.dateTo,
+          ),
+        )
+        .toList();
   }
 
-  Future<void> createSampleData() async {
+  /// Запись тестовых данных
+  Future<void> writeSampleData() async {
     final now = DateTime.now();
     final earlier = now.subtract(const Duration(hours: 1));
 
-    // Example steps data
     await _health.writeHealthData(
       value: 1200,
       type: HealthDataType.STEPS,
       startTime: earlier,
       endTime: now,
     );
-
-    // Example workout data
-    //  Example sleep data (Sleep)
-    // await _health.writeHealthData(
-    //   1, // 1 — сон (Apple Health хранит как состояние)
-    //   HealthDataType.SLEEP_ASLEEP,
-    //   earlier,
-    //   now,
-    // );
   }
 
-  /// Часто используемые типы данных
   List<HealthDataType> get _commonTypes => [
         HealthDataType.STEPS,
         HealthDataType.HEART_RATE,

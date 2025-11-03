@@ -8,10 +8,8 @@ import 'package:subscription/subscription.dart';
 class SubscriptionStatusScreenWrapper extends StatelessWidget {
   const SubscriptionStatusScreenWrapper({
     super.key,
-    required this.isPro,
     this.module = const SubscriptionStatusDiModule(),
   });
-  final bool isPro;
 
   final SubscriptionStatusDiModule module;
   @override
@@ -24,7 +22,6 @@ class SubscriptionStatusScreenWrapper extends StatelessWidget {
           return BlocProvider<SubscriptionStatusBloc>(
             create: (_) => bloc,
             child: SubscriptionStatusScreen(
-              isPro: isPro,
               router: SubscriptionStatusRouterImpl(),
             ),
           );

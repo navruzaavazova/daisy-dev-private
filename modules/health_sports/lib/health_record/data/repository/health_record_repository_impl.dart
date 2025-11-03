@@ -1,3 +1,4 @@
+import 'package:actions/activities/domain/models/activity_use_case_params.dart';
 import 'package:health_sports/health_sports.dart';
 
 class HealthRecordRepositoryImpl implements HealthRecordsRepository {
@@ -57,5 +58,11 @@ class HealthRecordRepositoryImpl implements HealthRecordsRepository {
       )
     );
     return result.map((e) => e.toEntity()).toList();
+  }
+
+  @override
+  Future<void> createActivity(ActivityUseCaseParams params) {
+    // TODO: implement createActivity
+    throw UnimplementedError();
   }
 }

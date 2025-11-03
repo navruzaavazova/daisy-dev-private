@@ -1,1 +1,1 @@
-export 'apple_health.dart';
+export 'apple_health_service.dart';

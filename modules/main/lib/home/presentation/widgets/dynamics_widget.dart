@@ -7,7 +7,7 @@ class DynamicsWidget extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final locale = context.appLocale;
+    final locale = context.mainLocale;
     final textStyle = context.themes.textStyles;
     final asset = Assets.icons;
     return Padding(

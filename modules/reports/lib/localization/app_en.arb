@@ -1,0 +1,17 @@
+{
+  "@@locale": "en",
+  "historyReports": "History & Reports",
+  "week": "Week",
+  "month": "Month",
+  "effiencyLevel": "Efficiency Level",
+  "statistics": "Statistics",
+  "noDataAvailable": "No data available",
+  "loading": "Loading...",
+  "errorOccurred": "An error occurred",
+  "refresh": "Refresh",
+  "timeInCategory": "Time in Category",
+  "analysis": "Analysis",
+  "planned": "Planned",
+  "completed": "Completed",
+  "history": "History"
+}

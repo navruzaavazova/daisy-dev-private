@@ -16,7 +16,7 @@ class AccountOptionsRouterImpl implements AccountOptionsRouter {
   void navigateToSubscriptionStatus(
           {required BuildContext context, required bool isPro}) =>
       context.router.push(
-        SubscriptionStatusScreenRoute(isPro: isPro),
+        SubscriptionStatusScreenRoute(),
       );
 
   @override

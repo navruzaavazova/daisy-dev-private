@@ -18,6 +18,7 @@ class HomeScreen extends StatefulWidget {
 }
 
 class _HomeScreenState extends State<HomeScreen> {
+
   @override
   void initState() {
     super.initState();
@@ -26,6 +27,7 @@ class _HomeScreenState extends State<HomeScreen> {
 
   @override
   Widget build(BuildContext context) {
+    final GlobalKey<ScaffoldState> scaffoldKey = GlobalKey<ScaffoldState>();
     final color = context.themes.colors;
     final asset = Assets.icons;
     final textStyle = context.themes.textStyles;
@@ -38,16 +40,17 @@ class _HomeScreenState extends State<HomeScreen> {
             }
           });
         }
-        if (state.status.isSuccess) {
-          final pushService = GetIt.instance<PushNotificationService>();
-          pushService.requestNotificationPermission();
-          final syncService = AppleSyncService(
-            eventsBloc: context.read<GetEventsListBloc>(),
-            appleBloc: context.read<GetAppleEventsBloc>(),
-            createBloc: context.read<CreateEventBloc>(),
-          );
-
-          syncService.syncAppleEvents();
+        if (state.status.isSuccess && state.error == null) {
+          WidgetsBinding.instance.addPostFrameCallback((_) async {
+            final pushService = GetIt.instance<PushNotificationService>();
+            await pushService.requestNotificationPermission();
+            final syncService = AppleSyncService(
+              eventsBloc: context.read<GetEventsListBloc>(),
+              appleBloc: context.read<GetAppleEventsBloc>(),
+              createBloc: context.read<CreateEventBloc>(),
+            );
+            syncService.syncAppleEvents();
+          });
         }
       },
       child: Container(
@@ -59,6 +62,10 @@ class _HomeScreenState extends State<HomeScreen> {
               radius: 1.5),
         ),
         child: Scaffold(
+          key: scaffoldKey,
+          drawer: MenuPanel(
+            toHistoryAndReports: () => widget.router.navigateToHistoryAndReports(context,
+          ),),
           appBar: CustomAppBar(
             title: 'Hello, User!',
             avatar: CustomAvatar(
@@ -68,7 +75,9 @@ class _HomeScreenState extends State<HomeScreen> {
               onTap: () => widget.router.navigateToAccount(context),
               imageUrl: '',
             ),
-            leftIconPress: () {},
+            leftIconPress: () {
+              scaffoldKey.currentState?.openDrawer();
+            },
             leftIcon: asset.menuIcon.svg(
               width: 24,
               height: 24,
