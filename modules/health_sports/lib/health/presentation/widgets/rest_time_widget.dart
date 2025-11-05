@@ -43,6 +43,7 @@ class RestTimeWidget extends StatelessWidget {
       ),
       child: Row(
         mainAxisAlignment: MainAxisAlignment.spaceBetween,
+        crossAxisAlignment: CrossAxisAlignment.start,
         children: [
           Column(
             spacing: 6.h,
@@ -56,12 +57,8 @@ class RestTimeWidget extends StatelessWidget {
                     '${locale.activity}:',
                     style: textStyle.body.sbBody14,
                   ),
-                  ClockFace(
-                    duration: '01:25:32',
-                    textStyle: textStyle.body.sbBody32.copyWith(
-                      color: color.textColors.textDarkPastelGreen,
-                    ),
-                  ),
+                 //Clock face
+                 ActivtyTime(),
                   Text(
                     locale.timerPerDay,
                     style: textStyle.body.rBody9,
@@ -71,44 +68,13 @@ class RestTimeWidget extends StatelessWidget {
               SizedBox(
                 height: 5.h,
               ),
-              ActivityTimeContainer(
-                firstText: '95',
-                secondText: 'B/M',
-                icon: asset.heartIcon.svg(
-                  width: 10.w,
-                  height: 9.h,
-                ),
-              ),
-              ActivityTimeContainer(
-                firstText: '2560',
-                secondText: 'STEPS',
-                icon: asset.walkIcon.svg(
-                  width: 10.w,
-                  height: 9.h,
-                ),
-              ),
-              ActivityTimeContainer(
-                firstText: '365',
-                secondText: 'KCAL',
-                icon: asset.kcalIcon.svg(
-                  width: 10.w,
-                  height: 9.h,
-                ),
-              ),
-              ActivityTimeContainer(
-                firstText: '6',
-                secondText: 'H',
-                thirdText: '20',
-                fourthText: 'M',
-                icon: asset.sleepIcon.svg(
-                  width: 10.w,
-                  height: 9.h,
-                ),
-              ),
+              HealthRecordsStats(),
+
             ],
           ),
           Column(
             mainAxisAlignment: MainAxisAlignment.end,
+            spacing: 10.h,
             children: [
               SizedBox(
                 height: 84.h,
@@ -127,57 +93,8 @@ class RestTimeWidget extends StatelessWidget {
                   ).toList(),
                 ),
               ),
-              Padding(
-                padding: EdgeInsets.only(
-                  top: 4.h,
-                  bottom: 6.h,
-                ),
-                child: Row(
-                  children: [
-                    SmallCircle(
-                      color: color.progressColors.highColor,
-                      width: 3.w,
-                      height: 3.h,
-                    ),
-                    Text(
-                      locale.todayActivity,
-                      style: textStyle.body.rBody9,
-                    ),
-                    SizedBox(
-                      width: 10.w,
-                    ),
-                    SmallCircle(
-                      color: color.progressColors.liteIndicatorColor,
-                      width: 3.w,
-                      height: 3.h,
-                    ),
-                    Text(
-                      locale.yesterdayActivity,
-                      style: textStyle.body.rBody9,
-                    ),
-                  ],
-                ),
-              ),
-              CommonContainer(
-                width: 158.w,
-                borderRadius: 15.r,
-                borderColor: color.containerColors.greenBorderColor.withValues(
-                  alpha: 0.7,
-                ),
-                bgColor: color.containerColors.pantoneBgColor,
-                child: Padding(
-                  padding: EdgeInsets.only(
-                    top: 17.h,
-                    left: 13.w,
-                    right: 13.w,
-                    bottom: 20.h,
-                  ),
-                  child: Text(
-                    'Today you were active for 96 minutes - that\'s more than in the previous 3 days! Great progress!',
-                    style: textStyle.body.rBody12,
-                  ),
-                ),
-              ),
+
+              HealthAiRecommendation(),
             ],
           ),
         ],

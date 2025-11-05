@@ -5,13 +5,18 @@ extension BalanceStatsMapper on BalanceStatsResponseDto {
     return BalanceStatsResponseModel(
       categoryId: categoryId,
       categoryName: categoryName,
+      categorySlug: categorySlug,
       plannedHours: plannedHours,
       actualHours: actualHours,
+      plannedDuration: plannedDuration,
+      actualDuration: actualDuration,
       difference: difference,
       percentage: percentage,
       balanceStatus: balanceStatus,
-      startTime: startTime,
-      endTime: endTime,
+      subcategories: subcategories.map((e) => e.toEntity()).toList(),
+      period: period,
+      startDate: startDate,
+      endDate: endDate,
     );
   }
 }

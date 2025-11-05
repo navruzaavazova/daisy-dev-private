@@ -3,6 +3,7 @@ import 'package:freezed_annotation/freezed_annotation.dart';
 part 'edit_health_record_request_dto.g.dart';
 @JsonSerializable(
   fieldRename: FieldRename.snake,
+  includeIfNull: false
 )
 class EditHealthRecordRequestDto {
   const EditHealthRecordRequestDto({

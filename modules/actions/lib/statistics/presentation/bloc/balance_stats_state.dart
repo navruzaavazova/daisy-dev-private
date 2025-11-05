@@ -4,7 +4,7 @@ part of 'balance_stats_bloc.dart';
 abstract class BalanceStatsState with _$BalanceStatsState {
   const factory BalanceStatsState({
     @Default(Statuses.initial) final Statuses status,
-    final List<BalanceStatsResponseModel>? balanceStats,
+    final BalanceRootModel? balanceStats,
     final Failure? error,
   }) = _BalanceStatsState;
   const BalanceStatsState._();

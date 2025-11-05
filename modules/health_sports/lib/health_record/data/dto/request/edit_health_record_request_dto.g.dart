@@ -18,8 +18,8 @@ EditHealthRecordRequestDto _$EditHealthRecordRequestDtoFromJson(
 Map<String, dynamic> _$EditHealthRecordRequestDtoToJson(
         EditHealthRecordRequestDto instance) =>
     <String, dynamic>{
-      'activity': instance.activity,
-      'source': instance.source,
-      'value': instance.value,
-      'unit': instance.unit,
+      if (instance.activity case final value?) 'activity': value,
+      if (instance.source case final value?) 'source': value,
+      if (instance.value case final value?) 'value': value,
+      if (instance.unit case final value?) 'unit': value,
     };

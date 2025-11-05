@@ -10,5 +10,6 @@ abstract class HealthRouter {
   void navigateToHealthRecords({
     required BuildContext context,
     required int activityId,
+    required int user,
   });
 }

@@ -69,4 +69,49 @@ class L10nEn extends L10n {
 
   @override
   String get addWidget => 'Add widget';
+
+  @override
+  String get allHealthRecords => 'All health records';
+
+  @override
+  String get noActivities => 'No health records yet';
+
+  @override
+  String get createHealthRecord => 'Create your health record';
+
+  @override
+  String get somethingWentWrong => 'Something went wrong';
+
+  @override
+  String get enterUnits => 'Enter units';
+
+  @override
+  String get enterValue => 'Enter value';
+
+  @override
+  String get save => 'Save';
+
+  @override
+  String get cancel => 'Cancel';
+
+  @override
+  String get healthRecords => 'Health Records';
+
+  @override
+  String get addHealthRecord => 'Add Health Record';
+
+  @override
+  String get importedFrom => 'Imported from';
+
+  @override
+  String get exampleUnits => 'Ex. steps';
+
+  @override
+  String get exampleValue => 'Ex. 1200';
+
+  @override
+  String get editRemove => 'Edit/Remove';
+
+  @override
+  String get healthRecord => 'Health Record';
 }

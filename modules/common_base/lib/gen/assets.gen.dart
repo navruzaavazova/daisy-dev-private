@@ -35,6 +35,10 @@ class $AssetsIconsGen {
   SvgGenImage get apple2Icon =>
       const SvgGenImage('assets/icons/apple2_icon.svg');
 
+  /// File path: assets/icons/apple_health.svg
+  SvgGenImage get appleHealth =>
+      const SvgGenImage('assets/icons/apple_health.svg');
+
   /// File path: assets/icons/apple_icon.svg
   SvgGenImage get appleIcon => const SvgGenImage('assets/icons/apple_icon.svg');
 
@@ -72,8 +76,14 @@ class $AssetsIconsGen {
   /// File path: assets/icons/forever.svg
   SvgGenImage get forever => const SvgGenImage('assets/icons/forever.svg');
 
+  /// File path: assets/icons/garmin.svg
+  SvgGenImage get garmin => const SvgGenImage('assets/icons/garmin.svg');
+
   /// File path: assets/icons/goal_icon.svg
   SvgGenImage get goalIcon => const SvgGenImage('assets/icons/goal_icon.svg');
+
+  /// File path: assets/icons/google_fit.svg
+  SvgGenImage get googleFit => const SvgGenImage('assets/icons/google_fit.svg');
 
   /// File path: assets/icons/google_icon.svg
   SvgGenImage get googleIcon =>
@@ -177,6 +187,9 @@ class $AssetsIconsGen {
   /// File path: assets/icons/walk_icon.svg
   SvgGenImage get walkIcon => const SvgGenImage('assets/icons/walk_icon.svg');
 
+  /// File path: assets/icons/whoop.svg
+  SvgGenImage get whoop => const SvgGenImage('assets/icons/whoop.svg');
+
   /// File path: assets/icons/work_icon.svg
   SvgGenImage get workIcon => const SvgGenImage('assets/icons/work_icon.svg');
 
@@ -203,6 +216,7 @@ class $AssetsIconsGen {
     apiSource,
     appIcon,
     apple2Icon,
+    appleHealth,
     appleIcon,
     arrowRight,
     backMain,
@@ -213,7 +227,9 @@ class $AssetsIconsGen {
     dislikeIcon,
     flexibleGoals,
     forever,
+    garmin,
     goalIcon,
+    googleFit,
     googleIcon,
     happyMainIcon,
     healthIcon,
@@ -244,6 +260,7 @@ class $AssetsIconsGen {
     user,
     voiceIcon,
     walkIcon,
+    whoop,
     workIcon,
     workoutIcon,
     yellowStar,

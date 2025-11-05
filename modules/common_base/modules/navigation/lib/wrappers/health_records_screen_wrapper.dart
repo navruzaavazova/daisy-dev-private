@@ -7,12 +7,14 @@ import 'package:navigation/navigation.dart';
 @RoutePage()
 class HealthRecordsScreenWrapper extends StatelessWidget {
   const HealthRecordsScreenWrapper({
+    required this.user,
     required this.activityId,
     super.key,
     this.module = const HealthRecordDiModule(),
   });
   final HealthRecordDiModule module;
   final int activityId;
+  final int user;
   @override
   Widget build(BuildContext context) {
     return DiScopeWidget(
@@ -23,6 +25,7 @@ class HealthRecordsScreenWrapper extends StatelessWidget {
             return BlocProvider<GetHealthRecordsBloc>(
               create: (_) => bloc,
               child: HealthRecordsScreen(
+                user: user,
                   activityId: activityId,
                 router: HealthRecordsRouterImpl(),
               ),

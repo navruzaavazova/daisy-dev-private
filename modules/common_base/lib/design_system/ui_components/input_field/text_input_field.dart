@@ -13,8 +13,10 @@ class TextInputField extends StatelessWidget {
     this.maxLengthEnforcement,
     this.onTap,
     this.readOnly,
+    this.onlyNumbers = false, // new parameter with default value
     super.key,
   });
+
   final String label;
   final String hintText;
   final TextEditingController controller;
@@ -22,6 +24,7 @@ class TextInputField extends StatelessWidget {
   final int? minLines;
   final int? maxLines;
   final bool? readOnly;
+  final bool onlyNumbers;
   final MaxLengthEnforcement? maxLengthEnforcement;
   final Function()? onTap;
 
@@ -29,6 +32,7 @@ class TextInputField extends StatelessWidget {
   Widget build(BuildContext context) {
     final textStyle = context.themes.textStyles;
     final color = context.themes.colors;
+
     return Row(
       spacing: 20.w,
       children: [
@@ -37,40 +41,42 @@ class TextInputField extends StatelessWidget {
           style: textStyle.body.sbBody16,
         ),
         Expanded(
-            child: TextField(
-              cursorColor: color.textColors.textWhite,
-          controller: controller,
-          readOnly: readOnly ?? false,
-          style: textStyle.body.rBody14,
-          maxLength: maxLength,
-          minLines: minLines,
-          maxLines: maxLines,
-          maxLengthEnforcement: maxLengthEnforcement,
-          decoration: InputDecoration(
-
-            counterStyle: textStyle.body.rBody12,
-            hintText: hintText,
-            hintStyle: textStyle.body.rBody14.copyWith(
-              color: color.textColors.textWhite.withValues(alpha: 0.7),
-            ),
-            contentPadding: EdgeInsets.only(top: readOnly == true? 0: 15.h ),
-            enabledBorder: UnderlineInputBorder(
-              borderSide: BorderSide(
-                color: color.textColors.textWhite.withValues(
-                  alpha: 0.7,
+          child: TextField(
+            cursorColor: color.textColors.textWhite,
+            controller: controller,
+            readOnly: readOnly ?? false,
+            style: textStyle.body.rBody14,
+            maxLength: maxLength,
+            minLines: minLines,
+            maxLines: maxLines,
+            maxLengthEnforcement: maxLengthEnforcement,
+            keyboardType:
+                onlyNumbers ? TextInputType.number : TextInputType.text, // 🔹 выбор клавиатуры
+            inputFormatters: onlyNumbers
+                ? [FilteringTextInputFormatter.digitsOnly]
+                : null, // numbers only input formatter
+            decoration: InputDecoration(
+              counterStyle: textStyle.body.rBody12,
+              hintText: hintText,
+              hintStyle: textStyle.body.rBody14.copyWith(
+                color: color.textColors.textWhite.withValues(alpha: 0.7),
+              ),
+              contentPadding: EdgeInsets.only(top: readOnly == true ? 0 : 15.h),
+              enabledBorder: UnderlineInputBorder(
+                borderSide: BorderSide(
+                  color: color.textColors.textWhite.withValues(alpha: 0.7),
+                ),
+              ),
+              focusedBorder: UnderlineInputBorder(
+                borderSide: BorderSide(
+                  color: color.textColors.textWhite.withValues(alpha: 0.5),
+                  width: 2,
                 ),
               ),
             ),
-            focusedBorder: UnderlineInputBorder(
-              borderSide: BorderSide(
-                  color: color.textColors.textWhite.withValues(
-                    alpha: 0.5,
-                  ),
-                  width: 2),
-            ),
+            onTap: onTap,
           ),
-          onTap: onTap,
-        )),
+        ),
       ],
     );
   }

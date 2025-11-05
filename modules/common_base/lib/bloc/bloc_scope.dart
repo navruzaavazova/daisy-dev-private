@@ -86,6 +86,12 @@ class BlocScope extends StatelessWidget {
         BlocProvider(
           create: (context) => diModule.get<GetActivitiesBloc>(),
         ),
+        BlocProvider(
+          create: (context) => diModule.get<GetHealthStatsBloc>(),
+        ),
+        BlocProvider(
+          create: (context) => diModule.get<GetSubCategoryStatsBloc>(),
+        ),
       ],
       child: child,
     );

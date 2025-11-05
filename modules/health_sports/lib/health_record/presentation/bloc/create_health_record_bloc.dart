@@ -29,6 +29,7 @@ class CreateHealthRecordBloc extends BaseBloc<CreateHealthRecordEvent, CreateHea
 
     final result = await _createHealthRecordUseCase(
       CreateHealthRecordUseCaseParams(
+        user: event.user,
         activity: event.activity,
         source: event.source,
         value: event.value,

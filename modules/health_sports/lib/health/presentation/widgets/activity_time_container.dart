@@ -6,14 +6,10 @@ class ActivityTimeContainer extends StatelessWidget {
     required this.firstText,
     required this.icon,
     required this.secondText,
-    this.thirdText,
-    this.fourthText,
     super.key,
   });
   final String firstText;
   final String secondText;
-  final String? thirdText;
-  final String? fourthText;
   final Widget icon;
 
   @override
@@ -69,13 +65,7 @@ class ActivityTimeContainer extends StatelessWidget {
                     secondText: secondText,
                     secondTextTextStyle: textStyle.body.rBody9,
                   ),
-                  if (thirdText != null)
-                    CustomRichText(
-                      firstText: ' $thirdText',
-                      firstTextTextStyle: textStyle.body.sbBody14,
-                      secondText: fourthText ?? '',
-                      secondTextTextStyle: textStyle.body.rBody9,
-                    ),
+                 
                 ],
               ),
             ),

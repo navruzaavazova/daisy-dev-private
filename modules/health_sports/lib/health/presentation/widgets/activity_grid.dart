@@ -7,9 +7,11 @@ class ActivityGrid extends StatefulWidget {
   const ActivityGrid({
     super.key,
     this.toCreateActivity,
+    required this.router,
   });
 
   final VoidCallback? toCreateActivity;
+  final HealthRouter router;
 
   @override
   State<ActivityGrid> createState() => _ActivityGridState();
@@ -99,67 +101,96 @@ class _ActivityGridState extends State<ActivityGrid> {
           return SliverGrid(
             delegate: SliverChildBuilderDelegate(
               (context, index) {
-                // Последний элемент — кнопка "Добавить"
                 if (index == activities.length) {
-                  return GestureDetector(
-                    onTap: widget.toCreateActivity,
-                    child: const AddHealthActivity(),
-                  );
-                }
+                  final nextUrl = state.activities?.next;
+                  int? nextPage;
 
+                  if (nextUrl != null) {
+                    final uri = Uri.parse(nextUrl);
+                    final pageParam = uri.queryParameters['page'];
+                    if (pageParam != null) {
+                      nextPage = int.tryParse(pageParam);
+                    }
+                  }
+
+                  if (nextPage != null) {
+                    return GestureDetector(
+                      onTap: () {
+                        context.read<GetActivitiesBloc>().add(
+                              FetchActivitiesEvent(
+                                categoryId:
+                                    2, // или widget.categoryId, если параметр есть
+                                page: nextPage,
+                              ),
+                            );
+                      },
+                      child: Container(
+                        decoration: BoxDecoration(
+                          color: color.containerColors.bgColor,
+                          borderRadius: BorderRadius.circular(12.r),
+                          border: Border.all(
+                              color: color.containerColors.greenBorderColor),
+                        ),
+                        alignment: Alignment.center,
+                        child: Text(
+                          'Load more',
+                          style: textStyle.body.sbBody16.copyWith(
+                            color: color.textColors.textDarkPastelGreen,
+                          ),
+                        ),
+                      ),
+                    );
+                  } else {
+                    // если nextPage == null, значит подгружать нечего
+                    return GestureDetector(
+                      onTap: widget.toCreateActivity,
+                      child: const AddHealthActivity(),
+                    );
+                  }
+                }
                 final activity = activities[index];
                 final healthRecords = activity.healthRecords ?? [];
 
-                Widget buildDetail(dynamic record) {
-                  if (record == null ||
-                      record.value == null ||
-                      record.unit == null) {
-                    return const SizedBox.shrink();
-                  }
-                  return Column(
-                    crossAxisAlignment: CrossAxisAlignment.start,
-                    children: [
-                      Text(
-                        safeValueToString(record.value),
-                        style: textStyle.body.mBody24,
-                      ),
-                      Text(
-                        record.unit ?? '',
-                        style: textStyle.body.sbBody16,
-                      ),
-                    ],
-                  );
-                }
-
-                return HealthActivity(
-  title: activity.title ?? locale.basicRun,
-  icon: asset.runIcon.svg(width: 9.w, height: 12.h),
-  duration: activity.duration ?? '00:23:54',
-  detail1: healthRecords.isNotEmpty
-      ? HealthActivityDetail(
-          firstBig: true,
-          firstText: safeValueToString(healthRecords[0].value),
-          secondText: healthRecords[0].unit,
-        ): HealthActivityDetail(
-          firstBig: true,
-          firstText: "No health data",
-          secondText: "",),
-  detail2: healthRecords.length > 1
-      ? HealthActivityDetail(
-          firstBig: true,
-          firstText: safeValueToString(healthRecords[1].value),
-          secondText: healthRecords[1].unit,
-        )
-      : null,
-  detail3: healthRecords.length > 2
-      ? HealthActivityDetail(
-          firstBig: true,
-          firstText: safeValueToString(healthRecords[2].value),
-          secondText: healthRecords[2].unit,
-        )
-      : null,
-);
-
+                return GestureDetector(
+                  onTap: () => widget.router.navigateToHealthRecords(
+                    context: context,
+                    activityId: activity.id,
+                    user: activity.user
+                  ),
+                  child: HealthActivity(
+                    title: activity.title ?? locale.basicRun,
+                    icon: asset.runIcon.svg(width: 9.w, height: 12.h),
+                    duration: activity.duration ?? '00:23:54',
+                    detail1: healthRecords.isNotEmpty
+                        ? HealthActivityDetail(
+                            firstBig: true,
+                            firstText:
+                                safeValueToString(healthRecords[0].value),
+                            secondText: healthRecords[0].unit,
+                          )
+                        : HealthActivityDetail(
+                            firstBig: true,
+                            firstText: "No health data",
+                            secondText: "",
+                          ),
+                    detail2: healthRecords.length > 1
+                        ? HealthActivityDetail(
+                            firstBig: true,
+                            firstText:
+                                safeValueToString(healthRecords[1].value),
+                            secondText: healthRecords[1].unit,
+                          )
+                        : null,
+                    detail3: healthRecords.length > 2
+                        ? HealthActivityDetail(
+                            firstBig: true,
+                            firstText:
+                                safeValueToString(healthRecords[2].value),
+                            secondText: healthRecords[2].unit,
+                          )
+                        : null,
+                  ),
+                );
               },
               childCount: activities.length + 1,
             ),

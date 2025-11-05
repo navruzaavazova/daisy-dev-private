@@ -27,9 +27,11 @@ class HealthRouterImpl implements HealthRouter {
   void navigateToHealthRecords({
     required BuildContext context,
     required int activityId,
+    required int user,
   }) => context.router.push(
         HealthRecordsScreenRoute(
           activityId: activityId,
+          user: user
         ),
       );
 }

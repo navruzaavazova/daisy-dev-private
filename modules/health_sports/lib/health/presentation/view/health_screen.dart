@@ -33,7 +33,7 @@ class HealthScreen extends StatelessWidget {
         leftIcon: asset.backMain.svg(width: 17, height: 16),
         textStyle: textStyle.heading.sbHead20,
         appBarBg: color.bgColors.bgWarmBlack,
-        centerIcon: asset.moneyIcon.svg(
+        centerIcon: asset.heartIcon.svg(
           width: 21.w,
           height: 21.h,
         ),
@@ -57,11 +57,19 @@ class HealthScreen extends StatelessWidget {
               horizontal: 10.w,
             ),
             sliver: HealthActivityWrapper(
+              router: router,
               toCreateActivity: () => showDialog(
                 context: context,
-
                 builder: (_) => AddActivity(
-                  toHealthRecords: () {},
+                  isHealthRecord: true,
+                  onActivityCreated: (activity) {
+                    router.navigateToHealthRecords(
+                      user: activity.user,
+
+                      context: context,
+                      activityId: activity.id,
+                    );
+                  },
                   categoryId: 2,
                   back: () => router.navigateToBack(
                     context,

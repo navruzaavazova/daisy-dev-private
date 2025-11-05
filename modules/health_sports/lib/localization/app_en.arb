@@ -19,5 +19,20 @@
   "active": "ACTIVE",
   "total": "TOTAL",
   "km": "KM",
-  "addWidget": "Add widget"
+  "addWidget": "Add widget",
+  "allHealthRecords": "All health records",
+  "noActivities": "No health records yet",
+  "createHealthRecord": "Create your health record",
+  "somethingWentWrong": "Something went wrong",
+  "enterUnits": "Enter units",
+  "enterValue": "Enter value",
+  "save": "Save",
+  "cancel": "Cancel",
+  "healthRecords": "Health Records",
+  "addHealthRecord": "Add Health Record",
+  "importedFrom": "Imported from",
+  "exampleUnits": "Ex. steps",
+  "exampleValue": "Ex. 1200",
+  "editRemove": "Edit/Remove",
+  "healthRecord": "Health Record"
 }

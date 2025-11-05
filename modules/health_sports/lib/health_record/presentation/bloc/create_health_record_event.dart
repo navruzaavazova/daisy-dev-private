@@ -6,12 +6,14 @@ abstract class CreateHealthRecordEvent {
 }
 
 class SetCreateHealthRecordEvent extends CreateHealthRecordEvent {
-    final int activity;
+  final int activity;
   final String source;
   final double value;
   final String unit;
+  final int user;
 
   const SetCreateHealthRecordEvent({
+    required this.user,
     required this.activity,
     required this.source,
     required this.value,

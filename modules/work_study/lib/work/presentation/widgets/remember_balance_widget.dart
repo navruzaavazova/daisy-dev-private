@@ -12,11 +12,9 @@ class RememberBalanceWidget extends StatefulWidget {
 
 class _RememberBalanceWidgetState extends State<RememberBalanceWidget> {
   @override
-  initState() {
+  void initState() {
     super.initState();
-    context.read<BalanceStatsBloc>().add(
-          SetBalanceStatsEvent(),
-        );
+    context.read<BalanceStatsBloc>().add(SetBalanceStatsEvent());
   }
 
   @override
@@ -28,109 +26,111 @@ class _RememberBalanceWidgetState extends State<RememberBalanceWidget> {
 
     return BlocBuilder<BalanceStatsBloc, BalanceStatsState>(
       builder: (context, state) {
-        if (state.status.isSuccess) {}
-        final workPercentage = state.balanceStats ?? [];
-        double getPercentage(int categoryId) {
-          return workPercentage
-              .firstWhere(
-                (e) => e.categoryId == categoryId,
-                orElse: () => BalanceStatsResponseModel(
-                  categoryId: categoryId,
-                  categoryName: '',
-                  plannedHours: 0,
-                  actualHours: 0,
-                  difference: 0,
-                  percentage: 0,
-                  balanceStatus: '',
-                  startTime: '',
-                  endTime: '',
-                ),
-              )
-              .percentage;
+        if (state.status.isLoading) {
+          return const Center(child: CircularProgressIndicator());
+        }
+
+        final balanceStats = state.balanceStats; // теперь это объект с period и data
+        if (balanceStats == null || balanceStats.data.isEmpty) {
+          return Center(
+            child: Text(
+              "No balance data available",
+              style: textStyle.body.sbBody14.copyWith(
+                color: color.textColors.textHintOldSilver,
+              ),
+            ),
+          );
+        }
+
+        // Получаем список категорий
+        final categories = balanceStats.data;
+
+        double getPercentage(String slug) {
+          final category = categories.firstWhere(
+            (e) => e.categorySlug == slug,
+            orElse: () => BalanceStatsResponseModel(
+              categoryId: 0,
+              categoryName: '',
+              categorySlug: slug,
+              plannedHours: 0,
+              actualHours: 0,
+              plannedDuration: '',
+              actualDuration: '',
+              difference: 0,
+              percentage: 0,
+              balanceStatus: '',
+              subcategories: [],
+              period: '',
+              startDate: '',
+              endDate: '',
+            ),
+          );
+          return category.percentage;
         }
 
         return Column(
           spacing: 10.h,
+          crossAxisAlignment: CrossAxisAlignment.start,
           children: [
+            // Верхний прямоугольник
             GreenTopRectangle(
               color: color.containerColors.pastelBgColor,
               child: Padding(
-                padding: EdgeInsets.only(
-                  top: 13.h,
-                  left: 15.w,
-                  right: 13.w,
-                  bottom: 14.h,
-                ),
+                padding: EdgeInsets.symmetric(horizontal: 15.w, vertical: 14.h),
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   spacing: 8.h,
                   children: [
                     Text(
-                      locale.rememberBalance,
+                      '${locale.rememberBalance} (${balanceStats.period.toUpperCase()})',
                       style: textStyle.body.sbBody14,
                     ),
                     IconSliderTextRow(
                       icon: asset.workIcon.svg(width: 13.w, height: 11.h),
-                      value:
-                          getPercentage(1).toStringAsFixed(0),
+                      value: getPercentage('work-study').toStringAsFixed(0),
                       sliderBorderColor:
                           color.progressColors.darkIndicatorColor,
                       sliderFillColor: color.progressColors.darkIndicatorColor,
                       sliderBgColor: color.bgColors.transparent,
                       textStyle: textStyle.body.sbBody12,
-                    )
+                    ),
                   ],
                 ),
               ),
             ),
+
             Padding(
-              padding: EdgeInsets.only(
-                left: 17.w,
-                right: 13.w,
-                bottom: 14.h,
-              ),
+              padding: EdgeInsets.only(left: 17.w, right: 13.w, bottom: 14.h),
               child: Column(
                 spacing: 10.h,
                 children: [
                   IconSliderTextRow(
-                    icon: asset.healthIcon.svg(
-                      width: 13.w,
-                      height: 11.h,
-                    ),
-                    value:  getPercentage(2).toStringAsFixed(0),
+                    icon: asset.healthIcon.svg(width: 13.w, height: 11.h),
+                    value: getPercentage('health-sport').toStringAsFixed(0),
                     sliderBorderColor: color.progressColors.highColor,
                     sliderFillColor: color.progressColors.liteIndicatorColor,
                     sliderBgColor: color.bgColors.transparent,
                     textStyle: textStyle.body.sbBody12,
                   ),
                   IconSliderTextRow(
-                    icon: asset.homeIcon.svg(
-                      width: 13.w,
-                      height: 12.h,
-                    ),
-                    value:  getPercentage(3).toStringAsFixed(0),
+                    icon: asset.homeIcon.svg(width: 13.w, height: 12.h),
+                    value: getPercentage('family-home').toStringAsFixed(0),
                     sliderBorderColor: color.progressColors.highColor,
                     sliderFillColor: color.progressColors.liteIndicatorColor,
                     sliderBgColor: color.bgColors.transparent,
                     textStyle: textStyle.body.sbBody12,
                   ),
                   IconSliderTextRow(
-                    icon: asset.moneyIcon.svg(
-                      width: 13.w,
-                      height: 13.h,
-                    ),
-                    value: "0",
+                    icon: asset.moneyIcon.svg(width: 13.w, height: 13.h),
+                    value: getPercentage('finance').toStringAsFixed(0),
                     sliderBorderColor: color.progressColors.highColor,
                     sliderFillColor: color.progressColors.liteIndicatorColor,
                     sliderBgColor: color.bgColors.transparent,
                     textStyle: textStyle.body.sbBody12,
                   ),
                   IconSliderTextRow(
-                    icon: asset.restIcon.svg(
-                      width: 13.w,
-                      height: 14.h,
-                    ),
-                    value: "0",
+                    icon: asset.restIcon.svg(width: 13.w, height: 14.h),
+                    value: getPercentage('leisure').toStringAsFixed(0),
                     sliderBorderColor: color.progressColors.highColor,
                     sliderFillColor: color.progressColors.liteIndicatorColor,
                     sliderBgColor: color.bgColors.transparent,

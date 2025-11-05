@@ -503,6 +503,7 @@ class ForgotPasswordScreenRouteArgs {
 class HealthRecordsScreenRoute
     extends _i36.PageRouteInfo<HealthRecordsScreenRouteArgs> {
   HealthRecordsScreenRoute({
+    required int user,
     required int activityId,
     _i37.Key? key,
     _i8.HealthRecordDiModule module = const _i8.HealthRecordDiModule(),
@@ -510,6 +511,7 @@ class HealthRecordsScreenRoute
   }) : super(
           HealthRecordsScreenRoute.name,
           args: HealthRecordsScreenRouteArgs(
+            user: user,
             activityId: activityId,
             key: key,
             module: module,
@@ -524,6 +526,7 @@ class HealthRecordsScreenRoute
     builder: (data) {
       final args = data.argsAs<HealthRecordsScreenRouteArgs>();
       return _i14.HealthRecordsScreenWrapper(
+        user: args.user,
         activityId: args.activityId,
         key: args.key,
         module: args.module,
@@ -534,10 +537,13 @@ class HealthRecordsScreenRoute
 
 class HealthRecordsScreenRouteArgs {
   const HealthRecordsScreenRouteArgs({
+    required this.user,
     required this.activityId,
     this.key,
     this.module = const _i8.HealthRecordDiModule(),
   });
+
+  final int user;
 
   final int activityId;
 
@@ -547,20 +553,22 @@ class HealthRecordsScreenRouteArgs {
 
   @override
   String toString() {
-    return 'HealthRecordsScreenRouteArgs{activityId: $activityId, key: $key, module: $module}';
+    return 'HealthRecordsScreenRouteArgs{user: $user, activityId: $activityId, key: $key, module: $module}';
   }
 
   @override
   bool operator ==(Object other) {
     if (identical(this, other)) return true;
     if (other is! HealthRecordsScreenRouteArgs) return false;
-    return activityId == other.activityId &&
+    return user == other.user &&
+        activityId == other.activityId &&
         key == other.key &&
         module == other.module;
   }
 
   @override
-  int get hashCode => activityId.hashCode ^ key.hashCode ^ module.hashCode;
+  int get hashCode =>
+      user.hashCode ^ activityId.hashCode ^ key.hashCode ^ module.hashCode;
 }
 
 /// generated route for

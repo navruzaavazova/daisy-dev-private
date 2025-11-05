@@ -80,6 +80,7 @@ class _SignInScreenState extends State<SignInScreen> {
                           context.read<SignInBloc>().add(SignInResetEvent()),
                       email: state.email?.first,
                       password: state.password?.first,
+                      nonField: state.nonFieldErrors?.first,
                     ),
                     UnderlineText(
                       underlined: locale.forgotPassword,

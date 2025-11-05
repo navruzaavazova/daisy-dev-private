@@ -8,10 +8,12 @@ class HealthActivityWrapper extends StatelessWidget {
     required this.toCreateActivity,
     super.key,
     this.module = const ActivitiesDiModule(),
+    required this.router,
   });
 
   final ActivitiesDiModule module;
   final VoidCallback toCreateActivity;
+  final HealthRouter router;
 
   @override
   Widget build(BuildContext context) {
@@ -23,6 +25,7 @@ class HealthActivityWrapper extends StatelessWidget {
           return BlocProvider<GetActivitiesBloc>(
             create: (_) => bloc,
             child: ActivityGrid(
+              router: router,
               toCreateActivity: toCreateActivity,
             ),
           );

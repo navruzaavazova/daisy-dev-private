@@ -8,12 +8,14 @@ class AddActivity extends StatefulWidget {
     this.eventId,
     required this.back,
     required this.categoryId,
-    this.toHealthRecords,
+    this.isHealthRecord,
+    this.onActivityCreated,
     this.module = const ActivitiesDiModule(),
     super.key,
   });
   final int? eventId;
-  final VoidCallback? toHealthRecords;
+  final bool? isHealthRecord;
+  final ValueChanged<ActivityResponseModel>? onActivityCreated;
 
   final ActivitiesDiModule module;
   final VoidCallback back;
@@ -62,8 +64,9 @@ class _AddActivityState extends State<AddActivity> {
                 child: BlocConsumer<CreateActivityBloc, CreateActivityState>(
                   listener: (context, state) {
                     if (state.status.isSuccess) {
-                      if (widget.toHealthRecords != null) {
-                        widget.toHealthRecords!();
+                      if (widget.isHealthRecord == true && widget.isHealthRecord != null) {
+                        final activity = state.activities!;
+                        widget.onActivityCreated!(activity);
                       } else {
                         widget.back();
                         ScaffoldMessenger.of(context).showSnackBar(
@@ -85,6 +88,7 @@ class _AddActivityState extends State<AddActivity> {
                   builder: (context, state) {
                     final bloc = context.read<CreateActivityBloc>();
                     return Column(
+                      spacing: 12.h,
                       mainAxisSize: MainAxisSize.min,
                       crossAxisAlignment: CrossAxisAlignment.start,
                       children: [
@@ -94,7 +98,7 @@ class _AddActivityState extends State<AddActivity> {
                             style: textStyle.heading.sbHead20,
                           ),
                         ),
-                        SizedBox(height: 20.h),
+                        SizedBox(height: 8.h),
                         TextInputField(
                           controller: _titleController,
                           label: locale.title,
@@ -102,9 +106,7 @@ class _AddActivityState extends State<AddActivity> {
                           maxLength: 30,
                           maxLengthEnforcement: MaxLengthEnforcement.enforced,
                         ),
-                        SizedBox(
-                          height: 12.h,
-                        ),
+
                         TextInputField(
                           controller: TextEditingController(text: _startTime),
                           label: locale.startDate,
@@ -122,7 +124,6 @@ class _AddActivityState extends State<AddActivity> {
                                 fullDate.toIso8601String();
                           },
                         ),
-                        const SizedBox(height: 12),
                         TextInputField(
                           controller: TextEditingController(text: _endTime),
                           label: locale.endDate,
@@ -141,9 +142,7 @@ class _AddActivityState extends State<AddActivity> {
                                 fullDate.toIso8601String();
                           },
                         ),
-                        SizedBox(
-                          height: 12.h,
-                        ),
+
                         Row(
                           spacing: 20.w,
                           children: [
@@ -161,7 +160,6 @@ class _AddActivityState extends State<AddActivity> {
                             ),
                           ],
                         ),
-                        const SizedBox(height: 12),
                         Row(
                           spacing: 20.w,
                           children: [
@@ -187,7 +185,7 @@ class _AddActivityState extends State<AddActivity> {
                             ),
                           ),
                         ],
-                        const SizedBox(height: 24),
+                        const SizedBox(height: 12),
                         Row(
                           mainAxisAlignment: MainAxisAlignment.spaceBetween,
                           children: [

@@ -15,7 +15,7 @@ T _$identity<T>(T value) => value;
 /// @nodoc
 mixin _$BalanceStatsState {
   Statuses get status;
-  List<BalanceStatsResponseModel>? get balanceStats;
+  BalanceRootModel? get balanceStats;
   Failure? get error;
 
   /// Create a copy of BalanceStatsState
@@ -32,14 +32,13 @@ mixin _$BalanceStatsState {
         (other.runtimeType == runtimeType &&
             other is BalanceStatsState &&
             (identical(other.status, status) || other.status == status) &&
-            const DeepCollectionEquality()
-                .equals(other.balanceStats, balanceStats) &&
+            (identical(other.balanceStats, balanceStats) ||
+                other.balanceStats == balanceStats) &&
             (identical(other.error, error) || other.error == error));
   }
 
   @override
-  int get hashCode => Object.hash(runtimeType, status,
-      const DeepCollectionEquality().hash(balanceStats), error);
+  int get hashCode => Object.hash(runtimeType, status, balanceStats, error);
 
   @override
   String toString() {
@@ -53,10 +52,7 @@ abstract mixin class $BalanceStatsStateCopyWith<$Res> {
           BalanceStatsState value, $Res Function(BalanceStatsState) _then) =
       _$BalanceStatsStateCopyWithImpl;
   @useResult
-  $Res call(
-      {Statuses status,
-      List<BalanceStatsResponseModel>? balanceStats,
-      Failure? error});
+  $Res call({Statuses status, BalanceRootModel? balanceStats, Failure? error});
 }
 
 /// @nodoc
@@ -84,7 +80,7 @@ class _$BalanceStatsStateCopyWithImpl<$Res>
       balanceStats: freezed == balanceStats
           ? _self.balanceStats
           : balanceStats // ignore: cast_nullable_to_non_nullable
-              as List<BalanceStatsResponseModel>?,
+              as BalanceRootModel?,
       error: freezed == error
           ? _self.error
           : error // ignore: cast_nullable_to_non_nullable
@@ -186,8 +182,8 @@ extension BalanceStatsStatePatterns on BalanceStatsState {
 
   @optionalTypeArgs
   TResult maybeWhen<TResult extends Object?>(
-    TResult Function(Statuses status,
-            List<BalanceStatsResponseModel>? balanceStats, Failure? error)?
+    TResult Function(
+            Statuses status, BalanceRootModel? balanceStats, Failure? error)?
         $default, {
     required TResult orElse(),
   }) {
@@ -215,8 +211,8 @@ extension BalanceStatsStatePatterns on BalanceStatsState {
 
   @optionalTypeArgs
   TResult when<TResult extends Object?>(
-    TResult Function(Statuses status,
-            List<BalanceStatsResponseModel>? balanceStats, Failure? error)
+    TResult Function(
+            Statuses status, BalanceRootModel? balanceStats, Failure? error)
         $default,
   ) {
     final _that = this;
@@ -242,8 +238,8 @@ extension BalanceStatsStatePatterns on BalanceStatsState {
 
   @optionalTypeArgs
   TResult? whenOrNull<TResult extends Object?>(
-    TResult? Function(Statuses status,
-            List<BalanceStatsResponseModel>? balanceStats, Failure? error)?
+    TResult? Function(
+            Statuses status, BalanceRootModel? balanceStats, Failure? error)?
         $default,
   ) {
     final _that = this;
@@ -260,25 +256,14 @@ extension BalanceStatsStatePatterns on BalanceStatsState {
 
 class _BalanceStatsState extends BalanceStatsState {
   const _BalanceStatsState(
-      {this.status = Statuses.initial,
-      final List<BalanceStatsResponseModel>? balanceStats,
-      this.error})
-      : _balanceStats = balanceStats,
-        super._();
+      {this.status = Statuses.initial, this.balanceStats, this.error})
+      : super._();
 
   @override
   @JsonKey()
   final Statuses status;
-  final List<BalanceStatsResponseModel>? _balanceStats;
   @override
-  List<BalanceStatsResponseModel>? get balanceStats {
-    final value = _balanceStats;
-    if (value == null) return null;
-    if (_balanceStats is EqualUnmodifiableListView) return _balanceStats;
-    // ignore: implicit_dynamic_type
-    return EqualUnmodifiableListView(value);
-  }
-
+  final BalanceRootModel? balanceStats;
   @override
   final Failure? error;
 
@@ -296,14 +281,13 @@ class _BalanceStatsState extends BalanceStatsState {
         (other.runtimeType == runtimeType &&
             other is _BalanceStatsState &&
             (identical(other.status, status) || other.status == status) &&
-            const DeepCollectionEquality()
-                .equals(other._balanceStats, _balanceStats) &&
+            (identical(other.balanceStats, balanceStats) ||
+                other.balanceStats == balanceStats) &&
             (identical(other.error, error) || other.error == error));
   }
 
   @override
-  int get hashCode => Object.hash(runtimeType, status,
-      const DeepCollectionEquality().hash(_balanceStats), error);
+  int get hashCode => Object.hash(runtimeType, status, balanceStats, error);
 
   @override
   String toString() {
@@ -319,10 +303,7 @@ abstract mixin class _$BalanceStatsStateCopyWith<$Res>
       __$BalanceStatsStateCopyWithImpl;
   @override
   @useResult
-  $Res call(
-      {Statuses status,
-      List<BalanceStatsResponseModel>? balanceStats,
-      Failure? error});
+  $Res call({Statuses status, BalanceRootModel? balanceStats, Failure? error});
 }
 
 /// @nodoc
@@ -348,9 +329,9 @@ class __$BalanceStatsStateCopyWithImpl<$Res>
           : status // ignore: cast_nullable_to_non_nullable
               as Statuses,
       balanceStats: freezed == balanceStats
-          ? _self._balanceStats
+          ? _self.balanceStats
           : balanceStats // ignore: cast_nullable_to_non_nullable
-              as List<BalanceStatsResponseModel>?,
+              as BalanceRootModel?,
       error: freezed == error
           ? _self.error
           : error // ignore: cast_nullable_to_non_nullable

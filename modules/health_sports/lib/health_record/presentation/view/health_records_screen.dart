@@ -2,11 +2,27 @@ import 'package:common_base/common_base.dart';
 import 'package:flutter/material.dart';
 import 'package:health_sports/health_sports.dart';
 
-class HealthRecordsScreen extends StatelessWidget {
-  const HealthRecordsScreen({super.key, required this.router, required this.activityId});
+class HealthRecordsScreen extends StatefulWidget {
+  const HealthRecordsScreen(
+      {super.key, required this.router, required this.activityId, required this.user});
   final HealthRecordsRouter router;
   final int activityId;
+  final int user;
 
+  @override
+  State<HealthRecordsScreen> createState() => _HealthRecordsScreenState();
+}
+
+class _HealthRecordsScreenState extends State<HealthRecordsScreen> {
+  @override
+  initState() {
+    super.initState();
+    context.read<GetHealthRecordsBloc>().add(
+          FetchHealthRecordsEvent(
+            activityId: widget.activityId,
+          ),
+        );
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -15,14 +31,14 @@ class HealthRecordsScreen extends StatelessWidget {
     final locale = context.healthLocale;
     final asset = Assets.icons;
     return Scaffold(
-      backgroundColor: color.bgColors.bgCadmiumGreen,
+      backgroundColor: color.bgColors.bgDeepJungleGreen,
       appBar: AppBar(
         automaticallyImplyLeading: false,
         backgroundColor: color.bgColors.bgWarmBlack,
         title: Row(
           children: [
             GestureDetector(
-              onTap: () => router.back(context),
+              onTap: () => widget.router.back(context),
               child: asset.chevronLeft.svg(
                 width: 17.w,
                 height: 16.h,
@@ -31,7 +47,7 @@ class HealthRecordsScreen extends StatelessWidget {
             Spacer(
               flex: 1,
             ),
-            asset.workIcon.svg(
+            asset.heartIcon.svg(
               width: 20.w,
               height: 16.h,
             ),
@@ -40,8 +56,7 @@ class HealthRecordsScreen extends StatelessWidget {
                 left: 12.w,
               ),
               child: Text(
-                //TODO add all health record locale
-                "",
+                locale.healthRecords,
                 style: textStyle.heading.sbHead20,
               ),
             ),
@@ -59,20 +74,82 @@ class HealthRecordsScreen extends StatelessWidget {
             right: 10.w,
             bottom: 10.h,
           ),
-          child: Column(
-            crossAxisAlignment: CrossAxisAlignment.start,
-            spacing: 10.h,
-            children: [
-              Padding(
-                padding: EdgeInsets.only(
-                  left: 15.w,
-                ),
-                child: Text(
-                  ':',
-                  style: textStyle.body.sbBody16,
-                ),
-              ),
-            ],
+          child: BlocBuilder<GetHealthRecordsBloc, GetHealthRecordsState>(
+            builder: (context, state) {
+              if (state.status.isLoading) {
+                return Center(
+                  child: CircularProgressIndicator(
+                    color: color.button.bgSecondary,
+                  ),
+                );
+              } else if (state.status.isSuccess) {
+                final healthRecords = state.listHealthRecords ?? [];
+
+                return Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    spacing: 10.h,
+                    children: [
+                      Padding(
+                        padding: EdgeInsets.only(
+                          left: 15.w,
+                        ),
+                        child: Text(
+                          '${locale.allHealthRecords} :',
+                          style: textStyle.body.sbBody16,
+                        ),
+                      ),
+                      GestureDetector(
+                        onTap: () => showModalBottomSheet(
+                          backgroundColor: color.bgColors.bgDeepJungleGreen,
+                          context: context,
+                          builder: (context) => CreateHealthRecord(
+                            userId: widget.user,
+                            activityId: widget.activityId,
+                            router: widget.router,
+                          ),
+                        ),
+                        child: AddHealthRecordButton(),
+                      ),
+                      Column(
+                          spacing: 12.h,
+                          children: healthRecords.map((record) {
+                            return HealthRecordWidget(
+                              units: record.unit,
+                              value: record.value,
+                              source: record.source,
+                              onEditTap: () {},
+                            );
+                          }).toList())
+                    ]);
+              }
+              return Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                spacing: 10.h,
+                children: [
+                  Padding(
+                    padding: EdgeInsets.only(
+                      left: 15.w,
+                    ),
+                    child: Text(
+                      '${locale.allHealthRecords} :',
+                      style: textStyle.body.sbBody16,
+                    ),
+                  ),
+                  GestureDetector(
+                    onTap: () => showModalBottomSheet(
+                      backgroundColor: color.bgColors.bgDeepJungleGreen,
+                      context: context,
+                      builder: (context) => CreateHealthRecord(
+                        userId: widget.user,
+                        activityId: widget.activityId,
+                        router: widget.router,
+                      ),
+                    ),
+                    child: AddHealthRecordButton(),
+                  ),
+                ],
+              );
+            },
           ),
         ),
       ),

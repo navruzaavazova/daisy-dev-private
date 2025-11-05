@@ -1,5 +1,6 @@
 import 'package:common_base/common_base.dart';
 import 'package:flutter/material.dart';
+import 'package:marquee/marquee.dart';
 
 class HealthActivity extends StatelessWidget {
   const HealthActivity({
@@ -44,9 +45,20 @@ class HealthActivity extends StatelessWidget {
             Row(
               mainAxisAlignment: MainAxisAlignment.spaceBetween,
               children: [
-                Text(
-                  title,
-                  style: textStyle.body.sbBody14,
+                SizedBox(
+                  width: 100.w,
+                  height: 20.h,
+                  child: Marquee(
+                    text: title,
+                    style: textStyle.body.sbBody14,
+                    scrollAxis: Axis.horizontal,
+                    blankSpace: 20.0,
+                    velocity: 30.0,
+                    pauseAfterRound: Duration(seconds: 1),
+                    startPadding: 10.0,
+                    accelerationDuration: Duration(seconds: 1),
+                    decelerationDuration: Duration(milliseconds: 500),
+                  ),
                 ),
                 DecoratedBox(
                   decoration: BoxDecoration(
@@ -65,7 +77,10 @@ class HealthActivity extends StatelessWidget {
             ),
             ClockFace(
               duration: duration,
-              textStyle: textStyle.body.sbBody25.copyWith(
+              textStyle: (duration.length > 8
+                      ? textStyle.body.sbBody16
+                      : textStyle.body.sbBody25)
+                  .copyWith(
                 color: color.textColors.textDarkPastelGreen,
               ),
             ),
@@ -82,7 +97,7 @@ class HealthActivity extends StatelessWidget {
                     color: color.containerColors.pantoneBgColor,
                   ),
                   detail2!,
-                ],
+                ],                                                    
                 if (detail3 != null) ...[
                   SingleLine(
                     width: 1.w,

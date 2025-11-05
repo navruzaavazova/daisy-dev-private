@@ -1,14 +1,21 @@
 import 'package:actions/actions.dart';
 
 abstract interface class StatisticsRepository {
-  Future<List<SummaryStatsResponseModel>> getSummaryStats(
+  Future<SummaryStatsResponseModel> getSummaryStats(
       {required StatsQueryUseCaseParams params});
   Future<List<DailyStatsResponseModel>> getDailyStats(
       {required StatsQueryUseCaseParams params});
 
-  Future<List<BalanceStatsResponseModel>> getBalanceStats(
+  Future<BalanceRootModel> getBalanceStats(
       {required StatsQueryUseCaseParams params});
 
   Future<List<CategoryStatsResponseModel>> getCategoryStats(
       {required StatsQueryUseCaseParams params});
+
+  Future<HealthStatsModel> getHealthStats(
+      {required StatsQueryUseCaseParams params});
+
+   Future<List<SubCategoryStatsModel>> getSubCategoryStats(
+      {required StatsQueryUseCaseParams params});
+
 }

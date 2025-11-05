@@ -9,21 +9,54 @@ enum HealthRecordType {
   static HealthRecordType fromUnit(String unit) {
     final normalized = unit.toLowerCase().trim();
 
-    if (normalized == 'steps') {
+    if ([
+      'steps',
+    ].contains(normalized)) {
       return HealthRecordType.walk;
-    } else if (normalized == 'kcal') {
-      return HealthRecordType.workout;
-    } else if (normalized == 'km' || normalized == 'm') {
+    }
+
+    if ([
+      'meters',
+      'kilometers',
+      'average m/s',
+      'max m/s',
+      'average km/h',
+      'max km/h',
+    ].contains(normalized)) {
       return HealthRecordType.run;
-    } else if (normalized == 'in bed' || normalized == 'awake') {
-      return HealthRecordType.sleep;
-    } else if (normalized == 'bpm') {
+    }
+
+    if ([
+      'kcal',
+      'kj',
+    ].contains(normalized)) {
+      return HealthRecordType.workout;
+    }
+
+    if ([
+      'average bpm',
+      'max bpm',
+      'bpm',
+    ].contains(normalized)) {
       return HealthRecordType.heartRate;
-    } else if (normalized == 'time') {
+    }
+
+    if ([
+      'seconds',
+      'minutes',
+      'hours',
+    ].contains(normalized)) {
       return HealthRecordType.meditation;
     }
 
-    // Default to workout if no match is found
+    if ([
+      'in bed',
+      'awake',
+    ].contains(normalized)) {
+      return HealthRecordType.sleep;
+    }
+
+    // По умолчанию workout — универсальный вариант
     return HealthRecordType.workout;
   }
 

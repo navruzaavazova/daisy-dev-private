@@ -54,7 +54,7 @@ class HealthRecordRemoteDataSource {
   Future<List<HealthRecordResponseDto>> getHealthRecords(
       HealthRecordQueryDto query) async {
     return _apiService.get(
-      Endpoints.events,
+      Endpoints.healthRecords,
       params: query.toJson(),
       parser: ListParser(
         HealthRecordResponseDto.fromJson,

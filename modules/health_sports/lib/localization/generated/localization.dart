@@ -213,6 +213,96 @@ abstract class L10n {
   /// In en, this message translates to:
   /// **'Add widget'**
   String get addWidget;
+
+  /// No description provided for @allHealthRecords.
+  ///
+  /// In en, this message translates to:
+  /// **'All health records'**
+  String get allHealthRecords;
+
+  /// No description provided for @noActivities.
+  ///
+  /// In en, this message translates to:
+  /// **'No health records yet'**
+  String get noActivities;
+
+  /// No description provided for @createHealthRecord.
+  ///
+  /// In en, this message translates to:
+  /// **'Create your health record'**
+  String get createHealthRecord;
+
+  /// No description provided for @somethingWentWrong.
+  ///
+  /// In en, this message translates to:
+  /// **'Something went wrong'**
+  String get somethingWentWrong;
+
+  /// No description provided for @enterUnits.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter units'**
+  String get enterUnits;
+
+  /// No description provided for @enterValue.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter value'**
+  String get enterValue;
+
+  /// No description provided for @save.
+  ///
+  /// In en, this message translates to:
+  /// **'Save'**
+  String get save;
+
+  /// No description provided for @cancel.
+  ///
+  /// In en, this message translates to:
+  /// **'Cancel'**
+  String get cancel;
+
+  /// No description provided for @healthRecords.
+  ///
+  /// In en, this message translates to:
+  /// **'Health Records'**
+  String get healthRecords;
+
+  /// No description provided for @addHealthRecord.
+  ///
+  /// In en, this message translates to:
+  /// **'Add Health Record'**
+  String get addHealthRecord;
+
+  /// No description provided for @importedFrom.
+  ///
+  /// In en, this message translates to:
+  /// **'Imported from'**
+  String get importedFrom;
+
+  /// No description provided for @exampleUnits.
+  ///
+  /// In en, this message translates to:
+  /// **'Ex. steps'**
+  String get exampleUnits;
+
+  /// No description provided for @exampleValue.
+  ///
+  /// In en, this message translates to:
+  /// **'Ex. 1200'**
+  String get exampleValue;
+
+  /// No description provided for @editRemove.
+  ///
+  /// In en, this message translates to:
+  /// **'Edit/Remove'**
+  String get editRemove;
+
+  /// No description provided for @healthRecord.
+  ///
+  /// In en, this message translates to:
+  /// **'Health Record'**
+  String get healthRecord;
 }
 
 class _L10nDelegate extends LocalizationsDelegate<L10n> {

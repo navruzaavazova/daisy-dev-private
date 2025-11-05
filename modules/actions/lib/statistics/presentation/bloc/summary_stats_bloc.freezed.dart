@@ -15,7 +15,7 @@ T _$identity<T>(T value) => value;
 /// @nodoc
 mixin _$SummaryStatsState {
   Statuses get status;
-  List<SummaryStatsResponseModel>? get summaryStats;
+  SummaryStatsResponseModel? get summaryStats;
   Failure? get error;
 
   /// Create a copy of SummaryStatsState
@@ -32,14 +32,13 @@ mixin _$SummaryStatsState {
         (other.runtimeType == runtimeType &&
             other is SummaryStatsState &&
             (identical(other.status, status) || other.status == status) &&
-            const DeepCollectionEquality()
-                .equals(other.summaryStats, summaryStats) &&
+            (identical(other.summaryStats, summaryStats) ||
+                other.summaryStats == summaryStats) &&
             (identical(other.error, error) || other.error == error));
   }
 
   @override
-  int get hashCode => Object.hash(runtimeType, status,
-      const DeepCollectionEquality().hash(summaryStats), error);
+  int get hashCode => Object.hash(runtimeType, status, summaryStats, error);
 
   @override
   String toString() {
@@ -55,7 +54,7 @@ abstract mixin class $SummaryStatsStateCopyWith<$Res> {
   @useResult
   $Res call(
       {Statuses status,
-      List<SummaryStatsResponseModel>? summaryStats,
+      SummaryStatsResponseModel? summaryStats,
       Failure? error});
 }
 
@@ -84,7 +83,7 @@ class _$SummaryStatsStateCopyWithImpl<$Res>
       summaryStats: freezed == summaryStats
           ? _self.summaryStats
           : summaryStats // ignore: cast_nullable_to_non_nullable
-              as List<SummaryStatsResponseModel>?,
+              as SummaryStatsResponseModel?,
       error: freezed == error
           ? _self.error
           : error // ignore: cast_nullable_to_non_nullable
@@ -186,8 +185,8 @@ extension SummaryStatsStatePatterns on SummaryStatsState {
 
   @optionalTypeArgs
   TResult maybeWhen<TResult extends Object?>(
-    TResult Function(Statuses status,
-            List<SummaryStatsResponseModel>? summaryStats, Failure? error)?
+    TResult Function(Statuses status, SummaryStatsResponseModel? summaryStats,
+            Failure? error)?
         $default, {
     required TResult orElse(),
   }) {
@@ -215,8 +214,8 @@ extension SummaryStatsStatePatterns on SummaryStatsState {
 
   @optionalTypeArgs
   TResult when<TResult extends Object?>(
-    TResult Function(Statuses status,
-            List<SummaryStatsResponseModel>? summaryStats, Failure? error)
+    TResult Function(Statuses status, SummaryStatsResponseModel? summaryStats,
+            Failure? error)
         $default,
   ) {
     final _that = this;
@@ -242,8 +241,8 @@ extension SummaryStatsStatePatterns on SummaryStatsState {
 
   @optionalTypeArgs
   TResult? whenOrNull<TResult extends Object?>(
-    TResult? Function(Statuses status,
-            List<SummaryStatsResponseModel>? summaryStats, Failure? error)?
+    TResult? Function(Statuses status, SummaryStatsResponseModel? summaryStats,
+            Failure? error)?
         $default,
   ) {
     final _that = this;
@@ -260,25 +259,14 @@ extension SummaryStatsStatePatterns on SummaryStatsState {
 
 class _SummaryStatsState extends SummaryStatsState {
   const _SummaryStatsState(
-      {this.status = Statuses.initial,
-      final List<SummaryStatsResponseModel>? summaryStats,
-      this.error})
-      : _summaryStats = summaryStats,
-        super._();
+      {this.status = Statuses.initial, this.summaryStats, this.error})
+      : super._();
 
   @override
   @JsonKey()
   final Statuses status;
-  final List<SummaryStatsResponseModel>? _summaryStats;
   @override
-  List<SummaryStatsResponseModel>? get summaryStats {
-    final value = _summaryStats;
-    if (value == null) return null;
-    if (_summaryStats is EqualUnmodifiableListView) return _summaryStats;
-    // ignore: implicit_dynamic_type
-    return EqualUnmodifiableListView(value);
-  }
-
+  final SummaryStatsResponseModel? summaryStats;
   @override
   final Failure? error;
 
@@ -296,14 +284,13 @@ class _SummaryStatsState extends SummaryStatsState {
         (other.runtimeType == runtimeType &&
             other is _SummaryStatsState &&
             (identical(other.status, status) || other.status == status) &&
-            const DeepCollectionEquality()
-                .equals(other._summaryStats, _summaryStats) &&
+            (identical(other.summaryStats, summaryStats) ||
+                other.summaryStats == summaryStats) &&
             (identical(other.error, error) || other.error == error));
   }
 
   @override
-  int get hashCode => Object.hash(runtimeType, status,
-      const DeepCollectionEquality().hash(_summaryStats), error);
+  int get hashCode => Object.hash(runtimeType, status, summaryStats, error);
 
   @override
   String toString() {
@@ -321,7 +308,7 @@ abstract mixin class _$SummaryStatsStateCopyWith<$Res>
   @useResult
   $Res call(
       {Statuses status,
-      List<SummaryStatsResponseModel>? summaryStats,
+      SummaryStatsResponseModel? summaryStats,
       Failure? error});
 }
 
@@ -348,9 +335,9 @@ class __$SummaryStatsStateCopyWithImpl<$Res>
           : status // ignore: cast_nullable_to_non_nullable
               as Statuses,
       summaryStats: freezed == summaryStats
-          ? _self._summaryStats
+          ? _self.summaryStats
           : summaryStats // ignore: cast_nullable_to_non_nullable
-              as List<SummaryStatsResponseModel>?,
+              as SummaryStatsResponseModel?,
       error: freezed == error
           ? _self.error
           : error // ignore: cast_nullable_to_non_nullable

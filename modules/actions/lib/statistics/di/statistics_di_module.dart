@@ -36,6 +36,16 @@ class StatisticsDiModule extends BaseDiModule {
         repository: getIt<StatisticsRepository>(),
       ),
     );
+     getIt.registerFactory<HealthStatsUseCase>(
+      () => HealthStatsUseCase(
+        repository: getIt<StatisticsRepository>(),
+      ),
+    );
+    getIt.registerFactory<SubCategoryStatsUseCase>(
+      () => SubCategoryStatsUseCase(
+        repository: getIt<StatisticsRepository>(),
+      ),
+    );
     getIt.registerFactory<DailyStatsBloc>(
       () => DailyStatsBloc(
         dailyStatsUseCase: getIt<DailyStatsUseCase>(),
@@ -54,6 +64,17 @@ class StatisticsDiModule extends BaseDiModule {
     getIt.registerFactory<BalanceStatsBloc>(
       () => BalanceStatsBloc(
         balanceStatsUseCase: getIt<BalanceStatsUseCase>(),
+      ),
+    );
+
+    getIt.registerFactory<GetSubCategoryStatsBloc>(
+      () => GetSubCategoryStatsBloc(
+        subCategoryStatsUseCase: getIt<SubCategoryStatsUseCase>(),
+      ),
+    );
+    getIt.registerFactory<GetHealthStatsBloc>(
+      () => GetHealthStatsBloc(
+        healthStatsUseCase: getIt<HealthStatsUseCase>(),
       ),
     );
   }

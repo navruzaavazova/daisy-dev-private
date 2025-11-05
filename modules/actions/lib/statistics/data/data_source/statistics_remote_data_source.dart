@@ -8,12 +8,12 @@ class StatisticsRemoteDataSource {
 
   final ApiService _apiService;
 
-  Future<List<SummaryStatsResponseDto>> getSummaryStats(
+  Future<SummaryStatsResponseDto> getSummaryStats(
       StatsQueryDto query) async {
     return _apiService.get(
       Endpoints.commonStats,
       params: query.toJson(),
-      parser: ListParser(
+      parser: ObjectParser(
         SummaryStatsResponseDto.fromJson,
       ),
     );
@@ -29,13 +29,13 @@ class StatisticsRemoteDataSource {
       ),
     );
   }
-  Future<List<BalanceStatsResponseDto>> getBalanceStats(
+  Future<BalanceRootStatsResponseDto> getBalanceStats(
       StatsQueryDto query) async {
     return _apiService.get(
       Endpoints.balanceStats,
       params: query.toJson(),
-      parser: ListParser(
-        BalanceStatsResponseDto.fromJson,
+      parser: ObjectParser(
+        BalanceRootStatsResponseDto.fromJson,
       ),
     );
   }
@@ -50,13 +50,25 @@ class StatisticsRemoteDataSource {
       ),
     );
   }
-  Future<List<CategoryStatsResponseDto>> getSubCategoryStats(
+
+
+   Future<HealthStatsResponseDto> getHealthStats(
+      StatsQueryDto query) async {
+    return _apiService.get(
+      Endpoints.healthStats,
+      params: query.toJson(),
+      parser: ObjectParser(
+        HealthStatsResponseDto.fromJson,
+      ),
+    );
+  }
+  Future<List<SubCategoryStatsDto>> getSubCategoryStats(
       StatsQueryDto query) async {
     return _apiService.get(
       Endpoints.categoryStats,
       params: query.toJson(),
       parser: ListParser(
-        CategoryStatsResponseDto.fromJson,
+        SubCategoryStatsDto.fromJson,
       ),
     );
   }

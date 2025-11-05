@@ -12,6 +12,7 @@ class HealthRecordRepositoryImpl implements HealthRecordsRepository {
       CreateHealthRecordUseCaseParams params) async {
     final result =
         await _remoteDataSource.createHealthRecord(CreateHealthRecordRequestDto(
+          user: params.user,
       activity: params.activity,
       source: params.source,
       value: params.value,
