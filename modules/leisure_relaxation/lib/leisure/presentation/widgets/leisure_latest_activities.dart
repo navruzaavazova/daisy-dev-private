@@ -4,12 +4,14 @@ import 'package:flutter/material.dart';
 import 'package:leisure_relaxation/leisure_relaxation.dart';
 
 class LeisureLatestActivities extends StatefulWidget {
-  const LeisureLatestActivities({super.key, required this.onTap, required this.router});
+  const LeisureLatestActivities(
+      {super.key, required this.onTap, required this.router});
   final VoidCallback onTap;
   final LeisureRouter router;
 
   @override
-  State<LeisureLatestActivities> createState() => _LeisureLatestActivitiesState();
+  State<LeisureLatestActivities> createState() =>
+      _LeisureLatestActivitiesState();
 }
 
 class _LeisureLatestActivitiesState extends State<LeisureLatestActivities> {
@@ -70,21 +72,24 @@ class _LeisureLatestActivitiesState extends State<LeisureLatestActivities> {
                   onTap: widget.onTap,
                 ),
               ),
-
               ...activities.take(3).map((activity) {
-
-
                 return LeisureLastActivity(
                   category: activity.subCategoryDisplay,
-                  days: Formatter.shortDateFormat.format(activity.startTime ?? DateTime.now()),
+                  days: Formatter.shortDateFormat
+                      .format(activity.startTime ?? DateTime.now()),
                   title: activity.title ?? "Activity title",
                   duration: activity.duration ?? '00:00:00',
                 );
               }),
-
               GestureDetector(
-                onTap: () => widget.router.navigateToLeisureActivity(context: context, categoryId: 4, categoryName: locale.leisure),
-                child: LeisureAddActivity()),
+                  onTap: () => showDialog(
+                        context: context,
+                        builder: (_) => AddActivity(
+                          categoryId: 4,
+                          back: () => widget.router.navigateToBack(context),
+                        ),
+                      ),
+                  child: LeisureAddActivity()),
             ],
           );
         }
@@ -101,7 +106,15 @@ class _LeisureLatestActivitiesState extends State<LeisureLatestActivities> {
                 onTap: widget.onTap,
               ),
             ),
-            LeisureAddActivity(),
+            GestureDetector(
+                onTap: () => showDialog(
+                      context: context,
+                      builder: (_) => AddActivity(
+                        categoryId: 4,
+                        back: () => widget.router.navigateToBack(context),
+                      ),
+                    ),
+                child: LeisureAddActivity()),
           ],
         );
       },
