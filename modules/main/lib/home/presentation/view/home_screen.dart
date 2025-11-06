@@ -92,70 +92,7 @@ class _HomeScreenState extends State<HomeScreen> {
               child: Column(
                 mainAxisAlignment: MainAxisAlignment.center,
                 children: [
-                  DaisyFlower(
-                    navigateToWork: () => widget.router.navigateToWork(context),
-                    navigateToFamily: () =>
-                        widget.router.navigateToFamily(context),
-                    navigateToHealth: () =>
-                        widget.router.navigateToHealth(context),
-                    navigateToLeisure: () =>
-                        widget.router.navigateToLeisure(context),
-                    navigateToMoney: () =>
-                        widget.router.navigateToFinance(context),
-                  ),
-                  CustomButton(
-                    onPressed: () => showModalBottomSheet(
-                      context: context,
-                      builder: (context) => const VoiceAssistantSheet(),
-                    ),
-                    borderRadius: 50.r,
-                    borderColor:
-                        color.button.greenBorder.withValues(alpha: 0.7),
-                    buttonColor: color.button.bgSecondary,
-                    height: 65.h,
-                    width: 65.w,
-                    child: asset.voiceIcon.svg(
-                      width: 20.w,
-                      height: 32.h,
-                    ),
-                  ),
-                  SizedBox(
-                    height: 11.h,
-                  ),
-                  Padding(
-                    padding: EdgeInsets.symmetric(vertical: 10.h),
-                    child: Row(
-                      mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                      children: [
-                        CommonContainer(
-                          width: 173.h,
-                          borderRadius: 15.r,
-                          borderColor:
-                              color.containerColors.greenBorderColor.withValues(
-                            alpha: 0.7,
-                          ),
-                          bgColor: color.containerColors.bgColor,
-                          child: ProgressWidget(
-                            workIndex: "2",
-                            familyIndex: "2",
-                            restIndex: "4",
-                            healthIndex: "5",
-                            moneyIndex: "8",
-                          ),
-                        ),
-                        CommonContainer(
-                          width: 173.h,
-                          borderRadius: 15.r,
-                          borderColor:
-                              color.containerColors.greenBorderColor.withValues(
-                            alpha: 0.7,
-                          ),
-                          bgColor: color.containerColors.bgColor,
-                          child: DynamicsWidget(),
-                        ),
-                      ],
-                    ),
-                  ),
+                  FlowerStats(router: widget.router,),
                   Padding(
                     padding: EdgeInsets.only(bottom: 4.h),
                     child: CommonContainer(

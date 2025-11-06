@@ -64,36 +64,7 @@ class FamilyScreen extends StatelessWidget {
               Row(
                 mainAxisAlignment: MainAxisAlignment.spaceBetween,
                 children: [
-                  CommonContainer(
-                    borderRadius: 15.r,
-                    width: 172.w,
-                    height: 180.h,
-                    borderColor: color.containerColors.pastelBgColor.withValues(
-                      alpha: 0.7,
-                    ),
-                    bgColor: color.containerColors.bgColor,
-                    child: ProportionalBlocks(
-                      height: 170.h,
-                      width: double.infinity,
-                      sections: [
-                        PercentSection(
-                          label: locale.family,
-                          percent: 30,
-                          color: color.containerColors.pastelBgColor,
-                        ),
-                        PercentSection(
-                          label: locale.parents,
-                          percent: 40,
-                          color: color.containerColors.pantoneBgColor,
-                        ),
-                        PercentSection(
-                          label: locale.friends,
-                          percent: 30,
-                          color: color.containerColors.bgColor,
-                        ),
-                      ],
-                    ),
-                  ),
+                 FamilySubCategory(),
                   CommonContainer(
                     borderRadius: 15.r,
                     height: 180.h,

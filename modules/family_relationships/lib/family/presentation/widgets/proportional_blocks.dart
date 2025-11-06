@@ -3,10 +3,6 @@ import 'package:family_relationships/family_relationships.dart';
 import 'package:flutter/material.dart';
 
 class ProportionalBlocks extends StatelessWidget {
-  final List<PercentSection> sections;
-  final double height;
-  final double width;
-
   const ProportionalBlocks({
     super.key,
     required this.sections,
@@ -14,108 +10,75 @@ class ProportionalBlocks extends StatelessWidget {
     this.width = 172,
   });
 
+  final List<PercentSection> sections;
+  final double height;
+  final double width;
+
   @override
   Widget build(BuildContext context) {
-    const double minHeight = 12;
-    const double minOverlay = 10.0;
-    const double minSpacing = 18.0;
-
-    final int total = sections.fold(0, (sum, e) => sum + e.percent);
-
-    List<double> idealHeights =
-        sections.map((e) => height * (e.percent / total)).toList();
-
-    List<double> heights = List.filled(sections.length, minHeight);
-    double totalMin = minHeight * sections.length;
-
-    if (totalMin < height) {
-      double extra = height - totalMin;
-      double sumIdeal = idealHeights.fold(0, (a, b) => a + b);
-      for (int i = 0; i < sections.length; i++) {
-        double share = idealHeights[i] / sumIdeal;
-        heights[i] = minHeight + extra * share;
-      }
-    }
-    // Если секций мало или height маленький, heights[i] будут равны minHeight
-
-    // 3. Считаем tops, регулируя overlay: если высота слишком мала, overlay уменьшаем
-    List<double> tops = [];
-    double top = 0;
-    for (int i = 0; i < heights.length; i++) {
-      tops.add(top);
-      // Настраиваемый overlay: если следующий блок маленький — overlay уменьшаем
-      double nextOverlay = minOverlay;
-      if (i < heights.length - 1) {
-        double h = heights[i + 1];
-        if (h < minHeight + minSpacing) {
-          nextOverlay = h - minSpacing;
-          if (nextOverlay < 0) nextOverlay = 0;
-        }
-        top += heights[i] - nextOverlay;
-      }
-    }
-
     final textStyle = context.themes.textStyles;
+    final double blockHeight = height / sections.length;
+    const double overlap = 6.0; // перекрытие в пикселях
 
     return SizedBox(
       width: width,
       height: height,
       child: Stack(
-        children: [
-          for (int i = 0; i < sections.length; i++)
-            Positioned(
-              left: 1,
-              right: 1,
-              top: tops[i],
-              child: Container(
-                height: height - tops[i],
-                width: double.infinity,
-                decoration: BoxDecoration(
-                    color: sections[i].color,
-                    borderRadius: BorderRadius.circular(14.r)),
-                child: Padding(
-                  padding:
-                       EdgeInsets.symmetric(horizontal: 10.w, vertical: 10.h),
-                  child: Row(
-                    mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                    crossAxisAlignment: CrossAxisAlignment.start,
-                    children: [
-                      Padding(
-                        padding: EdgeInsets.only(top: 4.h),
-                        child: Text(
-                          '${sections[i].label}:',
-                          style: textStyle.body.sbBody14,
-                          textAlign: TextAlign.center,
-                        ),
-                      ),
-                      Text.rich(
-                        TextSpan(
-                          children: [
-                            TextSpan(
-                              text: '${sections[i].percent}',
-                              style: textStyle.body.sbBody20,
-                            ),
-                            WidgetSpan(
-                              alignment: PlaceholderAlignment.top,
-                              child: Transform.translate(
-                                offset: const Offset(0, -4),
-                                child: Text(
-                                  '%',
-                                  style: textStyle.body.sbBody9
-                                      .copyWith(fontSize: 11),
-                                ),
+        clipBehavior: Clip.none,
+        children: List.generate(sections.length, (index) {
+          final section = sections[index];
+          final double top = index * (blockHeight - overlap);
+
+          return Positioned(
+            left: 1,
+            right: 1,
+            top: top,
+            child: Container(
+              height: blockHeight + overlap,
+              decoration: BoxDecoration(
+                color: section.color,
+                borderRadius: BorderRadius.only(
+                  topLeft: Radius.circular(index == 0 ? 15.r : 8.r),
+                  topRight: Radius.circular(index == 0 ? 15.r : 8.r),
+                  bottomLeft: Radius.circular(
+                      index == sections.length - 1 ? 15.r : 8.r),
+                  bottomRight: Radius.circular(
+                      index == sections.length - 1 ? 15.r : 8.r),
+                ),
+              ),
+              child: Padding(
+                padding: EdgeInsets.symmetric(horizontal: 12.w, vertical: 8.h),
+                child: Row(
+                  mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                  children: [
+                    Text(section.label, style: textStyle.body.sbBody14),
+                    Text.rich(
+                      TextSpan(
+                        children: [
+                          TextSpan(
+                            text: '${section.percent}',
+                            style: textStyle.body.sbBody20,
+                          ),
+                          WidgetSpan(
+                            alignment: PlaceholderAlignment.top,
+                            child: Transform.translate(
+                              offset: const Offset(0, -4),
+                              child: Text(
+                                '%',
+                                style: textStyle.body.sbBody9
+                                    .copyWith(fontSize: 11),
                               ),
                             ),
-                          ],
-                        ),
-                        textAlign: TextAlign.center,
-                      )
-                    ],
-                  ),
+                          ),
+                        ],
+                      ),
+                    ),
+                  ],
                 ),
               ),
             ),
-        ],
+          );
+        }),
       ),
     );
   }

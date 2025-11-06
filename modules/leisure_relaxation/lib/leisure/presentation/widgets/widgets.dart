@@ -6,3 +6,4 @@ export 'leisure_dash_activity.dart';
 export 'leisure_dashboard.dart';
 export 'leisure_last_activity.dart';
 export 'leisure_latest_activities.dart';
+export 'leisure_recommendation.dart';

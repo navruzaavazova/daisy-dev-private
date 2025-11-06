@@ -15,7 +15,7 @@ class ReportRepositoryImpl implements ReportRepository {
       ),
     );
 
-    final reports = result.reports?.map((e) => e.toEntity()).toList() ?? [];
+    final reports = result.reportData?.map((e) => e.toEntity()).toList() ?? [];
 
     return reports;
   }

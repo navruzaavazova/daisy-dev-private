@@ -12,6 +12,16 @@ class DaisyFlower extends StatelessWidget {
     this.navigateToMoney,
     this.navigateToHealth,
     this.navigateToLeisure,
+    required this.familyColor,
+    required this.familyPerc,
+    required this.workColor,
+    required this.workPerc,
+    required this.moneyColor,
+    required this.moneyPerc,
+    required this.healthColor,
+    required this.healthPerc,
+    required this.leisureColor,
+    required this.leisurePerc,
   });
 
   final Function()? navigateToWork;
@@ -19,6 +29,18 @@ class DaisyFlower extends StatelessWidget {
   final Function()? navigateToMoney;
   final Function()? navigateToHealth;
   final Function()? navigateToLeisure;
+
+  final int workColor;
+  final int familyColor;
+  final int moneyColor;
+  final int healthColor;
+  final int leisureColor;
+
+  final int workPerc;
+  final int familyPerc;
+  final int moneyPerc;
+  final int healthPerc;
+  final int leisurePerc;
 
   static double petalSizeMax = 125.w;
   static double iconSize = 27;
@@ -32,8 +54,7 @@ class DaisyFlower extends StatelessWidget {
 
   double get _center => R(petalSizeMax, gap) + petalSizeMax / 2;
 
-
-    static const List<double> iconAngles = [
+  static const List<double> iconAngles = [
     272.6, // top
     347, // top-right
     54, // bottom-right
@@ -46,11 +67,36 @@ class DaisyFlower extends StatelessWidget {
     final double radius = R(petalSizeMax, gap);
 
     final petals = <_PetalSpec>[
-      _PetalSpec(color: 89, angle: 270, onTap: navigateToWork),
-      _PetalSpec(color: 68, angle: 342, onTap: navigateToHealth),
-      _PetalSpec(color: 44, angle: 54, onTap: navigateToFamily),
-      _PetalSpec(color: 25, angle: 126, onTap: navigateToMoney),
-      _PetalSpec(color: 12, angle: 198, onTap: navigateToLeisure),
+      _PetalSpec(
+        color: workColor,
+        percentage: workPerc,
+        angle: 270,
+        onTap: navigateToWork,
+      ),
+      _PetalSpec(
+        color: healthColor,
+        percentage: healthPerc,
+        angle: 342,
+        onTap: navigateToHealth,
+      ),
+      _PetalSpec(
+        color: familyColor,
+        percentage: familyPerc,
+        angle: 54,
+        onTap: navigateToFamily,
+      ),
+      _PetalSpec(
+        color: moneyColor,
+        percentage: moneyPerc,
+        angle: 126,
+        onTap: navigateToMoney,
+      ),
+      _PetalSpec(
+        color: leisureColor,
+        percentage: leisurePerc,
+        angle: 198,
+        onTap: navigateToLeisure,
+      ),
     ];
     final assets = Assets.icons;
     final iconWidgets = [
@@ -75,12 +121,16 @@ class DaisyFlower extends StatelessWidget {
                 petalSizeMax: petalSizeMax,
                 petalColor: p.color,
                 angle: p.angle,
-                targetSize: 100,
+                targetSize: p.percentage,
               ),
             for (int i = 0; i < 5; i++)
               _buildPentagonIcon(
                 angleDeg: iconAngles[i],
-                radius: i == 1 ? iconRadius * 0.69 : i == 0? iconRadius * 0.71: iconRadius * 0.74,
+                radius: i == 1
+                    ? iconRadius * 0.69
+                    : i == 0
+                        ? iconRadius * 0.71
+                        : iconRadius * 0.74,
                 center: _center,
                 icon: iconWidgets[i],
               ),
@@ -116,8 +166,7 @@ class DaisyFlower extends StatelessWidget {
       width: size,
       height: size,
       child: GestureDetector(
-        behavior:
-            HitTestBehavior.translucent,
+        behavior: HitTestBehavior.translucent,
         onTap: onTap,
         child: const SizedBox.expand(),
       ),
@@ -144,7 +193,13 @@ class DaisyFlower extends StatelessWidget {
 
 class _PetalSpec {
   final int color;
+  final int percentage;
   final double angle;
   final VoidCallback? onTap;
-  const _PetalSpec({required this.color, required this.angle, this.onTap});
+  const _PetalSpec({
+    required this.color,
+    required this.percentage,
+    required this.angle,
+    this.onTap,
+  });
 }

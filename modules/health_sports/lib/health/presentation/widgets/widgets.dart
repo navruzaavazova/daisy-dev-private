@@ -7,5 +7,6 @@ export 'health_activity_detail.dart';
 export 'health_activity_wrapper.dart';
 export 'health_ai_recommendation.dart';
 export 'health_records_stats.dart';
+export 'health_sub_category_bars.dart';
 export 'icon_bar.dart';
 export 'rest_time_widget.dart';

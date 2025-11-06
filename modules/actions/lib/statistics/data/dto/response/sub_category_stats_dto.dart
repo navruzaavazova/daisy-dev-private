@@ -7,44 +7,44 @@ part 'sub_category_stats_dto.g.dart';
 )
 class SubCategoryStatsDto {
   const SubCategoryStatsDto({
-    required this.subcategoryId,
-    required this.subcategoryName,
-    required this.completed,
-    required this.notCompleted,
-    required this.total,
-    required this.completionRatePercentage,
-    required this.totalPlannedDuration,
-    required this.totalActualSpentTime,
-    required this.totalPlannedDurationInSeconds,
-    required this.totalActualSpentTimeInSeconds,
-    required this.totalPlannedDurationInMinutes,
-    required this.totalActualSpentTimeInMinutes,
-    required this.totalPlannedDurationInHours,
-    required this.totalActualSpentTimeInHours,
-    required this.efficiencyPercentage,
-    required this.timeVarianceSeconds,
-    required this.timeVarianceHours,
+    this.subCategoryId,
+    this.subCategoryName,
+    this.completed,
+    this.notCompleted,
+    this.total,
+    this.completionRatePercentage,
+    this.totalPlannedDuration,
+    this.totalActualSpentTime,
+    this.totalPlannedDurationInSeconds,
+    this.totalActualSpentTimeInSeconds,
+    this.totalPlannedDurationInMinutes,
+    this.totalActualSpentTimeInMinutes,
+    this.totalPlannedDurationInHours,
+    this.totalActualSpentTimeInHours,
+    this.efficiencyPercentage,
+    this.timeVarianceSeconds,
+    this.timeVarianceHours,
   });
   factory SubCategoryStatsDto.fromJson(Map<String, dynamic> json) =>
       _$SubCategoryStatsDtoFromJson(json);
 
-  final int subcategoryId;
-  final String subcategoryName;
-  final int completed;
-  final int notCompleted;
-  final int total;
-  final double completionRatePercentage;
-  final String totalPlannedDuration;
-  final String totalActualSpentTime;
-  final int totalPlannedDurationInSeconds;
-  final int totalActualSpentTimeInSeconds;
-  final int totalPlannedDurationInMinutes;
-  final int totalActualSpentTimeInMinutes;
-  final int totalPlannedDurationInHours;
-  final int totalActualSpentTimeInHours;
-  final double efficiencyPercentage;
-  final int timeVarianceSeconds;
-  final int timeVarianceHours;
+  final int? subCategoryId;
+  final String? subCategoryName;
+  final int? completed;
+  final int? notCompleted;
+  final int? total;
+  final num? completionRatePercentage;
+  final String? totalPlannedDuration;
+  final String? totalActualSpentTime;
+  final int? totalPlannedDurationInSeconds;
+  final int? totalActualSpentTimeInSeconds;
+  final int? totalPlannedDurationInMinutes;
+  final int? totalActualSpentTimeInMinutes;
+  final int? totalPlannedDurationInHours;
+  final int? totalActualSpentTimeInHours;
+  final num? efficiencyPercentage;
+  final num? timeVarianceSeconds;
+  final num? timeVarianceHours;
 }
 
 

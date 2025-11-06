@@ -1,3 +1,5 @@
+import 'package:actions/actions.dart';
+import 'package:ai_assistant/ai_assistant.dart';
 import 'package:common_base/common_base.dart';
 import 'package:flutter/material.dart';
 import 'package:leisure_relaxation/leisure_relaxation.dart';
@@ -6,8 +8,10 @@ class LeisureScreen extends StatelessWidget {
   const LeisureScreen({
     super.key,
     required this.router,
+     this.module = const ActivitiesDiModule(),
   });
   final LeisureRouter router;
+  final ActivitiesDiModule module;
 
   @override
   Widget build(BuildContext context) {
@@ -25,7 +29,7 @@ class LeisureScreen extends StatelessWidget {
           size: 24.h,
           borderWidth: 2,
           imageUrl:
-              'https://images.unsplash.com/photo-1575936123452-b67c3203c357?fm=jpg&q=60&w=3000&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxzZWFyY2h8Mnx8aW1hZ2V8ZW58MHx8MHx8fDA%3D',
+              '',
         ),
         leftIconPress: () => router.navigateToBack(context),
         leftIcon: asset.backMain.svg(width: 17, height: 16),
@@ -60,11 +64,39 @@ class LeisureScreen extends StatelessWidget {
               bgColor: color.containerColors.bgColor,
               child: LeisureBalance(),
             ),
-            LeisureLatestActivities(
-              onTap: () => router.navigateToLeisureActivity(context),
+            DiScopeWidget(
+      module: module,
+      child: BlocDisposer<GetActivitiesBloc>(
+        create: (context) => module.get<GetActivitiesBloc>(),
+        builder: (_, bloc) {
+          return BlocProvider<GetActivitiesBloc>(
+            create: (_) => bloc,
+            child: LeisureLatestActivities(
+              router: router,
+              onTap: () => router.navigateToLeisureActivity(
+                context: context,
+                categoryId: 4,
+                categoryName: locale.leisure,
+              ),
             ),
+
+          );
+        },
+      ),
+    ),
+
           ],
         ),
+      ),
+      bottomSheet: Container(
+        color: color.bgColors.bgCadmiumGreen,
+        padding: EdgeInsets.only(
+          left: 10.w,
+          right: 10.w,
+          top: 5.h,
+          bottom: 20.h,
+        ),
+        child: const AssistantTextField(),
       ),
     );
   }

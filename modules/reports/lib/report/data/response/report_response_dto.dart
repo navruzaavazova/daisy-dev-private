@@ -6,11 +6,11 @@ part 'report_response_dto.g.dart';
 @JsonSerializable(fieldRename: FieldRename.snake)
 class ReportResponseDto {
   const ReportResponseDto({
-    this.reports,
+    this.reportData,
   });
 
   factory ReportResponseDto.fromJson(Map<String, dynamic> json) =>
       _$ReportResponseDtoFromJson(json);
 
-  final List<ReportDto>? reports;
+  final List<ReportDto>? reportData;
 }

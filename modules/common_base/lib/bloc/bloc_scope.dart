@@ -27,6 +27,10 @@ class BlocScope extends StatelessWidget {
           create: (context) => BalanceStatsBloc(
             balanceStatsUseCase: diModule.get<BalanceStatsUseCase>(),
           ),
+        ),BlocProvider(
+          create: (context) => SummaryStatsBloc(
+            summaryStatsUseCase: diModule.get<SummaryStatsUseCase>(),
+          ),
         ),
         BlocProvider(
           create: (context) => GetEventsListBloc(
@@ -91,6 +95,9 @@ class BlocScope extends StatelessWidget {
         ),
         BlocProvider(
           create: (context) => diModule.get<GetSubCategoryStatsBloc>(),
+        ),
+        BlocProvider(
+          create: (context) => diModule.get<CategoryStatsBloc>(),
         ),
       ],
       child: child,

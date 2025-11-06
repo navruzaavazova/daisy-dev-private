@@ -15,7 +15,8 @@ class _ActivtyTimeState extends State<ActivtyTime> {
   void initState() {
     super.initState();
     context.read<GetSubCategoryStatsBloc>().add(SetGetSubCategoryStatsEvent(
-        startTime: DateTime.now().toUtc(), endTime: DateTime.now().toUtc(),
+        startTime: DateTime.now().toUtc(),
+        endTime: DateTime.now().toUtc(),
         categoryId: 2));
   }
 
@@ -27,8 +28,28 @@ class _ActivtyTimeState extends State<ActivtyTime> {
     final locale = context.healthLocale;
     return BlocBuilder<GetSubCategoryStatsBloc, GetSubCategoryStatsState>(
       builder: (context, state) {
-       final item = state.subCategoryStats
-    ?.firstWhere((e) => e.subcategoryId == 7,);
+        final item = state.subCategoryStats?.firstWhere(
+          (e) => e.subCategoryId == 7,
+          orElse: () => const SubCategoryStatsModel(
+            subCategoryId: 0,
+            subCategoryName: '',
+            completed: 0,
+            notCompleted: 0,
+            total: 0,
+            completionRatePercentage: 0,
+            totalPlannedDuration: '00:00:00',
+            totalActualSpentTime: '00:00:00',
+            totalPlannedDurationInSeconds: 0,
+            totalActualSpentTimeInSeconds: 0,
+            totalPlannedDurationInMinutes: 0,
+            totalActualSpentTimeInMinutes: 0,
+            totalPlannedDurationInHours: 0,
+            totalActualSpentTimeInHours: 0,
+            efficiencyPercentage: 0,
+            timeVarianceSeconds: 0,
+            timeVarianceHours: 0,
+          ),
+        );
         return ClockFace(
           duration: item?.totalActualSpentTime ?? "00:00:00",
           textStyle: textStyle.body.sbBody32.copyWith(

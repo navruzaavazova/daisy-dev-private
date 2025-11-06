@@ -2,7 +2,6 @@ import 'package:common_base/common_base.dart';
 import 'package:flutter/material.dart';
 
 class CustomSegmentedControl extends StatefulWidget {
-
   const CustomSegmentedControl({
     required this.segment1,
     required this.segment2,
@@ -10,28 +9,62 @@ class CustomSegmentedControl extends StatefulWidget {
     required this.height,
     this.width = double.infinity,
     this.segment3,
+    this.selectedSegment, // <-- добавлено
     super.key,
   });
+
   final String segment1;
   final String segment2;
   final String? segment3;
   final ValueChanged<String> onSegmentChosen;
   final double height;
   final double width;
+  final String? selectedSegment; // <-- добавлено
 
   @override
-  State<CustomSegmentedControl> createState() => _CustomSegmentedControlState();
+  State<CustomSegmentedControl> createState() =>
+      _CustomSegmentedControlState();
 }
 
 class _CustomSegmentedControlState extends State<CustomSegmentedControl> {
   int selectedIndex = 0;
 
   @override
+  void initState() {
+    super.initState();
+    _updateSelectedIndexFromSegment();
+  }
+
+  @override
+  void didUpdateWidget(covariant CustomSegmentedControl oldWidget) {
+    super.didUpdateWidget(oldWidget);
+    // если selectedSegment обновился — пересчитать индекс
+    if (oldWidget.selectedSegment != widget.selectedSegment) {
+      _updateSelectedIndexFromSegment();
+    }
+  }
+
+  void _updateSelectedIndexFromSegment() {
+    final segments = [
+      widget.segment1,
+      widget.segment2,
+      if (widget.segment3 != null) widget.segment3!,
+    ];
+
+    if (widget.selectedSegment != null) {
+      final idx = segments.indexOf(widget.selectedSegment!);
+      if (idx != -1) {
+        selectedIndex = idx;
+      }
+    }
+  }
+
+  @override
   Widget build(BuildContext context) {
     final segments = [
       widget.segment1,
       widget.segment2,
-      if (widget.segment3 != null) widget.segment3!
+      if (widget.segment3 != null) widget.segment3!,
     ];
 
     final count = segments.length;
@@ -44,9 +77,7 @@ class _CustomSegmentedControlState extends State<CustomSegmentedControl> {
       decoration: BoxDecoration(
         color: color.colorTransparent.transparent,
         borderRadius: BorderRadius.circular(10.r),
-        border: Border.all(
-          color: color.switcherColors.white,
-        ),
+        border: Border.all(color: color.switcherColors.white),
       ),
       child: LayoutBuilder(
         builder: (context, constraints) {

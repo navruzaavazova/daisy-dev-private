@@ -74,25 +74,12 @@ class RestTimeWidget extends StatelessWidget {
           ),
           Column(
             mainAxisAlignment: MainAxisAlignment.end,
+            
             spacing: 10.h,
             children: [
               SizedBox(
                 height: 84.h,
-                child: Row(
-                  mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                  spacing: 10.w,
-                  children: bars.map(
-                    (bar) {
-                      return IconBar(
-                        icon: bar.iconName,
-                        done: bar.done,
-                        total: bar.total,
-                        globalMax: globalMax,
-                      );
-                    },
-                  ).toList(),
-                ),
-              ),
+                child: HealthSubCategoryBars(categoryId: 2)),
 
               HealthAiRecommendation(),
             ],

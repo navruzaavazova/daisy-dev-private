@@ -1,6 +1,5 @@
 import 'package:common_base/common_base.dart';
 import 'package:flutter/material.dart';
-import 'package:leisure_relaxation/leisure_relaxation.dart';
 
 class LeisureLastActivity extends StatelessWidget {
   const LeisureLastActivity({
@@ -19,7 +18,6 @@ class LeisureLastActivity extends StatelessWidget {
   Widget build(BuildContext context) {
     final color = context.themes.colors;
     final textStyle = context.themes.textStyles;
-    final locale = context.appLocale;
 
     return CommonContainer(
       borderRadius: 15.r,
@@ -47,7 +45,7 @@ class LeisureLastActivity extends StatelessWidget {
                       style: textStyle.body.rBody9,
                     ),
                     Text(
-                      '$days ${locale.ago}',
+                      days,
                       style: textStyle.body.rBody9,
                     ),
                   ],

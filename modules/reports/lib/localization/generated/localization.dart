@@ -177,6 +177,12 @@ abstract class L10n {
   /// In en, this message translates to:
   /// **'History'**
   String get history;
+
+  /// No description provided for @subCategories.
+  ///
+  /// In en, this message translates to:
+  /// **'Categories in'**
+  String get subCategories;
 }
 
 class _L10nDelegate extends LocalizationsDelegate<L10n> {

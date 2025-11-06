@@ -8,12 +8,12 @@ part of 'report_response_dto.dart';
 
 ReportResponseDto _$ReportResponseDtoFromJson(Map<String, dynamic> json) =>
     ReportResponseDto(
-      reports: (json['reports'] as List<dynamic>?)
+      reportData: (json['report_data'] as List<dynamic>?)
           ?.map((e) => ReportDto.fromJson(e as Map<String, dynamic>))
           .toList(),
     );
 
 Map<String, dynamic> _$ReportResponseDtoToJson(ReportResponseDto instance) =>
     <String, dynamic>{
-      'reports': instance.reports,
+      'report_data': instance.reportData,
     };

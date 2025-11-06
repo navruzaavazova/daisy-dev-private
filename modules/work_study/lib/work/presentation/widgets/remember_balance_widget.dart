@@ -27,7 +27,9 @@ class _RememberBalanceWidgetState extends State<RememberBalanceWidget> {
     return BlocBuilder<BalanceStatsBloc, BalanceStatsState>(
       builder: (context, state) {
         if (state.status.isLoading) {
-          return const Center(child: CircularProgressIndicator());
+          return Center(child: CircularProgressIndicator(
+            color: color.button.bgSecondary
+          ));
         }
 
         final balanceStats = state.balanceStats; // теперь это объект с period и data

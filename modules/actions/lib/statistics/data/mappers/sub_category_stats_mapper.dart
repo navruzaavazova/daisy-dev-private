@@ -3,8 +3,8 @@ import 'package:actions/actions.dart';
 extension SubCategoryStatsMapper on SubCategoryStatsDto {
   SubCategoryStatsModel toEntity() {
     return SubCategoryStatsModel(
-      subcategoryId: subcategoryId,
-      subcategoryName: subcategoryName,
+      subCategoryId: subCategoryId,
+      subCategoryName: subCategoryName,
       completed: completed,
       notCompleted: notCompleted,
       total: total,

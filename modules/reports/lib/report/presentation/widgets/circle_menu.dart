@@ -18,10 +18,10 @@ class CircleMenu extends StatelessWidget {
 
     final icons = [
       icon.workIcon,
-      icon.homeIcon,
       icon.heartIcon,
-      icon.moneyIcon,
+      icon.homeIcon,
       icon.restIcon,
+      icon.moneyIcon,
     ];
 
     return Container(
@@ -30,10 +30,11 @@ class CircleMenu extends StatelessWidget {
       child: Row(
         mainAxisAlignment: MainAxisAlignment.spaceEvenly,
         children: List.generate(icons.length, (index) {
-          final isSelected = selectedIndex == index;
+          final displayIndex = index + 1; // индексация с 1
+          final isSelected = selectedIndex == displayIndex;
 
           return GestureDetector(
-            onTap: () => onSelected(index),
+            onTap: () => onSelected(displayIndex),
             child: AnimatedContainer(
               duration: const Duration(milliseconds: 200),
               height: 46.h,

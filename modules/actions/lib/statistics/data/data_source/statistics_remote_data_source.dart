@@ -65,7 +65,7 @@ class StatisticsRemoteDataSource {
   Future<List<SubCategoryStatsDto>> getSubCategoryStats(
       StatsQueryDto query) async {
     return _apiService.get(
-      Endpoints.categoryStats,
+      Endpoints.subCategoryStats,
       params: query.toJson(),
       parser: ListParser(
         SubCategoryStatsDto.fromJson,

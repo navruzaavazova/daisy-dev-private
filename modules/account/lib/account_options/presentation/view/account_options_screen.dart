@@ -117,22 +117,7 @@ class AccountOptionsScreen extends StatelessWidget {
                       style: textStyle.body.rBody12,
                     ),
                   ),
-                  CustomButton(
-                    onPressed: () => router.navigateToCalendar(context),
-                    width: double.infinity,
-                    height: 40.h,
-                    borderRadius: 15.r,
-                    buttonColor: color.button.bgPrimary.withValues(
-                      alpha: 0.5,
-                    ),
-                    borderColor: color.button.bgPrimary.withValues(
-                      alpha: 0.5,
-                    ),
-                    child: Text(
-                      locale.calendar,
-                      style: textStyle.body.rBody12,
-                    ),
-                  ),
+        
                 ],
               ),
             );

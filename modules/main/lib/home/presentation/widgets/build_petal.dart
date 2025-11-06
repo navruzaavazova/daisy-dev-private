@@ -28,7 +28,7 @@ class BuildPetal extends StatelessWidget {
       return CustomPetal20(
         color: color,
         angle: angleDeg,
-        size: 90,
+        size: 95,
       );
     } else if (targetSize <= 40) {
       return CustomPetal40(

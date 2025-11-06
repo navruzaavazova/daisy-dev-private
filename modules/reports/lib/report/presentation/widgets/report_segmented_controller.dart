@@ -7,30 +7,65 @@ class ReportSegmentedController extends StatefulWidget {
     required this.segment2,
     required this.onSegmentChosen,
     required this.height,
+    required this.selectedSegment,
     this.width = double.infinity,
     this.segment3,
     super.key,
   });
+
   final String segment1;
   final String segment2;
   final String? segment3;
+  final String selectedSegment;
   final ValueChanged<String> onSegmentChosen;
   final double height;
   final double width;
 
   @override
-  State<ReportSegmentedController> createState() => _ReportSegmentedControllerState();
+  State<ReportSegmentedController> createState() =>
+      _ReportSegmentedControllerState();
 }
 
 class _ReportSegmentedControllerState extends State<ReportSegmentedController> {
   int selectedIndex = 0;
 
   @override
+  void initState() {
+    super.initState();
+    _updateSelectedIndex();
+  }
+
+  @override
+  void didUpdateWidget(covariant ReportSegmentedController oldWidget) {
+    super.didUpdateWidget(oldWidget);
+    // если родитель сменил selectedSegment — обновляем выделение
+    if (oldWidget.selectedSegment != widget.selectedSegment) {
+      _updateSelectedIndex();
+    }
+  }
+
+  void _updateSelectedIndex() {
+    final segments = [
+      widget.segment1,
+      widget.segment2,
+      if (widget.segment3 != null) widget.segment3!,
+    ];
+
+    // ищем индекс по тексту сегмента
+    final index = segments.indexOf(widget.selectedSegment);
+    if (index != -1) {
+      selectedIndex = index;
+    } else {
+      selectedIndex = 0;
+    }
+  }
+
+  @override
   Widget build(BuildContext context) {
     final segments = [
       widget.segment1,
       widget.segment2,
-      if (widget.segment3 != null) widget.segment3!
+      if (widget.segment3 != null) widget.segment3!,
     ];
 
     final count = segments.length;
@@ -43,9 +78,7 @@ class _ReportSegmentedControllerState extends State<ReportSegmentedController> {
       decoration: BoxDecoration(
         color: color.colorTransparent.transparent,
         borderRadius: BorderRadius.circular(21.r),
-        border: Border.all(
-          color: color.switcherColors.white,
-        ),
+        border: Border.all(color: color.switcherColors.white),
       ),
       child: LayoutBuilder(
         builder: (context, constraints) {
@@ -68,7 +101,6 @@ class _ReportSegmentedControllerState extends State<ReportSegmentedController> {
               Row(
                 children: List.generate(count, (index) {
                   final isSelected = index == selectedIndex;
-
                   return Expanded(
                     child: GestureDetector(
                       onTap: () {

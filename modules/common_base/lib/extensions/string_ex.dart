@@ -37,10 +37,8 @@ extension StringEx on String {
   }
 
   PeriodEnum get toConvertPeriod => switch (toLowerCase()) {
-        'day' => PeriodEnum.day,
         'week' => PeriodEnum.week,
         'month' => PeriodEnum.month,
-        'year' => PeriodEnum.year,
         _ => PeriodEnum.unknown,
       };
 }

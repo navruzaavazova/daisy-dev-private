@@ -8,9 +8,9 @@ abstract class CategoryStatsEvent {
 
 class SetCategoryStatsEvent extends CategoryStatsEvent {
   const SetCategoryStatsEvent({
-    required this.startTime,
-    required this.endTime,
-    required this.categoryId,
+    this.startTime,
+    this.endTime,
+     this.categoryId,
   });
   final DateTime? startTime;
   final DateTime? endTime;

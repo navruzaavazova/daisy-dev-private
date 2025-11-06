@@ -51,4 +51,7 @@ class L10nEn extends L10n {
 
   @override
   String get history => 'History';
+
+  @override
+  String get subCategories => 'Categories in';
 }
