@@ -13,13 +13,26 @@ class LeisureRouterImpl implements LeisureRouter {
       );
 
   @override
-  void navigateToLeisureActivity({
+  Future<void> navigateToLeisureActivity({
     required BuildContext context,
     required categoryId,
     required categoryName,
   }) =>
       context.router.push(
         ActivitiesScreenRoute(
+          categoryId: categoryId,
+          categoryName: categoryName,
+        ),
+      );
+
+  @override
+  Future<void> navigateToEvents({
+    required BuildContext context,
+    required String categoryName,
+    required int categoryId,
+  }) =>
+      context.router.push(
+        EventsScreenRoute(
           categoryId: categoryId,
           categoryName: categoryName,
         ),

@@ -54,6 +54,8 @@ class Endpoints {
   static const stripeWebhook = '/api/v1/billing/stripe/subscription/webhook/';
 
   //Google calendar
+  static const calendarAuthCode =
+      '/api/v1/accounts/auth/google/authorization-token/';
   static const calendarList = '/api/v1/calendars/google/';
   static const importGoogleCalendarEvents =
       '/api/v1/calendars/google/{calendar_id}/import-events/';
@@ -117,4 +119,8 @@ class Endpoints {
   static const healthStats = '/api/v1/stats/health-records/';
 
   static const subCategoryStats = '/api/v1/stats/sub-category/';
+
+  //Garmin
+
+  //Whoop
 }

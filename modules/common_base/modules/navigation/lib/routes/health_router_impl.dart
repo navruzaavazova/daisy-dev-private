@@ -24,14 +24,35 @@ class HealthRouterImpl implements HealthRouter {
       );
 
   @override
-  void navigateToHealthRecords({
+  Future<void> navigateToHealthRecords({
     required BuildContext context,
     required int activityId,
     required int user,
-  }) => context.router.push(
-        HealthRecordsScreenRoute(
-          activityId: activityId,
-          user: user
+  }) =>
+      context.router.push(
+        HealthRecordsScreenRoute(activityId: activityId, user: user),
+      );
+
+  @override
+  Future<void> navigateToEvents({
+    required BuildContext context,
+    required String categoryName,
+    required int categoryId,
+  }) =>
+      context.router.push(
+        EventsScreenRoute(
+          categoryId: categoryId,
+          categoryName: categoryName,
         ),
       );
+
+  @override
+  Future<void> navigateToActivities(
+          {required BuildContext context,
+          required int categoryId,
+          required String categoryName}) =>
+      context.router.push(ActivitiesScreenRoute(
+        categoryId: categoryId,
+        categoryName: categoryName,
+      ));
 }

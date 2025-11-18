@@ -7,7 +7,7 @@ abstract interface class StatisticsRepository {
       {required StatsQueryUseCaseParams params});
 
   Future<BalanceRootModel> getBalanceStats(
-      {required StatsQueryUseCaseParams params});
+      {required StatsBalanceQueryUseCaseParams params});
 
   Future<List<CategoryStatsResponseModel>> getCategoryStats(
       {required StatsQueryUseCaseParams params});

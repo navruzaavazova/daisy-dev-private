@@ -14,19 +14,8 @@ class _LeisureDashboardState extends State<LeisureDashboard> {
   @override
   void initState() {
     super.initState();
-    final now = DateTime.now();
-    final startDate = now.subtract(Duration(days: now.weekday - 1));
-    final endDate = startDate.add(const Duration(days: 6));
-
-    context.read<GetSubCategoryStatsBloc>().add(
-          SetGetSubCategoryStatsEvent(
-            categoryId: 4,
-            startTime: startDate,
-            endTime: endDate,
-          ),
-        );
+    context.read<BalanceStatsBloc>().add(SetBalanceStatsEvent(period: 'week'));
   }
-
 
   @override
   Widget build(BuildContext context) {
@@ -40,96 +29,97 @@ class _LeisureDashboardState extends State<LeisureDashboard> {
         left: 12.w,
         right: 12.w,
       ),
-      child: BlocBuilder<GetSubCategoryStatsBloc, GetSubCategoryStatsState>(
-        builder: (context, state) {
-          final categories = state.subCategoryStats ?? [];
+      child: BlocBuilder<BalanceStatsBloc, BalanceStatsState>(
+          builder: (context, state) {
+        final leisure = state.balanceStats?.data.firstWhere(
+          (e) => e.categoryId == 4,
+          orElse: () => BalanceStatsResponseModel(
+            categoryId: 4,
+            categoryName: "Leisure",
+            categorySlug: 'leisure',
+            plannedHours: 0,
+            actualHours: 0,
+            plannedDuration: "",
+            actualDuration: "",
+            difference: 0,
+            percentage: 0,
+            balanceStatus: "norm",
+            subcategories: [],
+            period: "",
+            startDate: "",
+            endDate: "",
+          ),
+        );
 
-          
-           final totalDuration = categories.fold<int>(
-            0,
-            (sum, e) => sum + e.totalActualSpentTimeInSeconds!.toInt(),
-          );
+        final totalDuration = leisure?.actualDuration ?? "00:00:00";
+        final categories = leisure?.subcategories ?? [];
 
-          String formatDuration(int seconds) {
-            final h = (seconds ~/ 3600).toString().padLeft(2, '0');
-            final m = ((seconds % 3600) ~/ 60).toString().padLeft(2, '0');
-            final s = (seconds % 60).toString().padLeft(2, '0');
-            return '$h:$m:$s';
-          }
-
-          return Row(
-            mainAxisAlignment: MainAxisAlignment.spaceBetween,
-            children: [
-              Column(
-                spacing: 5.h,
-                children: [
-                  Column(
-                    crossAxisAlignment: CrossAxisAlignment.start,
-                    children: [
-                      Text(
-                        locale.restTime,
-                        style: textStyle.body.sbBody14,
-                      ),
-                      ClockFace(
-                        duration: formatDuration(totalDuration),
-                        textStyle: textStyle.body.sbBody32.copyWith(
-                          color: color.textColors.textDarkPastelGreen,
-                        ),
-                      ),
-                    ],
-                  ),
-                  LeisureRecommendation(),
-
-                ],
-              ),
-              Column(
-                spacing: 6.h,
-                children: [
-                  Padding(
-                    padding: EdgeInsets.only(
-                      top: 3.h,
-                      bottom: 11.h,
+        return Row(
+          mainAxisAlignment: MainAxisAlignment.spaceBetween,
+          children: [
+            Column(
+              spacing: 5.h,
+              children: [
+                Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    Text(
+                      locale.restTime,
+                      style: textStyle.body.sbBody14,
                     ),
-                    child: CustomSegmentedControl(
-                      width: 158.w,
-                      segment1: locale.week,
-                      segment2: locale.month,
-                      onSegmentChosen: (value) {
-                        final now = DateTime.now();
-                        late DateTime start, end;
-
-                        if (value == locale.week) {
-                          start = now.subtract(Duration(days: now.weekday - 1));
-                          end = start.add(const Duration(days: 6));
-                        } else {
-                          start = DateTime(now.year, now.month, 1);
-                          end = DateTime(now.year, now.month + 1, 0);
-                        }
-
-                        context.read<GetSubCategoryStatsBloc>().add(
-                              SetGetSubCategoryStatsEvent(
-                                categoryId: 4,
-                                startTime: start,
-                                endTime: end,
+                    ClockFace(
+                      duration: totalDuration,
+                      textStyle: textStyle.body.sbBody32.copyWith(
+                        color: color.textColors.textDarkPastelGreen,
+                      ),
+                    ),
+                  ],
+                ),
+                LeisureRecommendation(),
+              ],
+            ),
+            Column(
+              spacing: 6.h,
+              children: [
+                Padding(
+                  padding: EdgeInsets.only(
+                    top: 3.h,
+                    bottom: 11.h,
+                  ),
+                  child: CustomSegmentedControl(
+                    width: 158.w,
+                    segment1: locale.week,
+                    segment2: locale.month,
+                    onSegmentChosen: (value) {
+                      if (value == locale.week) {
+                        context.read<BalanceStatsBloc>().add(
+                              SetBalanceStatsEvent(
+                                period: 'week',
                               ),
                             );
-                      },
-                      height: 20.h,
+                      } else {
+                        context.read<BalanceStatsBloc>().add(
+                              SetBalanceStatsEvent(
+                                period: 'month',
+                              ),
+                            );
+                      }
+                    },
+                    height: 20.h,
+                  ),
+                ),
+                if (categories.isNotEmpty)
+                  ...categories.map(
+                    (sub) => LeisureDashActivity(
+                      title: sub.subcategoryName,
+                      duration: sub.actualDuration,
                     ),
                   ),
-                  if (categories.isNotEmpty)
-                    ...categories.map(
-                      (sub) => LeisureDashActivity(
-                        title: sub.subCategoryName ?? 'Unknown',
-                        duration: formatDuration(sub.totalActualSpentTimeInSeconds ?? 0))
-
-                    )
-                ],
-              ),
-            ],
-          );
-        }
-      ),
+              ],
+            ),
+          ],
+        );
+      }),
     );
   }
 }

@@ -351,6 +351,7 @@ class _AddEventScreenState extends State<AddEventScreen> {
                               ),
                             );
                           }
+                         
                         },
                         borderRadius: 8.r,
                         buttonColor: color.button.bgPrimary,

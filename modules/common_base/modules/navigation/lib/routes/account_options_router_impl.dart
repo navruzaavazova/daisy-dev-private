@@ -8,8 +8,8 @@ class AccountOptionsRouterImpl implements AccountOptionsRouter {
   void navigateToBack(BuildContext context) => context.router.pop();
 
   @override
-  void navigateToStart(BuildContext context) => context.router.replace(
-        StartScreenRoute(),
+  void navigateToStart(BuildContext context) => context.router.replaceAll(
+        [StartScreenRoute()],
       );
 
   @override
@@ -21,6 +21,6 @@ class AccountOptionsRouterImpl implements AccountOptionsRouter {
 
   @override
   void navigateToCalendar(BuildContext context) => context.router.push(
-        CalendarScreenRoute(),
+        GoogleCalendarScreenRoute(),
       );
 }

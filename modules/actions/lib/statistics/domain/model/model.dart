@@ -4,6 +4,7 @@ export 'balance_sub_category_model.dart';
 export 'category_stats_response_model.dart';
 export 'daily_stats_response_model.dart';
 export 'health_stats_model.dart';
+export 'stats_balance_query_use_case_params.dart';
 export 'stats_query_use_case_params.dart';
 export 'sub_category_stats_model.dart';
 export 'summary_stats_response_model.dart';

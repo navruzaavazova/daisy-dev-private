@@ -7,11 +7,7 @@ abstract class BalanceStatsEvent {
 
 class SetBalanceStatsEvent extends BalanceStatsEvent {
   const SetBalanceStatsEvent({
-   this.startTime,
-    this.endTime,
-    this.categoryId,
+    required this.period,
   });
-  final DateTime? startTime;
-  final DateTime? endTime;
-  final int? categoryId;
+  final String period;
 }

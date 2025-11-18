@@ -244,6 +244,7 @@ class _AddActivityState extends State<AddActivity> {
                                       _endTimeController.text,
                                     ),
                                     status: _selectedStatus ?? "in_progress",
+                                    source: "manual"
                                   ),
                                 );
                               },

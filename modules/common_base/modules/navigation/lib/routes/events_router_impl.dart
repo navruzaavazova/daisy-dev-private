@@ -5,7 +5,7 @@ import 'package:navigation/navigation.dart';
 
 class EventsRouterImpl implements EventsRouter {
   @override
-  void navigateToAddEvent({
+  Future<void> navigateToAddEvent({
     required BuildContext context,
     required int categoryId,
   }) =>

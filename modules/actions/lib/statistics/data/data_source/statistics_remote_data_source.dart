@@ -30,7 +30,7 @@ class StatisticsRemoteDataSource {
     );
   }
   Future<BalanceRootStatsResponseDto> getBalanceStats(
-      StatsQueryDto query) async {
+      StatsBalanceQueryDto query) async {
     return _apiService.get(
       Endpoints.balanceStats,
       params: query.toJson(),

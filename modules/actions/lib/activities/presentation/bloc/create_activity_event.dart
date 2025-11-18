@@ -10,6 +10,7 @@ class SetCreateActivityEvent extends CreateActivityEvent {
     required this.customActivityId,
     required this.subCategory,
     required this.status,
+    this.source,
     this.event,
     this.title,
     this.startTime,
@@ -22,6 +23,7 @@ class SetCreateActivityEvent extends CreateActivityEvent {
   final DateTime? endTime;
   final int subCategory;
   final String status;
+  final String? source;
 }
 
 class StartDate extends CreateActivityEvent {

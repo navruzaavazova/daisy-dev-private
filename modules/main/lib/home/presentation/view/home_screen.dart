@@ -1,5 +1,4 @@
 import 'package:actions/actions.dart';
-import 'package:ai_assistant/ai_assistant.dart';
 import 'package:auth/auth.dart';
 import 'package:calendars/calendars.dart';
 import 'package:common_base/common_base.dart';
@@ -7,7 +6,6 @@ import 'package:flutter/material.dart';
 import 'package:main/main.dart';
 import 'package:network/network.dart';
 import 'package:notification/notification.dart';
-import 'package:get_it/get_it.dart';
 
 class HomeScreen extends StatefulWidget {
   const HomeScreen({super.key, required this.router});
@@ -64,8 +62,7 @@ class _HomeScreenState extends State<HomeScreen> {
         child: Scaffold(
           key: scaffoldKey,
           drawer: MenuPanel(
-            toHistoryAndReports: () => widget.router.navigateToHistoryAndReports(context,
-          ),),
+            router: widget.router,),
           appBar: CustomAppBar(
             title: 'Hello, User!',
             avatar: CustomAvatar(

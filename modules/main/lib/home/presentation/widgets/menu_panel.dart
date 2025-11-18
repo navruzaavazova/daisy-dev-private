@@ -1,10 +1,12 @@
+import 'package:account/account.dart';
 import 'package:common_base/common_base.dart';
 import 'package:flutter/material.dart';
 import 'package:main/main.dart';
 
 class MenuPanel extends StatelessWidget {
-  const MenuPanel({super.key, required this.toHistoryAndReports});
-  final VoidCallback? toHistoryAndReports;
+  const MenuPanel({super.key, required this.router});
+  final HomeRouter router;
+
 
   @override
   Widget build(BuildContext context) {
@@ -21,7 +23,8 @@ class MenuPanel extends StatelessWidget {
                 padding: EdgeInsets.symmetric(horizontal: 16.w, vertical: 10.h),
                 children: [
                   MenuTile(
-                    onTap: toHistoryAndReports,
+                    onTap: () => router.navigateToHistoryAndReports(context,
+          ),
                     icon: asset.iconHistory.svg(color: color.button.bgSecondary),
                     title: locale.historyAndReports,
                     locked: true,
@@ -33,6 +36,7 @@ class MenuPanel extends StatelessWidget {
                   MenuTile(
                     icon: asset.iconSettings.svg(color:color.button.bgSecondary),
                     title: locale.settings,
+                    onTap: () => router.navigateToAccount(context),
                   ),
                   MenuTile(
                     icon: asset.iconReview.svg(color:color.button.bgSecondary),
@@ -43,10 +47,9 @@ class MenuPanel extends StatelessWidget {
                     color: color.button.bgSecondary,
                     thickness: 0.5,
                   ),
-                  MenuTile(title: locale.language),
-                  MenuTile(title: locale.subscription),
+                  MenuTile(title: locale.subscription, onTap: () => router.navigateToSubscription(context),),
                   MenuTile(title: locale.exports, locked: true),
-                  MenuTile(title: locale.logout),
+                  MenuTile(title: locale.logout, onTap: () => showDialog(context: context, builder: (context) => LogOut(navigateToStart: () => router.navigateToLogout(context), back: () => router.back(context)))),
                 ],
               ),
             ),

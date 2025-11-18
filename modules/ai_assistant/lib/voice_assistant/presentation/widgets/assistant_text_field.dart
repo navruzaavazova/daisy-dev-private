@@ -49,7 +49,10 @@ class _AssistantTextFieldState extends State<AssistantTextField>
     } else {
       showModalBottomSheet(
         context: context,
-        builder: (context) => const VoiceAssistantSheet(),
+        builder: (sheetContext) =>  VoiceAssistantSheet(
+          sheetContext: sheetContext,
+
+        ),
       );
     }
   }

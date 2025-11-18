@@ -24,10 +24,8 @@ class BalanceStatsBloc extends BaseBloc<BalanceStatsEvent, BalanceStatsState> {
       ),
     );
     final result = await _balanceStatsUseCase(
-      StatsQueryUseCaseParams(
-        startTime: event.startTime,
-        endTime: event.endTime,
-        categoryId: event.categoryId,
+      StatsBalanceQueryUseCaseParams(
+        period: event.period,
       ),
     );
 

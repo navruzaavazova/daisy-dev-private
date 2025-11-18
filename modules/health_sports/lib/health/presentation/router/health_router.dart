@@ -7,9 +7,20 @@ abstract class HealthRouter {
     required BuildContext context,
     required int activityId,
   });
-  void navigateToHealthRecords({
+  Future<void> navigateToHealthRecords({
     required BuildContext context,
     required int activityId,
     required int user,
   });
+  Future<void> navigateToEvents({
+    required BuildContext context,
+    required String categoryName,
+    required int categoryId,
+  });
+  Future<void> navigateToActivities({
+    required BuildContext context,
+    required int categoryId,
+    required String categoryName,
+  });
+
 }

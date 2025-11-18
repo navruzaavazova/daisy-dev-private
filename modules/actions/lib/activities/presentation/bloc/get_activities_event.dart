@@ -12,10 +12,14 @@ class FetchActivitiesEvent extends GetActivitiesEvent {
     this.ordering,
     this.pageSize,
     this.page,
+    this.startDate,
+    this.endDate,
   });
   final int? categoryId;
   final String? q;
   final String? ordering;
   final int? pageSize;
   final int? page;
+  final DateTime? startDate;
+  final DateTime? endDate;
 }

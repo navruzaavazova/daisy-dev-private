@@ -1,7 +1,7 @@
 import 'package:flutter/widgets.dart';
 
 abstract class EventsRouter {
-  void navigateToAddEvent({
+ Future<void> navigateToAddEvent({
     required BuildContext context,
     required int categoryId,
   });

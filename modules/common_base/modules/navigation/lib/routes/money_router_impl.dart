@@ -21,4 +21,17 @@ class MoneyRouterImpl implements MoneyRouter {
   void navigateToUpcoming(BuildContext context) => context.router.push(
         MoneyUpcomingScreenRoute(),
       );
+
+  @override
+  void navigateToEvents({
+    required BuildContext context,
+    required String categoryName,
+    required int categoryId,
+  }) =>
+      context.router.push(
+        EventsScreenRoute(
+          categoryId: categoryId,
+          categoryName: categoryName,
+        ),
+      );
 }

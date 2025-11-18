@@ -133,6 +133,29 @@ class _ActivitiesScreenState extends State<ActivitiesScreen> {
                       style: textStyle.body.sbBody16,
                     ),
                   ),
+                  CommonContainer(
+                    borderRadius: 15.r,
+                    height: 80.h,
+                    width: double.infinity,
+                    borderColor: color.containerColors.greenBorderColor,
+                    bgColor: color.containerColors.bgColor,
+                    child: AddEventTile(
+                      addEventName: locale.addActivity,
+                      toAddEvent: () => showDialog(
+                        context: context,
+                        builder: (_) => AddActivity(
+                          categoryId: widget.categoryId,
+                          back: () => widget.router.back(context),
+                        ),
+                      ).then((_) {
+                        context.read<GetActivitiesBloc>().add(
+                              FetchActivitiesEvent(
+                                categoryId: widget.categoryId,
+                              ),
+                            );
+                      }),
+                    ),
+                  ),
                   if (activities.isEmpty) ...[
                     Center(
                       child: Column(

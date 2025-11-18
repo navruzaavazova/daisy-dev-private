@@ -2,5 +2,9 @@ enum LocalStorageKey {
   profile,
   subscription,
   appleCalendarId,
-  fcmToken
+  fcmToken,
+  googleCalendarId,
+  googleCalendarSync,
+  isGoogleCalendarAuthorized,
+  isAppleHealthSync,
 }

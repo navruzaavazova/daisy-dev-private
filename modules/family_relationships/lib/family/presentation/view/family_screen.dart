@@ -33,7 +33,7 @@ class FamilyScreen extends StatelessWidget {
         leftIcon: asset.backMain.svg(width: 17, height: 16),
         textStyle: textStyle.heading.sbHead20,
         appBarBg: color.bgColors.bgWarmBlack,
-        centerIcon: asset.workIcon.svg(
+        centerIcon: asset.homeIcon.svg(
           width: 20.w,
           height: 16.h,
         ),
@@ -47,11 +47,15 @@ class FamilyScreen extends StatelessWidget {
             spacing: 10.h,
             children: [
               GestureDetector(
-                onTap: () => router.navigateToActivities(
+                onTap: () => router
+                    .navigateToActivities(
                   context: context,
                   categoryId: 3,
                   categoryName: locale.familyRelationships,
-                ),
+                )
+                    .then((_) {
+                  HealthRefreshController(context).reloadAll();
+                }),
                 child: CommonContainer(
                   borderRadius: 15.r,
                   borderColor: color.containerColors.pastelBgColor.withValues(
@@ -64,7 +68,7 @@ class FamilyScreen extends StatelessWidget {
               Row(
                 mainAxisAlignment: MainAxisAlignment.spaceBetween,
                 children: [
-                 FamilySubCategory(),
+                  FamilySubCategory(),
                   CommonContainer(
                     borderRadius: 15.r,
                     height: 180.h,
@@ -78,11 +82,15 @@ class FamilyScreen extends StatelessWidget {
                 ],
               ),
               GestureDetector(
-                onTap: () => router.navigateToEvents(
+                onTap: () => router
+                    .navigateToEvents(
                   context: context,
                   categoryId: 3,
                   categoryName: locale.familyRelationships,
-                ),
+                )
+                    .then((_) {
+                  HealthRefreshController(context).reloadAll();
+                }),
                 child: CommonContainer(
                   borderRadius: 15.r,
                   borderColor: color.containerColors.pastelBgColor.withValues(
@@ -90,13 +98,21 @@ class FamilyScreen extends StatelessWidget {
                   ),
                   bgColor: color.containerColors.bgColor,
                   child: EventsWidget(
-                    toInteractions: () => router.navigateToInteractions(
+                    toInteractions: () => router
+                        .navigateToInteractions(
                       context,
-                    ),
-                    onAddEvent: () => router.navigateToAddEvent(
+                    )
+                        .then((_) {
+                      HealthRefreshController(context).reloadAll();
+                    }),
+                    onAddEvent: () => router
+                        .navigateToAddEvent(
                       context: context,
                       categoryId: 3,
-                    ),
+                    )
+                        .then((_) {
+                      HealthRefreshController(context).reloadAll();
+                    }),
                   ),
                 ),
               )
@@ -104,6 +120,26 @@ class FamilyScreen extends StatelessWidget {
           ),
         ),
       ),
+      floatingActionButton: Padding(
+        padding: EdgeInsetsGeometry.only(
+          bottom: 55.h,
+        ),
+        child: FloatingActionButton(
+          onPressed: () => router.navigateToEvents(
+            categoryName: locale.familyRelationships,
+            context: context,
+            categoryId: 3,
+          ),
+          backgroundColor: color.button.bgSecondary,
+          shape: CircleBorder(),
+          child: asset.plus.svg(
+            width: 24.w,
+            height: 24.h,
+            color: color.button.bgPrimary,
+          ),
+        ),
+      ),
+      floatingActionButtonLocation: FloatingActionButtonLocation.endFloat,
       bottomSheet: Container(
         color: color.bgColors.bgCadmiumGreen,
         padding: EdgeInsets.only(

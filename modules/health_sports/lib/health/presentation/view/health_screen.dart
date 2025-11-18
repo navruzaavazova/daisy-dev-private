@@ -26,8 +26,7 @@ class HealthScreen extends StatelessWidget {
           borderColor: color.button.greenBorder.withValues(alpha: 0.7),
           size: 24.h,
           borderWidth: 2,
-          imageUrl:
-              '',
+          imageUrl: '',
         ),
         leftIconPress: () => router.navigateToBack(context),
         leftIcon: asset.backMain.svg(width: 17, height: 16),
@@ -56,6 +55,39 @@ class HealthScreen extends StatelessWidget {
             padding: EdgeInsets.symmetric(
               horizontal: 10.w,
             ),
+            sliver: SliverToBoxAdapter(
+              child: Align(
+                alignment: Alignment.topRight,
+                child: Padding(
+                  padding: EdgeInsetsGeometry.symmetric(
+                    horizontal: 10.h,
+                  ),
+                  child: GestureDetector(
+                    onTap: () => router
+                        .navigateToActivities(
+                      categoryId: 2,
+                      categoryName: locale.health,
+                      context: context,
+                    )
+                        .then((_) {
+                      HealthRefreshController(context).reloadAll();
+                    }),
+                    child: Text(
+                      'All Activity',
+                      style: textStyle.body.mBody14.copyWith(
+                        decoration: TextDecoration.underline,
+                        decorationColor: color.textColors.textWhite,
+                      ),
+                    ),
+                  ),
+                ),
+              ),
+            ),
+          ),
+          SliverPadding(
+            padding: EdgeInsets.symmetric(
+              horizontal: 10.w,
+            ),
             sliver: HealthActivityWrapper(
               router: router,
               toCreateActivity: () => showDialog(
@@ -63,12 +95,15 @@ class HealthScreen extends StatelessWidget {
                 builder: (_) => AddActivity(
                   isHealthRecord: true,
                   onActivityCreated: (activity) {
-                    router.navigateToHealthRecords(
+                    router
+                        .navigateToHealthRecords(
                       user: activity.user,
-
                       context: context,
                       activityId: activity.id,
-                    );
+                    )
+                        .then((_) {
+                      HealthRefreshController(context).reloadAll();
+                    });
                   },
                   categoryId: 2,
                   back: () => router.navigateToBack(
@@ -80,6 +115,30 @@ class HealthScreen extends StatelessWidget {
           ),
         ],
       ),
+      floatingActionButton: Padding(
+        padding: EdgeInsetsGeometry.only(
+          bottom: 55.h,
+        ),
+        child: FloatingActionButton(
+          onPressed: () => router
+              .navigateToEvents(
+            categoryName: locale.health,
+            context: context,
+            categoryId: 1,
+          )
+              .then((_) {
+            HealthRefreshController(context).reloadAll();
+          }),
+          backgroundColor: color.button.bgSecondary,
+          shape: CircleBorder(),
+          child: asset.plus.svg(
+            width: 24.w,
+            height: 24.h,
+            color: color.button.bgPrimary,
+          ),
+        ),
+      ),
+      floatingActionButtonLocation: FloatingActionButtonLocation.endFloat,
       bottomSheet: Container(
         color: color.bgColors.bgCadmiumGreen,
         padding: EdgeInsets.only(

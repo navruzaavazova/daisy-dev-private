@@ -8,7 +8,7 @@ class WorkStudyRouterImpl implements WorkStudyRouter {
   void navigateToBack(BuildContext context) => context.router.pop();
 
   @override
-  void navigateToActivities({
+  Future<void> navigateToActivities({
     required BuildContext context,
     required int categoryId,
     required String categoryName,
@@ -20,7 +20,7 @@ class WorkStudyRouterImpl implements WorkStudyRouter {
       );
 
   @override
-  void navigateToEvents({
+  Future<void> navigateToEvents({
     required BuildContext context,
     required int categoryId,
      required String categoryName,

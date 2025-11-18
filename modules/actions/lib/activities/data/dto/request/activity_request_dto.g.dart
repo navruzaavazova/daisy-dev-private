@@ -11,6 +11,7 @@ ActivityRequestDto _$ActivityRequestDtoFromJson(Map<String, dynamic> json) =>
       customActivityId: json['custom_activity_id'] as String,
       subCategory: (json['sub_category'] as num).toInt(),
       status: json['status'] as String,
+      source: json['source'] as String?,
       event: (json['event'] as num?)?.toInt(),
       title: json['title'] as String?,
       startTime: json['start_time'] == null
@@ -30,4 +31,5 @@ Map<String, dynamic> _$ActivityRequestDtoToJson(ActivityRequestDto instance) =>
       'end_time': instance.endTime?.toIso8601String(),
       'sub_category': instance.subCategory,
       'status': instance.status,
+      'source': instance.source,
     };

@@ -25,16 +25,16 @@ class ActivityQueryRequestDto {
 
   });
   final int? category;
-  final DateTime? endDateFrom;
-  final DateTime? endToDate;
+  final String? endDateFrom;
+  final String? endToDate;
   final bool? isVoiceAdded;
   final String? ordering;
   final int? page;
   final int? pageSize;
   final String? q;
   final String? source;
-  final DateTime? startDateFrom;
-  final DateTime? startDateTo;
+  final String? startDateFrom;
+  final String? startDateTo;
   final String? status;
   final String? subCategory;
   final int? taskId;

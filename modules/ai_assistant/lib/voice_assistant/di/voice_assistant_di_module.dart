@@ -19,11 +19,15 @@ class VoiceAssistantDiModule extends BaseDiModule {
         audioRecordService: getIt<AudioRecordService>(),
       ),
     );
+    getIt.registerFactory<OpenAiSpeechService>(
+      () => OpenAiSpeechService(),
+    );
 
     getIt.registerFactory<VoiceCrudRepository>(
       () => VoiceCrudRepositoryImpl(
         remoteDataSource: getIt<VoiceAssistantRemoteDataSource>(),
         localDataSource: getIt<VoiceAssistantLocalDataSource>(),
+        openAiSpeechService: getIt<OpenAiSpeechService>(),
       ),
     );
 

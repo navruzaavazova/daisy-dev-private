@@ -39,4 +39,6 @@ abstract class RoutesPath {
   static const String healthRecords = '/healthRecords';
 
   static const String reports = '/reports';
+
+  static const String googleCalendar = "/googleCalendar";
 }

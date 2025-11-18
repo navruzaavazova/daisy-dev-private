@@ -13,7 +13,7 @@ class FamilyRouterImpl implements FamilyRouter {
       );
 
   @override
-  void navigateToActivities({
+  Future<void> navigateToActivities({
     required BuildContext context,
     required int categoryId,
     required String categoryName,
@@ -26,7 +26,7 @@ class FamilyRouterImpl implements FamilyRouter {
       );
 
   @override
-  void navigateToEvents({
+  Future<void> navigateToEvents({
     required BuildContext context,
     required int categoryId,
     required String categoryName,
@@ -39,7 +39,7 @@ class FamilyRouterImpl implements FamilyRouter {
       );
 
   @override
-  void navigateToAddEvent({
+  Future<void> navigateToAddEvent({
     required BuildContext context,
     required int categoryId,
   }) =>
@@ -50,7 +50,7 @@ class FamilyRouterImpl implements FamilyRouter {
       );
 
   @override
-  void navigateToInteractions(BuildContext context) => context.router.push(
+  Future<void> navigateToInteractions(BuildContext context) => context.router.push(
         InteractionsScreenRoute(),
       );
 }

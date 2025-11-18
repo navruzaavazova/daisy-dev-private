@@ -12,17 +12,19 @@ class StatisticsWidget extends StatefulWidget {
 }
 
 class _StatisticsWidgetState extends State<StatisticsWidget> {
+  late DateTime startDate;
+  late DateTime endDate;
   @override
   initState() {
     super.initState();
+    final now = DateTime.now();
+    startDate = now.subtract(Duration(days: now.weekday - 1));
+    endDate = startDate.add(const Duration(days: 6));
+
     context.read<DailyStatsBloc>().add(
           SetDailyStatsEvent(
-            startTime: DateTime.now(),
-            endTime: DateTime.now().add(
-              const Duration(
-                days: 6,
-              ),
-            ),
+            startTime: startDate,
+            endTime: endDate,
             categoryId: 1,
           ),
         );
@@ -39,7 +41,6 @@ class _StatisticsWidgetState extends State<StatisticsWidget> {
         if (state.status.isSuccess) {
           final activities = state.dailyStats ?? [];
 
-          // Превращаем респонс в удобный формат
           final bars = activities.map((e) {
             return HarmonicBarData(
               done: e.completed,

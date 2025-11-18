@@ -35,6 +35,8 @@ class GetActivitiesBloc
         page: event.page,
         pageSize: event.pageSize,
         ordering: event.ordering,
+        startDateFrom: event.startDate,
+        endToDate: event.endDate
       ),
     );
 

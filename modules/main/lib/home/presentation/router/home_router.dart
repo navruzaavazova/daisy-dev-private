@@ -12,4 +12,6 @@ abstract interface class HomeRouter {
   void navigateToHistoryAndReports(BuildContext context);
   void navigateToSubscription(BuildContext context);
   void navigateToLogout(BuildContext context);
+  void back(BuildContext context);
+
 }

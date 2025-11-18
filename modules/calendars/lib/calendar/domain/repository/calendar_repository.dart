@@ -19,4 +19,8 @@ abstract interface class CalendarRepository {
   Future<bool> deleteEvent(
     DeleteEventUseCaseParams params
   );
+
+  
+
+
 }

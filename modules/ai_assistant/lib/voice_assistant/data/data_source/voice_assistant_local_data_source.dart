@@ -24,4 +24,6 @@ class VoiceAssistantLocalDataSource {
   Stream<double> getAmplitudeStream() {
     return _audioRecordService.amplitudeStream();
   }
+
+  
 }

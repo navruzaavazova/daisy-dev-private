@@ -34,6 +34,8 @@ dependencies:
     path: ../auth/
   notification:
     path: ../notification/
+  account:
+    path: ../account
 
 dev_dependencies:
   build_runner: 2.5.4

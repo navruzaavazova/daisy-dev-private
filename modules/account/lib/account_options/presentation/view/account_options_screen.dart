@@ -1,6 +1,9 @@
+import 'dart:io';
+
 import 'package:account/account.dart';
 import 'package:common_base/common_base.dart';
 import 'package:flutter/material.dart';
+import 'package:health_sports/health_sports.dart';
 
 class AccountOptionsScreen extends StatelessWidget {
   const AccountOptionsScreen({
@@ -31,97 +34,76 @@ class AccountOptionsScreen extends StatelessWidget {
       ),
       backgroundColor: color.bgColors.bgWarmBlack,
       body: SafeArea(
-        child: BlocConsumer<LogOutBloc, LogOutState>(
-          listener: (context, state) {
-            if (state.status.isSuccess) {
-              router.navigateToStart(context);
-            } else if (state.status.isError) {
-              showDialog(
-                context: context,
-                builder: (context) => ErrorDialog(
-                  bgColor: color.dialogColors.bgColor,
-                  title: 'Error',
-                  titleStyle: textStyle.body.sbBody14,
-                  subtitle: 'Something went wrong',
-                  subStyle: textStyle.body.rBody14,
-                  buttonText: locale.yes,
-                  buttonBgColor: color.dialogColors.buttonBgColor,
-                  buttonFunc: () => router.navigateToBack(context),
+        child: Padding(
+          padding: EdgeInsets.symmetric(
+            horizontal: 20.h,
+          ),
+          child: Column(
+            spacing: 10.h,
+            mainAxisAlignment: MainAxisAlignment.center,
+            children: [
+              CustomButton(
+                onPressed: () => showDialog(
+                  context: context,
+                  builder: (_) => LogOut(navigateToStart: () => router.navigateToStart(context), back: ()=> router.navigateToBack(context))
                 ),
-              );
-            }
-          },
-          builder: (context, state) {
-            final isLoading = state.status.isLoading;
-            return Padding(
-              padding: EdgeInsets.symmetric(
-                horizontal: 20.h,
+                width: double.infinity,
+                height: 40.h,
+                borderRadius: 15.r,
+                buttonColor: color.button.bgPrimary.withValues(
+                  alpha: 0.5,
+                ),
+                borderColor: color.button.bgPrimary.withValues(
+                  alpha: 0.5,
+                ),
+                child: Text(
+                  locale.logOut,
+                  style: textStyle.body.rBody12,
+                ),
               ),
-              child: Column(
-                spacing: 10.h,
-                mainAxisAlignment: MainAxisAlignment.center,
-                children: [
-                  CustomButton(
-                    isLoading: isLoading,
-                    onPressed: () => showDialog(
-                      context: context,
-                      builder: (_) => CustomDialog(
-                        bgColor: color.dialogColors.bgColor,
-                        title: locale.log_out_title,
-                        titleStyle: textStyle.body.sbBody14
-                            .copyWith(color: color.textColors.textWarmBlack),
-                        subtitle: locale.log_out_subtitle,
-                        subStyle: textStyle.body.rBody12
-                            .copyWith(color: color.textColors.textWarmBlack),
-                        rightText: locale.yes,
-                        leftText: locale.no,
-                        buttonBgColor: color.dialogColors.buttonBgColor,
-                        leftButton: () => router.navigateToBack(context),
-                        rightButton: () => context.read<LogOutBloc>().add(
-                              SetLogOutEvent(),
-                            ),
-                        borderColor: color.colorTransparent.transparent,
-                      ),
-                    ),
-                    width: double.infinity,
-                    height: 40.h,
-                    borderRadius: 15.r,
-                    buttonColor: color.button.bgPrimary.withValues(
-                      alpha: 0.5,
-                    ),
-                    borderColor: color.button.bgPrimary.withValues(
-                      alpha: 0.5,
-                    ),
-                    child: Text(
-                      locale.logOut,
-                      style: textStyle.body.rBody12,
-                    ),
-                  ),
-                  CustomButton(
-                    isLoading: isLoading,
-                    onPressed: () => router.navigateToSubscriptionStatus(
-                      context: context,
-                      isPro: false,
-                    ),
-                    width: double.infinity,
-                    height: 40.h,
-                    borderRadius: 15.r,
-                    buttonColor: color.button.bgPrimary.withValues(
-                      alpha: 0.5,
-                    ),
-                    borderColor: color.button.bgPrimary.withValues(
-                      alpha: 0.5,
-                    ),
-                    child: Text(
-                      locale.subscription,
-                      style: textStyle.body.rBody12,
-                    ),
-                  ),
-        
-                ],
+
+              CustomButton(
+                onPressed: () => router.navigateToSubscriptionStatus(
+                  context: context,
+                  isPro: false,
+                ),
+                width: double.infinity,
+                height: 40.h,
+                borderRadius: 15.r,
+                buttonColor: color.button.bgPrimary.withValues(
+                  alpha: 0.5,
+                ),
+                borderColor: color.button.bgPrimary.withValues(
+                  alpha: 0.5,
+                ),
+                child: Text(
+                  locale.subscription,
+                  style: textStyle.body.rBody12,
+                ),
               ),
-            );
-          },
+              if(Platform.isAndroid)
+               CustomButton(
+                onPressed: () => router.navigateToCalendar(
+                  context
+                ),
+                width: double.infinity,
+                height: 40.h,
+                borderRadius: 15.r,
+                buttonColor: color.button.bgPrimary.withValues(
+                  alpha: 0.5,
+                ),
+                borderColor: color.button.bgPrimary.withValues(
+                  alpha: 0.5,
+                ),
+                child: Text(
+                  "Google Calendar",
+                  style: textStyle.body.rBody12,
+                ),
+              ),
+              if(Platform.isIOS)
+               AppleHealthButton(),
+            ],
+          ),
         ),
       ),
     );

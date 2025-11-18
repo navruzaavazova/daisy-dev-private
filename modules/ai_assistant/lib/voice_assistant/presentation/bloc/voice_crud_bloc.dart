@@ -15,6 +15,7 @@ class VoiceCrudBloc extends BaseBloc<VoiceCrudEvent, VoiceCrudState> {
   })  : _voiceCrudUseCase = voiceCrudUseCase,
         super(VoiceCrudState()) {
     on<SetVoiceCrudEvent>(_sendVoice);
+    on<VoiceResetRecord>(_onReset);
   }
 
   final VoiceCrudUseCase _voiceCrudUseCase;
@@ -41,10 +42,17 @@ class VoiceCrudBloc extends BaseBloc<VoiceCrudEvent, VoiceCrudState> {
       ),
       onSuccess: (s) => emit(
         state.copyWith(
-          voiceData: s,
+          text: s,
           status: Statuses.success,
         ),
       ),
     );
+  }
+
+  void _onReset(
+    VoiceResetRecord event,
+    Emitter<VoiceCrudState> emit,
+  ) {
+    emit(VoiceCrudState());
   }
 }

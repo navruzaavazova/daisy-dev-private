@@ -1,3 +1,4 @@
+import 'package:ai_assistant/ai_assistant.dart';
 import 'package:common_base/common_base.dart';
 import 'package:finance/finance.dart';
 import 'package:flutter/material.dart';
@@ -60,6 +61,35 @@ class MoneyScreen extends StatelessWidget {
             FinancialGoalsWidget(navigateToGoals: (){})
           ],
         ),
+      ),
+      floatingActionButton: Padding(
+        padding: EdgeInsetsGeometry.only(
+          bottom: 55.h,
+        ),
+        child: FloatingActionButton(
+          onPressed: () => router.navigateToEvents(
+            categoryName: locale.finance,
+            context: context,
+            categoryId: 1,
+          ),
+          backgroundColor: color.button.bgSecondary,
+          shape: CircleBorder(),
+          child: asset.plus.svg(
+            width: 24.w,
+            height: 24.h,
+            color: color.button.bgPrimary,
+          ),
+        ),
+      ),
+      bottomSheet: Container(
+        color: color.bgColors.bgCadmiumGreen,
+        padding: EdgeInsets.only(
+          left: 10.w,
+          right: 10.w,
+          top: 5.h,
+          bottom: 20.h,
+        ),
+        child: const AssistantTextField(),
       ),
     );
   }

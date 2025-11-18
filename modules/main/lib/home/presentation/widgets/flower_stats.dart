@@ -73,7 +73,9 @@ class _FlowerStatsState extends State<FlowerStats> {
             CustomButton(
               onPressed: () => showModalBottomSheet(
                 context: context,
-                builder: (context) => const VoiceAssistantSheet(),
+                builder: (sheetContext) =>  VoiceAssistantSheet(
+                  sheetContext: sheetContext,
+                ),
               ),
               borderRadius: 50.r,
               borderColor: color.button.greenBorder.withValues(alpha: 0.7),

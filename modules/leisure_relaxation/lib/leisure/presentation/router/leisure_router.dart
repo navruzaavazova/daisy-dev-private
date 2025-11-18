@@ -3,9 +3,14 @@ import 'package:flutter/material.dart';
 abstract class LeisureRouter {
   void navigateToBack(BuildContext context);
   void navigateToProfile(BuildContext context);
-  void navigateToLeisureActivity({
+  Future<void> navigateToLeisureActivity({
     required BuildContext context,
     required categoryId,
     required categoryName,
+  });
+  Future<void> navigateToEvents({
+    required BuildContext context,
+    required String categoryName,
+    required int categoryId,
   });
 }

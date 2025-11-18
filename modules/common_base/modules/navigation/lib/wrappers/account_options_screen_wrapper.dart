@@ -15,19 +15,8 @@ class AccountOptionsScreenWrapper extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return DiScopeWidget(
-      module: module,
-      child: BlocDisposer<LogOutBloc>(
-        create: (_) => module.get<LogOutBloc>(),
-        builder: (_, bloc) {
-          return BlocProvider<LogOutBloc>(
-            create: (_) => bloc,
-            child: AccountOptionsScreen(
-              router: AccountOptionsRouterImpl(),
-            ),
-          );
-        },
-      ),
+    return AccountOptionsScreen(
+      router: AccountOptionsRouterImpl(),
     );
   }
 }

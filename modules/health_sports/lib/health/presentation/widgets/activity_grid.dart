@@ -23,7 +23,9 @@ class _ActivityGridState extends State<ActivityGrid> {
     super.initState();
     WidgetsBinding.instance.addPostFrameCallback((_) {
       context.read<GetActivitiesBloc>().add(
-            FetchActivitiesEvent(categoryId: 2),
+            FetchActivitiesEvent(
+              categoryId: 2,
+            ),
           );
     });
   }
@@ -43,6 +45,7 @@ class _ActivityGridState extends State<ActivityGrid> {
 
     return BlocBuilder<GetActivitiesBloc, GetActivitiesState>(
       builder: (context, state) {
+
         // --- Ошибка ---
         if (state.status.isError) {
           return SliverToBoxAdapter(
@@ -82,18 +85,33 @@ class _ActivityGridState extends State<ActivityGrid> {
 
         // --- Успех ---
         if (state.status.isSuccess) {
-          final activities = state.activities?.results ?? [];
+          final now = DateTime.now();
+          final todayStart = DateTime(now.year, now.month, now.day);
+          final todayEnd = todayStart.add(const Duration(days: 1));
+          final activities =
+              (state.activities?.results ?? []).where((activity) {
+            final start = activity.startTime ?? DateTime.now();
+            final end = activity.endTime ?? DateTime.now();
+            return start.isBefore(todayEnd) && end.isAfter(todayStart);
+          }).toList();
 
           if (activities.isEmpty) {
             return SliverToBoxAdapter(
               child: Center(
                 child: Padding(
-                  padding: EdgeInsets.symmetric(vertical: 40.h),
-                  child: Text(
-                    'no activities found', // TODO: локализовать
-                    style: textStyle.body.sbBody16,
-                  ),
-                ),
+                    padding: EdgeInsets.symmetric(vertical: 40.h),
+                    child: Column(
+                      children: [
+                        GestureDetector(
+                          onTap: widget.toCreateActivity,
+                          child: const AddHealthActivity(),
+                        ),
+                        Text(
+                          'No activities found', // TODO: локализовать
+                          style: textStyle.body.sbBody16,
+                        ),
+                      ],
+                    )),
               ),
             );
           }
@@ -153,10 +171,9 @@ class _ActivityGridState extends State<ActivityGrid> {
 
                 return GestureDetector(
                   onTap: () => widget.router.navigateToHealthRecords(
-                    context: context,
-                    activityId: activity.id,
-                    user: activity.user
-                  ),
+                      context: context,
+                      activityId: activity.id,
+                      user: activity.user),
                   child: HealthActivity(
                     title: activity.title ?? locale.basicRun,
                     icon: asset.runIcon.svg(width: 9.w, height: 12.h),

@@ -36,13 +36,9 @@ class StatisticsRepositoryImpl implements StatisticsRepository {
 
   @override
   Future<BalanceRootModel> getBalanceStats(
-      {required StatsQueryUseCaseParams params}) async {
+      {required StatsBalanceQueryUseCaseParams params}) async {
     final result = await _remoteDataSource.getBalanceStats(
-      StatsQueryDto(
-        startTime: params.startTime,
-        endTime: params.endTime,
-        categoryId: params.categoryId,
-      ),
+      StatsBalanceQueryDto(period: params.period)
     );
 
     return result.toEntity();

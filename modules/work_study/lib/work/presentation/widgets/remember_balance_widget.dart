@@ -14,7 +14,7 @@ class _RememberBalanceWidgetState extends State<RememberBalanceWidget> {
   @override
   void initState() {
     super.initState();
-    context.read<BalanceStatsBloc>().add(SetBalanceStatsEvent());
+    context.read<BalanceStatsBloc>().add(SetBalanceStatsEvent(period: 'week'));
   }
 
   @override

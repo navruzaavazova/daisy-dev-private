@@ -16,7 +16,7 @@ class EventsWidget extends StatefulWidget {
 
 class _EventsWidgetState extends State<EventsWidget> {
   @override
-  initState() {
+  void initState() {
     super.initState();
     context.read<GetEventsListBloc>().add(
           const FetchEventsListWithUpdateEvent(

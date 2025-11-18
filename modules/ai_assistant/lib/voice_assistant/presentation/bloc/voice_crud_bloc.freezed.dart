@@ -15,7 +15,7 @@ T _$identity<T>(T value) => value;
 /// @nodoc
 mixin _$VoiceCrudState {
   Statuses get status;
-  AiCrudModel? get voiceData;
+  String? get text;
   Failure? get error;
 
   /// Create a copy of VoiceCrudState
@@ -32,17 +32,16 @@ mixin _$VoiceCrudState {
         (other.runtimeType == runtimeType &&
             other is VoiceCrudState &&
             (identical(other.status, status) || other.status == status) &&
-            (identical(other.voiceData, voiceData) ||
-                other.voiceData == voiceData) &&
+            (identical(other.text, text) || other.text == text) &&
             (identical(other.error, error) || other.error == error));
   }
 
   @override
-  int get hashCode => Object.hash(runtimeType, status, voiceData, error);
+  int get hashCode => Object.hash(runtimeType, status, text, error);
 
   @override
   String toString() {
-    return 'VoiceCrudState(status: $status, voiceData: $voiceData, error: $error)';
+    return 'VoiceCrudState(status: $status, text: $text, error: $error)';
   }
 }
 
@@ -52,7 +51,7 @@ abstract mixin class $VoiceCrudStateCopyWith<$Res> {
           VoiceCrudState value, $Res Function(VoiceCrudState) _then) =
       _$VoiceCrudStateCopyWithImpl;
   @useResult
-  $Res call({Statuses status, AiCrudModel? voiceData, Failure? error});
+  $Res call({Statuses status, String? text, Failure? error});
 }
 
 /// @nodoc
@@ -69,7 +68,7 @@ class _$VoiceCrudStateCopyWithImpl<$Res>
   @override
   $Res call({
     Object? status = null,
-    Object? voiceData = freezed,
+    Object? text = freezed,
     Object? error = freezed,
   }) {
     return _then(_self.copyWith(
@@ -77,10 +76,10 @@ class _$VoiceCrudStateCopyWithImpl<$Res>
           ? _self.status
           : status // ignore: cast_nullable_to_non_nullable
               as Statuses,
-      voiceData: freezed == voiceData
-          ? _self.voiceData
-          : voiceData // ignore: cast_nullable_to_non_nullable
-              as AiCrudModel?,
+      text: freezed == text
+          ? _self.text
+          : text // ignore: cast_nullable_to_non_nullable
+              as String?,
       error: freezed == error
           ? _self.error
           : error // ignore: cast_nullable_to_non_nullable
@@ -182,14 +181,13 @@ extension VoiceCrudStatePatterns on VoiceCrudState {
 
   @optionalTypeArgs
   TResult maybeWhen<TResult extends Object?>(
-    TResult Function(Statuses status, AiCrudModel? voiceData, Failure? error)?
-        $default, {
+    TResult Function(Statuses status, String? text, Failure? error)? $default, {
     required TResult orElse(),
   }) {
     final _that = this;
     switch (_that) {
       case _VoiceCrudState() when $default != null:
-        return $default(_that.status, _that.voiceData, _that.error);
+        return $default(_that.status, _that.text, _that.error);
       case _:
         return orElse();
     }
@@ -210,13 +208,12 @@ extension VoiceCrudStatePatterns on VoiceCrudState {
 
   @optionalTypeArgs
   TResult when<TResult extends Object?>(
-    TResult Function(Statuses status, AiCrudModel? voiceData, Failure? error)
-        $default,
+    TResult Function(Statuses status, String? text, Failure? error) $default,
   ) {
     final _that = this;
     switch (_that) {
       case _VoiceCrudState():
-        return $default(_that.status, _that.voiceData, _that.error);
+        return $default(_that.status, _that.text, _that.error);
       case _:
         throw StateError('Unexpected subclass');
     }
@@ -236,13 +233,12 @@ extension VoiceCrudStatePatterns on VoiceCrudState {
 
   @optionalTypeArgs
   TResult? whenOrNull<TResult extends Object?>(
-    TResult? Function(Statuses status, AiCrudModel? voiceData, Failure? error)?
-        $default,
+    TResult? Function(Statuses status, String? text, Failure? error)? $default,
   ) {
     final _that = this;
     switch (_that) {
       case _VoiceCrudState() when $default != null:
-        return $default(_that.status, _that.voiceData, _that.error);
+        return $default(_that.status, _that.text, _that.error);
       case _:
         return null;
     }
@@ -252,15 +248,14 @@ extension VoiceCrudStatePatterns on VoiceCrudState {
 /// @nodoc
 
 class _VoiceCrudState extends VoiceCrudState {
-  const _VoiceCrudState(
-      {this.status = Statuses.initial, this.voiceData, this.error})
+  const _VoiceCrudState({this.status = Statuses.initial, this.text, this.error})
       : super._();
 
   @override
   @JsonKey()
   final Statuses status;
   @override
-  final AiCrudModel? voiceData;
+  final String? text;
   @override
   final Failure? error;
 
@@ -278,17 +273,16 @@ class _VoiceCrudState extends VoiceCrudState {
         (other.runtimeType == runtimeType &&
             other is _VoiceCrudState &&
             (identical(other.status, status) || other.status == status) &&
-            (identical(other.voiceData, voiceData) ||
-                other.voiceData == voiceData) &&
+            (identical(other.text, text) || other.text == text) &&
             (identical(other.error, error) || other.error == error));
   }
 
   @override
-  int get hashCode => Object.hash(runtimeType, status, voiceData, error);
+  int get hashCode => Object.hash(runtimeType, status, text, error);
 
   @override
   String toString() {
-    return 'VoiceCrudState(status: $status, voiceData: $voiceData, error: $error)';
+    return 'VoiceCrudState(status: $status, text: $text, error: $error)';
   }
 }
 
@@ -300,7 +294,7 @@ abstract mixin class _$VoiceCrudStateCopyWith<$Res>
       __$VoiceCrudStateCopyWithImpl;
   @override
   @useResult
-  $Res call({Statuses status, AiCrudModel? voiceData, Failure? error});
+  $Res call({Statuses status, String? text, Failure? error});
 }
 
 /// @nodoc
@@ -317,7 +311,7 @@ class __$VoiceCrudStateCopyWithImpl<$Res>
   @pragma('vm:prefer-inline')
   $Res call({
     Object? status = null,
-    Object? voiceData = freezed,
+    Object? text = freezed,
     Object? error = freezed,
   }) {
     return _then(_VoiceCrudState(
@@ -325,10 +319,10 @@ class __$VoiceCrudStateCopyWithImpl<$Res>
           ? _self.status
           : status // ignore: cast_nullable_to_non_nullable
               as Statuses,
-      voiceData: freezed == voiceData
-          ? _self.voiceData
-          : voiceData // ignore: cast_nullable_to_non_nullable
-              as AiCrudModel?,
+      text: freezed == text
+          ? _self.text
+          : text // ignore: cast_nullable_to_non_nullable
+              as String?,
       error: freezed == error
           ? _self.error
           : error // ignore: cast_nullable_to_non_nullable

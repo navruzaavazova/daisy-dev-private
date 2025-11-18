@@ -77,11 +77,15 @@ class _WorkStudyScreenState extends State<WorkStudyScreen> {
                     horizontal: 10.h,
                   ),
                   child: GestureDetector(
-                    onTap: () => widget.router.navigateToActivities(
+                    onTap: () => widget.router
+                        .navigateToActivities(
                       categoryId: 1,
                       categoryName: locale.workStudy,
                       context: context,
-                    ),
+                    )
+                        .then((_) {
+                      WorkRefreshController(context).reloadAll();
+                    }),
                     child: Text(
                       'All Activity',
                       style: textStyle.body.mBody14.copyWith(
@@ -123,7 +127,9 @@ class _WorkStudyScreenState extends State<WorkStudyScreen> {
             categoryName: locale.workStudy,
             context: context,
             categoryId: 1,
-          ),
+          ).then((_) {
+                      WorkRefreshController(context).reloadAll();
+                    }),
           backgroundColor: color.button.bgSecondary,
           shape: CircleBorder(),
           child: asset.plus.svg(
