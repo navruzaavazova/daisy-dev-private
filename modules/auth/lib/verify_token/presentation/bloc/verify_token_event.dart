@@ -8,3 +8,7 @@ abstract class VerifyTokenEvent {
 class SetVerifyToken extends VerifyTokenEvent {
   const SetVerifyToken();
 }
+
+class ResetVerifyToken extends VerifyTokenEvent{
+  const ResetVerifyToken();
+}

@@ -16,7 +16,6 @@ class HomeScreen extends StatefulWidget {
 }
 
 class _HomeScreenState extends State<HomeScreen> {
-
   @override
   void initState() {
     super.initState();
@@ -30,15 +29,13 @@ class _HomeScreenState extends State<HomeScreen> {
     final asset = Assets.icons;
     final textStyle = context.themes.textStyles;
     return BlocListener<VerifyTokenBloc, VerifyTokenState>(
+      listenWhen: (prev, curr) =>
+          prev.error != curr.error || prev.status != curr.status,
       listener: (context, state) {
-        if (state.status.isError || state.error is InvalidRefreshTokenFailure) {
-          WidgetsBinding.instance.addPostFrameCallback((_) {
-            if (mounted) {
-              widget.router.navigateToSignIn(context);
-            }
-          });
+        if (state.error is InvalidRefreshTokenFailure || state.token == "0") {
+         widget.router.navigateToSignIn(context);
         }
-        if (state.status.isSuccess && state.error == null) {
+        else if (state.status.isSuccess) {
           WidgetsBinding.instance.addPostFrameCallback((_) async {
             final pushService = GetIt.instance<PushNotificationService>();
             await pushService.requestNotificationPermission();
@@ -62,7 +59,8 @@ class _HomeScreenState extends State<HomeScreen> {
         child: Scaffold(
           key: scaffoldKey,
           drawer: MenuPanel(
-            router: widget.router,),
+            router: widget.router,
+          ),
           appBar: CustomAppBar(
             title: 'Hello, User!',
             avatar: CustomAvatar(
@@ -89,7 +87,9 @@ class _HomeScreenState extends State<HomeScreen> {
               child: Column(
                 mainAxisAlignment: MainAxisAlignment.center,
                 children: [
-                  FlowerStats(router: widget.router,),
+                  FlowerStats(
+                    router: widget.router,
+                  ),
                   Padding(
                     padding: EdgeInsets.only(bottom: 4.h),
                     child: CommonContainer(

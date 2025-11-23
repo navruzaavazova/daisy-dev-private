@@ -122,5 +122,18 @@ class Endpoints {
 
   //Garmin
 
+  static const garminAuthUrl = '/api/v1/health/garmin/auth-url/';
+  static const garminImportActivities =
+      '/api/ v1/health/garmin/import-activities/';
+  static const garminSync = '/api/v1/health/garmin/sync/';
+  static const garminUnsync = '/api/v1/health/garmin/unsync/';
+
   //Whoop
+  static const whoopAuthUrl = '/api/v1/health/whoop/auth-url/';
+  static const whoopImportWorkouts = '/api/v1/health/whoop/import-workouts/';
+  static const whoopSync = '/api/v1/health/whoop/sync/';
+  static const whoopUnsync = '/api/v1/health/whoop/unsync/';
+
+  //Health providers
+  static const healthProvider = '/api/v1/health/health-data-providers/';
 }

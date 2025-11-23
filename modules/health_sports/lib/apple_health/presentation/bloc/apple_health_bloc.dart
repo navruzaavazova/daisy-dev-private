@@ -26,7 +26,7 @@ class AppleHealthBloc extends BaseBloc<AppleHealthEvent, AppleHealthState> {
       CheckPermission event, Emitter<AppleHealthState> emit) async {
     emit(state.copyWith(status: Statuses.loading));
 
-    final saved = await _permissionStorage.getSyncEnabled();
+    final saved =  _permissionStorage.getSyncEnabled();
 
     emit(
       state.copyWith(

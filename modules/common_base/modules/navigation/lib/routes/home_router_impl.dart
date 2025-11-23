@@ -40,8 +40,10 @@ class HomeRouterImpl implements HomeRouter {
       );
 
   @override
-  void navigateToSignIn(BuildContext context) => context.router.replace(
-        SignInScreenRoute(),
+  void navigateToSignIn(BuildContext context) => context.router.replaceAll(
+        [
+          SignInScreenRoute(),
+        ],
       );
 
   @override
@@ -50,9 +52,9 @@ class HomeRouterImpl implements HomeRouter {
       );
 
   @override
-  void navigateToLogout(BuildContext context) => context.router.replaceAll(
-        [StartScreenRoute(),]
-      );
+  void navigateToLogout(BuildContext context) => context.router.replaceAll([
+        StartScreenRoute(),
+      ]);
 
   @override
   void navigateToSubscription(BuildContext context) => context.router.push(

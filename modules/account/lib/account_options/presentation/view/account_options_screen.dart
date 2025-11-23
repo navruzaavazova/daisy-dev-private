@@ -100,8 +100,27 @@ class AccountOptionsScreen extends StatelessWidget {
                   style: textStyle.body.rBody12,
                 ),
               ),
-              if(Platform.isIOS)
-               AppleHealthButton(),
+            
+
+               CustomButton(
+                onPressed: () => router.navigateToHealthProvider(
+                  context
+                ),
+                width: double.infinity,
+                height: 40.h,
+                borderRadius: 15.r,
+                buttonColor: color.button.bgPrimary.withValues(
+                  alpha: 0.5,
+                ),
+                borderColor: color.button.bgPrimary.withValues(
+                  alpha: 0.5,
+                ),
+                //TODO: needs localization
+                child: Text(
+                  "Health Providers",
+                  style: textStyle.body.rBody12,
+                ),
+              ),
             ],
           ),
         ),

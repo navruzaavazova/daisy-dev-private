@@ -131,5 +131,9 @@ class AppRouter extends RootStackRouter {
       page: GoogleCalendarScreenRoute.page,
       path: RoutesPath.googleCalendar,
     ),
+     AutoRoute(
+      page: HealthProviderScreenRoute.page,
+      path: RoutesPath.healthProvider,
+    ),
   ];
 }

@@ -15,6 +15,7 @@ class VerifyTokenBloc extends BaseBloc<VerifyTokenEvent, VerifyTokenState> {
         _tokensStorage = tokensStorage,
         super(const VerifyTokenState()) {
     on<SetVerifyToken>(_onSetVerifyToken);
+    on<ResetVerifyToken>((event, emit) {});
   }
 
   final VerifyTokenUseCase _verifyTokenUseCase;
@@ -44,7 +45,9 @@ class VerifyTokenBloc extends BaseBloc<VerifyTokenEvent, VerifyTokenState> {
       onSuccess: (s) => emit(
         state.copyWith(
           status: Statuses.success,
+          token: s
         ),
+
       ),
     );
   }

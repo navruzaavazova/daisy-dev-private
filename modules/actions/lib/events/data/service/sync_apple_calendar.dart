@@ -44,7 +44,6 @@ class AppleSyncService {
 
     final calendarId = defaultCalendar.id;
 
-
     // 4️⃣ Получаем ивенты из бэкенда
     eventsBloc.add(const FetchEventsListEvent(
       isSyncWithAppleCalendar: true,
@@ -61,8 +60,16 @@ class AppleSyncService {
 
     appleBloc.add(SetGetAppleEventsEvent(
       calendarId: calendarId,
-      from: now.subtract(const Duration(days: 30)),
-      to: now.add(const Duration(days: 30)),
+      from: now.subtract(
+        const Duration(
+          days: 1,
+        ),
+      ),
+      to: now.add(
+        const Duration(
+          days: 15,
+        ),
+      ),
     ));
 
     final appleState = await appleBloc.stream.firstWhere(
@@ -83,7 +90,7 @@ class AppleSyncService {
         SetCreateEventEvent(
           customId: ev.id,
           title: ev.title,
-          description:  "From Apple Calendar",
+          description: "From Apple Calendar",
           category: 1,
           source: "apple_calendar",
           startDate: ev.startTime,
@@ -95,6 +102,5 @@ class AppleSyncService {
         ),
       );
     }
-
   }
 }

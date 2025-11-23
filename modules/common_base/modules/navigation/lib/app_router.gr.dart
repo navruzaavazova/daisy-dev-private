@@ -12,10 +12,10 @@
 import 'package:account/account.dart' as _i2;
 import 'package:actions/actions.dart' as _i4;
 import 'package:auth/auth.dart' as _i13;
-import 'package:auto_route/auto_route.dart' as _i39;
+import 'package:auto_route/auto_route.dart' as _i40;
 import 'package:calendars/calendars.dart' as _i15;
-import 'package:family_relationships/family_relationships.dart' as _i20;
-import 'package:flutter/material.dart' as _i40;
+import 'package:family_relationships/family_relationships.dart' as _i21;
+import 'package:flutter/material.dart' as _i41;
 import 'package:health_sports/health_sports.dart' as _i8;
 import 'package:navigation/wrappers/account_options_screen_wrapper.dart' as _i1;
 import 'package:navigation/wrappers/activities_screen_wrapper.dart' as _i3;
@@ -25,15 +25,15 @@ import 'package:navigation/wrappers/auth_wrappers/email_sent_screen_wrapper.dart
 import 'package:navigation/wrappers/auth_wrappers/forgot_password_screen_wrapper.dart'
     as _i12;
 import 'package:navigation/wrappers/auth_wrappers/reset_password_screen_wrapper.dart'
-    as _i29;
-import 'package:navigation/wrappers/auth_wrappers/sign_in_screen_wrapper.dart'
     as _i30;
-import 'package:navigation/wrappers/auth_wrappers/sign_up_screen_wrapper.dart'
+import 'package:navigation/wrappers/auth_wrappers/sign_in_screen_wrapper.dart'
     as _i31;
+import 'package:navigation/wrappers/auth_wrappers/sign_up_screen_wrapper.dart'
+    as _i32;
 import 'package:navigation/wrappers/auth_wrappers/start_screen_wrapper.dart'
-    as _i33;
+    as _i34;
 import 'package:navigation/wrappers/auth_wrappers/verify_otp_screen_wrapper.dart'
-    as _i37;
+    as _i38;
 import 'package:navigation/wrappers/calendar_screen_wrapper.dart' as _i6;
 import 'package:navigation/wrappers/create_health_record_screen_wrapper.dart'
     as _i7;
@@ -41,35 +41,37 @@ import 'package:navigation/wrappers/events_screen_wrapper.dart' as _i10;
 import 'package:navigation/wrappers/family_screen_wrapper.dart' as _i11;
 import 'package:navigation/wrappers/google_calendar_screen_wrapper.dart'
     as _i14;
-import 'package:navigation/wrappers/health_records_screen_wrapper.dart' as _i16;
-import 'package:navigation/wrappers/health_screen_wrapper.dart' as _i17;
-import 'package:navigation/wrappers/home_screen_wrapper.dart' as _i18;
-import 'package:navigation/wrappers/interactions_screen_wrapper.dart' as _i19;
+import 'package:navigation/wrappers/health_provider_screen_wrapper.dart'
+    as _i16;
+import 'package:navigation/wrappers/health_records_screen_wrapper.dart' as _i17;
+import 'package:navigation/wrappers/health_screen_wrapper.dart' as _i18;
+import 'package:navigation/wrappers/home_screen_wrapper.dart' as _i19;
+import 'package:navigation/wrappers/interactions_screen_wrapper.dart' as _i20;
 import 'package:navigation/wrappers/leisure_activity_screen_wrapper.dart'
-    as _i21;
-import 'package:navigation/wrappers/leisure_screen_wrapper.dart' as _i22;
-import 'package:navigation/wrappers/money_screen_wrapper.dart' as _i23;
+    as _i22;
+import 'package:navigation/wrappers/leisure_screen_wrapper.dart' as _i23;
+import 'package:navigation/wrappers/money_screen_wrapper.dart' as _i24;
 import 'package:navigation/wrappers/money_transaction_screen_wrapper.dart'
-    as _i24;
-import 'package:navigation/wrappers/money_upcoming_screen_wrapper.dart' as _i25;
-import 'package:navigation/wrappers/payment_result_screen_wrapper.dart' as _i26;
-import 'package:navigation/wrappers/report_screen_wrapper.dart' as _i27;
-import 'package:navigation/wrappers/splash_screen_wrapper.dart' as _i32;
+    as _i25;
+import 'package:navigation/wrappers/money_upcoming_screen_wrapper.dart' as _i26;
+import 'package:navigation/wrappers/payment_result_screen_wrapper.dart' as _i27;
+import 'package:navigation/wrappers/report_screen_wrapper.dart' as _i28;
+import 'package:navigation/wrappers/splash_screen_wrapper.dart' as _i33;
 import 'package:navigation/wrappers/subscription_status_screen_wrapper.dart'
-    as _i34;
-import 'package:navigation/wrappers/upgrade_plan_screen_wrapper.dart' as _i36;
-import 'package:navigation/wrappers/work_study_screen_wrapper.dart' as _i38;
-import 'package:reports/reports.dart' as _i28;
-import 'package:subscription/subscription.dart' as _i35;
+    as _i35;
+import 'package:navigation/wrappers/upgrade_plan_screen_wrapper.dart' as _i37;
+import 'package:navigation/wrappers/work_study_screen_wrapper.dart' as _i39;
+import 'package:reports/reports.dart' as _i29;
+import 'package:subscription/subscription.dart' as _i36;
 
 /// generated route for
 /// [_i1.AccountOptionsScreenWrapper]
 class AccountOptionsScreenRoute
-    extends _i39.PageRouteInfo<AccountOptionsScreenRouteArgs> {
+    extends _i40.PageRouteInfo<AccountOptionsScreenRouteArgs> {
   AccountOptionsScreenRoute({
-    _i40.Key? key,
+    _i41.Key? key,
     _i2.AccountOptionsDiModule module = const _i2.AccountOptionsDiModule(),
-    List<_i39.PageRouteInfo>? children,
+    List<_i40.PageRouteInfo>? children,
   }) : super(
           AccountOptionsScreenRoute.name,
           args: AccountOptionsScreenRouteArgs(key: key, module: module),
@@ -78,7 +80,7 @@ class AccountOptionsScreenRoute
 
   static const String name = 'AccountOptionsScreenRoute';
 
-  static _i39.PageInfo page = _i39.PageInfo(
+  static _i40.PageInfo page = _i40.PageInfo(
     name,
     builder: (data) {
       final args = data.argsAs<AccountOptionsScreenRouteArgs>(
@@ -98,7 +100,7 @@ class AccountOptionsScreenRouteArgs {
     this.module = const _i2.AccountOptionsDiModule(),
   });
 
-  final _i40.Key? key;
+  final _i41.Key? key;
 
   final _i2.AccountOptionsDiModule module;
 
@@ -121,13 +123,13 @@ class AccountOptionsScreenRouteArgs {
 /// generated route for
 /// [_i3.ActivitiesScreenWrapper]
 class ActivitiesScreenRoute
-    extends _i39.PageRouteInfo<ActivitiesScreenRouteArgs> {
+    extends _i40.PageRouteInfo<ActivitiesScreenRouteArgs> {
   ActivitiesScreenRoute({
     required int categoryId,
     required String categoryName,
     _i4.ActivitiesDiModule module = const _i4.ActivitiesDiModule(),
-    _i40.Key? key,
-    List<_i39.PageRouteInfo>? children,
+    _i41.Key? key,
+    List<_i40.PageRouteInfo>? children,
   }) : super(
           ActivitiesScreenRoute.name,
           args: ActivitiesScreenRouteArgs(
@@ -141,7 +143,7 @@ class ActivitiesScreenRoute
 
   static const String name = 'ActivitiesScreenRoute';
 
-  static _i39.PageInfo page = _i39.PageInfo(
+  static _i40.PageInfo page = _i40.PageInfo(
     name,
     builder: (data) {
       final args = data.argsAs<ActivitiesScreenRouteArgs>();
@@ -169,7 +171,7 @@ class ActivitiesScreenRouteArgs {
 
   final _i4.ActivitiesDiModule module;
 
-  final _i40.Key? key;
+  final _i41.Key? key;
 
   @override
   String toString() {
@@ -196,12 +198,12 @@ class ActivitiesScreenRouteArgs {
 
 /// generated route for
 /// [_i5.AddEventScreenWrapper]
-class AddEventScreenRoute extends _i39.PageRouteInfo<AddEventScreenRouteArgs> {
+class AddEventScreenRoute extends _i40.PageRouteInfo<AddEventScreenRouteArgs> {
   AddEventScreenRoute({
     required int categoryId,
     _i4.EventsDiModule module = const _i4.EventsDiModule(),
-    _i40.Key? key,
-    List<_i39.PageRouteInfo>? children,
+    _i41.Key? key,
+    List<_i40.PageRouteInfo>? children,
   }) : super(
           AddEventScreenRoute.name,
           args: AddEventScreenRouteArgs(
@@ -214,7 +216,7 @@ class AddEventScreenRoute extends _i39.PageRouteInfo<AddEventScreenRouteArgs> {
 
   static const String name = 'AddEventScreenRoute';
 
-  static _i39.PageInfo page = _i39.PageInfo(
+  static _i40.PageInfo page = _i40.PageInfo(
     name,
     builder: (data) {
       final args = data.argsAs<AddEventScreenRouteArgs>();
@@ -238,7 +240,7 @@ class AddEventScreenRouteArgs {
 
   final _i4.EventsDiModule module;
 
-  final _i40.Key? key;
+  final _i41.Key? key;
 
   @override
   String toString() {
@@ -260,13 +262,13 @@ class AddEventScreenRouteArgs {
 
 /// generated route for
 /// [_i6.CalendarScreenWrapper]
-class CalendarScreenRoute extends _i39.PageRouteInfo<void> {
-  const CalendarScreenRoute({List<_i39.PageRouteInfo>? children})
+class CalendarScreenRoute extends _i40.PageRouteInfo<void> {
+  const CalendarScreenRoute({List<_i40.PageRouteInfo>? children})
       : super(CalendarScreenRoute.name, initialChildren: children);
 
   static const String name = 'CalendarScreenRoute';
 
-  static _i39.PageInfo page = _i39.PageInfo(
+  static _i40.PageInfo page = _i40.PageInfo(
     name,
     builder: (data) {
       return const _i6.CalendarScreenWrapper();
@@ -277,12 +279,12 @@ class CalendarScreenRoute extends _i39.PageRouteInfo<void> {
 /// generated route for
 /// [_i7.CreateHealthRecordScreenWrapper]
 class CreateHealthRecordScreenRoute
-    extends _i39.PageRouteInfo<CreateHealthRecordScreenRouteArgs> {
+    extends _i40.PageRouteInfo<CreateHealthRecordScreenRouteArgs> {
   CreateHealthRecordScreenRoute({
-    _i40.Key? key,
+    _i41.Key? key,
     _i8.HealthRecordDiModule module = const _i8.HealthRecordDiModule(),
     required int activityId,
-    List<_i39.PageRouteInfo>? children,
+    List<_i40.PageRouteInfo>? children,
   }) : super(
           CreateHealthRecordScreenRoute.name,
           args: CreateHealthRecordScreenRouteArgs(
@@ -295,7 +297,7 @@ class CreateHealthRecordScreenRoute
 
   static const String name = 'CreateHealthRecordScreenRoute';
 
-  static _i39.PageInfo page = _i39.PageInfo(
+  static _i40.PageInfo page = _i40.PageInfo(
     name,
     builder: (data) {
       final args = data.argsAs<CreateHealthRecordScreenRouteArgs>();
@@ -315,7 +317,7 @@ class CreateHealthRecordScreenRouteArgs {
     required this.activityId,
   });
 
-  final _i40.Key? key;
+  final _i41.Key? key;
 
   final _i8.HealthRecordDiModule module;
 
@@ -341,13 +343,13 @@ class CreateHealthRecordScreenRouteArgs {
 
 /// generated route for
 /// [_i9.EmailSentScreenWrapper]
-class EmailSentScreenRoute extends _i39.PageRouteInfo<void> {
-  const EmailSentScreenRoute({List<_i39.PageRouteInfo>? children})
+class EmailSentScreenRoute extends _i40.PageRouteInfo<void> {
+  const EmailSentScreenRoute({List<_i40.PageRouteInfo>? children})
       : super(EmailSentScreenRoute.name, initialChildren: children);
 
   static const String name = 'EmailSentScreenRoute';
 
-  static _i39.PageInfo page = _i39.PageInfo(
+  static _i40.PageInfo page = _i40.PageInfo(
     name,
     builder: (data) {
       return const _i9.EmailSentScreenWrapper();
@@ -357,13 +359,13 @@ class EmailSentScreenRoute extends _i39.PageRouteInfo<void> {
 
 /// generated route for
 /// [_i10.EventsScreenWrapper]
-class EventsScreenRoute extends _i39.PageRouteInfo<EventsScreenRouteArgs> {
+class EventsScreenRoute extends _i40.PageRouteInfo<EventsScreenRouteArgs> {
   EventsScreenRoute({
     required int categoryId,
     required String categoryName,
-    _i40.Key? key,
+    _i41.Key? key,
     _i4.EventsDiModule module = const _i4.EventsDiModule(),
-    List<_i39.PageRouteInfo>? children,
+    List<_i40.PageRouteInfo>? children,
   }) : super(
           EventsScreenRoute.name,
           args: EventsScreenRouteArgs(
@@ -377,7 +379,7 @@ class EventsScreenRoute extends _i39.PageRouteInfo<EventsScreenRouteArgs> {
 
   static const String name = 'EventsScreenRoute';
 
-  static _i39.PageInfo page = _i39.PageInfo(
+  static _i40.PageInfo page = _i40.PageInfo(
     name,
     builder: (data) {
       final args = data.argsAs<EventsScreenRouteArgs>();
@@ -403,7 +405,7 @@ class EventsScreenRouteArgs {
 
   final String categoryName;
 
-  final _i40.Key? key;
+  final _i41.Key? key;
 
   final _i4.EventsDiModule module;
 
@@ -432,13 +434,13 @@ class EventsScreenRouteArgs {
 
 /// generated route for
 /// [_i11.FamilyScreenWrapper]
-class FamilyScreenRoute extends _i39.PageRouteInfo<void> {
-  const FamilyScreenRoute({List<_i39.PageRouteInfo>? children})
+class FamilyScreenRoute extends _i40.PageRouteInfo<void> {
+  const FamilyScreenRoute({List<_i40.PageRouteInfo>? children})
       : super(FamilyScreenRoute.name, initialChildren: children);
 
   static const String name = 'FamilyScreenRoute';
 
-  static _i39.PageInfo page = _i39.PageInfo(
+  static _i40.PageInfo page = _i40.PageInfo(
     name,
     builder: (data) {
       return const _i11.FamilyScreenWrapper();
@@ -449,11 +451,11 @@ class FamilyScreenRoute extends _i39.PageRouteInfo<void> {
 /// generated route for
 /// [_i12.ForgotPasswordScreenWrapper]
 class ForgotPasswordScreenRoute
-    extends _i39.PageRouteInfo<ForgotPasswordScreenRouteArgs> {
+    extends _i40.PageRouteInfo<ForgotPasswordScreenRouteArgs> {
   ForgotPasswordScreenRoute({
-    _i40.Key? key,
+    _i41.Key? key,
     _i13.ForgotPasswordDiModule module = const _i13.ForgotPasswordDiModule(),
-    List<_i39.PageRouteInfo>? children,
+    List<_i40.PageRouteInfo>? children,
   }) : super(
           ForgotPasswordScreenRoute.name,
           args: ForgotPasswordScreenRouteArgs(key: key, module: module),
@@ -462,7 +464,7 @@ class ForgotPasswordScreenRoute
 
   static const String name = 'ForgotPasswordScreenRoute';
 
-  static _i39.PageInfo page = _i39.PageInfo(
+  static _i40.PageInfo page = _i40.PageInfo(
     name,
     builder: (data) {
       final args = data.argsAs<ForgotPasswordScreenRouteArgs>(
@@ -482,7 +484,7 @@ class ForgotPasswordScreenRouteArgs {
     this.module = const _i13.ForgotPasswordDiModule(),
   });
 
-  final _i40.Key? key;
+  final _i41.Key? key;
 
   final _i13.ForgotPasswordDiModule module;
 
@@ -505,11 +507,11 @@ class ForgotPasswordScreenRouteArgs {
 /// generated route for
 /// [_i14.GoogleCalendarScreenWrapper]
 class GoogleCalendarScreenRoute
-    extends _i39.PageRouteInfo<GoogleCalendarScreenRouteArgs> {
+    extends _i40.PageRouteInfo<GoogleCalendarScreenRouteArgs> {
   GoogleCalendarScreenRoute({
-    _i40.Key? key,
+    _i41.Key? key,
     _i15.GoogleCalendarDiModule module = const _i15.GoogleCalendarDiModule(),
-    List<_i39.PageRouteInfo>? children,
+    List<_i40.PageRouteInfo>? children,
   }) : super(
           GoogleCalendarScreenRoute.name,
           args: GoogleCalendarScreenRouteArgs(key: key, module: module),
@@ -518,7 +520,7 @@ class GoogleCalendarScreenRoute
 
   static const String name = 'GoogleCalendarScreenRoute';
 
-  static _i39.PageInfo page = _i39.PageInfo(
+  static _i40.PageInfo page = _i40.PageInfo(
     name,
     builder: (data) {
       final args = data.argsAs<GoogleCalendarScreenRouteArgs>(
@@ -538,7 +540,7 @@ class GoogleCalendarScreenRouteArgs {
     this.module = const _i15.GoogleCalendarDiModule(),
   });
 
-  final _i40.Key? key;
+  final _i41.Key? key;
 
   final _i15.GoogleCalendarDiModule module;
 
@@ -559,15 +561,71 @@ class GoogleCalendarScreenRouteArgs {
 }
 
 /// generated route for
-/// [_i16.HealthRecordsScreenWrapper]
+/// [_i16.HealthProviderScreenWrapper]
+class HealthProviderScreenRoute
+    extends _i40.PageRouteInfo<HealthProviderScreenRouteArgs> {
+  HealthProviderScreenRoute({
+    _i41.Key? key,
+    _i8.HealthProviderDiModule module = const _i8.HealthProviderDiModule(),
+    List<_i40.PageRouteInfo>? children,
+  }) : super(
+          HealthProviderScreenRoute.name,
+          args: HealthProviderScreenRouteArgs(key: key, module: module),
+          initialChildren: children,
+        );
+
+  static const String name = 'HealthProviderScreenRoute';
+
+  static _i40.PageInfo page = _i40.PageInfo(
+    name,
+    builder: (data) {
+      final args = data.argsAs<HealthProviderScreenRouteArgs>(
+        orElse: () => const HealthProviderScreenRouteArgs(),
+      );
+      return _i16.HealthProviderScreenWrapper(
+        key: args.key,
+        module: args.module,
+      );
+    },
+  );
+}
+
+class HealthProviderScreenRouteArgs {
+  const HealthProviderScreenRouteArgs({
+    this.key,
+    this.module = const _i8.HealthProviderDiModule(),
+  });
+
+  final _i41.Key? key;
+
+  final _i8.HealthProviderDiModule module;
+
+  @override
+  String toString() {
+    return 'HealthProviderScreenRouteArgs{key: $key, module: $module}';
+  }
+
+  @override
+  bool operator ==(Object other) {
+    if (identical(this, other)) return true;
+    if (other is! HealthProviderScreenRouteArgs) return false;
+    return key == other.key && module == other.module;
+  }
+
+  @override
+  int get hashCode => key.hashCode ^ module.hashCode;
+}
+
+/// generated route for
+/// [_i17.HealthRecordsScreenWrapper]
 class HealthRecordsScreenRoute
-    extends _i39.PageRouteInfo<HealthRecordsScreenRouteArgs> {
+    extends _i40.PageRouteInfo<HealthRecordsScreenRouteArgs> {
   HealthRecordsScreenRoute({
     required int user,
     required int activityId,
-    _i40.Key? key,
+    _i41.Key? key,
     _i8.HealthRecordDiModule module = const _i8.HealthRecordDiModule(),
-    List<_i39.PageRouteInfo>? children,
+    List<_i40.PageRouteInfo>? children,
   }) : super(
           HealthRecordsScreenRoute.name,
           args: HealthRecordsScreenRouteArgs(
@@ -581,11 +639,11 @@ class HealthRecordsScreenRoute
 
   static const String name = 'HealthRecordsScreenRoute';
 
-  static _i39.PageInfo page = _i39.PageInfo(
+  static _i40.PageInfo page = _i40.PageInfo(
     name,
     builder: (data) {
       final args = data.argsAs<HealthRecordsScreenRouteArgs>();
-      return _i16.HealthRecordsScreenWrapper(
+      return _i17.HealthRecordsScreenWrapper(
         user: args.user,
         activityId: args.activityId,
         key: args.key,
@@ -607,7 +665,7 @@ class HealthRecordsScreenRouteArgs {
 
   final int activityId;
 
-  final _i40.Key? key;
+  final _i41.Key? key;
 
   final _i8.HealthRecordDiModule module;
 
@@ -632,45 +690,45 @@ class HealthRecordsScreenRouteArgs {
 }
 
 /// generated route for
-/// [_i17.HealthScreenWrapper]
-class HealthScreenRoute extends _i39.PageRouteInfo<void> {
-  const HealthScreenRoute({List<_i39.PageRouteInfo>? children})
+/// [_i18.HealthScreenWrapper]
+class HealthScreenRoute extends _i40.PageRouteInfo<void> {
+  const HealthScreenRoute({List<_i40.PageRouteInfo>? children})
       : super(HealthScreenRoute.name, initialChildren: children);
 
   static const String name = 'HealthScreenRoute';
 
-  static _i39.PageInfo page = _i39.PageInfo(
+  static _i40.PageInfo page = _i40.PageInfo(
     name,
     builder: (data) {
-      return const _i17.HealthScreenWrapper();
+      return const _i18.HealthScreenWrapper();
     },
   );
 }
 
 /// generated route for
-/// [_i18.HomeScreenWrapper]
-class HomeScreenRoute extends _i39.PageRouteInfo<void> {
-  const HomeScreenRoute({List<_i39.PageRouteInfo>? children})
+/// [_i19.HomeScreenWrapper]
+class HomeScreenRoute extends _i40.PageRouteInfo<void> {
+  const HomeScreenRoute({List<_i40.PageRouteInfo>? children})
       : super(HomeScreenRoute.name, initialChildren: children);
 
   static const String name = 'HomeScreenRoute';
 
-  static _i39.PageInfo page = _i39.PageInfo(
+  static _i40.PageInfo page = _i40.PageInfo(
     name,
     builder: (data) {
-      return const _i18.HomeScreenWrapper();
+      return const _i19.HomeScreenWrapper();
     },
   );
 }
 
 /// generated route for
-/// [_i19.InteractionsScreenWrapper]
+/// [_i20.InteractionsScreenWrapper]
 class InteractionsScreenRoute
-    extends _i39.PageRouteInfo<InteractionsScreenRouteArgs> {
+    extends _i40.PageRouteInfo<InteractionsScreenRouteArgs> {
   InteractionsScreenRoute({
-    _i40.Key? key,
-    _i20.InteractionsDiModule module = const _i20.InteractionsDiModule(),
-    List<_i39.PageRouteInfo>? children,
+    _i41.Key? key,
+    _i21.InteractionsDiModule module = const _i21.InteractionsDiModule(),
+    List<_i40.PageRouteInfo>? children,
   }) : super(
           InteractionsScreenRoute.name,
           args: InteractionsScreenRouteArgs(key: key, module: module),
@@ -679,13 +737,13 @@ class InteractionsScreenRoute
 
   static const String name = 'InteractionsScreenRoute';
 
-  static _i39.PageInfo page = _i39.PageInfo(
+  static _i40.PageInfo page = _i40.PageInfo(
     name,
     builder: (data) {
       final args = data.argsAs<InteractionsScreenRouteArgs>(
         orElse: () => const InteractionsScreenRouteArgs(),
       );
-      return _i19.InteractionsScreenWrapper(key: args.key, module: args.module);
+      return _i20.InteractionsScreenWrapper(key: args.key, module: args.module);
     },
   );
 }
@@ -693,12 +751,12 @@ class InteractionsScreenRoute
 class InteractionsScreenRouteArgs {
   const InteractionsScreenRouteArgs({
     this.key,
-    this.module = const _i20.InteractionsDiModule(),
+    this.module = const _i21.InteractionsDiModule(),
   });
 
-  final _i40.Key? key;
+  final _i41.Key? key;
 
-  final _i20.InteractionsDiModule module;
+  final _i21.InteractionsDiModule module;
 
   @override
   String toString() {
@@ -717,93 +775,93 @@ class InteractionsScreenRouteArgs {
 }
 
 /// generated route for
-/// [_i21.LeisureActivityScreenWrapper]
-class LeisureActivityScreenRoute extends _i39.PageRouteInfo<void> {
-  const LeisureActivityScreenRoute({List<_i39.PageRouteInfo>? children})
+/// [_i22.LeisureActivityScreenWrapper]
+class LeisureActivityScreenRoute extends _i40.PageRouteInfo<void> {
+  const LeisureActivityScreenRoute({List<_i40.PageRouteInfo>? children})
       : super(LeisureActivityScreenRoute.name, initialChildren: children);
 
   static const String name = 'LeisureActivityScreenRoute';
 
-  static _i39.PageInfo page = _i39.PageInfo(
+  static _i40.PageInfo page = _i40.PageInfo(
     name,
     builder: (data) {
-      return const _i21.LeisureActivityScreenWrapper();
+      return const _i22.LeisureActivityScreenWrapper();
     },
   );
 }
 
 /// generated route for
-/// [_i22.LeisureScreenWrapper]
-class LeisureScreenRoute extends _i39.PageRouteInfo<void> {
-  const LeisureScreenRoute({List<_i39.PageRouteInfo>? children})
+/// [_i23.LeisureScreenWrapper]
+class LeisureScreenRoute extends _i40.PageRouteInfo<void> {
+  const LeisureScreenRoute({List<_i40.PageRouteInfo>? children})
       : super(LeisureScreenRoute.name, initialChildren: children);
 
   static const String name = 'LeisureScreenRoute';
 
-  static _i39.PageInfo page = _i39.PageInfo(
+  static _i40.PageInfo page = _i40.PageInfo(
     name,
     builder: (data) {
-      return const _i22.LeisureScreenWrapper();
+      return const _i23.LeisureScreenWrapper();
     },
   );
 }
 
 /// generated route for
-/// [_i23.MoneyScreenWrapper]
-class MoneyScreenRoute extends _i39.PageRouteInfo<void> {
-  const MoneyScreenRoute({List<_i39.PageRouteInfo>? children})
+/// [_i24.MoneyScreenWrapper]
+class MoneyScreenRoute extends _i40.PageRouteInfo<void> {
+  const MoneyScreenRoute({List<_i40.PageRouteInfo>? children})
       : super(MoneyScreenRoute.name, initialChildren: children);
 
   static const String name = 'MoneyScreenRoute';
 
-  static _i39.PageInfo page = _i39.PageInfo(
+  static _i40.PageInfo page = _i40.PageInfo(
     name,
     builder: (data) {
-      return const _i23.MoneyScreenWrapper();
+      return const _i24.MoneyScreenWrapper();
     },
   );
 }
 
 /// generated route for
-/// [_i24.MoneyTransactionScreenWrapper]
-class MoneyTransactionScreenRoute extends _i39.PageRouteInfo<void> {
-  const MoneyTransactionScreenRoute({List<_i39.PageRouteInfo>? children})
+/// [_i25.MoneyTransactionScreenWrapper]
+class MoneyTransactionScreenRoute extends _i40.PageRouteInfo<void> {
+  const MoneyTransactionScreenRoute({List<_i40.PageRouteInfo>? children})
       : super(MoneyTransactionScreenRoute.name, initialChildren: children);
 
   static const String name = 'MoneyTransactionScreenRoute';
 
-  static _i39.PageInfo page = _i39.PageInfo(
+  static _i40.PageInfo page = _i40.PageInfo(
     name,
     builder: (data) {
-      return const _i24.MoneyTransactionScreenWrapper();
+      return const _i25.MoneyTransactionScreenWrapper();
     },
   );
 }
 
 /// generated route for
-/// [_i25.MoneyUpcomingScreenWrapper]
-class MoneyUpcomingScreenRoute extends _i39.PageRouteInfo<void> {
-  const MoneyUpcomingScreenRoute({List<_i39.PageRouteInfo>? children})
+/// [_i26.MoneyUpcomingScreenWrapper]
+class MoneyUpcomingScreenRoute extends _i40.PageRouteInfo<void> {
+  const MoneyUpcomingScreenRoute({List<_i40.PageRouteInfo>? children})
       : super(MoneyUpcomingScreenRoute.name, initialChildren: children);
 
   static const String name = 'MoneyUpcomingScreenRoute';
 
-  static _i39.PageInfo page = _i39.PageInfo(
+  static _i40.PageInfo page = _i40.PageInfo(
     name,
     builder: (data) {
-      return const _i25.MoneyUpcomingScreenWrapper();
+      return const _i26.MoneyUpcomingScreenWrapper();
     },
   );
 }
 
 /// generated route for
-/// [_i26.PaymentResultScreenWrapper]
+/// [_i27.PaymentResultScreenWrapper]
 class PaymentResultScreenRoute
-    extends _i39.PageRouteInfo<PaymentResultScreenRouteArgs> {
+    extends _i40.PageRouteInfo<PaymentResultScreenRouteArgs> {
   PaymentResultScreenRoute({
-    _i40.Key? key,
+    _i41.Key? key,
     required bool isSuccess,
-    List<_i39.PageRouteInfo>? children,
+    List<_i40.PageRouteInfo>? children,
   }) : super(
           PaymentResultScreenRoute.name,
           args: PaymentResultScreenRouteArgs(key: key, isSuccess: isSuccess),
@@ -812,11 +870,11 @@ class PaymentResultScreenRoute
 
   static const String name = 'PaymentResultScreenRoute';
 
-  static _i39.PageInfo page = _i39.PageInfo(
+  static _i40.PageInfo page = _i40.PageInfo(
     name,
     builder: (data) {
       final args = data.argsAs<PaymentResultScreenRouteArgs>();
-      return _i26.PaymentResultScreenWrapper(
+      return _i27.PaymentResultScreenWrapper(
         key: args.key,
         isSuccess: args.isSuccess,
       );
@@ -827,7 +885,7 @@ class PaymentResultScreenRoute
 class PaymentResultScreenRouteArgs {
   const PaymentResultScreenRouteArgs({this.key, required this.isSuccess});
 
-  final _i40.Key? key;
+  final _i41.Key? key;
 
   final bool isSuccess;
 
@@ -848,12 +906,12 @@ class PaymentResultScreenRouteArgs {
 }
 
 /// generated route for
-/// [_i27.ReportScreenWrapper]
-class ReportScreenRoute extends _i39.PageRouteInfo<ReportScreenRouteArgs> {
+/// [_i28.ReportScreenWrapper]
+class ReportScreenRoute extends _i40.PageRouteInfo<ReportScreenRouteArgs> {
   ReportScreenRoute({
-    _i40.Key? key,
-    _i28.ReportsDiModule module = const _i28.ReportsDiModule(),
-    List<_i39.PageRouteInfo>? children,
+    _i41.Key? key,
+    _i29.ReportsDiModule module = const _i29.ReportsDiModule(),
+    List<_i40.PageRouteInfo>? children,
   }) : super(
           ReportScreenRoute.name,
           args: ReportScreenRouteArgs(key: key, module: module),
@@ -862,13 +920,13 @@ class ReportScreenRoute extends _i39.PageRouteInfo<ReportScreenRouteArgs> {
 
   static const String name = 'ReportScreenRoute';
 
-  static _i39.PageInfo page = _i39.PageInfo(
+  static _i40.PageInfo page = _i40.PageInfo(
     name,
     builder: (data) {
       final args = data.argsAs<ReportScreenRouteArgs>(
         orElse: () => const ReportScreenRouteArgs(),
       );
-      return _i27.ReportScreenWrapper(key: args.key, module: args.module);
+      return _i28.ReportScreenWrapper(key: args.key, module: args.module);
     },
   );
 }
@@ -876,12 +934,12 @@ class ReportScreenRoute extends _i39.PageRouteInfo<ReportScreenRouteArgs> {
 class ReportScreenRouteArgs {
   const ReportScreenRouteArgs({
     this.key,
-    this.module = const _i28.ReportsDiModule(),
+    this.module = const _i29.ReportsDiModule(),
   });
 
-  final _i40.Key? key;
+  final _i41.Key? key;
 
-  final _i28.ReportsDiModule module;
+  final _i29.ReportsDiModule module;
 
   @override
   String toString() {
@@ -900,15 +958,15 @@ class ReportScreenRouteArgs {
 }
 
 /// generated route for
-/// [_i29.ResetPasswordScreenWrapper]
+/// [_i30.ResetPasswordScreenWrapper]
 class ResetPasswordScreenRoute
-    extends _i39.PageRouteInfo<ResetPasswordScreenRouteArgs> {
+    extends _i40.PageRouteInfo<ResetPasswordScreenRouteArgs> {
   ResetPasswordScreenRoute({
-    _i40.Key? key,
+    _i41.Key? key,
     required String email,
     required String otp,
     _i13.ForgotPasswordDiModule module = const _i13.ForgotPasswordDiModule(),
-    List<_i39.PageRouteInfo>? children,
+    List<_i40.PageRouteInfo>? children,
   }) : super(
           ResetPasswordScreenRoute.name,
           args: ResetPasswordScreenRouteArgs(
@@ -922,11 +980,11 @@ class ResetPasswordScreenRoute
 
   static const String name = 'ResetPasswordScreenRoute';
 
-  static _i39.PageInfo page = _i39.PageInfo(
+  static _i40.PageInfo page = _i40.PageInfo(
     name,
     builder: (data) {
       final args = data.argsAs<ResetPasswordScreenRouteArgs>();
-      return _i29.ResetPasswordScreenWrapper(
+      return _i30.ResetPasswordScreenWrapper(
         key: args.key,
         email: args.email,
         otp: args.otp,
@@ -944,7 +1002,7 @@ class ResetPasswordScreenRouteArgs {
     this.module = const _i13.ForgotPasswordDiModule(),
   });
 
-  final _i40.Key? key;
+  final _i41.Key? key;
 
   final String email;
 
@@ -973,12 +1031,12 @@ class ResetPasswordScreenRouteArgs {
 }
 
 /// generated route for
-/// [_i30.SignInScreenWrapper]
-class SignInScreenRoute extends _i39.PageRouteInfo<SignInScreenRouteArgs> {
+/// [_i31.SignInScreenWrapper]
+class SignInScreenRoute extends _i40.PageRouteInfo<SignInScreenRouteArgs> {
   SignInScreenRoute({
-    _i40.Key? key,
+    _i41.Key? key,
     _i13.SignInDiModule module = const _i13.SignInDiModule(),
-    List<_i39.PageRouteInfo>? children,
+    List<_i40.PageRouteInfo>? children,
   }) : super(
           SignInScreenRoute.name,
           args: SignInScreenRouteArgs(key: key, module: module),
@@ -987,13 +1045,13 @@ class SignInScreenRoute extends _i39.PageRouteInfo<SignInScreenRouteArgs> {
 
   static const String name = 'SignInScreenRoute';
 
-  static _i39.PageInfo page = _i39.PageInfo(
+  static _i40.PageInfo page = _i40.PageInfo(
     name,
     builder: (data) {
       final args = data.argsAs<SignInScreenRouteArgs>(
         orElse: () => const SignInScreenRouteArgs(),
       );
-      return _i30.SignInScreenWrapper(key: args.key, module: args.module);
+      return _i31.SignInScreenWrapper(key: args.key, module: args.module);
     },
   );
 }
@@ -1004,7 +1062,7 @@ class SignInScreenRouteArgs {
     this.module = const _i13.SignInDiModule(),
   });
 
-  final _i40.Key? key;
+  final _i41.Key? key;
 
   final _i13.SignInDiModule module;
 
@@ -1025,12 +1083,12 @@ class SignInScreenRouteArgs {
 }
 
 /// generated route for
-/// [_i31.SignUpScreenWrapper]
-class SignUpScreenRoute extends _i39.PageRouteInfo<SignUpScreenRouteArgs> {
+/// [_i32.SignUpScreenWrapper]
+class SignUpScreenRoute extends _i40.PageRouteInfo<SignUpScreenRouteArgs> {
   SignUpScreenRoute({
-    _i40.Key? key,
+    _i41.Key? key,
     _i13.SignUpDiModule module = const _i13.SignUpDiModule(),
-    List<_i39.PageRouteInfo>? children,
+    List<_i40.PageRouteInfo>? children,
   }) : super(
           SignUpScreenRoute.name,
           args: SignUpScreenRouteArgs(key: key, module: module),
@@ -1039,13 +1097,13 @@ class SignUpScreenRoute extends _i39.PageRouteInfo<SignUpScreenRouteArgs> {
 
   static const String name = 'SignUpScreenRoute';
 
-  static _i39.PageInfo page = _i39.PageInfo(
+  static _i40.PageInfo page = _i40.PageInfo(
     name,
     builder: (data) {
       final args = data.argsAs<SignUpScreenRouteArgs>(
         orElse: () => const SignUpScreenRouteArgs(),
       );
-      return _i31.SignUpScreenWrapper(key: args.key, module: args.module);
+      return _i32.SignUpScreenWrapper(key: args.key, module: args.module);
     },
   );
 }
@@ -1056,7 +1114,7 @@ class SignUpScreenRouteArgs {
     this.module = const _i13.SignUpDiModule(),
   });
 
-  final _i40.Key? key;
+  final _i41.Key? key;
 
   final _i13.SignUpDiModule module;
 
@@ -1077,12 +1135,12 @@ class SignUpScreenRouteArgs {
 }
 
 /// generated route for
-/// [_i32.SplashScreenWrapper]
-class SplashScreenRoute extends _i39.PageRouteInfo<SplashScreenRouteArgs> {
+/// [_i33.SplashScreenWrapper]
+class SplashScreenRoute extends _i40.PageRouteInfo<SplashScreenRouteArgs> {
   SplashScreenRoute({
-    _i40.Key? key,
+    _i41.Key? key,
     _i13.SplashDiModule module = const _i13.SplashDiModule(),
-    List<_i39.PageRouteInfo>? children,
+    List<_i40.PageRouteInfo>? children,
   }) : super(
           SplashScreenRoute.name,
           args: SplashScreenRouteArgs(key: key, module: module),
@@ -1091,13 +1149,13 @@ class SplashScreenRoute extends _i39.PageRouteInfo<SplashScreenRouteArgs> {
 
   static const String name = 'SplashScreenRoute';
 
-  static _i39.PageInfo page = _i39.PageInfo(
+  static _i40.PageInfo page = _i40.PageInfo(
     name,
     builder: (data) {
       final args = data.argsAs<SplashScreenRouteArgs>(
         orElse: () => const SplashScreenRouteArgs(),
       );
-      return _i32.SplashScreenWrapper(key: args.key, module: args.module);
+      return _i33.SplashScreenWrapper(key: args.key, module: args.module);
     },
   );
 }
@@ -1108,7 +1166,7 @@ class SplashScreenRouteArgs {
     this.module = const _i13.SplashDiModule(),
   });
 
-  final _i40.Key? key;
+  final _i41.Key? key;
 
   final _i13.SplashDiModule module;
 
@@ -1129,30 +1187,30 @@ class SplashScreenRouteArgs {
 }
 
 /// generated route for
-/// [_i33.StartScreenWrapper]
-class StartScreenRoute extends _i39.PageRouteInfo<void> {
-  const StartScreenRoute({List<_i39.PageRouteInfo>? children})
+/// [_i34.StartScreenWrapper]
+class StartScreenRoute extends _i40.PageRouteInfo<void> {
+  const StartScreenRoute({List<_i40.PageRouteInfo>? children})
       : super(StartScreenRoute.name, initialChildren: children);
 
   static const String name = 'StartScreenRoute';
 
-  static _i39.PageInfo page = _i39.PageInfo(
+  static _i40.PageInfo page = _i40.PageInfo(
     name,
     builder: (data) {
-      return const _i33.StartScreenWrapper();
+      return const _i34.StartScreenWrapper();
     },
   );
 }
 
 /// generated route for
-/// [_i34.SubscriptionStatusScreenWrapper]
+/// [_i35.SubscriptionStatusScreenWrapper]
 class SubscriptionStatusScreenRoute
-    extends _i39.PageRouteInfo<SubscriptionStatusScreenRouteArgs> {
+    extends _i40.PageRouteInfo<SubscriptionStatusScreenRouteArgs> {
   SubscriptionStatusScreenRoute({
-    _i40.Key? key,
-    _i35.SubscriptionStatusDiModule module =
-        const _i35.SubscriptionStatusDiModule(),
-    List<_i39.PageRouteInfo>? children,
+    _i41.Key? key,
+    _i36.SubscriptionStatusDiModule module =
+        const _i36.SubscriptionStatusDiModule(),
+    List<_i40.PageRouteInfo>? children,
   }) : super(
           SubscriptionStatusScreenRoute.name,
           args: SubscriptionStatusScreenRouteArgs(key: key, module: module),
@@ -1161,13 +1219,13 @@ class SubscriptionStatusScreenRoute
 
   static const String name = 'SubscriptionStatusScreenRoute';
 
-  static _i39.PageInfo page = _i39.PageInfo(
+  static _i40.PageInfo page = _i40.PageInfo(
     name,
     builder: (data) {
       final args = data.argsAs<SubscriptionStatusScreenRouteArgs>(
         orElse: () => const SubscriptionStatusScreenRouteArgs(),
       );
-      return _i34.SubscriptionStatusScreenWrapper(
+      return _i35.SubscriptionStatusScreenWrapper(
         key: args.key,
         module: args.module,
       );
@@ -1178,12 +1236,12 @@ class SubscriptionStatusScreenRoute
 class SubscriptionStatusScreenRouteArgs {
   const SubscriptionStatusScreenRouteArgs({
     this.key,
-    this.module = const _i35.SubscriptionStatusDiModule(),
+    this.module = const _i36.SubscriptionStatusDiModule(),
   });
 
-  final _i40.Key? key;
+  final _i41.Key? key;
 
-  final _i35.SubscriptionStatusDiModule module;
+  final _i36.SubscriptionStatusDiModule module;
 
   @override
   String toString() {
@@ -1202,14 +1260,14 @@ class SubscriptionStatusScreenRouteArgs {
 }
 
 /// generated route for
-/// [_i36.UpgradePlanScreenWrapper]
+/// [_i37.UpgradePlanScreenWrapper]
 class UpgradePlanScreenRoute
-    extends _i39.PageRouteInfo<UpgradePlanScreenRouteArgs> {
+    extends _i40.PageRouteInfo<UpgradePlanScreenRouteArgs> {
   UpgradePlanScreenRoute({
-    _i40.Key? key,
-    _i35.SubscriptionPlanDiModule module =
-        const _i35.SubscriptionPlanDiModule(),
-    List<_i39.PageRouteInfo>? children,
+    _i41.Key? key,
+    _i36.SubscriptionPlanDiModule module =
+        const _i36.SubscriptionPlanDiModule(),
+    List<_i40.PageRouteInfo>? children,
   }) : super(
           UpgradePlanScreenRoute.name,
           args: UpgradePlanScreenRouteArgs(key: key, module: module),
@@ -1218,13 +1276,13 @@ class UpgradePlanScreenRoute
 
   static const String name = 'UpgradePlanScreenRoute';
 
-  static _i39.PageInfo page = _i39.PageInfo(
+  static _i40.PageInfo page = _i40.PageInfo(
     name,
     builder: (data) {
       final args = data.argsAs<UpgradePlanScreenRouteArgs>(
         orElse: () => const UpgradePlanScreenRouteArgs(),
       );
-      return _i36.UpgradePlanScreenWrapper(key: args.key, module: args.module);
+      return _i37.UpgradePlanScreenWrapper(key: args.key, module: args.module);
     },
   );
 }
@@ -1232,12 +1290,12 @@ class UpgradePlanScreenRoute
 class UpgradePlanScreenRouteArgs {
   const UpgradePlanScreenRouteArgs({
     this.key,
-    this.module = const _i35.SubscriptionPlanDiModule(),
+    this.module = const _i36.SubscriptionPlanDiModule(),
   });
 
-  final _i40.Key? key;
+  final _i41.Key? key;
 
-  final _i35.SubscriptionPlanDiModule module;
+  final _i36.SubscriptionPlanDiModule module;
 
   @override
   String toString() {
@@ -1256,14 +1314,14 @@ class UpgradePlanScreenRouteArgs {
 }
 
 /// generated route for
-/// [_i37.VerifyOtpScreenWrapper]
+/// [_i38.VerifyOtpScreenWrapper]
 class VerifyOtpScreenRoute
-    extends _i39.PageRouteInfo<VerifyOtpScreenRouteArgs> {
+    extends _i40.PageRouteInfo<VerifyOtpScreenRouteArgs> {
   VerifyOtpScreenRoute({
     required String email,
     _i13.ForgotPasswordDiModule module = const _i13.ForgotPasswordDiModule(),
-    _i40.Key? key,
-    List<_i39.PageRouteInfo>? children,
+    _i41.Key? key,
+    List<_i40.PageRouteInfo>? children,
   }) : super(
           VerifyOtpScreenRoute.name,
           args:
@@ -1273,11 +1331,11 @@ class VerifyOtpScreenRoute
 
   static const String name = 'VerifyOtpScreenRoute';
 
-  static _i39.PageInfo page = _i39.PageInfo(
+  static _i40.PageInfo page = _i40.PageInfo(
     name,
     builder: (data) {
       final args = data.argsAs<VerifyOtpScreenRouteArgs>();
-      return _i37.VerifyOtpScreenWrapper(
+      return _i38.VerifyOtpScreenWrapper(
         email: args.email,
         module: args.module,
         key: args.key,
@@ -1297,7 +1355,7 @@ class VerifyOtpScreenRouteArgs {
 
   final _i13.ForgotPasswordDiModule module;
 
-  final _i40.Key? key;
+  final _i41.Key? key;
 
   @override
   String toString() {
@@ -1316,13 +1374,13 @@ class VerifyOtpScreenRouteArgs {
 }
 
 /// generated route for
-/// [_i38.WorkStudyScreenWrapper]
+/// [_i39.WorkStudyScreenWrapper]
 class WorkStudyScreenRoute
-    extends _i39.PageRouteInfo<WorkStudyScreenRouteArgs> {
+    extends _i40.PageRouteInfo<WorkStudyScreenRouteArgs> {
   WorkStudyScreenRoute({
-    _i40.Key? key,
+    _i41.Key? key,
     _i4.ActivitiesDiModule module = const _i4.ActivitiesDiModule(),
-    List<_i39.PageRouteInfo>? children,
+    List<_i40.PageRouteInfo>? children,
   }) : super(
           WorkStudyScreenRoute.name,
           args: WorkStudyScreenRouteArgs(key: key, module: module),
@@ -1331,13 +1389,13 @@ class WorkStudyScreenRoute
 
   static const String name = 'WorkStudyScreenRoute';
 
-  static _i39.PageInfo page = _i39.PageInfo(
+  static _i40.PageInfo page = _i40.PageInfo(
     name,
     builder: (data) {
       final args = data.argsAs<WorkStudyScreenRouteArgs>(
         orElse: () => const WorkStudyScreenRouteArgs(),
       );
-      return _i38.WorkStudyScreenWrapper(key: args.key, module: args.module);
+      return _i39.WorkStudyScreenWrapper(key: args.key, module: args.module);
     },
   );
 }
@@ -1348,7 +1406,7 @@ class WorkStudyScreenRouteArgs {
     this.module = const _i4.ActivitiesDiModule(),
   });
 
-  final _i40.Key? key;
+  final _i41.Key? key;
 
   final _i4.ActivitiesDiModule module;
 

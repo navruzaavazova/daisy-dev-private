@@ -1,3 +1,3 @@
 abstract interface class VerifyTokenRepository {
-  Future<void> verifyToken();
+  Future<String> verifyToken();
 }

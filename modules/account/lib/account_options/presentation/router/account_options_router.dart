@@ -9,4 +9,6 @@ abstract class AccountOptionsRouter {
   void navigateToBack(BuildContext context);
 
   void navigateToCalendar(BuildContext context);
+
+  void navigateToHealthProvider(BuildContext context);
 }

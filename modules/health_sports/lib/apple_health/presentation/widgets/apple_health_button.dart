@@ -13,10 +13,15 @@ class AppleHealthButton extends StatefulWidget {
 
 class _AppleHealthButtonState extends State<AppleHealthButton> {
   @override
+  void initState() {
+    super.initState();
+    context.read<AppleHealthBloc>().add(const CheckPermission());
+  }
+
+  @override
   Widget build(BuildContext context) {
     final color = context.themes.colors;
     final textStyle = context.themes.textStyles;
-    final asset = Assets.icons;
     return DiScopeWidget(
       module: widget.module,
       child: BlocDisposer<AppleHealthBloc>(
@@ -45,7 +50,7 @@ class _AppleHealthButtonState extends State<AppleHealthButton> {
                       ),
                       onPressed: () => bloc.add(const Import()),
                       child: Text(
-                        'Data Import',
+                        'Import data from Apple Health',
                         style: textStyle.body.rBody12,
                       ),
                     );
@@ -83,7 +88,7 @@ class _AppleHealthButtonState extends State<AppleHealthButton> {
                     ),
                     onPressed: () => bloc.add(const CheckPermission()),
                     child: Text(
-                      "Check status",
+                      "Check Apple Health status",
                       style: textStyle.body.rBody12,
                     ),
                   );

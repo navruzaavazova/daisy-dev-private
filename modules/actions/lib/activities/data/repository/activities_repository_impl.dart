@@ -14,6 +14,7 @@ class ActivitiesRepositoryImpl implements ActivitiesRepository {
           customActivityId: params.customActivityId,
           event: params.event,
           title: params.title,
+          source: params.source,
           startTime: params.startTime,
           endTime: params.endTime,
           subCategory: params.subCategory,

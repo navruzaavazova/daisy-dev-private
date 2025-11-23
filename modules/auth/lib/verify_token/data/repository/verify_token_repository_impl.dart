@@ -1,5 +1,4 @@
 import 'package:auth/auth.dart';
-import 'package:network/network.dart';
 
 class VerifyTokenRepositoryImpl implements VerifyTokenRepository {
   VerifyTokenRepositoryImpl({
@@ -11,15 +10,17 @@ class VerifyTokenRepositoryImpl implements VerifyTokenRepository {
   final VerifyTokenLocalDataSource _localDataSource;
 
   @override
-  Future<void> verifyToken() async {
+  Future<String> verifyToken() async {
     final refreshToken = await _localDataSource.readUserTokens();
     if (refreshToken == null) {
-      throw CustomFailure(title: 'Refresh token is null');
+      return '0';
     }
     await _remoteDataSource.verifyToken(
       VerifyTokenRequestDto(
         token: refreshToken,
       ),
     );
+
+    return refreshToken;
   }
 }

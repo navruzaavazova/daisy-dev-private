@@ -7,6 +7,7 @@ export 'create_health_record_router_impl.dart';
 export 'events_router_impl.dart';
 export 'family_router_impl.dart';
 export 'google_calendar_router_impl.dart';
+export 'health_provider_router_impl.dart';
 export 'health_records_router_impl.dart';
 export 'health_router_impl.dart';
 export 'home_router_impl.dart';

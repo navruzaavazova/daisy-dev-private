@@ -16,6 +16,7 @@ T _$identity<T>(T value) => value;
 mixin _$VerifyTokenState {
   Failure? get error;
   String? get details;
+  String? get token;
   Statuses get status;
 
   /// Create a copy of VerifyTokenState
@@ -33,15 +34,16 @@ mixin _$VerifyTokenState {
             other is VerifyTokenState &&
             (identical(other.error, error) || other.error == error) &&
             (identical(other.details, details) || other.details == details) &&
+            (identical(other.token, token) || other.token == token) &&
             (identical(other.status, status) || other.status == status));
   }
 
   @override
-  int get hashCode => Object.hash(runtimeType, error, details, status);
+  int get hashCode => Object.hash(runtimeType, error, details, token, status);
 
   @override
   String toString() {
-    return 'VerifyTokenState(error: $error, details: $details, status: $status)';
+    return 'VerifyTokenState(error: $error, details: $details, token: $token, status: $status)';
   }
 }
 
@@ -51,7 +53,7 @@ abstract mixin class $VerifyTokenStateCopyWith<$Res> {
           VerifyTokenState value, $Res Function(VerifyTokenState) _then) =
       _$VerifyTokenStateCopyWithImpl;
   @useResult
-  $Res call({Failure? error, String? details, Statuses status});
+  $Res call({Failure? error, String? details, String? token, Statuses status});
 }
 
 /// @nodoc
@@ -69,6 +71,7 @@ class _$VerifyTokenStateCopyWithImpl<$Res>
   $Res call({
     Object? error = freezed,
     Object? details = freezed,
+    Object? token = freezed,
     Object? status = null,
   }) {
     return _then(_self.copyWith(
@@ -79,6 +82,10 @@ class _$VerifyTokenStateCopyWithImpl<$Res>
       details: freezed == details
           ? _self.details
           : details // ignore: cast_nullable_to_non_nullable
+              as String?,
+      token: freezed == token
+          ? _self.token
+          : token // ignore: cast_nullable_to_non_nullable
               as String?,
       status: null == status
           ? _self.status
@@ -181,14 +188,15 @@ extension VerifyTokenStatePatterns on VerifyTokenState {
 
   @optionalTypeArgs
   TResult maybeWhen<TResult extends Object?>(
-    TResult Function(Failure? error, String? details, Statuses status)?
+    TResult Function(
+            Failure? error, String? details, String? token, Statuses status)?
         $default, {
     required TResult orElse(),
   }) {
     final _that = this;
     switch (_that) {
       case _VerifyTokenState() when $default != null:
-        return $default(_that.error, _that.details, _that.status);
+        return $default(_that.error, _that.details, _that.token, _that.status);
       case _:
         return orElse();
     }
@@ -209,12 +217,14 @@ extension VerifyTokenStatePatterns on VerifyTokenState {
 
   @optionalTypeArgs
   TResult when<TResult extends Object?>(
-    TResult Function(Failure? error, String? details, Statuses status) $default,
+    TResult Function(
+            Failure? error, String? details, String? token, Statuses status)
+        $default,
   ) {
     final _that = this;
     switch (_that) {
       case _VerifyTokenState():
-        return $default(_that.error, _that.details, _that.status);
+        return $default(_that.error, _that.details, _that.token, _that.status);
       case _:
         throw StateError('Unexpected subclass');
     }
@@ -234,13 +244,14 @@ extension VerifyTokenStatePatterns on VerifyTokenState {
 
   @optionalTypeArgs
   TResult? whenOrNull<TResult extends Object?>(
-    TResult? Function(Failure? error, String? details, Statuses status)?
+    TResult? Function(
+            Failure? error, String? details, String? token, Statuses status)?
         $default,
   ) {
     final _that = this;
     switch (_that) {
       case _VerifyTokenState() when $default != null:
-        return $default(_that.error, _that.details, _that.status);
+        return $default(_that.error, _that.details, _that.token, _that.status);
       case _:
         return null;
     }
@@ -251,13 +262,15 @@ extension VerifyTokenStatePatterns on VerifyTokenState {
 
 class _VerifyTokenState extends VerifyTokenState {
   const _VerifyTokenState(
-      {this.error, this.details, this.status = Statuses.initial})
+      {this.error, this.details, this.token, this.status = Statuses.initial})
       : super._();
 
   @override
   final Failure? error;
   @override
   final String? details;
+  @override
+  final String? token;
   @override
   @JsonKey()
   final Statuses status;
@@ -277,15 +290,16 @@ class _VerifyTokenState extends VerifyTokenState {
             other is _VerifyTokenState &&
             (identical(other.error, error) || other.error == error) &&
             (identical(other.details, details) || other.details == details) &&
+            (identical(other.token, token) || other.token == token) &&
             (identical(other.status, status) || other.status == status));
   }
 
   @override
-  int get hashCode => Object.hash(runtimeType, error, details, status);
+  int get hashCode => Object.hash(runtimeType, error, details, token, status);
 
   @override
   String toString() {
-    return 'VerifyTokenState(error: $error, details: $details, status: $status)';
+    return 'VerifyTokenState(error: $error, details: $details, token: $token, status: $status)';
   }
 }
 
@@ -297,7 +311,7 @@ abstract mixin class _$VerifyTokenStateCopyWith<$Res>
       __$VerifyTokenStateCopyWithImpl;
   @override
   @useResult
-  $Res call({Failure? error, String? details, Statuses status});
+  $Res call({Failure? error, String? details, String? token, Statuses status});
 }
 
 /// @nodoc
@@ -315,6 +329,7 @@ class __$VerifyTokenStateCopyWithImpl<$Res>
   $Res call({
     Object? error = freezed,
     Object? details = freezed,
+    Object? token = freezed,
     Object? status = null,
   }) {
     return _then(_VerifyTokenState(
@@ -325,6 +340,10 @@ class __$VerifyTokenStateCopyWithImpl<$Res>
       details: freezed == details
           ? _self.details
           : details // ignore: cast_nullable_to_non_nullable
+              as String?,
+      token: freezed == token
+          ? _self.token
+          : token // ignore: cast_nullable_to_non_nullable
               as String?,
       status: null == status
           ? _self.status

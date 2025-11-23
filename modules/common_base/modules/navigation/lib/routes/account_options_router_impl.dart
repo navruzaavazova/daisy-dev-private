@@ -23,4 +23,8 @@ class AccountOptionsRouterImpl implements AccountOptionsRouter {
   void navigateToCalendar(BuildContext context) => context.router.push(
         GoogleCalendarScreenRoute(),
       );
+
+  @override
+  void navigateToHealthProvider(BuildContext context) =>
+      context.router.push(HealthProviderScreenRoute());
 }

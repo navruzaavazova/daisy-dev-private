@@ -1,19 +1,16 @@
 import 'package:actions/actions.dart';
-import 'package:common_base/common_base.dart';
 import 'package:health/health.dart';
 import 'package:health_sports/health_sports.dart';
 
 class AppleHealthService {
   final Health _health = Health();
 
-  /// Проверка разрешений
   Future<bool> requestPermissions() async {
     final types = _commonTypes;
-    final permissions = types.map((e) => HealthDataAccess.READ_WRITE).toList();
+    final permissions = types.map((e) => HealthDataAccess.READ).toList();
     return _health.requestAuthorization(types, permissions: permissions);
   }
 
-  /// Получение health-данных (за последние 30 дней)
   Future<List<ActivityHealthRecord>> fetchHealthData() async {
     final now = DateTime.now();
     final start = now.subtract(
@@ -44,12 +41,7 @@ class AppleHealthService {
         HealthDataType.STEPS,
         HealthDataType.HEART_RATE,
         HealthDataType.WORKOUT,
-        HealthDataType.SLEEP_ASLEEP,
-        HealthDataType.SLEEP_IN_BED,
-        HealthDataType.SLEEP_AWAKE,
-        HealthDataType.ACTIVE_ENERGY_BURNED,
-        HealthDataType.APPLE_STAND_TIME,
-        HealthDataType.DISTANCE_WALKING_RUNNING,
+
       ];
 }
 
@@ -80,7 +72,7 @@ class ImportAppleHealthService {
 
   Future<void> import() async {
     // 0. Проверяем сохранённый статус разрешения
-    final savedPermission = await _permissionStorage.getSyncEnabled();
+    final savedPermission = _permissionStorage.getSyncEnabled();
 
     bool authorized;
 
@@ -113,11 +105,26 @@ class ImportAppleHealthService {
         endToDate: now,
       ),
     );
+    
+    existingResult.fold(
+  onFailure: (f) {
+    print("Ошибка получения списка: ${f.toString()}");
+  },
+  onSuccess: (s) {
+    print(">>> ВСЕ Activity:");
+    for (final a in s.results) {
+      print("id=${a.id}  customActivityId=${a.customActivityId}  source=${a.source}");
+    }
+  },
+);
+
 
     final alreadyImported = existingResult.fold(
-      onFailure: (_) {},
-      onSuccess: (s) => s.results,
-    );
+          onFailure: (_) {},
+          onSuccess: (s) => s.results,
+        ) ??
+        [];
+    final customIds = alreadyImported.map((e) => e.customActivityId).toSet();
 
     // 3. Идём за данными в Apple Health
     final healthData = await _appleHealthService.fetchHealthData();
@@ -131,6 +138,7 @@ class ImportAppleHealthService {
         continue;
       }
 
+
       // 4. Создаём Activity
       final activityResult = await _createActivityUseCase(
         ActivityUseCaseParams(
@@ -138,7 +146,8 @@ class ImportAppleHealthService {
           title: _normalizeTitle(item.type),
           startTime: item.startTime,
           endTime: item.endTime,
-          subCategory: 2,
+          subCategory: 7,
+          source: 'apple_health',
           status: "completed",
         ),
       );
@@ -155,7 +164,9 @@ class ImportAppleHealthService {
               activity: activity.id,
               source: "apple_health",
               value: value,
-              unit: item.unit,
+              unit: normalizeUnit(
+                item.unit,
+              ),
             ),
           );
         },
@@ -182,10 +193,36 @@ class ImportAppleHealthService {
 
   double? toDoubleSafe(dynamic value) {
     if (value == null) return null;
+
     if (value is double) return value;
     if (value is int) return value.toDouble();
     if (value is num) return value.toDouble();
-    if (value is String) return double.tryParse(value.trim());
+
+    if (value is HealthValue) {
+      // regex: ищет первое число в строке
+      final match =
+          RegExp(r'[-+]?[0-9]*\.?[0-9]+').firstMatch(value.toString());
+      if (match != null) {
+        return double.tryParse(match.group(0)!);
+      }
+    }
+
     return null;
+  }
+
+  String normalizeUnit(String? raw) {
+    if (raw == null) return "";
+
+    final normalized = raw.toLowerCase().trim();
+
+    if (normalized.contains('beat')) return 'bpm';
+    if (normalized.contains('calorie')) return 'kcal';
+    if (normalized.contains('meter')) return 'm';
+    if (normalized.contains('minute')) return 'min';
+    if (normalized.contains('hour')) return 'h';
+    if (normalized.contains('count')) return 'count';
+    if (normalized.contains('step')) return 'steps';
+
+    return normalized;
   }
 }
