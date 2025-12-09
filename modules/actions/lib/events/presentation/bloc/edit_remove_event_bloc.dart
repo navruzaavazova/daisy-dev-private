@@ -55,6 +55,7 @@ class EditRemoveEventBloc
       description: event.description,
       startTime: event.startDate,
       endTime: event.endDate,
+      source: event.source,
       subCategory: event.category,
       status: event.status,
       isSyncedWithGoogleCalendar: event.isGoogleSync,

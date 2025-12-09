@@ -1,5 +1,4 @@
 enum HealthUnit {
-  none,
   seconds,
   minutes,
   hours,
@@ -17,8 +16,7 @@ enum HealthUnit {
 
   static HealthUnit fromString(String value) {
     switch (value.toLowerCase().trim()) {
-      case 'seconds':
-        return HealthUnit.seconds;
+
       case 'minutes':
         return HealthUnit.minutes;
       case 'hours':
@@ -46,7 +44,7 @@ enum HealthUnit {
       case 'max bpm':
         return HealthUnit.maxBpm;
       default:
-        return HealthUnit.none;
+        return HealthUnit.seconds;
     }
   }
 
@@ -80,8 +78,7 @@ enum HealthUnit {
         return 'kcal';
       case HealthUnit.steps:
         return 'Steps';
-      default:
-        return '---------';
+      
     }
   }
 }

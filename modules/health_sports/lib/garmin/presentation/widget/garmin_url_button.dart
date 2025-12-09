@@ -12,7 +12,6 @@ class GarminUrlButton extends StatelessWidget {
   Widget build(BuildContext context) {
     final color = context.themes.colors;
     final textStyle = context.themes.textStyles;
-    final asset = Assets.icons;
     return DiScopeWidget(
       module: module,
       child: BlocDisposer<GarminAuthUrlBloc>(
@@ -60,16 +59,11 @@ class GarminUrlButton extends StatelessWidget {
                     buttonColor: color.button.bgPrimary,
                     height: 40.h,
                     width: double.infinity,
-                    child: Row(
-                      children: [
-                        Text(
-                          "Connect to Garmin",
-                          style: textStyle.body.mBody14.copyWith(
-                            color: color.textColors.textWarmBlack,
-                          ),
-                        ),
-                        asset.garmin.svg()
-                      ],
+                    child: Text(
+                      "Connect to Garmin",
+                      style: textStyle.body.mBody14.copyWith(
+                        color: color.textColors.textWarmBlack,
+                      ),
                     ),
                   );
                 },

@@ -45,7 +45,6 @@ class _ActivityGridState extends State<ActivityGrid> {
 
     return BlocBuilder<GetActivitiesBloc, GetActivitiesState>(
       builder: (context, state) {
-
         // --- Ошибка ---
         if (state.status.isError) {
           return SliverToBoxAdapter(
@@ -93,7 +92,7 @@ class _ActivityGridState extends State<ActivityGrid> {
             final start = activity.startTime ?? DateTime.now();
             final end = activity.endTime ?? DateTime.now();
             return start.isBefore(todayEnd) && end.isAfter(todayStart);
-          }).toList();
+          }) .take(5).toList();
 
           if (activities.isEmpty) {
             return SliverToBoxAdapter(
@@ -120,52 +119,12 @@ class _ActivityGridState extends State<ActivityGrid> {
             delegate: SliverChildBuilderDelegate(
               (context, index) {
                 if (index == activities.length) {
-                  final nextUrl = state.activities?.next;
-                  int? nextPage;
-
-                  if (nextUrl != null) {
-                    final uri = Uri.parse(nextUrl);
-                    final pageParam = uri.queryParameters['page'];
-                    if (pageParam != null) {
-                      nextPage = int.tryParse(pageParam);
-                    }
-                  }
-
-                  if (nextPage != null) {
-                    return GestureDetector(
-                      onTap: () {
-                        context.read<GetActivitiesBloc>().add(
-                              FetchActivitiesEvent(
-                                categoryId:
-                                    2, // или widget.categoryId, если параметр есть
-                                page: nextPage,
-                              ),
-                            );
-                      },
-                      child: Container(
-                        decoration: BoxDecoration(
-                          color: color.containerColors.bgColor,
-                          borderRadius: BorderRadius.circular(12.r),
-                          border: Border.all(
-                              color: color.containerColors.greenBorderColor),
-                        ),
-                        alignment: Alignment.center,
-                        child: Text(
-                          'Load more',
-                          style: textStyle.body.sbBody16.copyWith(
-                            color: color.textColors.textDarkPastelGreen,
-                          ),
-                        ),
-                      ),
-                    );
-                  } else {
-                    // если nextPage == null, значит подгружать нечего
-                    return GestureDetector(
-                      onTap: widget.toCreateActivity,
-                      child: const AddHealthActivity(),
-                    );
-                  }
+                  return GestureDetector(
+                    onTap: widget.toCreateActivity,
+                    child: const AddHealthActivity(),
+                  );
                 }
+
                 final activity = activities[index];
                 final healthRecords = activity.healthRecords ?? [];
 

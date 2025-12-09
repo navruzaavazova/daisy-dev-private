@@ -17,7 +17,7 @@ class GarminRemoteDataSource {
     );
   }
   Future<GarminResponseDto> garminSync() async {
-    return _apiService.get(
+    return _apiService.post(
       Endpoints.garminSync,
       parser: ObjectParser(
         GarminResponseDto.fromJson,
@@ -25,7 +25,7 @@ class GarminRemoteDataSource {
     );
   }
   Future<GarminResponseDto> garminUnsync() async {
-    return _apiService.get(
+    return _apiService.post(
       Endpoints.garminUnsync,
       parser: ObjectParser(
         GarminResponseDto.fromJson,

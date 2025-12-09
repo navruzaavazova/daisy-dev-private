@@ -24,13 +24,13 @@ class GoogleCalendarRepositoryImpl implements GoogleCalendarRepository {
       GoogleSendAuthCodeUseCaseParams params) async {
     // 1. Получаем serverAuthCode от Google
 
-
     // 2. Отправляем его на backend
 
-      final response = await _remote
-          .completeAuthorization(SendAuthCodeRequestDto(code: params.code,));
-      await _local.saveAuthorized(true);
-      return response.toEntity();
+    final response = await _remote.completeAuthorization(SendAuthCodeRequestDto(
+      code: params.code,
+    ));
+    await _local.saveAuthorized(true);
+    return response.toEntity();
     // 3. Сохраняем статус в localStorage
   }
 
@@ -39,9 +39,9 @@ class GoogleCalendarRepositoryImpl implements GoogleCalendarRepository {
   // -------------------------------------------------------------
 
   @override
-  Future<GoogleCalendarsModel> getGoogleCalendars() async {
+  Future<List<GoogleCalendarsModel>> getGoogleCalendars() async {
     final response = await _remote.loadCalendars();
-    return response.toEntity();
+    return response.map((e) => e.toEntity()).toList();
   }
 
   // -------------------------------------------------------------
@@ -70,9 +70,16 @@ class GoogleCalendarRepositoryImpl implements GoogleCalendarRepository {
     }
 
     final response = await _remote.syncCalendar(calendarId);
-        await _local.saveSyncEnabled(true);
+    await _local.saveSyncEnabled(true);
 
     return response.toEntity();
+  }
+
+  //Save Calendar
+
+  @override
+  Future<void> saveGoogleCalendar(String id) async {
+    await _local.saveCalendarId(id);
   }
 
   @override
@@ -89,6 +96,13 @@ class GoogleCalendarRepositoryImpl implements GoogleCalendarRepository {
     await _local.saveCalendarId("");
 
     return response.toEntity();
+  }
+
+  //Get Calendar
+
+  @override
+  String? getSavedCalendar() {
+    return _local.getCalendarId();
   }
 
 

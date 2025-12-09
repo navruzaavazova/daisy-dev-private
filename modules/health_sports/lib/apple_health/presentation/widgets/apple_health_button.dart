@@ -15,7 +15,6 @@ class _AppleHealthButtonState extends State<AppleHealthButton> {
   @override
   void initState() {
     super.initState();
-    context.read<AppleHealthBloc>().add(const CheckPermission());
   }
 
   @override

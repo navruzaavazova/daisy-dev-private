@@ -44,7 +44,9 @@ class _EventsWidgetState extends State<EventsWidget> {
               );
         }).toList()
           ..sort(
-            (a, b) => a.startTime!.compareTo(
+            (a, b) => a.startTime?.compareTo(
+              b.startTime ?? DateTime.now(),
+            ) ?? DateTime.now().compareTo(
               b.startTime ?? DateTime.now(),
             ),
           );
@@ -52,7 +54,7 @@ class _EventsWidgetState extends State<EventsWidget> {
         final formattedUpcoming = upcomingEvents
             .map((e) {
               final month = Formatter.mMDateFormat.format(e.startTime ?? DateTime.now());
-              final day = e.startTime!.day;
+              final day = e.startTime?.day ?? DateTime.now().day;
               return UpcomingEventModel(
                 date: "$month $day",
                 title: e.title ?? "",
@@ -67,9 +69,9 @@ class _EventsWidgetState extends State<EventsWidget> {
           final start = e.startTime;
           return next3days.any(
             (d) =>
-                start!.year == d.year &&
-                start.month == d.month &&
-                start.day == d.day,
+                start?.year == d.year &&
+                start?.month == d.month &&
+                start?.day == d.day,
           );
         }).length;
 

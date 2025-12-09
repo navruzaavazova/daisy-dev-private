@@ -4,12 +4,23 @@ import 'package:common_base/common_base.dart';
 import 'package:flutter/material.dart';
 import 'package:health_sports/health_sports.dart';
 
-class HealthScreen extends StatelessWidget {
+class HealthScreen extends StatefulWidget {
   const HealthScreen({
     super.key,
     required this.router,
   });
   final HealthRouter router;
+
+  @override
+  State<HealthScreen> createState() => _HealthScreenState();
+}
+
+class _HealthScreenState extends State<HealthScreen> {
+  @override
+  void initState() {
+    super.initState();
+    context.read<AppleHealthBloc>().add(const InitializeAppleHealth());
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -22,13 +33,13 @@ class HealthScreen extends StatelessWidget {
       appBar: CustomAppBar(
         title: locale.health,
         avatar: CustomAvatar(
-          onTap: () => router.navigateToProfile(context),
+          onTap: () => widget.router.navigateToProfile(context),
           borderColor: color.button.greenBorder.withValues(alpha: 0.7),
           size: 24.h,
           borderWidth: 2,
           imageUrl: '',
         ),
-        leftIconPress: () => router.navigateToBack(context),
+        leftIconPress: () => widget.router.navigateToBack(context),
         leftIcon: asset.backMain.svg(width: 17, height: 16),
         textStyle: textStyle.heading.sbHead20,
         appBarBg: color.bgColors.bgWarmBlack,
@@ -40,7 +51,7 @@ class HealthScreen extends StatelessWidget {
       body: CustomScrollView(
         slivers: [
           SliverPadding(
-            padding: EdgeInsets.symmetric(horizontal: 10.w, vertical: 10.h),
+            padding: EdgeInsets.symmetric(horizontal: 10.w, vertical: 20.h),
             sliver: SliverToBoxAdapter(
               child: CommonContainer(
                 borderRadius: 15.r,
@@ -63,7 +74,7 @@ class HealthScreen extends StatelessWidget {
                     horizontal: 10.h,
                   ),
                   child: GestureDetector(
-                    onTap: () => router
+                    onTap: () => widget.router
                         .navigateToActivities(
                       categoryId: 2,
                       categoryName: locale.health,
@@ -87,15 +98,16 @@ class HealthScreen extends StatelessWidget {
           SliverPadding(
             padding: EdgeInsets.symmetric(
               horizontal: 10.w,
+
             ),
             sliver: HealthActivityWrapper(
-              router: router,
+              router: widget.router,
               toCreateActivity: () => showDialog(
                 context: context,
                 builder: (_) => AddActivity(
                   isHealthRecord: true,
                   onActivityCreated: (activity) {
-                    router
+                    widget.router
                         .navigateToHealthRecords(
                       user: activity.user,
                       context: context,
@@ -106,7 +118,7 @@ class HealthScreen extends StatelessWidget {
                     });
                   },
                   categoryId: 2,
-                  back: () => router.navigateToBack(
+                  back: () => widget.router.navigateToBack(
                     context,
                   ),
                 ),
@@ -120,7 +132,7 @@ class HealthScreen extends StatelessWidget {
           bottom: 55.h,
         ),
         child: FloatingActionButton(
-          onPressed: () => router
+          onPressed: () => widget.router
               .navigateToEvents(
             categoryName: locale.health,
             context: context,

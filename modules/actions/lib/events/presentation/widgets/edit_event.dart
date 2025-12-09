@@ -437,6 +437,7 @@ class _EditEventState extends State<EditEvent> {
                                     source: widget.source,
                                     status: _selectedStatus ?? widget.status,
                                     relatedPeople: [],
+                                    
                                     isGoogleSync: false,
                                     isAppleSync: widget.isSyncWithAppleCalendar,
                                   ),

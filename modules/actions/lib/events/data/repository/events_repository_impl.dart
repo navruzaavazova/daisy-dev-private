@@ -73,6 +73,7 @@ class EventsRepositoryImpl implements EventsRepository {
         description: params.description,
         startTime: params.startTime,
         endTime: params.endTime,
+        source: params.source,
         subCategory: params.subCategory,
         status: params.status,
         isSyncedWithGoogleCalendar: params.isSyncedWithGoogleCalendar,
@@ -91,6 +92,7 @@ final result = await _eventsRemoteDataSource.putEvent(
       request: EventPatchRequestDto(
         customEventId: params.customEventId,
         title: params.title,
+        source: params.source,
         description: params.description,
         startTime: params.startTime,
         endTime: params.endTime,

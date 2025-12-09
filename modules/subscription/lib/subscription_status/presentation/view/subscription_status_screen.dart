@@ -66,7 +66,7 @@ class _SubscriptionStatusScreenState extends State<SubscriptionStatusScreen> {
                     widget.router.navigateToUpgradePlan(context),
               )
             : SubscriptionPro(
-              navigateToHome: () =>widget.router.navigateToHome(context),
+              navigateToHome: () =>widget.router.navigateToHome(context: context, skipVerify: true),
                 back: () => widget.router.back(context),
                 expirationDate: state.subscriptionStatus?.currentPeriodEnd,
               );

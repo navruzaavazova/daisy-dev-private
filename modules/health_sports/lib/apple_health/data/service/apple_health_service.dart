@@ -41,7 +41,6 @@ class AppleHealthService {
         HealthDataType.STEPS,
         HealthDataType.HEART_RATE,
         HealthDataType.WORKOUT,
-
       ];
 }
 
@@ -69,112 +68,104 @@ class ImportAppleHealthService {
     await _permissionStorage.saveSyncEnabled(authorized);
     return authorized;
   }
+Future<void> import() async {
+  final savedPermission = _permissionStorage.getSyncEnabled();
+  bool authorized;
 
-  Future<void> import() async {
-    // 0. Проверяем сохранённый статус разрешения
-    final savedPermission = _permissionStorage.getSyncEnabled();
+  if (savedPermission == null) {
+    authorized = await requestPermission();
+  } else if (savedPermission == false) {
+    authorized = await _appleHealthService.requestPermissions();
+  } else {
+    authorized = true;
+  }
 
-    bool authorized;
+  if (!authorized) {
+    print("❌ Нет разрешения — импорт отменён.");
+    return;
+  }
 
-    if (savedPermission == null) {
-      // Первый запуск → спросим разрешение
-      authorized = await requestPermission();
-      await _permissionStorage.saveSyncEnabled(authorized);
-    } else if (savedPermission == false) {
-      // Ранее отказано → снова спросим
-      authorized = await _appleHealthService.requestPermissions();
-      await _permissionStorage.saveSyncEnabled(authorized);
-    } else {
-      // Ранее разрешено → используем сохранённый статус
-      authorized = true;
+  // ---------- 1. Получаем импортированные ----------
+  final now = DateTime.now();
+  final startOfDay = DateTime(now.year, now.month, now.day);
+
+  final existingResult = await _getActivitiesUseCase(
+    ActivitiesQueryModel(
+      category: 2,
+      startDateFrom: startOfDay,
+      endToDate: now,
+    ),
+  );
+
+  final importedIds = existingResult.fold<Set<String>>(
+    onFailure: (_) {
+      print("Ошибка получения Activity");
+      return <String>{};
+    },
+    onSuccess: (s) {
+      final ids = s.results
+          .map((e) => e.customActivityId)
+          .whereType<String>()
+          .toSet();
+
+      print("🔍 Импортированные customActivityId: $ids");
+      return ids;
+    },
+  );
+
+  // ---------- 2. Получаем данные Apple Health ----------
+  final healthData = await _appleHealthService.fetchHealthData();
+
+  print("📥 Найдено Health записей: ${healthData.length}");
+
+  // ---------- 3. Фильтруем ----------
+  final newItems = healthData.where((item) {
+    final exists = importedIds.contains(item.id);
+    if (exists) {
+      print("⏭ Пропуск (уже импортирован): ${item.id}");
     }
+    return !exists;
+  }).toList();
 
-    if (!authorized) {
-      print("❌ Пользователь не дал доступ к Apple Health. Импорт отменён.");
-      return;
-    }
+  print("✨ Новых записей: ${newItems.length}");
 
-    // 1. Проверяем сегодняшние активности categoryId = 2
-    final now = DateTime.now();
-    final startOfDay = DateTime(now.year, now.month, now.day);
+  // ---------- 4. Импортируем только новые ----------
+  for (final item in newItems) {
+    final value = toDoubleSafe(item.value);
+    if (value == null) continue;
 
-    final existingResult = await _getActivitiesUseCase(
-      ActivitiesQueryModel(
-        category: 2,
-        startDateFrom: startOfDay,
-        endToDate: now,
+    final activityResult = await _createActivityUseCase(
+      ActivityUseCaseParams(
+        customActivityId: item.id,
+        title: _normalizeTitle(item.type),
+        startTime: item.startTime,
+        endTime: item.endTime,
+        subCategory: 7,
+        source: 'apple_health',
+        status: "completed",
       ),
     );
-    
-    existingResult.fold(
-  onFailure: (f) {
-    print("Ошибка получения списка: ${f.toString()}");
-  },
-  onSuccess: (s) {
-    print(">>> ВСЕ Activity:");
-    for (final a in s.results) {
-      print("id=${a.id}  customActivityId=${a.customActivityId}  source=${a.source}");
-    }
-  },
-);
 
-
-    final alreadyImported = existingResult.fold(
-          onFailure: (_) {},
-          onSuccess: (s) => s.results,
-        ) ??
-        [];
-    final customIds = alreadyImported.map((e) => e.customActivityId).toSet();
-
-    // 3. Идём за данными в Apple Health
-    final healthData = await _appleHealthService.fetchHealthData();
-
-    print("📥 Найдено Health записей: ${healthData.length}");
-
-    for (final item in healthData) {
-      final value = toDoubleSafe(item.value);
-      if (value == null) {
-        print("⏭ Пропуск записи: item.value не число → ${item.value}");
-        continue;
-      }
-
-
-      // 4. Создаём Activity
-      final activityResult = await _createActivityUseCase(
-        ActivityUseCaseParams(
-          customActivityId: item.id,
-          title: _normalizeTitle(item.type),
-          startTime: item.startTime,
-          endTime: item.endTime,
-          subCategory: 7,
-          source: 'apple_health',
-          status: "completed",
-        ),
-      );
-
-      await activityResult.fold(
-        onFailure: (f) async {
-          print("❌ Ошибка создания Activity: $f");
-        },
-        onSuccess: (activity) async {
-          // 5. Создаём HealthRecord, привязывая к Activity
-          await _createHealthRecordUseCase(
-            CreateHealthRecordUseCaseParams(
-              user: activity.user,
-              activity: activity.id,
-              source: "apple_health",
-              value: value,
-              unit: normalizeUnit(
-                item.unit,
-              ),
-            ),
-          );
-        },
-      );
-    }
-
-    print("✅ Импорт Apple Health завершён.");
+    await activityResult.fold(
+      onFailure: (_) async {
+        print("❌ Ошибка создания Activity");
+      },
+      onSuccess: (activity) async {
+        await _createHealthRecordUseCase(
+          CreateHealthRecordUseCaseParams(
+            user: activity.user,
+            activity: activity.id,
+            source: "apple_health",
+            value: value,
+            unit: normalizeUnit(item.unit),
+          ),
+        );
+      },
+    );
   }
+
+  print("✅ Импорт завершён");
+}
 
   // ---------------------------------------------------------------------------
   // Helpers

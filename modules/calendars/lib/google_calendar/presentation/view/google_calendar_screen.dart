@@ -47,46 +47,79 @@ class _GoogleCalendarScreenState extends State<GoogleCalendarScreen> {
               if (state.status.isLoading) {
                 return Center(child: CircularProgressIndicator());
               }
+
               if (state.isAuthorized == false || state.isAuthorized == null) {
                 return Center(
                   child: CustomButton(
-                      width: double.infinity,
-                      height: 40.h,
-                      borderRadius: 15.r,
-                      buttonColor: color.button.bgPrimary.withValues(
-                        alpha: 0.5,
-                      ),
-                      borderColor: color.button.bgPrimary.withValues(
-                        alpha: 0.5,
-                      ),
-                      child: Text(
-                        "Connect Google Calendar",
-                        style: textStyle.body.rBody12,
-                      ),
-                      onPressed: () async {
-                        final code = await GoogleAuthService()
-                            .signInAndAuthorizeCalendar();
-                        if (code != null) {
-                          context
-                              .read<GoogleAuthBloc>()
-                              .add(CompleteGoogleAuth(code));
-                        }
-                      }),
+                    buttonColor: color.button.bgPrimary.withValues(
+                  alpha: 0.5,
+                ),
+                    width: double.infinity,
+                    height: 40.h,
+                    borderRadius: 15.r,
+                    child: Text("Connect Google Calendar", style: textStyle.body.rBody12,),
+                    onPressed: () async {
+                      final code = await GoogleAuthService()
+                          .signInAndAuthorizeCalendar();
+                      if (code != null) {
+                        context
+                            .read<GoogleAuthBloc>()
+                            .add(CompleteGoogleAuth(code));
+                      }
+                    },
+                  ),
                 );
               }
-              return Center(
-                child: ElevatedButton(
-                  child: Text("Default koroche"),
-                  onPressed: () async {
-                    final code =
-                        await GoogleAuthService().signInAndAuthorizeCalendar();
-                    if (code != null) {
-                      context
-                          .read<GoogleAuthBloc>()
-                          .add(CompleteGoogleAuth(code));
-                    }
-                  },
-                ),
+
+              // --------- ВОТ ЭТА ЧАСТЬ — ГЛАВНОЕ!!! -----------
+
+              WidgetsBinding.instance.addPostFrameCallback((_) {
+                context
+                    .read<GoogleCalendarSyncBloc>()
+                    .add(LoadSyncStatusEvent());
+              });
+
+              // ---------------------------------------------------
+
+              return BlocConsumer<GoogleCalendarSyncBloc,
+                  GoogleCalendarSyncState>(
+                    listener: (context, state) {
+    if (state.status.isSuccess) {
+      ScaffoldMessenger.of(context).showSnackBar(
+        SnackBar(
+          content: Text(
+            state.syncEnabled == true
+                ? "Synchronization enabled"
+                : "Synchronization disabled",
+          ),
+          behavior: SnackBarBehavior.floating,
+          backgroundColor: Colors.green,
+        ),
+      );
+    }
+
+    if (state.status.isError) {
+      ScaffoldMessenger.of(context).showSnackBar(
+        SnackBar(
+          content: Text("Synchronization failed"),
+          behavior: SnackBarBehavior.floating,
+          backgroundColor: Colors.red,
+        ),
+      );
+    }
+  },
+                builder: (context, syncState) {
+                  if (syncState.status.isLoading) {
+                    return Center(child: CircularProgressIndicator());
+                  }
+
+                  if (syncState.calendarId == null) {
+                    return GoogleCalendarsList(); // экраны выбора календаря
+                  }
+
+                  return GoogleCalendarsSync(
+                      state: syncState); // экран синхронизации
+                },
               );
             },
           ),

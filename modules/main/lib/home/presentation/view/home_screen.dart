@@ -8,8 +8,9 @@ import 'package:network/network.dart';
 import 'package:notification/notification.dart';
 
 class HomeScreen extends StatefulWidget {
-  const HomeScreen({super.key, required this.router});
+  const HomeScreen({super.key, required this.router, required this.skipVerify});
   final HomeRouter router;
+  final bool skipVerify;
 
   @override
   State<HomeScreen> createState() => _HomeScreenState();
@@ -19,7 +20,9 @@ class _HomeScreenState extends State<HomeScreen> {
   @override
   void initState() {
     super.initState();
-    context.read<VerifyTokenBloc>().add(const SetVerifyToken());
+    if (widget.skipVerify == false) {
+      context.read<VerifyTokenBloc>().add(const SetVerifyToken());
+    }
   }
 
   @override
@@ -32,20 +35,21 @@ class _HomeScreenState extends State<HomeScreen> {
       listenWhen: (prev, curr) =>
           prev.error != curr.error || prev.status != curr.status,
       listener: (context, state) {
-        if (state.error is InvalidRefreshTokenFailure || state.token == "0") {
-         widget.router.navigateToSignIn(context);
-        }
-        else if (state.status.isSuccess) {
-          WidgetsBinding.instance.addPostFrameCallback((_) async {
-            final pushService = GetIt.instance<PushNotificationService>();
-            await pushService.requestNotificationPermission();
-            final syncService = AppleSyncService(
-              eventsBloc: context.read<GetEventsListBloc>(),
-              appleBloc: context.read<GetAppleEventsBloc>(),
-              createBloc: context.read<CreateEventBloc>(),
-            );
-            syncService.syncAppleEvents();
-          });
+        if (widget.skipVerify == false) {
+          if (state.error is InvalidRefreshTokenFailure) {
+            widget.router.navigateToSignIn(context);
+          } else if (state.status.isSuccess) {
+            WidgetsBinding.instance.addPostFrameCallback((_) async {
+              final pushService = GetIt.instance<PushNotificationService>();
+              await pushService.requestNotificationPermission();
+              final syncService = AppleSyncService(
+                eventsBloc: context.read<GetEventsListBloc>(),
+                appleBloc: context.read<GetAppleEventsBloc>(),
+                createBloc: context.read<CreateEventBloc>(),
+              );
+              syncService.syncAppleEvents();
+            });
+          }
         }
       },
       child: Container(

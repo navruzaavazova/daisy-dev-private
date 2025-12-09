@@ -17,3 +17,8 @@ class Import extends AppleHealthEvent {
   const Import();
 
 }
+
+class InitializeAppleHealth extends AppleHealthEvent {
+  const InitializeAppleHealth();
+}
+

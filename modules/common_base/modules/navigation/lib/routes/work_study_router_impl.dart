@@ -32,6 +32,8 @@ class WorkStudyRouterImpl implements WorkStudyRouter {
       );
 
   @override
-  void navigateToHome(BuildContext context) =>
-      context.router.replace(HomeScreenRoute());
+  void navigateToHome({
+    required BuildContext context, required  bool skipVerify
+  }) =>
+      context.router.replace(HomeScreenRoute(skipVerify: false));
 }

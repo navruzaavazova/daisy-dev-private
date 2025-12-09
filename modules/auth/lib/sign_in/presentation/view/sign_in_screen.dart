@@ -54,7 +54,7 @@ class _SignInScreenState extends State<SignInScreen> {
                   );
                 }
               } else if (state.signInStatus.isSuccess) {
-                widget.router.navigateToMainScreen(context);
+                widget.router.navigateToMainScreen(context: context, skipVerify: true);
               }
             },
             builder: (_, state) {
@@ -114,7 +114,7 @@ class _SignInScreenState extends State<SignInScreen> {
                   ),
                   PlatformsForm(
                     navigateToHome: () =>
-                        widget.router.navigateToMainScreen(context),
+                        widget.router.navigateToMainScreen(context: context, skipVerify: true),
                     navigateToBack: () =>
                         widget.router.navigateToBack(context),
                   ),

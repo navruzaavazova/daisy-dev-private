@@ -72,15 +72,17 @@ class _LeisureLatestActivitiesState extends State<LeisureLatestActivities> {
                   onTap: widget.onTap,
                 ),
               ),
-              ...activities.take(3).map((activity) {
-                return LeisureLastActivity(
-                  category: activity.subCategoryDisplay,
-                  days: Formatter.shortDateFormat
-                      .format(activity.startTime ?? DateTime.now()),
-                  title: activity.title ?? "Activity title",
-                  duration: activity.duration ?? '00:00:00',
-                );
-              }),
+              ...activities.take(3).map(
+                (activity) {
+                  return LeisureLastActivity(
+                    category: activity.subCategoryDisplay,
+                    days: Formatter.shortDateFormat
+                        .format(activity.startTime ?? DateTime.now()),
+                    title: activity.title ?? "Activity title",
+                    duration: activity.duration ?? '00:00:00',
+                  );
+                },
+              ),
               GestureDetector(
                   onTap: () => showDialog(
                         context: context,

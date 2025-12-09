@@ -3,7 +3,7 @@ import 'dart:io';
 import 'package:account/account.dart';
 import 'package:common_base/common_base.dart';
 import 'package:flutter/material.dart';
-import 'package:health_sports/health_sports.dart';
+
 
 class AccountOptionsScreen extends StatelessWidget {
   const AccountOptionsScreen({
@@ -100,7 +100,7 @@ class AccountOptionsScreen extends StatelessWidget {
                   style: textStyle.body.rBody12,
                 ),
               ),
-            
+
 
                CustomButton(
                 onPressed: () => router.navigateToHealthProvider(

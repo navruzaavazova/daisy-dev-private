@@ -39,7 +39,6 @@ class GoogleCalendarDiModule extends BaseDiModule {
         repository: getIt<GoogleCalendarRepository>(),
       ),
     );
-
     getIt.registerFactory<SendAuthCodeUseCase>(
       () => SendAuthCodeUseCase(
         repository: getIt<GoogleCalendarRepository>(),
@@ -55,11 +54,33 @@ class GoogleCalendarDiModule extends BaseDiModule {
         repository: getIt<GoogleCalendarRepository>(),
       ),
     );
-
+    getIt.registerFactory<SaveGoogleCalendarUseCase>(
+      () => SaveGoogleCalendarUseCase(
+        repository: getIt<GoogleCalendarRepository>(),
+      ),
+    );
+    getIt.registerFactory<GetGoogleCalendarUseCase>(
+      () => GetGoogleCalendarUseCase(
+        repository: getIt<GoogleCalendarRepository>(),
+      ),
+    );
     getIt.registerFactory<GoogleAuthBloc>(
       () => GoogleAuthBloc(
         authorizedUseCase: getIt<IsGoogleCalendarAuthorizedUseCase>(),
         sendAuthCodeUseCase: getIt<SendAuthCodeUseCase>(),
+      ),
+    );
+    getIt.registerFactory<GoogleCalendarsBloc>(
+      () => GoogleCalendarsBloc(
+        getGoogleCalendarsUseCase: getIt<GetGoogleCalendarsUseCase>(),
+      ),
+    );
+    getIt.registerFactory<GoogleCalendarSyncBloc>(
+      () => GoogleCalendarSyncBloc(
+        saveCalendarUseCase: getIt<SaveGoogleCalendarUseCase>(),
+        getGoogleCalendarUseCase: getIt<GetGoogleCalendarUseCase>(),
+        syncGoogleCalendarUseCase: getIt<SyncGoogleCalendarUseCase>(),
+        unsyncGoogleCalendarUseCase: getIt<UnsyncGoogleCalendarUseCase>(),
       ),
     );
   }

@@ -1,6 +1,7 @@
 import 'package:common_base/common_base.dart';
 import 'package:flutter/material.dart';
 import 'package:health_sports/health_sports.dart';
+import 'package:url_launcher/url_launcher.dart';
 
 class WhoopUrlButton extends StatelessWidget {
   const WhoopUrlButton(
@@ -22,13 +23,15 @@ class WhoopUrlButton extends StatelessWidget {
               child: BlocConsumer<WhoopUrlBloc, WhoopUrlState>(
                 listenWhen: (prev, curr) =>
                     prev.error != curr.error || prev.status != curr.status,
-                listener: (context, state) {
+                listener: (context, state) async {
                   if (state.status.isSuccess) {
                     final url = state.url;
                     if (url != null) {
-                      Uri.parse(
-                        url.url,
-                      );
+                      final uri = Uri.parse(url.url);
+                      if (await canLaunchUrl(uri)) {
+                        await launchUrl(uri,
+                            mode: LaunchMode.externalApplication);
+                      }
                     } else {
                       ScaffoldMessenger.of(context).showSnackBar(
                         SnackBar(

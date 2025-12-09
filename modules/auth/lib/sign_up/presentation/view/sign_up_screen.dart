@@ -108,7 +108,7 @@ class _SignUpScreenState extends State<SignUpScreen> {
                 ),
                 PlatformsForm(
                   navigateToHome: () =>
-                      widget.router.navigateToMainScreen(context),
+                      widget.router.navigateToMainScreen(context: context, skipVerify: true),
                   navigateToBack: () => widget.router.navigateToBack(context),
                 ),
                 UnderlineText(

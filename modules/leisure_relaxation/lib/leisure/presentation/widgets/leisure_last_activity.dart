@@ -18,7 +18,7 @@ class LeisureLastActivity extends StatelessWidget {
   Widget build(BuildContext context) {
     final color = context.themes.colors;
     final textStyle = context.themes.textStyles;
-
+    final formattedDuration = Formatter.cutAfterDot(duration);
     return CommonContainer(
       borderRadius: 15.r,
       borderColor: color.containerColors.greenBorderColor.withValues(
@@ -59,14 +59,19 @@ class LeisureLastActivity extends StatelessWidget {
               ],
             ),
             ClockFace(
-              duration: duration,
-              textStyle: textStyle.body.sbBody32.copyWith(
-                color: color.textColors.textDarkPastelGreen,
-              ),
+              duration: formattedDuration,
+                textStyle: textStyle.body.sbBody32.copyWith(
+                  fontSize: formattedDuration.length > 8
+                      ? 24
+                      : textStyle.body.sbBody32.fontSize,
+                  color: color.textColors.textDarkPastelGreen,
+                ),
             ),
           ],
         ),
       ),
     );
   }
+
+
 }

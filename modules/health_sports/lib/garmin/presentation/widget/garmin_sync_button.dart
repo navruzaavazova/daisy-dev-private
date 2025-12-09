@@ -15,8 +15,6 @@ class GarminSyncButton extends StatelessWidget {
   Widget build(BuildContext context) {
     final color = context.themes.colors;
     final textStyle = context.themes.textStyles;
-    final asset = Assets.icons;
-
     return DiScopeWidget(
       module: module,
       child: BlocDisposer<GarminSyncBloc>(
@@ -71,19 +69,11 @@ class GarminSyncButton extends StatelessWidget {
                     buttonColor: color.button.bgPrimary,
                     height: 40.h,
                     width: double.infinity,
-                    child: Row(
-                      children: [
-                        Text(
-                          buttonText,
-                          style: textStyle.body.mBody14.copyWith(
-                            color: color.textColors.textWarmBlack,
-                          ),
-                        ),
-                        asset.garmin.svg(
-                          height: 30,
-                          width: 30,
-                        )
-                      ],
+                    child: Text(
+                      buttonText,
+                      style: textStyle.body.mBody14.copyWith(
+                        color: color.textColors.textWarmBlack,
+                      ),
                     ),
                   );
                 },

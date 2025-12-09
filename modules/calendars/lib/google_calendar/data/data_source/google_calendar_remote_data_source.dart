@@ -9,10 +9,10 @@ class GoogleCalendarRemoteDataSource {
 
   final ApiService _apiService;
 
-  Future<GoogleCalendarsResponseDto> loadCalendars() {
-    return _apiService.post(
+  Future<List<GoogleCalendarsResponseDto>> loadCalendars() {
+    return _apiService.get(
       Endpoints.calendarList,
-      parser: ObjectParser(GoogleCalendarsResponseDto.fromJson),
+      parser: ListParser(GoogleCalendarsResponseDto.fromJson),
     );
   }
 
@@ -39,7 +39,7 @@ class GoogleCalendarRemoteDataSource {
   }
 
   Future<GetGoogleCalendarResponseDto> unsyncCalendar(String calendarId) {
-    return _apiService.post(
+    return _apiService.delete(
       "${Endpoints.calendarList}$calendarId/unsync/",
       parser: ObjectParser(GetGoogleCalendarResponseDto.fromJson),
     );

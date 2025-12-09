@@ -7,9 +7,11 @@ abstract interface class GoogleCalendarRepository {
 
   Future<GoogleCalendarDetailModel> googleCalendarImportEvents();
 
-  Future<GoogleCalendarsModel> getGoogleCalendars();
+  Future<List<GoogleCalendarsModel>> getGoogleCalendars();
 
   Future<GoogleCalendarDetailModel> syncGoogleCalendar();
 
   Future<GoogleCalendarDetailModel> unSyncGoogleCalendar();
+  Future<void> saveGoogleCalendar(String id);
+  String? getSavedCalendar();
 }

@@ -707,18 +707,49 @@ class HealthScreenRoute extends _i40.PageRouteInfo<void> {
 
 /// generated route for
 /// [_i19.HomeScreenWrapper]
-class HomeScreenRoute extends _i40.PageRouteInfo<void> {
-  const HomeScreenRoute({List<_i40.PageRouteInfo>? children})
-      : super(HomeScreenRoute.name, initialChildren: children);
+class HomeScreenRoute extends _i40.PageRouteInfo<HomeScreenRouteArgs> {
+  HomeScreenRoute({
+    _i41.Key? key,
+    required bool skipVerify,
+    List<_i40.PageRouteInfo>? children,
+  }) : super(
+          HomeScreenRoute.name,
+          args: HomeScreenRouteArgs(key: key, skipVerify: skipVerify),
+          initialChildren: children,
+        );
 
   static const String name = 'HomeScreenRoute';
 
   static _i40.PageInfo page = _i40.PageInfo(
     name,
     builder: (data) {
-      return const _i19.HomeScreenWrapper();
+      final args = data.argsAs<HomeScreenRouteArgs>();
+      return _i19.HomeScreenWrapper(key: args.key, skipVerify: args.skipVerify);
     },
   );
+}
+
+class HomeScreenRouteArgs {
+  const HomeScreenRouteArgs({this.key, required this.skipVerify});
+
+  final _i41.Key? key;
+
+  final bool skipVerify;
+
+  @override
+  String toString() {
+    return 'HomeScreenRouteArgs{key: $key, skipVerify: $skipVerify}';
+  }
+
+  @override
+  bool operator ==(Object other) {
+    if (identical(this, other)) return true;
+    if (other is! HomeScreenRouteArgs) return false;
+    return key == other.key && skipVerify == other.skipVerify;
+  }
+
+  @override
+  int get hashCode => key.hashCode ^ skipVerify.hashCode;
 }
 
 /// generated route for

@@ -20,7 +20,6 @@ class VerifyTokenRepositoryImpl implements VerifyTokenRepository {
         token: refreshToken,
       ),
     );
-
     return refreshToken;
   }
 }

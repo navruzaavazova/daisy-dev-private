@@ -20,8 +20,24 @@ class GoogleCalendarScreenWrapper extends StatelessWidget {
         builder: (_, bloc) {
           return BlocProvider<GoogleAuthBloc>(
             create: (_) => bloc,
-            child: GoogleCalendarScreen(
-              router: GoogleCalendarRouterImpl(),
+            child: BlocDisposer<GoogleCalendarSyncBloc>(
+              create: (context) => module.get<GoogleCalendarSyncBloc>(),
+              builder: (_, bloc) {
+                return BlocProvider<GoogleCalendarSyncBloc>(
+                  create: (_) => bloc,
+                  child: BlocDisposer<GoogleCalendarsBloc>(
+                    create: (context) => module.get<GoogleCalendarsBloc>(),
+                    builder: (_, bloc) {
+                      return BlocProvider<GoogleCalendarsBloc>(
+                        create: (_) => bloc,
+                        child: GoogleCalendarScreen(
+                          router: GoogleCalendarRouterImpl(),
+                        ),
+                      );
+                    },
+                  ),
+                );
+              },
             ),
           );
         },

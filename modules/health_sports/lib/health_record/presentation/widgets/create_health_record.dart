@@ -20,12 +20,12 @@ class CreateHealthRecord extends StatefulWidget {
 }
 
 class _CreateHealthRecordState extends State<CreateHealthRecord> {
-  final TextEditingController _unitController = TextEditingController();
   final TextEditingController _valueController = TextEditingController();
+  HealthUnit _selectedUnit = HealthUnit.seconds;
+
 
   @override
   void dispose() {
-    _unitController.dispose();
     _valueController.dispose();
     super.dispose();
   }
@@ -90,13 +90,21 @@ class _CreateHealthRecordState extends State<CreateHealthRecord> {
                         style: textStyle.heading.sbHead20,
                       ),
                     ),
-                    TextInputField(
-                      controller: _unitController,
-                      label: locale.enterUnits,
-                      hintText: locale.exampleUnits,
-                      maxLength: 30,
-                      maxLengthEnforcement: MaxLengthEnforcement.enforced,
+                    Row(
+                      mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                      children: [
+                      Text(
+                      locale.enterUnits,
+                      style: textStyle.body.sbBody14,
                     ),
+                    HealthUnitDropdown(
+  value: _selectedUnit,
+  onChanged: (unit) {
+    setState(() => _selectedUnit = unit);
+  },
+),
+
+                    ],),
                     TextInputField(
                       controller: _valueController,
                       label: locale.enterValue,
@@ -111,7 +119,7 @@ class _CreateHealthRecordState extends State<CreateHealthRecord> {
                               SetCreateHealthRecordEvent(
                                 user: widget.userId,
                                 activity: widget.activityId,
-                                unit: _unitController.text,
+                                unit: _selectedUnit.nameString,
                                 value: double.parse(_valueController.text),
                                 source: 'manual',
                               ),

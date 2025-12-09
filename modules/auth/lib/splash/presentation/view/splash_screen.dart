@@ -31,7 +31,7 @@ class _SplashScreenState extends State<SplashScreen> {
         if (state.status.isSuccess) {
           if (state.readToken != null &&
               (state.readToken?.isNotEmpty ?? false)) {
-            widget.router.navigateToMain(context);
+            widget.router.navigateToMain(context: context, skipVerify: false);
           } else {
             widget.router.navigateToStart(context);
           }
