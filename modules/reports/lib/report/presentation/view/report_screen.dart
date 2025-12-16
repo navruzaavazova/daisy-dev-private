@@ -181,6 +181,8 @@ class _ReportScreenState extends State<ReportScreen> {
                             isLoading: false,
                             analysisText: 'No Recommendation',
                           ),
+
+
                       ],
                     );
                   }
@@ -204,6 +206,7 @@ class _ReportScreenState extends State<ReportScreen> {
                   ),
                 ),
               ),
+               SizedBox(height: 60.h),
             ],
           ),
 
@@ -211,7 +214,7 @@ class _ReportScreenState extends State<ReportScreen> {
         ),
       ),
       bottomSheet: Container(
-        color: color.bgColors.bgCadmiumGreen,
+        color: color.bgColors.bgDeepJungleGreen,
         padding: EdgeInsets.only(
           left: 10.w,
           right: 10.w,

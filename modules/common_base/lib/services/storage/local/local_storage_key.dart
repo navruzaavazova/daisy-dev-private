@@ -7,4 +7,5 @@ enum LocalStorageKey {
   googleCalendarSync,
   isGoogleCalendarAuthorized,
   isAppleHealthSync,
+  isGoogleFitSync,
 }

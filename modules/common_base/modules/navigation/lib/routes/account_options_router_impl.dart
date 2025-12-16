@@ -27,4 +27,11 @@ class AccountOptionsRouterImpl implements AccountOptionsRouter {
   @override
   void navigateToHealthProvider(BuildContext context) =>
       context.router.push(HealthProviderScreenRoute());
+
+  @override
+  void navigateToEditProfile(BuildContext context) {
+    context.router.push(
+      EditProfileScreenRoute(),
+    );
+  }
 }

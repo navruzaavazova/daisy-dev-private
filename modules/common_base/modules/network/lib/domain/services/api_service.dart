@@ -58,4 +58,12 @@ abstract interface class ApiService {
     DataParser<T>? parser,
     Function(int, int)? onSendProgress,
   });
+
+  Future<T> patchObject<T>(
+    String url, {
+    Object? body,
+    Options? options,
+    DataParser<T>? parser,
+    Function(int, int)? onSendProgress,
+  });
 }

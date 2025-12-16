@@ -12,6 +12,8 @@ extension GetProfileInfoMapper on ProfileResponseDto {
       timezone: timezone,
       createdAt: createdAt,
       updatedAt: updatedAt,
+      profilePicture: profilePicture,
+      dateOfBirth: dateOfBirth,
     );
   }
 }

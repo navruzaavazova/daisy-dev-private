@@ -135,5 +135,9 @@ class AppRouter extends RootStackRouter {
       page: HealthProviderScreenRoute.page,
       path: RoutesPath.healthProvider,
     ),
+     AutoRoute(
+      page: EditProfileScreenRoute.page,
+      path: RoutesPath.editProfile,
+    ),
   ];
 }

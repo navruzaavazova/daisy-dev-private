@@ -7,23 +7,25 @@ class ProfileRepositoryImpl implements ProfileRepository {
   final ProfileRemoteDataSource _remoteDataSource;
   @override
   Future<ProfileModel> editProfile(ProfileModelUseCaseParams params) async {
-    final result = await _remoteDataSource.editProfile(ProfileRequestDto(
-      firstName: params.firstName,
-      lastName: params.lastName,
-      email: params.email,
-      profilePicture: params.profilePicture,
-      dateOfBirth: params.dateOfBirth,
-      isAppleCalendarEnabled: params.isAppleCalendarEnabled,
-      isGoogleCalendarEnabled: params.isGoogleCalendarEnabled,
-      timezone: params.timezone,
-    ));
+    final result = await _remoteDataSource.editProfile(
+      ProfileRequestDto(
+        firstName: params.firstName,
+        lastName: params.lastName,
+        email: params.email,
+        profilePicture: params.profilePicture,
+        dateOfBirth: params.dateOfBirth,
+        isAppleCalendarEnabled: params.isAppleCalendarEnabled,
+        isGoogleCalendarEnabled: params.isGoogleCalendarEnabled,
+        timezone: params.timezone,
+      ),
+    );
 
-    return result;
+    return result.toEntity();
   }
 
   @override
-  Future<ProfileModel> getProfileInfo() {
-    // TODO: implement getProfileInfo
-    throw UnimplementedError();
+  Future<ProfileModel> getProfileInfo() async{
+    final result = await _remoteDataSource.getProfileInfo();
+    return result.toEntity();
   }
 }

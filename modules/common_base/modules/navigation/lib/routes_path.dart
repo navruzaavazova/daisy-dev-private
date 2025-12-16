@@ -16,6 +16,7 @@ abstract class RoutesPath {
   static const String interactions = '/interactions';
 
   static const String accountOptions = '/accountOptions';
+  static const String editProfile = '/editProfile';
 
   static const String money = '/money';
   static const String moneyTransaction = '/moneyTransaction';

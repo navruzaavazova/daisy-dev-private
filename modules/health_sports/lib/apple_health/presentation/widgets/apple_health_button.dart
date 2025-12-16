@@ -41,16 +41,13 @@ class _AppleHealthButtonState extends State<AppleHealthButton> {
                       width: double.infinity,
                       height: 40.h,
                       borderRadius: 15.r,
-                      buttonColor: color.button.bgPrimary.withValues(
-                        alpha: 0.5,
-                      ),
-                      borderColor: color.button.bgPrimary.withValues(
-                        alpha: 0.5,
-                      ),
+                      buttonColor: color.button.bgPrimary,
                       onPressed: () => bloc.add(const Import()),
                       child: Text(
                         'Import data from Apple Health',
-                        style: textStyle.body.rBody12,
+                        style: textStyle.body.sbBody14.copyWith(
+                          color: color.textColors.textWarmBlack,
+                        ),
                       ),
                     );
                   }
@@ -60,16 +57,13 @@ class _AppleHealthButtonState extends State<AppleHealthButton> {
                       width: double.infinity,
                       height: 40.h,
                       borderRadius: 15.r,
-                      buttonColor: color.button.bgPrimary.withValues(
-                        alpha: 0.5,
-                      ),
-                      borderColor: color.button.bgPrimary.withValues(
-                        alpha: 0.5,
-                      ),
+                      buttonColor: color.button.bgPrimary,
                       onPressed: () => bloc.add(const RequestPermission()),
                       child: Text(
                         'Give permission to Apple Health',
-                        style: textStyle.body.rBody12,
+                        style: textStyle.body.sbBody14.copyWith(
+                          color: color.textColors.textWarmBlack,
+                        ),
                       ),
                     );
                   }
@@ -79,16 +73,13 @@ class _AppleHealthButtonState extends State<AppleHealthButton> {
                     width: double.infinity,
                     height: 40.h,
                     borderRadius: 15.r,
-                    buttonColor: color.button.bgPrimary.withValues(
-                      alpha: 0.5,
-                    ),
-                    borderColor: color.button.bgPrimary.withValues(
-                      alpha: 0.5,
-                    ),
+                    buttonColor: color.button.bgPrimary,
                     onPressed: () => bloc.add(const CheckPermission()),
                     child: Text(
                       "Check Apple Health status",
-                      style: textStyle.body.rBody12,
+                      style: textStyle.body.sbBody14.copyWith(
+                        color: color.textColors.textWarmBlack,
+                      ),
                     ),
                   );
                 },

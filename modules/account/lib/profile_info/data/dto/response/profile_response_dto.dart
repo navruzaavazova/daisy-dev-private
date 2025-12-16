@@ -24,7 +24,7 @@ class ProfileResponseDto {
   factory ProfileResponseDto.fromJson(Map<String, dynamic> json) =>
       _$ProfileResponseDtoFromJson(json);
 
-  final String user;
+  final int? user;
   final String firstName;
   final String lastName;
   final String email;

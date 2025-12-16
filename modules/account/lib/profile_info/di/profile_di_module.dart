@@ -1,7 +1,6 @@
 import 'package:account/account.dart';
 import 'package:common_base/common_base.dart';
 import 'package:network/network.dart';
-import 'package:tokens/tokens.dart';
 
 class ProfileDiModule extends BaseDiModule {
   const ProfileDiModule();
@@ -14,27 +13,32 @@ class ProfileDiModule extends BaseDiModule {
     );
 
     getIt.registerFactory<ProfileRepository>(
-      () => ProfileRepository(
-        : getIt<ApiService>(),
+      () => ProfileRepositoryImpl(
+        remoteDataSource: getIt<ProfileRemoteDataSource>(),
       ),
     );
 
-    getIt.registerFactory<AccountOptionsRepository>(
-      () => AccountOptionsRepositoryImpl(
-        localDataSource: getIt<AccountOptionsLocalDataSource>(),
-        remoteDataSource: getIt<AccountOptionsRemoteDataSource>(),
+    getIt.registerFactory<GetProfileInfoUseCase>(
+      () => GetProfileInfoUseCase(
+        repository: getIt<ProfileRepository>(),
       ),
     );
 
-    getIt.registerFactory<LogOutUseCase>(
-      () => LogOutUseCase(
-        repository: getIt<TokenRepository>(),
+    getIt.registerFactory<EditProfileUseCase>(
+      () => EditProfileUseCase(
+        repository: getIt<ProfileRepository>(),
       ),
     );
 
-    getIt.registerFactory<LogOutBloc>(
-      () => LogOutBloc(
-        logOutUseCase: getIt<LogOutUseCase>(),
+    getIt.registerFactory<EditProfileBloc>(
+      () => EditProfileBloc(
+        editProfileUseCase: getIt<EditProfileUseCase>(),
+      ),
+    );
+
+    getIt.registerFactory<GetProfileInfoBloc>(
+      () => GetProfileInfoBloc(
+        getProfileInfoUseCase: getIt<GetProfileInfoUseCase>(),
       ),
     );
   }

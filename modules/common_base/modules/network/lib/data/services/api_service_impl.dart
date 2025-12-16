@@ -143,6 +143,24 @@ class ApiServiceImpl implements ApiService {
         parser: parser,
       );
 
+  @override
+  Future<T> patchObject<T>(
+    String url, {
+    Object? body,
+    Options? options,
+    DataParser<T>? parser,
+    Function(int, int)? onSendProgress,
+  }) =>
+      _request(
+        () => _client.patch(
+          url,
+          data: body,
+          options: options,
+          onSendProgress: onSendProgress,
+        ),
+        parser: parser,
+      );
+
   Future<T> _request<T>(
     Future<Response> Function() request, {
     required DataParser<T>? parser,

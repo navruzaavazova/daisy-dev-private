@@ -8,7 +8,7 @@ part of 'profile_response_dto.dart';
 
 ProfileResponseDto _$ProfileResponseDtoFromJson(Map<String, dynamic> json) =>
     ProfileResponseDto(
-      user: json['user'] as String,
+      user: (json['user'] as num?)?.toInt(),
       firstName: json['first_name'] as String,
       lastName: json['last_name'] as String,
       email: json['email'] as String,

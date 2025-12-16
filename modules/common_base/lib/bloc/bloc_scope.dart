@@ -1,3 +1,4 @@
+import 'package:account/account.dart';
 import 'package:actions/actions.dart';
 import 'package:ai_assistant/ai_assistant.dart';
 import 'package:auth/auth.dart';
@@ -98,6 +99,9 @@ class BlocScope extends StatelessWidget {
         ),
         BlocProvider(
           create: (context) => diModule.get<CategoryStatsBloc>(),
+        ),
+        BlocProvider(
+          create: (context) => diModule.get<GetProfileInfoBloc>(),
         ),
       ],
       child: child,

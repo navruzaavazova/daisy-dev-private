@@ -47,6 +47,8 @@ dependencies:
     path: ../auth/
   notification:
     path: ../notification/
+  account:
+    path: ../account/
 
 
 

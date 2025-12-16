@@ -19,8 +19,15 @@ class _HealthScreenState extends State<HealthScreen> {
   @override
   void initState() {
     super.initState();
-    context.read<AppleHealthBloc>().add(const InitializeAppleHealth());
+    healthInit();
   }
+
+  Future<void> healthInit() async {
+    context.read<AppleHealthBloc>().add(const InitializeAppleHealth());
+    context.read<GoogleFitBloc>().add(const InitializeGoogleFit());
+  }
+
+
 
   @override
   Widget build(BuildContext context) {

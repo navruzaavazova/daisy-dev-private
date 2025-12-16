@@ -1,5 +1,5 @@
+import 'package:account/account.dart';
 import 'package:actions/actions.dart';
-import 'package:actions/statistics/di/statistics_di_module.dart';
 import 'package:ai_assistant/ai_assistant.dart';
 import 'package:auth/auth.dart';
 import 'package:calendars/calendar/di/calendar_di_module.dart';
@@ -141,6 +141,7 @@ class CoreDiModule extends BaseDiModule {
     const AiInsightsDiModule().initModule(getIt);
     const ActivitiesDiModule().initModule(getIt);
     const PushNotificationDiModule().initModule(getIt);
-    
+    const ProfileDiModule().initModule(getIt);
+
   }
 }

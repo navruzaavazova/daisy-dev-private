@@ -54,6 +54,10 @@ class _HealthProviderScreenState extends State<HealthProviderScreen> {
                 Text("Apple Health", style: textStyle.body.mBody32),
                 AppleHealthButton(),
               ],
+              if (Platform.isAndroid) ...[
+                Text("Google Fit", style: textStyle.body.mBody32),
+                GoogleFitButton(),
+              ],
               BlocBuilder<GetHealthProvidersBloc, GetHealthProvidersState>(
                 builder: (context, state) {
                   if (state.status.isLoading) {

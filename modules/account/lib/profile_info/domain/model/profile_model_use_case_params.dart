@@ -11,7 +11,7 @@ class ProfileModelUseCaseParams {
     this.timezone,
   });
 
-  final String? user;
+  final int? user;
   final String? firstName;
   final String? lastName;
   final String? email;

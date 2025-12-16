@@ -21,13 +21,15 @@ ProfileRequestDto _$ProfileRequestDtoFromJson(Map<String, dynamic> json) =>
 
 Map<String, dynamic> _$ProfileRequestDtoToJson(ProfileRequestDto instance) =>
     <String, dynamic>{
-      'user': instance.user,
-      'first_name': instance.firstName,
-      'last_name': instance.lastName,
-      'email': instance.email,
-      'profile_picture': instance.profilePicture,
-      'date_of_birth': instance.dateOfBirth,
-      'is_apple_calendar_enabled': instance.isAppleCalendarEnabled,
-      'is_google_calendar_enabled': instance.isGoogleCalendarEnabled,
-      'timezone': instance.timezone,
+      if (instance.user case final value?) 'user': value,
+      if (instance.firstName case final value?) 'first_name': value,
+      if (instance.lastName case final value?) 'last_name': value,
+      if (instance.email case final value?) 'email': value,
+      if (instance.profilePicture case final value?) 'profile_picture': value,
+      if (instance.dateOfBirth case final value?) 'date_of_birth': value,
+      if (instance.isAppleCalendarEnabled case final value?)
+        'is_apple_calendar_enabled': value,
+      if (instance.isGoogleCalendarEnabled case final value?)
+        'is_google_calendar_enabled': value,
+      if (instance.timezone case final value?) 'timezone': value,
     };

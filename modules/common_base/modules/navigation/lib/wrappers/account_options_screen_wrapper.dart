@@ -1,5 +1,6 @@
 import 'package:account/account.dart';
 import 'package:auto_route/auto_route.dart';
+import 'package:common_base/common_base.dart';
 import 'package:flutter/material.dart';
 import 'package:navigation/navigation.dart';
 
@@ -7,15 +8,25 @@ import 'package:navigation/navigation.dart';
 class AccountOptionsScreenWrapper extends StatelessWidget {
   const AccountOptionsScreenWrapper({
     super.key,
-    this.module = const AccountOptionsDiModule(),
+    this.module = const ProfileDiModule(),
   });
 
-  final AccountOptionsDiModule module;
+  final ProfileDiModule module;
 
   @override
   Widget build(BuildContext context) {
-    return AccountOptionsScreen(
-      router: AccountOptionsRouterImpl(),
+    return DiScopeWidget(
+      module: module,
+      child: BlocDisposer<GetProfileInfoBloc>(
+        create: (context) => module.get<GetProfileInfoBloc>(),
+        builder: (_, bloc) {
+          return BlocProvider<GetProfileInfoBloc>(
+            create: (_) => bloc,
+          child: AccountOptionsScreen(
+            router: AccountOptionsRouterImpl(),
+          ),
+        );
+      }),
     );
   }
 }
