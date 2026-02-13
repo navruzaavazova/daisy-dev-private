@@ -1,3 +1,4 @@
+export 'di/di.dart';
 export 'domain/domain.dart';
 export 'presentation/presentation.dart';
 export 'utils/utils.dart';

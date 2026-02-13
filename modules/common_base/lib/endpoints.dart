@@ -113,8 +113,8 @@ class Endpoints {
 
   //Push Notifications
   static const pushNotification = '/api/v1/push-notifications/devices/';
-
-  static const createReports = '/api/v1/reports/';
+  //Reports
+  static const reports = '/api/v1/reports/';
 
   static const healthStats = '/api/v1/stats/health-records/';
 
@@ -137,6 +137,19 @@ class Endpoints {
   //Health providers
   static const healthProvider = '/api/v1/health/health-data-providers/';
 
+  //AI COMMAND DRAFTS
+  //Example with draft id: /api/v1/assistant/drafts/{draft_id}/
+  static const aiCommandDrafts = '/api/v1/assistant/drafts/';
 
-  
+  //CONFIRM
+  //Example with confirm:  /api/v1/assistant/drafts/{draft_id}/confirm/
+  static const confirm = 'confirm/';
+
+  //OPERATIONS
+  //Example with operations: /api/v1/assistant/drafts/{draft_id}/operations/
+  //Example with operation index: /api/v1/assistant/drafts/{draft_id}/operations/{op_index}/
+  static const operations = 'operations/';
+
+
+
 }

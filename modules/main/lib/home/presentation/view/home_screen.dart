@@ -41,7 +41,7 @@ class _HomeScreenState extends State<HomeScreen> {
           } else if (state.status.isSuccess) {
             WidgetsBinding.instance.addPostFrameCallback((_) async {
               final pushService = GetIt.instance<PushNotificationService>();
-              await pushService.requestNotificationPermission();
+              await pushService.init();
               final syncService = AppleSyncService(
                 eventsBloc: context.read<GetEventsListBloc>(),
                 appleBloc: context.read<GetAppleEventsBloc>(),

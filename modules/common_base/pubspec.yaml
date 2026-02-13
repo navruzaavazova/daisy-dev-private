@@ -50,9 +50,6 @@ dependencies:
   account:
     path: ../account/
 
-
-
-
 dev_dependencies:
   flutter_test:
     sdk: flutter

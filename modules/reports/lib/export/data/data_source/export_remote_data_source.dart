@@ -2,19 +2,18 @@ import 'package:common_base/common_base.dart';
 import 'package:network/network.dart';
 import 'package:reports/reports.dart';
 
-class ReportRemoteDataSource {
-  const ReportRemoteDataSource({
+class ExportRemoteDataSource {
+  const ExportRemoteDataSource({
     required ApiService apiService,
   }) : _apiService = apiService;
 
   final ApiService _apiService;
 
-  Future<ReportResponseDto> createReport(CreateReportRequestDto request) =>
-      _apiService.post(
-        Endpoints.createReports,
-        body: request.toJson(),
+  Future<ExportResponseDto> exportReports() =>
+      _apiService.get(
+        Endpoints.reports,
         parser: ObjectParser(
-          ReportResponseDto.fromJson,
+          ExportResponseDto.fromJson,
         ),
       );
 }

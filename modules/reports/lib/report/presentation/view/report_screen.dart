@@ -1,7 +1,11 @@
+import 'dart:io';
+
 import 'package:ai_assistant/ai_assistant.dart';
 import 'package:common_base/common_base.dart';
+import 'package:cross_file/cross_file.dart';
 import 'package:flutter/material.dart';
 import 'package:reports/reports.dart';
+import 'package:share_plus/share_plus.dart';
 
 class ReportScreen extends StatefulWidget {
   const ReportScreen({super.key, required this.router});
@@ -181,8 +185,6 @@ class _ReportScreenState extends State<ReportScreen> {
                             isLoading: false,
                             analysisText: 'No Recommendation',
                           ),
-
-
                       ],
                     );
                   }
@@ -193,6 +195,90 @@ class _ReportScreenState extends State<ReportScreen> {
                   );
                 },
               ),
+              SizedBox(height: 20.h),
+              Center(
+                child: PdfDownloadButton(
+                  onPressed: () async {
+                    // Show filter dialog
+                    final result = await showDialog<Map<String, dynamic>>(
+                      context: context,
+                      builder: (context) => PdfExportFilterDialog(
+                        currentCategoryId: categorySelected,
+                        currentPeriod: periodSelected,
+                      ),
+                    );
+
+                    if (result == null || !context.mounted) return;
+
+                    final exportAll = result['exportAll'] as bool;
+                    final selectedPeriod = result['period'] as PeriodEnum;
+
+                    try {
+                      // Fetch reports for selected period if different
+                      if (selectedPeriod != periodSelected) {
+                        context.read<CreateReportBloc>().add(
+                              SetCreateReportEvent(period: selectedPeriod),
+                            );
+                        // Wait a bit for the data to load
+                        await Future.delayed(const Duration(milliseconds: 500));
+                      }
+
+                      final reports =
+                          context.read<CreateReportBloc>().state.reports ?? [];
+
+                      if (reports.isEmpty) {
+                        if (context.mounted) {
+                          ScaffoldMessenger.of(context).showSnackBar(
+                            const SnackBar(
+                              content: Text('No reports available'),
+                              backgroundColor: Colors.orange,
+                            ),
+                          );
+                        }
+                        return;
+                      }
+
+                      final pdfService = PdfGeneratorServiceImpl();
+                      final File pdfFile;
+
+                      if (exportAll) {
+                        // Generate PDF for all categories
+                        pdfFile = await pdfService.generateMultipleReportsPdf(
+                          reports,
+                          selectedPeriod,
+                        );
+                      } else {
+                        // Generate PDF for current category only
+                        final selectedReport = reports.firstWhere(
+                          (r) => r.categoryId == categorySelected,
+                        );
+                        pdfFile =
+                            await pdfService.generateReportPdf(selectedReport);
+                      }
+
+                      // Share PDF using share_plus
+                      if (context.mounted) {
+                        await Share.shareXFiles(
+                          [XFile(pdfFile.path)],
+                          subject: exportAll
+                              ? 'Complete Report - All Categories'
+                              : 'Report: ${reports.firstWhere((r) => r.categoryId == categorySelected).categoryName}',
+                        );
+                      }
+                    } catch (e) {
+                      if (context.mounted) {
+                        ScaffoldMessenger.of(context).showSnackBar(
+                          SnackBar(
+                            content: Text('Error generating PDF: $e'),
+                            backgroundColor: Colors.red,
+                          ),
+                        );
+                      }
+                    }
+                  },
+                ),
+              ),
+              SizedBox(height: 10.h),
               Center(
                 child: GestureDetector(
                   onTap: () {},
@@ -206,7 +292,7 @@ class _ReportScreenState extends State<ReportScreen> {
                   ),
                 ),
               ),
-               SizedBox(height: 60.h),
+              SizedBox(height: 60.h),
             ],
           ),
 
