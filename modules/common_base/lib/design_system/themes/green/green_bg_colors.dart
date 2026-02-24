@@ -17,4 +17,7 @@ class GreenBgColors extends BgColors {
 
   @override
   Color get transparent => DaisyThemeColors.transparent;
+
+  @override
+  Color get bgWhite => DaisyThemeColors.white;
 }

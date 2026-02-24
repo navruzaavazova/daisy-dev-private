@@ -12,68 +12,69 @@ class StartScreen extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final asset = Assets.icons;
     final textStyle = context.themes.textStyles;
     final color = context.themes.colors;
     final locale = context.appLocale;
     return Scaffold(
-      backgroundColor: color.bgColors.bgWarmBlack,
+      backgroundColor: color.bgColors.bgWhite,
       body: SafeArea(
         child: Padding(
           padding: EdgeInsets.symmetric(
-            horizontal: 24.w,
-            vertical: 56.h,
+            horizontal: 20.w,
+            vertical: 28.h,
           ),
           child: Column(
-            spacing: 24.h,
+            crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-              asset.happyMainIcon.svg(
-                height: 140.h,
-                width: 138.w,
-              ),
-              SizedBox(
-                height: 16.h,
-              ),
-              Text(
-                locale.letsGetStarted,
-                style: textStyle.heading.sbHead40,
-                textAlign: TextAlign.center,
-              ),
-              Text(
-                locale.everythingStart,
-                style: textStyle.body.rBody12,
-                textAlign: TextAlign.center,
-              ),
-              CustomButton(
-                onPressed: () => router.navigateToSignIn(
-                  context,
+              Padding(
+                padding: EdgeInsets.only(
+                  bottom: 15.h,
                 ),
-                borderRadius: 28.r,
-                buttonColor: color.button.bgSecondary,
-                height: 40.h,
-                width: double.infinity,
                 child: Text(
-                  locale.signIn,
-                  style: textStyle.body.sbBody14.copyWith(
-                    color: color.textColors.textWarmBlack,
+                  locale.loginOrSignup,
+                  style: textStyle.body.pMBody20,
+                ),
+              ),
+              SingleLine(
+                color: color.daisyWareframeColors.lightGrey,
+                height: 1.h,
+                width: double.infinity,
+              ),
+              Spacer(),
+              Center(
+                child: CustomButton(
+                  onPressed: () => router.navigateToSignIn(
+                    context,
+                  ),
+                  enableShadow: true,
+                  borderRadius: 40.r,
+                  buttonColor: color.button.bgSecondary,
+                  height: 58.h,
+                  width: double.infinity,
+                  child: Text(
+                    locale.existingUserLogin,
+                    style: textStyle.body.pRBody20
                   ),
                 ),
+              ),
+              SizedBox(
+                height: 15.h,
               ),
               CustomButton(
                 onPressed: () => router.navigateToSignUp(
                   context,
                 ),
-                borderRadius: 28.r,
-                buttonColor: color.button.bgPrimary,
-                height: 40.h,
-                width: double.infinity,
+                enableShadow: true,
+                  borderRadius: 40.r,
+                  buttonColor: color.button.bgSecondary,
+                  height: 58.h,
+                  width: double.infinity,
                 child: Text(
-                  locale.signUp,
-                  style: textStyle.body.sbBody14.copyWith(
-                    color: color.textColors.textWarmBlack,
-                  ),
+                  locale.newUserSignup,
+                  style: textStyle.body.pRBody20
                 ),
               ),
+              Spacer(),
             ],
           ),
         ),

@@ -19,7 +19,7 @@
   "name": "Name",
   "signUpToGetStart": "Sign up to get started!",
   "checkYourEmail": "Check Your Email",
-  "weHaveSentLink" : "We have sent you a link to verify your email address",
+  "weHaveSentLink": "We have sent you a link to verify your email address",
   "tReturn": "Return",
   "verify": "Verify",
   "tContinue": "Continue",
@@ -36,5 +36,101 @@
   "troubleGoogle": "Trouble signing in with Google",
   "troubleApple": "Trouble signing in with Apple",
   "smthngWentWrong": "Something went wrong. Please check your connection or try again in a moment.",
-  "serverError": "500"
+  "serverError": "500",
+
+  "welcomeToDaisy": "Welcome to Daisy",
+  "aLifeCompanion": "A life companion of life. Gentle & Warm",
+  "tContinue": "Continue",
+  "thePhilosophyOfLife": "The philosophy of life!",
+  "videoPlaysInBackgroundExplainingDaisy": "Video plays in background explaining how Daisy represents life",
+  "family": "FAMILY",
+  "skip": "SKIP",
+  "howDaisyWorks": "How Daisy works",
+  "getStarted": "Get Started",
+  "termsOfUsageAndPrivacyPolicy": "Terms of usage and privacy policy",
+  "terms_full_text": "Introduction\n\nThese Website Standard Terms and Conditions written on this webpage shall manage your use of our website, Website Name accessible at Website.com.\n\nThese Terms will be applied fully and affect your use of this Website. By using this Website, you agree to accept all terms and conditions written here. You must not use this Website if you disagree with any of these Website Standard Terms and Conditions.\n\nMinors or people below 18 years old are not allowed to use this Website.\n\nIntellectual Property Rights\n\nOther than the content you own, under these Terms, Company Name and/or its licensors own all the intellectual property rights and materials contained in this Website.\n\nYou are granted a limited license only for purposes of viewing the material contained on this Website.\n\nRestrictions\n\nYou are specifically restricted from all of the following:\n- Publishing any Website material in any other media\n- Selling, sublicensing and/or otherwise commercializing any Website material\n- Publicly performing and/or showing any Website material\n- Using this Website in any way that is or may be damaging to this Website\n- Using this Website in any way that impacts user access to this Website\n- Using this Website contrary to applicable laws and regulations, or in any way that may cause harm to the Website, or to any person or business entity\n- Engaging in any data mining, data harvesting, data extracting or any other similar activity in relation to this Website\n- Using this Website to engage in any advertising or marketing\n\nCertain areas of this Website are restricted from access by you and Company Name may further restrict access to any areas of this Website at any time, at its absolute discretion.\n\nAny user ID and password you may have for this Website are confidential and you must maintain confidentiality.\n\nYour Content\n\nIn these Website Standard Terms and Conditions, \"Your Content\" shall mean any audio, video, text, images or other material you choose to display on this Website.\n\nBy displaying Your Content, you grant Company Name a non-exclusive, worldwide, irrevocable, sublicensable license to use, reproduce, adapt, publish, translate and distribute it in any and all media.\n\nYour Content must be your own and must not infringe upon any third-party rights.\n\nCompany Name reserves the right to remove any of Your Content from this Website at any time without notice.\n\nNo warranties\n\nThis Website is provided \"as is,\" without warranties of any kind.",
+  "agreeAndContinue": "Agree and Continue",
+  "loginOrSignup": "Login or Sign-up to Daisy",
+  "existingUserLogin": "Existing User? Login",
+  "newUserSignup": "New to Daisy? Signup",
+  "loginToDaisy": "Login to Daisy",
+  "email": "Email",
+  "login": "Login",
+  "loginWithGoogle": "Login with Google",
+  "loginWithApple": "Login with Apple",
+
+  "welcomeBackName": "Welcome Back, {name}!",
+  "@welcomeBackName": {
+    "description": "Greeting returning user with name",
+    "placeholders": {
+      "name": { "type": "String" }
+    }
+  },
+
+  "gladToSeeYouAgain": "Glad to see you again!",
+  "continueToDaisy": "Continue to Daisy",
+  "hiImDaisy": "Hi there, I'm Daisy.",
+  "helpNoticePatterns": "I'm here to help you notice patterns in your life",
+  "shallWeBegin": "Shall we begin?",
+  "signupWithEmail": "Sign-up with Email",
+  "pleaseSayOrEnterEmail": "Please Say or Enter your Email Address",
+  "writeHereOptional": "Write here (Optional)",
+  "proceed": "Proceed",
+  "hey": "Hey,",
+
+  "notNameAskName": "I know that you are not {name}, let me know your name. Or are you?",
+  "@notNameAskName": {
+    "description": "Ask user to confirm name",
+    "placeholders": {
+      "name": { "type": "String" }
+    }
+  },
+
+  "firstNameIsFine": "Just your first name is fine, or whatever feels right.",
+
+  "imDaysDaysOnEarth": "I am {days} days on Earth, and you?",
+  "@imDaysDaysOnEarth": {
+    "description": "Greeting user with days on earth",
+    "placeholders": {
+      "days": { "type": "String" }
+    }
+  },
+
+  "allowAccess": "Allow Access",
+  "skipForNow": "Skip for now",
+
+  "imYearYearsOnEarth": "I'm {year} years on Earth",
+  "@imYearYearsOnEarth": {
+    "description": "Greeting user with years on earth",
+    "placeholders": {
+      "year": { "type": "String" }
+    }
+  },
+
+  "thanksName": "Thanks {name}!",
+  "@thanksName": {
+    "description": "Greeting user with name",
+    "placeholders": {
+      "name": { "type": "String" }
+    }
+  },
+
+  "selectYourGender": "Select your Gender",
+  "male": "Male",
+  "female": "Female",
+  "enterYourPassword": "Enter Your Password",
+  "enterConfirmPassword": "Enter Confirm Password",
+  "enter4DigitCodeSentToEmail": "Enter the 4-digit verification code sent to your email",
+  "otpVerification": "OTP Verification",
+  "successfullyDone": "Successfully Done!",
+  "infoSavedSuccess": "Your information has been saved successfully. You’re all set to continue using the app.",
+  "meetings": "Meetings",
+  "am": "AM",
+  "pm": "PM",
+  "goodMorning": "Good Morning",
+  "goodEvening": "Good Evening",
+  "goodAfternoon": "Good Afternoon",
+  "tasks": "Tasks",
+  "swipeLeftToComplete": "Swipe from left to mark as complete",
+  "goToAllTasks": "Go to All Tasks"
 }

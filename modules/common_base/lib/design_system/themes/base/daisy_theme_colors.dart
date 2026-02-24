@@ -52,4 +52,12 @@ abstract class DaisyThemeColors {
   static const transparent = Colors.transparent;
 
   static const dartmouthGreen400 = Color(0xFF02733f);
+
+  static const black = Color(0xFF000000);
+
+  static const uniqueGrey = Color(0xffC7C7CC);
+
+  static const gainsboro = Color(0xFFDCDCDC);
+
+  static const stormDust = Color(0xFF616161);
 }

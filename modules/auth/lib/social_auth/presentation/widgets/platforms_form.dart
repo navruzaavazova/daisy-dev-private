@@ -19,7 +19,6 @@ class PlatformsForm extends StatelessWidget {
   Widget build(BuildContext context) {
     final textStyle = context.themes.textStyles.body;
     final color = context.themes.colors;
-    final assets = Assets.icons;
     final locale = context.appLocale;
     return DiScopeWidget(
       module: module,
@@ -78,34 +77,27 @@ class PlatformsForm extends StatelessWidget {
               },
               builder: (context, state) {
                 return Padding(
-                  padding: EdgeInsets.symmetric(vertical: 24.h),
+                  padding: EdgeInsets.symmetric(vertical: 25.h),
                   child: Column(
-                    spacing: 8.h,
+                    spacing: 11.h,
                     children: [
                       CustomButton(
                         onPressed: () => context.read<SocialAuthBloc>().add(
                               GetGoogleTokenIdEvent(),
                             ),
-                        borderRadius: 28.r,
-                        buttonColor: color.button.bgSecondary,
-                        height: 40.h,
+                        borderRadius: 12.r,
+
+                        buttonColor: color.daisyWareframeColors.grey3,
+                        height: 50.h,
                         width: double.infinity,
                         isLoading:
                             true == state.googleIdTokenStatus.isLoading ||
                                 state.googleSignInStatus.isLoading,
-                        child: Row(
-                          crossAxisAlignment: CrossAxisAlignment.center,
-                          mainAxisAlignment: MainAxisAlignment.center,
-                          spacing: 8.h,
-                          children: [
-                            assets.googleIcon.svg(),
-                            Text(
-                              locale.continueGoogle,
-                              style: textStyle.mBody14.copyWith(
-                                color: color.textColors.textWarmBlack,
-                              ),
+                        child: Center(
+                          child: Text(
+                              locale.loginWithGoogle,
+                              style: textStyle.sfRBody17,
                             ),
-                          ],
                         ),
                       ),
                       if (Platform.isIOS)
@@ -113,31 +105,19 @@ class PlatformsForm extends StatelessWidget {
                           onPressed: () => context.read<SocialAuthBloc>().add(
                                 GetAppleDataEvent(),
                               ),
-                          borderRadius: 28.r,
-                          buttonColor: color.button.bgSecondary,
+                          borderRadius: 12.r,
+                          buttonColor: color.daisyWareframeColors.grey3,
                           // verticalPadding: 10,
-                          height: 40.h,
+                          height: 50.h,
                           width: double.infinity,
                           isLoading: true == state.appleDataStatus.isLoading ||
                               state.appleStatus.isLoading,
-                          child: Row(
-                            spacing: 8.h,
-                            crossAxisAlignment: CrossAxisAlignment.center,
-                            mainAxisAlignment: MainAxisAlignment.center,
-                            children: [
-                              assets.logosApple.svg(
-                                color: Colors.black,
-                                width: 20.w,
-                                height: 20.h,
-                              ),
-                              Text(
-                                locale.continueApple,
-                                style: textStyle.mBody14.copyWith(
-                                  color: color.textColors.textWarmBlack,
-                                ),
-                              ),
-                            ],
-                          ),
+                          child: Center(
+                          child: Text(
+                              locale.loginWithApple,
+                              style: textStyle.sfRBody17,
+                            ),
+                        ),
                         ),
                     ],
                   ),

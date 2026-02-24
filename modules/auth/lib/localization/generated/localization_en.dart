@@ -122,4 +122,186 @@ class L10nEn extends L10n {
 
   @override
   String get serverError => '500';
+
+  @override
+  String get welcomeToDaisy => 'Welcome to Daisy';
+
+  @override
+  String get aLifeCompanion => 'A life companion of life. Gentle & Warm';
+
+  @override
+  String get thePhilosophyOfLife => 'The philosophy of life!';
+
+  @override
+  String get videoPlaysInBackgroundExplainingDaisy =>
+      'Video plays in background explaining how Daisy represents life';
+
+  @override
+  String get family => 'FAMILY';
+
+  @override
+  String get skip => 'SKIP';
+
+  @override
+  String get howDaisyWorks => 'How Daisy works';
+
+  @override
+  String get getStarted => 'Get Started';
+
+  @override
+  String get termsOfUsageAndPrivacyPolicy =>
+      'Terms of usage and privacy policy';
+
+  @override
+  String get terms_full_text =>
+      'Introduction\n\nThese Website Standard Terms and Conditions written on this webpage shall manage your use of our website, Website Name accessible at Website.com.\n\nThese Terms will be applied fully and affect your use of this Website. By using this Website, you agree to accept all terms and conditions written here. You must not use this Website if you disagree with any of these Website Standard Terms and Conditions.\n\nMinors or people below 18 years old are not allowed to use this Website.\n\nIntellectual Property Rights\n\nOther than the content you own, under these Terms, Company Name and/or its licensors own all the intellectual property rights and materials contained in this Website.\n\nYou are granted a limited license only for purposes of viewing the material contained on this Website.\n\nRestrictions\n\nYou are specifically restricted from all of the following:\n- Publishing any Website material in any other media\n- Selling, sublicensing and/or otherwise commercializing any Website material\n- Publicly performing and/or showing any Website material\n- Using this Website in any way that is or may be damaging to this Website\n- Using this Website in any way that impacts user access to this Website\n- Using this Website contrary to applicable laws and regulations, or in any way that may cause harm to the Website, or to any person or business entity\n- Engaging in any data mining, data harvesting, data extracting or any other similar activity in relation to this Website\n- Using this Website to engage in any advertising or marketing\n\nCertain areas of this Website are restricted from access by you and Company Name may further restrict access to any areas of this Website at any time, at its absolute discretion.\n\nAny user ID and password you may have for this Website are confidential and you must maintain confidentiality.\n\nYour Content\n\nIn these Website Standard Terms and Conditions, \"Your Content\" shall mean any audio, video, text, images or other material you choose to display on this Website.\n\nBy displaying Your Content, you grant Company Name a non-exclusive, worldwide, irrevocable, sublicensable license to use, reproduce, adapt, publish, translate and distribute it in any and all media.\n\nYour Content must be your own and must not infringe upon any third-party rights.\n\nCompany Name reserves the right to remove any of Your Content from this Website at any time without notice.\n\nNo warranties\n\nThis Website is provided \"as is,\" without warranties of any kind.';
+
+  @override
+  String get agreeAndContinue => 'Agree and Continue';
+
+  @override
+  String get loginOrSignup => 'Login or Sign-up to Daisy';
+
+  @override
+  String get existingUserLogin => 'Existing User? Login';
+
+  @override
+  String get newUserSignup => 'New to Daisy? Signup';
+
+  @override
+  String get loginToDaisy => 'Login to Daisy';
+
+  @override
+  String get email => 'Email';
+
+  @override
+  String get login => 'Login';
+
+  @override
+  String get loginWithGoogle => 'Login with Google';
+
+  @override
+  String get loginWithApple => 'Login with Apple';
+
+  @override
+  String welcomeBackName(String name) {
+    return 'Welcome Back, $name!';
+  }
+
+  @override
+  String get gladToSeeYouAgain => 'Glad to see you again!';
+
+  @override
+  String get continueToDaisy => 'Continue to Daisy';
+
+  @override
+  String get hiImDaisy => 'Hi there, I\'m Daisy.';
+
+  @override
+  String get helpNoticePatterns =>
+      'I\'m here to help you notice patterns in your life';
+
+  @override
+  String get shallWeBegin => 'Shall we begin?';
+
+  @override
+  String get signupWithEmail => 'Sign-up with Email';
+
+  @override
+  String get pleaseSayOrEnterEmail => 'Please Say or Enter your Email Address';
+
+  @override
+  String get writeHereOptional => 'Write here (Optional)';
+
+  @override
+  String get proceed => 'Proceed';
+
+  @override
+  String get hey => 'Hey,';
+
+  @override
+  String notNameAskName(String name) {
+    return 'I know that you are not $name, let me know your name. Or are you?';
+  }
+
+  @override
+  String get firstNameIsFine =>
+      'Just your first name is fine, or whatever feels right.';
+
+  @override
+  String imDaysDaysOnEarth(String days) {
+    return 'I am $days days on Earth, and you?';
+  }
+
+  @override
+  String get allowAccess => 'Allow Access';
+
+  @override
+  String get skipForNow => 'Skip for now';
+
+  @override
+  String imYearYearsOnEarth(String year) {
+    return 'I\'m $year years on Earth';
+  }
+
+  @override
+  String thanksName(String name) {
+    return 'Thanks $name!';
+  }
+
+  @override
+  String get selectYourGender => 'Select your Gender';
+
+  @override
+  String get male => 'Male';
+
+  @override
+  String get female => 'Female';
+
+  @override
+  String get enterYourPassword => 'Enter Your Password';
+
+  @override
+  String get enterConfirmPassword => 'Enter Confirm Password';
+
+  @override
+  String get enter4DigitCodeSentToEmail =>
+      'Enter the 4-digit verification code sent to your email';
+
+  @override
+  String get otpVerification => 'OTP Verification';
+
+  @override
+  String get successfullyDone => 'Successfully Done!';
+
+  @override
+  String get infoSavedSuccess =>
+      'Your information has been saved successfully. You’re all set to continue using the app.';
+
+  @override
+  String get meetings => 'Meetings';
+
+  @override
+  String get am => 'AM';
+
+  @override
+  String get pm => 'PM';
+
+  @override
+  String get goodMorning => 'Good Morning';
+
+  @override
+  String get goodEvening => 'Good Evening';
+
+  @override
+  String get goodAfternoon => 'Good Afternoon';
+
+  @override
+  String get tasks => 'Tasks';
+
+  @override
+  String get swipeLeftToComplete => 'Swipe from left to mark as complete';
+
+  @override
+  String get goToAllTasks => 'Go to All Tasks';
 }

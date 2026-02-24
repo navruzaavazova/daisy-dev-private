@@ -15,6 +15,9 @@ import 'package:vector_graphics/vector_graphics.dart' as _vg;
 class $AssetsIconsGen {
   const $AssetsIconsGen();
 
+  /// File path: assets/icons/Vector.svg
+  SvgGenImage get vector => const SvgGenImage('assets/icons/Vector.svg');
+
   /// File path: assets/icons/activity_history.svg
   SvgGenImage get activityHistory =>
       const SvgGenImage('assets/icons/activity_history.svg');
@@ -69,6 +72,9 @@ class $AssetsIconsGen {
   SvgGenImage get dislikeIcon =>
       const SvgGenImage('assets/icons/dislike_icon.svg');
 
+  /// File path: assets/icons/female.svg
+  SvgGenImage get female => const SvgGenImage('assets/icons/female.svg');
+
   /// File path: assets/icons/flexible_goals.svg
   SvgGenImage get flexibleGoals =>
       const SvgGenImage('assets/icons/flexible_goals.svg');
@@ -102,6 +108,55 @@ class $AssetsIconsGen {
 
   /// File path: assets/icons/home_icon.svg
   SvgGenImage get homeIcon => const SvgGenImage('assets/icons/home_icon.svg');
+
+  /// File path: assets/icons/ic_bell.svg
+  SvgGenImage get icBell => const SvgGenImage('assets/icons/ic_bell.svg');
+
+  /// File path: assets/icons/ic_calendar.svg
+  SvgGenImage get icCalendar =>
+      const SvgGenImage('assets/icons/ic_calendar.svg');
+
+  /// File path: assets/icons/ic_connect.svg
+  SvgGenImage get icConnect => const SvgGenImage('assets/icons/ic_connect.svg');
+
+  /// File path: assets/icons/ic_done_new.svg
+  SvgGenImage get icDoneNew =>
+      const SvgGenImage('assets/icons/ic_done_new.svg');
+
+  /// File path: assets/icons/ic_family_new.svg
+  SvgGenImage get icFamilyNew =>
+      const SvgGenImage('assets/icons/ic_family_new.svg');
+
+  /// File path: assets/icons/ic_keyboard.svg
+  SvgGenImage get icKeyboard =>
+      const SvgGenImage('assets/icons/ic_keyboard.svg');
+
+  /// File path: assets/icons/ic_male.svg
+  SvgGenImage get icMale => const SvgGenImage('assets/icons/ic_male.svg');
+
+  /// File path: assets/icons/ic_microphone_2.svg
+  SvgGenImage get icMicrophone2 =>
+      const SvgGenImage('assets/icons/ic_microphone_2.svg');
+
+  /// File path: assets/icons/ic_plus.svg
+  SvgGenImage get icPlus => const SvgGenImage('assets/icons/ic_plus.svg');
+
+  /// File path: assets/icons/ic_small_daisy.svg
+  SvgGenImage get icSmallDaisy =>
+      const SvgGenImage('assets/icons/ic_small_daisy.svg');
+
+  /// File path: assets/icons/ic_tasks.svg
+  SvgGenImage get icTasks => const SvgGenImage('assets/icons/ic_tasks.svg');
+
+  /// File path: assets/icons/ic_telephone.svg
+  SvgGenImage get icTelephone =>
+      const SvgGenImage('assets/icons/ic_telephone.svg');
+
+  /// File path: assets/icons/ic_voice.svg
+  SvgGenImage get icVoice => const SvgGenImage('assets/icons/ic_voice.svg');
+
+  /// File path: assets/icons/ic_walk.svg
+  SvgGenImage get icWalk => const SvgGenImage('assets/icons/ic_walk.svg');
 
   /// File path: assets/icons/icon_delete.svg
   SvgGenImage get iconDelete =>
@@ -150,6 +205,10 @@ class $AssetsIconsGen {
 
   /// File path: assets/icons/money_icon.svg
   SvgGenImage get moneyIcon => const SvgGenImage('assets/icons/money_icon.svg');
+
+  /// File path: assets/icons/onboarding_flower_ic.svg
+  SvgGenImage get onboardingFlowerIc =>
+      const SvgGenImage('assets/icons/onboarding_flower_ic.svg');
 
   /// File path: assets/icons/orange_star.svg
   SvgGenImage get orangeStar =>
@@ -210,6 +269,7 @@ class $AssetsIconsGen {
 
   /// List of all assets
   List<dynamic> get values => [
+    vector,
     activityHistory,
     aiReports,
     aiRequest,
@@ -225,6 +285,7 @@ class $AssetsIconsGen {
     daisyAiTextIcon,
     dataExport,
     dislikeIcon,
+    female,
     flexibleGoals,
     forever,
     garmin,
@@ -235,6 +296,20 @@ class $AssetsIconsGen {
     healthIcon,
     heartIcon,
     homeIcon,
+    icBell,
+    icCalendar,
+    icConnect,
+    icDoneNew,
+    icFamilyNew,
+    icKeyboard,
+    icMale,
+    icMicrophone2,
+    icPlus,
+    icSmallDaisy,
+    icTasks,
+    icTelephone,
+    icVoice,
+    icWalk,
     iconDelete,
     iconDone,
     iconHistory,
@@ -249,6 +324,7 @@ class $AssetsIconsGen {
     mainIcon,
     menuIcon,
     moneyIcon,
+    onboardingFlowerIc,
     orangeStar,
     plus,
     restIcon,

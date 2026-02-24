@@ -315,6 +315,336 @@ abstract class L10n {
   /// In en, this message translates to:
   /// **'500'**
   String get serverError;
+
+  /// No description provided for @welcomeToDaisy.
+  ///
+  /// In en, this message translates to:
+  /// **'Welcome to Daisy'**
+  String get welcomeToDaisy;
+
+  /// No description provided for @aLifeCompanion.
+  ///
+  /// In en, this message translates to:
+  /// **'A life companion of life. Gentle & Warm'**
+  String get aLifeCompanion;
+
+  /// No description provided for @thePhilosophyOfLife.
+  ///
+  /// In en, this message translates to:
+  /// **'The philosophy of life!'**
+  String get thePhilosophyOfLife;
+
+  /// No description provided for @videoPlaysInBackgroundExplainingDaisy.
+  ///
+  /// In en, this message translates to:
+  /// **'Video plays in background explaining how Daisy represents life'**
+  String get videoPlaysInBackgroundExplainingDaisy;
+
+  /// No description provided for @family.
+  ///
+  /// In en, this message translates to:
+  /// **'FAMILY'**
+  String get family;
+
+  /// No description provided for @skip.
+  ///
+  /// In en, this message translates to:
+  /// **'SKIP'**
+  String get skip;
+
+  /// No description provided for @howDaisyWorks.
+  ///
+  /// In en, this message translates to:
+  /// **'How Daisy works'**
+  String get howDaisyWorks;
+
+  /// No description provided for @getStarted.
+  ///
+  /// In en, this message translates to:
+  /// **'Get Started'**
+  String get getStarted;
+
+  /// No description provided for @termsOfUsageAndPrivacyPolicy.
+  ///
+  /// In en, this message translates to:
+  /// **'Terms of usage and privacy policy'**
+  String get termsOfUsageAndPrivacyPolicy;
+
+  /// No description provided for @terms_full_text.
+  ///
+  /// In en, this message translates to:
+  /// **'Introduction\n\nThese Website Standard Terms and Conditions written on this webpage shall manage your use of our website, Website Name accessible at Website.com.\n\nThese Terms will be applied fully and affect your use of this Website. By using this Website, you agree to accept all terms and conditions written here. You must not use this Website if you disagree with any of these Website Standard Terms and Conditions.\n\nMinors or people below 18 years old are not allowed to use this Website.\n\nIntellectual Property Rights\n\nOther than the content you own, under these Terms, Company Name and/or its licensors own all the intellectual property rights and materials contained in this Website.\n\nYou are granted a limited license only for purposes of viewing the material contained on this Website.\n\nRestrictions\n\nYou are specifically restricted from all of the following:\n- Publishing any Website material in any other media\n- Selling, sublicensing and/or otherwise commercializing any Website material\n- Publicly performing and/or showing any Website material\n- Using this Website in any way that is or may be damaging to this Website\n- Using this Website in any way that impacts user access to this Website\n- Using this Website contrary to applicable laws and regulations, or in any way that may cause harm to the Website, or to any person or business entity\n- Engaging in any data mining, data harvesting, data extracting or any other similar activity in relation to this Website\n- Using this Website to engage in any advertising or marketing\n\nCertain areas of this Website are restricted from access by you and Company Name may further restrict access to any areas of this Website at any time, at its absolute discretion.\n\nAny user ID and password you may have for this Website are confidential and you must maintain confidentiality.\n\nYour Content\n\nIn these Website Standard Terms and Conditions, \"Your Content\" shall mean any audio, video, text, images or other material you choose to display on this Website.\n\nBy displaying Your Content, you grant Company Name a non-exclusive, worldwide, irrevocable, sublicensable license to use, reproduce, adapt, publish, translate and distribute it in any and all media.\n\nYour Content must be your own and must not infringe upon any third-party rights.\n\nCompany Name reserves the right to remove any of Your Content from this Website at any time without notice.\n\nNo warranties\n\nThis Website is provided \"as is,\" without warranties of any kind.'**
+  String get terms_full_text;
+
+  /// No description provided for @agreeAndContinue.
+  ///
+  /// In en, this message translates to:
+  /// **'Agree and Continue'**
+  String get agreeAndContinue;
+
+  /// No description provided for @loginOrSignup.
+  ///
+  /// In en, this message translates to:
+  /// **'Login or Sign-up to Daisy'**
+  String get loginOrSignup;
+
+  /// No description provided for @existingUserLogin.
+  ///
+  /// In en, this message translates to:
+  /// **'Existing User? Login'**
+  String get existingUserLogin;
+
+  /// No description provided for @newUserSignup.
+  ///
+  /// In en, this message translates to:
+  /// **'New to Daisy? Signup'**
+  String get newUserSignup;
+
+  /// No description provided for @loginToDaisy.
+  ///
+  /// In en, this message translates to:
+  /// **'Login to Daisy'**
+  String get loginToDaisy;
+
+  /// No description provided for @email.
+  ///
+  /// In en, this message translates to:
+  /// **'Email'**
+  String get email;
+
+  /// No description provided for @login.
+  ///
+  /// In en, this message translates to:
+  /// **'Login'**
+  String get login;
+
+  /// No description provided for @loginWithGoogle.
+  ///
+  /// In en, this message translates to:
+  /// **'Login with Google'**
+  String get loginWithGoogle;
+
+  /// No description provided for @loginWithApple.
+  ///
+  /// In en, this message translates to:
+  /// **'Login with Apple'**
+  String get loginWithApple;
+
+  /// Greeting returning user with name
+  ///
+  /// In en, this message translates to:
+  /// **'Welcome Back, {name}!'**
+  String welcomeBackName(String name);
+
+  /// No description provided for @gladToSeeYouAgain.
+  ///
+  /// In en, this message translates to:
+  /// **'Glad to see you again!'**
+  String get gladToSeeYouAgain;
+
+  /// No description provided for @continueToDaisy.
+  ///
+  /// In en, this message translates to:
+  /// **'Continue to Daisy'**
+  String get continueToDaisy;
+
+  /// No description provided for @hiImDaisy.
+  ///
+  /// In en, this message translates to:
+  /// **'Hi there, I\'m Daisy.'**
+  String get hiImDaisy;
+
+  /// No description provided for @helpNoticePatterns.
+  ///
+  /// In en, this message translates to:
+  /// **'I\'m here to help you notice patterns in your life'**
+  String get helpNoticePatterns;
+
+  /// No description provided for @shallWeBegin.
+  ///
+  /// In en, this message translates to:
+  /// **'Shall we begin?'**
+  String get shallWeBegin;
+
+  /// No description provided for @signupWithEmail.
+  ///
+  /// In en, this message translates to:
+  /// **'Sign-up with Email'**
+  String get signupWithEmail;
+
+  /// No description provided for @pleaseSayOrEnterEmail.
+  ///
+  /// In en, this message translates to:
+  /// **'Please Say or Enter your Email Address'**
+  String get pleaseSayOrEnterEmail;
+
+  /// No description provided for @writeHereOptional.
+  ///
+  /// In en, this message translates to:
+  /// **'Write here (Optional)'**
+  String get writeHereOptional;
+
+  /// No description provided for @proceed.
+  ///
+  /// In en, this message translates to:
+  /// **'Proceed'**
+  String get proceed;
+
+  /// No description provided for @hey.
+  ///
+  /// In en, this message translates to:
+  /// **'Hey,'**
+  String get hey;
+
+  /// Ask user to confirm name
+  ///
+  /// In en, this message translates to:
+  /// **'I know that you are not {name}, let me know your name. Or are you?'**
+  String notNameAskName(String name);
+
+  /// No description provided for @firstNameIsFine.
+  ///
+  /// In en, this message translates to:
+  /// **'Just your first name is fine, or whatever feels right.'**
+  String get firstNameIsFine;
+
+  /// Greeting user with days on earth
+  ///
+  /// In en, this message translates to:
+  /// **'I am {days} days on Earth, and you?'**
+  String imDaysDaysOnEarth(String days);
+
+  /// No description provided for @allowAccess.
+  ///
+  /// In en, this message translates to:
+  /// **'Allow Access'**
+  String get allowAccess;
+
+  /// No description provided for @skipForNow.
+  ///
+  /// In en, this message translates to:
+  /// **'Skip for now'**
+  String get skipForNow;
+
+  /// Greeting user with years on earth
+  ///
+  /// In en, this message translates to:
+  /// **'I\'m {year} years on Earth'**
+  String imYearYearsOnEarth(String year);
+
+  /// Greeting user with name
+  ///
+  /// In en, this message translates to:
+  /// **'Thanks {name}!'**
+  String thanksName(String name);
+
+  /// No description provided for @selectYourGender.
+  ///
+  /// In en, this message translates to:
+  /// **'Select your Gender'**
+  String get selectYourGender;
+
+  /// No description provided for @male.
+  ///
+  /// In en, this message translates to:
+  /// **'Male'**
+  String get male;
+
+  /// No description provided for @female.
+  ///
+  /// In en, this message translates to:
+  /// **'Female'**
+  String get female;
+
+  /// No description provided for @enterYourPassword.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter Your Password'**
+  String get enterYourPassword;
+
+  /// No description provided for @enterConfirmPassword.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter Confirm Password'**
+  String get enterConfirmPassword;
+
+  /// No description provided for @enter4DigitCodeSentToEmail.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter the 4-digit verification code sent to your email'**
+  String get enter4DigitCodeSentToEmail;
+
+  /// No description provided for @otpVerification.
+  ///
+  /// In en, this message translates to:
+  /// **'OTP Verification'**
+  String get otpVerification;
+
+  /// No description provided for @successfullyDone.
+  ///
+  /// In en, this message translates to:
+  /// **'Successfully Done!'**
+  String get successfullyDone;
+
+  /// No description provided for @infoSavedSuccess.
+  ///
+  /// In en, this message translates to:
+  /// **'Your information has been saved successfully. You’re all set to continue using the app.'**
+  String get infoSavedSuccess;
+
+  /// No description provided for @meetings.
+  ///
+  /// In en, this message translates to:
+  /// **'Meetings'**
+  String get meetings;
+
+  /// No description provided for @am.
+  ///
+  /// In en, this message translates to:
+  /// **'AM'**
+  String get am;
+
+  /// No description provided for @pm.
+  ///
+  /// In en, this message translates to:
+  /// **'PM'**
+  String get pm;
+
+  /// No description provided for @goodMorning.
+  ///
+  /// In en, this message translates to:
+  /// **'Good Morning'**
+  String get goodMorning;
+
+  /// No description provided for @goodEvening.
+  ///
+  /// In en, this message translates to:
+  /// **'Good Evening'**
+  String get goodEvening;
+
+  /// No description provided for @goodAfternoon.
+  ///
+  /// In en, this message translates to:
+  /// **'Good Afternoon'**
+  String get goodAfternoon;
+
+  /// No description provided for @tasks.
+  ///
+  /// In en, this message translates to:
+  /// **'Tasks'**
+  String get tasks;
+
+  /// No description provided for @swipeLeftToComplete.
+  ///
+  /// In en, this message translates to:
+  /// **'Swipe from left to mark as complete'**
+  String get swipeLeftToComplete;
+
+  /// No description provided for @goToAllTasks.
+  ///
+  /// In en, this message translates to:
+  /// **'Go to All Tasks'**
+  String get goToAllTasks;
 }
 
 class _L10nDelegate extends LocalizationsDelegate<L10n> {

@@ -5,10 +5,10 @@ class CustomInputField extends StatelessWidget {
   const CustomInputField({
     required this.hintText,
     required this.bgColor,
-    required this.hintTextStyle,
     required this.textStyle,
     required this.defaultBorderColor,
     required this.cursorColor,
+    this.hintTextStyle,
     this.borderRadius = 28,
     this.verticalPadding = 10,
     this.horizontalPadding = 16,
@@ -20,6 +20,7 @@ class CustomInputField extends StatelessWidget {
     this.validator,
     this.onChanged,
     this.errorText,
+    this.label,
     super.key,
   });
 
@@ -27,7 +28,7 @@ class CustomInputField extends StatelessWidget {
   final TextEditingController? controller;
   final double borderRadius;
   final Color bgColor;
-  final TextStyle hintTextStyle;
+  final TextStyle? hintTextStyle;
   final TextStyle textStyle;
   final Color defaultBorderColor;
   final double verticalPadding;
@@ -40,6 +41,7 @@ class CustomInputField extends StatelessWidget {
   final String? Function(String?)? validator;
   final Function(String)? onChanged;
   final String? errorText;
+  final String? label;
 
   Color _getBorderColor(BuildContext context, InputFieldColors color) {
     switch (validationState) {
@@ -55,6 +57,7 @@ class CustomInputField extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final inputColor = context.themes.colors.inputField;
+    final color = context.themes.colors;
     final borderColor = _getBorderColor(context, inputColor);
 
     return Column(
@@ -67,35 +70,49 @@ class CustomInputField extends StatelessWidget {
             onChanged: onChanged,
             controller: controller,
             obscureText: obscureToggleEnabled,
+            obscuringCharacter: '*',
+
             style: textStyle.copyWith(
               color: validationState == ValidationState.invalid
                   ? inputColor.inputError
                   : textStyle.color,
             ),
+
             cursorWidth: 1,
-            cursorColor: cursorColor,
+            cursorColor: color.daisyWareframeColors.black,
             validator: validator,
             decoration: InputDecoration(
               contentPadding: EdgeInsets.symmetric(
                 horizontal: horizontalPadding,
                 vertical: verticalPadding,
               ),
+              
+              prefix: label != null
+                  ? Padding(
+                      padding: EdgeInsets.only(right: 8.w),
+                      child: Text(
+                        label!,
+                        style: hintTextStyle,
+                      ),
+                    )
+                  : null,
               hintText: hintText,
               hintStyle: hintTextStyle,
               filled: true,
               fillColor: bgColor,
-              enabledBorder: OutlineInputBorder(
-                borderRadius: BorderRadius.circular(
-                  borderRadius,
-                ),
+              suffixIcon: obscureToggleEnabled
+                  ? Icon(
+                      Icons.visibility_off,
+                      size: 16.sp,
+                      color: color.daisyWareframeColors.black,
+                    )
+                  : null,
+              enabledBorder: UnderlineInputBorder(
                 borderSide: BorderSide(
                   color: borderColor,
                 ),
               ),
-              focusedBorder: OutlineInputBorder(
-                borderRadius: BorderRadius.circular(
-                  borderRadius,
-                ),
+              focusedBorder: UnderlineInputBorder(
                 borderSide: BorderSide(
                   color: borderColor,
                   width: 1,

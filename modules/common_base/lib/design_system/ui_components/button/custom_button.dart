@@ -14,8 +14,10 @@ class CustomButton extends StatelessWidget {
     this.overlayColor,
     this.isLoading = false,
     this.state = ButtonState.enabled,
+    this.enableShadow = false,
     super.key,
   });
+
   final VoidCallback? onPressed;
   final ButtonState state;
   final Color buttonColor;
@@ -27,17 +29,38 @@ class CustomButton extends StatelessWidget {
   final double width;
   final Widget child;
   final bool isLoading;
+  final bool enableShadow;
 
   @override
   Widget build(BuildContext context) {
-    final theme = context.themes;
-    return SizedBox(
+    final color = context.themes.colors;
+
+    return Container(
       height: height,
       width: width,
+      decoration: enableShadow
+          ? BoxDecoration(
+              borderRadius: BorderRadius.circular(borderRadius),
+              boxShadow: [
+                BoxShadow(
+                  color: color.daisyWareframeColors.black.withValues(
+            alpha: 0.25,
+          ),
+                  offset: Offset(0, 4),
+                  blurRadius: 40,
+                  spreadRadius: 0,
+                ),
+              ],
+            )
+          : null,
       child: ElevatedButton(
         onPressed:
             state == ButtonState.disabled || isLoading ? null : onPressed,
         style: ElevatedButton.styleFrom(
+          elevation: 0,
+          shadowColor: color.daisyWareframeColors.black.withValues(
+            alpha: 0.25,
+          ),
           backgroundColor: buttonColor,
           shape: RoundedRectangleBorder(
             borderRadius: BorderRadius.circular(borderRadius),
@@ -53,7 +76,7 @@ class CustomButton extends StatelessWidget {
                 child: CircularProgressIndicator(
                   strokeWidth: 2,
                   valueColor: AlwaysStoppedAnimation<Color>(
-                    theme.colors.button.bgSecondary,
+                    color.button.bgSecondary,
                   ),
                 ),
               )

@@ -28,16 +28,15 @@ class _SignInScreenState extends State<SignInScreen> {
   @override
   Widget build(BuildContext context) {
     final color = context.themes.colors;
-    final assets = Assets.icons;
     final textStyle = context.themes.textStyles;
     final locale = context.appLocale;
     return Scaffold(
-      backgroundColor: color.bgColors.bgWarmBlack,
+      backgroundColor: color.bgColors.bgWhite,
       body: SafeArea(
         child: Padding(
           padding: EdgeInsets.symmetric(
-            vertical: 29.h,
-            horizontal: 24.h,
+            vertical: 25.h,
+            horizontal: 20.h,
           ),
           child: BlocConsumer<SignInBloc, SignInState>(
             listener: (context, state) {
@@ -54,21 +53,27 @@ class _SignInScreenState extends State<SignInScreen> {
                   );
                 }
               } else if (state.signInStatus.isSuccess) {
-                widget.router.navigateToMainScreen(context: context, skipVerify: true);
+                widget.router
+                    .navigateToMainScreen(context: context, skipVerify: true);
               }
             },
             builder: (_, state) {
               final isLoading = state.signInStatus.isLoading;
               return Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
-                  assets.happyMainIcon.svg(),
+                  Text(
+                  locale.loginOrSignup,
+                  style: textStyle.body.pMBody20,
+                ),
                   Padding(
                     padding: EdgeInsets.only(
-                      top: 30.h,
+                      bottom: 30.h,
                     ),
-                    child: AuthTitleText(
-                      title: locale.welcomeBack,
-                      subtitle: locale.enterYourCredential,
+                    child: SingleLine(
+                      color: color.daisyWareframeColors.lightGrey,
+                      height: 1.h,
+                      width: double.infinity,
                     ),
                   ),
                   SignInTextForm(
@@ -77,46 +82,53 @@ class _SignInScreenState extends State<SignInScreen> {
                     state: state,
                     onChanged: (value) =>
                         context.read<SignInBloc>().add(SignInResetEvent()),
-                    email:  state.email?.isNotEmpty == true ? state.email!.first : null,
-                    password: state.password?.isNotEmpty == true ? state.password!.first : null,
-                    nonField: state.nonFieldErrors?.isNotEmpty == true ? state.nonFieldErrors!.first : null,
+                    email: state.email?.isNotEmpty == true
+                        ? state.email!.first
+                        : null,
+                    password: state.password?.isNotEmpty == true
+                        ? state.password!.first
+                        : null,
+                    nonField: state.nonFieldErrors?.isNotEmpty == true
+                        ? state.nonFieldErrors!.first
+                        : null,
                   ),
-                  UnderlineText(
-                    underlined: locale.forgotPassword,
-                    textStyle: textStyle.body.rBody14,
-                    underlineOnLeft: false,
-                    onTap: () =>
-                        widget.router.navigateToForgotPassword(context),
+
+                  CustomButton(
+                    onPressed: () => context.read<SignInBloc>().add(
+                          SetSignInEvent(
+                            email: emailController.text,
+                            password: passwordController.text,
+                          ),
+                        ),
+                    isLoading: isLoading,
+                    borderRadius: 12.r,
+                    buttonColor: color.daisyWareframeColors.lightGrey,
+                    height: 50.h,
+                    width: double.infinity,
+                    child: Text(
+                      locale.signIn,
+                      style: textStyle.body.mBody14.copyWith(
+                        color: color.textColors.textWarmBlack,
+                      ),
+                    ),
                   ),
                   Padding(
-                    padding: EdgeInsets.only(
-                      top: 24.h,
-                    ),
-                    child: CustomButton(
-                      onPressed: () => context.read<SignInBloc>().add(
-                            SetSignInEvent(
-                              email: emailController.text,
-                              password: passwordController.text,
-                            ),
-                          ),
-                      isLoading: isLoading,
-                      borderRadius: 28.r,
-                      buttonColor: color.button.bgPrimary,
-                      height: 40.h,
-                      width: double.infinity,
-                      child: Text(
-                        locale.signIn,
-                        style: textStyle.body.mBody14.copyWith(
-                          color: color.textColors.textWarmBlack,
-                        ),
+                    padding: EdgeInsets.only(top: 19.h,),
+                    child: Center(
+                      child: UnderlineText(
+                        underlined: '',
+                        plain: locale.forgotPassword,
+                        textStyle: textStyle.body.rBody14,
+                        underlineOnLeft: false,
+                        onTap: () =>
+                            widget.router.navigateToForgotPassword(context),
                       ),
                     ),
                   ),
                   PlatformsForm(
-                    navigateToHome: () =>
-                        widget.router.navigateToMainScreen(context: context, skipVerify: true),
-                    navigateToBack: () =>
-                        widget.router.navigateToBack(context),
+                    navigateToHome: () => widget.router.navigateToMainScreen(
+                        context: context, skipVerify: true),
+                    navigateToBack: () => widget.router.navigateToBack(context),
                   ),
                   UnderlineText(
                     underlined: locale.signUp,

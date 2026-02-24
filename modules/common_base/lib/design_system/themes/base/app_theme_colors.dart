@@ -13,6 +13,7 @@ class AppThemeColors {
     required this.containerColors,
     required this.progressColors,
     required this.chartColors,
+    required this.daisyWareframeColors,
   });
 
   final InputFieldColors inputField;
@@ -26,4 +27,5 @@ class AppThemeColors {
   final ContainerColors containerColors;
   final ProgressColors progressColors;
   final ChartColors chartColors;
+  final DaisyWareframeColors daisyWareframeColors;
 }

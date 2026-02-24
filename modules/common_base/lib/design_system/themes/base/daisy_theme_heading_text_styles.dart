@@ -8,4 +8,19 @@ abstract class DaisyThemeHeadingTextStyles {
   TextStyle get sbHead20;
 
   TextStyle get sbHead16;
+
+  TextStyle get pLHead56;
+
+  TextStyle get pLHead26;
+
+  TextStyle get pLHead24;
+
+  TextStyle get pMHead20;
+
+  TextStyle get pMHead56;
+
+  TextStyle get sfBHead48;
+
 }
+
+

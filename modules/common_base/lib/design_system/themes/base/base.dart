@@ -11,6 +11,7 @@ export 'daisy_theme_colors.dart';
 export 'daisy_theme_extensions.dart';
 export 'daisy_theme_gradients_colors.dart';
 export 'daisy_theme_heading_text_styles.dart';
+export 'daisy_wareframe_colors.dart';
 export 'dialog_colors.dart';
 export 'input_field_colors.dart';
 export 'petal_colors.dart';
