@@ -1,4 +1,5 @@
 import 'package:actions/actions.dart';
+import 'package:ai_assistant/ai_assistant.dart';
 import 'package:auth/auth.dart';
 import 'package:calendars/calendars.dart';
 import 'package:common_base/common_base.dart';
@@ -25,12 +26,57 @@ class _HomeScreenState extends State<HomeScreen> {
     }
   }
 
+  String _dayAbbr(int weekday) {
+    const list = ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'];
+    return list[weekday - 1];
+  }
+
+  String _dayName(int weekday) {
+    const list = [
+      'Monday',
+      'Tuesday',
+      'Wednesday',
+      'Thursday',
+      'Friday',
+      'Saturday',
+      'Sunday',
+    ];
+    return list[weekday - 1];
+  }
+
+  String _monthYear(DateTime date) {
+    const months = [
+      'January',
+      'February',
+      'March',
+      'April',
+      'May',
+      'June',
+      'July',
+      'August',
+      'September',
+      'October',
+      'November',
+      'December',
+    ];
+    final yr = date.year.toString().substring(2);
+    return "${months[date.month - 1]}'$yr";
+  }
+
   @override
   Widget build(BuildContext context) {
-    final GlobalKey<ScaffoldState> scaffoldKey = GlobalKey<ScaffoldState>();
     final color = context.themes.colors;
-    final asset = Assets.icons;
+    final icon = Assets.icons;
+    final image = Assets.images;
     final textStyle = context.themes.textStyles;
+    final now = DateTime.now();
+
+    const greyText = Color(0xFF8E8E93);
+    final bodyBase =
+        textStyle.body.sfMBody23.copyWith(color: greyText, height: 1.55);
+    final boldDark =
+        textStyle.body.sfBBody23.copyWith(color: Colors.black, height: 1.55);
+
     return BlocListener<VerifyTokenBloc, VerifyTokenState>(
       listenWhen: (prev, curr) =>
           prev.error != curr.error || prev.status != curr.status,
@@ -52,68 +98,173 @@ class _HomeScreenState extends State<HomeScreen> {
           }
         }
       },
-      child: Container(
-        decoration: BoxDecoration(
-          gradient: RadialGradient(
-              colors: context.themes.colors.bgColors.bgGradient,
-              center: Alignment(0, -0.3),
-              stops: [0, 1],
-              radius: 1.5),
+      child: Scaffold(
+        appBar: CustomAppBar(
+          avatar: CustomAvatar(
+            size: 40.h,
+            onTap: () => widget.router.navigateToAccount(context),
+            imageUrl: '',
+          ),
+          subtitle: 'Good Morning',
+          title: 'User',
+          subtitleStyle: textStyle.body.pLBody14,
+          titleStyle: textStyle.body.pMBody20,
+          appBarBg: color.bgColors.transparent,
+          actions: [
+            IconButton(
+              onPressed: () {},
+              icon: icon.icBell.svg(width: 24, height: 24),
+            ),
+            IconButton(
+              onPressed: () {},
+              icon: icon.icMicrophone2.svg(width: 24, height: 24),
+            ),
+          ],
         ),
-        child: Scaffold(
-          key: scaffoldKey,
-          drawer: MenuPanel(
-            router: widget.router,
-          ),
-          appBar: CustomAppBar(
-            title: 'Hello, User!',
-            avatar: CustomAvatar(
-              borderColor: color.button.greenBorder.withValues(alpha: 0.7),
-              size: 24.h,
-              borderWidth: 1.5,
-              onTap: () => widget.router.navigateToAccount(context),
-              imageUrl: '',
-            ),
-            leftIconPress: () {
-              scaffoldKey.currentState?.openDrawer();
-            },
-            leftIcon: asset.menuIcon.svg(
-              width: 24,
-              height: 24,
-            ),
-            textStyle: textStyle.heading.sbHead20,
-            appBarBg: color.bgColors.transparent,
-          ),
-          backgroundColor: Colors.transparent,
-          body: SafeArea(
-            child: Padding(
-              padding: EdgeInsets.symmetric(horizontal: 10.h),
-              child: Column(
-                mainAxisAlignment: MainAxisAlignment.center,
-                children: [
-                  FlowerStats(
-                    router: widget.router,
-                  ),
-                  Padding(
-                    padding: EdgeInsets.only(bottom: 4.h),
-                    child: CommonContainer(
-                      width: double.infinity,
-                      borderRadius: 15,
-                      borderColor:
-                          color.containerColors.greenBorderColor.withValues(
-                        alpha: 0.7,
-                      ),
-                      bgColor: color.containerColors.bgColor,
-                      child: EfficiencyLevelWidget(
-                        value: '67',
-                      ),
+        backgroundColor: Colors.white,
+        body: SafeArea(
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.stretch,
+            children: [
+              Padding(
+                padding: EdgeInsets.fromLTRB(20.w, 8.h, 20.w, 0),
+                child: Row(
+                  mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                  crossAxisAlignment: CrossAxisAlignment.end,
+                  children: [
+                    Text(
+                      _dayAbbr(now.weekday),
+                      style: textStyle.heading.sfBHead48
+                          .copyWith(color: Color(0xff616161)),
                     ),
-                  ),
-                ],
+                    Column(
+                      crossAxisAlignment: CrossAxisAlignment.end,
+                      mainAxisSize: MainAxisSize.min,
+                      children: [
+                        Text(
+                          _monthYear(now),
+                          style: textStyle.body.sfMBody20
+                              .copyWith(color: greyText),
+                        ),
+                        Text(
+                          _dayName(now.weekday),
+                          style: textStyle.body.sfMBody20
+                              .copyWith(color: greyText),
+                        ),
+                      ],
+                    ),
+                  ],
+                ),
               ),
-            ),
+              SizedBox(height: 12.h),
+              Padding(
+                padding: EdgeInsets.symmetric(horizontal: 20.w),
+                child: RichText(
+                  text: TextSpan(
+                    style: bodyBase,
+                    children: [
+                      TextSpan(text: 'Good morning, '),
+                      WidgetSpan(
+                        alignment: PlaceholderAlignment.middle,
+                        child: CustomAvatar(
+                          size: 22.h,
+                          imageUrl: '',
+                          onTap: () => widget.router.navigateToAccount(context),
+                        ),
+                      ),
+                      TextSpan(text: ' '),
+                      TextSpan(text: 'Alexa', style: boldDark),
+                      TextSpan(text: ' You have '),
+                      WidgetSpan(
+                        alignment: PlaceholderAlignment.middle,
+                        child: icon.icCalendar.svg(width: 16.w, height: 16.h),
+                      ),
+                      TextSpan(text: ' '),
+                      TextSpan(text: '3 meetings', style: boldDark),
+                      TextSpan(text: ', '),
+                      WidgetSpan(
+                        alignment: PlaceholderAlignment.middle,
+                        child: icon.icDoneNew.svg(width: 16.w, height: 16.h),
+                      ),
+                      TextSpan(text: ' '),
+                      TextSpan(text: '3 tasks', style: boldDark),
+                      TextSpan(text: ' and '),
+                      WidgetSpan(
+                        alignment: PlaceholderAlignment.middle,
+                        child: icon.icWalk.svg(width: 16.w, height: 16.h),
+                      ),
+                      TextSpan(text: ' '),
+                      TextSpan(text: '10k steps', style: boldDark),
+                      TextSpan(
+                          text: ' to complete. You\'re mostly free after '),
+                      TextSpan(text: '4 pm', style: boldDark),
+                      TextSpan(text: ' and can call '),
+                      WidgetSpan(
+                        alignment: PlaceholderAlignment.middle,
+                        child: icon.icTelephone.svg(width: 16.w, height: 16.h),
+                      ),
+                      TextSpan(text: ' '),
+                      TextSpan(text: 'your Mom', style: boldDark),
+                    ],
+                  ),
+                ),
+              ),
+              SizedBox(height: 40.h),
+              Expanded(
+                child: GestureDetector(
+                  onTap: () {},
+                  child: image.flowerFrame.image(
+                    fit: BoxFit.contain,
+                  ),
+                ),
+              ),
+              Padding(
+                padding: EdgeInsets.fromLTRB(20.w, 0, 20.w, 16.h),
+                child: Row(
+                  mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                  children: [
+                    _HomeActionButton(
+                      onTap: () {},
+                      child: icon.icKeyboard.svg(width: 24.w, height: 24.h),
+                    ),
+                    _HomeActionButton(
+                      onTap: () => showModalBottomSheet(
+                        context: context,
+                        builder: (sheetContext) => VoiceAssistantSheet(
+                          sheetContext: sheetContext,
+                        ),
+                      ),
+                      child: icon.icVoice.svg(width: 24.w, height: 24.h),
+                    ),
+                  ],
+                ),
+              ),
+            ],
           ),
         ),
+      ),
+    );
+  }
+}
+
+class _HomeActionButton extends StatelessWidget {
+  const _HomeActionButton({required this.onTap, required this.child});
+
+  final VoidCallback onTap;
+  final Widget child;
+
+  @override
+  Widget build(BuildContext context) {
+    return GestureDetector(
+      onTap: onTap,
+      child: Container(
+        width: 60.w,
+        height: 60.h,
+        decoration: const BoxDecoration(
+          shape: BoxShape.circle,
+          color: Color(0xFFEEEEEE),
+        ),
+        child: Center(child: child),
       ),
     );
   }

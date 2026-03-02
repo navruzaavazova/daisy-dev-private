@@ -12,6 +12,12 @@ class FontFamily {
 
   static const String package = 'common_base';
 
+  /// Font family: ClashDisplay
+  static const String clashDisplay = 'packages/$package/ClashDisplay';
+
+  /// Font family: Geist
+  static const String geist = 'packages/$package/Geist';
+
   /// Font family: Outfit
   static const String outfit = 'packages/$package/Outfit';
 

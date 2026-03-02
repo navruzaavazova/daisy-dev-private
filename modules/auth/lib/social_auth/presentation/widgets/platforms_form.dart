@@ -20,6 +20,7 @@ class PlatformsForm extends StatelessWidget {
     final textStyle = context.themes.textStyles.body;
     final color = context.themes.colors;
     final locale = context.appLocale;
+    final icon = Assets.icons;
     return DiScopeWidget(
       module: module,
       child: BlocDisposer<SocialAuthBloc>(
@@ -86,7 +87,6 @@ class PlatformsForm extends StatelessWidget {
                               GetGoogleTokenIdEvent(),
                             ),
                         borderRadius: 12.r,
-
                         buttonColor: color.daisyWareframeColors.grey3,
                         height: 50.h,
                         width: double.infinity,
@@ -95,9 +95,9 @@ class PlatformsForm extends StatelessWidget {
                                 state.googleSignInStatus.isLoading,
                         child: Center(
                           child: Text(
-                              locale.loginWithGoogle,
-                              style: textStyle.sfRBody17,
-                            ),
+                            locale.loginWithGoogle,
+                            style: textStyle.sfRBody17,
+                          ),
                         ),
                       ),
                       if (Platform.isIOS)
@@ -112,12 +112,22 @@ class PlatformsForm extends StatelessWidget {
                           width: double.infinity,
                           isLoading: true == state.appleDataStatus.isLoading ||
                               state.appleStatus.isLoading,
-                          child: Center(
-                          child: Text(
-                              locale.loginWithApple,
-                              style: textStyle.sfRBody17,
-                            ),
-                        ),
+                          child: Row(
+                            spacing: 8.h,
+                            crossAxisAlignment: CrossAxisAlignment.center,
+                            mainAxisAlignment: MainAxisAlignment.center,
+                            children: [
+                              icon.logosApple.svg(
+                                color: Colors.white,
+                                width: 20.w,
+                                height: 20.h,
+                              ),
+                              Text(
+                                locale.loginWithApple,
+                                style: textStyle.sfRBody17,
+                              ),
+                            ],
+                          ),
                         ),
                     ],
                   ),

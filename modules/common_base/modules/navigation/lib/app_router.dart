@@ -139,5 +139,25 @@ class AppRouter extends RootStackRouter {
       page: EditProfileScreenRoute.page,
       path: RoutesPath.editProfile,
     ),
+    AutoRoute(
+      page: WelcomeScreenRoute.page,
+      path: RoutesPath.onboardingWelcome,
+    ),
+    AutoRoute(
+      page: VideoScreenRoute.page,
+      path: RoutesPath.onboardingVideo,
+    ),
+    AutoRoute(
+      page: ListScreenRoute.page,
+      path: RoutesPath.onboardingList,
+    ),
+    AutoRoute(
+      page: MicAccessScreenRoute.page,
+      path: RoutesPath.onboardingMicAccess,
+    ),
+    AutoRoute(
+      page: TermsPolicyScreenRoute.page,
+      path: RoutesPath.onboardingTermsPolicy,
+    ),
   ];
 }

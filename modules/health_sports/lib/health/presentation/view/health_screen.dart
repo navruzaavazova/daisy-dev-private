@@ -37,24 +37,7 @@ class _HealthScreenState extends State<HealthScreen> {
     final locale = context.healthLocale;
     return Scaffold(
       backgroundColor: color.bgColors.bgCadmiumGreen,
-      appBar: CustomAppBar(
-        title: locale.health,
-        avatar: CustomAvatar(
-          onTap: () => widget.router.navigateToProfile(context),
-          borderColor: color.button.greenBorder.withValues(alpha: 0.7),
-          size: 24.h,
-          borderWidth: 2,
-          imageUrl: '',
-        ),
-        leftIconPress: () => widget.router.navigateToBack(context),
-        leftIcon: asset.backMain.svg(width: 17, height: 16),
-        textStyle: textStyle.heading.sbHead20,
-        appBarBg: color.bgColors.bgWarmBlack,
-        centerIcon: asset.heartIcon.svg(
-          width: 21.w,
-          height: 21.h,
-        ),
-      ),
+      
       body: CustomScrollView(
         slivers: [
           SliverPadding(

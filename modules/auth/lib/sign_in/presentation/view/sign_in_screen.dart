@@ -19,7 +19,20 @@ class _SignInScreenState extends State<SignInScreen> {
   final TextEditingController passwordController = TextEditingController();
 
   @override
+  void initState() {
+    super.initState();
+    emailController.addListener(_onTextChanged);
+    passwordController.addListener(_onTextChanged);
+  }
+
+  void _onTextChanged() {
+    setState(() {});
+  }
+
+  @override
   void dispose() {
+    emailController.removeListener(_onTextChanged);
+    passwordController.removeListener(_onTextChanged);
     emailController.dispose();
     passwordController.dispose();
     super.dispose();
@@ -27,11 +40,21 @@ class _SignInScreenState extends State<SignInScreen> {
 
   @override
   Widget build(BuildContext context) {
+    final isDisabled =
+        emailController.text.isEmpty || passwordController.text.isEmpty;
     final color = context.themes.colors;
     final textStyle = context.themes.textStyles;
     final locale = context.appLocale;
-    return Scaffold(
-      backgroundColor: color.bgColors.bgWhite,
+    final image = Assets.images;
+    return Container(
+      decoration: BoxDecoration(
+        image: DecorationImage(
+          image: image.bgSignUp.provider(),
+          fit: BoxFit.cover,
+        ),
+      ),
+    child: Scaffold(
+      backgroundColor: Color(0xffF5F4F9),
       body: SafeArea(
         child: Padding(
           padding: EdgeInsets.symmetric(
@@ -63,36 +86,36 @@ class _SignInScreenState extends State<SignInScreen> {
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
                   Text(
-                  locale.loginOrSignup,
-                  style: textStyle.body.pMBody20,
-                ),
+                    locale.loginToDaisy,
+                    style: textStyle.body.pMBody20,
+                  ),
                   Padding(
-                    padding: EdgeInsets.only(
-                      bottom: 30.h,
-                    ),
+                    padding: EdgeInsets.only(bottom: 30.h, top: 18.h),
                     child: SingleLine(
                       color: color.daisyWareframeColors.lightGrey,
                       height: 1.h,
                       width: double.infinity,
                     ),
                   ),
-                  SignInTextForm(
-                    emailController: emailController,
-                    passwordController: passwordController,
-                    state: state,
-                    onChanged: (value) =>
-                        context.read<SignInBloc>().add(SignInResetEvent()),
-                    email: state.email?.isNotEmpty == true
-                        ? state.email!.first
-                        : null,
-                    password: state.password?.isNotEmpty == true
-                        ? state.password!.first
-                        : null,
-                    nonField: state.nonFieldErrors?.isNotEmpty == true
-                        ? state.nonFieldErrors!.first
-                        : null,
+                  Padding(
+                    padding: EdgeInsets.only(left: 20.h),
+                    child: SignInTextForm(
+                      emailController: emailController,
+                      passwordController: passwordController,
+                      state: state,
+                      onChanged: (value) =>
+                          context.read<SignInBloc>().add(SignInResetEvent()),
+                      email: state.email?.isNotEmpty == true
+                          ? state.email!.first
+                          : null,
+                      password: state.password?.isNotEmpty == true
+                          ? state.password!.first
+                          : null,
+                      nonField: state.nonFieldErrors?.isNotEmpty == true
+                          ? state.nonFieldErrors!.first
+                          : null,
+                    ),
                   ),
-
                   CustomButton(
                     onPressed: () => context.read<SignInBloc>().add(
                           SetSignInEvent(
@@ -101,19 +124,26 @@ class _SignInScreenState extends State<SignInScreen> {
                           ),
                         ),
                     isLoading: isLoading,
+                    state: isDisabled
+                        ? ButtonState.disabled
+                        : ButtonState.enabled,
                     borderRadius: 12.r,
-                    buttonColor: color.daisyWareframeColors.lightGrey,
+                    buttonColor: isDisabled? color.daisyWareframeColors.lightGrey: color.daisyWareframeColors.black,
                     height: 50.h,
                     width: double.infinity,
                     child: Text(
-                      locale.signIn,
-                      style: textStyle.body.mBody14.copyWith(
-                        color: color.textColors.textWarmBlack,
+                      locale.loginToDaisy,
+                      style: textStyle.body.sfRBody17.copyWith(
+                        color: isDisabled
+                            ? color.textColors.textHintOldSilver
+                            : color.textColors.textWhite,
                       ),
                     ),
                   ),
                   Padding(
-                    padding: EdgeInsets.only(top: 19.h,),
+                    padding: EdgeInsets.only(
+                      top: 19.h,
+                    ),
                     child: Center(
                       child: UnderlineText(
                         underlined: '',
@@ -130,12 +160,14 @@ class _SignInScreenState extends State<SignInScreen> {
                         context: context, skipVerify: true),
                     navigateToBack: () => widget.router.navigateToBack(context),
                   ),
-                  UnderlineText(
-                    underlined: locale.signUp,
-                    plain: locale.dontHaveAccount,
-                    textStyle: textStyle.body.rBody14,
-                    underlineOnLeft: false,
-                    onTap: () => widget.router.navigateToSignUp(context),
+                  Center(
+                    child: UnderlineText(
+                      underlined: locale.signUp,
+                      plain: locale.dontHaveAccount,
+                      textStyle: textStyle.body.rBody14,
+                      underlineOnLeft: false,
+                      onTap: () => widget.router.navigateToSignUp(context),
+                    ),
                   ),
                 ],
               );
@@ -143,6 +175,6 @@ class _SignInScreenState extends State<SignInScreen> {
           ),
         ),
       ),
-    );
+    ));
   }
 }

@@ -21,6 +21,13 @@ abstract class DaisyThemeHeadingTextStyles {
 
   TextStyle get sfBHead48;
 
+  TextStyle get cDLHead48;
+
+  TextStyle get cDSBHead48;
+
+  TextStyle get cDSMHead30;
+
+  TextStyle get cDRHead24;
+
+
 }
-
-

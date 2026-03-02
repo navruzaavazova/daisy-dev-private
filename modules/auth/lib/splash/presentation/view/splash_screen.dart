@@ -25,7 +25,7 @@ class _SplashScreenState extends State<SplashScreen> {
   @override
   Widget build(BuildContext context) {
     final assets = Assets.icons;
-    final color = context.themes.colors;
+    final image = Assets.images;
     return BlocListener<SplashBloc, SplashState>(
       listener: (context, state) {
         if (state.status.isSuccess) {
@@ -39,20 +39,29 @@ class _SplashScreenState extends State<SplashScreen> {
           widget.router.navigateToStart(context);
         }
       },
-      child: Scaffold(
-        backgroundColor: color.bgColors.bgWarmBlack,
-        body: Center(
-          child: Column(
-            mainAxisAlignment: MainAxisAlignment.center,
-            children: [
-              assets.mainIcon.svg(),
-              Padding(
-                padding: EdgeInsets.only(
-                  top: 25.h,
+      child: Container(
+        decoration: BoxDecoration(
+          image: DecorationImage(
+            image: image.bgSignUp.provider(),
+            fit: BoxFit.cover,
+
+          ),
+        ),
+        child: Scaffold(
+          backgroundColor: Color(0xffF5F4F9),
+          body: Center(
+            child: Column(
+              mainAxisAlignment: MainAxisAlignment.center,
+              children: [
+                assets.mainIcon.svg(),
+                Padding(
+                  padding: EdgeInsets.only(
+                    top: 25.h,
+                  ),
+                  child: assets.daisyAiTextIcon.svg(),
                 ),
-                child: assets.daisyAiTextIcon.svg(),
-              ),
-            ],
+              ],
+            ),
           ),
         ),
       ),

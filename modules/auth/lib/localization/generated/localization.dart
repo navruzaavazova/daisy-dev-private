@@ -319,14 +319,26 @@ abstract class L10n {
   /// No description provided for @welcomeToDaisy.
   ///
   /// In en, this message translates to:
-  /// **'Welcome to Daisy'**
+  /// **'Welcome to'**
   String get welcomeToDaisy;
 
-  /// No description provided for @aLifeCompanion.
+  /// No description provided for @daisy.
   ///
   /// In en, this message translates to:
-  /// **'A life companion of life. Gentle & Warm'**
-  String get aLifeCompanion;
+  /// **'Daisy'**
+  String get daisy;
+
+  /// No description provided for @friendlyFace.
+  ///
+  /// In en, this message translates to:
+  /// **'A friendly face for every day.'**
+  String get friendlyFace;
+
+  /// No description provided for @alwaysKind.
+  ///
+  /// In en, this message translates to:
+  /// **'Always kind and sincere.'**
+  String get alwaysKind;
 
   /// No description provided for @thePhilosophyOfLife.
   ///
@@ -358,6 +370,78 @@ abstract class L10n {
   /// **'How Daisy works'**
   String get howDaisyWorks;
 
+  /// No description provided for @youSpeak.
+  ///
+  /// In en, this message translates to:
+  /// **'You Speak'**
+  String get youSpeak;
+
+  /// No description provided for @tellDaisy.
+  ///
+  /// In en, this message translates to:
+  /// **'Tell Daisy what you did today'**
+  String get tellDaisy;
+
+  /// No description provided for @daisyObserves.
+  ///
+  /// In en, this message translates to:
+  /// **'Daisy Observes'**
+  String get daisyObserves;
+
+  /// No description provided for @weGatherData.
+  ///
+  /// In en, this message translates to:
+  /// **'We gather data from your apps'**
+  String get weGatherData;
+
+  /// No description provided for @youUnderstand.
+  ///
+  /// In en, this message translates to:
+  /// **'You understand'**
+  String get youUnderstand;
+
+  /// No description provided for @seePatterns.
+  ///
+  /// In en, this message translates to:
+  /// **'See patterns, connections, balance'**
+  String get seePatterns;
+
+  /// No description provided for @noJudgment.
+  ///
+  /// In en, this message translates to:
+  /// **'No judgement. just gentle awareness.'**
+  String get noJudgment;
+
+  /// No description provided for @voiceEasiest.
+  ///
+  /// In en, this message translates to:
+  /// **'Voice is the easiest way!'**
+  String get voiceEasiest;
+
+  /// No description provided for @toCapture.
+  ///
+  /// In en, this message translates to:
+  /// **'to capture your day'**
+  String get toCapture;
+
+  /// No description provided for @walked.
+  ///
+  /// In en, this message translates to:
+  /// **'I walked for 30 minutes this morning'**
+  String get walked;
+
+  /// No description provided for @spendHours.
+  ///
+  /// In en, this message translates to:
+  /// **'Spent 2 hours with my kids'**
+  String get spendHours;
+
+  /// No description provided for @daisyUseAI.
+  ///
+  /// In en, this message translates to:
+  /// **'Daisy may use AI to process your speech data'**
+  String get daisyUseAI;
+
   /// No description provided for @getStarted.
   ///
   /// In en, this message translates to:
@@ -375,6 +459,24 @@ abstract class L10n {
   /// In en, this message translates to:
   /// **'Introduction\n\nThese Website Standard Terms and Conditions written on this webpage shall manage your use of our website, Website Name accessible at Website.com.\n\nThese Terms will be applied fully and affect your use of this Website. By using this Website, you agree to accept all terms and conditions written here. You must not use this Website if you disagree with any of these Website Standard Terms and Conditions.\n\nMinors or people below 18 years old are not allowed to use this Website.\n\nIntellectual Property Rights\n\nOther than the content you own, under these Terms, Company Name and/or its licensors own all the intellectual property rights and materials contained in this Website.\n\nYou are granted a limited license only for purposes of viewing the material contained on this Website.\n\nRestrictions\n\nYou are specifically restricted from all of the following:\n- Publishing any Website material in any other media\n- Selling, sublicensing and/or otherwise commercializing any Website material\n- Publicly performing and/or showing any Website material\n- Using this Website in any way that is or may be damaging to this Website\n- Using this Website in any way that impacts user access to this Website\n- Using this Website contrary to applicable laws and regulations, or in any way that may cause harm to the Website, or to any person or business entity\n- Engaging in any data mining, data harvesting, data extracting or any other similar activity in relation to this Website\n- Using this Website to engage in any advertising or marketing\n\nCertain areas of this Website are restricted from access by you and Company Name may further restrict access to any areas of this Website at any time, at its absolute discretion.\n\nAny user ID and password you may have for this Website are confidential and you must maintain confidentiality.\n\nYour Content\n\nIn these Website Standard Terms and Conditions, \"Your Content\" shall mean any audio, video, text, images or other material you choose to display on this Website.\n\nBy displaying Your Content, you grant Company Name a non-exclusive, worldwide, irrevocable, sublicensable license to use, reproduce, adapt, publish, translate and distribute it in any and all media.\n\nYour Content must be your own and must not infringe upon any third-party rights.\n\nCompany Name reserves the right to remove any of Your Content from this Website at any time without notice.\n\nNo warranties\n\nThis Website is provided \"as is,\" without warranties of any kind.'**
   String get terms_full_text;
+
+  /// No description provided for @receiveWelcomeMessage.
+  ///
+  /// In en, this message translates to:
+  /// **'To receive a welcome message, enter your email '**
+  String get receiveWelcomeMessage;
+
+  /// No description provided for @agreeDaisyServices.
+  ///
+  /// In en, this message translates to:
+  /// **'Agree to Daisy Services'**
+  String get agreeDaisyServices;
+
+  /// No description provided for @agreeProceed.
+  ///
+  /// In en, this message translates to:
+  /// **'Agree & Proceed'**
+  String get agreeProceed;
 
   /// No description provided for @agreeAndContinue.
   ///

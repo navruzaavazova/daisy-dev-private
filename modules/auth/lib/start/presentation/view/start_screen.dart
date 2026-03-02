@@ -1,3 +1,4 @@
+
 import 'package:auth/auth.dart';
 import 'package:common_base/common_base.dart';
 import 'package:flutter/material.dart';
@@ -51,29 +52,38 @@ class StartScreen extends StatelessWidget {
                   buttonColor: color.button.bgSecondary,
                   height: 58.h,
                   width: double.infinity,
-                  child: Text(
-                    locale.existingUserLogin,
-                    style: textStyle.body.pRBody20
-                  ),
+                  child: Text(locale.existingUserLogin,
+                      style: textStyle.body.pRBody20),
                 ),
               ),
               SizedBox(
                 height: 15.h,
               ),
               CustomButton(
-                onPressed: () => router.navigateToSignUp(
-                  context,
-                ),
+                onPressed: () => router.navigateToWelcome(context),
                 enableShadow: true,
-                  borderRadius: 40.r,
-                  buttonColor: color.button.bgSecondary,
-                  height: 58.h,
-                  width: double.infinity,
-                child: Text(
-                  locale.newUserSignup,
-                  style: textStyle.body.pRBody20
-                ),
+                borderRadius: 40.r,
+                buttonColor: color.button.bgSecondary,
+                height: 58.h,
+                width: double.infinity,
+                child:
+                    Text(locale.newUserSignup, style: textStyle.body.pRBody20),
               ),
+               SizedBox(
+                height: 15.h,
+              ),
+              CustomButton(
+                onPressed: () => router.navigateToHome(context),
+                enableShadow: true,
+                borderRadius: 40.r,
+                buttonColor: color.button.bgSecondary,
+                height: 58.h,
+                width: double.infinity,
+                child:
+                    Text("Go to Home", style: textStyle.body.pRBody20),
+              ),
+
+
               Spacer(),
             ],
           ),

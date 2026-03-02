@@ -60,4 +60,20 @@ abstract class DaisyThemeColors {
   static const gainsboro = Color(0xFFDCDCDC);
 
   static const stormDust = Color(0xFF616161);
+
+  static const brand700 = Color(0xff15803D);
+
+  static const brand900 = Color(0xff14532D);
+
+  static const staticBlack = Color(0xff0E121B);
+
+  static const textStrong950 = Color(0xff0E121B);
+
+  static const textSoft400 = Color(0xff99A0AE);
+
+  static const dark200 = Color(0xff0C1B2C);
+
+  static const info500 = Color(0xff3B82F6);
+
+  static const red400 = Color(0xffFF6875);
 }

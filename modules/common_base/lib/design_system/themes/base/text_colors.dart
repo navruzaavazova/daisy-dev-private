@@ -14,4 +14,14 @@ abstract class TextColors {
   Color get textGreyScale600;
 
   Color get textHintOldSilver;
+
+  Color get textStrong950;
+
+  Color get textSoft400;
+
+  Color get textDark200;
+
+  Color get textInfo500;
+
+  Color get textRed400;
 }

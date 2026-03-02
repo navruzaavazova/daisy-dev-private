@@ -32,13 +32,10 @@ class SignInTextForm extends StatelessWidget {
         spacing: 10.h,
         children: [
           CustomInputField(
-            hintText: locale.emailDomain,
             label: locale.email,
+            hintText: 'example@mail.com',
             controller: emailController,
-            
-            textStyle: textStyle.body.rBody14.copyWith(
-              color: color.textColors.textWarmBlack,
-            ),
+            textStyle: textStyle.body.sfRBody17,
             borderRadius: 28.r,
             height: 40.h,
             bgColor: color.inputField.bgActive,
@@ -60,15 +57,11 @@ class SignInTextForm extends StatelessWidget {
                 ),
           ),
           CustomInputField(
-            hintText: locale.password,
+            hintText: '********',
             controller: passwordController,
             label: locale.password,
-            hintTextStyle: textStyle.body.rBody14.copyWith(
-              color: color.textColors.textHintOldSilver,
-            ),
-            textStyle: textStyle.body.rBody14.copyWith(
-              color: color.textColors.textWarmBlack,
-            ),
+            hintTextStyle: textStyle.body.sfRBody17.copyWith(color: color.inputField.hintTextColor),
+            textStyle: textStyle.body.sfRBody17,
             borderRadius: 28.r,
             height: 40.h,
             obscureToggleEnabled: true,

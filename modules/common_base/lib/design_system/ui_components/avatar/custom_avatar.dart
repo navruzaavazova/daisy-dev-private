@@ -36,7 +36,7 @@ class CustomAvatar extends StatelessWidget {
                 errorBuilder: (_, __, ___) => Icon(
                   size: size - 5,
                   Icons.person,
-                  color: Colors.white,
+                  color: Colors.black,
                 ),
               ),
             ),

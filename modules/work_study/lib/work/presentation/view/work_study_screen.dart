@@ -35,24 +35,6 @@ class _WorkStudyScreenState extends State<WorkStudyScreen> {
     return Scaffold(
       resizeToAvoidBottomInset: true,
       backgroundColor: color.bgColors.bgCadmiumGreen,
-      appBar: CustomAppBar(
-        title: locale.workStudy,
-        avatar: CustomAvatar(
-          onTap: () {},
-          borderColor: color.button.greenBorder.withValues(alpha: 0.7),
-          size: 24.h,
-          borderWidth: 1.5,
-          imageUrl: '',
-        ),
-        leftIconPress: () => widget.router.navigateToBack(context),
-        leftIcon: asset.backMain.svg(width: 17, height: 16),
-        textStyle: textStyle.heading.sbHead20,
-        appBarBg: color.bgColors.bgWarmBlack,
-        centerIcon: asset.workIcon.svg(
-          width: 20.w,
-          height: 16.h,
-        ),
-      ),
       body: Padding(
         padding: EdgeInsetsGeometry.only(
           top: 10.h,
@@ -123,13 +105,15 @@ class _WorkStudyScreenState extends State<WorkStudyScreen> {
           bottom: 55.h,
         ),
         child: FloatingActionButton(
-          onPressed: () => widget.router.navigateToEvents(
+          onPressed: () => widget.router
+              .navigateToEvents(
             categoryName: locale.workStudy,
             context: context,
             categoryId: 1,
-          ).then((_) {
-                      WorkRefreshController(context).reloadAll();
-                    }),
+          )
+              .then((_) {
+            WorkRefreshController(context).reloadAll();
+          }),
           backgroundColor: color.button.bgSecondary,
           shape: CircleBorder(),
           child: asset.plus.svg(

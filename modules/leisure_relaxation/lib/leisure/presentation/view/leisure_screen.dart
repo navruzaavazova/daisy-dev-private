@@ -17,28 +17,10 @@ class LeisureScreen extends StatelessWidget {
   Widget build(BuildContext context) {
     final color = context.themes.colors;
     final asset = Assets.icons;
-    final textStyle = context.themes.textStyles;
     final locale = context.appLocale;
     return Scaffold(
       backgroundColor: color.bgColors.bgCadmiumGreen,
-      appBar: CustomAppBar(
-        title: locale.leisure,
-        avatar: CustomAvatar(
-          onTap: () => router.navigateToProfile(context),
-          borderColor: color.button.greenBorder.withValues(alpha: 0.7),
-          size: 24.h,
-          borderWidth: 2,
-          imageUrl: '',
-        ),
-        leftIconPress: () => router.navigateToBack(context),
-        leftIcon: asset.backMain.svg(width: 17, height: 16),
-        textStyle: textStyle.heading.sbHead20,
-        appBarBg: color.bgColors.bgWarmBlack,
-        centerIcon: asset.restIcon.svg(
-          width: 21.w,
-          height: 21.h,
-        ),
-      ),
+
       body: Padding(
         padding: EdgeInsets.symmetric(
           vertical: 10.h,

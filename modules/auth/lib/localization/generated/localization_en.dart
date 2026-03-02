@@ -124,10 +124,16 @@ class L10nEn extends L10n {
   String get serverError => '500';
 
   @override
-  String get welcomeToDaisy => 'Welcome to Daisy';
+  String get welcomeToDaisy => 'Welcome to';
 
   @override
-  String get aLifeCompanion => 'A life companion of life. Gentle & Warm';
+  String get daisy => 'Daisy';
+
+  @override
+  String get friendlyFace => 'A friendly face for every day.';
+
+  @override
+  String get alwaysKind => 'Always kind and sincere.';
 
   @override
   String get thePhilosophyOfLife => 'The philosophy of life!';
@@ -144,6 +150,42 @@ class L10nEn extends L10n {
 
   @override
   String get howDaisyWorks => 'How Daisy works';
+
+  @override
+  String get youSpeak => 'You Speak';
+
+  @override
+  String get tellDaisy => 'Tell Daisy what you did today';
+
+  @override
+  String get daisyObserves => 'Daisy Observes';
+
+  @override
+  String get weGatherData => 'We gather data from your apps';
+
+  @override
+  String get youUnderstand => 'You understand';
+
+  @override
+  String get seePatterns => 'See patterns, connections, balance';
+
+  @override
+  String get noJudgment => 'No judgement. just gentle awareness.';
+
+  @override
+  String get voiceEasiest => 'Voice is the easiest way!';
+
+  @override
+  String get toCapture => 'to capture your day';
+
+  @override
+  String get walked => 'I walked for 30 minutes this morning';
+
+  @override
+  String get spendHours => 'Spent 2 hours with my kids';
+
+  @override
+  String get daisyUseAI => 'Daisy may use AI to process your speech data';
 
   @override
   String get getStarted => 'Get Started';
@@ -304,4 +346,14 @@ class L10nEn extends L10n {
 
   @override
   String get goToAllTasks => 'Go to All Tasks';
+
+  @override
+  String get receiveWelcomeMessage =>
+      'To receive a welcome message, enter your email ';
+
+  @override
+  String get agreeDaisyServices => 'Agree to Daisy Services';
+
+  @override
+  String get agreeProceed => 'Agree & Proceed';
 }

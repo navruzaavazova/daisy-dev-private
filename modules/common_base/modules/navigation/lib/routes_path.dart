@@ -44,4 +44,10 @@ abstract class RoutesPath {
   static const String googleCalendar = "/googleCalendar";
 
   static const String healthProvider = '/healthProvider';
+
+  static const String onboardingWelcome = '/onboardingWelcome';
+  static const String onboardingVideo = '/onboardingVideo';
+  static const String onboardingList = '/onboardingList';
+  static const String onboardingMicAccess = '/onboardingMicAccess';
+  static const String onboardingTermsPolicy = '/onboardingTermsPolicy';
 }

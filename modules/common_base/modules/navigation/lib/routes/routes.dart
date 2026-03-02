@@ -1,4 +1,5 @@
 export 'account_options_router_impl.dart';
+export 'onboarding_routes/onboarding_routes.dart';
 export 'activities_router_impl.dart';
 export 'add_event_router_impl.dart';
 export 'auth_routes/auth_routes.dart';

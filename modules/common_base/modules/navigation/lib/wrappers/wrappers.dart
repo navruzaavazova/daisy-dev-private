@@ -1,4 +1,5 @@
 export 'account_options_screen_wrapper.dart';
+export 'onboarding_wrappers/onboarding_wrappers.dart';
 export 'activities_screen_wrapper.dart';
 export 'add_event_screen_wrapper.dart';
 export 'auth_wrappers/auth_wrappers.dart';

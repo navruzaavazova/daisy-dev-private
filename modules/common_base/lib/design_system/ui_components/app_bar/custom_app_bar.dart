@@ -2,25 +2,24 @@ import 'package:common_base/common_base.dart';
 import 'package:flutter/material.dart';
 
 class CustomAppBar extends StatelessWidget implements PreferredSizeWidget {
-
   const CustomAppBar({
     super.key,
-    required this.title,
-    this.centerIcon,
     required this.avatar,
-    required this.leftIconPress,
-    required this.leftIcon,
-    required this.textStyle,
+    required this.title,
+    required this.subtitle,
+    required this.titleStyle,
+    required this.subtitleStyle,
     required this.appBarBg,
+    this.actions = const [],
   });
-  final String title;
-  final Widget? centerIcon;
-  final Widget avatar;
-  final VoidCallback leftIconPress;
-  final Widget leftIcon;
-  final TextStyle textStyle;
-  final Color appBarBg;
 
+  final Widget avatar;
+  final String title;
+  final String subtitle;
+  final TextStyle titleStyle;
+  final TextStyle subtitleStyle;
+  final Color appBarBg;
+  final List<Widget> actions;
 
   @override
   Size get preferredSize => const Size.fromHeight(kToolbarHeight);
@@ -31,37 +30,28 @@ class CustomAppBar extends StatelessWidget implements PreferredSizeWidget {
       backgroundColor: appBarBg,
       elevation: 0,
       automaticallyImplyLeading: false,
-      
-      title: Row(
-        mainAxisAlignment: MainAxisAlignment.spaceBetween,
+      centerTitle: true,
+      leadingWidth: 56.w,
+      leading: Padding(
+        padding: EdgeInsets.only(left: 16.w),
+        child: avatar,
+      ),
+      title: Column(
+        mainAxisSize: MainAxisSize.min,
         children: [
-          IconButton(
-            icon: leftIcon,
-            onPressed: leftIconPress,
+          Text(
+            subtitle,
+            style: subtitleStyle,
+            textAlign: TextAlign.center,
           ),
-          Expanded(
-            child: Row(
-              mainAxisAlignment: MainAxisAlignment.center,
-              children: [
-                centerIcon ?? SizedBox(),
-                SizedBox(
-                  width: 12.w,
-                ),
-                Text(
-                  title,
-                  style: textStyle,
-                ),
-              ],
-            ),
-          ),
-          Padding(
-            padding: EdgeInsets.only(
-              right: 10.w,
-            ),
-            child: avatar,
+          Text(
+            title,
+            style: titleStyle,
+            textAlign: TextAlign.center,
           ),
         ],
       ),
+      actions: actions,
     );
   }
 }

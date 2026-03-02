@@ -20,20 +20,33 @@ class CustomButton extends StatelessWidget {
 
   final VoidCallback? onPressed;
   final ButtonState state;
+
   final Color buttonColor;
   final double borderRadius;
   final Color? borderColor;
   final Color? disabledColor;
   final Color? overlayColor;
+
   final double height;
   final double width;
   final Widget child;
+
   final bool isLoading;
   final bool enableShadow;
+
+  bool get _isDisabled =>
+      state == ButtonState.disabled || isLoading || onPressed == null;
 
   @override
   Widget build(BuildContext context) {
     final color = context.themes.colors;
+
+    final effectiveBackground = _isDisabled
+        ? (disabledColor ?? buttonColor.withOpacity(0.45))
+        : buttonColor;
+
+    final effectiveBorderColor =
+        _isDisabled ? effectiveBackground : (borderColor ?? buttonColor);
 
     return Container(
       height: height,
@@ -43,10 +56,9 @@ class CustomButton extends StatelessWidget {
               borderRadius: BorderRadius.circular(borderRadius),
               boxShadow: [
                 BoxShadow(
-                  color: color.daisyWareframeColors.black.withValues(
-            alpha: 0.25,
-          ),
-                  offset: Offset(0, 4),
+                  color: color.daisyWareframeColors.black
+                      .withValues(alpha: 0.25),
+                  offset: const Offset(0, 4),
                   blurRadius: 40,
                   spreadRadius: 0,
                 ),
@@ -54,20 +66,18 @@ class CustomButton extends StatelessWidget {
             )
           : null,
       child: ElevatedButton(
-        onPressed:
-            state == ButtonState.disabled || isLoading ? null : onPressed,
+        onPressed: _isDisabled ? null : onPressed,
         style: ElevatedButton.styleFrom(
           elevation: 0,
-          shadowColor: color.daisyWareframeColors.black.withValues(
-            alpha: 0.25,
-          ),
-          backgroundColor: buttonColor,
+          shadowColor: Colors.transparent,
+          backgroundColor: effectiveBackground,
           shape: RoundedRectangleBorder(
             borderRadius: BorderRadius.circular(borderRadius),
-            side: BorderSide(color: borderColor ?? buttonColor),
+            side: BorderSide(color: effectiveBorderColor),
           ),
         ).copyWith(
-          overlayColor: WidgetStateProperty.all(overlayColor),
+          overlayColor:
+              overlayColor != null ? WidgetStateProperty.all(overlayColor) : null,
         ),
         child: isLoading
             ? SizedBox(

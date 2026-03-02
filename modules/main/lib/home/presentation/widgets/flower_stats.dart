@@ -5,8 +5,9 @@ import 'package:flutter/material.dart';
 import 'package:main/main.dart';
 
 class FlowerStats extends StatefulWidget {
-  const FlowerStats({super.key, required this.router});
+  const FlowerStats({super.key, required this.router, this.showVoiceButton = true});
   final HomeRouter router;
+  final bool showVoiceButton;
 
   @override
   State<FlowerStats> createState() => _FlowerStatsState();
@@ -70,56 +71,27 @@ class _FlowerStatsState extends State<FlowerStats> {
               leisureColor: colorFor(leisure),
               leisurePerc: percFor(leisure),
             ),
-            CustomButton(
-              onPressed: () => showModalBottomSheet(
-                context: context,
-                builder: (sheetContext) =>  VoiceAssistantSheet(
-                  sheetContext: sheetContext,
+            if (widget.showVoiceButton) ...[
+              CustomButton(
+                onPressed: () => showModalBottomSheet(
+                  context: context,
+                  builder: (sheetContext) => VoiceAssistantSheet(
+                    sheetContext: sheetContext,
+                  ),
+                ),
+                borderRadius: 50.r,
+                borderColor: color.button.greenBorder.withValues(alpha: 0.7),
+                buttonColor: color.button.bgSecondary,
+                height: 65.h,
+                width: 65.w,
+                child: asset.voiceIcon.svg(
+                  width: 20.w,
+                  height: 32.h,
                 ),
               ),
-              borderRadius: 50.r,
-              borderColor: color.button.greenBorder.withValues(alpha: 0.7),
-              buttonColor: color.button.bgSecondary,
-              height: 65.h,
-              width: 65.w,
-              child: asset.voiceIcon.svg(
-                width: 20.w,
-                height: 32.h,
-              ),
-            ),
-            SizedBox(
-              height: 11.h,
-            ),
-            Padding(
-              padding: EdgeInsets.symmetric(vertical: 10.h),
-              child: Row(
-                mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                children: [
-                  CommonContainer(
-                    width: 173.w,
-                    height: 142.h,
-                    borderRadius: 15.r,
-                    borderColor:
-                        color.containerColors.greenBorderColor.withValues(
-                      alpha: 0.7,
-                    ),
-                    bgColor: color.containerColors.bgColor,
-                    child: ProgressWidget(),
-                  ),
-                  CommonContainer(
-                    width: 173.h,
-                    height: 142.h,
-                    borderRadius: 15.r,
-                    borderColor:
-                        color.containerColors.greenBorderColor.withValues(
-                      alpha: 0.7,
-                    ),
-                    bgColor: color.containerColors.bgColor,
-                    child: DynamicsWidget(),
-                  ),
-                ],
-              ),
-            ),
+              SizedBox(height: 11.h),
+            ],
+            
           ],
         );
       },
