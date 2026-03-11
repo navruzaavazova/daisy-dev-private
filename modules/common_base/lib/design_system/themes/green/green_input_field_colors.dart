@@ -3,24 +3,24 @@ import 'package:flutter/material.dart';
 
 class GreenInputFieldColors extends InputFieldColors {
   @override
-  Color get bgActive => DaisyThemeColors.white;
+  Color get bgActive => DaisyThemeColors.bgSoft200;
 
   @override
   Color get greenBorder =>
-      DaisyThemeColors.darkPastelGreen100.withValues(alpha: 0.07);
+      DaisyThemeColors.strokeSoft200;
 
   @override
   Color get greyBorder => DaisyThemeColors.greyScale300;
 
   @override
-  Color get inputError => DaisyThemeColors.fireOral;
+  Color get inputError => DaisyThemeColors.red400;
 
   @override
-  Color get activeColor => DaisyThemeColors.warmBlack20;
+  Color get activeColor => DaisyThemeColors.strong950;
 
   @override
-  Color get hintTextColor => DaisyThemeColors.oldSilver;
+  Color get hintTextColor => DaisyThemeColors.soft400;
 
   @override
-  Color get cursorColor => DaisyThemeColors.warmBlack20;
+  Color get cursorColor => DaisyThemeColors.strong950;
 }

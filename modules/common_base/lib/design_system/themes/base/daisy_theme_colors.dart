@@ -61,19 +61,39 @@ abstract class DaisyThemeColors {
 
   static const stormDust = Color(0xFF616161);
 
+  /// New design system colors
+
   static const brand700 = Color(0xff15803D);
 
   static const brand900 = Color(0xff14532D);
 
   static const staticBlack = Color(0xff0E121B);
 
-  static const textStrong950 = Color(0xff0E121B);
+  static const strong950 = Color(0xff0E121B);
 
-  static const textSoft400 = Color(0xff99A0AE);
+  static const soft400 = Color(0xff99A0AE);
 
   static const dark200 = Color(0xff0C1B2C);
 
   static const info500 = Color(0xff3B82F6);
 
   static const red400 = Color(0xffFF6875);
+
+  static const weak50 = Color(0xffF5F4F9);
+
+  static const dark24 = Color(0xff242424);
+
+  static const grey700 = Color(0xff7B7B7B);
+
+  static const grey800 = Color(0xff676767);
+
+  static const grey400 = Color(0xffADADAD);
+
+  static const strokeSoft200 = Color(0xffF2F2F2);
+
+  static const bgSoft200 = Color(0xffF7F7F7);
+
+  static const brandMain = Color(0xff10BF3D);
+
+  static const grey900 = Color(0xff545454);
 }

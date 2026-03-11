@@ -18,4 +18,8 @@ class GreenProgressColors extends ProgressColors {
 
   @override
   Color get liteIndicatorColor => DaisyThemeColors.dartmouthGreen300;
+
+
+  @override
+  Color get lineGrey400 => DaisyThemeColors.grey400;
 }

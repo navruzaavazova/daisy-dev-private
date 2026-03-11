@@ -17,10 +17,10 @@ class PlatformsForm extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final textStyle = context.themes.textStyles.body;
+    final textStyle = context.themes.textStyles;
     final color = context.themes.colors;
     final locale = context.appLocale;
-    final icon = Assets.icons;
+    final icons = Assets.icons;
     return DiScopeWidget(
       module: module,
       child: BlocDisposer<SocialAuthBloc>(
@@ -37,11 +37,11 @@ class PlatformsForm extends StatelessWidget {
                       return ErrorDialog(
                         bgColor: color.dialogColors.bgColor,
                         title: locale.troubleGoogle,
-                        titleStyle: textStyle.sbBody16.copyWith(
+                        titleStyle: textStyle.body.gSBBody14.copyWith(
                           color: color.textColors.textWarmBlack,
                         ),
                         subtitle: locale.smthngWentWrong,
-                        subStyle: textStyle.mBody14.copyWith(
+                        subStyle: textStyle.body.oRBody12.copyWith(
                           color: color.textColors.textWarmBlack,
                         ),
                         buttonText: locale.tryGoogleAgain,
@@ -59,11 +59,11 @@ class PlatformsForm extends StatelessWidget {
                         return ErrorDialog(
                           bgColor: color.dialogColors.bgColor,
                           title: locale.troubleApple,
-                          titleStyle: textStyle.sbBody16.copyWith(
+                          titleStyle: textStyle.body.gSBBody14.copyWith(
                             color: color.textColors.textWarmBlack,
                           ),
                           subtitle: locale.smthngWentWrong,
-                          subStyle: textStyle.mBody14.copyWith(
+                          subStyle: textStyle.body.oRBody12.copyWith(
                             color: color.textColors.textWarmBlack,
                           ),
                           buttonText: locale.retryWithApple,
@@ -77,60 +77,61 @@ class PlatformsForm extends StatelessWidget {
                 }
               },
               builder: (context, state) {
-                return Padding(
-                  padding: EdgeInsets.symmetric(vertical: 25.h),
-                  child: Column(
-                    spacing: 11.h,
-                    children: [
+                return Column(
+                  spacing: 11.h,
+                  children: [
+                    CustomButton(
+                      onPressed: () => context.read<SocialAuthBloc>().add(
+                            GetGoogleTokenIdEvent(),
+                          ),
+                      isLoading:
+                          true == state.googleIdTokenStatus.isLoading ||
+                              state.googleSignInStatus.isLoading,
+                      borderRadius: 40.r,
+                      buttonColor: color.button.bgSecondary,
+                      height: 58.h,
+                      width: double.infinity,
+                      child: Row(
+                        mainAxisAlignment: MainAxisAlignment.center,
+                        children: [
+                          icons.googleIcon.svg(width: 20.w, height: 20.h),
+                          SizedBox(width: 8.w),
+                          Text(
+                            locale.signUpGoogle,
+                            style: textStyle.body.oLBody16,
+                          ),
+                        ],
+                      ),
+                    ),
+                    if (Platform.isIOS)
                       CustomButton(
                         onPressed: () => context.read<SocialAuthBloc>().add(
-                              GetGoogleTokenIdEvent(),
+                              GetAppleDataEvent(),
                             ),
-                        borderRadius: 12.r,
-                        buttonColor: color.daisyWareframeColors.grey3,
-                        height: 50.h,
+                        isLoading: true == state.appleDataStatus.isLoading ||
+                            state.appleStatus.isLoading,
+                        borderRadius: 40.r,
+                        buttonColor: Colors.black,
+                        height: 58.h,
                         width: double.infinity,
-                        isLoading:
-                            true == state.googleIdTokenStatus.isLoading ||
-                                state.googleSignInStatus.isLoading,
-                        child: Center(
-                          child: Text(
-                            locale.loginWithGoogle,
-                            style: textStyle.sfRBody17,
-                          ),
+                        child: Row(
+                          mainAxisAlignment: MainAxisAlignment.center,
+                          children: [
+                            icons.icApple3.svg(
+                              width: 24.w,
+                              height: 24.h,
+                            ),
+                            SizedBox(width: 8.w),
+                            Text(
+                              locale.signUpApple,
+                              style: textStyle.body.gLBody18.copyWith(
+                                color: color.textColors.textWhite,
+                              ),
+                            ),
+                          ],
                         ),
                       ),
-                      if (Platform.isIOS)
-                        CustomButton(
-                          onPressed: () => context.read<SocialAuthBloc>().add(
-                                GetAppleDataEvent(),
-                              ),
-                          borderRadius: 12.r,
-                          buttonColor: color.daisyWareframeColors.grey3,
-                          // verticalPadding: 10,
-                          height: 50.h,
-                          width: double.infinity,
-                          isLoading: true == state.appleDataStatus.isLoading ||
-                              state.appleStatus.isLoading,
-                          child: Row(
-                            spacing: 8.h,
-                            crossAxisAlignment: CrossAxisAlignment.center,
-                            mainAxisAlignment: MainAxisAlignment.center,
-                            children: [
-                              icon.logosApple.svg(
-                                color: Colors.white,
-                                width: 20.w,
-                                height: 20.h,
-                              ),
-                              Text(
-                                locale.loginWithApple,
-                                style: textStyle.sfRBody17,
-                              ),
-                            ],
-                          ),
-                        ),
-                    ],
-                  ),
+                  ],
                 );
               },
             ),

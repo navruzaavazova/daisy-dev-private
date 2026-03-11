@@ -1,7 +1,7 @@
 {
   "@@locale": "en",
-  "createAccount": "Create an account",
   "welcomeBack": "Welcome back",
+  "welcome": "Welcome",
   "enterYourCredential": "Enter your credential to continue",
   "forgotPassword": "Forgot Password",
   "signIn": "Sign in",
@@ -9,10 +9,11 @@
   "dontHaveAccount": "Don’t have account?",
   "letsGetStarted": "Let’s\nget started",
   "everythingStart": "Everything start from here",
-  "continueGoogle": "Continue with Google",
-  "continueApple": "Continue with Apple",
+  "signUpGoogle": "Sign up with Google",
+  "signUpApple": "Sign up with Apple",
   "logIn": "Log in",
-  "alreadyMember": "Already member?",
+  "contueWithEmail": "Continue with Email",
+  "alreadyHaveAccount": "Already have an account?",
   "emailDomain": "email@domain.com",
   "password": "Password",
   "confirmPassword": "Confirm password",
@@ -22,7 +23,6 @@
   "weHaveSentLink": "We have sent you a link to verify your email address",
   "tReturn": "Return",
   "verify": "Verify",
-  "tContinue": "Continue",
   "weHaveSendCode": "We have sent a code to",
   "letGetYouBack": "Let’s Get You Back In",
   "enterQuickCode": "Enter your email — we’ll send a quick code",
@@ -99,6 +99,7 @@
   "writeHereOptional": "Write here (Optional)",
   "proceed": "Proceed",
   "hey": "Hey,",
+  "signInOurApplication": "Sign in to our application now",
 
   "notNameAskName": "I know that you are not {name}, let me know your name. Or are you?",
   "@notNameAskName": {
@@ -154,5 +155,13 @@
   "goodAfternoon": "Good Afternoon",
   "tasks": "Tasks",
   "swipeLeftToComplete": "Swipe from left to mark as complete",
-  "goToAllTasks": "Go to All Tasks"
+  "goToAllTasks": "Go to All Tasks",
+
+
+  "weAreSettingThisUpForYou": "We’re setting this up for you!",
+  "justAMin": "Just a min",
+  "hereHelpNotice": "I’m here to help you notice patterns in your life",
+  "letsBegin": "Let’s begin",
+  "createAccount": "Create an account",
+  "signUpNow": "Sign Up to our application now"
 }

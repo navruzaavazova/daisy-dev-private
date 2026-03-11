@@ -15,6 +15,7 @@ export 'flavor.dart';
 export 'gen/gen.dart';
 export 'common_base.dart';
 export 'package:flutter_screenutil/flutter_screenutil.dart';
+export 'package:liquid_glass_renderer/liquid_glass_renderer.dart';
 export 'package:equatable/equatable.dart';
 export 'environment/environment.dart';
 export 'localization/localization.dart';

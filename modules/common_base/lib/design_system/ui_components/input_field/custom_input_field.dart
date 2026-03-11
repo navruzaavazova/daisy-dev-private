@@ -1,19 +1,18 @@
 import 'package:common_base/common_base.dart';
 import 'package:flutter/material.dart';
 
-class CustomInputField extends StatelessWidget {
+class CustomInputField extends StatefulWidget {
   const CustomInputField({
-
     required this.bgColor,
     required this.textStyle,
     required this.defaultBorderColor,
     required this.cursorColor,
     this.hintText,
     this.hintTextStyle,
-    this.borderRadius = 28,
-    this.verticalPadding = 10,
+    this.borderRadius = 16,
+    this.verticalPadding = 14,
     this.horizontalPadding = 16,
-    this.height = 40,
+    this.height = 56,
     this.width = double.infinity,
     this.obscureToggleEnabled = false,
     this.validationState = ValidationState.normal,
@@ -22,6 +21,7 @@ class CustomInputField extends StatelessWidget {
     this.onChanged,
     this.errorText,
     this.label,
+    this.prefixIcon,
     super.key,
   });
 
@@ -43,86 +43,123 @@ class CustomInputField extends StatelessWidget {
   final Function(String)? onChanged;
   final String? errorText;
   final String? label;
+  final Widget? prefixIcon;
 
-  Color _getBorderColor(BuildContext context, InputFieldColors color) {
-    switch (validationState) {
+  @override
+  State<CustomInputField> createState() => _CustomInputFieldState();
+}
+
+class _CustomInputFieldState extends State<CustomInputField> {
+  late bool _isObscured;
+
+  @override
+  void initState() {
+    super.initState();
+    _isObscured = widget.obscureToggleEnabled;
+  }
+
+  Color _getBorderColor(InputFieldColors color) {
+    switch (widget.validationState) {
       case ValidationState.valid:
         return color.greenBorder;
       case ValidationState.invalid:
         return color.inputError;
       case ValidationState.normal:
-        return defaultBorderColor;
+        return widget.defaultBorderColor;
     }
   }
 
   @override
   Widget build(BuildContext context) {
     final inputColor = context.themes.colors.inputField;
-    // final color = context.themes.colors;
-    final borderColor = _getBorderColor(context, inputColor);
+    final borderColor = _getBorderColor(inputColor);
+    final icon = Assets.icons;
+
+    final border = OutlineInputBorder(
+      borderRadius: BorderRadius.circular(widget.borderRadius),
+      borderSide: BorderSide(color: borderColor, width: 1),
+    );
 
     return Column(
-  crossAxisAlignment: CrossAxisAlignment.start,
-  children: [
-    Container(
-      height: height,
-      width: width,
-      padding: EdgeInsets.symmetric(
-        vertical: verticalPadding,
-      ),
-      decoration: BoxDecoration(
-        color: bgColor,
-        border: Border(
-          bottom: BorderSide(
-            color: borderColor,
-            width: 1,
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        if (widget.label != null) ...[
+          Text(
+            widget.label!,
+            style: widget.textStyle,
           ),
-        ),
-      ),
-      child: Row(
-        crossAxisAlignment: CrossAxisAlignment.baseline,
-  textBaseline: TextBaseline.alphabetic,
-        children: [
-          if (label != null) ...[
-            SizedBox(
-              width: 100.w,
-              child: Text(
-                label!,
-                style: textStyle,
-              ),
-            ),
-            SizedBox(width: 8.w),
-          ],
-          Expanded(
-            child: TextFormField(
-              controller: controller,
-              obscureText: obscureToggleEnabled,
-              obscuringCharacter: '*',
-              style: textStyle,
-              cursorColor: cursorColor,
-              validator: validator,
-              onChanged: onChanged,
-              decoration: InputDecoration(
-                hintText: hintText,
-                hintStyle: hintTextStyle,
-                border: InputBorder.none,
-                isDense: true,
-              ),
-            ),
-          ),
+          SizedBox(height: 8.h),
         ],
-      ),
-    ),
-
-    if (errorText != null)
-      Padding(
-        padding: EdgeInsets.only(left: 10.w, top: 4.h),
-        child: Text(
-          errorText!,
-          style: TextStyle(color: inputColor.inputError),
+        SizedBox(
+          height: widget.height,
+          width: widget.width,
+          child: TextFormField(
+            controller: widget.controller,
+            obscureText: _isObscured,
+            obscuringCharacter: '*',
+            style: widget.textStyle,
+            cursorColor: widget.cursorColor,
+            validator: widget.validator,
+            onChanged: widget.onChanged,
+            decoration: InputDecoration(
+              filled: true,
+              fillColor: widget.bgColor,
+              hintText: widget.hintText,
+              hintStyle: widget.hintTextStyle,
+              contentPadding: EdgeInsets.symmetric(
+                vertical: widget.verticalPadding,
+                horizontal: widget.horizontalPadding,
+              ),
+              prefixIcon: widget.prefixIcon != null
+                  ? Padding(
+                      padding: EdgeInsets.symmetric(horizontal: 14.w),
+                      child: widget.prefixIcon,
+                    )
+                  : null,
+              prefixIconConstraints: widget.prefixIcon != null
+                  ? const BoxConstraints()
+                  : null,
+              suffixIcon: widget.obscureToggleEnabled
+                  ? GestureDetector(
+                      onTap: () => setState(() => _isObscured = !_isObscured),
+                      child: Padding(
+                        padding: EdgeInsets.symmetric(horizontal: 14.w),
+                        child: icon.eye.svg(
+                          width: 20.w,
+                          height: 20.h,
+                        ),
+                      ),
+                    )
+                  : null,
+              suffixIconConstraints: widget.obscureToggleEnabled
+                  ? const BoxConstraints()
+                  : null,
+              border: border,
+              enabledBorder: border,
+              focusedBorder: OutlineInputBorder(
+                borderRadius: BorderRadius.circular(widget.borderRadius),
+                borderSide: BorderSide(color: borderColor, width: 1.5),
+              ),
+              errorBorder: border,
+              focusedErrorBorder: border,
+              errorStyle: const TextStyle(height: 0, fontSize: 0),
+            ),
+          ),
         ),
-      ),
-  ],
-);
+        if (widget.errorText != null &&
+            widget.validationState == ValidationState.invalid)
+          Padding(
+            padding: EdgeInsets.only(left: 4.w, top: 6.h),
+            child: Text(
+              widget.errorText!,
+              style: widget.textStyle.copyWith(
+                color: inputColor.inputError,
+                fontSize: 13,
+                fontWeight: FontWeight.w400,
+              ),
+            ),
+          ),
+      ],
+    );
   }
 }

@@ -15,4 +15,10 @@ class GreenButtonColors extends ButtonColors {
   @override
   Color get greenBorder =>
       DaisyThemeColors.darkPastelGreen100.withValues(alpha: 0.07);
+
+  @override
+  Color get bgDark200 => DaisyThemeColors.dark200;
+
+  @override
+  Color get brandMain => DaisyThemeColors.brandMain;
 }

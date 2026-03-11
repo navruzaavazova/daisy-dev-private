@@ -98,42 +98,17 @@ class WelcomeScreen extends StatelessWidget {
                   const Spacer(),
                   Padding(
                     padding: EdgeInsets.only(bottom: 24.h),
-                    child: CustomPaint(
-                      painter: GradientBorderPainter(
-                        borderRadius: 40.r,
-                        strokeWidth: 1.5,
-                        gradient: LinearGradient(
-                          begin: Alignment.topLeft,
-                          end: Alignment.bottomRight,
-                          stops: const [0.0, 0.15, 0.5, 0.85, 1.0],
-                          colors: [
-                            Colors.white.withValues(alpha: 0.9),
-                            Colors.green.withValues(alpha: 0.1),
-                            Colors.green.withValues(alpha: 0.1),
-                            Colors.green.withValues(alpha: 0.1),
-                            Colors.white.withValues(alpha: 0.9),
-                          ],
-                        ),
-                      ),
-                      child: ClipRRect(
-                        borderRadius: BorderRadius.circular(40.r),
-                        child: BackdropFilter(
-                          filter: ImageFilter.blur(sigmaX: 15, sigmaY: 15),
-                          child: Container(
-                            color: Colors.black.withValues(alpha: 0.08),
-                            child: GestureDetector(
-                              onTap: () => router.navigateToVideo(context),
-                              child: SizedBox(
-                                height: 71.h,
-                                width: double.infinity,
-                                child: Center(
-                                  child: Text(
-                                    locale.tContinue,
-                                    style: textStyle.heading.pMHead20,
-                                  ),
-                                ),
-                              ),
-                            ),
+                    child: GlowingButton(
+                      glassColor: Colors.black.withValues(alpha: 0.08),
+                      borderRadius: 40.r,
+                      height: 71.h,
+                      width: double.infinity,
+                      child: GestureDetector(
+                        onTap: () => router.navigateToVideo(context),
+                        child: Center(
+                          child: Text(
+                            locale.tContinue,
+                            style: textStyle.heading.pMHead20,
                           ),
                         ),
                       ),

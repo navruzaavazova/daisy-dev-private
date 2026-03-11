@@ -80,38 +80,59 @@ class GreenThemeHeadingTextStyles extends DaisyThemeHeadingTextStyles {
         fontWeight: FontWeight.w700,
       );
 
-        @override
-        TextStyle get cDLHead48 => TextStyle(
+  @override
+  TextStyle get cDLHead48 => TextStyle(
         color: DaisyThemeColors.black,
         fontSize: 48.sp,
         fontWeight: FontWeight.w300,
         fontFamily: clashDisplay,
       );
 
-        @override
-        // TODO: implement cDRHead24
-        TextStyle get cDRHead24 => TextStyle(
+  @override
+  TextStyle get cDRHead24 => TextStyle(
         color: DaisyThemeColors.black,
         fontSize: 24.sp,
         fontWeight: FontWeight.w400,
         fontFamily: clashDisplay,
       );
 
-        @override
-        // TODO: implement cDSBHead48
-        TextStyle get cDSBHead48 => TextStyle(
+  @override
+  TextStyle get cDSBHead48 => TextStyle(
         color: DaisyThemeColors.black,
         fontSize: 48.sp,
         fontWeight: FontWeight.w700,
         fontFamily: clashDisplay,
       );
 
-        @override
-        // TODO: implement cDSMHead30
-        TextStyle get cDSMHead30 => TextStyle(
+  @override
+  TextStyle get cDSMHead30 => TextStyle(
         color: DaisyThemeColors.black,
         fontSize: 30.sp,
         fontWeight: FontWeight.w500,
+        fontFamily: clashDisplay,
+      );
+
+  @override
+  TextStyle get cDMHead24 => TextStyle(
+        color: DaisyThemeColors.black,
+        fontSize: 24.sp,
+        fontWeight: FontWeight.w500,
+        fontFamily: clashDisplay,
+      );
+
+        @override
+        TextStyle get cDRHead36 => TextStyle(
+        color: DaisyThemeColors.black,
+        fontSize: 36.sp,
+        fontWeight: FontWeight.w400,
+        fontFamily: clashDisplay,
+      );
+
+        @override
+        TextStyle get cDSBHead36 => TextStyle(
+        color: DaisyThemeColors.black,
+        fontSize: 36.sp,
+        fontWeight: FontWeight.w600,
         fontFamily: clashDisplay,
       );
 }

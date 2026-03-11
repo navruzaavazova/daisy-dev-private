@@ -1,79 +1,57 @@
 import 'package:common_base/common_base.dart';
+import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 
 class GlowingButton extends StatelessWidget {
   const GlowingButton({
     required this.child,
-    required this.onPressed,
-    required this.buttonColor,
+    required this.borderRadius,
     required this.height,
     required this.width,
-    required this.borderRadius,
-    this.glowColor,
-    this.enableGlow = true,
-    this.isLoading = false,
-    this.state = ButtonState.enabled,
+    required this.glassColor,
     super.key,
   });
 
   final Widget child;
-  final VoidCallback? onPressed;
-
-  final Color buttonColor;
-  final Color? glowColor;
-
+  final double borderRadius;
   final double height;
   final double width;
-  final double borderRadius;
-
-  final bool enableGlow;
-  final bool isLoading;
-  final ButtonState state;
-
-  bool get _isDisabled =>
-      state == ButtonState.disabled || isLoading || onPressed == null;
+  final Color glassColor;
 
   @override
   Widget build(BuildContext context) {
-    final effectiveGlowColor =
-        glowColor ?? Colors.white.withOpacity(0.35);
-
-    return Container(
-      height: height,
-      width: width,
-      decoration: enableGlow
-          ? BoxDecoration(
-              borderRadius: BorderRadius.circular(borderRadius),
-              boxShadow: [
-                /// Внешний glow
-                BoxShadow(
-                  color: effectiveGlowColor.withOpacity(
-                    _isDisabled ? 0.05 : 0.25,
-                  ),
-                  blurRadius: 30,
-                  spreadRadius: 1,
-                  offset: const Offset(0, 6),
+    //  final light = AlwaysStoppedAnimation(3.14 / 4);
+    //  final color = context.themes.colors;
+    return LiquidGlassLayer(
+        settings: LiquidGlassSettings(
+          glassColor: glassColor,
+          thickness: 20,
+          blur: 12,
+          lightIntensity: 1.2,
+          chromaticAberration: 0.2,
+          saturation: 1.0,
+          refractiveIndex: 1.4,
+          lightAngle: -6,
+        ),
+        child: LiquidStretch(
+          child: LiquidGlass(
+            shape: LiquidRoundedSuperellipse(
+              borderRadius: borderRadius,
+              side: BorderSide(color: Colors.white.withValues(alpha: 0.07)),
+            ),
+            child: GlassGlow(
+              glowRadius: 2.6,
+              glowColor: Colors.white.withValues(alpha: 0.07),
+              child: GestureDetector(
+                behavior: HitTestBehavior.opaque,
+                child: SizedBox(
+                  height: height,
+                  width: width,
+                  child: child,
                 ),
-              ],
-              border: Border.all(
-                color: effectiveGlowColor.withOpacity(
-                  _isDisabled ? 0.05 : 0.4,
-                ),
-                width: 2,
               ),
-            )
-          : null,
-      child: CustomButton(
-        onPressed: onPressed,
-        buttonColor: buttonColor,
-        borderRadius: borderRadius,
-        height: height,
-        width: width,
-        isLoading: isLoading,
-        state: state,
-        enableShadow: false,
-        child: child,
-      ),
-    );
+            ),
+          ),
+        ));
   }
 }

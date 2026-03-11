@@ -10,4 +10,6 @@ abstract class ProgressColors {
   Color get darkIndicatorColor;
 
   Color get liteIndicatorColor;
+
+  Color get lineGrey400;
 }

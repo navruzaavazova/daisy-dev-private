@@ -94,17 +94,17 @@ abstract class L10n {
   /// A list of this localizations delegate's supported locales.
   static const List<Locale> supportedLocales = <Locale>[Locale('en')];
 
-  /// No description provided for @createAccount.
-  ///
-  /// In en, this message translates to:
-  /// **'Create an account'**
-  String get createAccount;
-
   /// No description provided for @welcomeBack.
   ///
   /// In en, this message translates to:
   /// **'Welcome back'**
   String get welcomeBack;
+
+  /// No description provided for @welcome.
+  ///
+  /// In en, this message translates to:
+  /// **'Welcome'**
+  String get welcome;
 
   /// No description provided for @enterYourCredential.
   ///
@@ -148,17 +148,17 @@ abstract class L10n {
   /// **'Everything start from here'**
   String get everythingStart;
 
-  /// No description provided for @continueGoogle.
+  /// No description provided for @signUpGoogle.
   ///
   /// In en, this message translates to:
-  /// **'Continue with Google'**
-  String get continueGoogle;
+  /// **'Sign up with Google'**
+  String get signUpGoogle;
 
-  /// No description provided for @continueApple.
+  /// No description provided for @signUpApple.
   ///
   /// In en, this message translates to:
-  /// **'Continue with Apple'**
-  String get continueApple;
+  /// **'Sign up with Apple'**
+  String get signUpApple;
 
   /// No description provided for @logIn.
   ///
@@ -166,11 +166,17 @@ abstract class L10n {
   /// **'Log in'**
   String get logIn;
 
-  /// No description provided for @alreadyMember.
+  /// No description provided for @contueWithEmail.
   ///
   /// In en, this message translates to:
-  /// **'Already member?'**
-  String get alreadyMember;
+  /// **'Continue with Email'**
+  String get contueWithEmail;
+
+  /// No description provided for @alreadyHaveAccount.
+  ///
+  /// In en, this message translates to:
+  /// **'Already have an account?'**
+  String get alreadyHaveAccount;
 
   /// No description provided for @emailDomain.
   ///
@@ -225,12 +231,6 @@ abstract class L10n {
   /// In en, this message translates to:
   /// **'Verify'**
   String get verify;
-
-  /// No description provided for @tContinue.
-  ///
-  /// In en, this message translates to:
-  /// **'Continue'**
-  String get tContinue;
 
   /// No description provided for @weHaveSendCode.
   ///
@@ -339,6 +339,12 @@ abstract class L10n {
   /// In en, this message translates to:
   /// **'Always kind and sincere.'**
   String get alwaysKind;
+
+  /// No description provided for @tContinue.
+  ///
+  /// In en, this message translates to:
+  /// **'Continue'**
+  String get tContinue;
 
   /// No description provided for @thePhilosophyOfLife.
   ///
@@ -598,6 +604,12 @@ abstract class L10n {
   /// **'Hey,'**
   String get hey;
 
+  /// No description provided for @signInOurApplication.
+  ///
+  /// In en, this message translates to:
+  /// **'Sign in to our application now'**
+  String get signInOurApplication;
+
   /// Ask user to confirm name
   ///
   /// In en, this message translates to:
@@ -747,6 +759,42 @@ abstract class L10n {
   /// In en, this message translates to:
   /// **'Go to All Tasks'**
   String get goToAllTasks;
+
+  /// No description provided for @weAreSettingThisUpForYou.
+  ///
+  /// In en, this message translates to:
+  /// **'We’re setting this up for you!'**
+  String get weAreSettingThisUpForYou;
+
+  /// No description provided for @justAMin.
+  ///
+  /// In en, this message translates to:
+  /// **'Just a min'**
+  String get justAMin;
+
+  /// No description provided for @hereHelpNotice.
+  ///
+  /// In en, this message translates to:
+  /// **'I’m here to help you notice patterns in your life'**
+  String get hereHelpNotice;
+
+  /// No description provided for @letsBegin.
+  ///
+  /// In en, this message translates to:
+  /// **'Let’s begin'**
+  String get letsBegin;
+
+  /// No description provided for @createAccount.
+  ///
+  /// In en, this message translates to:
+  /// **'Create an account'**
+  String get createAccount;
+
+  /// No description provided for @signUpNow.
+  ///
+  /// In en, this message translates to:
+  /// **'Sign Up to our application now'**
+  String get signUpNow;
 }
 
 class _L10nDelegate extends LocalizationsDelegate<L10n> {

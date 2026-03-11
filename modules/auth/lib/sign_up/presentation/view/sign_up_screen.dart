@@ -5,13 +5,12 @@ import 'package:common_base/common_base.dart';
 import 'package:flutter/material.dart';
 import 'package:network/network.dart';
 
-enum _SignUpStep { initial, email, nameGreeting, nameQuestion, nameInput }
-
 class SignUpScreen extends StatefulWidget {
   const SignUpScreen({
     super.key,
     required this.router,
   });
+
   final SignUpRouter router;
 
   @override
@@ -19,285 +18,340 @@ class SignUpScreen extends StatefulWidget {
 }
 
 class _SignUpScreenState extends State<SignUpScreen> {
-  final TextEditingController nameController = TextEditingController();
-  final TextEditingController emailController = TextEditingController();
-  final TextEditingController passwordController = TextEditingController();
-  final TextEditingController confirmPasswordController =
-      TextEditingController();
+  Phase _phase = Phase.loading;
+  int _dotCount = 1;
+  Timer? _dotsTimer;
+  Timer? _phaseTimer;
 
-  _SignUpStep _step = _SignUpStep.initial;
-  String _userName = '';
-  Timer? _timer;
+  @override
+  void initState() {
+    super.initState();
+    _dotsTimer = Timer.periodic(
+      const Duration(milliseconds: 500),
+      (_) {
+        if (mounted) setState(() => _dotCount = (_dotCount % 3) + 1);
+      },
+    );
+    _phaseTimer = Timer(const Duration(seconds: 3), _advanceToIntro);
+  }
+
+  void _advanceToIntro() {
+    if (!mounted) return;
+    _dotsTimer?.cancel();
+    _dotsTimer = null;
+    setState(() => _phase = Phase.intro);
+    _phaseTimer = Timer(const Duration(milliseconds: 2500), _advanceToForm);
+  }
+
+  void _advanceToForm() {
+    if (!mounted) return;
+    setState(() => _phase = Phase.form);
+  }
 
   @override
   void dispose() {
-    _timer?.cancel();
-    nameController.dispose();
-    emailController.dispose();
-    passwordController.dispose();
-    confirmPasswordController.dispose();
+    _dotsTimer?.cancel();
+    _phaseTimer?.cancel();
     super.dispose();
-  }
-
-  void _proceedFromEmail() {
-    final email = emailController.text.trim();
-    setState(() {
-      _userName = email.isNotEmpty ? email.split('@').first : '';
-      _step = _SignUpStep.nameGreeting;
-    });
-    _timer = Timer(const Duration(milliseconds: 1500), () {
-      if (!mounted) return;
-      setState(() => _step = _SignUpStep.nameQuestion);
-      _timer = Timer(const Duration(milliseconds: 1500), () {
-        if (!mounted) return;
-        setState(() => _step = _SignUpStep.nameInput);
-      });
-    });
   }
 
   @override
   Widget build(BuildContext context) {
-    final color = context.themes.colors;
     final textStyle = context.themes.textStyles;
+    final color = context.themes.colors;
     final locale = context.appLocale;
-    final icon = Assets.icons;
 
-    final keyboardHeight = MediaQuery.of(context).viewInsets.bottom;
-    final inputBottom = keyboardHeight > 0
-        ? keyboardHeight + 16.h
-        : 58.h + 20.h + 16.h;
-
-    final bool isNameStep = _step == _SignUpStep.nameGreeting ||
-        _step == _SignUpStep.nameQuestion ||
-        _step == _SignUpStep.nameInput;
-    final bool smallIcon =
-        _step == _SignUpStep.email || _step == _SignUpStep.nameInput;
-    final bool showInput =
-        _step == _SignUpStep.email || _step == _SignUpStep.nameInput;
-
-    return Scaffold(
-      resizeToAvoidBottomInset: false,
-      backgroundColor: Colors.white,
-      body: SafeArea(
-        child: BlocConsumer<SignUpBloc, SignUpState>(
-          listener: (context, state) {
-            if (state.signUpStatus.isSuccess) {
-              widget.router.navigateToEmailSent(context);
-            } else if (state.signUpStatus.isError) {
-              final serverError = state.error;
-              if (serverError is ServerFailure &&
-                  serverError.statusCode == 502) {
-                showDialog(
-                  context: context,
-                  builder: (context) => ServerErrorDialog(
-                    navigateToBack: () => widget.router.navigateToBack(context),
-                  ),
-                );
-              }
-            }
-          },
-          builder: (_, state) {
-            final isLoading = state.signUpStatus.isLoading;
-
-            Widget buildNotNameMessage() {
-              final fullText = locale.notNameAskName(
-                _userName.isNotEmpty ? 'John Doe' : 'John Doe',
-              );
-              const boldSuffix = ' Or are you?';
-              final splitIdx = fullText.lastIndexOf(boldSuffix);
-              final before =
-                  splitIdx >= 0 ? fullText.substring(0, splitIdx) : fullText;
-              return RichText(
-                text: TextSpan(
-                  style: textStyle.body.pLBody26.copyWith(color: Colors.black),
-                  children: [
-                    TextSpan(text: before),
-                    TextSpan(
-                      text: boldSuffix.trim(),
-                      style: textStyle.body.pLBody26.copyWith(
-                        fontWeight: FontWeight.bold,
-                        color: Colors.black,
+    return Stack(
+      children: [
+        const ColoredBox(color: Colors.white, child: SizedBox.expand()),
+        AnimatedOpacity(
+          opacity: _phase == Phase.form ? 1.0 : 0.0,
+          duration: const Duration(milliseconds: 800),
+          child: Assets.images.bgSignIn.image(
+            fit: BoxFit.cover,
+            width: double.infinity,
+            height: double.infinity,
+          ),
+        ),
+        Scaffold(
+          backgroundColor: Colors.transparent,
+          resizeToAvoidBottomInset: false,
+          body: SafeArea(
+            child: BlocConsumer<SignUpBloc, SignUpState>(
+              listener: (context, state) {
+                if (state.signUpStatus.isSuccess) {
+                  widget.router.navigateToEmailSent(context);
+                } else if (state.signUpStatus.isError) {
+                  final err = state.error;
+                  if (err is ServerFailure && err.statusCode == 502) {
+                    showDialog(
+                      context: context,
+                      builder: (_) => ServerErrorDialog(
+                        navigateToBack: () =>
+                            widget.router.navigateToBack(context),
                       ),
-                    ),
-                  ],
-                ),
-              );
-            }
-
-            return Stack(
-              children: [
-                // ── top content ─────────────────────────────────────────────
-                Padding(
-                  padding: EdgeInsets.symmetric(horizontal: 24.w),
+                    );
+                  }
+                }
+              },
+              builder: (_, state) {
+                return Padding(
+                  padding: EdgeInsets.symmetric(horizontal: 10.w),
                   child: Column(
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
-                      // heading: fades between "Hi there / Daisy." and "Hey, name"
-                      AnimatedCrossFade(
-                        duration: const Duration(milliseconds: 300),
-                        crossFadeState: isNameStep
-                            ? CrossFadeState.showSecond
-                            : CrossFadeState.showFirst,
-                        firstChild: Column(
-                          crossAxisAlignment: CrossAxisAlignment.start,
-                          children: [
-                            Text('Hi there, I\'m ',
-                                style: textStyle.heading.pLHead56),
-                            Text('Daisy.',
-                                style: textStyle.heading.pMHead56),
-                          ],
-                        ),
-                        secondChild: Text(
-                          '${locale.hey} Jhon',
-                          style: textStyle.heading.pLHead56,
-                        ),
-                      ),
-
-                      // icon — shrinks in email & nameInput steps
-                      AnimatedContainer(
-                        duration: const Duration(milliseconds: 350),
-                        curve: Curves.easeInOut,
-                        height: smallIcon ? 130.h : 278.h,
-                        child: Center(
-                          child: AnimatedContainer(
-                            duration: const Duration(milliseconds: 350),
-                            curve: Curves.easeInOut,
-                            height: smallIcon ? 140.h : 230.h,
-                            width: smallIcon ? 110.w : 205.w,
-                            child: icon.onboardingFlowerIc.svg(
-                              fit: BoxFit.contain,
-                            ),
+                      SizedBox(height: 16.h),
+                      AnimatedSwitcher(
+                        duration: const Duration(milliseconds: 400),
+                        child: Text(
+                          _phase == Phase.loading
+                              ? locale.welcome
+                              : locale.signUp,
+                          key: ValueKey(_phase),
+                          style: textStyle.heading.cDSBHead36.copyWith(
+                            color: color.textColors.textBrand700,
                           ),
                         ),
                       ),
-
-                      // initial: 3 buttons
-                      if (_step == _SignUpStep.initial) ...[
-                        CustomButton(
-                          onPressed: () =>
-                              setState(() => _step = _SignUpStep.email),
-                          borderRadius: 40.r,
-                          buttonColor: color.button.bgSecondary,
-                          height: 58.h,
-                          width: double.infinity,
-                          enableShadow: true,
-                          isLoading: isLoading,
-                          child: Text(locale.signUp,
-                              style: textStyle.body.pRBody20),
+                      const Divider(),
+                      Expanded(
+                        child: Column(
+                          mainAxisAlignment: MainAxisAlignment.center,
+                          children: [
+                            Center(
+                              child: AnimatedContainer(
+                                duration: const Duration(milliseconds: 700),
+                                curve: Curves.easeInOut,
+                                height: _phase == Phase.form ? 200.h : 300.h,
+                                width: _phase == Phase.form ? 200.w : 300.w,
+                                child: AnimatedSwitcher(
+                                  duration: const Duration(milliseconds: 700),
+                                  child: _phase == Phase.loading
+                                      ? Assets.images.aiPetalVelvet.image(
+                                          key: const ValueKey(
+                                              PetalVariant.purple),
+                                          fit: BoxFit.cover,
+                                        )
+                                      : Assets.images.aiPetal.image(
+                                          key: const ValueKey(
+                                              PetalVariant.green),
+                                          fit: BoxFit.cover,
+                                        ),
+                                ),
+                              ),
+                            ),
+                            SizedBox(height: 20.h),
+                            AnimatedSwitcher(
+                              duration: const Duration(milliseconds: 500),
+                              transitionBuilder: (child, anim) =>
+                                  FadeTransition(opacity: anim, child: child),
+                              child: switch (_phase) {
+                                Phase.loading => _LoadingContent(
+                                    key: const ValueKey(Phase.loading),
+                                    dotCount: _dotCount,
+                                  ),
+                                Phase.intro => _IntroContent(
+                                    key: const ValueKey(Phase.intro),
+                                  ),
+                                Phase.form => _FormContent(
+                                    key: const ValueKey(Phase.form),
+                                    isLoading: state.signUpStatus.isLoading,
+                                    onEmail: () {},
+                                    navigateToHome: () =>
+                                        widget.router.navigateToMainScreen(
+                                      context: context,
+                                      skipVerify: false,
+                                    ),
+                                    navigateToBack: () =>
+                                        widget.router.navigateToBack(context),
+                                    onSignIn: () =>
+                                        widget.router.navigateToBack(context),
+                                  ),
+                              },
+                            ),
+                          ],
                         ),
-                        SizedBox(height: 20.h),
-                        CustomButton(
-                          onPressed: () =>
-                              widget.router.navigateToEmailSent(context),
-                          borderRadius: 40.r,
-                          buttonColor: color.button.bgSecondary,
-                          height: 58.h,
-                          width: double.infinity,
-                          enableShadow: true,
-                          isLoading: isLoading,
-                          child: Text(locale.continueGoogle,
-                              style: textStyle.body.pRBody20),
-                        ),
-                        SizedBox(height: 20.h),
-                        CustomButton(
-                          onPressed: () =>
-                              widget.router.navigateToEmailSent(context),
-                          borderRadius: 40.r,
-                          buttonColor: color.button.bgSecondary,
-                          height: 58.h,
-                          width: double.infinity,
-                          enableShadow: true,
-                          isLoading: isLoading,
-                          child: Text(locale.continueApple,
-                              style: textStyle.body.pRBody20),
-                        ),
-                      ],
-
-                      // email: prompt text
-                      if (_step == _SignUpStep.email)
-                        Padding(
-                          padding: EdgeInsets.only(top: 16.h),
-                          child: Text(locale.pleaseSayOrEnterEmail,
-                              style: textStyle.body.pLBody26),
-                        ),
-
-                      // name greeting: first AI message
-                      if (_step == _SignUpStep.nameGreeting ||
-                          _step == _SignUpStep.nameQuestion) ...[
-                        buildNotNameMessage(),
-                        // second message fades in
-                        AnimatedSwitcher(
-                          duration: const Duration(milliseconds: 400),
-                          child: _step == _SignUpStep.nameQuestion
-                              ? Padding(
-                                  key: const ValueKey('msg2'),
-                                  padding: EdgeInsets.only(top: 20.h),
-                                  child: Text(locale.firstNameIsFine,
-                                      style: textStyle.body.pLBody26),
-                                )
-                              : SizedBox.shrink(key: const ValueKey('empty')),
-                        ),
-                      ],
-
-                      // name input: only second message shown
-                      if (_step == _SignUpStep.nameInput)
-                        Padding(
-                          padding: EdgeInsets.only(top: 16.h),
-                          child: Text(locale.firstNameIsFine,
-                              style: textStyle.body.pLBody26),
-                        ),
+                      ),
                     ],
                   ),
-                ),
-
-                // ── floating input field ─────────────────────────────────────
-                if (showInput) ...[
-                  AnimatedPositioned(
-                    duration: const Duration(milliseconds: 220),
-                    curve: Curves.easeOut,
-                    left: 24.w,
-                    right: 24.w,
-                    bottom: inputBottom,
-                    child: CustomInputField(
-                      controller: _step == _SignUpStep.email
-                          ? emailController
-                          : nameController,
-                      hintText: locale.writeHereOptional,
-                      bgColor: Colors.white,
-                      textStyle: textStyle.body.sfRBody17,
-                      hintTextStyle: textStyle.body.sfRBody17.copyWith(
-                        color: color.textColors.textHintOldSilver,
-                      ),
-                      defaultBorderColor: color.daisyWareframeColors.lightGrey,
-                      cursorColor: color.daisyWareframeColors.lightGrey,
-                      height: 50.h,
-                    ),
-                  ),
-
-                  // ── Proceed: fixed at bottom, never moves ────────────────
-                  Positioned(
-                    left: 24.w,
-                    right: 24.w,
-                    bottom: 20.h,
-                    child: CustomButton(
-                      onPressed: _step == _SignUpStep.email
-                          ? _proceedFromEmail
-                          : () => widget.router.navigateToEmailSent(context),
-                      borderRadius: 40.r,
-                      buttonColor: color.button.bgSecondary,
-                      height: 58.h,
-                      width: double.infinity,
-                      enableShadow: true,
-                      isLoading: isLoading,
-                      child: Text(locale.proceed,
-                          style: emailController.text.isNotEmpty  ? textStyle.body.pRBody20 : textStyle.body.pRBody20.copyWith(color: color.textColors.textHintOldSilver)),
-                    ),
-                  ),
-                ],
-              ],
-            );
-          },
+                );
+              },
+            ),
+          ),
         ),
+      ],
+    );
+  }
+}
+
+class _LoadingContent extends StatelessWidget {
+  const _LoadingContent({
+    super.key,
+    required this.dotCount,
+  });
+
+  final int dotCount;
+
+  @override
+  Widget build(BuildContext context) {
+    final locale = context.appLocale;
+    final textStyle = context.themes.textStyles;
+    final color = context.themes.colors;
+    return Column(
+      children: [
+        Text(
+          locale.weAreSettingThisUpForYou,
+          textAlign: TextAlign.center,
+          style: textStyle.heading.cDSBHead36
+              .copyWith(color: color.textColors.textBrand900, fontSize: 34.sp),
+        ),
+        SizedBox(height: 12.h),
+        Text(
+          '${locale.justAMin}${'.' * dotCount}',
+          style: textStyle.heading.cDRHead36.copyWith(
+            color: color.textColors.textGrey700,
+          ),
+        ),
+      ],
+    );
+  }
+}
+
+class _IntroContent extends StatelessWidget {
+  const _IntroContent({super.key});
+
+  @override
+  Widget build(BuildContext context) {
+    final locale = context.appLocale;
+    final textStyle = context.themes.textStyles;
+    final color = context.themes.colors;
+    return Column(
+      children: [
+        Text(
+          locale.hereHelpNotice,
+          textAlign: TextAlign.center,
+          style: textStyle.heading.cDSBHead36.copyWith(
+            color: color.textColors.textBrand900,
+          ),
+        ),
+        SizedBox(height: 12.h),
+        Text(
+          '${locale.letsBegin}...',
+          style: textStyle.heading.cDRHead36.copyWith(
+            color: color.textColors.textGrey700,
+          ),
+        ),
+      ],
+    );
+  }
+}
+
+class _FormContent extends StatelessWidget {
+  const _FormContent({
+    super.key,
+    required this.isLoading,
+    required this.onEmail,
+    required this.navigateToHome,
+    required this.navigateToBack,
+    required this.onSignIn,
+  });
+
+  final bool isLoading;
+  final VoidCallback onEmail;
+  final VoidCallback navigateToHome;
+  final VoidCallback navigateToBack;
+  final VoidCallback onSignIn;
+
+  @override
+  Widget build(BuildContext context) {
+    final locale = context.appLocale;
+    final textStyle = context.themes.textStyles;
+    final color = context.themes.colors;
+    final image = Assets.images;
+
+    return Padding(
+      padding: EdgeInsets.symmetric(horizontal: 10.w),
+      child: Column(
+        children: [
+          Text(
+            locale.createAccount,
+            textAlign: TextAlign.center,
+            style: textStyle.heading.cDSBHead36.copyWith(
+              color: color.textColors.textBrand900,
+            ),
+          ),
+          SizedBox(height: 8.h),
+          Text(
+            locale.signUpNow,
+            textAlign: TextAlign.center,
+            style: textStyle.body.gLBody18.copyWith(
+              color: color.textColors.textStaticBlack,
+            ),
+          ),
+          SizedBox(height: 28.h),
+          CustomButton(
+            onPressed: onEmail,
+            borderRadius: 40.r,
+            buttonColor: color.button.bgSecondary,
+            height: 65.h,
+            width: double.infinity,
+            isLoading: isLoading,
+            child: Text(
+              locale.contueWithEmail,
+              style: textStyle.body.gMBody16.copyWith(
+                color: color.textColors.textGrey900,
+              ),
+            ),
+          ),
+          SizedBox(height: 16.h),
+          Row(
+            children: [
+              Expanded(
+                  child: image.dividerLeft.image(
+                width: double.infinity,
+                height: 1.h,
+              )),
+              Padding(
+                padding: EdgeInsets.symmetric(horizontal: 12.w),
+                child: Text(
+                  'Or',
+                  style: textStyle.body.oRBody12
+                      .copyWith(color: color.textColors.textStrong950),
+                ),
+              ),
+              Expanded(
+                  child: image.dividerRight.image(
+                width: double.infinity,
+                height: 1.h,
+              )),
+            ],
+          ),
+          SizedBox(height: 16.h),
+          PlatformsForm(
+            navigateToHome: navigateToHome,
+            navigateToBack: navigateToBack,
+          ),
+          SizedBox(height: 20.h),
+          Row(
+            mainAxisAlignment: MainAxisAlignment.center,
+            children: [
+              Text(
+                '${locale.alreadyHaveAccount} ',
+                style: textStyle.body.sfMBody14.copyWith(
+                  color: color.textColors.textSoft400,
+                ),
+              ),
+              GestureDetector(
+                onTap: onSignIn,
+                child: Text(
+                  locale.signIn,
+                  style: textStyle.body.gSBBody14
+                      .copyWith(color: color.textColors.textBrand900),
+                ),
+              ),
+            ],
+          ),
+        ],
       ),
     );
   }

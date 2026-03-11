@@ -38,35 +38,34 @@ class _TermsPolicyScreenState extends State<TermsPolicyScreen> {
             Expanded(
               child: Padding(
                 padding: EdgeInsets.only(
-                  top: 32.h,
-                  left: 22.w,
-                  right: 22.w,
+                  top: 9.h,
+                  left: 26.w,
+                  right: 26.w,
                 ),
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
                     Text(
                       locale.termsOfUsageAndPrivacyPolicy,
-                      style: textStyle.heading.pLHead56.copyWith(
-                        fontSize: 28.sp,
-                        color: const Color(0xff08121E),
-                      ),
+                      style: textStyle.heading.cDRHead24,
                       textAlign: TextAlign.center,
                     ),
-                    SizedBox(height: 16.h),
-                    Divider(
-                      color: colors.daisyWareframeColors.lightGrey,
-                      height: 1,
-                      thickness: 1,
+                    Padding(
+                      padding: EdgeInsets.symmetric(
+                        vertical: 10.h,
+                      ),
+                      child: SingleLine(
+                        width: double.infinity,
+                        height: 1,
+                        color: colors.progressColors.lineGrey400,
+                      ),
                     ),
-                    SizedBox(height: 16.h),
                     Expanded(
                       child: SingleChildScrollView(
                         child: Text(
                           locale.terms_full_text,
-                          style: textStyle.body.sfRBody17.copyWith(
-                            color: const Color(0xff08121E),
-                            height: 1.5,
+                          style: textStyle.body.sfRBody14.copyWith(
+                            color: colors.textColors.textGrey800,
                           ),
                         ),
                       ),
@@ -79,14 +78,14 @@ class _TermsPolicyScreenState extends State<TermsPolicyScreen> {
               decoration: BoxDecoration(
                 color: Colors.white,
                 borderRadius: BorderRadius.only(
-                  topLeft: Radius.circular(24.r),
-                  topRight: Radius.circular(24.r),
+                  topLeft: Radius.circular(35.r),
+                  topRight: Radius.circular(35.r),
                 ),
                 boxShadow: [
                   BoxShadow(
-                    color: Colors.black.withValues(alpha: 0.08),
-                    blurRadius: 20,
-                    offset: const Offset(0, -4),
+                    color: Colors.black.withValues(alpha: 0.25),
+                    blurRadius: 40,
+                    offset: const Offset(0, -10),
                   ),
                 ],
               ),
@@ -100,13 +99,13 @@ class _TermsPolicyScreenState extends State<TermsPolicyScreen> {
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
                   Row(
-                    crossAxisAlignment: CrossAxisAlignment.start,
+                    crossAxisAlignment: CrossAxisAlignment.center,
                     children: [
                       GestureDetector(
                         onTap: () => Navigator.of(context).pop(),
                         child: Container(
-                          width: 36.w,
-                          height: 36.h,
+                          width: 45.w,
+                          height: 45.h,
                           decoration: BoxDecoration(
                             color: colors.daisyWareframeColors.lightGrey
                                 .withValues(alpha: 0.4),
@@ -127,16 +126,15 @@ class _TermsPolicyScreenState extends State<TermsPolicyScreen> {
                           children: [
                             Text(
                               locale.agreeDaisyServices,
-                              style: textStyle.body.pMBody20.copyWith(
+                              style: textStyle.body.cDSBBody18.copyWith(
                                 color: const Color(0xff08121E),
                               ),
                             ),
                             SizedBox(height: 4.h),
                             Text(
                               locale.receiveWelcomeMessage,
-                              style: textStyle.body.sfRBody17.copyWith(
-                                color: const Color(0xff7B7B7B),
-                                fontSize: 14.sp,
+                              style: textStyle.body.sfRBody16.copyWith(
+                                color: colors.textColors.textGrey700,
                               ),
                             ),
                           ],
@@ -147,7 +145,7 @@ class _TermsPolicyScreenState extends State<TermsPolicyScreen> {
                   SizedBox(height: 20.h),
                   Text(
                     locale.email,
-                    style: textStyle.body.sfRBody17.copyWith(
+                    style: textStyle.body.oRBody14.copyWith(
                       color: const Color(0xff08121E),
                     ),
                   ),
@@ -178,41 +176,72 @@ class _TermsPolicyScreenState extends State<TermsPolicyScreen> {
                           child: CustomInputField(
                             controller: _emailController,
                             hintText: locale.emailDomain,
-                            hintTextStyle: textStyle.body.sfRBody17.copyWith(
-                              color: const Color(0xff7B7B7B),
+                            hintTextStyle: textStyle.body.oRBody14.copyWith(
+                              color: colors.inputField.hintTextColor
                             ),
-                            textStyle: textStyle.body.sfRBody17.copyWith(
-                              color: const Color(0xff08121E),
+                            textStyle: textStyle.body.oRBody14.copyWith(
+                              color: colors.inputField.activeColor,
                             ),
-                            bgColor: Color(0xffF2F2F2),
-                            defaultBorderColor: Colors.transparent,
+
+                            bgColor: colors.inputField.bgActive,
+                            defaultBorderColor: colors.inputField.greenBorder,
                             cursorColor: colors.inputField.cursorColor,
-                            height: 52.h,
+                            height: 50.h,
                           ),
                         ),
                       ],
                     ),
                   ),
                   SizedBox(height: 20.h),
-                  GlowingButton(
+                  CustomButton(
                     onPressed: () => widget.router.navigateToSignUp(context),
-                    buttonColor: const Color(0xff22C55E),
-                    glowColor: const Color(0xff22C55E),
-                    height: 58.h,
+                    borderRadius: 100.r,
+                    buttonColor: context.themes.colors.button.brandMain,
+                    height: 65.h,
                     width: double.infinity,
-                    borderRadius: 40.r,
                     child: Row(
-                      mainAxisAlignment: MainAxisAlignment.center,
+                      mainAxisAlignment: MainAxisAlignment.start,
+                      mainAxisSize: MainAxisSize.max,
+                      spacing: 4.w,
                       children: [
+                        Container(
+                          width: 50.w,
+                          height: 50.h,
+                          decoration: BoxDecoration(
+                            color: colors.button.brandMain,
+                            boxShadow: [
+                              BoxShadow(
+                                color: Colors.black.withValues(alpha: 0.25),
+                                blurRadius: 20,
+
+                                offset: const Offset(0, 4),
+                              ),
+                            ],
+                            shape: BoxShape.circle,
+                          ),
+                          child: Padding(
+                            padding: const EdgeInsets.all(18.0),
+                            child: icons.arrowRight.svg(
+                              colorFilter: ColorFilter.mode(
+                                Colors.white,
+                                BlendMode.srcIn,
+                              ),
+                              width: 13.w,
+                              height: 13.h,
+                            ),
+                          ),
+
+                        ),
+
                         Text(
-                          '→  ${locale.agreeProceed}',
-                          style: textStyle.body.pMBody20.copyWith(
+                          'Agree & Proceed',
+                          style: textStyle.heading.cDMHead24.copyWith(
                             color: Colors.white,
                           ),
                         ),
                       ],
                     ),
-                  ),
+                  )
                 ],
               ),
             ),

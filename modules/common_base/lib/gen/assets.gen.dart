@@ -70,6 +70,10 @@ class $AssetsIconsGen {
   /// File path: assets/icons/clear.svg
   SvgGenImage get clear => const SvgGenImage('assets/icons/clear.svg');
 
+  /// File path: assets/icons/daisy_100_flower.svg
+  SvgGenImage get daisy100Flower =>
+      const SvgGenImage('assets/icons/daisy_100_flower.svg');
+
   /// File path: assets/icons/daisy_ai_text_icon.svg
   SvgGenImage get daisyAiTextIcon =>
       const SvgGenImage('assets/icons/daisy_ai_text_icon.svg');
@@ -81,6 +85,9 @@ class $AssetsIconsGen {
   /// File path: assets/icons/dislike_icon.svg
   SvgGenImage get dislikeIcon =>
       const SvgGenImage('assets/icons/dislike_icon.svg');
+
+  /// File path: assets/icons/eye.svg
+  SvgGenImage get eye => const SvgGenImage('assets/icons/eye.svg');
 
   /// File path: assets/icons/female.svg
   SvgGenImage get female => const SvgGenImage('assets/icons/female.svg');
@@ -133,6 +140,13 @@ class $AssetsIconsGen {
   SvgGenImage get icCalendar =>
       const SvgGenImage('assets/icons/ic_calendar.svg');
 
+  /// File path: assets/icons/ic_checkmark.svg
+  SvgGenImage get icCheckmark =>
+      const SvgGenImage('assets/icons/ic_checkmark.svg');
+
+  /// File path: assets/icons/ic_confirm.svg
+  SvgGenImage get icConfirm => const SvgGenImage('assets/icons/ic_confirm.svg');
+
   /// File path: assets/icons/ic_connect.svg
   SvgGenImage get icConnect => const SvgGenImage('assets/icons/ic_connect.svg');
 
@@ -152,12 +166,24 @@ class $AssetsIconsGen {
   SvgGenImage get icFamilyNew =>
       const SvgGenImage('assets/icons/ic_family_new.svg');
 
+  /// File path: assets/icons/ic_female.svg
+  SvgGenImage get icFemale => const SvgGenImage('assets/icons/ic_female.svg');
+
+  /// File path: assets/icons/ic_jhon.svg
+  SvgGenImage get icJhon => const SvgGenImage('assets/icons/ic_jhon.svg');
+
+  /// File path: assets/icons/ic_key.svg
+  SvgGenImage get icKey => const SvgGenImage('assets/icons/ic_key.svg');
+
   /// File path: assets/icons/ic_keyboard.svg
   SvgGenImage get icKeyboard =>
       const SvgGenImage('assets/icons/ic_keyboard.svg');
 
   /// File path: assets/icons/ic_male.svg
   SvgGenImage get icMale => const SvgGenImage('assets/icons/ic_male.svg');
+
+  /// File path: assets/icons/ic_mic_01.svg
+  SvgGenImage get icMic01 => const SvgGenImage('assets/icons/ic_mic_01.svg');
 
   /// File path: assets/icons/ic_microphone_2.svg
   SvgGenImage get icMicrophone2 =>
@@ -167,12 +193,19 @@ class $AssetsIconsGen {
   SvgGenImage get icNewMail =>
       const SvgGenImage('assets/icons/ic_new_mail.svg');
 
+  /// File path: assets/icons/ic_otp_done.svg
+  SvgGenImage get icOtpDone =>
+      const SvgGenImage('assets/icons/ic_otp_done.svg');
+
   /// File path: assets/icons/ic_plus.svg
   SvgGenImage get icPlus => const SvgGenImage('assets/icons/ic_plus.svg');
 
   /// File path: assets/icons/ic_small_daisy.svg
   SvgGenImage get icSmallDaisy =>
       const SvgGenImage('assets/icons/ic_small_daisy.svg');
+
+  /// File path: assets/icons/ic_stop.svg
+  SvgGenImage get icStop => const SvgGenImage('assets/icons/ic_stop.svg');
 
   /// File path: assets/icons/ic_tasks.svg
   SvgGenImage get icTasks => const SvgGenImage('assets/icons/ic_tasks.svg');
@@ -229,6 +262,9 @@ class $AssetsIconsGen {
 
   /// File path: assets/icons/like_icon.svg
   SvgGenImage get likeIcon => const SvgGenImage('assets/icons/like_icon.svg');
+
+  /// File path: assets/icons/lock.svg
+  SvgGenImage get lock => const SvgGenImage('assets/icons/lock.svg');
 
   /// File path: assets/icons/logos_apple.svg
   SvgGenImage get logosApple =>
@@ -328,9 +364,11 @@ class $AssetsIconsGen {
     chevronLeft,
     chevronRight,
     clear,
+    daisy100Flower,
     daisyAiTextIcon,
     dataExport,
     dislikeIcon,
+    eye,
     female,
     flexibleGoals,
     flowerMiniFrame,
@@ -346,17 +384,25 @@ class $AssetsIconsGen {
     icApple3,
     icBell,
     icCalendar,
+    icCheckmark,
+    icConfirm,
     icConnect,
     icDaisyHappy,
     icDaisyObserve,
     icDoneNew,
     icFamilyNew,
+    icFemale,
+    icJhon,
+    icKey,
     icKeyboard,
     icMale,
+    icMic01,
     icMicrophone2,
     icNewMail,
+    icOtpDone,
     icPlus,
     icSmallDaisy,
+    icStop,
     icTasks,
     icTelephone,
     icVoice,
@@ -373,6 +419,7 @@ class $AssetsIconsGen {
     kcalIcon,
     leftIcon,
     likeIcon,
+    lock,
     logosApple,
     mainIcon,
     menuIcon,
@@ -402,6 +449,14 @@ class $AssetsIconsGen {
 class $AssetsImagesGen {
   const $AssetsImagesGen();
 
+  /// File path: assets/images/ai_petal.png
+  AssetGenImage get aiPetal =>
+      const AssetGenImage('assets/images/ai_petal.png');
+
+  /// File path: assets/images/ai_petal_velvet.png
+  AssetGenImage get aiPetalVelvet =>
+      const AssetGenImage('assets/images/ai_petal_velvet.png');
+
   /// File path: assets/images/background.png
   AssetGenImage get background =>
       const AssetGenImage('assets/images/background.png');
@@ -409,6 +464,10 @@ class $AssetsImagesGen {
   /// File path: assets/images/background_up.png
   AssetGenImage get backgroundUp =>
       const AssetGenImage('assets/images/background_up.png');
+
+  /// File path: assets/images/bg_sign_in.png
+  AssetGenImage get bgSignIn =>
+      const AssetGenImage('assets/images/bg_sign_in.png');
 
   /// File path: assets/images/bg_sign_up.png
   AssetGenImage get bgSignUp =>
@@ -462,8 +521,11 @@ class $AssetsImagesGen {
 
   /// List of all assets
   List<dynamic> get values => [
+    aiPetal,
+    aiPetalVelvet,
     background,
     backgroundUp,
+    bgSignIn,
     bgSignUp,
     dividerLeft,
     dividerRight,

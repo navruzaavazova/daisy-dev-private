@@ -23,6 +23,8 @@ dependencies:
   freezed_annotation: 3.1.0
   firebase_auth: 6.0.1
   email_validator: 3.0.0
+  liquid_glass_renderer: 0.2.0-dev.4
+
   common_base:
     path: ../common_base/
   network:

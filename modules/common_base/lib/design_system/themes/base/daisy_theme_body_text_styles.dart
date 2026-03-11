@@ -101,6 +101,8 @@ abstract class DaisyThemeBodyTextStyles {
 
   TextStyle get sfRBody32;
 
+  TextStyle get sfMBody14;
+
   TextStyle get sfMBody16I;
 
   TextStyle get sfMBody20;
@@ -127,8 +129,19 @@ abstract class DaisyThemeBodyTextStyles {
 
   TextStyle get oLBody16;
 
+  TextStyle get oRBody14;
+
+  TextStyle get oRBody12;
+
   TextStyle get gRBody20;
 
+  TextStyle get gLBody18;
 
+  TextStyle get gMBody16;
 
+  TextStyle get gSBBody14;
+
+  TextStyle get gSBBody16;
+
+  TextStyle get cDSBBody18;
 }

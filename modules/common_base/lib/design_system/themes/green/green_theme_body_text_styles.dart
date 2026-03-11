@@ -8,6 +8,7 @@ class GreenThemeBodyTextStyles extends DaisyThemeBodyTextStyles {
   final String sfPro = FontFamily.sFPro;
   final String outfit = FontFamily.outfit;
   final String clashDisplay = FontFamily.clashDisplay;
+  final String geist = FontFamily.geist;
 
   @override
   TextStyle get rBody11 => TextStyle(
@@ -61,7 +62,7 @@ class GreenThemeBodyTextStyles extends DaisyThemeBodyTextStyles {
   TextStyle get mBody22 => TextStyle(
         fontSize: 22.sp,
         fontWeight: FontWeight.w500,
-          color: DaisyThemeColors.black,
+        color: DaisyThemeColors.black,
       );
 
   @override
@@ -95,7 +96,7 @@ class GreenThemeBodyTextStyles extends DaisyThemeBodyTextStyles {
   TextStyle get sbBody9 => TextStyle(
         fontSize: 9.sp,
         fontWeight: FontWeight.w600,
-          color: DaisyThemeColors.black,
+        color: DaisyThemeColors.black,
       );
 
   @override
@@ -432,27 +433,24 @@ class GreenThemeBodyTextStyles extends DaisyThemeBodyTextStyles {
         color: DaisyThemeColors.black,
       );
 
-        @override
-        // TODO: implement sfMBody20
-        TextStyle get sfMBody20 => TextStyle(
+  @override
+  TextStyle get sfMBody20 => TextStyle(
         fontFamily: sfPro,
         fontSize: 20.sp,
         fontWeight: FontWeight.w500,
         color: DaisyThemeColors.black,
       );
 
-        @override
-        // TODO: implement gRBody20
-        TextStyle get gRBody20 => TextStyle(
-        fontFamily: clashDisplay,
+  @override
+  TextStyle get gRBody20 => TextStyle(
+        fontFamily: geist,
         fontSize: 20.sp,
         fontWeight: FontWeight.w400,
         color: DaisyThemeColors.black,
       );
 
-        @override
-        // TODO: implement sfMBody16I
-        TextStyle get sfMBody16I => TextStyle(
+  @override
+  TextStyle get sfMBody16I => TextStyle(
         fontFamily: sfPro,
         fontSize: 16.sp,
         fontWeight: FontWeight.w500,
@@ -460,29 +458,90 @@ class GreenThemeBodyTextStyles extends DaisyThemeBodyTextStyles {
         color: DaisyThemeColors.black,
       );
 
-        @override
-        // TODO: implement sfSBBody16
-        TextStyle get sfSBBody16 => TextStyle(
+  @override
+  TextStyle get sfSBBody16 => TextStyle(
         fontFamily: sfPro,
         fontSize: 16.sp,
         fontWeight: FontWeight.w600,
         color: DaisyThemeColors.black,
       );
 
-        @override
-        // TODO: implement sfSBBody20
-        TextStyle get sfSBBody20 => TextStyle(
+  @override
+  TextStyle get sfSBBody20 => TextStyle(
         fontFamily: sfPro,
         fontSize: 20.sp,
         fontWeight: FontWeight.w600,
         color: DaisyThemeColors.black,
       );
 
-        @override
-        // TODO: implement sfSBBody24
-        TextStyle get sfSBBody24 => TextStyle(
+  @override
+  TextStyle get sfSBBody24 => TextStyle(
         fontFamily: sfPro,
         fontSize: 24.sp,
+        fontWeight: FontWeight.w600,
+        color: DaisyThemeColors.black,
+      );
+
+  @override
+  TextStyle get oRBody14 => TextStyle(
+        fontFamily: outfit,
+        fontSize: 14.sp,
+        fontWeight: FontWeight.w400,
+        color: DaisyThemeColors.black,
+      );
+
+  @override
+  TextStyle get gLBody18 => TextStyle(
+        fontFamily: geist,
+        fontSize: 18.sp,
+        fontWeight: FontWeight.w400,
+        color: DaisyThemeColors.black,
+      );
+
+  @override
+  TextStyle get cDSBBody18 => TextStyle(
+        fontFamily: clashDisplay,
+        fontSize: 18.sp,
+        fontWeight: FontWeight.w600,
+        color: DaisyThemeColors.black,
+      );
+
+  @override
+  TextStyle get gMBody16 => TextStyle(
+        fontFamily: geist,
+        fontSize: 16.sp,
+        fontWeight: FontWeight.w500,
+        color: DaisyThemeColors.black,
+      );
+
+  @override
+  TextStyle get gSBBody16 => TextStyle(
+        fontFamily: geist,
+        fontSize: 16.sp,
+        fontWeight: FontWeight.w600,
+        color: DaisyThemeColors.black,
+      );
+
+  @override
+  TextStyle get oRBody12 => TextStyle(
+        fontFamily: outfit,
+        fontSize: 12.sp,
+        fontWeight: FontWeight.w400,
+        color: DaisyThemeColors.black,
+      );
+
+  @override
+  TextStyle get sfMBody14 => TextStyle(
+        fontFamily: sfPro,
+        fontSize: 14.sp,
+        fontWeight: FontWeight.w500,
+        color: DaisyThemeColors.black,
+      );
+
+  @override
+  TextStyle get gSBBody14 => TextStyle(
+        fontFamily: geist,
+        fontSize: 14.sp,
         fontWeight: FontWeight.w600,
         color: DaisyThemeColors.black,
       );

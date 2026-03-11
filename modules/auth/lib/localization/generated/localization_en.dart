@@ -11,10 +11,10 @@ class L10nEn extends L10n {
   L10nEn([String locale = 'en']) : super(locale);
 
   @override
-  String get createAccount => 'Create an account';
+  String get welcomeBack => 'Welcome back';
 
   @override
-  String get welcomeBack => 'Welcome back';
+  String get welcome => 'Welcome';
 
   @override
   String get enterYourCredential => 'Enter your credential to continue';
@@ -38,16 +38,19 @@ class L10nEn extends L10n {
   String get everythingStart => 'Everything start from here';
 
   @override
-  String get continueGoogle => 'Continue with Google';
+  String get signUpGoogle => 'Sign up with Google';
 
   @override
-  String get continueApple => 'Continue with Apple';
+  String get signUpApple => 'Sign up with Apple';
 
   @override
   String get logIn => 'Log in';
 
   @override
-  String get alreadyMember => 'Already member?';
+  String get contueWithEmail => 'Continue with Email';
+
+  @override
+  String get alreadyHaveAccount => 'Already have an account?';
 
   @override
   String get emailDomain => 'email@domain.com';
@@ -76,9 +79,6 @@ class L10nEn extends L10n {
 
   @override
   String get verify => 'Verify';
-
-  @override
-  String get tContinue => 'Continue';
 
   @override
   String get weHaveSendCode => 'We have sent a code to';
@@ -134,6 +134,9 @@ class L10nEn extends L10n {
 
   @override
   String get alwaysKind => 'Always kind and sincere.';
+
+  @override
+  String get tContinue => 'Continue';
 
   @override
   String get thePhilosophyOfLife => 'The philosophy of life!';
@@ -199,6 +202,16 @@ class L10nEn extends L10n {
       'Introduction\n\nThese Website Standard Terms and Conditions written on this webpage shall manage your use of our website, Website Name accessible at Website.com.\n\nThese Terms will be applied fully and affect your use of this Website. By using this Website, you agree to accept all terms and conditions written here. You must not use this Website if you disagree with any of these Website Standard Terms and Conditions.\n\nMinors or people below 18 years old are not allowed to use this Website.\n\nIntellectual Property Rights\n\nOther than the content you own, under these Terms, Company Name and/or its licensors own all the intellectual property rights and materials contained in this Website.\n\nYou are granted a limited license only for purposes of viewing the material contained on this Website.\n\nRestrictions\n\nYou are specifically restricted from all of the following:\n- Publishing any Website material in any other media\n- Selling, sublicensing and/or otherwise commercializing any Website material\n- Publicly performing and/or showing any Website material\n- Using this Website in any way that is or may be damaging to this Website\n- Using this Website in any way that impacts user access to this Website\n- Using this Website contrary to applicable laws and regulations, or in any way that may cause harm to the Website, or to any person or business entity\n- Engaging in any data mining, data harvesting, data extracting or any other similar activity in relation to this Website\n- Using this Website to engage in any advertising or marketing\n\nCertain areas of this Website are restricted from access by you and Company Name may further restrict access to any areas of this Website at any time, at its absolute discretion.\n\nAny user ID and password you may have for this Website are confidential and you must maintain confidentiality.\n\nYour Content\n\nIn these Website Standard Terms and Conditions, \"Your Content\" shall mean any audio, video, text, images or other material you choose to display on this Website.\n\nBy displaying Your Content, you grant Company Name a non-exclusive, worldwide, irrevocable, sublicensable license to use, reproduce, adapt, publish, translate and distribute it in any and all media.\n\nYour Content must be your own and must not infringe upon any third-party rights.\n\nCompany Name reserves the right to remove any of Your Content from this Website at any time without notice.\n\nNo warranties\n\nThis Website is provided \"as is,\" without warranties of any kind.';
 
   @override
+  String get receiveWelcomeMessage =>
+      'To receive a welcome message, enter your email ';
+
+  @override
+  String get agreeDaisyServices => 'Agree to Daisy Services';
+
+  @override
+  String get agreeProceed => 'Agree & Proceed';
+
+  @override
   String get agreeAndContinue => 'Agree and Continue';
 
   @override
@@ -260,6 +273,9 @@ class L10nEn extends L10n {
 
   @override
   String get hey => 'Hey,';
+
+  @override
+  String get signInOurApplication => 'Sign in to our application now';
 
   @override
   String notNameAskName(String name) {
@@ -348,12 +364,21 @@ class L10nEn extends L10n {
   String get goToAllTasks => 'Go to All Tasks';
 
   @override
-  String get receiveWelcomeMessage =>
-      'To receive a welcome message, enter your email ';
+  String get weAreSettingThisUpForYou => 'We’re setting this up for you!';
 
   @override
-  String get agreeDaisyServices => 'Agree to Daisy Services';
+  String get justAMin => 'Just a min';
 
   @override
-  String get agreeProceed => 'Agree & Proceed';
+  String get hereHelpNotice =>
+      'I’m here to help you notice patterns in your life';
+
+  @override
+  String get letsBegin => 'Let’s begin';
+
+  @override
+  String get createAccount => 'Create an account';
+
+  @override
+  String get signUpNow => 'Sign Up to our application now';
 }

@@ -10,4 +10,8 @@ abstract class ButtonColors {
   Color get greenBorder;
 
   Color get overlay;
+
+  Color get bgDark200;
+
+  Color get brandMain;
 }
