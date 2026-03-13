@@ -96,4 +96,6 @@ abstract class DaisyThemeColors {
   static const brandMain = Color(0xff10BF3D);
 
   static const grey900 = Color(0xff545454);
+
+  static const grey200 = Color(0xffDFDFDF);
 }

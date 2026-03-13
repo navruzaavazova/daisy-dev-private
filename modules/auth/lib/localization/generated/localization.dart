@@ -610,23 +610,71 @@ abstract class L10n {
   /// **'Sign in to our application now'**
   String get signInOurApplication;
 
-  /// Ask user to confirm name
+  /// No description provided for @whatYourName.
   ///
   /// In en, this message translates to:
-  /// **'I know that you are not {name}, let me know your name. Or are you?'**
-  String notNameAskName(String name);
+  /// **'What’s your name?'**
+  String get whatYourName;
 
-  /// No description provided for @firstNameIsFine.
+  /// No description provided for @interact.
   ///
   /// In en, this message translates to:
-  /// **'Just your first name is fine, or whatever feels right.'**
-  String get firstNameIsFine;
+  /// **'Interact'**
+  String get interact;
 
-  /// Greeting user with days on earth
+  /// No description provided for @mayIAskYou.
   ///
   /// In en, this message translates to:
-  /// **'I am {days} days on Earth, and you?'**
-  String imDaysDaysOnEarth(String days);
+  /// **'May i ask you, whats your'**
+  String get mayIAskYou;
+
+  /// No description provided for @enterFullName.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter your full name'**
+  String get enterFullName;
+
+  /// No description provided for @enterName.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter your name'**
+  String get enterName;
+
+  /// No description provided for @notNameAskName.
+  ///
+  /// In en, this message translates to:
+  /// **'I know that you are not Jhon Doe'**
+  String get notNameAskName;
+
+  /// No description provided for @letMeKnowYourName.
+  ///
+  /// In en, this message translates to:
+  /// **'let me know your name,'**
+  String get letMeKnowYourName;
+
+  /// No description provided for @orAreYou.
+  ///
+  /// In en, this message translates to:
+  /// **'or are you?'**
+  String get orAreYou;
+
+  /// No description provided for @gender.
+  ///
+  /// In en, this message translates to:
+  /// **'Gender?'**
+  String get gender;
+
+  /// No description provided for @other.
+  ///
+  /// In en, this message translates to:
+  /// **'Other'**
+  String get other;
+
+  /// No description provided for @daysOnEarth.
+  ///
+  /// In en, this message translates to:
+  /// **'I am 310 days in this earth, and you?'**
+  String get daysOnEarth;
 
   /// No description provided for @allowAccess.
   ///
@@ -639,18 +687,6 @@ abstract class L10n {
   /// In en, this message translates to:
   /// **'Skip for now'**
   String get skipForNow;
-
-  /// Greeting user with years on earth
-  ///
-  /// In en, this message translates to:
-  /// **'I\'m {year} years on Earth'**
-  String imYearYearsOnEarth(String year);
-
-  /// Greeting user with name
-  ///
-  /// In en, this message translates to:
-  /// **'Thanks {name}!'**
-  String thanksName(String name);
 
   /// No description provided for @selectYourGender.
   ///

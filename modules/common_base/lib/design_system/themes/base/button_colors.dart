@@ -14,4 +14,6 @@ abstract class ButtonColors {
   Color get bgDark200;
 
   Color get brandMain;
+
+  Color get bgGrey200;
 }

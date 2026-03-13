@@ -1,7 +1,13 @@
+import 'package:auth/auth.dart';
 import 'package:flutter/material.dart';
 
 class SetPasswordScreen extends StatefulWidget {
-  const SetPasswordScreen({super.key});
+  const SetPasswordScreen({
+    super.key,
+    required this.router,
+  });
+
+  final SetPasswordRouter router;
 
   @override
   State<SetPasswordScreen> createState() => _SetPasswordScreenState();
@@ -10,6 +16,6 @@ class SetPasswordScreen extends StatefulWidget {
 class _SetPasswordScreenState extends State<SetPasswordScreen> {
   @override
   Widget build(BuildContext context) {
-    return const Placeholder();
+    return const SizedBox.shrink();
   }
 }

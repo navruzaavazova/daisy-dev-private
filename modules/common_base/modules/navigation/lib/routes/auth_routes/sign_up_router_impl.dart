@@ -19,10 +19,15 @@ class SignUpRouterImpl implements SignUpRouter {
       );
 
   @override
-  void navigateToEmailSent(BuildContext context) => context.router.replace(
-        EmailSentScreenRoute(),
+  void navigateToNameField(BuildContext context) => context.router.replace(
+        NameFieldScreenRoute(),
       );
 
   @override
   void navigateToBack(BuildContext context) => context.router.pop();
+
+  @override
+  void navigateToCreateAccount(BuildContext context) => context.router.replace(
+        CreateAccountScreenRoute(),
+      );
 }

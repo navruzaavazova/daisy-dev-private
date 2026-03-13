@@ -100,43 +100,19 @@
   "proceed": "Proceed",
   "hey": "Hey,",
   "signInOurApplication": "Sign in to our application now",
-
-  "notNameAskName": "I know that you are not {name}, let me know your name. Or are you?",
-  "@notNameAskName": {
-    "description": "Ask user to confirm name",
-    "placeholders": {
-      "name": { "type": "String" }
-    }
-  },
-
-  "firstNameIsFine": "Just your first name is fine, or whatever feels right.",
-
-  "imDaysDaysOnEarth": "I am {days} days on Earth, and you?",
-  "@imDaysDaysOnEarth": {
-    "description": "Greeting user with days on earth",
-    "placeholders": {
-      "days": { "type": "String" }
-    }
-  },
-
+  "whatYourName": "What’s your name?",
+  "interact": "Interact",
+  "mayIAskYou": "May i ask you, whats your",
+  "enterFullName": "Enter your full name",
+  "enterName": "Enter your name",
+  "notNameAskName": "I know that you are not Jhon Doe",
+  "letMeKnowYourName": "let me know your name,",
+  "orAreYou": "or are you?",
+  "gender": "Gender?",
+  "other": "Other",
+  "daysOnEarth": "I am 310 days in this earth, and you?",
   "allowAccess": "Allow Access",
   "skipForNow": "Skip for now",
-
-  "imYearYearsOnEarth": "I'm {year} years on Earth",
-  "@imYearYearsOnEarth": {
-    "description": "Greeting user with years on earth",
-    "placeholders": {
-      "year": { "type": "String" }
-    }
-  },
-
-  "thanksName": "Thanks {name}!",
-  "@thanksName": {
-    "description": "Greeting user with name",
-    "placeholders": {
-      "name": { "type": "String" }
-    }
-  },
 
   "selectYourGender": "Select your Gender",
   "male": "Male",

@@ -1,6 +1,7 @@
 import 'package:auth/auth.dart';
 import 'package:common_base/common_base.dart';
 import 'package:flutter/material.dart';
+import 'package:permission_handler/permission_handler.dart';
 
 class MicAccessScreen extends StatelessWidget {
   const MicAccessScreen({
@@ -112,7 +113,12 @@ class MicAccessScreen extends StatelessWidget {
                   ),
                   Spacer(),
                   GestureDetector(
-                    onTap: () => router.navigateToTermsPolicy(context),
+                    onTap: () async {
+                      await Permission.microphone.request();
+                      if (context.mounted) {
+                        router.navigateToTermsPolicy(context);
+                      }
+                    },
                     child: Text(
                       locale.skipForNow,
                       style: textStyle.body.pLBody16,
@@ -123,7 +129,6 @@ class MicAccessScreen extends StatelessWidget {
                     padding: EdgeInsets.only(
                       bottom: 24.h,
                       top: 18.h,
-
                     ),
                     child: CustomButton(
                         onPressed: () => router.navigateToTermsPolicy(context),

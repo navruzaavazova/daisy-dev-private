@@ -21,8 +21,11 @@ class SignInScreenWrapper extends StatelessWidget {
         create: (_) => module.get<SignInBloc>(),
         builder: (_, bloc) {
           return BlocProvider<SignInBloc>(
-              create: (_) => bloc,
-              child: SignInScreen(router: SignInRouterImpl()));
+            create: (_) => bloc,
+            child: SignInScreen(
+              router: SignInRouterImpl(),
+            ),
+          );
         },
       ),
     );

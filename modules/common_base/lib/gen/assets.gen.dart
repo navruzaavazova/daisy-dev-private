@@ -319,6 +319,9 @@ class $AssetsIconsGen {
   /// File path: assets/icons/user.svg
   SvgGenImage get user => const SvgGenImage('assets/icons/user.svg');
 
+  /// File path: assets/icons/user_new.svg
+  SvgGenImage get userNew => const SvgGenImage('assets/icons/user_new.svg');
+
   /// File path: assets/icons/voice_icon.svg
   SvgGenImage get voiceIcon => const SvgGenImage('assets/icons/voice_icon.svg');
 
@@ -436,6 +439,7 @@ class $AssetsIconsGen {
     sleepIcon,
     unhappyMainIcon,
     user,
+    userNew,
     voiceIcon,
     walkIcon,
     whoop,
@@ -493,6 +497,9 @@ class $AssetsImagesGen {
   AssetGenImage get howDaisy =>
       const AssetGenImage('assets/images/how_daisy.png');
 
+  /// File path: assets/images/ic_jhon.png
+  AssetGenImage get icJhon => const AssetGenImage('assets/images/ic_jhon.png');
+
   /// File path: assets/images/life_background.png
   AssetGenImage get lifeBackground =>
       const AssetGenImage('assets/images/life_background.png');
@@ -532,6 +539,7 @@ class $AssetsImagesGen {
     flowerFrame,
     grassImage,
     howDaisy,
+    icJhon,
     lifeBackground,
     relaxationFrame,
     voiceAccess,

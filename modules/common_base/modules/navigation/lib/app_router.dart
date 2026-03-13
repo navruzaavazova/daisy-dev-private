@@ -9,153 +9,186 @@ class AppRouter extends RootStackRouter {
   RouteType get defaultRouteType => RouteType.material();
 
   @override
-  final List<AutoRoute> routes = [
-    AutoRoute(
+  final List<CustomRoute> routes = [
+    CustomRoute(
       page: SplashScreenRoute.page,
       path: RoutesPath.splash,
-      initial: true,
+
     ),
-    AutoRoute(
+     CustomRoute(
+      page: WelcomeScreenRoute.page,
+      initial: true,
+      path: RoutesPath.onboardingWelcome,
+    ),
+    CustomRoute(
       page: SignInScreenRoute.page,
       path: RoutesPath.signIn,
     ),
-    AutoRoute(
+    CustomRoute(
       page: SignUpScreenRoute.page,
       path: RoutesPath.signUp,
+      transitionsBuilder: TransitionsBuilders.fadeIn,
     ),
-    AutoRoute(
+    CustomRoute(
       page: StartScreenRoute.page,
       path: RoutesPath.start,
     ),
-    AutoRoute(
+    CustomRoute(
       page: HomeScreenRoute.page,
       path: RoutesPath.home,
     ),
-    AutoRoute(
+    CustomRoute(
       page: ForgotPasswordScreenRoute.page,
       path: RoutesPath.forgotPassword,
     ),
-    AutoRoute(
+    CustomRoute(
       page: VerifyOtpScreenRoute.page,
       path: RoutesPath.verifyOtp,
     ),
-    AutoRoute(
+    CustomRoute(
       page: ResetPasswordScreenRoute.page,
       path: RoutesPath.resetPassword,
     ),
-    AutoRoute(
+    CustomRoute(
       page: EmailSentScreenRoute.page,
       path: RoutesPath.emailSent,
     ),
-    AutoRoute(
+    CustomRoute(
+      page: WelcomeSignScreenRoute.page,
+      transitionsBuilder: TransitionsBuilders.fadeIn,
+      path: RoutesPath.welcomeSign,
+    ),
+    CustomRoute(
+      page: CreateAccountScreenRoute.page,
+      transitionsBuilder: TransitionsBuilders.fadeIn,
+      path: RoutesPath.createAccount,
+    ),
+    CustomRoute(
+      page: NameIntroScreenRoute.page,
+      path: RoutesPath.nameIntro,
+    ),
+    CustomRoute(
+      page: NameFieldScreenRoute.page,
+      path: RoutesPath.nameField,
+    ),
+    CustomRoute(
+      page: VoiceScreenRoute.page,
+      path: RoutesPath.voice,
+    ),
+    CustomRoute(
+      page: InteractScreenRoute.page,
+      path: RoutesPath.interact,
+    ),
+    CustomRoute(
+      page: SetPasswordScreenRoute.page,
+      path: RoutesPath.setPassword,
+    ),
+    CustomRoute(
       page: WorkStudyScreenRoute.page,
       path: RoutesPath.workStudy,
     ),
-    AutoRoute(
+    CustomRoute(
       page: FamilyScreenRoute.page,
       path: RoutesPath.family,
     ),
-    AutoRoute(
+    CustomRoute(
       page: AccountOptionsScreenRoute.page,
       path: RoutesPath.accountOptions,
     ),
-    AutoRoute(
+    CustomRoute(
       page: MoneyScreenRoute.page,
       path: RoutesPath.money,
     ),
-    AutoRoute(
+    CustomRoute(
       page: MoneyTransactionScreenRoute.page,
       path: RoutesPath.moneyTransaction,
     ),
-    AutoRoute(
+    CustomRoute(
       page: MoneyUpcomingScreenRoute.page,
       path: RoutesPath.moneyUpcoming,
     ),
-    AutoRoute(
+    CustomRoute(
       page: HealthScreenRoute.page,
       path: RoutesPath.health,
     ),
-    AutoRoute(
+    CustomRoute(
       page: LeisureScreenRoute.page,
       path: RoutesPath.leisure,
     ),
-    AutoRoute(
+    CustomRoute(
       page: LeisureActivityScreenRoute.page,
       path: RoutesPath.leisureActivity,
     ),
-    AutoRoute(
+    CustomRoute(
       page: UpgradePlanScreenRoute.page,
       path: RoutesPath.upgradePlan,
     ),
-    AutoRoute(
+    CustomRoute(
       page: SubscriptionStatusScreenRoute.page,
       path: RoutesPath.subscriptionStatus,
     ),
-    AutoRoute(
+    CustomRoute(
       page: PaymentResultScreenRoute.page,
       path: RoutesPath.paymentResult,
     ),
-    AutoRoute(
+    CustomRoute(
       page: EventsScreenRoute.page,
       path: RoutesPath.events,
     ),
-    AutoRoute(
+    CustomRoute(
       page: AddEventScreenRoute.page,
       path: RoutesPath.addEvent,
     ),
-    AutoRoute(
+    CustomRoute(
       page: ActivitiesScreenRoute.page,
       path: RoutesPath.activities,
     ),
-     AutoRoute(
+    CustomRoute(
       page: CalendarScreenRoute.page,
       path: RoutesPath.calendar,
     ),
-     AutoRoute(
+    CustomRoute(
       page: InteractionsScreenRoute.page,
       path: RoutesPath.interactions,
     ),
-     AutoRoute(
+    CustomRoute(
       page: CreateHealthRecordScreenRoute.page,
       path: RoutesPath.interactions,
     ),
-     AutoRoute(
+    CustomRoute(
       page: HealthRecordsScreenRoute.page,
       path: RoutesPath.interactions,
     ),
-    AutoRoute(
+    CustomRoute(
       page: ReportScreenRoute.page,
       path: RoutesPath.reports,
     ),
-     AutoRoute(
+    CustomRoute(
       page: GoogleCalendarScreenRoute.page,
       path: RoutesPath.googleCalendar,
     ),
-     AutoRoute(
+    CustomRoute(
       page: HealthProviderScreenRoute.page,
       path: RoutesPath.healthProvider,
     ),
-     AutoRoute(
+    CustomRoute(
       page: EditProfileScreenRoute.page,
       path: RoutesPath.editProfile,
     ),
-    AutoRoute(
-      page: WelcomeScreenRoute.page,
-      path: RoutesPath.onboardingWelcome,
-    ),
-    AutoRoute(
+
+    CustomRoute(
       page: VideoScreenRoute.page,
       path: RoutesPath.onboardingVideo,
     ),
-    AutoRoute(
+    CustomRoute(
       page: ListScreenRoute.page,
       path: RoutesPath.onboardingList,
     ),
-    AutoRoute(
+    CustomRoute(
       page: MicAccessScreenRoute.page,
       path: RoutesPath.onboardingMicAccess,
     ),
-    AutoRoute(
+    CustomRoute(
       page: TermsPolicyScreenRoute.page,
       path: RoutesPath.onboardingTermsPolicy,
     ),

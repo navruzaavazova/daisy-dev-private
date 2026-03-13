@@ -16,6 +16,28 @@ class TermsPolicyScreen extends StatefulWidget {
 
 class _TermsPolicyScreenState extends State<TermsPolicyScreen> {
   final TextEditingController _emailController = TextEditingController();
+  ValidationState _emailValidationState = ValidationState.normal;
+
+  static final _emailRegex = RegExp(
+    r'^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}$',
+  );
+
+  bool _isValidEmail(String email) => _emailRegex.hasMatch(email.trim());
+
+  void _onEmailChanged(String _) {
+    if (_emailValidationState != ValidationState.normal) {
+      setState(() => _emailValidationState = ValidationState.normal);
+    }
+  }
+
+  void _onProceed() {
+    final email = _emailController.text.trim();
+    if (email.isEmpty || !_isValidEmail(email)) {
+      setState(() => _emailValidationState = ValidationState.invalid);
+      return;
+    }
+    widget.router.navigateToSignUp(context);
+  }
 
   @override
   void dispose() {
@@ -29,6 +51,7 @@ class _TermsPolicyScreenState extends State<TermsPolicyScreen> {
     final colors = context.themes.colors;
     final locale = context.appLocale;
     final icons = Assets.icons;
+    final keyboardOpen = MediaQuery.of(context).viewInsets.bottom > 0;
 
     return Scaffold(
       backgroundColor: colors.bgColors.bgWhite,
@@ -150,104 +173,184 @@ class _TermsPolicyScreenState extends State<TermsPolicyScreen> {
                     ),
                   ),
                   SizedBox(height: 8.h),
-                  Container(
-                    height: 52.h,
-                    decoration: BoxDecoration(
-                      color: colors.inputField.bgActive,
-                      borderRadius: BorderRadius.circular(14.r),
-                      border: Border.all(
-                        color: colors.inputField.greyBorder,
-                        width: 1,
+                  Expanded(
+                    child: CustomInputField(
+                      controller: _emailController,
+                      prefixIcon: icons.icNewMail.svg(
+                        width: 18.w,
+                        height: 18.h,
+                        colorFilter: ColorFilter.mode(
+                          _emailValidationState == ValidationState.invalid
+                              ? colors.inputField.inputError
+                              : const Color(0xff7B7B7B),
+                          BlendMode.srcIn,
+                        ),
                       ),
-                    ),
-                    padding: EdgeInsets.symmetric(horizontal: 16.w),
-                    child: Row(
-                      children: [
-                        icons.icNewMail.svg(
-                          width: 18.w,
-                          height: 18.h,
-                          colorFilter: ColorFilter.mode(
-                            const Color(0xff7B7B7B),
-                            BlendMode.srcIn,
-                          ),
-                        ),
-                        SizedBox(width: 10.w),
-                        Expanded(
-                          child: CustomInputField(
-                            controller: _emailController,
-                            hintText: locale.emailDomain,
-                            hintTextStyle: textStyle.body.oRBody14.copyWith(
-                              color: colors.inputField.hintTextColor
-                            ),
-                            textStyle: textStyle.body.oRBody14.copyWith(
-                              color: colors.inputField.activeColor,
-                            ),
-
-                            bgColor: colors.inputField.bgActive,
-                            defaultBorderColor: colors.inputField.greenBorder,
-                            cursorColor: colors.inputField.cursorColor,
-                            height: 50.h,
-                          ),
-                        ),
-                      ],
+                      hintText: locale.emailDomain,
+                      hintTextStyle: textStyle.body.oRBody14.copyWith(
+                        color: colors.inputField.hintTextColor,
+                      ),
+                      textStyle: textStyle.body.oRBody14.copyWith(
+                        color: colors.inputField.activeColor,
+                      ),
+                      bgColor: colors.inputField.bgActive,
+                      defaultBorderColor: colors.inputField.greenBorder,
+                      cursorColor: colors.inputField.cursorColor,
+                      validationState: _emailValidationState,
+                      errorText: 'Please enter a valid email address',
+                      height: 52.h,
+                      onChanged: _onEmailChanged,
                     ),
                   ),
-                  SizedBox(height: 20.h),
-                  CustomButton(
-                    onPressed: () => widget.router.navigateToSignUp(context),
-                    borderRadius: 100.r,
-                    buttonColor: context.themes.colors.button.brandMain,
-                    height: 65.h,
-                    width: double.infinity,
-                    child: Row(
-                      mainAxisAlignment: MainAxisAlignment.start,
-                      mainAxisSize: MainAxisSize.max,
-                      spacing: 4.w,
-                      children: [
-                        Container(
-                          width: 50.w,
-                          height: 50.h,
-                          decoration: BoxDecoration(
-                            color: colors.button.brandMain,
-                            boxShadow: [
-                              BoxShadow(
-                                color: Colors.black.withValues(alpha: 0.25),
-                                blurRadius: 20,
-
-                                offset: const Offset(0, 4),
-                              ),
-                            ],
-                            shape: BoxShape.circle,
-                          ),
-                          child: Padding(
-                            padding: const EdgeInsets.all(18.0),
-                            child: icons.arrowRight.svg(
-                              colorFilter: ColorFilter.mode(
-                                Colors.white,
-                                BlendMode.srcIn,
-                              ),
-                              width: 13.w,
-                              height: 13.h,
-                            ),
-                          ),
-
-                        ),
-
-                        Text(
-                          'Agree & Proceed',
-                          style: textStyle.heading.cDMHead24.copyWith(
-                            color: Colors.white,
-                          ),
-                        ),
-                      ],
+                  if (!keyboardOpen) ...[
+                    SizedBox(height: 20.h),
+                    _SwipeToConfirmButton(
+                      onConfirmed: _onProceed,
+                      label: locale.agreeProceed,
                     ),
-                  )
+                  ],
                 ],
               ),
             ),
           ],
         ),
       ),
+    );
+  }
+}
+
+class _SwipeToConfirmButton extends StatefulWidget {
+  const _SwipeToConfirmButton({
+    required this.onConfirmed,
+    required this.label,
+  });
+
+  final VoidCallback onConfirmed;
+  final String label;
+
+  @override
+  State<_SwipeToConfirmButton> createState() => _SwipeToConfirmButtonState();
+}
+
+class _SwipeToConfirmButtonState extends State<_SwipeToConfirmButton>
+    with SingleTickerProviderStateMixin {
+  double _dragOffset = 0;
+  late final AnimationController _resetController;
+  Animation<double> _resetAnimation = const AlwaysStoppedAnimation(0);
+
+  @override
+  void initState() {
+    super.initState();
+    _resetController = AnimationController(
+      vsync: this,
+      duration: const Duration(milliseconds: 300),
+    );
+  }
+
+  @override
+  void dispose() {
+    _resetController.dispose();
+    super.dispose();
+  }
+
+  void _animateReset() {
+    _resetAnimation = Tween<double>(begin: _dragOffset, end: 0).animate(
+      CurvedAnimation(parent: _resetController, curve: Curves.easeOut),
+    )..addListener(() {
+        if (mounted) setState(() => _dragOffset = _resetAnimation.value);
+      });
+    _resetController.forward(from: 0);
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final colors = context.themes.colors;
+    final textStyle = context.themes.textStyles;
+    final icons = Assets.icons;
+    final buttonHeight = 65.h;
+
+    return LayoutBuilder(
+      builder: (context, constraints) {
+        final buttonWidth = constraints.maxWidth;
+        final circleSize = buttonHeight;
+        final maxDrag = buttonWidth - circleSize;
+        final labelOpacity =
+            maxDrag > 0 ? (1.0 - (_dragOffset / maxDrag)).clamp(0.0, 1.0) : 1.0;
+
+        return GestureDetector(
+          onHorizontalDragUpdate: (details) {
+            _resetController.stop();
+            setState(() {
+              _dragOffset =
+                  (_dragOffset + details.delta.dx).clamp(0.0, maxDrag);
+            });
+          },
+          onHorizontalDragEnd: (_) {
+            if (_dragOffset >= maxDrag * 0.85) {
+              setState(() => _dragOffset = maxDrag);
+              widget.onConfirmed();
+              Future.delayed(const Duration(milliseconds: 400), () {
+                if (mounted) _animateReset();
+              });
+            } else {
+              _animateReset();
+            }
+          },
+          child: Container(
+            height: buttonHeight,
+            width: buttonWidth,
+            decoration: BoxDecoration(
+              color: colors.button.brandMain,
+              borderRadius: BorderRadius.circular(100.r),
+            ),
+            child: Stack(
+              clipBehavior: Clip.antiAlias,
+              children: [
+                Center(
+                  child: Opacity(
+                    opacity: labelOpacity,
+                    child: Text(
+                      widget.label,
+                      style: textStyle.heading.cDMHead24.copyWith(
+                        color: Colors.white,
+                      ),
+                    ),
+                  ),
+                ),
+                Positioned(
+                  left: _dragOffset + 10,
+                  top: 0,
+                  bottom: 0,
+                  child: Container(
+                    width: 50,
+                    decoration: BoxDecoration(
+                      color: colors.button.brandMain,
+                      boxShadow: [
+                        BoxShadow(
+                          color: Colors.black.withValues(alpha: 0.3),
+                          blurRadius: 20,
+                          offset: const Offset(0, 4),
+                        ),
+                      ],
+                      shape: BoxShape.circle,
+                    ),
+                    child: Center(
+                      child: icons.arrowRight.svg(
+                        colorFilter: const ColorFilter.mode(
+                          Colors.white,
+                          BlendMode.srcIn,
+                        ),
+                        width: 13.w,
+                        height: 13.h,
+                      ),
+                    ),
+                  ),
+                ),
+              ],
+            ),
+          ),
+        );
+      },
     );
   }
 }

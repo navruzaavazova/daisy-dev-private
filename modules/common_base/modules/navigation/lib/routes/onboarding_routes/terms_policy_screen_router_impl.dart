@@ -6,6 +6,6 @@ import 'package:navigation/navigation.dart';
 class TermsPolicyScreenRouterImpl implements TermsPolicyScreenRouter {
   @override
   void navigateToSignUp(BuildContext context) => context.router.push(
-        SignUpScreenRoute(),
+        WelcomeSignScreenRoute(),
       );
 }

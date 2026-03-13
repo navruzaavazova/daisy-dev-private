@@ -278,34 +278,43 @@ class L10nEn extends L10n {
   String get signInOurApplication => 'Sign in to our application now';
 
   @override
-  String notNameAskName(String name) {
-    return 'I know that you are not $name, let me know your name. Or are you?';
-  }
+  String get whatYourName => 'What’s your name?';
 
   @override
-  String get firstNameIsFine =>
-      'Just your first name is fine, or whatever feels right.';
+  String get interact => 'Interact';
 
   @override
-  String imDaysDaysOnEarth(String days) {
-    return 'I am $days days on Earth, and you?';
-  }
+  String get mayIAskYou => 'May i ask you, whats your';
+
+  @override
+  String get enterFullName => 'Enter your full name';
+
+  @override
+  String get enterName => 'Enter your name';
+
+  @override
+  String get notNameAskName => 'I know that you are not Jhon Doe';
+
+  @override
+  String get letMeKnowYourName => 'let me know your name,';
+
+  @override
+  String get orAreYou => 'or are you?';
+
+  @override
+  String get gender => 'Gender?';
+
+  @override
+  String get other => 'Other';
+
+  @override
+  String get daysOnEarth => 'I am 310 days in this earth, and you?';
 
   @override
   String get allowAccess => 'Allow Access';
 
   @override
   String get skipForNow => 'Skip for now';
-
-  @override
-  String imYearYearsOnEarth(String year) {
-    return 'I\'m $year years on Earth';
-  }
-
-  @override
-  String thanksName(String name) {
-    return 'Thanks $name!';
-  }
 
   @override
   String get selectYourGender => 'Select your Gender';

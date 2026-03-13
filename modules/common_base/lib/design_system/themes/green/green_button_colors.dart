@@ -21,4 +21,7 @@ class GreenButtonColors extends ButtonColors {
 
   @override
   Color get brandMain => DaisyThemeColors.brandMain;
+
+  @override
+  Color get bgGrey200 => DaisyThemeColors.grey200;
 }

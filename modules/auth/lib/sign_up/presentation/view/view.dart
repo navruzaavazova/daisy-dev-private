@@ -1,2 +1,9 @@
 export 'email_sent_screen.dart';
 export 'sign_up_screen.dart';
+export 'name_field_screen.dart';
+export 'set_password_screen.dart';
+export 'interact_screen.dart';
+export 'voice_screen.dart';
+export 'welcome_sign_screen.dart';
+export 'create_account_screen.dart';
+export 'name_intro_screen.dart';

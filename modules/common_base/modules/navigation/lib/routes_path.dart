@@ -3,6 +3,8 @@ abstract class RoutesPath {
   static const String signIn = '/signIn';
   static const String signUp = '/signUp';
   static const String start = '/start';
+  static const String welcomeSign = '/welcomeSign';
+  static const String createAccount = '/createAccount';
 
   static const String home = '/home';
 
@@ -10,6 +12,12 @@ abstract class RoutesPath {
   static const String verifyOtp = '/verifyOtp';
   static const String resetPassword = '/resetPassword';
   static const String emailSent = '/emailSent';
+
+  static const String nameIntro = '/nameIntro';
+  static const String nameField = '/nameField';
+  static const String voice = '/voice';
+  static const String interact = '/interact';
+  static const String setPassword = '/setPassword';
 
   static const String workStudy = '/workStudy';
   static const String family = '/family';
