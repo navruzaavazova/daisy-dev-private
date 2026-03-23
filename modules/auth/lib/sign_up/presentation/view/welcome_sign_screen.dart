@@ -15,12 +15,14 @@ class WelcomeSignScreen extends StatefulWidget {
 }
 
 class _WelcomeSignScreenState extends State<WelcomeSignScreen> {
+  late final Stream<int> _dotStream;
 
   @override
   void initState() {
     super.initState();
+    _dotStream = Stream.periodic(const Duration(milliseconds: 500), (i) => (i % 3) + 1);
     Future.delayed(const Duration(seconds: 3), () {
-      widget.router.navigateToSignUp(context);
+      if (mounted) widget.router.navigateToSignUp(context);
     });
   }
 
@@ -46,17 +48,24 @@ class _WelcomeSignScreenState extends State<WelcomeSignScreen> {
             spacing: 12.h,
             mainAxisAlignment: MainAxisAlignment.start,
             children: [
-              Align(
-                alignment: Alignment.centerLeft,
-                child: Text(
-                  locale.welcome,
-                  style: textStyle.heading.cDSBHead36.copyWith(
-                    color: color.textColors.textBrand700,
+              Padding(
+                padding: EdgeInsets.symmetric(
+                  horizontal: 12.w,
+                ),
+                child: Align(
+                  alignment: Alignment.centerLeft,
+                  child: Text(
+                    locale.welcome,
+                    style: textStyle.heading.cDSBHead36.copyWith(
+                      color: color.textColors.textBrand700,
+                    ),
                   ),
                 ),
               ),
               Divider(
                 height: 1.h,
+                indent: 12.w,
+                endIndent: 12.w,
                 color: color.progressColors.lineGrey400,
               ),
               Spacer(),
@@ -73,11 +82,18 @@ class _WelcomeSignScreenState extends State<WelcomeSignScreen> {
                     color: color.textColors.textBrand900, fontSize: 34.sp),
               ),
               SizedBox(height: 12.h),
-              Text(
-                '${locale.justAMin}${'.'}',
-                style: textStyle.heading.cDRHead36.copyWith(
-                  color: color.textColors.textGrey700,
-                ),
+              StreamBuilder<int>(
+                stream: _dotStream,
+                initialData: 1,
+                builder: (context, snapshot) {
+                  final dots = '.' * (snapshot.data ?? 1);
+                  return Text(
+                    '${locale.justAMin}$dots',
+                    style: textStyle.heading.cDRHead36.copyWith(
+                      color: color.textColors.textGrey700,
+                    ),
+                  );
+                },
               ),
               SizedBox(height: 40.h),
             ],

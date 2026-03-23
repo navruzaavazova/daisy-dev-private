@@ -14,6 +14,6 @@ class CreateAccountRouterImpl implements CreateAccountRouter {
 
   @override
   void navigateToSignIn(BuildContext context) => context.router.push(
-        SignInScreenRoute(),
+        BackAgainScreenRoute(),
       );
 }

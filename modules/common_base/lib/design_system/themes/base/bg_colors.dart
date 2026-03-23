@@ -14,4 +14,6 @@ abstract class BgColors {
   Color get transparent;
 
   Color get bgWhite;
+
+  Color get bgBlack;
 }

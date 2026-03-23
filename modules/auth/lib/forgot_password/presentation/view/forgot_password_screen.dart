@@ -80,10 +80,7 @@ class _ForgotPasswordScreenState extends State<ForgotPasswordScreen> {
                         width: 86.w,
                       ),
                     ),
-                    AuthTitleText(
-                      title: locale.letGetYouBack,
-                      subtitle: locale.enterQuickCode,
-                    ),
+                    
                     SizedBox(
                       height: 24.h,
                     ),

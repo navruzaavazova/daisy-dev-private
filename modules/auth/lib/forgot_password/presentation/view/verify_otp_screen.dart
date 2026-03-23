@@ -82,10 +82,7 @@ class _VerifyOtpScreenState extends State<VerifyOtpScreen> {
                       height: 87.h,
                       width: 86.w,
                     ),
-                    AuthTitleText(
-                      title: locale.letGetYouBack,
-                      subtitle: locale.enterQuickCode,
-                    ),
+                    
                     PinputField(
                       errorText: errorText,
                       length: 6,
@@ -94,7 +91,8 @@ class _VerifyOtpScreenState extends State<VerifyOtpScreen> {
                       textStyle: textStyle.body.sbBody16.copyWith(
                         color: color.textColors.textWarmBlack,
                       ),
-                      borderRadius: 12,
+                      fillColor: color.button.brand200,
+                      borderColor: color.button.secondary50,
                       onChanged: (p0) => context.read<VerifyOtpBloc>().add(
                             ResetVerifyOtpEvent(),
                           ),
@@ -105,7 +103,6 @@ class _VerifyOtpScreenState extends State<VerifyOtpScreen> {
                               ),
                             );
                       },
-                      inputColor: color.inputField,
                     ),
                     CustomButton(
                       onPressed: () {

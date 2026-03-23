@@ -36,4 +36,10 @@ abstract class TextColors {
   Color get textStaticBlack;
 
   Color get textGrey900;
+
+  Color get textBrand200;
+
+  Color get textTertiary600;
+
+  Color get textGray600;
 }

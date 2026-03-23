@@ -98,4 +98,25 @@ abstract class DaisyThemeColors {
   static const grey900 = Color(0xff545454);
 
   static const grey200 = Color(0xffDFDFDF);
+
+  static const tertiary100 = Color(0xffE0E7FF);
+
+  static const female = Color(0xffF0E4F9);
+
+  static const otherRight = Color(0xffEE1014);
+
+  static const otherLeft = Color(0xff858BEFCC);
+
+  static const brand200 = Color(0xffBBF7D0);
+
+  static const secondary50 = Color(0xffF0FDFA);
+
+  static const tertiary600 = Color(0xff4F46E5);
+
+  static const gray600 = Color(0xff888888);
+
+  static const tertiary300 = Color(0xffA5B4FC);
+
+  static const secondary500 = Color(0xff14B8A6);
+
 }

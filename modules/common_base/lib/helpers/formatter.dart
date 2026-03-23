@@ -120,7 +120,10 @@ class Formatter {
   /// Date format.
   static DateFormat get shortDateFormat => DateFormat('dd.MM.yyyy');
 
+  static DateFormat get eDateFormat => DateFormat('E', "en");
+
   static DateFormat get ddMMDateFormat => DateFormat('dd MMMM', "en");
+
   static DateFormat get mMDateFormat => DateFormat('MMMM', "en");
 
   static DateFormat get ddMMyyyyDateFormat => DateFormat('dd MMMM yyyy', "en");
@@ -130,6 +133,8 @@ class Formatter {
   static DateFormat get yyMMDateFormat => DateFormat('yyyy-MM-dd');
 
   static DateFormat get yyyyMMDateFormat => DateFormat('yyyy-MM');
+
+  static DateFormat get mmmYyyyDateFormat => DateFormat('MMM yyyy', "en");
 
   static DateFormat get yyyyMMddDateFormat => DateFormat('yyyy.MM.dd');
 
@@ -208,7 +213,7 @@ class Formatter {
   }
 
   static DateTime startOfTodayUtc() {
-  final nowUtc = DateTime.now().toUtc();
-  return DateTime.utc(nowUtc.year, nowUtc.month, nowUtc.day);
-}
+    final nowUtc = DateTime.now().toUtc();
+    return DateTime.utc(nowUtc.year, nowUtc.month, nowUtc.day);
+  }
 }

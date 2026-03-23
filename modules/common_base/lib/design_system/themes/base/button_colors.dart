@@ -16,4 +16,20 @@ abstract class ButtonColors {
   Color get brandMain;
 
   Color get bgGrey200;
+
+  Color get female;
+
+  Color get otherRight;
+
+  Color get otherLeft;
+
+  Color get tertiary100;
+
+  Color get brand200;
+
+  Color get secondary50;
+
+  Color get tertiary300;
+
+  Color get secondary500;
 }

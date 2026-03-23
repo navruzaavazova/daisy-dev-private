@@ -1,5 +1,5 @@
 export 'create_account_screen_wrapper.dart';
-export 'email_sent_screen_wrapper.dart';
+export 'info_saved_screen_wrapper.dart';
 export 'name_intro_screen_wrapper.dart';
 export 'forgot_password_screen_wrapper.dart';
 export 'interact_screen_wrapper.dart';
@@ -9,6 +9,8 @@ export 'set_password_screen_wrapper.dart';
 export 'sign_in_screen_wrapper.dart';
 export 'sign_up_screen_wrapper.dart';
 export 'start_screen_wrapper.dart';
+export 'verify_screen_wrapper.dart';
 export 'verify_otp_screen_wrapper.dart';
 export 'voice_screen_wrapper.dart';
 export 'welcome_sign_screen_wrapper.dart';
+export 'welcome_user_screen_wrapper.dart';

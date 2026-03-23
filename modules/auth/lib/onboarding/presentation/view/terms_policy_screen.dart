@@ -99,14 +99,14 @@ class _TermsPolicyScreenState extends State<TermsPolicyScreen> {
             ),
             Container(
               decoration: BoxDecoration(
-                color: Colors.white,
+                color: colors.bgColors.bgWhite,
                 borderRadius: BorderRadius.only(
                   topLeft: Radius.circular(35.r),
                   topRight: Radius.circular(35.r),
                 ),
                 boxShadow: [
                   BoxShadow(
-                    color: Colors.black.withValues(alpha: 0.25),
+                    color: colors.bgColors.bgBlack.withValues(alpha: 0.25),
                     blurRadius: 40,
                     offset: const Offset(0, -10),
                   ),
@@ -150,7 +150,7 @@ class _TermsPolicyScreenState extends State<TermsPolicyScreen> {
                             Text(
                               locale.agreeDaisyServices,
                               style: textStyle.body.cDSBBody18.copyWith(
-                                color: const Color(0xff08121E),
+                                color: colors.textColors.textStaticBlack,
                               ),
                             ),
                             SizedBox(height: 4.h),
@@ -169,38 +169,36 @@ class _TermsPolicyScreenState extends State<TermsPolicyScreen> {
                   Text(
                     locale.email,
                     style: textStyle.body.oRBody14.copyWith(
-                      color: const Color(0xff08121E),
+                      color: colors.textColors.textStaticBlack,
                     ),
                   ),
                   SizedBox(height: 8.h),
-                  Expanded(
-                    child: CustomInputField(
-                      controller: _emailController,
-                      prefixIcon: icons.icNewMail.svg(
-                        width: 18.w,
-                        height: 18.h,
-                        colorFilter: ColorFilter.mode(
-                          _emailValidationState == ValidationState.invalid
-                              ? colors.inputField.inputError
-                              : const Color(0xff7B7B7B),
-                          BlendMode.srcIn,
-                        ),
+                  CustomInputField(
+                    controller: _emailController,
+                    prefixIcon: icons.icNewMail.svg(
+                      width: 18.w,
+                      height: 18.h,
+                      colorFilter: ColorFilter.mode(
+                        _emailValidationState == ValidationState.invalid
+                            ? colors.inputField.inputError
+                            : colors.textColors.textGrey700,
+                        BlendMode.srcIn,
                       ),
-                      hintText: locale.emailDomain,
-                      hintTextStyle: textStyle.body.oRBody14.copyWith(
-                        color: colors.inputField.hintTextColor,
-                      ),
-                      textStyle: textStyle.body.oRBody14.copyWith(
-                        color: colors.inputField.activeColor,
-                      ),
-                      bgColor: colors.inputField.bgActive,
-                      defaultBorderColor: colors.inputField.greenBorder,
-                      cursorColor: colors.inputField.cursorColor,
-                      validationState: _emailValidationState,
-                      errorText: 'Please enter a valid email address',
-                      height: 52.h,
-                      onChanged: _onEmailChanged,
                     ),
+                    hintText: locale.emailDomain,
+                    hintTextStyle: textStyle.body.oRBody14.copyWith(
+                      color: colors.inputField.hintTextColor,
+                    ),
+                    textStyle: textStyle.body.oRBody14.copyWith(
+                      color: colors.inputField.activeColor,
+                    ),
+                    bgColor: colors.inputField.bgActive,
+                    defaultBorderColor: colors.inputField.greenBorder,
+                    cursorColor: colors.inputField.cursorColor,
+                    validationState: _emailValidationState,
+                    errorText: 'Please enter a valid email address',
+                    height: 52.h,
+                    onChanged: _onEmailChanged,
                   ),
                   if (!keyboardOpen) ...[
                     SizedBox(height: 20.h),

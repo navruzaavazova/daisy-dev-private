@@ -1,6 +1,5 @@
-import 'dart:async';
-
 import 'package:auth/auth.dart';
+import 'package:common_base/common_base.dart';
 import 'package:flutter/material.dart';
 
 class NameFieldScreen extends StatefulWidget {
@@ -17,44 +16,14 @@ class NameFieldScreen extends StatefulWidget {
   State<NameFieldScreen> createState() => _NameFieldScreenState();
 }
 
-enum _NameFieldPhase { intro, form }
-
 class _NameFieldScreenState extends State<NameFieldScreen> {
-  _NameFieldPhase _phase = _NameFieldPhase.intro;
   final _nameController = TextEditingController();
   bool _hasName = false;
-  Timer? _introTimer;
-  double _lastNotifiedPetalSize = 0;
 
   @override
   void initState() {
     super.initState();
     _nameController.addListener(_onNameChanged);
-    _introTimer = Timer(const Duration(seconds: 3), _advanceToForm);
-  }
-
-  @override
-  void didChangeDependencies() {
-    super.didChangeDependencies();
-    _scheduleNotifyPetalSize();
-  }
-
-  void _scheduleNotifyPetalSize() {
-    final keyboardHeight = MediaQuery.of(context).viewInsets.bottom;
-    final targetSize = _phase == _NameFieldPhase.intro
-        ? 200.0
-        : (keyboardHeight > 0 ? 130.0 : 200.0);
-    if (targetSize == _lastNotifiedPetalSize) return;
-    _lastNotifiedPetalSize = targetSize;
-    WidgetsBinding.instance.addPostFrameCallback((_) {
-      if (mounted) widget.onPetalSizeChanged?.call(targetSize);
-    });
-  }
-
-  void _advanceToForm() {
-    if (!mounted) return;
-    setState(() => _phase = _NameFieldPhase.form);
-    _scheduleNotifyPetalSize();
   }
 
   void _onNameChanged() {
@@ -66,25 +35,131 @@ class _NameFieldScreenState extends State<NameFieldScreen> {
   void dispose() {
     _nameController.removeListener(_onNameChanged);
     _nameController.dispose();
-    _introTimer?.cancel();
+
     super.dispose();
   }
 
   @override
   Widget build(BuildContext context) {
-    return AnimatedSwitcher(
-      duration: const Duration(milliseconds: 500),
-      transitionBuilder: (child, anim) =>
-          FadeTransition(opacity: anim, child: child),
-      child: SizedBox.expand(
-        key: ValueKey(_phase),
-        child: _phase == _NameFieldPhase.intro
-            ? const NameFieldIntroContent()
-            : NameFieldFormContent(
-                controller: _nameController,
-                hasName: _hasName,
-                onContinue: () => widget.router.navigateToVoice(context),
+    final textStyle = context.themes.textStyles;
+    final color = context.themes.colors;
+    final locale = context.appLocale;
+    final image = Assets.images;
+
+    final keyboardHeight = MediaQuery.of(context).viewInsets.bottom;
+    final hasKeyboard = keyboardHeight > 0;
+    return Scaffold(
+      resizeToAvoidBottomInset: false,
+      body: Stack(
+        children: [
+          Positioned.fill(
+            child: image.bgSignIn.image(fit: BoxFit.cover),
+          ),
+          SafeArea(
+            child: Padding(
+              padding: EdgeInsets.symmetric(horizontal: 20.w),
+              child: Column(
+                children: [
+                  Expanded(
+                    child: ListView(
+                      children: [
+                        Padding(
+                          padding: EdgeInsets.symmetric(horizontal: 12.w),
+                          child: Align(
+                            alignment: Alignment.centerLeft,
+                            child: Text(
+                              locale.signUp,
+                              style: textStyle.heading.cDSBHead36.copyWith(
+                                color: color.textColors.textBrand700,
+                              ),
+                            ),
+                          ),
+                        ),
+                        SizedBox(height: 14.h),
+                        Divider(
+                          height: 1.h,
+                          color: color.progressColors.lineGrey400,
+                          indent: 12.w,
+                          endIndent: 12.w,
+                        ),
+                        Padding(
+                          padding: EdgeInsets.only(
+                            top: 10.h,
+                          ),
+                          child: Hero(
+                            tag: 'aiPetal',
+                            child: AnimatedContainer(
+                              duration: const Duration(milliseconds: 300),
+                              curve: Curves.easeInOut,
+                              width: hasKeyboard ? 110 : 200,
+                              height: hasKeyboard ? 110 : 200,
+                              child:
+                                  image.newAiPetal.image(fit: BoxFit.contain),
+                            ),
+                          ),
+                        ),
+                        Text(
+                          locale.whatYourName,
+                          textAlign: TextAlign.center,
+                          style: textStyle.heading.cDMHead24.copyWith(
+                              color: color.textColors.textBrand900,
+                              fontSize: 36.sp),
+                        ),
+                        Hero(
+                          tag: 'spacerNameField',
+                          child: SizedBox(
+                            height: hasKeyboard ? 20.h : 80.h,
+                          ),
+                        ),
+                        CustomInputField(
+                          label: locale.enterFullName,
+                          hintText: locale.enterName,
+                          controller: _nameController,
+                          textStyle: textStyle.body.oRBody14,
+                          borderRadius: 10.r,
+                          hintTextStyle: textStyle.body.oRBody14
+                              .copyWith(color: color.inputField.hintTextColor),
+                          height: 50.h,
+                          bgColor: color.inputField.bgActive,
+                          prefixIcon: Assets.icons.userNew.svg(
+                            width: 20.w,
+                            height: 20.h,
+                          ),
+                          defaultBorderColor: color.inputField.greenBorder,
+                          cursorColor: color.inputField.cursorColor,
+                          showShadow: true,
+                        ),
+                      ],
+                    ),
+                  ),
+                  CustomButton(
+                    onPressed: _hasName
+                        ? () => widget.router.navigateToWelcomeUser(
+                              context: context,
+                              userName: _nameController.text,
+                            )
+                        : null,
+                    borderRadius: 40.r,
+                    buttonColor: _hasName
+                        ? color.button.bgDark200
+                        : color.button.bgGrey200,
+                    height: 65.h,
+                    width: double.infinity,
+                    child: Text(
+                      locale.tContinue,
+                      style: textStyle.body.pMBody20.copyWith(
+                        color: _hasName
+                            ? color.textColors.textWhite
+                            : color.textColors.textSoft400,
+                      ),
+                    ),
+                  ),
+                  SizedBox(height: 16.h),
+                ],
               ),
+            ),
+          ),
+        ],
       ),
     );
   }

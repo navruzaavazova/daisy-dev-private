@@ -19,9 +19,13 @@ class CustomInputField extends StatefulWidget {
     this.controller,
     this.validator,
     this.onChanged,
+    this.onSubmitted,
     this.errorText,
     this.label,
     this.prefixIcon,
+    this.focusNode,
+    this.textInputAction,
+    this.showShadow = false,
     super.key,
   });
 
@@ -41,9 +45,13 @@ class CustomInputField extends StatefulWidget {
   final Color cursorColor;
   final String? Function(String?)? validator;
   final Function(String)? onChanged;
+  final ValueChanged<String>? onSubmitted;
   final String? errorText;
   final String? label;
   final Widget? prefixIcon;
+  final FocusNode? focusNode;
+  final TextInputAction? textInputAction;
+  final bool showShadow;
 
   @override
   State<CustomInputField> createState() => _CustomInputFieldState();
@@ -90,17 +98,33 @@ class _CustomInputFieldState extends State<CustomInputField> {
           ),
           SizedBox(height: 8.h),
         ],
-        SizedBox(
-          height: widget.height,
-          width: widget.width,
-          child: TextFormField(
+        DecoratedBox(
+          decoration: BoxDecoration(
+            borderRadius: BorderRadius.circular(widget.borderRadius),
+            boxShadow: widget.showShadow
+                ? const [
+                    BoxShadow(
+                      color: Color(0x080A0D14),
+                      offset: Offset(0, 1),
+                      blurRadius: 2,
+                    ),
+                  ]
+                : null,
+          ),
+          child: SizedBox(
+            height: widget.height,
+            width: widget.width,
+            child: TextFormField(
             controller: widget.controller,
+            focusNode: widget.focusNode,
             obscureText: _isObscured,
             obscuringCharacter: '*',
             style: widget.textStyle,
             cursorColor: widget.cursorColor,
             validator: widget.validator,
             onChanged: widget.onChanged,
+            onFieldSubmitted: widget.onSubmitted,
+            textInputAction: widget.textInputAction,
             decoration: InputDecoration(
               filled: true,
               fillColor: widget.bgColor,
@@ -146,16 +170,20 @@ class _CustomInputFieldState extends State<CustomInputField> {
             ),
           ),
         ),
+        ),
         if (widget.errorText != null &&
             widget.validationState == ValidationState.invalid)
-          Padding(
-            padding: EdgeInsets.only(left: 4.w, top: 6.h),
-            child: Text(
-              widget.errorText!,
-              style: widget.textStyle.copyWith(
-                color: inputColor.inputError,
-                fontSize: 13,
-                fontWeight: FontWeight.w400,
+          SizedBox(
+            height: 20.h,
+            child: Padding(
+              padding: EdgeInsets.only(left: 4.w, top: 6.h),
+              child: Text(
+                widget.errorText!,
+                style: widget.textStyle.copyWith(
+                  color: inputColor.inputError,
+                  fontSize: 13,
+                  fontWeight: FontWeight.w400,
+                ),
               ),
             ),
           ),

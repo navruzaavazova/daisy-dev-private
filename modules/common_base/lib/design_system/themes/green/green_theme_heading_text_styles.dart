@@ -135,4 +135,13 @@ class GreenThemeHeadingTextStyles extends DaisyThemeHeadingTextStyles {
         fontWeight: FontWeight.w600,
         fontFamily: clashDisplay,
       );
+
+        @override
+        // TODO: implement cDMHead64
+        TextStyle get cDMHead64 => TextStyle(
+        color: DaisyThemeColors.black,
+        fontSize: 64.sp,
+        fontWeight: FontWeight.w500,
+        fontFamily: clashDisplay,
+      );
 }

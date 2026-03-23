@@ -57,7 +57,6 @@ class _AppleCalendarConnectionState extends State<AppleCalendarConnection> {
         decoration: BoxDecoration(
             borderRadius: BorderRadius.circular(10), color: Colors.white),
         child: Column(
-          mainAxisSize: MainAxisSize.min,
           children: [
             const Center(
               child: Text(

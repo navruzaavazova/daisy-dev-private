@@ -34,18 +34,23 @@ class _CreateAccountScreenState extends State<CreateAccountScreen> {
           child: SafeArea(
             child: Column(
               children: [
-                Align(
-                  alignment: Alignment.centerLeft,
-                  child: Text(
-                    locale.welcome,
-                    style: textStyle.heading.cDSBHead36.copyWith(
-                      color: color.textColors.textBrand700,
+                Padding(
+                  padding: EdgeInsets.symmetric(horizontal: 12.w),
+                  child: Align(
+                    alignment: Alignment.centerLeft,
+                    child: Text(
+                       locale.signUp,
+                      style: textStyle.heading.cDSBHead36.copyWith(
+                        color: color.textColors.textBrand700,
+                      ),
                     ),
                   ),
                 ),
                 SizedBox(height: 14.h),
                 Divider(
                   height: 1.h,
+                  indent: 12.w,
+                  endIndent: 12.w,
                   color: color.progressColors.lineGrey400,
                 ),
                 Padding(
@@ -53,10 +58,13 @@ class _CreateAccountScreenState extends State<CreateAccountScreen> {
                     top: 10.h,
                     bottom: 20.h,
                   ),
-                  child: image.aiPetal.image(
-                    fit: BoxFit.cover,
-                    width: 200,
-                    height: 200,
+                  child: Hero(
+                    tag: 'aiPetal',
+                    child: image.newAiPetal.image(
+                      fit: BoxFit.cover,
+                      width: 200,
+                      height: 200,
+                    ),
                   ),
                 ),
                 Text(
@@ -66,7 +74,6 @@ class _CreateAccountScreenState extends State<CreateAccountScreen> {
                     color: color.textColors.textBrand900,
                   ),
                 ),
-
                 Text(
                   locale.signUpNow,
                   textAlign: TextAlign.center,
@@ -135,10 +142,8 @@ class _CreateAccountScreenState extends State<CreateAccountScreen> {
                             .copyWith(color: color.textColors.textBrand900),
                       ),
                     ),
-
                   ],
                 ),
-
               ],
             ),
           ),

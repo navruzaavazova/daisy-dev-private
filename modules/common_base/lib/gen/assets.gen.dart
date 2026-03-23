@@ -78,6 +78,35 @@ class $AssetsIconsGen {
   SvgGenImage get daisyAiTextIcon =>
       const SvgGenImage('assets/icons/daisy_ai_text_icon.svg');
 
+  /// File path: assets/icons/dash_briefcase.svg
+  SvgGenImage get dashBriefcase =>
+      const SvgGenImage('assets/icons/dash_briefcase.svg');
+
+  /// File path: assets/icons/dash_clock.svg
+  SvgGenImage get dashClock => const SvgGenImage('assets/icons/dash_clock.svg');
+
+  /// File path: assets/icons/dash_heart.svg
+  SvgGenImage get dashHeart => const SvgGenImage('assets/icons/dash_heart.svg');
+
+  /// File path: assets/icons/dash_menu.svg
+  SvgGenImage get dashMenu => const SvgGenImage('assets/icons/dash_menu.svg');
+
+  /// File path: assets/icons/dash_polygon.svg
+  SvgGenImage get dashPolygon =>
+      const SvgGenImage('assets/icons/dash_polygon.svg');
+
+  /// File path: assets/icons/dash_pulse.svg
+  SvgGenImage get dashPulse => const SvgGenImage('assets/icons/dash_pulse.svg');
+
+  /// File path: assets/icons/dash_time.svg
+  SvgGenImage get dashTime => const SvgGenImage('assets/icons/dash_time.svg');
+
+  /// File path: assets/icons/dash_todo.svg
+  SvgGenImage get dashTodo => const SvgGenImage('assets/icons/dash_todo.svg');
+
+  /// File path: assets/icons/dash_users.svg
+  SvgGenImage get dashUsers => const SvgGenImage('assets/icons/dash_users.svg');
+
   /// File path: assets/icons/data_export.svg
   SvgGenImage get dataExport =>
       const SvgGenImage('assets/icons/data_export.svg');
@@ -322,6 +351,10 @@ class $AssetsIconsGen {
   /// File path: assets/icons/user_new.svg
   SvgGenImage get userNew => const SvgGenImage('assets/icons/user_new.svg');
 
+  /// File path: assets/icons/vector_down.png
+  AssetGenImage get vectorDown =>
+      const AssetGenImage('assets/icons/vector_down.png');
+
   /// File path: assets/icons/voice_icon.svg
   SvgGenImage get voiceIcon => const SvgGenImage('assets/icons/voice_icon.svg');
 
@@ -369,6 +402,15 @@ class $AssetsIconsGen {
     clear,
     daisy100Flower,
     daisyAiTextIcon,
+    dashBriefcase,
+    dashClock,
+    dashHeart,
+    dashMenu,
+    dashPolygon,
+    dashPulse,
+    dashTime,
+    dashTodo,
+    dashUsers,
     dataExport,
     dislikeIcon,
     eye,
@@ -440,6 +482,7 @@ class $AssetsIconsGen {
     unhappyMainIcon,
     user,
     userNew,
+    vectorDown,
     voiceIcon,
     walkIcon,
     whoop,
@@ -461,6 +504,10 @@ class $AssetsImagesGen {
   AssetGenImage get aiPetalVelvet =>
       const AssetGenImage('assets/images/ai_petal_velvet.png');
 
+  /// File path: assets/images/back_image.png
+  AssetGenImage get backImage =>
+      const AssetGenImage('assets/images/back_image.png');
+
   /// File path: assets/images/background.png
   AssetGenImage get background =>
       const AssetGenImage('assets/images/background.png');
@@ -468,6 +515,10 @@ class $AssetsImagesGen {
   /// File path: assets/images/background_up.png
   AssetGenImage get backgroundUp =>
       const AssetGenImage('assets/images/background_up.png');
+
+  /// File path: assets/images/bg_saved.png
+  AssetGenImage get bgSaved =>
+      const AssetGenImage('assets/images/bg_saved.png');
 
   /// File path: assets/images/bg_sign_in.png
   AssetGenImage get bgSignIn =>
@@ -484,6 +535,9 @@ class $AssetsImagesGen {
   /// File path: assets/images/divider_right.png
   AssetGenImage get dividerRight =>
       const AssetGenImage('assets/images/divider_right.png');
+
+  /// File path: assets/images/done.png
+  AssetGenImage get done => const AssetGenImage('assets/images/done.png');
 
   /// File path: assets/images/flower_frame.png
   AssetGenImage get flowerFrame =>
@@ -503,6 +557,14 @@ class $AssetsImagesGen {
   /// File path: assets/images/life_background.png
   AssetGenImage get lifeBackground =>
       const AssetGenImage('assets/images/life_background.png');
+
+  /// File path: assets/images/lock_image.png
+  AssetGenImage get lockImage =>
+      const AssetGenImage('assets/images/lock_image.png');
+
+  /// File path: assets/images/newAiPetal.png
+  AssetGenImage get newAiPetal =>
+      const AssetGenImage('assets/images/newAiPetal.png');
 
   /// File path: assets/images/relaxation_frame.png
   AssetGenImage get relaxationFrame =>
@@ -530,17 +592,22 @@ class $AssetsImagesGen {
   List<dynamic> get values => [
     aiPetal,
     aiPetalVelvet,
+    backImage,
     background,
     backgroundUp,
+    bgSaved,
     bgSignIn,
     bgSignUp,
     dividerLeft,
     dividerRight,
+    done,
     flowerFrame,
     grassImage,
     howDaisy,
     icJhon,
     lifeBackground,
+    lockImage,
+    newAiPetal,
     relaxationFrame,
     voiceAccess,
     voiceEasiest,

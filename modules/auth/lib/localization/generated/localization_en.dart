@@ -59,9 +59,6 @@ class L10nEn extends L10n {
   String get password => 'Password';
 
   @override
-  String get confirmPassword => 'Confirm password';
-
-  @override
   String get name => 'Name';
 
   @override
@@ -149,7 +146,7 @@ class L10nEn extends L10n {
   String get family => 'FAMILY';
 
   @override
-  String get skip => 'SKIP';
+  String get skip => 'Skip';
 
   @override
   String get howDaisyWorks => 'How Daisy works';
@@ -281,6 +278,22 @@ class L10nEn extends L10n {
   String get whatYourName => 'What’s your name?';
 
   @override
+  String get youCanSpeakYourAge =>
+      'You can speak your age. While we capture it via voice!';
+
+  @override
+  String get listening => 'Listening...';
+
+  @override
+  String get youCanTypeYourAge => 'You can type your age.';
+
+  @override
+  String get voice => 'Voice';
+
+  @override
+  String get youCanType => 'You can type if you want.';
+
+  @override
   String get interact => 'Interact';
 
   @override
@@ -299,7 +312,7 @@ class L10nEn extends L10n {
   String get letMeKnowYourName => 'let me know your name,';
 
   @override
-  String get orAreYou => 'or are you?';
+  String get orAreYou => 'or are you';
 
   @override
   String get gender => 'Gender?';
@@ -326,17 +339,60 @@ class L10nEn extends L10n {
   String get female => 'Female';
 
   @override
-  String get enterYourPassword => 'Enter Your Password';
+  String get setPassword => 'Set Password';
 
   @override
-  String get enterConfirmPassword => 'Enter Confirm Password';
+  String get letsCreateSuperSecretPassword => 'Let’s Create a Super Secret';
 
   @override
-  String get enter4DigitCodeSentToEmail =>
-      'Enter the 4-digit verification code sent to your email';
+  String get createStrongPassword => 'Create a strong password';
 
   @override
-  String get otpVerification => 'OTP Verification';
+  String get confirmPassword => 'Confirm your password';
+
+  @override
+  String get enterPassword => 'Enter password';
+
+  @override
+  String get createPassword => 'Create Password';
+
+  @override
+  String get verifyUsingOTP => 'Verify using OTP';
+
+  @override
+  String get weveSentVerificationCode => 'We\'ve sent a verification code to';
+
+  @override
+  String get pleaseCheck =>
+      'Please check and enter the 4 digit OTP for verification';
+
+  @override
+  String get resendOTP => 'Resend OTP after';
+
+  @override
+  String get sec => 'sec';
+
+  @override
+  String get yourInformationSavedSuccess =>
+      'Your information has been saved successfully. You’re all set to continue using the app.';
+
+  @override
+  String get bringMe => 'Bring me to Home';
+
+  @override
+  String get allSet => 'All set 🎉';
+
+  @override
+  String get gladToSee => 'Glad to see you again';
+
+  @override
+  String get backAgainAfter => 'Back again after';
+
+  @override
+  String get days => 'Days';
+
+  @override
+  String get gladToSeeYouYa => 'Glad to see you ya!';
 
   @override
   String get successfullyDone => 'Successfully Done!';

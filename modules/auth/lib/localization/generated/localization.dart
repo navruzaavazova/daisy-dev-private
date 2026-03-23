@@ -190,12 +190,6 @@ abstract class L10n {
   /// **'Password'**
   String get password;
 
-  /// No description provided for @confirmPassword.
-  ///
-  /// In en, this message translates to:
-  /// **'Confirm password'**
-  String get confirmPassword;
-
   /// No description provided for @name.
   ///
   /// In en, this message translates to:
@@ -367,7 +361,7 @@ abstract class L10n {
   /// No description provided for @skip.
   ///
   /// In en, this message translates to:
-  /// **'SKIP'**
+  /// **'Skip'**
   String get skip;
 
   /// No description provided for @howDaisyWorks.
@@ -616,6 +610,36 @@ abstract class L10n {
   /// **'What’s your name?'**
   String get whatYourName;
 
+  /// No description provided for @youCanSpeakYourAge.
+  ///
+  /// In en, this message translates to:
+  /// **'You can speak your age. While we capture it via voice!'**
+  String get youCanSpeakYourAge;
+
+  /// No description provided for @listening.
+  ///
+  /// In en, this message translates to:
+  /// **'Listening...'**
+  String get listening;
+
+  /// No description provided for @youCanTypeYourAge.
+  ///
+  /// In en, this message translates to:
+  /// **'You can type your age.'**
+  String get youCanTypeYourAge;
+
+  /// No description provided for @voice.
+  ///
+  /// In en, this message translates to:
+  /// **'Voice'**
+  String get voice;
+
+  /// No description provided for @youCanType.
+  ///
+  /// In en, this message translates to:
+  /// **'You can type if you want.'**
+  String get youCanType;
+
   /// No description provided for @interact.
   ///
   /// In en, this message translates to:
@@ -655,7 +679,7 @@ abstract class L10n {
   /// No description provided for @orAreYou.
   ///
   /// In en, this message translates to:
-  /// **'or are you?'**
+  /// **'or are you'**
   String get orAreYou;
 
   /// No description provided for @gender.
@@ -706,29 +730,113 @@ abstract class L10n {
   /// **'Female'**
   String get female;
 
-  /// No description provided for @enterYourPassword.
+  /// No description provided for @setPassword.
   ///
   /// In en, this message translates to:
-  /// **'Enter Your Password'**
-  String get enterYourPassword;
+  /// **'Set Password'**
+  String get setPassword;
 
-  /// No description provided for @enterConfirmPassword.
+  /// No description provided for @letsCreateSuperSecretPassword.
   ///
   /// In en, this message translates to:
-  /// **'Enter Confirm Password'**
-  String get enterConfirmPassword;
+  /// **'Let’s Create a Super Secret'**
+  String get letsCreateSuperSecretPassword;
 
-  /// No description provided for @enter4DigitCodeSentToEmail.
+  /// No description provided for @createStrongPassword.
   ///
   /// In en, this message translates to:
-  /// **'Enter the 4-digit verification code sent to your email'**
-  String get enter4DigitCodeSentToEmail;
+  /// **'Create a strong password'**
+  String get createStrongPassword;
 
-  /// No description provided for @otpVerification.
+  /// No description provided for @confirmPassword.
   ///
   /// In en, this message translates to:
-  /// **'OTP Verification'**
-  String get otpVerification;
+  /// **'Confirm your password'**
+  String get confirmPassword;
+
+  /// No description provided for @enterPassword.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter password'**
+  String get enterPassword;
+
+  /// No description provided for @createPassword.
+  ///
+  /// In en, this message translates to:
+  /// **'Create Password'**
+  String get createPassword;
+
+  /// No description provided for @verifyUsingOTP.
+  ///
+  /// In en, this message translates to:
+  /// **'Verify using OTP'**
+  String get verifyUsingOTP;
+
+  /// No description provided for @weveSentVerificationCode.
+  ///
+  /// In en, this message translates to:
+  /// **'We\'ve sent a verification code to'**
+  String get weveSentVerificationCode;
+
+  /// No description provided for @pleaseCheck.
+  ///
+  /// In en, this message translates to:
+  /// **'Please check and enter the 4 digit OTP for verification'**
+  String get pleaseCheck;
+
+  /// No description provided for @resendOTP.
+  ///
+  /// In en, this message translates to:
+  /// **'Resend OTP after'**
+  String get resendOTP;
+
+  /// No description provided for @sec.
+  ///
+  /// In en, this message translates to:
+  /// **'sec'**
+  String get sec;
+
+  /// No description provided for @yourInformationSavedSuccess.
+  ///
+  /// In en, this message translates to:
+  /// **'Your information has been saved successfully. You’re all set to continue using the app.'**
+  String get yourInformationSavedSuccess;
+
+  /// No description provided for @bringMe.
+  ///
+  /// In en, this message translates to:
+  /// **'Bring me to Home'**
+  String get bringMe;
+
+  /// No description provided for @allSet.
+  ///
+  /// In en, this message translates to:
+  /// **'All set 🎉'**
+  String get allSet;
+
+  /// No description provided for @gladToSee.
+  ///
+  /// In en, this message translates to:
+  /// **'Glad to see you again'**
+  String get gladToSee;
+
+  /// No description provided for @backAgainAfter.
+  ///
+  /// In en, this message translates to:
+  /// **'Back again after'**
+  String get backAgainAfter;
+
+  /// No description provided for @days.
+  ///
+  /// In en, this message translates to:
+  /// **'Days'**
+  String get days;
+
+  /// No description provided for @gladToSeeYouYa.
+  ///
+  /// In en, this message translates to:
+  /// **'Glad to see you ya!'**
+  String get gladToSeeYouYa;
 
   /// No description provided for @successfullyDone.
   ///

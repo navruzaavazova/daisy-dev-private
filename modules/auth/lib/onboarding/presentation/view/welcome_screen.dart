@@ -99,17 +99,15 @@ class WelcomeScreen extends StatelessWidget {
                   Padding(
                     padding: EdgeInsets.only(bottom: 24.h),
                     child: GlowingButton(
+                      onPressed: () => router.navigateToVideo(context),
                       glassColor: Colors.black.withValues(alpha: 0.08),
                       borderRadius: 40.r,
                       height: 71.h,
                       width: double.infinity,
-                      child: GestureDetector(
-                        onTap: () => router.navigateToVideo(context),
-                        child: Center(
-                          child: Text(
-                            locale.tContinue,
-                            style: textStyle.heading.pMHead20,
-                          ),
+                      child: Center(
+                        child: Text(
+                          locale.tContinue,
+                          style: textStyle.heading.pMHead20,
                         ),
                       ),
                     ),

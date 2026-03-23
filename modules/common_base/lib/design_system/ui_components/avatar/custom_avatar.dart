@@ -6,13 +6,13 @@ class CustomAvatar extends StatelessWidget {
     required this.imageUrl,
     this.size = 24,
     this.borderWidth = 2,
-    this.borderColor = Colors.green,
+
     required this.onTap,
   });
   final String imageUrl;
   final double size;
   final double borderWidth;
-  final Color borderColor;
+
   final VoidCallback onTap;
 
   @override
@@ -25,7 +25,7 @@ class CustomAvatar extends StatelessWidget {
         child: DecoratedBox(
           decoration: BoxDecoration(
             shape: BoxShape.circle,
-            border: Border.all(color: borderColor, width: borderWidth),
+            border: Border.all( width: borderWidth),
           ),
           child: Padding(
             padding: const EdgeInsets.all(1),

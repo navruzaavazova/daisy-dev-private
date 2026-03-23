@@ -1,5 +1,4 @@
 import 'package:actions/actions.dart';
-import 'package:ai_assistant/ai_assistant.dart';
 import 'package:auth/auth.dart';
 import 'package:calendars/calendars.dart';
 import 'package:common_base/common_base.dart';
@@ -26,56 +25,18 @@ class _HomeScreenState extends State<HomeScreen> {
     }
   }
 
-  String _dayAbbr(int weekday) {
-    const list = ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'];
-    return list[weekday - 1];
-  }
-
-  String _dayName(int weekday) {
-    const list = [
-      'Monday',
-      'Tuesday',
-      'Wednesday',
-      'Thursday',
-      'Friday',
-      'Saturday',
-      'Sunday',
-    ];
-    return list[weekday - 1];
-  }
-
-  String _monthYear(DateTime date) {
-    const months = [
-      'January',
-      'February',
-      'March',
-      'April',
-      'May',
-      'June',
-      'July',
-      'August',
-      'September',
-      'October',
-      'November',
-      'December',
-    ];
-    final yr = date.year.toString().substring(2);
-    return "${months[date.month - 1]}'$yr";
-  }
-
   @override
   Widget build(BuildContext context) {
     final color = context.themes.colors;
     final icon = Assets.icons;
     final image = Assets.images;
+    final locale = context.mainLocale;
+    ;
     final textStyle = context.themes.textStyles;
     final now = DateTime.now();
 
-    const greyText = Color(0xFF8E8E93);
-    final bodyBase =
-        textStyle.body.sfMBody23.copyWith(color: greyText, height: 1.55);
-    final boldDark =
-        textStyle.body.sfBBody23.copyWith(color: Colors.black, height: 1.55);
+    final boldStyle = textStyle.body.cDSBBody24;
+    final lightStyle = textStyle.body.cDRBody24;
 
     return BlocListener<VerifyTokenBloc, VerifyTokenState>(
       listenWhen: (prev, curr) =>
@@ -99,172 +60,183 @@ class _HomeScreenState extends State<HomeScreen> {
         }
       },
       child: Scaffold(
-        appBar: CustomAppBar(
-          avatar: CustomAvatar(
-            size: 40.h,
-            onTap: () => widget.router.navigateToAccount(context),
-            imageUrl: '',
-          ),
-          subtitle: 'Good Morning',
-          title: 'User',
-          subtitleStyle: textStyle.body.pLBody14,
-          titleStyle: textStyle.body.pMBody20,
-          appBarBg: color.bgColors.transparent,
-          actions: [
-            IconButton(
-              onPressed: () {},
-              icon: icon.icBell.svg(width: 24, height: 24),
-            ),
-            IconButton(
-              onPressed: () {},
-              icon: icon.icMicrophone2.svg(width: 24, height: 24),
-            ),
-          ],
-        ),
-        backgroundColor: Colors.white,
-        body: SafeArea(
-          child: Column(
-            crossAxisAlignment: CrossAxisAlignment.stretch,
-            children: [
-              Padding(
-                padding: EdgeInsets.fromLTRB(20.w, 8.h, 20.w, 0),
-                child: Row(
-                  mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                  crossAxisAlignment: CrossAxisAlignment.end,
-                  children: [
-                    Text(
-                      _dayAbbr(now.weekday),
-                      style: textStyle.heading.sfBHead48
-                          .copyWith(color: Color(0xff616161)),
-                    ),
-                    Column(
-                      crossAxisAlignment: CrossAxisAlignment.end,
-                      mainAxisSize: MainAxisSize.min,
-                      children: [
-                        Text(
-                          _monthYear(now),
-                          style: textStyle.body.sfMBody20
-                              .copyWith(color: greyText),
-                        ),
-                        Text(
-                          _dayName(now.weekday),
-                          style: textStyle.body.sfMBody20
-                              .copyWith(color: greyText),
-                        ),
-                      ],
-                    ),
-                  ],
-                ),
-              ),
-              SizedBox(height: 12.h),
-              Padding(
-                padding: EdgeInsets.symmetric(horizontal: 20.w),
-                child: RichText(
-                  text: TextSpan(
-                    style: bodyBase,
+        backgroundColor: color.bgColors.bgWhite,
+        body: Padding(
+          padding: EdgeInsets.symmetric(horizontal: 24.w),
+          child: SafeArea(
+            bottom: false,
+            child: SingleChildScrollView(
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Row(
+                    mainAxisAlignment: MainAxisAlignment.spaceBetween,
                     children: [
-                      TextSpan(text: 'Good morning, '),
-                      WidgetSpan(
-                        alignment: PlaceholderAlignment.middle,
-                        child: CustomAvatar(
-                          size: 22.h,
-                          imageUrl: '',
-                          onTap: () => widget.router.navigateToAccount(context),
-                        ),
+                      CustomAvatar(
+                        size: 40.h,
+                        onTap: () => widget.router.navigateToAccount(context),
+                        imageUrl: '',
                       ),
-                      TextSpan(text: ' '),
-                      TextSpan(text: 'Alexa', style: boldDark),
-                      TextSpan(text: ' You have '),
-                      WidgetSpan(
-                        alignment: PlaceholderAlignment.middle,
-                        child: icon.icCalendar.svg(width: 16.w, height: 16.h),
+                      IconButton(
+                        onPressed: () {},
+                        icon: icon.dashMenu.svg(width: 24, height: 24),
                       ),
-                      TextSpan(text: ' '),
-                      TextSpan(text: '3 meetings', style: boldDark),
-                      TextSpan(text: ', '),
-                      WidgetSpan(
-                        alignment: PlaceholderAlignment.middle,
-                        child: icon.icDoneNew.svg(width: 16.w, height: 16.h),
-                      ),
-                      TextSpan(text: ' '),
-                      TextSpan(text: '3 tasks', style: boldDark),
-                      TextSpan(text: ' and '),
-                      WidgetSpan(
-                        alignment: PlaceholderAlignment.middle,
-                        child: icon.icWalk.svg(width: 16.w, height: 16.h),
-                      ),
-                      TextSpan(text: ' '),
-                      TextSpan(text: '10k steps', style: boldDark),
-                      TextSpan(
-                          text: ' to complete. You\'re mostly free after '),
-                      TextSpan(text: '4 pm', style: boldDark),
-                      TextSpan(text: ' and can call '),
-                      WidgetSpan(
-                        alignment: PlaceholderAlignment.middle,
-                        child: icon.icTelephone.svg(width: 16.w, height: 16.h),
-                      ),
-                      TextSpan(text: ' '),
-                      TextSpan(text: 'your Mom', style: boldDark),
                     ],
                   ),
-                ),
-              ),
-              SizedBox(height: 40.h),
-              Expanded(
-                child: GestureDetector(
-                  onTap: () {},
-                  child: image.flowerFrame.image(
-                    fit: BoxFit.contain,
-                  ),
-                ),
-              ),
-              Padding(
-                padding: EdgeInsets.fromLTRB(20.w, 0, 20.w, 16.h),
-                child: Row(
-                  mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                  children: [
-                    _HomeActionButton(
-                      onTap: () {},
-                      child: icon.icKeyboard.svg(width: 24.w, height: 24.h),
-                    ),
-                    _HomeActionButton(
-                      onTap: () => showModalBottomSheet(
-                        context: context,
-                        builder: (sheetContext) => VoiceAssistantSheet(
-                          sheetContext: sheetContext,
+                  Row(
+                    spacing: 10.w,
+                    children: [
+                      Text(
+                        DashboardFormatter.formatDayOfWeek(now),
+                        style: textStyle.heading.cDMHead64.copyWith(
+                          color: color.textColors.textBrand900,
                         ),
                       ),
-                      child: icon.icVoice.svg(width: 24.w, height: 24.h),
+                      icon.happyMainIcon.svg(
+                        width: 45.w,
+                        height: 45.h,
+                      ),
+                    ],
+                  ),
+                  Text(
+                    DashboardFormatter.formatDayWithSuffix(now),
+                    style: textStyle.body.sfRBody16.copyWith(
+                      color: color.textColors.textBrand900,
                     ),
-                  ],
-                ),
+                  ),
+                  SizedBox(height: 12.h),
+                  RichText(
+                    text: TextSpan(
+                      style: lightStyle,
+                      children: [
+                        TextSpan(text: 'Good morning, '),
+                        WidgetSpan(
+                          alignment: PlaceholderAlignment.middle,
+                          child: CustomAvatar(
+                            size: 24.h,
+                            imageUrl: '',
+                            onTap: () =>
+                                widget.router.navigateToAccount(context),
+                          ),
+                        ),
+                        TextSpan(text: ' '),
+                        TextSpan(text: 'Alexa', style: boldStyle),
+                        TextSpan(text: ' You have '),
+                        WidgetSpan(
+                          alignment: PlaceholderAlignment.middle,
+                          child: icon.dashTime.svg(width: 24.w, height: 24.h),
+                        ),
+                        TextSpan(text: ' '),
+                        TextSpan(text: '3 meetings', style: boldStyle),
+                        TextSpan(text: ', '),
+                        WidgetSpan(
+                          alignment: PlaceholderAlignment.middle,
+                          child: icon.dashTodo.svg(width: 24.w, height: 24.h),
+                        ),
+                        TextSpan(text: ' '),
+                        TextSpan(text: '3 tasks', style: boldStyle),
+                        TextSpan(text: ' and '),
+                        WidgetSpan(
+                          alignment: PlaceholderAlignment.middle,
+                          child: icon.dashHeart.svg(width: 24.w, height: 24.h),
+                        ),
+                        TextSpan(text: ' '),
+                        TextSpan(text: '10k steps', style: boldStyle),
+                        TextSpan(
+                            text: ' to complete. You\'re mostly free after '),
+                        WidgetSpan(
+                          alignment: PlaceholderAlignment.middle,
+                          child: icon.dashClock.svg(width: 24.w, height: 24.h),
+                        ),
+                        TextSpan(text: '4 pm', style: boldStyle),
+                        TextSpan(text: ' and can call '),
+                        WidgetSpan(
+                          alignment: PlaceholderAlignment.middle,
+                          child: icon.dashUsers.svg(width: 24.w, height: 24.h),
+                        ),
+                        TextSpan(text: ' '),
+                        TextSpan(text: 'Someone', style: boldStyle),
+                      ],
+                    ),
+                  ),
+                  SizedBox(height: 30.h),
+                  DashboardIndicatorButton(
+                    onPressed: () => widget.router.navigateToWork(context),
+                    percent: 50,
+                    color: color.button.tertiary300,
+                    height: 98.h,
+                    borderRadius: 20.r,
+                    title: locale.work,
+                    subtitle: "2 Pending Tasks",
+                    icon: icon.dashBriefcase.svg(
+                      width: 36.w,
+                      height: 36.h,
+                    ),
+                    child: PercentRow(
+                      icon: icon.dashPolygon,
+                      percent: '85',
+                    ),
+                  ),
+                  SizedBox(height: 12.h),
+                  DashboardIndicatorButton(
+                    onPressed: () {},
+                    percent: 60,
+                    color: color.button.tertiary300,
+                    height: 98.h,
+                    borderRadius: 20.r,
+                    title: locale.family,
+                    subtitle: "2 Pending Tasks",
+                    icon: icon.dashBriefcase.svg(
+                      width: 36.w,
+                      height: 36.h,
+                    ),
+                    child: PercentRow(
+                      icon: icon.dashPolygon,
+                      percent: '85',
+                    ),
+                  ),
+                  SizedBox(height: 12.h),
+                  DashboardIndicatorButton(
+                    onPressed: () {},
+                    percent: 0,
+                    color: color.button.secondary500,
+                    height: 98.h,
+                    borderRadius: 20.r,
+                    title: locale.money,
+                    subtitle: "2 Pending Tasks",
+                    icon: icon.dashBriefcase.svg(
+                      width: 36.w,
+                      height: 36.h,
+                    ),
+                    child: StartButton(
+                      onPressed: () {},
+                      text: 'Start',
+                    ),
+                  ),
+                  SizedBox(height: 12.h),
+                  DashboardIndicatorButton(
+                    onPressed: () {},
+                    percent: 50,
+                    color: color.button.secondary500,
+                    height: 98.h,
+                    borderRadius: 20.r,
+                    title: locale.health,
+                    subtitle: "2 Pending Tasks",
+                    icon: icon.dashPulse.svg(
+                      width: 36.w,
+                      height: 36.h,
+                    ),
+                    child: StartButton(
+                      onPressed: () {},
+                      text: 'Start',
+                    ),
+                  ),
+                  SizedBox(height: 40.h),
+                ],
               ),
-            ],
+            ),
           ),
         ),
-      ),
-    );
-  }
-}
-
-class _HomeActionButton extends StatelessWidget {
-  const _HomeActionButton({required this.onTap, required this.child});
-
-  final VoidCallback onTap;
-  final Widget child;
-
-  @override
-  Widget build(BuildContext context) {
-    return GestureDetector(
-      onTap: onTap,
-      child: Container(
-        width: 60.w,
-        height: 60.h,
-        decoration: const BoxDecoration(
-          shape: BoxShape.circle,
-          color: Color(0xFFEEEEEE),
-        ),
-        child: Center(child: child),
       ),
     );
   }

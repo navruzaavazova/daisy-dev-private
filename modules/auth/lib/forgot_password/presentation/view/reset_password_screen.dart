@@ -84,10 +84,7 @@ class _ResetPasswordScreenState extends State<ResetPasswordScreen> {
                     height: 87.h,
                     width: 86.w,
                   ),
-                  AuthTitleText(
-                    title: locale.resetPasswordHere,
-                    subtitle: locale.nowChangePassword,
-                  ),
+                 
                   Column(
                     spacing: 10.h,
                     children: [

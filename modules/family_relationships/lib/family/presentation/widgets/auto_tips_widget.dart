@@ -115,7 +115,8 @@ class _AutoTipsWidgetState extends State<AutoTipsWidget> {
                     ),
                   ],
                 ),
-                Expanded(
+                SizedBox(
+                  height: 90.h,
                   child: PageView.builder(
                     controller: _controller,
                     onPageChanged: (v) => setState(() => _page = v),

@@ -27,6 +27,7 @@ class CustomAppBar extends StatelessWidget implements PreferredSizeWidget {
   @override
   Widget build(BuildContext context) {
     return AppBar(
+      actionsPadding: EdgeInsets.only(right: 20.w),
       backgroundColor: appBarBg,
       elevation: 0,
       automaticallyImplyLeading: false,

@@ -53,4 +53,13 @@ class GreenTextColors extends TextColors {
 
   @override
   Color get textGrey900 => DaisyThemeColors.grey900;
+
+  @override
+  Color get textBrand200 => DaisyThemeColors.brand200;
+
+  @override
+  Color get textTertiary600 => DaisyThemeColors.tertiary600;
+
+  @override
+  Color get textGray600 => DaisyThemeColors.gray600;
 }

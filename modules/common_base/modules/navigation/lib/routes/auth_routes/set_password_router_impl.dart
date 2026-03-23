@@ -5,8 +5,8 @@ import 'package:navigation/navigation.dart';
 
 class SetPasswordRouterImpl implements SetPasswordRouter {
   @override
-  void navigateToHome(BuildContext context) => context.router.replace(
-        HomeScreenRoute(skipVerify: true),
+  void navigateToVerify(BuildContext context) => context.router.replace(
+        VerifyScreenRoute(),
       );
 
   @override

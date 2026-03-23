@@ -5,7 +5,13 @@ import 'package:navigation/navigation.dart';
 
 class NameFieldRouterImpl implements NameFieldRouter {
   @override
-  void navigateToVoice(BuildContext context) => context.router.push(
-        VoiceScreenRoute(),
+  void navigateToWelcomeUser({
+    required BuildContext context,
+    required String userName,
+  }) =>
+      context.router.push(
+        WelcomeUserScreenRoute(
+          userName: userName,
+        ),
       );
 }

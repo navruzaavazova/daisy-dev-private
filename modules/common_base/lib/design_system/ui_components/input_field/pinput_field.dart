@@ -8,8 +8,8 @@ class PinputField extends StatelessWidget {
     required this.otpController,
     required this.otpFocusNode,
     required this.textStyle,
-    required this.borderRadius,
-    required this.inputColor,
+    required this.fillColor,
+    required this.borderColor,
     this.width = 46,
     this.height = 44,
     this.onChanged,
@@ -23,14 +23,16 @@ class PinputField extends StatelessWidget {
   final double width;
   final double height;
   final TextStyle textStyle;
-  final double borderRadius;
+
   final Function(String)? onChanged;
   final Function(String)? onCompleted;
   final String? errorText;
-  final InputFieldColors inputColor;
+  final Color fillColor;
+  final Color borderColor;
 
   @override
   Widget build(BuildContext context) {
+    final color = context.themes.colors;
     final bool isError = errorText?.isNotEmpty ?? false;
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
@@ -44,13 +46,13 @@ class PinputField extends StatelessWidget {
             width: width,
             height: height,
             textStyle: textStyle.copyWith(
-              color: isError ? inputColor.inputError : inputColor.activeColor,
+              color: isError ? color.inputField.inputError : color.textColors.textBrand700,
             ),
             decoration: BoxDecoration(
-              color: inputColor.bgActive,
-              borderRadius: BorderRadius.circular(borderRadius),
+              shape: BoxShape.circle,
+              color: fillColor,
               border: Border.all(
-                color: isError ? inputColor.inputError : inputColor.activeColor,
+                color: isError ? color.inputField.inputError : borderColor,
               ),
             ),
           ),
@@ -64,7 +66,7 @@ class PinputField extends StatelessWidget {
           ),
           child: Text(
             errorText ?? '',
-            style: TextStyle(color: inputColor.inputError),
+            style: TextStyle(color: color.inputField.inputError),
           ),
         )
       ],

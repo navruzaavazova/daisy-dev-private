@@ -15,12 +15,14 @@ class SignUpScreen extends StatefulWidget {
 }
 
 class _SignUpScreenState extends State<SignUpScreen> {
+  late final Stream<int> _dotStream;
 
   @override
   void initState() {
     super.initState();
+    _dotStream = Stream.periodic(const Duration(milliseconds: 500), (i) => (i % 3) + 1);
     Future.delayed(const Duration(seconds: 3), () {
-      widget.router.navigateToCreateAccount(context);
+      if (mounted) widget.router.navigateToCreateAccount(context);
     });
   }
 
@@ -47,26 +49,34 @@ class _SignUpScreenState extends State<SignUpScreen> {
             crossAxisAlignment: CrossAxisAlignment.center,
             mainAxisAlignment: MainAxisAlignment.start,
             children: [
-              Align(
-                alignment: Alignment.centerLeft,
-                child: Text(
-                  locale.signUp,
-                  style: textStyle.heading.cDSBHead36.copyWith(
-                    color: color.textColors.textBrand700,
+              Padding(
+                padding: EdgeInsets.symmetric(horizontal: 12.w),
+                child: Align(
+                  alignment: Alignment.centerLeft,
+                  child: Text(
+                    locale.signUp,
+                    style: textStyle.heading.cDSBHead36.copyWith(
+                      color: color.textColors.textBrand700,
+                    ),
                   ),
                 ),
               ),
               Divider(
                 height: 1.h,
                 color: color.progressColors.lineGrey400,
+                indent: 12.w,
+                endIndent: 12.w,
               ),
-             Spacer(),
-              image.aiPetal.image(
-                fit: BoxFit.cover,
-                width: 300,
-                height: 300,
+              Spacer(),
+              Hero(
+                tag: 'aiPetal',
+                child: image.newAiPetal.image(
+                  fit: BoxFit.cover,
+                  width: 300,
+                  height: 300,
+                ),
               ),
-             Spacer(),
+              Spacer(),
               Text(
                 locale.hereHelpNotice,
                 textAlign: TextAlign.center,
@@ -75,11 +85,18 @@ class _SignUpScreenState extends State<SignUpScreen> {
                 ),
               ),
               SizedBox(height: 12.h),
-              Text(
-                '${locale.letsBegin}...',
-                style: textStyle.heading.cDRHead36.copyWith(
-                  color: color.textColors.textGrey700,
-                ),
+              StreamBuilder<int>(
+                stream: _dotStream,
+                initialData: 1,
+                builder: (context, snapshot) {
+                  final dots = '.' * (snapshot.data ?? 1);
+                  return Text(
+                    '${locale.letsBegin}$dots',
+                    style: textStyle.heading.cDRHead36.copyWith(
+                      color: color.textColors.textGrey700,
+                    ),
+                  );
+                },
               ),
               SizedBox(height: 40.h),
             ],

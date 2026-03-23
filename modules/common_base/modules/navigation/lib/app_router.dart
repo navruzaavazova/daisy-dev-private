@@ -21,6 +21,10 @@ class AppRouter extends RootStackRouter {
       path: RoutesPath.onboardingWelcome,
     ),
     CustomRoute(
+      page: BackAgainScreenRoute.page,
+      path: RoutesPath.backAgain,
+    ),
+    CustomRoute(
       page: SignInScreenRoute.page,
       path: RoutesPath.signIn,
     ),
@@ -49,10 +53,7 @@ class AppRouter extends RootStackRouter {
       page: ResetPasswordScreenRoute.page,
       path: RoutesPath.resetPassword,
     ),
-    CustomRoute(
-      page: EmailSentScreenRoute.page,
-      path: RoutesPath.emailSent,
-    ),
+    
     CustomRoute(
       page: WelcomeSignScreenRoute.page,
       transitionsBuilder: TransitionsBuilders.fadeIn,
@@ -66,6 +67,11 @@ class AppRouter extends RootStackRouter {
     CustomRoute(
       page: NameIntroScreenRoute.page,
       path: RoutesPath.nameIntro,
+    ),
+    CustomRoute(
+      page: WelcomeUserScreenRoute.page,
+      path: RoutesPath.welcomeUser,
+      transitionsBuilder: TransitionsBuilders.fadeIn,
     ),
     CustomRoute(
       page: NameFieldScreenRoute.page,
@@ -82,6 +88,14 @@ class AppRouter extends RootStackRouter {
     CustomRoute(
       page: SetPasswordScreenRoute.page,
       path: RoutesPath.setPassword,
+    ),
+    CustomRoute(
+      page: VerifyScreenRoute.page,
+      path: RoutesPath.verify,
+    ),
+    CustomRoute(
+      page: InfoSavedScreenRoute.page,
+      path: RoutesPath.infoSaved,
     ),
     CustomRoute(
       page: WorkStudyScreenRoute.page,

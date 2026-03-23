@@ -1,1 +1,0 @@
-enum Phase { loading, intro, form }

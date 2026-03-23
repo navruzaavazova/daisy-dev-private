@@ -113,7 +113,6 @@ class _SignInScreenState extends State<SignInScreen> {
                           color: color.textColors.textStaticBlack,
                         ),
                       ),
-
                       SignInTextForm(
                         emailController: emailController,
                         passwordController: passwordController,
@@ -141,8 +140,9 @@ class _SignInScreenState extends State<SignInScreen> {
                               widget.router.navigateToForgotPassword(context),
                         ),
                       ),
-
                       GlowingButton(
+                        onPressed: () =>
+                            widget.router.navigateToSignUp(context),
                         borderRadius: 40.r,
                         glassColor: Colors.white.withValues(alpha: 0.08),
                         height: 71.h,
@@ -156,45 +156,25 @@ class _SignInScreenState extends State<SignInScreen> {
                           ),
                         ),
                       ),
-
-                      // LiquidGlassLayer(
-                      //   settings: LiquidGlassSettings(
-                      //     thickness: 28,
-                      //     blur: 10,
-                      //     lightIntensity: 1.0,
-                      //     chromaticAberration: 0.4,
-                      //     saturation: 1.0,
-                      //     refractiveIndex: 1.36,
-                      //     glassColor: Colors.white.withValues(alpha: 0.15),
-                      //     lightAngle: 0.6 * 3.14,
-                      //   ),
-                      //   child: LiquidGlass(
-                      //     shape: LiquidRoundedSuperellipse(
-                      //       borderRadius: 40.r,
-                      //     ),
-                      //     child: SizedBox(
-                      //       height: 71,
-                      //       width: double.infinity,
-                      //       child: Center(
-                      //         child: Text(
-                      //           locale.signUp,
-                      //           style: textStyle.body.pMBody20.copyWith(
-                      //             color: const Color(0xFF0C1B2C),
-                      //           ),
-                      //         ),
-                      //       ),
-                      //     ),
-                      //   ),
-                      // ),
-
                       SizedBox(height: 10.h),
                       CustomButton(
-                        onPressed: () => context.read<SignInBloc>().add(
-                              SetSignInEvent(
-                                email: emailController.text,
-                                password: passwordController.text,
+                        onPressed: () {
+                          // context.read<SignInBloc>().add(
+                          //     SetSignInEvent(
+                          //       email: emailController.text,
+                          //       password: passwordController.text,
+                          //     ),
+                          //   );
+                          showDialog(
+                            context: context,
+                            builder: (context) => WelcomeBackAlert(
+                              goHome: () => widget.router.navigateToMainScreen(
+                                context: context,
+                                skipVerify: true,
                               ),
                             ),
+                          );
+                        },
                         isLoading: isLoading,
                         borderRadius: 40.r,
                         buttonColor: color.button.bgDark200,
