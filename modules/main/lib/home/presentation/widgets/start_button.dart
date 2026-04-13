@@ -11,6 +11,7 @@ class StartButton extends StatelessWidget {
     final color = context.themes.colors;
     final textStyle = context.themes.textStyles;
     return GlowingButton(
+      borderColor: color.button.bgDark200.withValues(alpha: 0.05),
       onPressed: onPressed,
       borderRadius: 100.r,
       height: 52.h,

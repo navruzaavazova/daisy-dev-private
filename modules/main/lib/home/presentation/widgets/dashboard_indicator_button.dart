@@ -48,7 +48,7 @@ class DashboardIndicatorButton extends StatelessWidget {
             width: double.infinity,
             decoration: BoxDecoration(
               borderRadius: BorderRadius.circular(borderRadius),
-              color: buttonColor.tertiary100.withOpacity(0.3),
+              color: buttonColor.bgSecondary,
             ),
             child: Stack(
               children: [
@@ -57,7 +57,17 @@ class DashboardIndicatorButton extends StatelessWidget {
                   width: progressWidth,
                   decoration: BoxDecoration(
                     borderRadius: BorderRadius.circular(borderRadius),
-                    color: color,
+                    gradient: LinearGradient(
+                      begin: Alignment.centerLeft,
+                      end: Alignment.centerRight,
+                      stops: [0.0, 0.2, 1.0],
+                      colors: [
+                        Color(0xffD9D9D9).withValues(alpha: 0.4),
+                        color.withValues(alpha: 0.3),
+
+                        color,
+                      ],
+                    ),
                   ),
                 ),
                 Padding(

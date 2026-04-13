@@ -32,4 +32,6 @@ abstract class ButtonColors {
   Color get tertiary300;
 
   Color get secondary500;
+
+  Color get bgSub;
 }

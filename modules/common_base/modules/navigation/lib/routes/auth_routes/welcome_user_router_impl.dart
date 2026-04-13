@@ -5,7 +5,7 @@ import 'package:navigation/navigation.dart';
 
 class WelcomeUserRouterImpl implements WelcomeUserRouter {
   @override
-  void navigateToVoice(BuildContext context) => context.router.push(
-        VoiceScreenRoute(),
+  void navigateToOnboardingVoice(BuildContext context) => context.router.push(
+        OnboardingVoiceScreenRoute(),
       );
 }

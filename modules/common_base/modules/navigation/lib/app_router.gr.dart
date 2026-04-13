@@ -34,22 +34,22 @@ import 'package:navigation/wrappers/auth_wrappers/name_field_screen_wrapper.dart
     as _i33;
 import 'package:navigation/wrappers/auth_wrappers/name_intro_screen_wrapper.dart'
     as _i34;
+import 'package:navigation/wrappers/auth_wrappers/onboarding_voice_screen_wrapper.dart'
+    as _i35;
 import 'package:navigation/wrappers/auth_wrappers/reset_password_screen_wrapper.dart'
-    as _i38;
-import 'package:navigation/wrappers/auth_wrappers/set_password_screen_wrapper.dart'
     as _i39;
-import 'package:navigation/wrappers/auth_wrappers/sign_in_screen_wrapper.dart'
+import 'package:navigation/wrappers/auth_wrappers/set_password_screen_wrapper.dart'
     as _i40;
-import 'package:navigation/wrappers/auth_wrappers/sign_up_screen_wrapper.dart'
+import 'package:navigation/wrappers/auth_wrappers/sign_in_screen_wrapper.dart'
     as _i41;
+import 'package:navigation/wrappers/auth_wrappers/sign_up_screen_wrapper.dart'
+    as _i42;
 import 'package:navigation/wrappers/auth_wrappers/start_screen_wrapper.dart'
-    as _i43;
+    as _i44;
 import 'package:navigation/wrappers/auth_wrappers/verify_otp_screen_wrapper.dart'
-    as _i48;
-import 'package:navigation/wrappers/auth_wrappers/verify_screen_wrapper.dart'
     as _i49;
-import 'package:navigation/wrappers/auth_wrappers/voice_screen_wrapper.dart'
-    as _i51;
+import 'package:navigation/wrappers/auth_wrappers/verify_screen_wrapper.dart'
+    as _i50;
 import 'package:navigation/wrappers/auth_wrappers/welcome_sign_screen_wrapper.dart'
     as _i53;
 import 'package:navigation/wrappers/auth_wrappers/welcome_user_screen_wrapper.dart'
@@ -80,20 +80,20 @@ import 'package:navigation/wrappers/onboarding_wrappers/list_screen_wrapper.dart
 import 'package:navigation/wrappers/onboarding_wrappers/mic_access_screen_wrapper.dart'
     as _i29;
 import 'package:navigation/wrappers/onboarding_wrappers/terms_policy_screen_wrapper.dart'
-    as _i46;
+    as _i47;
 import 'package:navigation/wrappers/onboarding_wrappers/video_screen_wrapper.dart'
-    as _i50;
+    as _i51;
 import 'package:navigation/wrappers/onboarding_wrappers/welcome_screen_wrapper.dart'
     as _i52;
-import 'package:navigation/wrappers/payment_result_screen_wrapper.dart' as _i35;
-import 'package:navigation/wrappers/report_screen_wrapper.dart' as _i36;
-import 'package:navigation/wrappers/splash_screen_wrapper.dart' as _i42;
+import 'package:navigation/wrappers/payment_result_screen_wrapper.dart' as _i36;
+import 'package:navigation/wrappers/report_screen_wrapper.dart' as _i37;
+import 'package:navigation/wrappers/splash_screen_wrapper.dart' as _i43;
 import 'package:navigation/wrappers/subscription_status_screen_wrapper.dart'
-    as _i44;
-import 'package:navigation/wrappers/upgrade_plan_screen_wrapper.dart' as _i47;
+    as _i45;
+import 'package:navigation/wrappers/upgrade_plan_screen_wrapper.dart' as _i48;
 import 'package:navigation/wrappers/work_study_screen_wrapper.dart' as _i55;
-import 'package:reports/reports.dart' as _i37;
-import 'package:subscription/subscription.dart' as _i45;
+import 'package:reports/reports.dart' as _i38;
+import 'package:subscription/subscription.dart' as _i46;
 
 /// generated route for
 /// [_i1.AccountOptionsScreenWrapper]
@@ -1118,7 +1118,23 @@ class NameIntroScreenRoute extends _i56.PageRouteInfo<void> {
 }
 
 /// generated route for
-/// [_i35.PaymentResultScreenWrapper]
+/// [_i35.OnboardingVoiceScreenWrapper]
+class OnboardingVoiceScreenRoute extends _i56.PageRouteInfo<void> {
+  const OnboardingVoiceScreenRoute({List<_i56.PageRouteInfo>? children})
+      : super(OnboardingVoiceScreenRoute.name, initialChildren: children);
+
+  static const String name = 'OnboardingVoiceScreenRoute';
+
+  static _i56.PageInfo page = _i56.PageInfo(
+    name,
+    builder: (data) {
+      return const _i35.OnboardingVoiceScreenWrapper();
+    },
+  );
+}
+
+/// generated route for
+/// [_i36.PaymentResultScreenWrapper]
 class PaymentResultScreenRoute
     extends _i56.PageRouteInfo<PaymentResultScreenRouteArgs> {
   PaymentResultScreenRoute({
@@ -1137,7 +1153,7 @@ class PaymentResultScreenRoute
     name,
     builder: (data) {
       final args = data.argsAs<PaymentResultScreenRouteArgs>();
-      return _i35.PaymentResultScreenWrapper(
+      return _i36.PaymentResultScreenWrapper(
         key: args.key,
         isSuccess: args.isSuccess,
       );
@@ -1169,11 +1185,11 @@ class PaymentResultScreenRouteArgs {
 }
 
 /// generated route for
-/// [_i36.ReportScreenWrapper]
+/// [_i37.ReportScreenWrapper]
 class ReportScreenRoute extends _i56.PageRouteInfo<ReportScreenRouteArgs> {
   ReportScreenRoute({
     _i57.Key? key,
-    _i37.ReportsDiModule module = const _i37.ReportsDiModule(),
+    _i38.ReportsDiModule module = const _i38.ReportsDiModule(),
     List<_i56.PageRouteInfo>? children,
   }) : super(
           ReportScreenRoute.name,
@@ -1189,7 +1205,7 @@ class ReportScreenRoute extends _i56.PageRouteInfo<ReportScreenRouteArgs> {
       final args = data.argsAs<ReportScreenRouteArgs>(
         orElse: () => const ReportScreenRouteArgs(),
       );
-      return _i36.ReportScreenWrapper(key: args.key, module: args.module);
+      return _i37.ReportScreenWrapper(key: args.key, module: args.module);
     },
   );
 }
@@ -1197,12 +1213,12 @@ class ReportScreenRoute extends _i56.PageRouteInfo<ReportScreenRouteArgs> {
 class ReportScreenRouteArgs {
   const ReportScreenRouteArgs({
     this.key,
-    this.module = const _i37.ReportsDiModule(),
+    this.module = const _i38.ReportsDiModule(),
   });
 
   final _i57.Key? key;
 
-  final _i37.ReportsDiModule module;
+  final _i38.ReportsDiModule module;
 
   @override
   String toString() {
@@ -1221,7 +1237,7 @@ class ReportScreenRouteArgs {
 }
 
 /// generated route for
-/// [_i38.ResetPasswordScreenWrapper]
+/// [_i39.ResetPasswordScreenWrapper]
 class ResetPasswordScreenRoute
     extends _i56.PageRouteInfo<ResetPasswordScreenRouteArgs> {
   ResetPasswordScreenRoute({
@@ -1247,7 +1263,7 @@ class ResetPasswordScreenRoute
     name,
     builder: (data) {
       final args = data.argsAs<ResetPasswordScreenRouteArgs>();
-      return _i38.ResetPasswordScreenWrapper(
+      return _i39.ResetPasswordScreenWrapper(
         key: args.key,
         email: args.email,
         otp: args.otp,
@@ -1294,7 +1310,7 @@ class ResetPasswordScreenRouteArgs {
 }
 
 /// generated route for
-/// [_i39.SetPasswordScreenWrapper]
+/// [_i40.SetPasswordScreenWrapper]
 class SetPasswordScreenRoute extends _i56.PageRouteInfo<void> {
   const SetPasswordScreenRoute({List<_i56.PageRouteInfo>? children})
       : super(SetPasswordScreenRoute.name, initialChildren: children);
@@ -1304,13 +1320,13 @@ class SetPasswordScreenRoute extends _i56.PageRouteInfo<void> {
   static _i56.PageInfo page = _i56.PageInfo(
     name,
     builder: (data) {
-      return const _i39.SetPasswordScreenWrapper();
+      return const _i40.SetPasswordScreenWrapper();
     },
   );
 }
 
 /// generated route for
-/// [_i40.SignInScreenWrapper]
+/// [_i41.SignInScreenWrapper]
 class SignInScreenRoute extends _i56.PageRouteInfo<SignInScreenRouteArgs> {
   SignInScreenRoute({
     _i57.Key? key,
@@ -1330,7 +1346,7 @@ class SignInScreenRoute extends _i56.PageRouteInfo<SignInScreenRouteArgs> {
       final args = data.argsAs<SignInScreenRouteArgs>(
         orElse: () => const SignInScreenRouteArgs(),
       );
-      return _i40.SignInScreenWrapper(key: args.key, module: args.module);
+      return _i41.SignInScreenWrapper(key: args.key, module: args.module);
     },
   );
 }
@@ -1362,7 +1378,7 @@ class SignInScreenRouteArgs {
 }
 
 /// generated route for
-/// [_i41.SignUpScreenWrapper]
+/// [_i42.SignUpScreenWrapper]
 class SignUpScreenRoute extends _i56.PageRouteInfo<SignUpScreenRouteArgs> {
   SignUpScreenRoute({
     _i57.Key? key,
@@ -1382,7 +1398,7 @@ class SignUpScreenRoute extends _i56.PageRouteInfo<SignUpScreenRouteArgs> {
       final args = data.argsAs<SignUpScreenRouteArgs>(
         orElse: () => const SignUpScreenRouteArgs(),
       );
-      return _i41.SignUpScreenWrapper(key: args.key, module: args.module);
+      return _i42.SignUpScreenWrapper(key: args.key, module: args.module);
     },
   );
 }
@@ -1414,7 +1430,7 @@ class SignUpScreenRouteArgs {
 }
 
 /// generated route for
-/// [_i42.SplashScreenWrapper]
+/// [_i43.SplashScreenWrapper]
 class SplashScreenRoute extends _i56.PageRouteInfo<SplashScreenRouteArgs> {
   SplashScreenRoute({
     _i57.Key? key,
@@ -1434,7 +1450,7 @@ class SplashScreenRoute extends _i56.PageRouteInfo<SplashScreenRouteArgs> {
       final args = data.argsAs<SplashScreenRouteArgs>(
         orElse: () => const SplashScreenRouteArgs(),
       );
-      return _i42.SplashScreenWrapper(key: args.key, module: args.module);
+      return _i43.SplashScreenWrapper(key: args.key, module: args.module);
     },
   );
 }
@@ -1466,7 +1482,7 @@ class SplashScreenRouteArgs {
 }
 
 /// generated route for
-/// [_i43.StartScreenWrapper]
+/// [_i44.StartScreenWrapper]
 class StartScreenRoute extends _i56.PageRouteInfo<void> {
   const StartScreenRoute({List<_i56.PageRouteInfo>? children})
       : super(StartScreenRoute.name, initialChildren: children);
@@ -1476,19 +1492,19 @@ class StartScreenRoute extends _i56.PageRouteInfo<void> {
   static _i56.PageInfo page = _i56.PageInfo(
     name,
     builder: (data) {
-      return const _i43.StartScreenWrapper();
+      return const _i44.StartScreenWrapper();
     },
   );
 }
 
 /// generated route for
-/// [_i44.SubscriptionStatusScreenWrapper]
+/// [_i45.SubscriptionStatusScreenWrapper]
 class SubscriptionStatusScreenRoute
     extends _i56.PageRouteInfo<SubscriptionStatusScreenRouteArgs> {
   SubscriptionStatusScreenRoute({
     _i57.Key? key,
-    _i45.SubscriptionStatusDiModule module =
-        const _i45.SubscriptionStatusDiModule(),
+    _i46.SubscriptionStatusDiModule module =
+        const _i46.SubscriptionStatusDiModule(),
     List<_i56.PageRouteInfo>? children,
   }) : super(
           SubscriptionStatusScreenRoute.name,
@@ -1504,7 +1520,7 @@ class SubscriptionStatusScreenRoute
       final args = data.argsAs<SubscriptionStatusScreenRouteArgs>(
         orElse: () => const SubscriptionStatusScreenRouteArgs(),
       );
-      return _i44.SubscriptionStatusScreenWrapper(
+      return _i45.SubscriptionStatusScreenWrapper(
         key: args.key,
         module: args.module,
       );
@@ -1515,12 +1531,12 @@ class SubscriptionStatusScreenRoute
 class SubscriptionStatusScreenRouteArgs {
   const SubscriptionStatusScreenRouteArgs({
     this.key,
-    this.module = const _i45.SubscriptionStatusDiModule(),
+    this.module = const _i46.SubscriptionStatusDiModule(),
   });
 
   final _i57.Key? key;
 
-  final _i45.SubscriptionStatusDiModule module;
+  final _i46.SubscriptionStatusDiModule module;
 
   @override
   String toString() {
@@ -1539,7 +1555,7 @@ class SubscriptionStatusScreenRouteArgs {
 }
 
 /// generated route for
-/// [_i46.TermsPolicyScreenWrapper]
+/// [_i47.TermsPolicyScreenWrapper]
 class TermsPolicyScreenRoute extends _i56.PageRouteInfo<void> {
   const TermsPolicyScreenRoute({List<_i56.PageRouteInfo>? children})
       : super(TermsPolicyScreenRoute.name, initialChildren: children);
@@ -1549,19 +1565,19 @@ class TermsPolicyScreenRoute extends _i56.PageRouteInfo<void> {
   static _i56.PageInfo page = _i56.PageInfo(
     name,
     builder: (data) {
-      return const _i46.TermsPolicyScreenWrapper();
+      return const _i47.TermsPolicyScreenWrapper();
     },
   );
 }
 
 /// generated route for
-/// [_i47.UpgradePlanScreenWrapper]
+/// [_i48.UpgradePlanScreenWrapper]
 class UpgradePlanScreenRoute
     extends _i56.PageRouteInfo<UpgradePlanScreenRouteArgs> {
   UpgradePlanScreenRoute({
     _i57.Key? key,
-    _i45.SubscriptionPlanDiModule module =
-        const _i45.SubscriptionPlanDiModule(),
+    _i46.SubscriptionPlanDiModule module =
+        const _i46.SubscriptionPlanDiModule(),
     List<_i56.PageRouteInfo>? children,
   }) : super(
           UpgradePlanScreenRoute.name,
@@ -1577,7 +1593,7 @@ class UpgradePlanScreenRoute
       final args = data.argsAs<UpgradePlanScreenRouteArgs>(
         orElse: () => const UpgradePlanScreenRouteArgs(),
       );
-      return _i47.UpgradePlanScreenWrapper(key: args.key, module: args.module);
+      return _i48.UpgradePlanScreenWrapper(key: args.key, module: args.module);
     },
   );
 }
@@ -1585,12 +1601,12 @@ class UpgradePlanScreenRoute
 class UpgradePlanScreenRouteArgs {
   const UpgradePlanScreenRouteArgs({
     this.key,
-    this.module = const _i45.SubscriptionPlanDiModule(),
+    this.module = const _i46.SubscriptionPlanDiModule(),
   });
 
   final _i57.Key? key;
 
-  final _i45.SubscriptionPlanDiModule module;
+  final _i46.SubscriptionPlanDiModule module;
 
   @override
   String toString() {
@@ -1609,7 +1625,7 @@ class UpgradePlanScreenRouteArgs {
 }
 
 /// generated route for
-/// [_i48.VerifyOtpScreenWrapper]
+/// [_i49.VerifyOtpScreenWrapper]
 class VerifyOtpScreenRoute
     extends _i56.PageRouteInfo<VerifyOtpScreenRouteArgs> {
   VerifyOtpScreenRoute({
@@ -1630,7 +1646,7 @@ class VerifyOtpScreenRoute
     name,
     builder: (data) {
       final args = data.argsAs<VerifyOtpScreenRouteArgs>();
-      return _i48.VerifyOtpScreenWrapper(
+      return _i49.VerifyOtpScreenWrapper(
         email: args.email,
         module: args.module,
         key: args.key,
@@ -1669,7 +1685,7 @@ class VerifyOtpScreenRouteArgs {
 }
 
 /// generated route for
-/// [_i49.VerifyScreenWrapper]
+/// [_i50.VerifyScreenWrapper]
 class VerifyScreenRoute extends _i56.PageRouteInfo<void> {
   const VerifyScreenRoute({List<_i56.PageRouteInfo>? children})
       : super(VerifyScreenRoute.name, initialChildren: children);
@@ -1679,13 +1695,13 @@ class VerifyScreenRoute extends _i56.PageRouteInfo<void> {
   static _i56.PageInfo page = _i56.PageInfo(
     name,
     builder: (data) {
-      return const _i49.VerifyScreenWrapper();
+      return const _i50.VerifyScreenWrapper();
     },
   );
 }
 
 /// generated route for
-/// [_i50.VideoScreenWrapper]
+/// [_i51.VideoScreenWrapper]
 class VideoScreenRoute extends _i56.PageRouteInfo<void> {
   const VideoScreenRoute({List<_i56.PageRouteInfo>? children})
       : super(VideoScreenRoute.name, initialChildren: children);
@@ -1695,23 +1711,7 @@ class VideoScreenRoute extends _i56.PageRouteInfo<void> {
   static _i56.PageInfo page = _i56.PageInfo(
     name,
     builder: (data) {
-      return const _i50.VideoScreenWrapper();
-    },
-  );
-}
-
-/// generated route for
-/// [_i51.VoiceScreenWrapper]
-class VoiceScreenRoute extends _i56.PageRouteInfo<void> {
-  const VoiceScreenRoute({List<_i56.PageRouteInfo>? children})
-      : super(VoiceScreenRoute.name, initialChildren: children);
-
-  static const String name = 'VoiceScreenRoute';
-
-  static _i56.PageInfo page = _i56.PageInfo(
-    name,
-    builder: (data) {
-      return const _i51.VoiceScreenWrapper();
+      return const _i51.VideoScreenWrapper();
     },
   );
 }

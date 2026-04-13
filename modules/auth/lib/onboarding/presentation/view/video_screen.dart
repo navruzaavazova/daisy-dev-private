@@ -74,7 +74,9 @@ class VideoScreen extends StatelessWidget {
                     child: Row(
                       mainAxisAlignment: MainAxisAlignment.spaceBetween,
                       children: [
-                        icon.play.svg(width: 24.w, height: 24.h),
+                        GestureDetector(
+                          onTap: () => router.navigateToHome(context),
+                          child: icon.play.svg(width: 24.w, height: 24.h)),
                         GlowingButton(
                           onPressed: () => router.navigateToList(context),
                           glassColor: Colors.black.withValues(alpha: 0.08),

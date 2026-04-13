@@ -94,83 +94,17 @@ abstract class L10n {
   /// A list of this localizations delegate's supported locales.
   static const List<Locale> supportedLocales = <Locale>[Locale('en')];
 
-  /// No description provided for @workStudy.
+  /// No description provided for @serverErrorTitle.
   ///
   /// In en, this message translates to:
-  /// **'Work & Study'**
-  String get workStudy;
+  /// **'Server Error'**
+  String get serverErrorTitle;
 
-  /// No description provided for @statics.
+  /// No description provided for @serverErrorSubtitle.
   ///
   /// In en, this message translates to:
-  /// **'Statistics'**
-  String get statics;
-
-  /// No description provided for @planned.
-  ///
-  /// In en, this message translates to:
-  /// **'Planned'**
-  String get planned;
-
-  /// No description provided for @completed.
-  ///
-  /// In en, this message translates to:
-  /// **'Completed'**
-  String get completed;
-
-  /// No description provided for @allEvent.
-  ///
-  /// In en, this message translates to:
-  /// **'All event'**
-  String get allEvent;
-
-  /// No description provided for @editRemove.
-  ///
-  /// In en, this message translates to:
-  /// **'Edit/Remove'**
-  String get editRemove;
-
-  /// No description provided for @addEvent.
-  ///
-  /// In en, this message translates to:
-  /// **'Add Event'**
-  String get addEvent;
-
-  /// No description provided for @title.
-  ///
-  /// In en, this message translates to:
-  /// **'Title'**
-  String get title;
-
-  /// No description provided for @description.
-  ///
-  /// In en, this message translates to:
-  /// **'Description'**
-  String get description;
-
-  /// No description provided for @startDate.
-  ///
-  /// In en, this message translates to:
-  /// **'Start date'**
-  String get startDate;
-
-  /// No description provided for @endDate.
-  ///
-  /// In en, this message translates to:
-  /// **'End date'**
-  String get endDate;
-
-  /// No description provided for @category.
-  ///
-  /// In en, this message translates to:
-  /// **'Category'**
-  String get category;
-
-  /// No description provided for @status.
-  ///
-  /// In en, this message translates to:
-  /// **'Status'**
-  String get status;
+  /// **'Some trouble with server. Please try again later'**
+  String get serverErrorSubtitle;
 
   /// No description provided for @notCompleted.
   ///
@@ -184,11 +118,11 @@ abstract class L10n {
   /// **'In progress'**
   String get inProgress;
 
-  /// No description provided for @tasks.
+  /// No description provided for @completed.
   ///
   /// In en, this message translates to:
-  /// **'Tasks'**
-  String get tasks;
+  /// **'Completed'**
+  String get completed;
 
   /// No description provided for @meetings.
   ///
@@ -196,95 +130,83 @@ abstract class L10n {
   /// **'Meetings'**
   String get meetings;
 
-  /// No description provided for @calls.
+  /// No description provided for @tasks.
   ///
   /// In en, this message translates to:
-  /// **'Calls'**
-  String get calls;
+  /// **'Tasks'**
+  String get tasks;
 
-  /// No description provided for @projects.
+  /// No description provided for @okay.
   ///
   /// In en, this message translates to:
-  /// **'Projects'**
-  String get projects;
+  /// **'Ok'**
+  String get okay;
 
-  /// No description provided for @reports.
+  /// No description provided for @yes.
   ///
   /// In en, this message translates to:
-  /// **'Reports'**
-  String get reports;
+  /// **'Yes'**
+  String get yes;
 
-  /// No description provided for @study.
+  /// No description provided for @noo.
   ///
   /// In en, this message translates to:
-  /// **'Study'**
-  String get study;
+  /// **'No'**
+  String get noo;
 
-  /// No description provided for @add.
+  /// No description provided for @pm.
   ///
   /// In en, this message translates to:
-  /// **'Add'**
-  String get add;
+  /// **'PM'**
+  String get pm;
 
-  /// No description provided for @cancel.
+  /// No description provided for @am.
   ///
   /// In en, this message translates to:
-  /// **'Cancel'**
-  String get cancel;
+  /// **'AM'**
+  String get am;
 
-  /// No description provided for @edit.
+  /// No description provided for @sun.
   ///
   /// In en, this message translates to:
-  /// **'Edit'**
-  String get edit;
+  /// **'SUN'**
+  String get sun;
 
-  /// No description provided for @allActivity.
+  /// No description provided for @mon.
   ///
   /// In en, this message translates to:
-  /// **'All activity'**
-  String get allActivity;
+  /// **'MON'**
+  String get mon;
 
-  /// No description provided for @failed.
+  /// No description provided for @tue.
   ///
   /// In en, this message translates to:
-  /// **'Failed to load data. Please try again'**
-  String get failed;
+  /// **'TUE'**
+  String get tue;
 
-  /// No description provided for @eventAdded.
+  /// No description provided for @wed.
   ///
   /// In en, this message translates to:
-  /// **'Event added. You can see it on the Events page'**
-  String get eventAdded;
+  /// **'WED'**
+  String get wed;
 
-  /// No description provided for @activtiyAdded.
+  /// No description provided for @thu.
   ///
   /// In en, this message translates to:
-  /// **'Activity added. You can see it on the Activities page'**
-  String get activtiyAdded;
+  /// **'THU'**
+  String get thu;
 
-  /// No description provided for @addActivity.
+  /// No description provided for @fri.
   ///
   /// In en, this message translates to:
-  /// **'Add Activity'**
-  String get addActivity;
+  /// **'FRI'**
+  String get fri;
 
-  /// No description provided for @noActivitiesYet.
+  /// No description provided for @sat.
   ///
   /// In en, this message translates to:
-  /// **'No activities yet, add one by pressing +'**
-  String get noActivitiesYet;
-
-  /// No description provided for @oops.
-  ///
-  /// In en, this message translates to:
-  /// **'Oops! Something went wrong. Try again.'**
-  String get oops;
-
-  /// No description provided for @canNotBeEmpty.
-  ///
-  /// In en, this message translates to:
-  /// **'is cannot be empty'**
-  String get canNotBeEmpty;
+  /// **'SAT'**
+  String get sat;
 }
 
 class _L10nDelegate extends LocalizationsDelegate<L10n> {

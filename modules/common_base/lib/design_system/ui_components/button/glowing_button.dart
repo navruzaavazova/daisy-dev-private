@@ -9,6 +9,7 @@ class GlowingButton extends StatelessWidget {
     required this.height,
     required this.width,
     required this.glassColor,
+    this.borderColor,
     super.key,
   });
 
@@ -18,11 +19,11 @@ class GlowingButton extends StatelessWidget {
   final double height;
   final double width;
   final Color glassColor;
+  final Color? borderColor;
 
   @override
   Widget build(BuildContext context) {
-    //  final light = AlwaysStoppedAnimation(3.14 / 4);
-    //  final color = context.themes.colors;
+    final color = context.themes.colors;
     return GestureDetector(
       onTap: onPressed,
       child: LiquidGlassLayer(
@@ -40,11 +41,18 @@ class GlowingButton extends StatelessWidget {
             child: LiquidGlass(
               shape: LiquidRoundedSuperellipse(
                 borderRadius: borderRadius,
-                side: BorderSide(color: Colors.white.withValues(alpha: 0.07)),
+                side: BorderSide(
+                  color: borderColor ??
+                      color.button.bgSecondary.withValues(
+                        alpha: 0.07,
+                      ),
+                ),
               ),
               child: GlassGlow(
                 glowRadius: 2.6,
-                glowColor: Colors.white.withValues(alpha: 0.07),
+                glowColor: color.button.bgSecondary.withValues(
+                  alpha: 0.04,
+                ),
                 child: GestureDetector(
                   behavior: HitTestBehavior.opaque,
                   child: SizedBox(

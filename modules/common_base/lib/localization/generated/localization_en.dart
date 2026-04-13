@@ -11,43 +11,11 @@ class L10nEn extends L10n {
   L10nEn([String locale = 'en']) : super(locale);
 
   @override
-  String get workStudy => 'Work & Study';
+  String get serverErrorTitle => 'Server Error';
 
   @override
-  String get statics => 'Statistics';
-
-  @override
-  String get planned => 'Planned';
-
-  @override
-  String get completed => 'Completed';
-
-  @override
-  String get allEvent => 'All event';
-
-  @override
-  String get editRemove => 'Edit/Remove';
-
-  @override
-  String get addEvent => 'Add Event';
-
-  @override
-  String get title => 'Title';
-
-  @override
-  String get description => 'Description';
-
-  @override
-  String get startDate => 'Start date';
-
-  @override
-  String get endDate => 'End date';
-
-  @override
-  String get category => 'Category';
-
-  @override
-  String get status => 'Status';
+  String get serverErrorSubtitle =>
+      'Some trouble with server. Please try again later';
 
   @override
   String get notCompleted => 'Not completed';
@@ -56,54 +24,47 @@ class L10nEn extends L10n {
   String get inProgress => 'In progress';
 
   @override
-  String get tasks => 'Tasks';
+  String get completed => 'Completed';
 
   @override
   String get meetings => 'Meetings';
 
   @override
-  String get calls => 'Calls';
+  String get tasks => 'Tasks';
 
   @override
-  String get projects => 'Projects';
+  String get okay => 'Ok';
 
   @override
-  String get reports => 'Reports';
+  String get yes => 'Yes';
 
   @override
-  String get study => 'Study';
+  String get noo => 'No';
 
   @override
-  String get add => 'Add';
+  String get pm => 'PM';
 
   @override
-  String get cancel => 'Cancel';
+  String get am => 'AM';
 
   @override
-  String get edit => 'Edit';
+  String get sun => 'SUN';
 
   @override
-  String get allActivity => 'All activity';
+  String get mon => 'MON';
 
   @override
-  String get failed => 'Failed to load data. Please try again';
+  String get tue => 'TUE';
 
   @override
-  String get eventAdded => 'Event added. You can see it on the Events page';
+  String get wed => 'WED';
 
   @override
-  String get activtiyAdded =>
-      'Activity added. You can see it on the Activities page';
+  String get thu => 'THU';
 
   @override
-  String get addActivity => 'Add Activity';
+  String get fri => 'FRI';
 
   @override
-  String get noActivitiesYet => 'No activities yet, add one by pressing +';
-
-  @override
-  String get oops => 'Oops! Something went wrong. Try again.';
-
-  @override
-  String get canNotBeEmpty => 'is cannot be empty';
+  String get sat => 'SAT';
 }

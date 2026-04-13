@@ -124,17 +124,71 @@ abstract class L10n {
   /// **'Health'**
   String get health;
 
-  /// No description provided for @money.
+  /// No description provided for @finance.
   ///
   /// In en, this message translates to:
-  /// **'Money'**
-  String get money;
+  /// **'Finance'**
+  String get finance;
+
+  /// No description provided for @relax.
+  ///
+  /// In en, this message translates to:
+  /// **'Relax'**
+  String get relax;
 
   /// No description provided for @dynamics.
   ///
   /// In en, this message translates to:
   /// **'Dynamics'**
   String get dynamics;
+
+  /// No description provided for @start.
+  ///
+  /// In en, this message translates to:
+  /// **'Start'**
+  String get start;
+
+  /// No description provided for @activities.
+  ///
+  /// In en, this message translates to:
+  /// **'Activities'**
+  String get activities;
+
+  /// No description provided for @meeting.
+  ///
+  /// In en, this message translates to:
+  /// **'Meeting'**
+  String get meeting;
+
+  /// No description provided for @tasks.
+  ///
+  /// In en, this message translates to:
+  /// **'Tasks'**
+  String get tasks;
+
+  /// No description provided for @pm.
+  ///
+  /// In en, this message translates to:
+  /// **'PM'**
+  String get pm;
+
+  /// No description provided for @am.
+  ///
+  /// In en, this message translates to:
+  /// **'AM'**
+  String get am;
+
+  /// No description provided for @swipeFromLeftToMarkAsComplete.
+  ///
+  /// In en, this message translates to:
+  /// **'Swipe from left to mark as complete'**
+  String get swipeFromLeftToMarkAsComplete;
+
+  /// No description provided for @askDaisyAIToCompleteQuicker.
+  ///
+  /// In en, this message translates to:
+  /// **'Ask Daisy AI to complete quicker'**
+  String get askDaisyAIToCompleteQuicker;
 
   /// No description provided for @day.
   ///

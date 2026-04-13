@@ -78,8 +78,8 @@ class AppRouter extends RootStackRouter {
       path: RoutesPath.nameField,
     ),
     CustomRoute(
-      page: VoiceScreenRoute.page,
-      path: RoutesPath.voice,
+      page: OnboardingVoiceScreenRoute.page,
+      path: RoutesPath.onboardingVoice,
     ),
     CustomRoute(
       page: InteractScreenRoute.page,

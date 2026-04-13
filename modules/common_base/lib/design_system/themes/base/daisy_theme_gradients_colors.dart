@@ -6,4 +6,8 @@ class DaisyThemeGradientsColors {
         DaisyThemeColors.seaGreen,
         DaisyThemeColors.warmBlack20,
       ];
+  static List<Color> get calendarColorGradient => [
+        DaisyThemeColors.brandMain50,
+        DaisyThemeColors.white,
+      ];
 }

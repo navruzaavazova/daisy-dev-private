@@ -546,43 +546,106 @@ class GreenThemeBodyTextStyles extends DaisyThemeBodyTextStyles {
         color: DaisyThemeColors.black,
       );
 
-        @override
-        TextStyle get cDBBody100 => TextStyle(
+  @override
+  TextStyle get cDBBody100 => TextStyle(
         fontFamily: clashDisplay,
         fontSize: 100.sp,
         fontWeight: FontWeight.w700,
         color: DaisyThemeColors.black,
       );
 
-        @override
-        TextStyle get cDMBody30 => TextStyle(
+  @override
+  TextStyle get cDMBody30 => TextStyle(
         fontFamily: clashDisplay,
         fontSize: 30.sp,
         fontWeight: FontWeight.w500,
         color: DaisyThemeColors.black,
       );
 
-        @override
-        TextStyle get cDRBody24 => TextStyle(
+  @override
+  TextStyle get cDRBody24 => TextStyle(
         fontFamily: clashDisplay,
         fontSize: 24.sp,
         fontWeight: FontWeight.w400,
         color: DaisyThemeColors.black,
       );
 
-        @override
-        TextStyle get cDSBBody14 => TextStyle(
+  @override
+  TextStyle get cDSBBody14 => TextStyle(
         fontFamily: clashDisplay,
         fontSize: 14.sp,
         fontWeight: FontWeight.w600,
         color: DaisyThemeColors.black,
       );
 
-        @override
-        TextStyle get cDSBBody24 => TextStyle(
+  @override
+  TextStyle get cDSBBody24 => TextStyle(
         fontFamily: clashDisplay,
         fontSize: 24.sp,
         fontWeight: FontWeight.w600,
+        color: DaisyThemeColors.black,
+      );
+
+  @override
+  TextStyle get cDMBody16 => TextStyle(
+        fontFamily: clashDisplay,
+        fontSize: 16.sp,
+        fontWeight: FontWeight.w500,
+        color: DaisyThemeColors.black,
+      );
+
+  @override
+  TextStyle get cDMBody24 => TextStyle(
+        fontFamily: clashDisplay,
+        fontSize: 24.sp,
+        fontWeight: FontWeight.w500,
+        color: DaisyThemeColors.black,
+      );
+  @override
+  TextStyle get cDSBBody21 => TextStyle(
+        fontFamily: clashDisplay,
+        fontSize: 21.sp,
+        fontWeight: FontWeight.w600,
+        color: DaisyThemeColors.black,
+      );
+
+  @override
+  TextStyle get sfLBody12 => TextStyle(
+        fontFamily: sfPro,
+        fontSize: 12.sp,
+        fontWeight: FontWeight.w300,
+        color: DaisyThemeColors.black,
+      );
+
+  @override
+  TextStyle get sfMBody10 => TextStyle(
+        fontFamily: sfPro,
+        fontSize: 10.sp,
+        fontWeight: FontWeight.w500,
+        color: DaisyThemeColors.black,
+      );
+
+  @override
+  TextStyle get sfSBBody12 => TextStyle(
+        fontFamily: sfPro,
+        fontSize: 12.sp,
+        fontWeight: FontWeight.w600,
+        color: DaisyThemeColors.black,
+      );
+
+  @override
+  TextStyle get sfLBody14 => TextStyle(
+        fontFamily: sfPro,
+        fontSize: 14.sp,
+        fontWeight: FontWeight.w300,
+        color: DaisyThemeColors.black,
+      );
+
+  @override
+  TextStyle get cDMBody14 => TextStyle(
+        fontFamily: clashDisplay,
+        fontSize: 14.sp,
+        fontWeight: FontWeight.w500,
         color: DaisyThemeColors.black,
       );
 }

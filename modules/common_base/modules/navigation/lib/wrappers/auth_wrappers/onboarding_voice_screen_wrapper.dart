@@ -4,13 +4,13 @@ import 'package:flutter/material.dart';
 import 'package:navigation/navigation.dart';
 
 @RoutePage()
-class VoiceScreenWrapper extends StatelessWidget {
-  const VoiceScreenWrapper({super.key});
+class OnboardingVoiceScreenWrapper extends StatelessWidget {
+  const OnboardingVoiceScreenWrapper({super.key});
 
   @override
   Widget build(BuildContext context) {
-    return VoiceScreen(
-      router: VoiceRouterImpl(),
+    return OnboardingVoiceScreen(
+      router: OnboardingVoiceRouterImpl(),
     );
   }
 }

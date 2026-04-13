@@ -3,19 +3,19 @@ import 'package:common_base/common_base.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 
-class VoiceScreen extends StatefulWidget {
-  const VoiceScreen({
+class OnboardingVoiceScreen extends StatefulWidget {
+  const OnboardingVoiceScreen({
     super.key,
     required this.router,
   });
 
-  final VoiceRouter router;
+  final OnboardingVoiceRouter router;
 
   @override
-  State<VoiceScreen> createState() => _VoiceScreenState();
+  State<OnboardingVoiceScreen> createState() => _OnboardingVoiceScreenState();
 }
 
-class _VoiceScreenState extends State<VoiceScreen> {
+class _OnboardingVoiceScreenState extends State<OnboardingVoiceScreen> {
   final _ageController = TextEditingController();
   final _ageFocusNode = FocusNode();
   bool _showKeyboardInput = false;
@@ -126,18 +126,19 @@ class _VoiceScreenState extends State<VoiceScreen> {
                             ),
                           ),
                         ),
-                      
                         Padding(
                           padding: EdgeInsets.symmetric(horizontal: 15.w),
-                          child: hasKeyboard == false ? Text(
-                            locale.youCanSpeakYourAge,
-                            textAlign: TextAlign.center,
-                            style: textStyle.body.gRBody20.copyWith(
-                                color: color.textColors.textBrand900,
-                                fontSize: 24.sp),
-                          ):SizedBox.shrink(),
+                          child: hasKeyboard == false
+                              ? Text(
+                                  locale.youCanSpeakYourAge,
+                                  textAlign: TextAlign.center,
+                                  style: textStyle.body.gRBody20.copyWith(
+                                    color: color.textColors.textBrand900,
+                                    fontSize: 24.sp,
+                                  ),
+                                )
+                              : SizedBox.shrink(),
                         ),
-
                         TextField(
                           textAlign: TextAlign.center,
                           controller: _ageController,
@@ -168,17 +169,18 @@ class _VoiceScreenState extends State<VoiceScreen> {
                             focusedBorder: InputBorder.none,
                           ),
                         ),
-                        if(hasKeyboard == true)
+                        if (hasKeyboard == true)
                           Padding(
-                          padding: EdgeInsets.symmetric(horizontal: 15.w),
-                          child: Text(
-                             locale.youCanTypeYourAge,
-                            textAlign: TextAlign.center,
-                            style: textStyle.body.gRBody20.copyWith(
+                            padding: EdgeInsets.symmetric(horizontal: 15.w),
+                            child: Text(
+                              locale.youCanTypeYourAge,
+                              textAlign: TextAlign.center,
+                              style: textStyle.body.gRBody20.copyWith(
                                 color: color.textColors.textBrand900,
-                                fontSize: 24.sp),
+                                fontSize: 24.sp,
+                              ),
+                            ),
                           ),
-                        ),
                       ],
                     ),
                   ),
@@ -197,7 +199,7 @@ class _VoiceScreenState extends State<VoiceScreen> {
                           color: color.button.bgSecondary,
                         ),
                       ),
-                      //TODO: Realize voice chat
+                      // TODO: Realize voice chat
                       Text(
                         locale.listening,
                         style: textStyle.body.gRBody20,

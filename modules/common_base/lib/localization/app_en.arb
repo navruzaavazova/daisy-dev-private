@@ -5,8 +5,18 @@
   "notCompleted": "Not completed",
   "inProgress": "In progress",
   "completed": "Completed",
-  "ok": "Ok",
+  "meetings": "Meetings",
+  "tasks": "Tasks",
+  "okay": "Ok",
   "yes": "Yes",
-  "no": "No"
-
+  "noo": "No",
+  "pm": "PM",
+  "am": "AM",
+  "sun": "SUN",
+  "mon": "MON",
+  "tue": "TUE",
+  "wed": "WED",
+  "thu": "THU",
+  "fri": "FRI",
+  "sat": "SAT"
 }

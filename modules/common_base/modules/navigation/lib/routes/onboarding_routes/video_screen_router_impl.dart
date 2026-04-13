@@ -8,4 +8,9 @@ class VideoScreenRouterImpl implements VideoScreenRouter {
   void navigateToList(BuildContext context) => context.router.push(
         ListScreenRoute(),
       );
+
+  @override
+  void navigateToHome(BuildContext context) => context.router.push(
+        HomeScreenRoute(skipVerify: true),
+      );
 }

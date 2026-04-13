@@ -15,7 +15,7 @@ class GreenContainerColors extends ContainerColors {
   @override
   Color get pantoneBgColor => DaisyThemeColors.pantone80;
 
-
-
+  @override
+  List<Color> get bgGradient => DaisyThemeGradientsColors.calendarColorGradient;
 
 }

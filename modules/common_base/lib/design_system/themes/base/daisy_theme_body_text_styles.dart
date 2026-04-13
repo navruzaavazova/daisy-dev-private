@@ -79,6 +79,10 @@ abstract class DaisyThemeBodyTextStyles {
 
   TextStyle get pMBody12;
 
+  TextStyle get sfLBody12;
+
+  TextStyle get sfLBody14;
+
   TextStyle get sfLBody16Italic;
 
   TextStyle get sfRBody11;
@@ -101,6 +105,8 @@ abstract class DaisyThemeBodyTextStyles {
 
   TextStyle get sfRBody32;
 
+  TextStyle get sfMBody10;
+
   TextStyle get sfMBody14;
 
   TextStyle get sfMBody16I;
@@ -110,6 +116,8 @@ abstract class DaisyThemeBodyTextStyles {
   TextStyle get sfMBody23;
 
   TextStyle get sfBBody23;
+
+  TextStyle get sfSBBody12;
 
   TextStyle get sfSBBody16;
 
@@ -145,13 +153,22 @@ abstract class DaisyThemeBodyTextStyles {
 
   TextStyle get cDRBody24;
 
+   TextStyle get cDMBody14;
+
+  TextStyle get cDMBody16;
+
+  TextStyle get cDMBody24;
+
   TextStyle get cDMBody30;
 
   TextStyle get cDSBBody14;
 
   TextStyle get cDSBBody18;
 
+  TextStyle get cDSBBody21;
+
   TextStyle get cDSBBody24;
 
   TextStyle get cDBBody100;
+
 }

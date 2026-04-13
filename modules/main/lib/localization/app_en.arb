@@ -5,11 +5,20 @@
   "rest": "Rest",
   "family": "Family",
   "health": "Health",
-  "money": "Money",
+  "finance": "Finance",
+  "relax": "Relax",
   "dynamics": "Dynamics",
+  "start": "Start",
+  "activities": "Activities",
+  "meeting": "Meeting",
+  "tasks": "Tasks",
+  "pm": "PM",
+  "am": "AM",
+  "swipeFromLeftToMarkAsComplete": "Swipe from left to mark as complete",
+  "askDaisyAIToCompleteQuicker": "Ask Daisy AI to complete quicker",
   "day": "Day",
   "month": "Month",
-  "efficiencyLevel":"Efficiency level",
+  "efficiencyLevel": "Efficiency level",
   "s": "S",
   "m": "M",
   "t": "T",
@@ -24,5 +33,4 @@
   "subscription": "Subscription",
   "exports": "Exports",
   "logout": "Logout"
-
 }

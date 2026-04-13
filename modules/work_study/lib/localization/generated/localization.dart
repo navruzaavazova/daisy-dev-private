@@ -94,11 +94,11 @@ abstract class L10n {
   /// A list of this localizations delegate's supported locales.
   static const List<Locale> supportedLocales = <Locale>[Locale('en')];
 
-  /// No description provided for @workStudy.
+  /// No description provided for @work.
   ///
   /// In en, this message translates to:
-  /// **'Work & Study'**
-  String get workStudy;
+  /// **'Work'**
+  String get work;
 
   /// No description provided for @statics.
   ///
@@ -111,12 +111,6 @@ abstract class L10n {
   /// In en, this message translates to:
   /// **'Planned'**
   String get planned;
-
-  /// No description provided for @completed.
-  ///
-  /// In en, this message translates to:
-  /// **'Completed'**
-  String get completed;
 
   /// No description provided for @sun.
   ///
@@ -160,17 +154,215 @@ abstract class L10n {
   /// **'Sat'**
   String get sat;
 
-  /// No description provided for @todayChallenges.
+  /// No description provided for @s.
   ///
   /// In en, this message translates to:
-  /// **'Today\'s challenges'**
-  String get todayChallenges;
+  /// **'S'**
+  String get s;
 
-  /// No description provided for @rememberBalance.
+  /// No description provided for @m.
   ///
   /// In en, this message translates to:
-  /// **'Remember about balance'**
-  String get rememberBalance;
+  /// **'M'**
+  String get m;
+
+  /// No description provided for @t.
+  ///
+  /// In en, this message translates to:
+  /// **'T'**
+  String get t;
+
+  /// No description provided for @w.
+  ///
+  /// In en, this message translates to:
+  /// **'W'**
+  String get w;
+
+  /// No description provided for @f.
+  ///
+  /// In en, this message translates to:
+  /// **'F'**
+  String get f;
+
+  /// No description provided for @january.
+  ///
+  /// In en, this message translates to:
+  /// **'January'**
+  String get january;
+
+  /// No description provided for @february.
+  ///
+  /// In en, this message translates to:
+  /// **'February'**
+  String get february;
+
+  /// No description provided for @march.
+  ///
+  /// In en, this message translates to:
+  /// **'March'**
+  String get march;
+
+  /// No description provided for @april.
+  ///
+  /// In en, this message translates to:
+  /// **'April'**
+  String get april;
+
+  /// No description provided for @may.
+  ///
+  /// In en, this message translates to:
+  /// **'May'**
+  String get may;
+
+  /// No description provided for @june.
+  ///
+  /// In en, this message translates to:
+  /// **'June'**
+  String get june;
+
+  /// No description provided for @july.
+  ///
+  /// In en, this message translates to:
+  /// **'July'**
+  String get july;
+
+  /// No description provided for @august.
+  ///
+  /// In en, this message translates to:
+  /// **'August'**
+  String get august;
+
+  /// No description provided for @september.
+  ///
+  /// In en, this message translates to:
+  /// **'September'**
+  String get september;
+
+  /// No description provided for @october.
+  ///
+  /// In en, this message translates to:
+  /// **'October'**
+  String get october;
+
+  /// No description provided for @november.
+  ///
+  /// In en, this message translates to:
+  /// **'November'**
+  String get november;
+
+  /// No description provided for @december.
+  ///
+  /// In en, this message translates to:
+  /// **'December'**
+  String get december;
+
+  /// No description provided for @all.
+  ///
+  /// In en, this message translates to:
+  /// **'All'**
+  String get all;
+
+  /// No description provided for @pending.
+  ///
+  /// In en, this message translates to:
+  /// **'Pending'**
+  String get pending;
+
+  /// No description provided for @completed.
+  ///
+  /// In en, this message translates to:
+  /// **'Completed'**
+  String get completed;
+
+  /// No description provided for @today.
+  ///
+  /// In en, this message translates to:
+  /// **'Today'**
+  String get today;
+
+  /// No description provided for @taskList.
+  ///
+  /// In en, this message translates to:
+  /// **'Task list'**
+  String get taskList;
+
+  /// No description provided for @taskDetails.
+  ///
+  /// In en, this message translates to:
+  /// **'Task details'**
+  String get taskDetails;
+
+  /// No description provided for @youCanEditDelete.
+  ///
+  /// In en, this message translates to:
+  /// **'You can Edit and Delete Task'**
+  String get youCanEditDelete;
+
+  /// No description provided for @deleteTask.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete Task'**
+  String get deleteTask;
+
+  /// No description provided for @editTask.
+  ///
+  /// In en, this message translates to:
+  /// **'Edit Task'**
+  String get editTask;
+
+  /// No description provided for @updateTask.
+  ///
+  /// In en, this message translates to:
+  /// **'Update Task'**
+  String get updateTask;
+
+  /// No description provided for @yourTaskUpdate.
+  ///
+  /// In en, this message translates to:
+  /// **'Your Task Update '**
+  String get yourTaskUpdate;
+
+  /// No description provided for @successfully.
+  ///
+  /// In en, this message translates to:
+  /// **'Successfully'**
+  String get successfully;
+
+  /// No description provided for @done.
+  ///
+  /// In en, this message translates to:
+  /// **'Done'**
+  String get done;
+
+  /// No description provided for @goToWork.
+  ///
+  /// In en, this message translates to:
+  /// **'Go to work'**
+  String get goToWork;
+
+  /// No description provided for @day.
+  ///
+  /// In en, this message translates to:
+  /// **'day'**
+  String get day;
+
+  /// No description provided for @value.
+  ///
+  /// In en, this message translates to:
+  /// **'value'**
+  String get value;
+
+  /// No description provided for @progress.
+  ///
+  /// In en, this message translates to:
+  /// **'progress'**
+  String get progress;
+
+  /// No description provided for @allDay.
+  ///
+  /// In en, this message translates to:
+  /// **'All day'**
+  String get allDay;
 }
 
 class _L10nDelegate extends LocalizationsDelegate<L10n> {

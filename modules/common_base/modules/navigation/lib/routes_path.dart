@@ -17,7 +17,7 @@ abstract class RoutesPath {
   static const String nameIntro = '/nameIntro';
   static const String nameField = '/nameField';
   static const String welcomeUser = '/welcomeUser';
-  static const String voice = '/voice';
+  static const String onboardingVoice = '/onboardingVoice';
   static const String interact = '/interact';
   static const String setPassword = '/setPassword';
   static const String verify = '/verify';

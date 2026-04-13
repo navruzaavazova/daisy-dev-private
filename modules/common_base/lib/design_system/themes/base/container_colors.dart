@@ -8,4 +8,7 @@ abstract class ContainerColors {
   Color get pastelBgColor;
 
   Color get pantoneBgColor;
+
+  List<Color> get bgGradient;
+
 }

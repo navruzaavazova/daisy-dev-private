@@ -26,10 +26,38 @@ class L10nEn extends L10n {
   String get health => 'Health';
 
   @override
-  String get money => 'Money';
+  String get finance => 'Finance';
+
+  @override
+  String get relax => 'Relax';
 
   @override
   String get dynamics => 'Dynamics';
+
+  @override
+  String get start => 'Start';
+
+  @override
+  String get activities => 'Activities';
+
+  @override
+  String get meeting => 'Meeting';
+
+  @override
+  String get tasks => 'Tasks';
+
+  @override
+  String get pm => 'PM';
+
+  @override
+  String get am => 'AM';
+
+  @override
+  String get swipeFromLeftToMarkAsComplete =>
+      'Swipe from left to mark as complete';
+
+  @override
+  String get askDaisyAIToCompleteQuicker => 'Ask Daisy AI to complete quicker';
 
   @override
   String get day => 'Day';

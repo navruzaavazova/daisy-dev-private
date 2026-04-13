@@ -1,5 +1,5 @@
 import 'package:flutter/material.dart';
 
 abstract interface class WelcomeUserRouter {
-  void navigateToVoice(BuildContext context);
+  void navigateToOnboardingVoice(BuildContext context);
 }

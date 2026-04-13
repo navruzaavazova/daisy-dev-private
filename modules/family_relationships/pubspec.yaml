@@ -20,7 +20,7 @@ dependencies:
   intl: 0.20.2
   flutter_screenutil: 5.9.3
   freezed_annotation: 3.1.0
-  fl_chart: 1.0.0
+  fl_chart: 1.2.0
   common_base:
     path: ../common_base/
   navigation:
