@@ -86,7 +86,9 @@ class _HomeScreenState extends State<HomeScreen> {
                           context: context,
                           builder: (context) => AIQuicker(
                             goBack: () => widget.router.back(context),
-                            goVoice: () {},
+                            goVoice: () => widget.router.navigateToAssistant(
+                              context,
+                            ),
                           ),
                         );
                       },
@@ -158,11 +160,12 @@ class _HomeScreenState extends State<HomeScreen> {
                                         context: context,
                                         barrierDismissible: true,
                                         barrierLabel: "Close",
-                                        barrierColor: color.bgColors.bgBlack.withValues(alpha: 0.7),
+                                        barrierColor: color.bgColors.bgBlack
+                                            .withValues(alpha: 0.7),
                                         pageBuilder: (context, _, __) {
                                           return GestureDetector(
                                             onTap: () => Navigator.pop(
-                                                context), // ← закрытие
+                                                context),
 
                                             child: MeetingDialog(),
                                           );
@@ -190,11 +193,12 @@ class _HomeScreenState extends State<HomeScreen> {
                                         context: context,
                                         barrierDismissible: true,
                                         barrierLabel: "Close",
-                                        barrierColor: color.bgColors.bgBlack.withValues(alpha: 0.7),
+                                        barrierColor: color.bgColors.bgBlack
+                                            .withValues(alpha: 0.7),
                                         pageBuilder: (context, _, __) {
                                           return GestureDetector(
                                             onTap: () => Navigator.pop(
-                                                context), // ← закрытие
+                                                context),
 
                                             child: TaskDialog(),
                                           );
@@ -231,7 +235,35 @@ class _HomeScreenState extends State<HomeScreen> {
                                       .svg(width: 24.w, height: 24.h),
                                 ),
                                 TextSpan(text: ' '),
-                                TextSpan(text: 'Someone', style: boldStyle),
+                                WidgetSpan(
+                                  child: GestureDetector(
+                                    onTap: () {
+                                      showGeneralDialog(
+                                        context: context,
+                                        barrierDismissible: true,
+                                        barrierLabel: "Close",
+                                        barrierColor: color.bgColors.bgBlack
+                                            .withValues(alpha: 0.7),
+                                        pageBuilder: (context, _, __) {
+                                          return GestureDetector(
+                                            onTap: () => Navigator.pop(
+                                                context),
+
+                                            child: ContactDialog(
+                                              name: 'Sophia Williams',
+                                              imageUrl: '',
+                                              toCall: (){},
+                                            ),
+                                          );
+                                        },
+                                      );
+                                    },
+                                    child: Text(
+                                      'Someone',
+                                      style: boldStyle,
+                                    ),
+                                  ),
+                                ),
                               ],
                             ),
                           ),
@@ -240,7 +272,7 @@ class _HomeScreenState extends State<HomeScreen> {
                             onPressed: () {},
                             //TODO: Поставить ограничение на процент, если 0<percent<10, то показывать 10%
                             percent: 0,
-                            color: const Color(0xFFFBE2C9),
+                            color: color.button.orangeDash.withValues(alpha: 0.5),
                             height: 98.h,
                             borderRadius: 20.r,
                             title: locale.work,
@@ -260,7 +292,7 @@ class _HomeScreenState extends State<HomeScreen> {
                             onPressed: () {},
                             percent: 0,
                             color:
-                                const Color(0xFFD84379).withValues(alpha: 0.5),
+                                color.button.redDash.withValues(alpha: 0.5),
                             height: 98.h,
                             borderRadius: 20.r,
                             title: locale.health,
@@ -279,7 +311,7 @@ class _HomeScreenState extends State<HomeScreen> {
                             onPressed: () {},
                             percent: 0,
                             color:
-                                const Color(0xFF54C756).withValues(alpha: 0.5),
+                                color.button.greenDash.withValues(alpha: 0.5),
                             height: 98.h,
                             borderRadius: 20.r,
                             title: locale.family,
@@ -317,7 +349,7 @@ class _HomeScreenState extends State<HomeScreen> {
                             onPressed: () {},
                             percent: 0,
                             color:
-                                const Color(0xFF0088FF).withValues(alpha: 0.5),
+                                color.button.blueDash.withValues(alpha: 0.5),
                             height: 98.h,
                             borderRadius: 20.r,
                             title: 'Relax',

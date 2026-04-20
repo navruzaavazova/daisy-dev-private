@@ -30,7 +30,14 @@ class L10nEn extends L10n {
   String get meetings => 'Meetings';
 
   @override
+  String get swipeFromLeftToMarkAsComplete =>
+      'Swipe from left to mark as complete';
+
+  @override
   String get tasks => 'Tasks';
+
+  @override
+  String get family => 'Family';
 
   @override
   String get okay => 'Ok';

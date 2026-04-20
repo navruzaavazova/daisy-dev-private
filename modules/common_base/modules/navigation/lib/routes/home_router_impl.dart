@@ -5,9 +5,9 @@ import 'package:navigation/navigation.dart';
 
 class HomeRouterImpl implements HomeRouter {
   @override
-  void navigateToAssistant(BuildContext context) {
-    // TODO: implement navigateToAssistant
-  }
+  void navigateToAssistant(BuildContext context) => context.router.push(
+        VoiceScreenRoute(),
+      );
 
   @override
   void navigateToFinance(BuildContext context) => context.router.push(

@@ -194,6 +194,10 @@ class $AssetsIconsGen {
   SvgGenImage get icCheckmark =>
       const SvgGenImage('assets/icons/ic_checkmark.svg');
 
+  /// File path: assets/icons/ic_complete.svg
+  SvgGenImage get icComplete =>
+      const SvgGenImage('assets/icons/ic_complete.svg');
+
   /// File path: assets/icons/ic_confirm.svg
   SvgGenImage get icConfirm => const SvgGenImage('assets/icons/ic_confirm.svg');
 
@@ -263,6 +267,10 @@ class $AssetsIconsGen {
   /// File path: assets/icons/ic_telephone.svg
   SvgGenImage get icTelephone =>
       const SvgGenImage('assets/icons/ic_telephone.svg');
+
+  /// File path: assets/icons/ic_trash_bin.svg
+  SvgGenImage get icTrashBin =>
+      const SvgGenImage('assets/icons/ic_trash_bin.svg');
 
   /// File path: assets/icons/ic_voice.svg
   SvgGenImage get icVoice => const SvgGenImage('assets/icons/ic_voice.svg');
@@ -361,6 +369,13 @@ class $AssetsIconsGen {
 
   /// File path: assets/icons/sleep_icon.svg
   SvgGenImage get sleepIcon => const SvgGenImage('assets/icons/sleep_icon.svg');
+
+  /// File path: assets/icons/task_complete.svg
+  SvgGenImage get taskComplete =>
+      const SvgGenImage('assets/icons/task_complete.svg');
+
+  /// File path: assets/icons/task_trash.svg
+  SvgGenImage get taskTrash => const SvgGenImage('assets/icons/task_trash.svg');
 
   /// File path: assets/icons/unhappy_main_icon.svg
   SvgGenImage get unhappyMainIcon =>
@@ -491,6 +506,7 @@ class $AssetsIconsGen {
     icCalendar,
     icCall,
     icCheckmark,
+    icComplete,
     icConfirm,
     icConnect,
     icDaisyHappy,
@@ -511,6 +527,7 @@ class $AssetsIconsGen {
     icStop,
     icTasks,
     icTelephone,
+    icTrashBin,
     icVoice,
     icWalk,
     icYouSpeak,
@@ -540,6 +557,8 @@ class $AssetsIconsGen {
     runIcon,
     send,
     sleepIcon,
+    taskComplete,
+    taskTrash,
     unhappyMainIcon,
     user,
     userNew,

@@ -42,4 +42,11 @@ class L10nEn extends L10n {
 
   @override
   String get failedCreate => 'Failed to create your request';
+
+  @override
+  String get whatsTheTaskYouWantDaisyAddTask =>
+      'Whats The Task you want Daisy Add Task?';
+
+  @override
+  String get daisyAI => 'Daisy AI';
 }

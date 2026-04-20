@@ -32,19 +32,25 @@ class TaskDialog extends StatelessWidget {
                     color: color.textColors.textWhite,
                   ),
                 ),
-                TaskCard(
-                  number: '1',
-                  content:
-                      'Rmaining screens and finalise all layouts as per the complete the remaining screens and finalise all layouts as per the......',
-                  onComplete: (_) {},
-                  onDelete: (_) {},
+                Text(
+                  locale.swipeFromLeftToMarkAsComplete,
+                  style: textStyle.body.sfLBody14.copyWith(
+                    color: color.textColors.textWhite,
+                  ),
                 ),
                 TaskCard(
                   number: '1',
                   content:
                       'Rmaining screens and finalise all layouts as per the complete the remaining screens and finalise all layouts as per the......',
-                  onComplete: (_) {},
-                  onDelete: (_) {},
+                  onComplete: () {},
+                  onDelete: () {},
+                ),
+                TaskCard(
+                  number: '1',
+                  content:
+                      'Rmaining screens and finalise all layouts as per the complete the remaining screens and finalise all layouts as per the......',
+                  onComplete: () {},
+                  onDelete: () {},
                 ),
               ],
             ),

@@ -21,3 +21,4 @@ export 'splash_screen_wrapper.dart';
 export 'subscription_status_screen_wrapper.dart';
 export 'upgrade_plan_screen_wrapper.dart';
 export 'work_study_screen_wrapper.dart';
+export 'voice_screen_wrapper.dart';

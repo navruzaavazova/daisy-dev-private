@@ -37,6 +37,8 @@ dependencies:
     path: ../../../calendars/
   reports:
     path: ../../../reports/
+  ai_assistant:
+    path: ../../../ai_assistant/
 
 dev_dependencies:
   flutter_test:

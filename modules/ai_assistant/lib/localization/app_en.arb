@@ -9,6 +9,9 @@
   "askSomething": "Ask something...",
   "somethingWentWrong": "Something went wrong",
   "requestSuccess": "Your request created successfully",
-  "failedCreate": "Failed to create your request"
+  "failedCreate": "Failed to create your request",
+
+  "whatsTheTaskYouWantDaisyAddTask": "Whats The Task you want Daisy Add Task?",
+  "daisyAI": "Daisy AI"
 
 }

@@ -4,3 +4,4 @@ export 'error_dialog.dart';
 export 'server_error_dialog.dart';
 export 'meeting_dialog.dart';
 export 'task_dialog.dart';
+export 'contact_dialog.dart';

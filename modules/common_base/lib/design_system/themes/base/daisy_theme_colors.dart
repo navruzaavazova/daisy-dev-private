@@ -132,4 +132,17 @@ abstract class DaisyThemeColors {
   static const grey300 = Color(0xffC8C8C8);
 
   static const brandMain50 = Color(0xffCFFFF1);
+
+  static const iconSub600 = Color(0xff525866);
+
+  static const callGreen = Color(0xffB1FFBC);
+
+  static const blueDash = Color(0xFF0088FF);
+
+  static const greenDash = Color(0xff54C756);
+
+  static const redDash = Color(0xFFD84379);
+
+  static const orangeDash = Color(0xFFFBE2C9);
+
 }

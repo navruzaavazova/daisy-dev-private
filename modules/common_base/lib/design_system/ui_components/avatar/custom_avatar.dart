@@ -34,13 +34,13 @@ class CustomAvatar extends StatelessWidget {
             ),
           ),
           child: Padding(
-            padding: const EdgeInsets.all(1),
+            padding: EdgeInsets.all(3),
             child: ClipOval(
               child: Image.network(
                 imageUrl,
                 fit: BoxFit.cover,
                 errorBuilder: (_, __, ___) => Icon(
-                  size: size ?? 24 - 5,
+                  size: size ?? 24 - 12,
                   Icons.person,
                   color: Colors.black,
                 ),

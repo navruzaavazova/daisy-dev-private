@@ -130,11 +130,23 @@ abstract class L10n {
   /// **'Meetings'**
   String get meetings;
 
+  /// No description provided for @swipeFromLeftToMarkAsComplete.
+  ///
+  /// In en, this message translates to:
+  /// **'Swipe from left to mark as complete'**
+  String get swipeFromLeftToMarkAsComplete;
+
   /// No description provided for @tasks.
   ///
   /// In en, this message translates to:
   /// **'Tasks'**
   String get tasks;
+
+  /// No description provided for @family.
+  ///
+  /// In en, this message translates to:
+  /// **'Family'**
+  String get family;
 
   /// No description provided for @okay.
   ///

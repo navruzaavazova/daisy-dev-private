@@ -34,4 +34,18 @@ abstract class ButtonColors {
   Color get secondary500;
 
   Color get bgSub;
+
+  Color get iconSub600;
+
+  Color get callGreen;
+
+  Color get blueDash;
+
+  Color get greenDash;
+
+  Color get redDash;
+
+  Color get orangeDash;
+
+
 }

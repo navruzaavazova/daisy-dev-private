@@ -50,7 +50,25 @@ class GreenButtonColors extends ButtonColors {
   Color get secondary500 => DaisyThemeColors.secondary500;
 
   @override
-  // TODO: implement bgSub
   Color get bgSub => DaisyThemeColors.bgSub;
+
+  @override
+  Color get iconSub600 => DaisyThemeColors.iconSub600;
+
+  @override
+  Color get callGreen => DaisyThemeColors.callGreen;
+
+  @override
+  Color get blueDash => DaisyThemeColors.blueDash;
+
+  @override
+  Color get greenDash => DaisyThemeColors.greenDash;
+
+  @override
+  Color get redDash => DaisyThemeColors.redDash;
+
+  @override
+  Color get orangeDash => DaisyThemeColors.orangeDash;
+
 
 }

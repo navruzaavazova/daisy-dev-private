@@ -153,6 +153,18 @@ abstract class L10n {
   /// In en, this message translates to:
   /// **'Failed to create your request'**
   String get failedCreate;
+
+  /// No description provided for @whatsTheTaskYouWantDaisyAddTask.
+  ///
+  /// In en, this message translates to:
+  /// **'Whats The Task you want Daisy Add Task?'**
+  String get whatsTheTaskYouWantDaisyAddTask;
+
+  /// No description provided for @daisyAI.
+  ///
+  /// In en, this message translates to:
+  /// **'Daisy AI'**
+  String get daisyAI;
 }
 
 class _L10nDelegate extends LocalizationsDelegate<L10n> {
