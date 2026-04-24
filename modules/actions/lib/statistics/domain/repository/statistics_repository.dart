@@ -15,7 +15,6 @@ abstract interface class StatisticsRepository {
   Future<HealthStatsModel> getHealthStats(
       {required StatsQueryUseCaseParams params});
 
-   Future<List<SubCategoryStatsModel>> getSubCategoryStats(
+  Future<List<SubCategoryStatsModel>> getSubCategoryStats(
       {required StatsQueryUseCaseParams params});
-
 }

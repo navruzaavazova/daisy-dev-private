@@ -84,7 +84,8 @@ class _AutoTipsWidgetState extends State<AutoTipsWidget> {
                     ),
                   ];
 
-            WidgetsBinding.instance.addPostFrameCallback((_) => _startAutoScroll());
+            WidgetsBinding.instance
+                .addPostFrameCallback((_) => _startAutoScroll());
 
             return Column(
               children: [
@@ -145,7 +146,8 @@ class _AutoTipsWidgetState extends State<AutoTipsWidget> {
                           decoration: BoxDecoration(
                             color: i == _page
                                 ? color.button.bgSecondary
-                                : color.button.bgSecondary.withValues(alpha: 0.3),
+                                : color.button.bgSecondary
+                                    .withValues(alpha: 0.3),
                             shape: BoxShape.circle,
                           ),
                         ),

@@ -1,6 +1,6 @@
 import 'package:actions/actions.dart';
 
-extension DailyStatsMapper on DailyStatsResponseDto {
+extension DailyStatsMapper on DailyStatsDto {
   DailyStatsResponseModel toEntity() {
     return DailyStatsResponseModel(
       day: day,

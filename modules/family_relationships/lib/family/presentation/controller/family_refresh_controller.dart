@@ -4,7 +4,6 @@ import 'package:common_base/common_base.dart';
 import 'package:flutter/material.dart';
 
 class HealthRefreshController {
-
   HealthRefreshController(this.context);
   final BuildContext context;
 
@@ -23,19 +22,19 @@ class HealthRefreshController {
             endTime: endDate,
           ),
         );
-     context.read<GetEventsListBloc>().add(
+    context.read<GetEventsListBloc>().add(
           const FetchEventsListWithUpdateEvent(
             category: "3",
           ),
         );
-      context.read<DailyStatsBloc>().add(
+    context.read<DailyStatsBloc>().add(
           SetDailyStatsEvent(
             categoryId: 3,
             startTime: DateTime.now().subtract(
-          Duration(
-            days: DateTime.now().weekday - 1,
-          ),
-        ),
+              Duration(
+                days: DateTime.now().weekday - 1,
+              ),
+            ),
             endTime: DateTime.now().add(
               const Duration(
                 days: 6,

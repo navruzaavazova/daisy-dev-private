@@ -64,7 +64,6 @@ class DashboardIndicatorButton extends StatelessWidget {
                       colors: [
                         Color(0xffD9D9D9).withValues(alpha: 0.4),
                         color.withValues(alpha: 0.3),
-
                         color,
                       ],
                     ),

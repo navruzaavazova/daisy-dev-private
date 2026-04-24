@@ -97,7 +97,7 @@ class HealthActivity extends StatelessWidget {
                     color: color.containerColors.pantoneBgColor,
                   ),
                   detail2!,
-                ],                                                    
+                ],
                 if (detail3 != null) ...[
                   SingleLine(
                     width: 1.w,

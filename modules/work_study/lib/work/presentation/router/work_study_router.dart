@@ -2,9 +2,8 @@ import 'package:flutter/material.dart';
 
 abstract interface class WorkStudyRouter {
   void navigateToBack(BuildContext context);
-  void navigateToHome({
-    required BuildContext context, required  bool skipVerify
-  });
+  void navigateToHome(
+      {required BuildContext context, required bool skipVerify});
   Future<void> navigateToActivities({
     required BuildContext context,
     required int categoryId,

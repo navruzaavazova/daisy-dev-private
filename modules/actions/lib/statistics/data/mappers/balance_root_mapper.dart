@@ -1,6 +1,6 @@
 import 'package:actions/actions.dart';
 
-extension BalanceRootMapper on BalanceRootStatsResponseDto {
+extension BalanceRootMapper on BalanceRootStatsDto {
   BalanceRootModel toEntity() {
     return BalanceRootModel(
       period: period,

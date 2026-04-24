@@ -9,4 +9,3 @@ abstract class GetInteractionsState with _$GetInteractionsState {
   }) = _GetInteractionsState;
   const GetInteractionsState._();
 }
-

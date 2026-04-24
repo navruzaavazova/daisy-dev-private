@@ -11,18 +11,16 @@ class WhoopSyncBloc extends BaseBloc<WhoopSyncEvent, WhoopSyncState> {
   WhoopSyncBloc({
     required WhoopSyncUseCase syncUseCase,
     required WhoopUnsyncUseCase unsyncUseCase,
-  }) : _syncUseCase = syncUseCase,
-_unsyncUseCase = unsyncUseCase,
-  super(WhoopSyncState()) {
+  })  : _syncUseCase = syncUseCase,
+        _unsyncUseCase = unsyncUseCase,
+        super(WhoopSyncState()) {
     on<SyncWhoopSyncEvent>(_sync);
-        on<UnsyncWhoopSyncEvent>( _unsync);
-
+    on<UnsyncWhoopSyncEvent>(_unsync);
   }
   final WhoopSyncUseCase _syncUseCase;
   final WhoopUnsyncUseCase _unsyncUseCase;
 
-
-    Future<void> _sync(
+  Future<void> _sync(
       SyncWhoopSyncEvent event, Emitter<WhoopSyncState> emit) async {
     emit(
       state.copyWith(
@@ -59,5 +57,4 @@ _unsyncUseCase = unsyncUseCase,
       ),
     );
   }
-
 }

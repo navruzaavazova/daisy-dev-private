@@ -120,32 +120,32 @@ class GreenThemeHeadingTextStyles extends DaisyThemeHeadingTextStyles {
         fontFamily: clashDisplay,
       );
 
-        @override
-        TextStyle get cDRHead36 => TextStyle(
+  @override
+  TextStyle get cDRHead36 => TextStyle(
         color: DaisyThemeColors.black,
         fontSize: 36.sp,
         fontWeight: FontWeight.w400,
         fontFamily: clashDisplay,
       );
 
-        @override
-        TextStyle get cDSBHead36 => TextStyle(
+  @override
+  TextStyle get cDSBHead36 => TextStyle(
         color: DaisyThemeColors.black,
         fontSize: 36.sp,
         fontWeight: FontWeight.w600,
         fontFamily: clashDisplay,
       );
 
-        @override
-        TextStyle get cDMHead64 => TextStyle(
+  @override
+  TextStyle get cDMHead64 => TextStyle(
         color: DaisyThemeColors.black,
         fontSize: 64.sp,
         fontWeight: FontWeight.w500,
         fontFamily: clashDisplay,
       );
 
-        @override
-        TextStyle get cDSBHead30 => TextStyle(
+  @override
+  TextStyle get cDSBHead30 => TextStyle(
         color: DaisyThemeColors.black,
         fontSize: 30.sp,
         fontWeight: FontWeight.w600,

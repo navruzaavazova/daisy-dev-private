@@ -149,7 +149,4 @@ class Endpoints {
   //Example with operations: /api/v1/assistant/drafts/{draft_id}/operations/
   //Example with operation index: /api/v1/assistant/drafts/{draft_id}/operations/{op_index}/
   static const operations = 'operations/';
-
-
-
 }

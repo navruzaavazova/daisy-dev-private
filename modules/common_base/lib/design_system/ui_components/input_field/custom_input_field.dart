@@ -115,61 +115,59 @@ class _CustomInputFieldState extends State<CustomInputField> {
             height: widget.height,
             width: widget.width,
             child: TextFormField(
-            controller: widget.controller,
-            focusNode: widget.focusNode,
-            obscureText: _isObscured,
-            obscuringCharacter: '*',
-            style: widget.textStyle,
-            cursorColor: widget.cursorColor,
-            validator: widget.validator,
-            onChanged: widget.onChanged,
-            onFieldSubmitted: widget.onSubmitted,
-            textInputAction: widget.textInputAction,
-            decoration: InputDecoration(
-              filled: true,
-              fillColor: widget.bgColor,
-              hintText: widget.hintText,
-              hintStyle: widget.hintTextStyle,
-              contentPadding: EdgeInsets.symmetric(
-                vertical: widget.verticalPadding,
-                horizontal: widget.horizontalPadding,
-              ),
-              prefixIcon: widget.prefixIcon != null
-                  ? Padding(
-                      padding: EdgeInsets.symmetric(horizontal: 14.w),
-                      child: widget.prefixIcon,
-                    )
-                  : null,
-              prefixIconConstraints: widget.prefixIcon != null
-                  ? const BoxConstraints()
-                  : null,
-              suffixIcon: widget.obscureToggleEnabled
-                  ? GestureDetector(
-                      onTap: () => setState(() => _isObscured = !_isObscured),
-                      child: Padding(
+              controller: widget.controller,
+              focusNode: widget.focusNode,
+              obscureText: _isObscured,
+              obscuringCharacter: '*',
+              style: widget.textStyle,
+              cursorColor: widget.cursorColor,
+              validator: widget.validator,
+              onChanged: widget.onChanged,
+              onFieldSubmitted: widget.onSubmitted,
+              textInputAction: widget.textInputAction,
+              decoration: InputDecoration(
+                filled: true,
+                fillColor: widget.bgColor,
+                hintText: widget.hintText,
+                hintStyle: widget.hintTextStyle,
+                contentPadding: EdgeInsets.symmetric(
+                  vertical: widget.verticalPadding,
+                  horizontal: widget.horizontalPadding,
+                ),
+                prefixIcon: widget.prefixIcon != null
+                    ? Padding(
                         padding: EdgeInsets.symmetric(horizontal: 14.w),
-                        child: icon.eye.svg(
-                          width: 20.w,
-                          height: 20.h,
+                        child: widget.prefixIcon,
+                      )
+                    : null,
+                prefixIconConstraints:
+                    widget.prefixIcon != null ? const BoxConstraints() : null,
+                suffixIcon: widget.obscureToggleEnabled
+                    ? GestureDetector(
+                        onTap: () => setState(() => _isObscured = !_isObscured),
+                        child: Padding(
+                          padding: EdgeInsets.symmetric(horizontal: 14.w),
+                          child: icon.eye.svg(
+                            width: 20.w,
+                            height: 20.h,
+                          ),
                         ),
-                      ),
-                    )
-                  : null,
-              suffixIconConstraints: widget.obscureToggleEnabled
-                  ? const BoxConstraints()
-                  : null,
-              border: border,
-              enabledBorder: border,
-              focusedBorder: OutlineInputBorder(
-                borderRadius: BorderRadius.circular(widget.borderRadius),
-                borderSide: BorderSide(color: borderColor, width: 1.5),
+                      )
+                    : null,
+                suffixIconConstraints:
+                    widget.obscureToggleEnabled ? const BoxConstraints() : null,
+                border: border,
+                enabledBorder: border,
+                focusedBorder: OutlineInputBorder(
+                  borderRadius: BorderRadius.circular(widget.borderRadius),
+                  borderSide: BorderSide(color: borderColor, width: 1.5),
+                ),
+                errorBorder: border,
+                focusedErrorBorder: border,
+                errorStyle: const TextStyle(height: 0, fontSize: 0),
               ),
-              errorBorder: border,
-              focusedErrorBorder: border,
-              errorStyle: const TextStyle(height: 0, fontSize: 0),
             ),
           ),
-        ),
         ),
         if (widget.errorText != null &&
             widget.validationState == ValidationState.invalid)

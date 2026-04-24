@@ -2,7 +2,6 @@ import 'package:flutter/material.dart';
 import 'package:common_base/common_base.dart';
 
 class YesNotDropdown extends StatelessWidget {
-
   const YesNotDropdown({
     required this.onChanged,
     this.value,
@@ -44,7 +43,6 @@ class YesNotDropdown extends StatelessWidget {
           value: false,
           child: Text("No"),
         ),
-
       ],
       onChanged: onChanged,
     );

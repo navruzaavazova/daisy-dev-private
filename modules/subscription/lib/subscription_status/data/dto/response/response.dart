@@ -1,1 +1,2 @@
-export 'subscription_status_response_dto.dart';
+export 'subscription_status_response.dart';
+export 'subscription_status_dto.dart';

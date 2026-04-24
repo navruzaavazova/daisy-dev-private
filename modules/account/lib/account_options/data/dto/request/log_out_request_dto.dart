@@ -8,7 +8,6 @@ part 'log_out_request_dto.g.dart';
 class LogOutRequestDto {
   const LogOutRequestDto({
     required this.refresh,
-
   });
 
   final String refresh;

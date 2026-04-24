@@ -51,7 +51,6 @@ class _LeisureBalanceState extends State<LeisureBalance> {
                 '${locale.rememberBalance}:',
                 style: textStyle.body.sbBody14,
               ),
-
               if (categories.isEmpty)
                 Padding(
                   padding: EdgeInsets.only(top: 6.h),
@@ -64,7 +63,8 @@ class _LeisureBalanceState extends State<LeisureBalance> {
                 )
               else
                 ...categories.map((sub) {
-                  final percent = sub.completionRatePercentage?.clamp(0, 100).toDouble();
+                  final percent =
+                      sub.completionRatePercentage?.clamp(0, 100).toDouble();
                   return LeisureActivitySlider(
                     title: sub.subCategoryName ?? 'Unknown',
                     value: percent?.toInt() ?? 0,

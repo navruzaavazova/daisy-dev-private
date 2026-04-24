@@ -1,6 +1,6 @@
 import 'package:actions/actions.dart';
 
-extension CategoryStatsMapper on CategoryStatsResponseDto {
+extension CategoryStatsMapper on CategoryStatsDto {
   CategoryStatsResponseModel toEntity() {
     return CategoryStatsResponseModel(
       categoryId: categoryId,

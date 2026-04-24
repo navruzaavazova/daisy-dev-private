@@ -10,11 +10,10 @@ class LeisureRefreshController {
   void reloadAll() {
     context.read<BalanceStatsBloc>().add(SetBalanceStatsEvent(period: 'week'));
 
-
     final now = DateTime.now();
     final startDate = now.subtract(Duration(days: now.weekday - 1));
     final endDate = startDate.add(const Duration(days: 6));
-     context.read<AiInsightsBloc>().add(
+    context.read<AiInsightsBloc>().add(
           FetchAiInsightsEvent(
             category: 4,
           ),

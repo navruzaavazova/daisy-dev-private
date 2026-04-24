@@ -8,27 +8,31 @@ class GarminRemoteDataSource {
 
   final ApiService _apiService;
 
-  Future<GarminUrlResponseDto> garminAuthUrl() async {
-    return _apiService.get(
+  Future<GarminUrlDto?> garminAuthUrl() async {
+    final result = await _apiService.get<GarminUrlResponse>(
       Endpoints.garminAuthUrl,
       parser: ObjectParser(
-        GarminUrlResponseDto.fromJson,
+        GarminUrlResponse.fromJson,
       ),
     );
+
+    return result.data;
   }
-  Future<GarminResponseDto> garminSync() async {
+
+  Future<GarminResponse> garminSync() async {
     return _apiService.post(
       Endpoints.garminSync,
       parser: ObjectParser(
-        GarminResponseDto.fromJson,
+        GarminResponse.fromJson,
       ),
     );
   }
-  Future<GarminResponseDto> garminUnsync() async {
+
+  Future<GarminResponse> garminUnsync() async {
     return _apiService.post(
       Endpoints.garminUnsync,
       parser: ObjectParser(
-        GarminResponseDto.fromJson,
+        GarminResponse.fromJson,
       ),
     );
   }

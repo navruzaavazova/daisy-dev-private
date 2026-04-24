@@ -31,7 +31,10 @@ class MeetingCard extends StatelessWidget {
       borderColor: color.button.bgSecondary,
       bgColor: color.button.bgSecondary,
       child: Padding(
-        padding: EdgeInsets.symmetric(horizontal: 17.h, vertical: 15.w,),
+        padding: EdgeInsets.symmetric(
+          horizontal: 17.h,
+          vertical: 15.w,
+        ),
         child: Column(
           spacing: 8.h,
           mainAxisAlignment: MainAxisAlignment.spaceBetween,
@@ -70,7 +73,9 @@ class MeetingCard extends StatelessWidget {
                 AvatarsGroup(
                   url1: imageUrl1 ?? '',
                   url2: imageUrl2 ?? '',
-                  count: numberOfParticipants != null ? int.parse(numberOfParticipants!) : 0,
+                  count: numberOfParticipants != null
+                      ? int.parse(numberOfParticipants!)
+                      : 0,
                 ),
               ],
             ),

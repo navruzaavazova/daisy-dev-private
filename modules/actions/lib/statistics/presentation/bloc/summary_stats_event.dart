@@ -9,7 +9,7 @@ class SetSummaryStatsEvent extends SummaryStatsEvent {
   const SetSummaryStatsEvent({
     this.startTime,
     this.endTime,
-     this.categoryId,
+    this.categoryId,
   });
   final DateTime? startTime;
   final DateTime? endTime;

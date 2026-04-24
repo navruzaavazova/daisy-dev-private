@@ -2,7 +2,12 @@ import 'package:common_base/common_base.dart';
 import 'package:flutter/material.dart';
 
 class AvatarsGroup extends StatelessWidget {
-  const AvatarsGroup({super.key, required this.url1, required this.url2, required this.count,});
+  const AvatarsGroup({
+    super.key,
+    required this.url1,
+    required this.url2,
+    required this.count,
+  });
   final String url1;
   final String url2;
   final int count;

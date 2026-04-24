@@ -13,8 +13,6 @@ class MoneyTransactionScreen extends StatelessWidget {
     final locale = context.appLocale;
     return Scaffold(
       backgroundColor: color.bgColors.bgDeepJungleGreen,
-
-
       body: Padding(
         padding: EdgeInsets.all(
           10.h,
@@ -37,7 +35,8 @@ class MoneyTransactionScreen extends StatelessWidget {
                   'There was a sale on steam and i wanted to spend the evening playing it',
               amount: 150,
               isRepetitive: false,
-              date: '11/08/2025', percentage: 35,
+              date: '11/08/2025',
+              percentage: 35,
             ),
             MoneyTransactionActivity(
               percentage: 15,

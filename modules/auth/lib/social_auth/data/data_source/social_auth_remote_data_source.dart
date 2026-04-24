@@ -8,21 +8,20 @@ class SocialAuthRemoteDataSource {
 
   final ApiService _apiService;
 
-  Future<UserTokenResponseDto> signInWithGoogle(
+  Future<UserTokenResponse> signInWithGoogle(
       GoogleAuthRequestDto request) async {
     return _apiService.post(
       Endpoints.authGoogle,
       body: request.toJson(),
-      parser: ObjectParser(UserTokenResponseDto.fromJson),
+      parser: ObjectParser(UserTokenResponse.fromJson),
     );
   }
 
-  Future<UserTokenResponseDto> signInWithApple(
-      AppleAuthRequestDto request) async {
+  Future<UserTokenResponse> signInWithApple(AppleAuthRequestDto request) async {
     return _apiService.post(
       Endpoints.authApple,
       body: request.toJson(),
-      parser: ObjectParser(UserTokenResponseDto.fromJson),
+      parser: ObjectParser(UserTokenResponse.fromJson),
     );
   }
 }

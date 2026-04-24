@@ -10,6 +10,5 @@ class WhoopSyncUseCase extends UseCase<WhoopModel, NoParams> {
 
   final WhoopRepository _repository;
   @override
-  FutureOr<WhoopModel> makeRequest(NoParams params) =>
-      _repository.whoopSync();
+  FutureOr<WhoopModel> makeRequest(NoParams params) => _repository.whoopSync();
 }

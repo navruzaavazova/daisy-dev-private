@@ -13,7 +13,7 @@ class HealthRefreshController {
         endTime: DateTime.now().toUtc(),
         categoryId: 2));
 
-         context.read<AiInsightsBloc>().add(
+    context.read<AiInsightsBloc>().add(
           FetchAiInsightsEvent(category: 2),
         );
 
@@ -21,7 +21,7 @@ class HealthRefreshController {
     final startDate = now.subtract(Duration(days: now.weekday - 1));
     final endDate = startDate.add(const Duration(days: 6));
 
-      context.read<GetHealthStatsBloc>().add(
+    context.read<GetHealthStatsBloc>().add(
           SetGetHealthStatsEvent(
             startTime: DateTime.now().toUtc().subtract(
                   Duration(

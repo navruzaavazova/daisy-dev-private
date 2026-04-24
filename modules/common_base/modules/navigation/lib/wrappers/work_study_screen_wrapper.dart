@@ -7,9 +7,11 @@ import 'package:work_study/work_study.dart';
 
 @RoutePage()
 class WorkStudyScreenWrapper extends StatelessWidget {
-  const WorkStudyScreenWrapper({super.key,  this.module = const ActivitiesDiModule(),});
-    final ActivitiesDiModule module;
-
+  const WorkStudyScreenWrapper({
+    super.key,
+    this.module = const ActivitiesDiModule(),
+  });
+  final ActivitiesDiModule module;
 
   @override
   Widget build(BuildContext context) {

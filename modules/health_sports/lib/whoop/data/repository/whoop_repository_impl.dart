@@ -10,20 +10,31 @@ class WhoopRepositoryImpl implements WhoopRepository {
   Future<WhoopModel> whoopSync() async {
     final result = await _remoteDataSource.whoopSync();
 
-    return result.toEntity();
+    final data = result;
+
+    if (data == null) throw Exception('No data found');
+
+    return data.toEntity();
   }
 
   @override
   Future<WhoopModel> whoopUnsync() async {
     final result = await _remoteDataSource.whoopUnsync();
 
-    return result.toEntity();
+    final data = result;
 
+    if (data == null) throw Exception('No data found');
+
+    return data.toEntity();
   }
 
   @override
   Future<WhoopUrlModel> whoopUrl() async {
     final result = await _remoteDataSource.whoopAuthUrl();
-    return result.toEntity();
+    final data = result;
+
+    if (data == null) throw Exception('No data found');
+
+    return data.toEntity();
   }
 }

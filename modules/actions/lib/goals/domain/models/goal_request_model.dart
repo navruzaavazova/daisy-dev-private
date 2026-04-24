@@ -1,5 +1,4 @@
 class GoalRequestModel {
-
   const GoalRequestModel({
     required this.title,
     required this.description,

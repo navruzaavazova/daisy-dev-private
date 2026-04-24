@@ -2,7 +2,8 @@ import 'package:common_base/common_base.dart';
 import 'package:flutter/material.dart';
 
 class SubCategoryData extends StatelessWidget {
-  const SubCategoryData({super.key, required this.title, required this.percentage});
+  const SubCategoryData(
+      {super.key, required this.title, required this.percentage});
 
   final String title;
   final String percentage;

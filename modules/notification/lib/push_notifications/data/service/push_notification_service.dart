@@ -135,11 +135,9 @@ class PushNotificationService {
     );
   }
 
-
   Future<void> _listenForeground() async {
     FirebaseMessaging.onMessageOpenedApp.listen(
       (v) => _handleMessage(v.data),
-
     );
     FirebaseMessaging.onMessage.listen((RemoteMessage message) {
       debugPrint('Foreground message received: ${message.messageId}');
@@ -147,7 +145,7 @@ class PushNotificationService {
     });
   }
 
-void _handleMessage(
+  void _handleMessage(
     Map<String, dynamic> data,
   ) {
     debugPrint(data.toString());

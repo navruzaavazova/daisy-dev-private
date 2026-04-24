@@ -13,29 +13,28 @@ class ProfileAvatar extends StatelessWidget {
   Widget build(BuildContext context) {
     final color = context.themes.colors;
 
-    return  DecoratedBox(
-        decoration: BoxDecoration(
-          shape: BoxShape.circle,
-          border: Border.all(
-            color: color.button.bgPrimary,
-            width: 3.w,
-          ),
+    return DecoratedBox(
+      decoration: BoxDecoration(
+        shape: BoxShape.circle,
+        border: Border.all(
+          color: color.button.bgPrimary,
+          width: 3.w,
         ),
-        child: CircleAvatar(
-          radius: 80.r,
-          backgroundColor: color.button.bgPrimary,
-          backgroundImage: (imageUrl != null && imageUrl!.isNotEmpty)
-              ? NetworkImage(imageUrl!)
-              : null,
-          child: (imageUrl == null || imageUrl!.isEmpty)
-              ? Icon(
-                  Icons.person,
-                  size: 80,
-                  color: color.textColors.textWhite,
-                )
-              : null,
-        ),
-
+      ),
+      child: CircleAvatar(
+        radius: 80.r,
+        backgroundColor: color.button.bgPrimary,
+        backgroundImage: (imageUrl != null && imageUrl!.isNotEmpty)
+            ? NetworkImage(imageUrl!)
+            : null,
+        child: (imageUrl == null || imageUrl!.isEmpty)
+            ? Icon(
+                Icons.person,
+                size: 80,
+                color: color.textColors.textWhite,
+              )
+            : null,
+      ),
     );
   }
 }

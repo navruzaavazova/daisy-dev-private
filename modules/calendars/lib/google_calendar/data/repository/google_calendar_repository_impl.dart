@@ -41,7 +41,7 @@ class GoogleCalendarRepositoryImpl implements GoogleCalendarRepository {
   @override
   Future<List<GoogleCalendarsModel>> getGoogleCalendars() async {
     final response = await _remote.loadCalendars();
-    return response.map((e) => e.toEntity()).toList();
+    return ;
   }
 
   // -------------------------------------------------------------
@@ -104,8 +104,6 @@ class GoogleCalendarRepositoryImpl implements GoogleCalendarRepository {
   String? getSavedCalendar() {
     return _local.getCalendarId();
   }
-
-
 
   // -------------------------------------------------------------
   //  SELECTED CALENDAR

@@ -23,7 +23,6 @@ class _CreateHealthRecordState extends State<CreateHealthRecord> {
   final TextEditingController _valueController = TextEditingController();
   HealthUnit _selectedUnit = HealthUnit.seconds;
 
-
   @override
   void dispose() {
     _valueController.dispose();
@@ -93,18 +92,18 @@ class _CreateHealthRecordState extends State<CreateHealthRecord> {
                     Row(
                       mainAxisAlignment: MainAxisAlignment.spaceBetween,
                       children: [
-                      Text(
-                      locale.enterUnits,
-                      style: textStyle.body.sbBody14,
+                        Text(
+                          locale.enterUnits,
+                          style: textStyle.body.sbBody14,
+                        ),
+                        HealthUnitDropdown(
+                          value: _selectedUnit,
+                          onChanged: (unit) {
+                            setState(() => _selectedUnit = unit);
+                          },
+                        ),
+                      ],
                     ),
-                    HealthUnitDropdown(
-  value: _selectedUnit,
-  onChanged: (unit) {
-    setState(() => _selectedUnit = unit);
-  },
-),
-
-                    ],),
                     TextInputField(
                       controller: _valueController,
                       label: locale.enterValue,

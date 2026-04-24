@@ -1,6 +1,5 @@
 part of 'garmin_sync_bloc.dart';
 
-
 @freezed
 abstract class GarminSyncState with _$GarminSyncState {
   const factory GarminSyncState({

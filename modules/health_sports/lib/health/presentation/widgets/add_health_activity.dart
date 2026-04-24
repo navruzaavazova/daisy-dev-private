@@ -3,8 +3,9 @@ import 'package:flutter/material.dart';
 import 'package:health_sports/health_sports.dart';
 
 class AddHealthActivity extends StatelessWidget {
-  const AddHealthActivity({super.key, });
-
+  const AddHealthActivity({
+    super.key,
+  });
 
   @override
   Widget build(BuildContext context) {

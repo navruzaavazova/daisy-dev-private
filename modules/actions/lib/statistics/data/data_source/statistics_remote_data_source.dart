@@ -8,60 +8,58 @@ class StatisticsRemoteDataSource {
 
   final ApiService _apiService;
 
-  Future<SummaryStatsResponseDto> getSummaryStats(
-      StatsQueryDto query) async {
+  Future<SummaryStatsResponse> getSummaryStats(StatsQueryDto query) async {
     return _apiService.get(
       Endpoints.commonStats,
       params: query.toJson(),
       parser: ObjectParser(
-        SummaryStatsResponseDto.fromJson,
+        SummaryStatsResponse.fromJson,
       ),
     );
   }
 
-  Future<List<DailyStatsResponseDto>> getDailyStats(
-      StatsQueryDto query) async {
+  Future<List<DailyStatsResponse>> getDailyStats(StatsQueryDto query) async {
     return _apiService.get(
       Endpoints.dailyStats,
       params: query.toJson(),
       parser: ListParser(
-        DailyStatsResponseDto.fromJson,
+        DailyStatsResponse.fromJson,
       ),
     );
   }
-  Future<BalanceRootStatsResponseDto> getBalanceStats(
+
+  Future<BalanceRootStatsResponse> getBalanceStats(
       StatsBalanceQueryDto query) async {
     return _apiService.get(
       Endpoints.balanceStats,
       params: query.toJson(),
       parser: ObjectParser(
-        BalanceRootStatsResponseDto.fromJson,
+        BalanceRootStatsResponse.fromJson,
       ),
     );
   }
 
-  Future<List<CategoryStatsResponseDto>> getCategoryStats(
+  Future<List<CategoryStatsResponse>> getCategoryStats(
       StatsQueryDto query) async {
     return _apiService.get(
       Endpoints.categoryStats,
       params: query.toJson(),
       parser: ListParser(
-        CategoryStatsResponseDto.fromJson,
+        CategoryStatsResponse.fromJson,
       ),
     );
   }
 
-
-   Future<HealthStatsResponseDto> getHealthStats(
-      StatsQueryDto query) async {
+  Future<HealthStatsResponse> getHealthStats(StatsQueryDto query) async {
     return _apiService.get(
       Endpoints.healthStats,
       params: query.toJson(),
       parser: ObjectParser(
-        HealthStatsResponseDto.fromJson,
+        HealthStatsResponse.fromJson,
       ),
     );
   }
+
   Future<List<SubCategoryStatsDto>> getSubCategoryStats(
       StatsQueryDto query) async {
     return _apiService.get(

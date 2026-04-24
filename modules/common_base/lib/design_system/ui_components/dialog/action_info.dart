@@ -73,14 +73,14 @@ class ActionInfo extends StatelessWidget {
           ),
           if (description != null) ...[
             SizedBox(height: 12.h),
-             Center(
-            child: Text(
-              description!,
-              style: textStyle.heading.sbHead16.copyWith(
-                color: color.textColors.textWhite,
+            Center(
+              child: Text(
+                description!,
+                style: textStyle.heading.sbHead16.copyWith(
+                  color: color.textColors.textWhite,
+                ),
               ),
             ),
-          ),
           ],
           SizedBox(height: 20.h),
           buildRow("Category:", category),

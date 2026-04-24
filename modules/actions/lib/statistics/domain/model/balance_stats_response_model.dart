@@ -18,7 +18,7 @@ class BalanceStatsResponseModel {
     required this.endDate,
   });
 
-final int categoryId;
+  final int categoryId;
   final String categoryName;
   final String categorySlug;
   final double plannedHours;

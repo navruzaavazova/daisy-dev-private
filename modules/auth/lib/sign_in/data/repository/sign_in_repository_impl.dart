@@ -18,7 +18,11 @@ class SignInRepositoryImpl implements SignInRepository {
         password: params.password,
       ),
     );
-    await _localDataSource.saveUserTokens(response);
+    final tokens = response.data;
+    if (tokens != null) {
+      await _localDataSource.saveUserTokens(tokens);
+    } else {
+      throw Exception('No tokens found');
+    }
   }
-
 }

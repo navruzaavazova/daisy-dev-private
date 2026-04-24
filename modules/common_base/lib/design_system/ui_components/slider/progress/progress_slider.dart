@@ -2,7 +2,6 @@ import 'package:common_base/common_base.dart';
 import 'package:flutter/material.dart';
 
 class ProgressSlider extends StatelessWidget {
-
   const ProgressSlider({
     super.key,
     required this.value,

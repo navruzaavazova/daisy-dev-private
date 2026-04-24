@@ -65,7 +65,6 @@ class ActivityTimeContainer extends StatelessWidget {
                     secondText: secondText,
                     secondTextTextStyle: textStyle.body.rBody9,
                   ),
-                 
                 ],
               ),
             ),

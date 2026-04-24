@@ -50,7 +50,8 @@ class FamilyRouterImpl implements FamilyRouter {
       );
 
   @override
-  Future<void> navigateToInteractions(BuildContext context) => context.router.push(
+  Future<void> navigateToInteractions(BuildContext context) =>
+      context.router.push(
         InteractionsScreenRoute(),
       );
 }

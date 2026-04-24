@@ -9,33 +9,33 @@ class ForgotPasswordRemoteDataSource {
 
   final ApiService _apiService;
 
-  Future<SendOtpResponseDto> sendOtp(SendOtpRequestDto request) async {
+  Future<SendOtpResponse> sendOtp(SendOtpRequestDto request) async {
     return _apiService.post(
       Endpoints.requestResetPasswordOtp,
       body: request.toJson(),
       parser: ObjectParser(
-        SendOtpResponseDto.fromJson,
+        SendOtpResponse.fromJson,
       ),
     );
   }
 
-  Future<VerifyOtpResponseDto> verifyOtp(VerifyOtpRequestDto request) async {
+  Future<VerifyOtpResponse> verifyOtp(VerifyOtpRequestDto request) async {
     return _apiService.post(
       Endpoints.verifyResetPasswordOtp,
       body: request.toJson(),
       parser: ObjectParser(
-        VerifyOtpResponseDto.fromJson,
+        VerifyOtpResponse.fromJson,
       ),
     );
   }
 
-  Future<ResetPasswordResponseDto> resetPassword(
+  Future<ResetPasswordResponse> resetPassword(
       ResetPasswordRequestDto request) async {
     return _apiService.post(
       Endpoints.resetPasswordConfirm,
       body: request.toJson(),
       parser: ObjectParser(
-        ResetPasswordResponseDto.fromJson,
+        ResetPasswordResponse.fromJson,
       ),
     );
   }

@@ -16,7 +16,6 @@ enum HealthUnit {
 
   static HealthUnit fromString(String value) {
     switch (value.toLowerCase().trim()) {
-
       case 'minutes':
         return HealthUnit.minutes;
       case 'hours':
@@ -78,7 +77,6 @@ enum HealthUnit {
         return 'kcal';
       case HealthUnit.steps:
         return 'Steps';
-      
     }
   }
 }

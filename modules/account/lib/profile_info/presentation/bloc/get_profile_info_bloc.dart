@@ -14,9 +14,9 @@ class GetProfileInfoBloc
   GetProfileInfoBloc({
     required GetProfileInfoUseCase getProfileInfoUseCase,
   })  : _getProfileInfoUseCase = getProfileInfoUseCase,
-   super(GetProfileInfoState()){
+        super(GetProfileInfoState()) {
     on<SetGetProfileInfoEvent>(_getProfileInfo);
-   }
+  }
 
   final GetProfileInfoUseCase _getProfileInfoUseCase;
 

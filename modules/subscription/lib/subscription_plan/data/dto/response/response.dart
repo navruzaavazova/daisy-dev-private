@@ -1,1 +1,2 @@
-export 'subscription_plan_response_dto.dart';
+export 'subscription_plan_response.dart';
+export 'subscription_plan_dto.dart';

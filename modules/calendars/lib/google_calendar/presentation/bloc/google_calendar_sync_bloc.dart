@@ -67,7 +67,6 @@ class GoogleCalendarSyncBloc
       ),
       onSuccess: (calendarId) => emit(
         state.copyWith(
-        
           syncEnabled: true,
         ),
       ),

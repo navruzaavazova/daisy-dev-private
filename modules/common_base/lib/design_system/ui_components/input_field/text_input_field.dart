@@ -50,8 +50,9 @@ class TextInputField extends StatelessWidget {
             minLines: minLines,
             maxLines: maxLines,
             maxLengthEnforcement: maxLengthEnforcement,
-            keyboardType:
-                onlyNumbers ? TextInputType.number : TextInputType.text, // 🔹 выбор клавиатуры
+            keyboardType: onlyNumbers
+                ? TextInputType.number
+                : TextInputType.text, // 🔹 выбор клавиатуры
             inputFormatters: onlyNumbers
                 ? [FilteringTextInputFormatter.digitsOnly]
                 : null, // numbers only input formatter

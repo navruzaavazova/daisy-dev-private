@@ -5,7 +5,6 @@ abstract class GetProfileInfoEvent {
   const GetProfileInfoEvent();
 }
 
-class SetGetProfileInfoEvent extends GetProfileInfoEvent{
+class SetGetProfileInfoEvent extends GetProfileInfoEvent {
   const SetGetProfileInfoEvent();
-
 }

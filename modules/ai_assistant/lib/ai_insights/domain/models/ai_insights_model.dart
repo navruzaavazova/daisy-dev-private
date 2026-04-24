@@ -1,7 +1,6 @@
 import 'package:ai_assistant/ai_assistant.dart';
 
 class AiInsightsModel {
-
   const AiInsightsModel({
     required this.category,
     this.insights,

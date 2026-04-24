@@ -1,6 +1,6 @@
 import 'package:family_relationships/family_relationships.dart';
 
-extension GetInteractionsMapper on GetInteractionsResponseDto {
+extension GetInteractionsMapper on GetInteractionsDto {
   GetInteractionsModel toEntity() {
     return GetInteractionsModel(
       count: count,

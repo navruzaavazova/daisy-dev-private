@@ -11,7 +11,7 @@ class PushNotificationDiModule extends BaseDiModule {
         apiService: getIt<ApiService>(),
       ),
     );
-     getIt.registerFactory<PushNotificationLocalDataSource>(
+    getIt.registerFactory<PushNotificationLocalDataSource>(
       () => PushNotificationLocalDataSource(
         localStorage: getIt<LocalStorage>(),
       ),
@@ -23,7 +23,5 @@ class PushNotificationDiModule extends BaseDiModule {
         remoteDataSource: getIt<PushNotificationRemoteDataSource>(),
       ),
     );
-
-
   }
 }

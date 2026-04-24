@@ -22,7 +22,7 @@ class AIQuicker extends StatelessWidget {
     final image = Assets.images;
 
     return Material(
-      color:  Colors.transparent,
+      color: Colors.transparent,
       child: Padding(
         padding: EdgeInsets.symmetric(horizontal: 54.w),
         child: Column(

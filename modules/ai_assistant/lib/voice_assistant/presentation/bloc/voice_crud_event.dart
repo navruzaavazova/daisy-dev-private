@@ -11,6 +11,7 @@ class SetVoiceCrudEvent extends VoiceCrudEvent {
   });
   final File file;
 }
+
 class VoiceResetRecord extends VoiceCrudEvent {
   const VoiceResetRecord();
 }

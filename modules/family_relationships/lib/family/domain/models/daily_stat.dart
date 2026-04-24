@@ -1,5 +1,5 @@
 class DailyStat {
-  final String day; 
+  final String day;
   final String weekdayName;
   final int completed;
   final int total;

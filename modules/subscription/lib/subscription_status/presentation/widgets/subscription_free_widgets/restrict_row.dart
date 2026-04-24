@@ -28,7 +28,8 @@ class RestrictRow extends StatelessWidget {
                   alpha: 0.5,
                 ),
                 decoration: TextDecoration.lineThrough,
-                decorationColor: color.textColors.textWhite.withValues(alpha: 0.5),
+                decorationColor:
+                    color.textColors.textWhite.withValues(alpha: 0.5),
               ),
             ),
           )

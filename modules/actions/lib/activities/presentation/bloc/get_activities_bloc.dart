@@ -31,13 +31,12 @@ class GetActivitiesBloc
 
     final result = await _getListUseCase(
       ActivitiesQueryModel(
-        category: event.categoryId,
-        page: event.page,
-        pageSize: event.pageSize,
-        ordering: event.ordering,
-        startDateFrom: event.startDate,
-        endToDate: event.endDate
-      ),
+          category: event.categoryId,
+          page: event.page,
+          pageSize: event.pageSize,
+          ordering: event.ordering,
+          startDateFrom: event.startDate,
+          endToDate: event.endDate),
     );
 
     result.fold(

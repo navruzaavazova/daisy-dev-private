@@ -39,7 +39,6 @@ class InteractionsDiModule extends BaseDiModule {
       ),
     );
 
-
     getIt.registerFactory<GetInteractionsBloc>(
       () => GetInteractionsBloc(
         getInteractionUseCase: getIt<GetInteractionUseCase>(),

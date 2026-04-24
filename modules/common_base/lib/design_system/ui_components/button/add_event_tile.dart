@@ -2,11 +2,8 @@ import 'package:common_base/common_base.dart';
 import 'package:flutter/material.dart';
 
 class AddEventTile extends StatelessWidget {
-  const AddEventTile({
-    super.key,
-    required this.toAddEvent,
-    required this.addEventName
-  });
+  const AddEventTile(
+      {super.key, required this.toAddEvent, required this.addEventName});
   final VoidCallback toAddEvent;
   final String addEventName;
 

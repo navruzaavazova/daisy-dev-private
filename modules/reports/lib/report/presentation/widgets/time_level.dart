@@ -3,12 +3,15 @@ import 'package:flutter/material.dart';
 import 'package:reports/reports.dart';
 
 class TimeLevel extends StatelessWidget {
-  const TimeLevel({super.key, required this.duration, });
+  const TimeLevel({
+    super.key,
+    required this.duration,
+  });
   final String duration;
 
   @override
   Widget build(BuildContext context) {
-        final color = context.themes.colors;
+    final color = context.themes.colors;
     final textStyle = context.themes.textStyles;
     final locale = context.reportsLocale;
     return Padding(

@@ -2,7 +2,9 @@ import 'package:common_base/common_base.dart';
 import 'package:flutter/material.dart';
 
 class OverlapAvatar extends StatelessWidget {
-  const OverlapAvatar({super.key,});
+  const OverlapAvatar({
+    super.key,
+  });
 
   @override
   Widget build(BuildContext context) {

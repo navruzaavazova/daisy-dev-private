@@ -22,7 +22,7 @@ class AccountOptionsLocalDataSource {
     return token;
   }
 
-  Future<void> saveProfileInfo(ProfileInfoResponseDto profileInfo) async {
+  Future<void> saveProfileInfo(ProfileInfoDto profileInfo) async {
     await _localStorage.setString(
       LocalStorageKey.profile,
       jsonEncode(
@@ -31,13 +31,13 @@ class AccountOptionsLocalDataSource {
     );
   }
 
-  ProfileInfoResponseDto? getProfileInfo() {
+  ProfileInfoDto? getProfileInfo() {
     final data = _localStorage.getString(
       LocalStorageKey.profile,
     );
 
     if (data != null && data.isNotEmpty) {
-      return ProfileInfoResponseDto.fromJson(jsonDecode(data));
+      return ProfileInfoDto.fromJson(jsonDecode(data));
     }
     return null;
   }

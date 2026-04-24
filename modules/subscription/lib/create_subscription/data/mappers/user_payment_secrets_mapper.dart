@@ -1,6 +1,6 @@
 import 'package:subscription/subscription.dart';
 
-extension UserPaymentSecretsMapper on UserPaymentSecretsResponseDto {
+extension UserPaymentSecretsMapper on UserPaymentSecretsDto {
   UserPaymentSecretsModel toEntity() {
     return UserPaymentSecretsModel(
       publishableKey: publishableKey,

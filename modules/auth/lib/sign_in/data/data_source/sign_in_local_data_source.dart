@@ -8,13 +8,13 @@ class SignInLocalDataSource {
 
   final TokensStorage _tokensStorage;
 
-  Future<void> saveUserTokens(UserTokenResponseDto response) async {
+  Future<void> saveUserTokens(UserTokenDto tokens) async {
     await Future.wait([
       _tokensStorage.writeAccessToken(
-        response.access,
+        tokens.access,
       ),
       _tokensStorage.writeRefreshToken(
-        response.refresh,
+        tokens.refresh,
       ),
     ]);
   }

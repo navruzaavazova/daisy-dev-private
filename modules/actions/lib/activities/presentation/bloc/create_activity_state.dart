@@ -1,6 +1,5 @@
 part of 'create_activity_bloc.dart';
 
-
 @freezed
 abstract class CreateActivityState with _$CreateActivityState {
   const factory CreateActivityState({

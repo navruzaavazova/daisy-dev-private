@@ -19,7 +19,9 @@ class SocialAuthRepositoryImpl implements SocialAuthRepository {
   @override
   Future<void> googleAuth(GoogleAuthUseCaseParams params) async {
     final response = await _remoteDataSource.signInWithGoogle(
-      GoogleAuthRequestDto(idToken: params.idToken,),
+      GoogleAuthRequestDto(
+        idToken: params.idToken,
+      ),
     );
     await _localDataSource.saveUserTokens(response);
   }

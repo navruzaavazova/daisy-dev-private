@@ -3,13 +3,12 @@ import 'package:flutter/material.dart';
 import 'package:common_base/common_base.dart';
 
 class CategoryDropdown extends StatelessWidget {
-
   const CategoryDropdown({
     super.key,
     required this.value,
     required this.onChanged,
   });
-  
+
   final int? value;
   final ValueChanged<int?> onChanged;
 

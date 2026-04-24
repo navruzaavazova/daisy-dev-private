@@ -11,7 +11,6 @@ abstract class CreateSubscriptionState with _$CreateSubscriptionState {
     @Default(Statuses.initial) Statuses createStatus,
     @Default(Statuses.initial) Statuses cardPayStatus,
     @Default(Statuses.initial) Statuses platformPayStatus,
-
   }) = _CreateSubscriptionState;
   const CreateSubscriptionState._();
 }

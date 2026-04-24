@@ -21,7 +21,6 @@ class FreeOpportunities extends StatelessWidget {
             icon: asset.aiRequest.svg(
               width: 21.w,
               height: 22.h,
-
             ),
             text: '$aiFreeRequestCount ${locale.requestAI}',
           ),

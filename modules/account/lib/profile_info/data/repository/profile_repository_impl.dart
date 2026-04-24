@@ -20,12 +20,20 @@ class ProfileRepositoryImpl implements ProfileRepository {
       ),
     );
 
-    return result.toEntity();
+    final data = result.data;
+
+    if (data == null) throw Exception('No data found');
+
+    return ProfileDto.fromJson(data).toEntity();
   }
 
   @override
-  Future<ProfileModel> getProfileInfo() async{
+  Future<ProfileModel> getProfileInfo() async {
     final result = await _remoteDataSource.getProfileInfo();
-    return result.toEntity();
+    final data = result.data;
+
+    if (data == null) throw Exception('No data found');
+
+    return ProfileDto.fromJson(data).toEntity();
   }
 }

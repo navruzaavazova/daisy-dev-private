@@ -1,3 +1,1 @@
-class SubscriptionResumeCancelLocalDataSource {
-
-}
+class SubscriptionResumeCancelLocalDataSource {}

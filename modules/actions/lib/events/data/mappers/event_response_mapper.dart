@@ -1,6 +1,6 @@
 import 'package:actions/actions.dart';
 
-extension EventResponseMapper on EventResponseDto {
+extension EventResponseMapper on EventDto {
   EventResponseModel onEntity() {
     return EventResponseModel(
       id: id,

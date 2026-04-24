@@ -5,11 +5,8 @@ class SocialAuthDiModule extends BaseDiModule {
   const SocialAuthDiModule();
   @override
   void initModule(GetIt getIt) {
-
     getIt.registerFactory<SetUpcomingExpenseEvent>(
-      () => SetUpcomingExpenseEvent(
-       
-      ),
+      () => SetUpcomingExpenseEvent(),
     );
   }
 }

@@ -20,7 +20,6 @@ class GetSubCategoryStatsBloc
 
   final SubCategoryStatsUseCase _subCategoryStatsUseCase;
 
-
   Future<void> _getSubCategoryStats(SetGetSubCategoryStatsEvent event,
       Emitter<GetSubCategoryStatsState> emit) async {
     emit(

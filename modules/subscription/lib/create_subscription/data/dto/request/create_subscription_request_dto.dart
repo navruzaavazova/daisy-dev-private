@@ -6,7 +6,7 @@ part 'create_subscription_request_dto.g.dart';
   fieldRename: FieldRename.snake,
 )
 class CreateSubscriptionRequestDto {
-  const CreateSubscriptionRequestDto( {
+  const CreateSubscriptionRequestDto({
     required this.paymentMethodId,
   });
 

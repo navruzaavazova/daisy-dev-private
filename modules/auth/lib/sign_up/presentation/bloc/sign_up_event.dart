@@ -18,6 +18,7 @@ class SetSignUpEvent extends SignUpEvent {
   final String password;
   final String confirmPassword;
 }
+
 class SignUpResetEvent extends SignUpEvent {
   const SignUpResetEvent();
 }

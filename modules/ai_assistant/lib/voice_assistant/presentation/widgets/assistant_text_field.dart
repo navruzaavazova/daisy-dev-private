@@ -49,9 +49,8 @@ class _AssistantTextFieldState extends State<AssistantTextField>
     } else {
       showModalBottomSheet(
         context: context,
-        builder: (sheetContext) =>  VoiceAssistantSheet(
+        builder: (sheetContext) => VoiceAssistantSheet(
           sheetContext: sheetContext,
-
         ),
       );
     }
@@ -74,8 +73,10 @@ class _AssistantTextFieldState extends State<AssistantTextField>
         borderRadius: BorderRadius.circular(31.r),
       ),
       child: Padding(
-        padding: EdgeInsets.only(left: 15.w, right: 10.w,),
-
+        padding: EdgeInsets.only(
+          left: 15.w,
+          right: 10.w,
+        ),
         child: Row(
           spacing: 5.w,
           children: [
@@ -118,25 +119,26 @@ class _AssistantTextFieldState extends State<AssistantTextField>
                       ),
                     );
                   _shakeController.forward(from: 0);
-                }
-                else if (state.status.isSuccess) {
-                  ScaffoldMessenger.of(context)..hideCurrentSnackBar()..showSnackBar(
-                    SnackBar(
-                      backgroundColor: color.bgColors.bgWarmBlack,
-                      content: Text(
-                      state.aiData!.success ? "" : "",
-                        style: context.themes.textStyles.body.mBody14.copyWith(
-                          color: color.textColors.textWhite,
+                } else if (state.status.isSuccess) {
+                  ScaffoldMessenger.of(context)
+                    ..hideCurrentSnackBar()
+                    ..showSnackBar(
+                      SnackBar(
+                        backgroundColor: color.bgColors.bgWarmBlack,
+                        content: Text(
+                          state.aiData!.success ? "" : "",
+                          style:
+                              context.themes.textStyles.body.mBody14.copyWith(
+                            color: color.textColors.textWhite,
+                          ),
                         ),
                       ),
-                    ),
-                  );
+                    );
                 }
               },
               builder: (context, state) {
                 final isLoading = state.status.isLoading;
                 final isError = state.status.isError;
-
 
                 Widget child;
                 if (isLoading) {

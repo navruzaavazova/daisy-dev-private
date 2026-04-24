@@ -1,6 +1,6 @@
 import 'package:actions/actions.dart';
 
-extension ActivityHealthRecordMapper on ActivityHealthRecordResponseDto {
+extension ActivityHealthRecordMapper on ActivityHealthRecordDto {
   ActivityHealthRecordModel toEntity() {
     return ActivityHealthRecordModel(
       deviceName: deviceName,

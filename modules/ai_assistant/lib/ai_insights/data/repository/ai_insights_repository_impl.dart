@@ -24,6 +24,5 @@ class AiInsightsRepositoryImpl implements AiInsightsRepository {
         updatedAt: value.updatedAt,
       ),
     );
-
   }
 }

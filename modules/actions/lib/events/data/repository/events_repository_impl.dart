@@ -9,21 +9,22 @@ class EventsRepositoryImpl implements EventsRepository {
 
   @override
   Future<EventResponseModel> createEvent(EventUseCaseParams params) async {
+
     final result = await _eventsRemoteDataSource.createEvent(
       EventRequestDto(
-        customEventId: params.customEventId,
-        title: params.title,
-        description: params.description,
-        startTime: params.startTime,
-        endTime: params.endTime,
-        subCategory: params.subCategory,
-        status: params.status,
-        source: params.source,
-        isSyncedWithGoogleCalendar: params.isSyncedWithGoogleCalendar,
-        isSyncedWithAppleCalendar: params.isSyncedWithAppleCalendar,
-        relatedPeople: params.relatedPeople
-      ),
+          customEventId: params.customEventId,
+          title: params.title,
+          description: params.description,
+          startTime: params.startTime,
+          endTime: params.endTime,
+          subCategory: params.subCategory,
+          status: params.status,
+          source: params.source,
+          isSyncedWithGoogleCalendar: params.isSyncedWithGoogleCalendar,
+          isSyncedWithAppleCalendar: params.isSyncedWithAppleCalendar,
+          relatedPeople: params.relatedPeople),
     );
+    if(result == null) throw Exception('No data found');
     return result.onEntity();
   }
 
@@ -61,7 +62,11 @@ class EventsRepositoryImpl implements EventsRepository {
       page: query?.page,
       pageSize: query?.pageSize,
     ));
-    return result.toEntity();
+    final data = result.data;
+
+    if (data == null) throw Exception('No data found');
+
+    return data.toEntity();
   }
 
   @override
@@ -87,8 +92,8 @@ class EventsRepositoryImpl implements EventsRepository {
 
   @override
   Future<EventResponseModel> putEvent(
-      {required PatchEventUseCasParams params, required EventId id})async {
-final result = await _eventsRemoteDataSource.putEvent(
+      {required PatchEventUseCasParams params, required EventId id}) async {
+    final result = await _eventsRemoteDataSource.putEvent(
       request: EventPatchRequestDto(
         customEventId: params.customEventId,
         title: params.title,

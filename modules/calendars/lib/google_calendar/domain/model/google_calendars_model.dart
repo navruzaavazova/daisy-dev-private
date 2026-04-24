@@ -1,4 +1,3 @@
-
 class GoogleCalendarsModel {
   const GoogleCalendarsModel({
     required this.kind,

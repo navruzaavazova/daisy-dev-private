@@ -1,6 +1,5 @@
 part of 'edit_delete_interaction_bloc.dart';
 
-
 @freezed
 abstract class EditDeleteInteractionState with _$EditDeleteInteractionState {
   const factory EditDeleteInteractionState({

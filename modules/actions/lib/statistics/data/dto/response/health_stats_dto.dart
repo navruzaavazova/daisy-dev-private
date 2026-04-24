@@ -1,0 +1,29 @@
+import 'package:freezed_annotation/freezed_annotation.dart';
+
+part 'health_stats_dto.g.dart';
+
+@JsonSerializable(
+  fieldRename: FieldRename.snake,
+)
+class HealthStatsDto {
+  const HealthStatsDto({
+    required this.totalKcal,
+    required this.totalSeconds,
+    required this.avgAvgBpm,
+    required this.totalSteps,
+  });
+  factory HealthStatsDto.fromJson(Map<String, dynamic> json) => _$HealthStatsDtoFromJson(json);
+
+  final int totalSeconds;
+  final double avgAvgBpm;
+  final double totalSteps;
+  final double totalKcal;
+}
+
+/// Example JSON
+// /// {
+//   "total_seconds": 15300,
+//   "avg_avg_bpm": 128.5,
+//   "total_steps": 10432,
+//   "total_kcal": 825.4
+// }

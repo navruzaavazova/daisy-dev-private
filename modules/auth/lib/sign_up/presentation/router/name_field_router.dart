@@ -5,5 +5,4 @@ abstract interface class NameFieldRouter {
     required BuildContext context,
     required String userName,
   });
-
 }

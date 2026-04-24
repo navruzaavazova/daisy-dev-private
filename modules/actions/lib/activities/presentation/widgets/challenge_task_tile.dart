@@ -3,7 +3,6 @@ import 'package:common_base/common_base.dart';
 import 'package:flutter/material.dart';
 
 class ChallengeTaskTile extends StatelessWidget {
-
   const ChallengeTaskTile({
     super.key,
     required this.task,
@@ -54,9 +53,8 @@ class ChallengeTaskTile extends StatelessWidget {
           ),
           Icon(
             Icons.more_horiz,
-            color: isCompleted
-                ? color.button.bgPrimary
-                : color.button.bgSecondary,
+            color:
+                isCompleted ? color.button.bgPrimary : color.button.bgSecondary,
           ),
         ],
       ),

@@ -3,7 +3,6 @@ import 'package:calendars/calendars.dart';
 import 'package:flutter/material.dart';
 import 'package:navigation/navigation.dart';
 
-
 @RoutePage()
 class CalendarScreenWrapper extends StatelessWidget {
   const CalendarScreenWrapper({super.key});

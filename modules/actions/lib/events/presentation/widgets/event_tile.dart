@@ -59,7 +59,7 @@ class EventTile extends StatelessWidget {
                       ),
                     ),
                   ),
-                   SizedBox(
+                  SizedBox(
                     width: 10.w,
                   ),
                   Text(
@@ -97,20 +97,21 @@ class EventTile extends StatelessWidget {
             crossAxisAlignment: CrossAxisAlignment.end,
             spacing: 7.h,
             children: [
-               GestureDetector(
-            onTap: hasActivity ? null: toCreateActivity,
-            child: CommonContainer(
-              borderRadius: 8.r,
-              width: 37.w,
-              height: 37.h,
-              borderColor: color.colorTransparent.transparent,
-              bgColor: color.button.bgPrimary,
-              child: Padding(
-                padding: const EdgeInsets.all(10.0),
-                child: hasActivity ? asset.iconDone.svg(): asset.plus.svg(),
+              GestureDetector(
+                onTap: hasActivity ? null : toCreateActivity,
+                child: CommonContainer(
+                  borderRadius: 8.r,
+                  width: 37.w,
+                  height: 37.h,
+                  borderColor: color.colorTransparent.transparent,
+                  bgColor: color.button.bgPrimary,
+                  child: Padding(
+                    padding: const EdgeInsets.all(10.0),
+                    child:
+                        hasActivity ? asset.iconDone.svg() : asset.plus.svg(),
+                  ),
+                ),
               ),
-            ),
-          ),
               GestureDetector(
                 onTap: toEditRemoveEvent,
                 child: Text(

@@ -24,8 +24,8 @@ class EditAppleCalendarBloc
   final EditEventUseCase _editAppleCalendarUseCase;
   final DeleteAppleEventUseCase _deleteAppleCalendarUseCase;
 
-  Future<void> _editAppleEvent( EditAppleEvent event,
-      Emitter<EditAppleCalendarState> emit) async {
+  Future<void> _editAppleEvent(
+      EditAppleEvent event, Emitter<EditAppleCalendarState> emit) async {
     emit(
       state.copyWith(
         editStatus: Statuses.loading,

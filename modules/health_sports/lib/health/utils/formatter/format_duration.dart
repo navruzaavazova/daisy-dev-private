@@ -12,9 +12,12 @@ String formatDuration(int seconds, {bool short = false}) {
     return '$h:$m:$s';
   } else {
     final parts = <String>[];
-    if (hours > 0) parts.add('$hours ${_plural(hours, 'hour', 'hour', 'hours')}');
-    if (minutes > 0) parts.add('$minutes ${_plural(minutes, 'minute', 'minute', 'minutes')}');
-    if (secs > 0 || parts.isEmpty) parts.add('$secs ${_plural(secs, 'second', 'second', 'seconds')}');
+    if (hours > 0)
+      parts.add('$hours ${_plural(hours, 'hour', 'hour', 'hours')}');
+    if (minutes > 0)
+      parts.add('$minutes ${_plural(minutes, 'minute', 'minute', 'minutes')}');
+    if (secs > 0 || parts.isEmpty)
+      parts.add('$secs ${_plural(secs, 'second', 'second', 'seconds')}');
     return parts.join(' ');
   }
 }

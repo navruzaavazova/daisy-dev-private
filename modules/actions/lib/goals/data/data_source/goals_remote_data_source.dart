@@ -8,29 +8,29 @@ class GoalsRemoteDataSource {
 
   final ApiService _apiService;
 
-  Future<GoalResponseDto> createGoal(GoalRequestDto request) async {
+  Future<GoalResponse> createGoal(GoalRequestDto request) async {
     return _apiService.post(
       Endpoints.goals,
       body: request.toJson(),
       parser: ObjectParser(
-        GoalResponseDto.fromJson,
+        GoalResponse.fromJson,
       ),
     );
   }
 
-  Future<GoalResponseDto> getGoalInfo({
+  Future<GoalResponse> getGoalInfo({
     required GoalId goalId,
   }) async {
     return _apiService.get(
       Endpoints.goals,
       params: goalId.toMap(),
       parser: ObjectParser(
-        GoalResponseDto.fromJson,
+        GoalResponse.fromJson,
       ),
     );
   }
 
-  Future<GoalResponseDto> putGoal({
+  Future<GoalResponse> putGoal({
     required GoalRequestDto request,
     required GoalId goalId,
   }) async {
@@ -39,12 +39,12 @@ class GoalsRemoteDataSource {
       params: goalId.toMap(),
       body: request.toJson(),
       parser: ObjectParser(
-        GoalResponseDto.fromJson,
+        GoalResponse.fromJson,
       ),
     );
   }
 
-  Future<GoalResponseDto> patchGoal({
+  Future<GoalResponse> patchGoal({
     required GoalRequestDto request,
     required GoalId goalId,
   }) async {
@@ -52,12 +52,12 @@ class GoalsRemoteDataSource {
       Endpoints.goals,
       body: request.toJson(),
       parser: ObjectParser(
-        GoalResponseDto.fromJson,
+        GoalResponse.fromJson,
       ),
     );
   }
 
-  Future<GoalResponseDto> deleteGoal({
+  Future<GoalResponse> deleteGoal({
     required GoalRequestDto request,
     required GoalId goalId,
   }) async {
@@ -67,11 +67,11 @@ class GoalsRemoteDataSource {
     );
   }
 
-  Future<ActivitiesListResponseDto> getGoalsList() async {
+  Future<ActivitiesListResponse> getGoalsList() async {
     return _apiService.get(
       Endpoints.activities,
       parser: ObjectParser(
-        ActivitiesListResponseDto.fromJson,
+        ActivitiesListResponse.fromJson,
       ),
     );
   }

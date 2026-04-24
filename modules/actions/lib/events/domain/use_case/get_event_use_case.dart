@@ -1,7 +1,7 @@
 import 'package:actions/actions.dart';
 import 'package:common_base/common_base.dart';
 
-class GetEventUseCase extends UseCase<EventResponseModel, EventId>{
+class GetEventUseCase extends UseCase<EventResponseModel, EventId> {
   const GetEventUseCase({
     required EventsRepository repository,
   }) : _repository = repository;

@@ -1,10 +1,10 @@
 import 'package:freezed_annotation/freezed_annotation.dart';
 
 part 'events_query_request_dto.g.dart';
+
 @JsonSerializable(
   fieldRename: FieldRename.snake,
   includeIfNull: false,
-
 )
 class EventsQueryRequestDto {
   const EventsQueryRequestDto({
@@ -26,7 +26,6 @@ class EventsQueryRequestDto {
     this.status,
     this.subCategory,
     this.taskId,
-
   });
   final String? category;
   final String? completedDateFrom;
@@ -47,5 +46,5 @@ class EventsQueryRequestDto {
   final String? subCategory;
   final int? taskId;
 
- Map<String, dynamic> toJson() => _$EventsQueryRequestDtoToJson(this);
+  Map<String, dynamic> toJson() => _$EventsQueryRequestDtoToJson(this);
 }

@@ -42,7 +42,7 @@ class ResetPasswordBloc
         state.copyWith(
           nonFieldErrors:
               f is ServerFailure ? f.errorDto?.nonFieldErrors : null,
-          newPassword: f is ServerFailure? f.errorDto?.newPassword: null,
+          newPassword: f is ServerFailure ? f.errorDto?.newPassword : null,
           error: f,
           status: Statuses.error,
         ),

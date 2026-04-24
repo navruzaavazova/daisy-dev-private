@@ -8,10 +8,10 @@ class SubscriptionStatusRemoteDataSource {
 
   final ApiService _apiService;
 
-  Future<SubscriptionStatusResponseDto> getSubscriptionStatus() async {
+  Future<SubscriptionStatusResponse> getSubscriptionStatus() async {
     return _apiService.get(
       Endpoints.subscriptionCreate,
-      parser: ObjectParser(SubscriptionStatusResponseDto.fromJson),
+      parser: ObjectParser(SubscriptionStatusResponse.fromJson),
     );
   }
 }

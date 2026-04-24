@@ -1,6 +1,6 @@
 import 'package:subscription/subscription.dart';
 
-extension CreateSubscriptionMapper on CreateSubscriptionResponseDto {
+extension CreateSubscriptionMapper on CreateSubscriptionDto {
   CreateSubscriptionModel toEntity() {
     return CreateSubscriptionModel(
       stripeSubscriptionId: stripeSubscriptionId,

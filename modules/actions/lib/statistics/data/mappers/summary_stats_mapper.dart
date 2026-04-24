@@ -1,6 +1,6 @@
 import 'package:actions/actions.dart';
 
-extension SummaryStatsMapper on SummaryStatsResponseDto {
+extension SummaryStatsMapper on SummaryStatsDto {
   SummaryStatsResponseModel toEntity() {
     return SummaryStatsResponseModel(
       startDate: startDate,

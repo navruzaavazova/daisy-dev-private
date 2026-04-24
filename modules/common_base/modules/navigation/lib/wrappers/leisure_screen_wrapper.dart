@@ -3,7 +3,6 @@ import 'package:flutter/material.dart';
 import 'package:leisure_relaxation/leisure_relaxation.dart';
 import 'package:navigation/navigation.dart';
 
-
 @RoutePage()
 class LeisureScreenWrapper extends StatelessWidget {
   const LeisureScreenWrapper({super.key});

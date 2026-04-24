@@ -7,7 +7,6 @@ abstract class GoogleCalendarSyncState with _$GoogleCalendarSyncState {
     final bool? syncEnabled,
     final String? calendarId,
     @Default(Statuses.initial) Statuses status,
-
   }) = _GoogleCalendarSyncState;
   const GoogleCalendarSyncState._();
 }

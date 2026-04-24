@@ -35,7 +35,7 @@ class SignUpBloc extends BaseBloc<SignUpEvent, SignUpState> {
     );
     result.fold(
       onFailure: (f) {
-        if ( f is ServerFailure) {
+        if (f is ServerFailure) {
           /// TODO: переделать!
           emit(
             state.copyWith(
@@ -48,7 +48,6 @@ class SignUpBloc extends BaseBloc<SignUpEvent, SignUpState> {
             ),
           );
         }
-
       },
       onSuccess: (s) => emit(
         state.copyWith(

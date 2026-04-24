@@ -9,5 +9,6 @@ class GetCalendarsUseCase extends UseCase<List<AppleCalendarModel>, NoParams> {
 
   final CalendarRepository _repository;
   @override
-  FutureOr<List<AppleCalendarModel>> makeRequest(NoParams params) => _repository.getCalendars();
+  FutureOr<List<AppleCalendarModel>> makeRequest(NoParams params) =>
+      _repository.getCalendars();
 }

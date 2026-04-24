@@ -123,4 +123,3 @@ List<BarValue> generateDoubleChartData({
   }
   return values;
 }
-

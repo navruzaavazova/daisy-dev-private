@@ -15,10 +15,10 @@ class ReportScreenWrapper extends StatelessWidget {
     return DiScopeWidget(
       module: module,
       child: BlocDisposer(
-          create: (_) => module.get<CreateReportBloc>(),
-          builder: (_, bloc) {
+        create: (_) => module.get<CreateReportBloc>(),
+        builder: (_, bloc) {
           return BlocProvider<CreateReportBloc>(
-              create: (_) => bloc,
+            create: (_) => bloc,
             child: ReportScreen(
               router: ReportRouterImpl(),
             ),

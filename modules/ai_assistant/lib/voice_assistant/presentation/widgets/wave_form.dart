@@ -49,7 +49,6 @@ class _WaveformState extends State<Waveform> {
               ),
               width: 4.w,
               height: barHeight * 2, // вверх + вниз
-
             ),
           );
         },

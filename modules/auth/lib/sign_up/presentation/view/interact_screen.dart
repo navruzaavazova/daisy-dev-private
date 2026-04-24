@@ -91,7 +91,7 @@ class _InteractScreenState extends State<InteractScreen> {
                     mainAxisAlignment: MainAxisAlignment.spaceBetween,
                     children: [
                       CustomButton(
-                        //TODO: implement MALE function
+                          //TODO: implement MALE function
                           onPressed: () {},
                           borderRadius: 100,
                           buttonColor: color.button.tertiary100,
@@ -144,7 +144,7 @@ class _InteractScreenState extends State<InteractScreen> {
                     mainAxisAlignment: MainAxisAlignment.spaceBetween,
                     children: [
                       CustomButton(
-                        //TODO: implement OTHER function
+                          //TODO: implement OTHER function
                           onPressed: () {},
                           borderRadius: 100,
                           buttonColor: color.button.tertiary100,
@@ -168,7 +168,8 @@ class _InteractScreenState extends State<InteractScreen> {
                           )),
                       CustomButton(
                         //TODO: implement skip function
-                        onPressed: () => widget.router.navigateToSetPassword(context),
+                        onPressed: () =>
+                            widget.router.navigateToSetPassword(context),
                         borderRadius: 100,
                         //TODO: change color To Gradient
                         buttonColor: color.button.bgSecondary,
@@ -194,7 +195,6 @@ class _InteractScreenState extends State<InteractScreen> {
                     ],
                   ),
                   Spacer(),
-
                   Row(
                     mainAxisAlignment: MainAxisAlignment.spaceBetween,
                     children: [
@@ -208,10 +208,8 @@ class _InteractScreenState extends State<InteractScreen> {
                         child: icon.icMic01.svg(
                           width: 20.w,
                           height: 20.h,
-
                         ),
                       ),
-
                       CustomButton(
                         //TODO: implement KEYBOARD function
                         onPressed: () {},
@@ -219,9 +217,7 @@ class _InteractScreenState extends State<InteractScreen> {
                         buttonColor: color.button.bgSecondary,
                         height: 64.h,
                         width: 63.w,
-                        child: icon.icKeyboard.svg(
-
-                        ),
+                        child: icon.icKeyboard.svg(),
                       ),
                     ],
                   ),

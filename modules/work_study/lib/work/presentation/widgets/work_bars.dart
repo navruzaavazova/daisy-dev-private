@@ -48,7 +48,6 @@ class _WorkBarsState extends State<WorkBars> {
       'value': '14',
       'progress': 0.3,
     },
-
   ];
 
   @override
@@ -91,7 +90,7 @@ class WorkBar extends StatelessWidget {
   final bool isSelected;
   final VoidCallback onTap;
 
-  String get progressText => '${(progress*100).toStringAsFixed(0)}%';
+  String get progressText => '${(progress * 100).toStringAsFixed(0)}%';
 
   @override
   Widget build(BuildContext context) {

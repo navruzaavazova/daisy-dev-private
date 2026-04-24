@@ -11,14 +11,9 @@ class AddEventRouterImpl implements AddEventRouter {
   void navigateToEvents({
     required BuildContext context,
     required int categoryId,
-     required String categoryName,
-
+    required String categoryName,
   }) =>
       context.router.replace(
-        EventsScreenRoute(
-          categoryId: categoryId,
-          categoryName: categoryName
-
-        ),
+        EventsScreenRoute(categoryId: categoryId, categoryName: categoryName),
       );
 }

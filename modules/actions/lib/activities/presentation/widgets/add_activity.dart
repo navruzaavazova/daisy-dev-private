@@ -64,7 +64,8 @@ class _AddActivityState extends State<AddActivity> {
                 child: BlocConsumer<CreateActivityBloc, CreateActivityState>(
                   listener: (context, state) {
                     if (state.status.isSuccess) {
-                      if (widget.isHealthRecord == true && widget.isHealthRecord != null) {
+                      if (widget.isHealthRecord == true &&
+                          widget.isHealthRecord != null) {
                         final activity = state.activities!;
                         widget.onActivityCreated!(activity);
                       } else {
@@ -106,7 +107,6 @@ class _AddActivityState extends State<AddActivity> {
                           maxLength: 30,
                           maxLengthEnforcement: MaxLengthEnforcement.enforced,
                         ),
-
                         TextInputField(
                           controller: TextEditingController(text: _startTime),
                           label: locale.startDate,
@@ -142,7 +142,6 @@ class _AddActivityState extends State<AddActivity> {
                                 fullDate.toIso8601String();
                           },
                         ),
-
                         Row(
                           spacing: 20.w,
                           children: [
@@ -232,20 +231,19 @@ class _AddActivityState extends State<AddActivity> {
 
                                 bloc.add(
                                   SetCreateActivityEvent(
-                                    customActivityId:
-                                        "custom_activity_${DateTime.now().millisecondsSinceEpoch}",
-                                    event: widget.eventId,
-                                    title: _titleController.text,
-                                    subCategory: _selectedCategory ?? 1,
-                                    startTime: DateTime.parse(
-                                      _startTimeController.text,
-                                    ),
-                                    endTime: DateTime.parse(
-                                      _endTimeController.text,
-                                    ),
-                                    status: _selectedStatus ?? "in_progress",
-                                    source: "manual"
-                                  ),
+                                      customActivityId:
+                                          "custom_activity_${DateTime.now().millisecondsSinceEpoch}",
+                                      event: widget.eventId,
+                                      title: _titleController.text,
+                                      subCategory: _selectedCategory ?? 1,
+                                      startTime: DateTime.parse(
+                                        _startTimeController.text,
+                                      ),
+                                      endTime: DateTime.parse(
+                                        _endTimeController.text,
+                                      ),
+                                      status: _selectedStatus ?? "in_progress",
+                                      source: "manual"),
                                 );
                               },
                               borderRadius: 8.r,

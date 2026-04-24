@@ -1,0 +1,23 @@
+// GENERATED CODE - DO NOT MODIFY BY HAND
+
+part of 'health_stats_dto.dart';
+
+// **************************************************************************
+// JsonSerializableGenerator
+// **************************************************************************
+
+HealthStatsDto _$HealthStatsDtoFromJson(Map<String, dynamic> json) =>
+    HealthStatsDto(
+      totalKcal: (json['total_kcal'] as num).toDouble(),
+      totalSeconds: (json['total_seconds'] as num).toInt(),
+      avgAvgBpm: (json['avg_avg_bpm'] as num).toDouble(),
+      totalSteps: (json['total_steps'] as num).toDouble(),
+    );
+
+Map<String, dynamic> _$HealthStatsDtoToJson(HealthStatsDto instance) =>
+    <String, dynamic>{
+      'total_seconds': instance.totalSeconds,
+      'avg_avg_bpm': instance.avgAvgBpm,
+      'total_steps': instance.totalSteps,
+      'total_kcal': instance.totalKcal,
+    };

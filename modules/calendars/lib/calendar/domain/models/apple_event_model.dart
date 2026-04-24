@@ -1,4 +1,3 @@
-
 class AppleEventModel {
   const AppleEventModel({
     required this.id,

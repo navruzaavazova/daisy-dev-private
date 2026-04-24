@@ -8,21 +8,25 @@ class CategoriesRemoteDataSource {
 
   final ApiService _apiService;
 
-  Future<List<CategoriesResponseDto>> getCategories() async {
-    return _apiService.get(
+  Future<List<CategoriesDto>?> getCategories() async {
+    final result = await _apiService.get(
       Endpoints.categories,
-      parser: ListParser(
-        CategoriesResponseDto.fromJson,
+      parser: ObjectParser(
+        CategoriesResponse.fromJson,
       ),
     );
+
+    return result.data;
   }
 
-  Future<List<SubCategoriesResponseDto>> getSubCategories() async {
-    return _apiService.get(
+  Future<List<SubCategoriesDto>?> getSubCategories() async {
+    final result = await _apiService.get<SubCategoriesResponse>(
       Endpoints.subCategories,
-      parser: ListParser(
-        SubCategoriesResponseDto.fromJson,
+      parser: ObjectParser(
+        SubCategoriesResponse.fromJson,
       ),
     );
+
+    return result.data;
   }
 }

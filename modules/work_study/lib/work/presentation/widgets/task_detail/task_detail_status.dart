@@ -1,5 +1,1 @@
-enum TaskDetailStatus {
-  view,
-  edit,
-  success
-}
+enum TaskDetailStatus { view, edit, success }

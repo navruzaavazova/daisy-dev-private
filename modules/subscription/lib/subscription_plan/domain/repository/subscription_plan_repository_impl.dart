@@ -1,7 +1,6 @@
 import 'package:subscription/subscription.dart';
 
 class SubscriptionPlanRepositoryImpl implements SubscriptionPlanRepository {
-
   const SubscriptionPlanRepositoryImpl(
       {required SubscriptionPlanRemoteDataSource remoteDataSource})
       : _remoteDataSource = remoteDataSource;

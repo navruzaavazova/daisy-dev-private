@@ -2,12 +2,10 @@ import 'package:common_base/common_base.dart';
 import 'package:network/network.dart';
 import 'package:subscription/subscription.dart';
 
-
 class SubscriptionResumeCancelDiModule extends BaseDiModule {
   const SubscriptionResumeCancelDiModule();
   @override
   void initModule(GetIt getIt) {
-
     getIt.registerFactory<SubscriptionResumeCancelRemoteDataSource>(
       () => SubscriptionResumeCancelRemoteDataSource(
         apiService: getIt<ApiService>(),
@@ -36,7 +34,6 @@ class SubscriptionResumeCancelDiModule extends BaseDiModule {
         cancelUseCase: getIt<CancelSubscriptionUseCase>(),
       ),
     );
-
 
     getIt.registerFactory<ResumeSubscriptionBloc>(
       () => ResumeSubscriptionBloc(

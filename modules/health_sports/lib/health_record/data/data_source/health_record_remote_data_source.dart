@@ -8,28 +8,29 @@ class HealthRecordRemoteDataSource {
 
   final ApiService _apiService;
 
-  Future<HealthRecordResponseDto> createHealthRecord(CreateHealthRecordRequestDto request) async {
+  Future<HealthRecordResponse> createHealthRecord(
+      CreateHealthRecordRequestDto request) async {
     return _apiService.post(
       Endpoints.healthRecords,
       body: request.toJson(),
       parser: ObjectParser(
-        HealthRecordResponseDto.fromJson,
+        HealthRecordResponse.fromJson,
       ),
     );
   }
 
-  Future<HealthRecordResponseDto> getHealthRecordInfo({
+  Future<HealthRecordResponse> getHealthRecordInfo({
     required int id,
   }) async {
     return _apiService.get(
       '${Endpoints.healthRecords}$id/',
       parser: ObjectParser(
-        HealthRecordResponseDto.fromJson,
+        HealthRecordResponse.fromJson,
       ),
     );
   }
 
-  Future<HealthRecordResponseDto> editHealthRecord({
+  Future<HealthRecordResponse> editHealthRecord({
     required EditHealthRecordRequestDto request,
     required int id,
   }) async {
@@ -37,11 +38,10 @@ class HealthRecordRemoteDataSource {
       '${Endpoints.healthRecords}$id/',
       body: request.toJson(),
       parser: ObjectParser(
-        HealthRecordResponseDto.fromJson,
+        HealthRecordResponse.fromJson,
       ),
     );
   }
-
 
   Future<void> deleteHealthRecord({
     required int id,
@@ -51,13 +51,13 @@ class HealthRecordRemoteDataSource {
     );
   }
 
-  Future<List<HealthRecordResponseDto>> getHealthRecords(
+  Future<List<HealthRecordResponse>> getHealthRecords(
       HealthRecordQueryDto query) async {
     return _apiService.get(
       Endpoints.healthRecords,
       params: query.toJson(),
       parser: ListParser(
-        HealthRecordResponseDto.fromJson,
+        HealthRecordResponse.fromJson,
       ),
     );
   }

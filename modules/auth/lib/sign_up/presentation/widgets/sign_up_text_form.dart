@@ -15,7 +15,6 @@ class SignUpTextForm extends StatelessWidget {
     this.emailError,
     this.passwordError,
     this.confirmPasswordError,
-
   });
 
   final TextEditingController nameController;

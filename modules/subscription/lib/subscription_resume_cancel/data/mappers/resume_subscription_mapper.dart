@@ -1,6 +1,6 @@
 import 'package:subscription/subscription.dart';
 
-extension ResumeSubscriptionMapper on ResumeSubscriptionResponseDto {
+extension ResumeSubscriptionMapper on ResumeSubscriptionDto {
   ResumeSubscriptionModel toEntity() {
     return ResumeSubscriptionModel(
       detail: detail,

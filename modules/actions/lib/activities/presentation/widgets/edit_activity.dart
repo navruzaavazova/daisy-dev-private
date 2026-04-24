@@ -329,7 +329,8 @@ class _EditActivityState extends State<EditActivity> {
 
                                 bloc.add(
                                   SetEditActivityEvent(
-                                    customActivityId: widget.customActivityId ?? "custom_activity_${DateTime.now().millisecondsSinceEpoch}",
+                                    customActivityId: widget.customActivityId ??
+                                        "custom_activity_${DateTime.now().millisecondsSinceEpoch}",
                                     activityId: widget.activityId,
                                     event: widget.eventId,
                                     title: _titleController.text,

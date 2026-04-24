@@ -30,7 +30,7 @@ class ExportReportDto {
   final String endDate;
   final String createdAt;
   final String updatedAt;
-  final ReportResponseDto? results;
+  final ReportDto? results;
 }
 
 /// Response

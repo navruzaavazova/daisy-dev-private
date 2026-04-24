@@ -13,9 +13,8 @@ class AppRouter extends RootStackRouter {
     CustomRoute(
       page: SplashScreenRoute.page,
       path: RoutesPath.splash,
-
     ),
-     CustomRoute(
+    CustomRoute(
       page: WelcomeScreenRoute.page,
       initial: true,
       path: RoutesPath.onboardingWelcome,
@@ -53,7 +52,6 @@ class AppRouter extends RootStackRouter {
       page: ResetPasswordScreenRoute.page,
       path: RoutesPath.resetPassword,
     ),
-
     CustomRoute(
       page: WelcomeSignScreenRoute.page,
       transitionsBuilder: TransitionsBuilders.fadeIn,
@@ -189,7 +187,6 @@ class AppRouter extends RootStackRouter {
       page: EditProfileScreenRoute.page,
       path: RoutesPath.editProfile,
     ),
-
     CustomRoute(
       page: VideoScreenRoute.page,
       path: RoutesPath.onboardingVideo,
@@ -206,7 +203,6 @@ class AppRouter extends RootStackRouter {
       page: TermsPolicyScreenRoute.page,
       path: RoutesPath.onboardingTermsPolicy,
     ),
-
     CustomRoute(
       page: VoiceScreenRoute.page,
       path: RoutesPath.voice,

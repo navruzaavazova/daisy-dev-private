@@ -17,8 +17,7 @@ class HealthUnitDropdown extends StatelessWidget {
     final color = context.themes.colors;
     final textStyle = context.themes.textStyles;
 
-   final units = HealthUnit.values.toList();
-
+    final units = HealthUnit.values.toList();
 
     return DropdownButtonFormField<HealthUnit>(
       value: value,

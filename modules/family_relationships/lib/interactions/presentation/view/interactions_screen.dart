@@ -125,7 +125,7 @@ class _InteractionsScreenState extends State<InteractionsScreen> {
                       bgColor: color.containerColors.bgColor,
                       child: AddEventTile(
                         toAddEvent: () => showModalBottomSheet(
-                          backgroundColor: color.bgColors.bgWarmBlack,
+                            backgroundColor: color.bgColors.bgWarmBlack,
                             context: context,
                             builder: (_) => const CreateInteractionSheet()),
                         addEventName: locale.createInteraction,

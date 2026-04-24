@@ -7,20 +7,10 @@ abstract interface class CalendarRepository {
     DateTime from,
     DateTime to,
   );
-  Future<String?> addEvent(
-    AddEventUseCaseParams params
-  );
+  Future<String?> addEvent(AddEventUseCaseParams params);
   Future<void> saveCalendar(
     AppleCalendarModel appleCalendar,
   );
-  Future<String?> editEvent(
-    EditEventUseCaseParams params
-  );
-  Future<bool> deleteEvent(
-    DeleteEventUseCaseParams params
-  );
-
-  
-
-
+  Future<String?> editEvent(EditEventUseCaseParams params);
+  Future<bool> deleteEvent(DeleteEventUseCaseParams params);
 }

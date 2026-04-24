@@ -1,6 +1,6 @@
 import 'package:ai_assistant/ai_assistant.dart';
 
-extension InsightsMapper on InsightsResponseDto {
+extension InsightsMapper on InsightsDto {
   InsightsModel toEntity() {
     return InsightsModel(
       highlight: highlight,

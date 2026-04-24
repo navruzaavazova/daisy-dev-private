@@ -36,7 +36,7 @@ class StatisticsDiModule extends BaseDiModule {
         repository: getIt<StatisticsRepository>(),
       ),
     );
-     getIt.registerFactory<HealthStatsUseCase>(
+    getIt.registerFactory<HealthStatsUseCase>(
       () => HealthStatsUseCase(
         repository: getIt<StatisticsRepository>(),
       ),

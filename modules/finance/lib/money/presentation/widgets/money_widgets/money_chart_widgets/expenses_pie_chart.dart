@@ -87,7 +87,6 @@ class ExpensesPieChartPainter extends CustomPainter {
 
     double startAngle = -math.pi / 2;
 
-
     for (int i = 0; i < categories.length; i++) {
       final category = categories[i];
       final sweepAngle = (category.percentage / 100) * 2 * math.pi * animation;

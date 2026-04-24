@@ -9,8 +9,7 @@ class HealthStatsUseCase
       : _repository = repository;
   final StatisticsRepository _repository;
   @override
-  FutureOr<HealthStatsModel> makeRequest(
-          StatsQueryUseCaseParams params) =>
+  FutureOr<HealthStatsModel> makeRequest(StatsQueryUseCaseParams params) =>
       _repository.getHealthStats(
         params: params,
       );

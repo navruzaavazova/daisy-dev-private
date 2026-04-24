@@ -4,7 +4,8 @@ import 'package:calendars/calendars.dart';
 import 'package:common_base/common_base.dart';
 
 class IsGoogleCalendarAuthorizedUseCase extends UseCase<bool, NoParams> {
-  const IsGoogleCalendarAuthorizedUseCase({required GoogleCalendarRepository repository})
+  const IsGoogleCalendarAuthorizedUseCase(
+      {required GoogleCalendarRepository repository})
       : _repository = repository;
 
   final GoogleCalendarRepository _repository;

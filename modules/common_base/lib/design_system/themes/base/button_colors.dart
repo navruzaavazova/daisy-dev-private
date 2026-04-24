@@ -46,6 +46,4 @@ abstract class ButtonColors {
   Color get redDash;
 
   Color get orangeDash;
-
-
 }

@@ -1,6 +1,6 @@
 import 'package:account/account.dart';
 
-extension GetProfileInfoMapper on ProfileResponseDto {
+extension GetProfileInfoMapper on ProfileDto {
   ProfileModel toEntity() {
     return ProfileModel(
       user: user,

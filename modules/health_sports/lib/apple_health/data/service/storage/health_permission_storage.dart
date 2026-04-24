@@ -6,7 +6,6 @@ class HealthPermissionStorage {
 
   final LocalStorage _localStorage;
 
-
   Future<void> saveSyncEnabled(bool value) async {
     await _localStorage.setBool(LocalStorageKey.isAppleHealthSync, value);
   }

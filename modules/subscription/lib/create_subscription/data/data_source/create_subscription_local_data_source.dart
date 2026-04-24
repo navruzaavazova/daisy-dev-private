@@ -1,3 +1,1 @@
-class CreateSubscriptionLocalDataSource {
-
-}
+class CreateSubscriptionLocalDataSource {}

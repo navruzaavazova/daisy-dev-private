@@ -46,7 +46,9 @@ class PinputField extends StatelessWidget {
             width: width,
             height: height,
             textStyle: textStyle.copyWith(
-              color: isError ? color.inputField.inputError : color.textColors.textBrand700,
+              color: isError
+                  ? color.inputField.inputError
+                  : color.textColors.textBrand700,
             ),
             decoration: BoxDecoration(
               shape: BoxShape.circle,

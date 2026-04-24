@@ -1,7 +1,6 @@
 import 'package:common_base/common_base.dart';
 
 class WorkBarData {
-
   const WorkBarData({
     required this.done,
     required this.total,
@@ -27,7 +26,8 @@ class WorkBarData {
   double get totalHeight {
     if (globalMax <= 0) return minHeight.h; // защита от деления на 0
     return minHeight.h +
-        (maxHeight.h - minHeight.h) * (total / globalMax.clamp(1, double.infinity));
+        (maxHeight.h - minHeight.h) *
+            (total / globalMax.clamp(1, double.infinity));
   }
 
   /// Высота выполненной части (без NaN)

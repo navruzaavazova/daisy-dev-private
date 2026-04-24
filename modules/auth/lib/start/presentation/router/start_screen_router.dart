@@ -7,5 +7,5 @@ abstract interface class StartScreenRouter {
 
   void navigateToWelcome(BuildContext context);
 
-    void navigateToHome(BuildContext context);
+  void navigateToHome(BuildContext context);
 }

@@ -1,5 +1,4 @@
 class AppleSignInResult {
-
   const AppleSignInResult({
     required this.idToken,
     required this.name,

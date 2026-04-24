@@ -9,7 +9,7 @@ class SetGetHealthStatsEvent extends GetHealthStatsEvent {
   const SetGetHealthStatsEvent({
     this.startTime,
     this.endTime,
-     this.categoryId,
+    this.categoryId,
   });
   final DateTime? startTime;
   final DateTime? endTime;

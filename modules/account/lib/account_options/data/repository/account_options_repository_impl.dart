@@ -22,10 +22,14 @@ class AccountOptionsRepositoryImpl implements AccountOptionsRepository {
     final result = await _remoteDataSource.profileInfo();
     unawaited(
       _localDataSource.saveProfileInfo(
-        result,
+        result.
       ),
     );
-    return result.toEntity();
+    final data = result.data;
+
+    if (data == null) throw Exception('No data found');
+
+    return ProfileInfoDto.fromJson(data).toEntity();
   }
 
   @override

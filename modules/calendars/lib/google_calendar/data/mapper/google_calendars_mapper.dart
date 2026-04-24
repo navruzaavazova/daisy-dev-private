@@ -1,6 +1,6 @@
 import 'package:calendars/calendars.dart';
 
-extension GoogleCalendarsMapper on GoogleCalendarsResponseDto {
+extension GoogleCalendarsMapper on GoogleCalendarsDto {
   GoogleCalendarsModel toEntity() {
     return GoogleCalendarsModel(
       kind: kind,

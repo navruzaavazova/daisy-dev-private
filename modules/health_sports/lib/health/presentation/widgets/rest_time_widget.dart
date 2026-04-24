@@ -57,8 +57,8 @@ class RestTimeWidget extends StatelessWidget {
                     '${locale.activity}:',
                     style: textStyle.body.sbBody14,
                   ),
-                 //Clock face
-                 ActivtyTime(),
+                  //Clock face
+                  ActivtyTime(),
                   Text(
                     locale.timerPerDay,
                     style: textStyle.body.rBody9,
@@ -69,18 +69,14 @@ class RestTimeWidget extends StatelessWidget {
                 height: 5.h,
               ),
               HealthRecordsStats(),
-
             ],
           ),
           Column(
             mainAxisAlignment: MainAxisAlignment.end,
-            
             spacing: 10.h,
             children: [
               SizedBox(
-                height: 84.h,
-                child: HealthSubCategoryBars(categoryId: 2)),
-
+                  height: 84.h, child: HealthSubCategoryBars(categoryId: 2)),
               HealthAiRecommendation(),
             ],
           ),

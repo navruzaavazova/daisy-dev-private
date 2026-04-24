@@ -88,8 +88,8 @@ class CalendarRow extends StatelessWidget {
                               style: isSelected
                                   ? textStyle.body.sbBody9
                                   : textStyle.body.sbBody9.copyWith(
-                                      color: color.textColors.textWhite
-                                          .withValues(
+                                      color:
+                                          color.textColors.textWhite.withValues(
                                         alpha: 0.5,
                                       ),
                                     ),

@@ -20,5 +20,6 @@ enum EmotionType {
         return EmotionType.neutral;
     }
   }
+
   String get nameString => name;
 }

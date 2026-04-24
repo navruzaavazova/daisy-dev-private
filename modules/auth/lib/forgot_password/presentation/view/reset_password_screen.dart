@@ -84,7 +84,6 @@ class _ResetPasswordScreenState extends State<ResetPasswordScreen> {
                     height: 87.h,
                     width: 86.w,
                   ),
-                 
                   Column(
                     spacing: 10.h,
                     children: [

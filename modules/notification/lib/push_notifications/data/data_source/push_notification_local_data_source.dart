@@ -6,7 +6,6 @@ class PushNotificationLocalDataSource {
   }) : _localStorage = localStorage;
   final LocalStorage _localStorage;
 
-
   Future<void> savePushNotificationToken(String fcmToken) async {
     await _localStorage.setString(
       LocalStorageKey.fcmToken,

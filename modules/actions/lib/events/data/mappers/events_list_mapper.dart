@@ -1,6 +1,6 @@
 import 'package:actions/actions.dart';
 
-extension EventsListMapper on EventsListResponseDto {
+extension EventsListMapper on EventsListDto {
   EventsListResponseModel toEntity() {
     return EventsListResponseModel(
       count: count,

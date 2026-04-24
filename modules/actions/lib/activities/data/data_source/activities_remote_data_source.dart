@@ -8,28 +8,28 @@ class ActivitiesRemoteDataSource {
 
   final ApiService _apiService;
 
-  Future<ActivityResponseDto> createActivity(ActivityRequestDto request) async {
+  Future<ActivityResponse> createActivity(ActivityRequestDto request) async {
     return _apiService.post(
       Endpoints.activities,
       body: request.toJson(),
       parser: ObjectParser(
-        ActivityResponseDto.fromJson,
+        ActivityResponse.fromJson,
       ),
     );
   }
 
-  Future<ActivityResponseDto> getActivityInfo({
+  Future<ActivityResponse> getActivityInfo({
     required ActivityId activityId,
   }) async {
     return _apiService.get(
       '${Endpoints.activities}${activityId.id}/',
       parser: ObjectParser(
-        ActivityResponseDto.fromJson,
+        ActivityResponse.fromJson,
       ),
     );
   }
 
-  Future<ActivityResponseDto> putActivity({
+  Future<ActivityResponse> putActivity({
     required PatchActivityDto request,
     required ActivityId activityId,
   }) async {
@@ -37,12 +37,12 @@ class ActivitiesRemoteDataSource {
       '${Endpoints.activities}${activityId.id}/',
       body: request.toJson(),
       parser: ObjectParser(
-        ActivityResponseDto.fromJson,
+        ActivityResponse.fromJson,
       ),
     );
   }
 
-  Future<ActivityResponseDto> patchActivity({
+  Future<ActivityResponse> patchActivity({
     required PatchActivityDto request,
     required ActivityId activityId,
   }) async {
@@ -50,7 +50,7 @@ class ActivitiesRemoteDataSource {
       '${Endpoints.activities}${activityId.id}/',
       body: request.toJson(),
       parser: ObjectParser(
-        ActivityResponseDto.fromJson,
+        ActivityResponse.fromJson,
       ),
     );
   }
@@ -63,13 +63,13 @@ class ActivitiesRemoteDataSource {
     );
   }
 
-  Future<ActivitiesListResponseDto> getActivitiesList(
+  Future<ActivitiesListResponse> getActivitiesList(
       ActivityQueryRequestDto query) async {
     return _apiService.get(
       Endpoints.activities,
       params: query.toJson(),
       parser: ObjectParser(
-        ActivitiesListResponseDto.fromJson,
+        ActivitiesListResponse.fromJson,
       ),
     );
   }

@@ -12,14 +12,18 @@ class HealthRecordRepositoryImpl implements HealthRecordsRepository {
       CreateHealthRecordUseCaseParams params) async {
     final result =
         await _remoteDataSource.createHealthRecord(CreateHealthRecordRequestDto(
-          user: params.user,
+      user: params.user,
       activity: params.activity,
       source: params.source,
       value: params.value,
       unit: params.unit,
     ));
 
-    return result.toEntity();
+    final data = result.data;
+
+    if (data == null) throw Exception('No data found');
+
+    return data.toEntity();
   }
 
   @override
@@ -39,26 +43,32 @@ class HealthRecordRepositoryImpl implements HealthRecordsRepository {
       ),
       id: params.id,
     );
-    return result.toEntity();
+    final data = result.data;
+
+    if (data == null) throw Exception('No data found');
+
+    return data.toEntity();
   }
 
   @override
   Future<HealthRecordModel> getInfo(
       {required IdHealthRecordUseCaseParams params}) async {
-    final result =
-        await _remoteDataSource.getHealthRecordInfo(id: params.id);
-    return result.toEntity();
+    final result = await _remoteDataSource.getHealthRecordInfo(id: params.id);
+    final data = result.data;
+
+    if (data == null) throw Exception('No data found');
+
+    return data.toEntity();
   }
 
   @override
-  Future<List<HealthRecordModel>> getList(
-      {HealthRecordQueryUseCaseParams? query}) async{
-    final result = await _remoteDataSource.getHealthRecords(
-      HealthRecordQueryDto(
-        activityId: query?.activityId,
-      )
-    );
-    return result.map((e) => e.toEntity()).toList();
+  Future<List<HealthRecordModel?>> getList(
+      {HealthRecordQueryUseCaseParams? query}) async {
+    final result =
+        await _remoteDataSource.getHealthRecords(HealthRecordQueryDto(
+      activityId: query?.activityId,
+    ));
+    return result.map((e) => e.data?.toEntity()).toList();
   }
 
   @override

@@ -39,7 +39,7 @@ class _CreateAccountScreenState extends State<CreateAccountScreen> {
                   child: Align(
                     alignment: Alignment.centerLeft,
                     child: Text(
-                       locale.signUp,
+                      locale.signUp,
                       style: textStyle.heading.cDSBHead36.copyWith(
                         color: color.textColors.textBrand700,
                       ),

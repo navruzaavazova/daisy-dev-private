@@ -3,7 +3,6 @@ import 'package:common_base/common_base.dart';
 import 'package:health_sports/health_sports.dart';
 import 'package:network/network.dart';
 
-
 class GoogleFitDiModule extends BaseDiModule {
   const GoogleFitDiModule();
   @override
@@ -16,7 +15,7 @@ class GoogleFitDiModule extends BaseDiModule {
         localStorage: getIt<LocalStorage>(),
       ),
     );
-     getIt.registerFactory<HealthRecordRemoteDataSource>(
+    getIt.registerFactory<HealthRecordRemoteDataSource>(
       () => HealthRecordRemoteDataSource(
         apiService: getIt<ApiService>(),
       ),

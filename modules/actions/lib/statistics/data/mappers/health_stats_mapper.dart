@@ -1,6 +1,6 @@
 import 'package:actions/actions.dart';
 
-extension HealthStatsMapper on HealthStatsResponseDto {
+extension HealthStatsMapper on HealthStatsDto {
   HealthStatsModel toEntity() {
     return HealthStatsModel(
       totalSeconds: totalSeconds,

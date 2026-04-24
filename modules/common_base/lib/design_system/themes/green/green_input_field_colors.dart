@@ -6,8 +6,7 @@ class GreenInputFieldColors extends InputFieldColors {
   Color get bgActive => DaisyThemeColors.bgSoft200;
 
   @override
-  Color get greenBorder =>
-      DaisyThemeColors.strokeSoft200;
+  Color get greenBorder => DaisyThemeColors.strokeSoft200;
 
   @override
   Color get greyBorder => DaisyThemeColors.greyScale300;

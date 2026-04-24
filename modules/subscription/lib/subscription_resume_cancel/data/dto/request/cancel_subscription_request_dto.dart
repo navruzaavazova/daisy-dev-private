@@ -6,8 +6,8 @@ part 'cancel_subscription_request_dto.g.dart';
   fieldRename: FieldRename.snake,
 )
 class CancelSubscriptionRequestDto {
-  const CancelSubscriptionRequestDto( {
-    required this.deferredCancellation, 
+  const CancelSubscriptionRequestDto({
+    required this.deferredCancellation,
   });
 
   final bool deferredCancellation;

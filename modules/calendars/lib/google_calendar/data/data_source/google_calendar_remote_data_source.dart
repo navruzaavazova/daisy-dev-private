@@ -9,39 +9,45 @@ class GoogleCalendarRemoteDataSource {
 
   final ApiService _apiService;
 
-  Future<List<GoogleCalendarsResponseDto>> loadCalendars() {
-    return _apiService.get(
+  Future<GoogleCalendarsDto?> loadCalendars() async{
+    final result = await _apiService.get<GoogleCalendarsResponse>(
       Endpoints.calendarList,
-      parser: ListParser(GoogleCalendarsResponseDto.fromJson),
+        parser: ObjectParser(GoogleCalendarsResponse.fromJson),
     );
+    return result.data;
   }
 
-  Future<GetGoogleCalendarResponseDto> completeAuthorization(SendAuthCodeRequestDto request) {
-    return _apiService.post(
+  Future<GetGoogleCalendarDto?> completeAuthorization(
+      SendAuthCodeRequestDto request) async {
+    final result = await _apiService.post<GetGoogleCalendarResponse>(
       Endpoints.calendarAuthCode,
       body: request.toJson(),
-      parser: ObjectParser(GetGoogleCalendarResponseDto.fromJson),
+      parser: ObjectParser(GetGoogleCalendarResponse.fromJson),
     );
+    return result.data;
   }
 
-  Future<GetGoogleCalendarResponseDto> importEvents(String calendarId) {
-    return _apiService.post(
+  Future<GetGoogleCalendarDto?> importEvents(String calendarId) async {
+    final result = await _apiService.post<GetGoogleCalendarResponse>(
       "${Endpoints.calendarList}$calendarId/import-events/",
-      parser: ObjectParser(GetGoogleCalendarResponseDto.fromJson),
+      parser: ObjectParser(GetGoogleCalendarResponse.fromJson),
     );
+    return result.data;
   }
 
-  Future<GetGoogleCalendarResponseDto> syncCalendar(String calendarId) {
-    return _apiService.post(
+  Future<GetGoogleCalendarDto?> syncCalendar(String calendarId) async {
+    final result = await _apiService.post<GetGoogleCalendarResponse>(
       "${Endpoints.calendarList}$calendarId/sync/",
-      parser: ObjectParser(GetGoogleCalendarResponseDto.fromJson),
+      parser: ObjectParser(GetGoogleCalendarResponse.fromJson),
     );
+    return result.data;
   }
 
-  Future<GetGoogleCalendarResponseDto> unsyncCalendar(String calendarId) {
-    return _apiService.delete(
+  Future<GetGoogleCalendarDto?> unsyncCalendar(String calendarId) async {
+    final result = await _apiService.delete<GetGoogleCalendarResponse>(
       "${Endpoints.calendarList}$calendarId/unsync/",
-      parser: ObjectParser(GetGoogleCalendarResponseDto.fromJson),
+      parser: ObjectParser(GetGoogleCalendarResponse.fromJson),
     );
+    return result.data;
   }
 }

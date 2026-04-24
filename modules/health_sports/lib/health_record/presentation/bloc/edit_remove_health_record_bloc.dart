@@ -14,10 +14,10 @@ class EditRemoveHealthRecordBloc
     required DeleteHealthRecordUseCase deleteHealthRecordUseCase,
   })  : _editHealthRecordUseCase = editHealthRecordUseCase,
         _deleteHealthRecordUseCase = deleteHealthRecordUseCase,
-        super(EditRemoveHealthRecordState()){
+        super(EditRemoveHealthRecordState()) {
     on<EditHealthRecordEvent>(_editHealthRecord);
     on<RemoveHealthRecordEvent>(_removeHealthRecord);
-        }
+  }
 
   final EditHealthRecordUseCase _editHealthRecordUseCase;
   final DeleteHealthRecordUseCase _deleteHealthRecordUseCase;

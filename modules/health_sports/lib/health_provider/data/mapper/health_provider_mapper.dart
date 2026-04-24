@@ -1,6 +1,6 @@
 import 'package:health_sports/health_sports.dart';
 
-extension HealthProviderMapper on HealthProviderResponseDto {
+extension HealthProviderMapper on HealthProviderDto {
   HealthProviderModel toEntity() {
     return HealthProviderModel(
       id: id,

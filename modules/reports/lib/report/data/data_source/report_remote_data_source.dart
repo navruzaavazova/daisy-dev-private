@@ -9,12 +9,12 @@ class ReportRemoteDataSource {
 
   final ApiService _apiService;
 
-  Future<ReportResponseDto> createReport(CreateReportRequestDto request) =>
+  Future<ReportResponse> createReport(CreateReportRequestDto request) =>
       _apiService.post(
         Endpoints.reports,
         body: request.toJson(),
         parser: ObjectParser(
-          ReportResponseDto.fromJson,
+          ReportResponse.fromJson,
         ),
       );
 }

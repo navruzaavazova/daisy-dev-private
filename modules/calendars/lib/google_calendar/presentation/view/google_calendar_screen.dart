@@ -52,12 +52,15 @@ class _GoogleCalendarScreenState extends State<GoogleCalendarScreen> {
                 return Center(
                   child: CustomButton(
                     buttonColor: color.button.bgPrimary.withValues(
-                  alpha: 0.5,
-                ),
+                      alpha: 0.5,
+                    ),
                     width: double.infinity,
                     height: 40.h,
                     borderRadius: 15.r,
-                    child: Text("Connect Google Calendar", style: textStyle.body.rBody12,),
+                    child: Text(
+                      "Connect Google Calendar",
+                      style: textStyle.body.rBody12,
+                    ),
                     onPressed: () async {
                       final code = await GoogleAuthService()
                           .signInAndAuthorizeCalendar();
@@ -83,31 +86,31 @@ class _GoogleCalendarScreenState extends State<GoogleCalendarScreen> {
 
               return BlocConsumer<GoogleCalendarSyncBloc,
                   GoogleCalendarSyncState>(
-                    listener: (context, state) {
-    if (state.status.isSuccess) {
-      ScaffoldMessenger.of(context).showSnackBar(
-        SnackBar(
-          content: Text(
-            state.syncEnabled == true
-                ? "Synchronization enabled"
-                : "Synchronization disabled",
-          ),
-          behavior: SnackBarBehavior.floating,
-          backgroundColor: Colors.green,
-        ),
-      );
-    }
+                listener: (context, state) {
+                  if (state.status.isSuccess) {
+                    ScaffoldMessenger.of(context).showSnackBar(
+                      SnackBar(
+                        content: Text(
+                          state.syncEnabled == true
+                              ? "Synchronization enabled"
+                              : "Synchronization disabled",
+                        ),
+                        behavior: SnackBarBehavior.floating,
+                        backgroundColor: Colors.green,
+                      ),
+                    );
+                  }
 
-    if (state.status.isError) {
-      ScaffoldMessenger.of(context).showSnackBar(
-        SnackBar(
-          content: Text("Synchronization failed"),
-          behavior: SnackBarBehavior.floating,
-          backgroundColor: Colors.red,
-        ),
-      );
-    }
-  },
+                  if (state.status.isError) {
+                    ScaffoldMessenger.of(context).showSnackBar(
+                      SnackBar(
+                        content: Text("Synchronization failed"),
+                        behavior: SnackBarBehavior.floating,
+                        backgroundColor: Colors.red,
+                      ),
+                    );
+                  }
+                },
                 builder: (context, syncState) {
                   if (syncState.status.isLoading) {
                     return Center(child: CircularProgressIndicator());

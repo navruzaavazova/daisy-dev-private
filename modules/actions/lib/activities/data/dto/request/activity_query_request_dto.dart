@@ -22,7 +22,6 @@ class ActivityQueryRequestDto {
     this.status,
     this.subCategory,
     this.taskId,
-
   });
   final int? category;
   final String? endDateFrom;

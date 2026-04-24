@@ -1,4 +1,3 @@
-
 import 'package:ai_assistant/ai_assistant.dart';
 
 abstract interface class VoiceCrudRepository {
@@ -8,5 +7,4 @@ abstract interface class VoiceCrudRepository {
   Future<String?> start();
   Future<void> stop();
   Stream<double> getAmplitudeStream();
-
 }

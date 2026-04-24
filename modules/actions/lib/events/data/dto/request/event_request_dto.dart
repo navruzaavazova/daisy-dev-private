@@ -37,8 +37,6 @@ class EventRequestDto {
   Map<String, dynamic> toJson() => _$EventRequestDtoToJson(this);
 }
 
-
-
 // Example json request
 //{
 //   "custom_event_id": "string",

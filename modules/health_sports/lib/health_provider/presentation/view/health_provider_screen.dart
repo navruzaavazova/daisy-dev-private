@@ -48,7 +48,7 @@ class _HealthProviderScreenState extends State<HealthProviderScreen> {
           ),
           child: Column(
             spacing: 12.h,
-                      crossAxisAlignment: CrossAxisAlignment.start,
+            crossAxisAlignment: CrossAxisAlignment.start,
             children: [
               if (Platform.isIOS) ...[
                 Text("Apple Health", style: textStyle.body.mBody32),

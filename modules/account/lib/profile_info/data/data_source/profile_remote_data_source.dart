@@ -8,16 +8,16 @@ class ProfileRemoteDataSource {
 
   final ApiService _apiService;
 
-  Future<ProfileResponseDto> getProfileInfo() async {
+  Future<ProfileResponse> getProfileInfo() async {
     return _apiService.get(
       Endpoints.profileInfo,
       parser: ObjectParser(
-        ProfileResponseDto.fromJson,
+        ProfileResponse.fromJson,
       ),
     );
   }
 
-  Future<ProfileResponseDto> editProfile(ProfileRequestDto request) async {
+  Future<ProfileResponse> editProfile(ProfileRequestDto request) async {
     final Map<String, dynamic> jsonMap = request.toJson();
     final mapToSend = Map<String, dynamic>.from(jsonMap);
 
@@ -40,7 +40,7 @@ class ProfileRemoteDataSource {
       Endpoints.profileInfo,
       body: finalFormData,
       parser: ObjectParser(
-        ProfileResponseDto.fromJson,
+        ProfileResponse.fromJson,
       ),
     );
   }

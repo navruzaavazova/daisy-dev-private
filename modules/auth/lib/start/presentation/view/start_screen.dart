@@ -1,4 +1,3 @@
-
 import 'package:auth/auth.dart';
 import 'package:common_base/common_base.dart';
 import 'package:flutter/material.dart';
@@ -69,7 +68,7 @@ class StartScreen extends StatelessWidget {
                 child:
                     Text(locale.newUserSignup, style: textStyle.body.pRBody20),
               ),
-               SizedBox(
+              SizedBox(
                 height: 15.h,
               ),
               CustomButton(
@@ -79,11 +78,8 @@ class StartScreen extends StatelessWidget {
                 buttonColor: color.button.bgSecondary,
                 height: 58.h,
                 width: double.infinity,
-                child:
-                    Text("Go to Home", style: textStyle.body.pRBody20),
+                child: Text("Go to Home", style: textStyle.body.pRBody20),
               ),
-
-
               Spacer(),
             ],
           ),
