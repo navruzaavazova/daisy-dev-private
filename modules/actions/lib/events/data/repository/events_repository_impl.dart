@@ -38,6 +38,7 @@ class EventsRepositoryImpl implements EventsRepository {
   @override
   Future<EventResponseModel> getEventInfo({required EventId id}) async {
     final result = await _eventsRemoteDataSource.getEventInfo(id: id);
+    if(result == null) throw Exception('No data found');
     return result.onEntity();
   }
 
@@ -62,7 +63,7 @@ class EventsRepositoryImpl implements EventsRepository {
       page: query?.page,
       pageSize: query?.pageSize,
     ));
-    final data = result.data;
+    final data = result;
 
     if (data == null) throw Exception('No data found');
 
@@ -87,6 +88,7 @@ class EventsRepositoryImpl implements EventsRepository {
       ),
       id: id,
     );
+    if(result == null) throw Exception('No data found');
     return result.onEntity();
   }
 
@@ -109,6 +111,7 @@ class EventsRepositoryImpl implements EventsRepository {
       ),
       id: id,
     );
+    if(result == null) throw Exception('No data found');
     return result.onEntity();
   }
 }

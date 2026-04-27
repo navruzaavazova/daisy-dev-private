@@ -5,7 +5,7 @@ import 'package:network/network.dart';
 part 'google_calendars_response.g.dart';
 
 @JsonSerializable(fieldRename: FieldRename.snake)
-class GoogleCalendarsResponse extends BaseResponse<GoogleCalendarsDto> {
+class GoogleCalendarsResponse extends BaseResponse<List<GoogleCalendarsDto>> {
   GoogleCalendarsResponse({
     required super.data,
     required super.success,

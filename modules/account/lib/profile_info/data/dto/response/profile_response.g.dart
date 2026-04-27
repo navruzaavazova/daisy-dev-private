@@ -8,7 +8,9 @@ part of 'profile_response.dart';
 
 ProfileResponse _$ProfileResponseFromJson(Map<String, dynamic> json) =>
     ProfileResponse(
-      data: json['data'] as Map<String, dynamic>?,
+      data: json['data'] == null
+          ? null
+          : ProfileDto.fromJson(json['data'] as Map<String, dynamic>),
       success: json['success'] as bool?,
       message: json['message'] as String?,
     );

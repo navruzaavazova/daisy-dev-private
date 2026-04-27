@@ -5,7 +5,7 @@ import 'package:network/network.dart';
 part 'subscription_plan_response.g.dart';
 
 @JsonSerializable(fieldRename: FieldRename.snake)
-class SubscriptionPlanResponse extends BaseResponse<SubscriptionPlanDto> {
+class SubscriptionPlanResponse extends BaseResponse<List<SubscriptionPlanDto>> {
   SubscriptionPlanResponse({
     required super.data,
     required super.success,

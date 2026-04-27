@@ -8,7 +8,7 @@ class HealthProviderRemoteDataSource {
 
   final ApiService _apiService;
 
-  Future<HealthProviderDto?> getHealthProviders() async {
+  Future<List<HealthProviderDto>?> getHealthProviders() async {
     final result = await _apiService.get<HealthProviderResponse>(
       Endpoints.healthProvider,
       parser: ObjectParser(

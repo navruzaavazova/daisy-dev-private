@@ -11,19 +11,25 @@ class CreateSubscriptionRepositoryImpl implements CreateSubscriptionRepository {
   final PaymentService _paymentService;
 
   @override
-  Future<CreateSubscriptionModel> createSubscription(
+  Future<CreateSubscriptionModel?> createSubscription(
       CreateSubscriptionUseCaseParams params) async {
     final response = await _remoteDataSource.create(
       CreateSubscriptionRequestDto(
         paymentMethodId: params.paymentMethodId,
       ),
     );
+    if (response == null) {
+      throw Exception('No data found');
+    }
     return response.toEntity();
   }
 
   @override
-  Future<UserPaymentSecretsModel> getPaymentSecrets() async {
+  Future<UserPaymentSecretsModel?> getPaymentSecrets() async {
     final response = await _remoteDataSource.getSecrets();
+    if (response == null) {
+      throw Exception('No data found');
+    }
     return response.toEntity();
   }
 

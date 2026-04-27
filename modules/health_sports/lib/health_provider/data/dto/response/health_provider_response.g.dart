@@ -9,9 +9,9 @@ part of 'health_provider_response.dart';
 HealthProviderResponse _$HealthProviderResponseFromJson(
         Map<String, dynamic> json) =>
     HealthProviderResponse(
-      data: json['data'] == null
-          ? null
-          : HealthProviderDto.fromJson(json['data'] as Map<String, dynamic>),
+      data: (json['data'] as List<dynamic>?)
+          ?.map((e) => HealthProviderDto.fromJson(e as Map<String, dynamic>))
+          .toList(),
       success: json['success'] as bool?,
       message: json['message'] as String?,
     );

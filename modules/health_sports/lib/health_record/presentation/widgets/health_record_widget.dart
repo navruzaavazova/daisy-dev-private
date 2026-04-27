@@ -22,7 +22,6 @@ class HealthRecordWidget extends StatelessWidget {
     final color = context.themes.colors;
     final textStyle = context.themes.textStyles;
     final locale = context.healthLocale;
-    final asset = Assets.icons;
     return CommonContainer(
       width: double.infinity,
       borderRadius: 15.r,

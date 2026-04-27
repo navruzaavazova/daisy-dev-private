@@ -12,6 +12,7 @@ class HealthProviderRepositoryImpl implements HealthProviderRepository {
 
     if (result == null) throw Exception('No data found');
 
-    return result.toEntity();
+    return result.map((e) => e.toEntity()).toList();
+    ;
   }
 }

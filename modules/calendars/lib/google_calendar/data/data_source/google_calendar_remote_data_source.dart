@@ -9,10 +9,12 @@ class GoogleCalendarRemoteDataSource {
 
   final ApiService _apiService;
 
-  Future<GoogleCalendarsDto?> loadCalendars() async{
+  Future<List<GoogleCalendarsDto>?> loadCalendars() async {
     final result = await _apiService.get<GoogleCalendarsResponse>(
       Endpoints.calendarList,
-        parser: ObjectParser(GoogleCalendarsResponse.fromJson),
+      parser: ObjectParser(
+        GoogleCalendarsResponse.fromJson,
+      ),
     );
     return result.data;
   }
@@ -22,7 +24,9 @@ class GoogleCalendarRemoteDataSource {
     final result = await _apiService.post<GetGoogleCalendarResponse>(
       Endpoints.calendarAuthCode,
       body: request.toJson(),
-      parser: ObjectParser(GetGoogleCalendarResponse.fromJson),
+      parser: ObjectParser(
+        GetGoogleCalendarResponse.fromJson,
+      ),
     );
     return result.data;
   }
@@ -30,7 +34,9 @@ class GoogleCalendarRemoteDataSource {
   Future<GetGoogleCalendarDto?> importEvents(String calendarId) async {
     final result = await _apiService.post<GetGoogleCalendarResponse>(
       "${Endpoints.calendarList}$calendarId/import-events/",
-      parser: ObjectParser(GetGoogleCalendarResponse.fromJson),
+      parser: ObjectParser(
+        GetGoogleCalendarResponse.fromJson,
+      ),
     );
     return result.data;
   }
@@ -38,7 +44,9 @@ class GoogleCalendarRemoteDataSource {
   Future<GetGoogleCalendarDto?> syncCalendar(String calendarId) async {
     final result = await _apiService.post<GetGoogleCalendarResponse>(
       "${Endpoints.calendarList}$calendarId/sync/",
-      parser: ObjectParser(GetGoogleCalendarResponse.fromJson),
+      parser: ObjectParser(
+        GetGoogleCalendarResponse.fromJson,
+      ),
     );
     return result.data;
   }
@@ -46,7 +54,9 @@ class GoogleCalendarRemoteDataSource {
   Future<GetGoogleCalendarDto?> unsyncCalendar(String calendarId) async {
     final result = await _apiService.delete<GetGoogleCalendarResponse>(
       "${Endpoints.calendarList}$calendarId/unsync/",
-      parser: ObjectParser(GetGoogleCalendarResponse.fromJson),
+      parser: ObjectParser(
+        GetGoogleCalendarResponse.fromJson,
+      ),
     );
     return result.data;
   }

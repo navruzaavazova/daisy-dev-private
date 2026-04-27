@@ -4,6 +4,7 @@ part 'create_health_record_request_dto.g.dart';
 
 @JsonSerializable(
   fieldRename: FieldRename.snake,
+  
 )
 class CreateHealthRecordRequestDto {
   const CreateHealthRecordRequestDto({

@@ -19,7 +19,7 @@ class HealthRecordRepositoryImpl implements HealthRecordsRepository {
       unit: params.unit,
     ));
 
-    final data = result.data;
+    final data = result;
 
     if (data == null) throw Exception('No data found');
 
@@ -43,7 +43,7 @@ class HealthRecordRepositoryImpl implements HealthRecordsRepository {
       ),
       id: params.id,
     );
-    final data = result.data;
+    final data = result;
 
     if (data == null) throw Exception('No data found');
 
@@ -54,7 +54,7 @@ class HealthRecordRepositoryImpl implements HealthRecordsRepository {
   Future<HealthRecordModel> getInfo(
       {required IdHealthRecordUseCaseParams params}) async {
     final result = await _remoteDataSource.getHealthRecordInfo(id: params.id);
-    final data = result.data;
+    final data = result;
 
     if (data == null) throw Exception('No data found');
 
@@ -62,13 +62,13 @@ class HealthRecordRepositoryImpl implements HealthRecordsRepository {
   }
 
   @override
-  Future<List<HealthRecordModel?>> getList(
+  Future<List<HealthRecordModel>?> getList(
       {HealthRecordQueryUseCaseParams? query}) async {
     final result =
         await _remoteDataSource.getHealthRecords(HealthRecordQueryDto(
       activityId: query?.activityId,
     ));
-    return result.map((e) => e.data?.toEntity()).toList();
+    return result?.map((e) => e.toEntity()).toList() ?? [];
   }
 
   @override

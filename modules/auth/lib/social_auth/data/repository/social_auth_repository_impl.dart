@@ -23,6 +23,9 @@ class SocialAuthRepositoryImpl implements SocialAuthRepository {
         idToken: params.idToken,
       ),
     );
+    if(response == null) {
+      throw Exception('Google sign in failed');
+    }
     await _localDataSource.saveUserTokens(response);
   }
 
@@ -37,6 +40,9 @@ class SocialAuthRepositoryImpl implements SocialAuthRepository {
         firstName: params.firstName,
       ),
     );
+    if(response == null) {
+      throw Exception('Apple sign in failed');
+    }
     await _localDataSource.saveUserTokens(response);
   }
 

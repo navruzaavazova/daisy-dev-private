@@ -20,7 +20,7 @@ class ProfileInfoDto {
 
   factory ProfileInfoDto.fromJson(Map<String, dynamic> json) => _$ProfileInfoDtoFromJson(json);
 
-  Map<String, dynamic> toJson() => _ProfileInfoDtoToJson(this);
+  Map<String, dynamic> toJson() => _$ProfileInfoDtoToJson(this);
 
   final int id;
   final String email;

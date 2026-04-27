@@ -8,7 +8,9 @@ part of 'export_response.dart';
 
 ExportResponse _$ExportResponseFromJson(Map<String, dynamic> json) =>
     ExportResponse(
-      data: json['data'] as Map<String, dynamic>?,
+      data: json['data'] == null
+          ? null
+          : ExportDto.fromJson(json['data'] as Map<String, dynamic>),
       success: json['success'] as bool?,
       message: json['message'] as String?,
     );

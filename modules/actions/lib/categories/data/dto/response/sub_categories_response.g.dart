@@ -9,9 +9,9 @@ part of 'sub_categories_response.dart';
 SubCategoriesResponse _$SubCategoriesResponseFromJson(
         Map<String, dynamic> json) =>
     SubCategoriesResponse(
-      data: json['data'] == null
-          ? null
-          : SubCategoriesDto.fromJson(json['data'] as Map<String, dynamic>),
+      data: (json['data'] as List<dynamic>?)
+          ?.map((e) => SubCategoriesDto.fromJson(e as Map<String, dynamic>))
+          .toList(),
       success: json['success'] as bool?,
       message: json['message'] as String?,
     );

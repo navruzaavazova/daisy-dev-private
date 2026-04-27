@@ -14,12 +14,3 @@ HealthRecordDto _$HealthRecordDtoFromJson(Map<String, dynamic> json) =>
       value: (json['value'] as num).toDouble(),
       unit: json['unit'] as String,
     );
-
-Map<String, dynamic> _$HealthRecordDtoToJson(HealthRecordDto instance) =>
-    <String, dynamic>{
-      'user': instance.user,
-      'activity': instance.activity,
-      'source': instance.source,
-      'value': instance.value,
-      'unit': instance.unit,
-    };

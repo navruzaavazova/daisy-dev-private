@@ -20,7 +20,7 @@ class GoogleCalendarRepositoryImpl implements GoogleCalendarRepository {
   }
 
   @override
-  Future<GoogleCalendarDetailModel> sendAuthCode(
+  Future<GoogleCalendarDetailModel?> sendAuthCode(
       GoogleSendAuthCodeUseCaseParams params) async {
     // 1. Получаем serverAuthCode от Google
 
@@ -30,7 +30,7 @@ class GoogleCalendarRepositoryImpl implements GoogleCalendarRepository {
       code: params.code,
     ));
     await _local.saveAuthorized(true);
-    return response.toEntity();
+    return response?.toEntity();
     // 3. Сохраняем статус в localStorage
   }
 
@@ -39,9 +39,9 @@ class GoogleCalendarRepositoryImpl implements GoogleCalendarRepository {
   // -------------------------------------------------------------
 
   @override
-  Future<List<GoogleCalendarsModel>> getGoogleCalendars() async {
+  Future<List<GoogleCalendarsModel>?> getGoogleCalendars() async {
     final response = await _remote.loadCalendars();
-    return ;
+    return response?.map((e) => GoogleCalendarsMapper(e).toEntity()).toList() ?? [];
   }
 
   // -------------------------------------------------------------
@@ -49,7 +49,7 @@ class GoogleCalendarRepositoryImpl implements GoogleCalendarRepository {
   // -------------------------------------------------------------
 
   @override
-  Future<GoogleCalendarDetailModel> googleCalendarImportEvents() async {
+  Future<GoogleCalendarDetailModel?> googleCalendarImportEvents() async {
     final calendarId = _local.getCalendarId();
     if (calendarId == null) {
       throw CustomFailure(title: "CalendarId not selected");
@@ -59,11 +59,11 @@ class GoogleCalendarRepositoryImpl implements GoogleCalendarRepository {
 
     // Сохраняем sync включенным
 
-    return response.toEntity();
+    return response?.toEntity();
   }
 
   @override
-  Future<GoogleCalendarDetailModel> syncGoogleCalendar() async {
+  Future<GoogleCalendarDetailModel?> syncGoogleCalendar() async {
     final calendarId = _local.getCalendarId();
     if (calendarId == null) {
       throw CustomFailure(title: "CalendarId not selected");
@@ -72,7 +72,7 @@ class GoogleCalendarRepositoryImpl implements GoogleCalendarRepository {
     final response = await _remote.syncCalendar(calendarId);
     await _local.saveSyncEnabled(true);
 
-    return response.toEntity();
+    return response?.toEntity();
   }
 
   //Save Calendar
@@ -83,7 +83,7 @@ class GoogleCalendarRepositoryImpl implements GoogleCalendarRepository {
   }
 
   @override
-  Future<GoogleCalendarDetailModel> unSyncGoogleCalendar() async {
+  Future<GoogleCalendarDetailModel?> unSyncGoogleCalendar() async {
     final calendarId = _local.getCalendarId();
     if (calendarId == null) {
       throw CustomFailure(title: "CalendarId not selected");
@@ -95,7 +95,7 @@ class GoogleCalendarRepositoryImpl implements GoogleCalendarRepository {
     await _local.saveSyncEnabled(false);
     await _local.saveCalendarId("");
 
-    return response.toEntity();
+    return response?.toEntity();
   }
 
   //Get Calendar

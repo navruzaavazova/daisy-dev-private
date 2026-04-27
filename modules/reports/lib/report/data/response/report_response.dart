@@ -5,7 +5,7 @@ import 'package:network/network.dart';
 part 'report_response.g.dart';
 
 @JsonSerializable(fieldRename: FieldRename.snake)
-class ReportResponse extends BaseResponse<ReportDto> {
+class ReportResponse extends BaseResponse<List<ReportDto>> {
   ReportResponse({
     required super.data,
     required super.success,

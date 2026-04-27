@@ -8,66 +8,72 @@ class StatisticsRemoteDataSource {
 
   final ApiService _apiService;
 
-  Future<SummaryStatsResponse> getSummaryStats(StatsQueryDto query) async {
-    return _apiService.get(
+  Future<SummaryStatsDto?> getSummaryStats(StatsQueryDto query) async {
+    final result = await _apiService.get<SummaryStatsResponse>(
       Endpoints.commonStats,
       params: query.toJson(),
       parser: ObjectParser(
         SummaryStatsResponse.fromJson,
       ),
     );
+    return result.data;
   }
 
-  Future<List<DailyStatsResponse>> getDailyStats(StatsQueryDto query) async {
-    return _apiService.get(
+  Future<List<DailyStatsDto>?> getDailyStats(StatsQueryDto query) async {
+    final result = await _apiService.get<DailyStatsResponse>(
       Endpoints.dailyStats,
       params: query.toJson(),
-      parser: ListParser(
+      parser: ObjectParser(
         DailyStatsResponse.fromJson,
       ),
     );
+    return result.data;
   }
 
-  Future<BalanceRootStatsResponse> getBalanceStats(
+  Future<BalanceRootStatsDto?> getBalanceStats(
       StatsBalanceQueryDto query) async {
-    return _apiService.get(
+    final result = await _apiService.get<BalanceRootStatsResponse>(
       Endpoints.balanceStats,
       params: query.toJson(),
       parser: ObjectParser(
         BalanceRootStatsResponse.fromJson,
       ),
     );
+    return result.data;
   }
 
-  Future<List<CategoryStatsResponse>> getCategoryStats(
+  Future<List<CategoryStatsDto>?> getCategoryStats(
       StatsQueryDto query) async {
-    return _apiService.get(
+    final result = await _apiService.get<CategoryStatsResponse>(
       Endpoints.categoryStats,
       params: query.toJson(),
-      parser: ListParser(
+      parser: ObjectParser(
         CategoryStatsResponse.fromJson,
       ),
     );
+    return result.data;
   }
 
-  Future<HealthStatsResponse> getHealthStats(StatsQueryDto query) async {
-    return _apiService.get(
+  Future<HealthStatsDto?> getHealthStats(StatsQueryDto query) async {
+    final result = await _apiService.get<HealthStatsResponse>(
       Endpoints.healthStats,
       params: query.toJson(),
       parser: ObjectParser(
         HealthStatsResponse.fromJson,
       ),
     );
+    return result.data;
   }
 
-  Future<List<SubCategoryStatsDto>> getSubCategoryStats(
+  Future<List<SubCategoryStatsDto>?> getSubCategoryStats(
       StatsQueryDto query) async {
-    return _apiService.get(
+    final result = await _apiService.get<SubCategoryStatsResponse>(
       Endpoints.subCategoryStats,
       params: query.toJson(),
-      parser: ListParser(
-        SubCategoryStatsDto.fromJson,
+      parser: ObjectParser(
+        SubCategoryStatsResponse.fromJson,
       ),
     );
+    return result.data;
   }
 }

@@ -9,7 +9,9 @@ part of 'google_calendars_response.dart';
 GoogleCalendarsResponse _$GoogleCalendarsResponseFromJson(
         Map<String, dynamic> json) =>
     GoogleCalendarsResponse(
-      data: json['data'] as Map<String, dynamic>?,
+      data: (json['data'] as List<dynamic>?)
+          ?.map((e) => GoogleCalendarsDto.fromJson(e as Map<String, dynamic>))
+          .toList(),
       success: json['success'] as bool?,
       message: json['message'] as String?,
     );

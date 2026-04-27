@@ -8,9 +8,9 @@ part of 'daily_stats_response.dart';
 
 DailyStatsResponse _$DailyStatsResponseFromJson(Map<String, dynamic> json) =>
     DailyStatsResponse(
-      data: json['data'] == null
-          ? null
-          : DailyStatsDto.fromJson(json['data'] as Map<String, dynamic>),
+      data: (json['data'] as List<dynamic>?)
+          ?.map((e) => DailyStatsDto.fromJson(e as Map<String, dynamic>))
+          .toList(),
       success: json['success'] as bool?,
       message: json['message'] as String?,
     );

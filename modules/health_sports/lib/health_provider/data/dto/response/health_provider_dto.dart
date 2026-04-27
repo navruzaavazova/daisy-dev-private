@@ -19,8 +19,6 @@ class HealthProviderDto {
 
   factory HealthProviderDto.fromJson(Map<String, dynamic> json) => _$HealthProviderDtoFromJson(json);
 
-  Map<String, dynamic> toJson() => _HealthProviderDtoToJson(this);
-
   final int id;
   final String provider;
   final String providerDisplay;

@@ -4,7 +4,7 @@ import 'package:network/network.dart';
 
 part 'health_record_response.g.dart';
 
-@JsonSerializable(fieldRename: FieldRename.snake)
+@JsonSerializable(fieldRename: FieldRename.snake, createToJson: false,)
 class HealthRecordResponse extends BaseResponse<HealthRecordDto> {
   HealthRecordResponse({
     required super.data,

@@ -10,7 +10,7 @@ abstract interface class HealthRecordsRepository {
     required EditHealthRecordUseCaseParams params,
   });
 
-  Future<List<HealthRecordModel>> getList({
+  Future<List<HealthRecordModel>?> getList({
     HealthRecordQueryUseCaseParams? query,
   });
   Future<void> delete({required IdHealthRecordUseCaseParams params});

@@ -8,7 +8,9 @@ part of 'log_out_response.dart';
 
 LogOutResponse _$LogOutResponseFromJson(Map<String, dynamic> json) =>
     LogOutResponse(
-      data: json['data'] as Map<String, dynamic>?,
+      data: json['data'] == null
+          ? null
+          : LogOutDto.fromJson(json['data'] as Map<String, dynamic>),
       success: json['success'] as bool?,
       message: json['message'] as String?,
     );

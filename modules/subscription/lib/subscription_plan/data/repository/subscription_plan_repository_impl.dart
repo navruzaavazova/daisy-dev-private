@@ -6,8 +6,11 @@ class SubscriptionPlanRepositoryImpl implements SubscriptionPlanRepository {
       : _remoteDataSource = remoteDataSource;
   final SubscriptionPlanRemoteDataSource _remoteDataSource;
   @override
-  Future<SubscriptionPlansModel> getPlans() async {
+  Future<SubscriptionPlansModel?> getPlans() async {
     final result = await _remoteDataSource.plans();
+    if (result == null) {
+      throw Exception('No data found');
+    }
     final models = result
         .map((dto) => SubscriptionPlanModel(
               id: dto.id,

@@ -8,7 +8,9 @@ part of 'report_response.dart';
 
 ReportResponse _$ReportResponseFromJson(Map<String, dynamic> json) =>
     ReportResponse(
-      data: json['data'] as Map<String, dynamic>?,
+      data: (json['data'] as List<dynamic>?)
+          ?.map((e) => ReportDto.fromJson(e as Map<String, dynamic>))
+          .toList(),
       success: json['success'] as bool?,
       message: json['message'] as String?,
     );

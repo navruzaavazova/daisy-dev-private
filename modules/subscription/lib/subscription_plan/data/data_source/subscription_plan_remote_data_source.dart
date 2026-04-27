@@ -7,12 +7,13 @@ class SubscriptionPlanRemoteDataSource {
       : _apiService = apiService;
   final ApiService _apiService;
 
-  Future<List<SubscriptionPlanResponse>> plans() async {
-    return _apiService.get(
+  Future<List<SubscriptionPlanDto>?> plans() async {
+    final result = await _apiService.get<SubscriptionPlanResponse>(
       Endpoints.stripePrice,
-      parser: ListParser(
-        (json) => SubscriptionPlanResponse.fromJson(json),
+      parser: ObjectParser(
+        SubscriptionPlanResponse.fromJson,
       ),
     );
+    return result.data;
   }
 }

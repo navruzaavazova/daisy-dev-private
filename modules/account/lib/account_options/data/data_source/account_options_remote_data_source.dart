@@ -8,22 +8,24 @@ class AccountOptionsRemoteDataSource {
 
   final ApiService _apiService;
 
-  Future<LogOutDto> logOut(LogOutRequestDto request) async {
-    return _apiService.post(
+  Future<LogOutDto?> logOut(LogOutRequestDto request) async {
+    final result = await _apiService.post<LogOutResponse>(
       Endpoints.logOut,
       body: request.toJson(),
       parser: ObjectParser(
-        LogOutDto.fromJson,
+        LogOutResponse.fromJson,
       ),
     );
+    return result.data;
   }
 
-  Future<ProfileInfoResponse> profileInfo() async {
-    return _apiService.post(
+  Future<ProfileInfoDto?> profileInfo() async {
+    final result = await _apiService.post<ProfileInfoResponse>(
       Endpoints.profileInfo,
       parser: ObjectParser(
         ProfileInfoResponse.fromJson,
       ),
     );
+    return result.data;
   }
 }

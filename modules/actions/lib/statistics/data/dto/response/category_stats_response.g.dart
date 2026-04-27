@@ -9,9 +9,9 @@ part of 'category_stats_response.dart';
 CategoryStatsResponse _$CategoryStatsResponseFromJson(
         Map<String, dynamic> json) =>
     CategoryStatsResponse(
-      data: json['data'] == null
-          ? null
-          : CategoryStatsDto.fromJson(json['data'] as Map<String, dynamic>),
+      data: (json['data'] as List<dynamic>?)
+          ?.map((e) => CategoryStatsDto.fromJson(e as Map<String, dynamic>))
+          .toList(),
       success: json['success'] as bool?,
       message: json['message'] as String?,
     );
