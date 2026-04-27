@@ -8,27 +8,21 @@ class CreateSubscriptionRemoteDataSource {
 
   final ApiService _apiService;
 
-  Future<CreateSubscriptionResponseDto> create(
+  Future<CreateSubscriptionDto?> create(
       CreateSubscriptionRequestDto request) async {
-    return _apiService.post(
+    final result = await _apiService.post<CreateSubscriptionResponse>(
       Endpoints.subscriptionCreate,
       body: request.toJson(),
-      parser: ObjectParser(
-        CreateSubscriptionResponseDto.fromJson
-      ),
+      parser: ObjectParser(CreateSubscriptionResponse.fromJson),
     );
+    return result.data;
   }
-  Future<UserPaymentSecretsResponseDto> getSecrets() async {
-    return _apiService.post(
-      Endpoints.stripeSecrets,
-      parser: ObjectParser(
-        UserPaymentSecretsResponseDto.fromJson
-      ),
-      options: Options(
-        headers: {
-          'X-Stripe-Version': stripeAPIVersion
-        }
-      )
-    );
+
+  Future<UserPaymentSecretsDto?> getSecrets() async {
+    final result = await _apiService.post<UserPaymentSecretsResponse>(Endpoints.stripeSecrets,
+        parser: ObjectParser(UserPaymentSecretsResponse.fromJson),
+        options: Options(headers: {'X-Stripe-Version': stripeAPIVersion}));
+
+    return result.data;
   }
 }

@@ -1,7 +1,6 @@
 import 'package:actions/actions.dart';
 import 'package:actions/statistics/data/mappers/sub_category_stats_mapper.dart';
 
-
 class StatisticsRepositoryImpl implements StatisticsRepository {
   const StatisticsRepositoryImpl({
     required StatisticsRemoteDataSource statisticsRemoteDataSource,
@@ -9,7 +8,7 @@ class StatisticsRepositoryImpl implements StatisticsRepository {
 
   final StatisticsRemoteDataSource _remoteDataSource;
   @override
-  Future<List<DailyStatsResponseModel>> getDailyStats(
+  Future<List<DailyStatsResponseModel>?> getDailyStats(
       {required StatsQueryUseCaseParams params}) async {
     final result = await _remoteDataSource.getDailyStats(
       StatsQueryDto(
@@ -18,11 +17,11 @@ class StatisticsRepositoryImpl implements StatisticsRepository {
         categoryId: params.categoryId,
       ),
     );
-    return result.map((e) => e.toEntity()).toList();
+    return result?.map((e) => e.toEntity()).toList();
   }
 
   @override
-  Future<SummaryStatsResponseModel> getSummaryStats(
+  Future<SummaryStatsResponseModel?> getSummaryStats(
       {required StatsQueryUseCaseParams params}) async {
     final result = await _remoteDataSource.getSummaryStats(
       StatsQueryDto(
@@ -31,21 +30,28 @@ class StatisticsRepositoryImpl implements StatisticsRepository {
         categoryId: params.categoryId,
       ),
     );
-    return result.toEntity();
+    final data = result;
+
+    if (data == null) throw Exception('No data found');
+
+    return data.toEntity();
   }
 
   @override
-  Future<BalanceRootModel> getBalanceStats(
+  Future<BalanceRootModel?> getBalanceStats(
       {required StatsBalanceQueryUseCaseParams params}) async {
-    final result = await _remoteDataSource.getBalanceStats(
-      StatsBalanceQueryDto(period: params.period)
-    );
+    final result = await _remoteDataSource
+        .getBalanceStats(StatsBalanceQueryDto(period: params.period));
 
-    return result.toEntity();
+    final data = result;
+
+    if (data == null) throw Exception('No data found');
+
+    return data.toEntity();
   }
 
   @override
-  Future<List<CategoryStatsResponseModel>> getCategoryStats(
+  Future<List<CategoryStatsResponseModel>?> getCategoryStats(
       {required StatsQueryUseCaseParams params}) async {
     final result = await _remoteDataSource.getCategoryStats(
       StatsQueryDto(
@@ -55,30 +61,33 @@ class StatisticsRepositoryImpl implements StatisticsRepository {
       ),
     );
 
-    return result.map((e) => e.toEntity()).toList();
+    return result?.map((e) => e.toEntity()).toList();
   }
 
   @override
-  Future<HealthStatsModel> getHealthStats({required StatsQueryUseCaseParams params}) {
-    return _remoteDataSource.getHealthStats(
+  Future<HealthStatsModel?> getHealthStats(
+      {required StatsQueryUseCaseParams params}) async{
+    final result = await _remoteDataSource.getHealthStats(
       StatsQueryDto(
         startTime: params.startTime,
         endTime: params.endTime,
         categoryId: params.categoryId,
       ),
-    ).then((dto) => dto.toEntity());
+    );
 
+    return result?.toEntity();
   }
 
   @override
-  Future<List<SubCategoryStatsModel>> getSubCategoryStats({required StatsQueryUseCaseParams params}) {
-    return _remoteDataSource.getSubCategoryStats(
+  Future<List<SubCategoryStatsModel>?> getSubCategoryStats(
+      {required StatsQueryUseCaseParams params}) async{
+    final   result = await _remoteDataSource.getSubCategoryStats(
       StatsQueryDto(
         startTime: params.startTime,
         endTime: params.endTime,
         categoryId: params.categoryId,
       ),
-    ).then((dtos) => dtos.map((dto) => dto.toEntity()).toList());
-
+    );
+    return result?.map((e) => e.toEntity()).toList();
   }
 }

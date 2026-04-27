@@ -9,10 +9,10 @@ class SubscriptionResumeCancelRemoteDataSource {
 
   final ApiService _apiService;
 
-  Future<ResumeSubscriptionResponseDto> resume() async {
+  Future<ResumeSubscriptionResponse> resume() async {
     return _apiService.post(
       Endpoints.subscriptionResume,
-      parser: ObjectParser(ResumeSubscriptionResponseDto.fromJson),
+      parser: ObjectParser(ResumeSubscriptionResponse.fromJson),
     );
   }
 

@@ -1,5 +1,4 @@
 class SubscriptionStatusModel {
-
   const SubscriptionStatusModel({
     this.stripeCustomerId,
     this.stripeSubscriptionId,

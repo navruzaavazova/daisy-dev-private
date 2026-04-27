@@ -15,7 +15,7 @@ class FetchInteractionsEvent extends GetInteractionsEvent {
     this.page,
     this.status,
   });
-    final DateTime? createdAtFrom;
+  final DateTime? createdAtFrom;
   final DateTime? createdAtTo;
   final String? interactionType;
   final String? ordering;

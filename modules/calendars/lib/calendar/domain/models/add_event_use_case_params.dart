@@ -1,4 +1,3 @@
-
 class AddEventUseCaseParams {
   const AddEventUseCaseParams({
     required this.calendarId,

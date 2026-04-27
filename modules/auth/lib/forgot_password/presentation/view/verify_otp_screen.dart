@@ -82,7 +82,6 @@ class _VerifyOtpScreenState extends State<VerifyOtpScreen> {
                       height: 87.h,
                       width: 86.w,
                     ),
-                    
                     PinputField(
                       errorText: errorText,
                       length: 6,

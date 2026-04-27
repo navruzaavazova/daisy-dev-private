@@ -80,7 +80,6 @@ class _ForgotPasswordScreenState extends State<ForgotPasswordScreen> {
                         width: 86.w,
                       ),
                     ),
-                    
                     SizedBox(
                       height: 24.h,
                     ),

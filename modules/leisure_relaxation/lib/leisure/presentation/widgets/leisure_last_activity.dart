@@ -60,18 +60,16 @@ class LeisureLastActivity extends StatelessWidget {
             ),
             ClockFace(
               duration: formattedDuration,
-                textStyle: textStyle.body.sbBody32.copyWith(
-                  fontSize: formattedDuration.length > 8
-                      ? 24
-                      : textStyle.body.sbBody32.fontSize,
-                  color: color.textColors.textDarkPastelGreen,
-                ),
+              textStyle: textStyle.body.sbBody32.copyWith(
+                fontSize: formattedDuration.length > 8
+                    ? 24
+                    : textStyle.body.sbBody32.fontSize,
+                color: color.textColors.textDarkPastelGreen,
+              ),
             ),
           ],
         ),
       ),
     );
   }
-
-
 }

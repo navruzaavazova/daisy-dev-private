@@ -27,8 +27,6 @@ class _HealthScreenState extends State<HealthScreen> {
     context.read<GoogleFitBloc>().add(const InitializeGoogleFit());
   }
 
-
-
   @override
   Widget build(BuildContext context) {
     final color = context.themes.colors;
@@ -37,7 +35,6 @@ class _HealthScreenState extends State<HealthScreen> {
     final locale = context.healthLocale;
     return Scaffold(
       backgroundColor: color.bgColors.bgCadmiumGreen,
-      
       body: CustomScrollView(
         slivers: [
           SliverPadding(
@@ -88,7 +85,6 @@ class _HealthScreenState extends State<HealthScreen> {
           SliverPadding(
             padding: EdgeInsets.symmetric(
               horizontal: 10.w,
-
             ),
             sliver: HealthActivityWrapper(
               router: widget.router,

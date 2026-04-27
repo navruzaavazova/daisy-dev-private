@@ -2,7 +2,7 @@ import 'package:common_base/common_base.dart';
 import 'package:network/network.dart';
 import 'package:reports/reports.dart';
 
-class ReportsDiModule extends BaseDiModule{
+class ReportsDiModule extends BaseDiModule {
   const ReportsDiModule();
   @override
   void initModule(GetIt getIt) {

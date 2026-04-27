@@ -16,7 +16,11 @@ class InteractionsRepositoryImpl implements InteractionsRepository {
       emotionalState: params.emotionalState,
       comment: params.comment,
     ));
-    return result.toEntity();
+    final data = result.data;
+
+    if (data == null) throw Exception('No data found');
+
+    return data.toEntity();
   }
 
   @override
@@ -39,12 +43,16 @@ class InteractionsRepositoryImpl implements InteractionsRepository {
         comment: params.comment,
       ),
     );
-    return result.toEntity();
+    final data = result.data;
+
+    if (data == null) throw Exception('No data found');
+
+    return data.toEntity();
   }
 
   @override
   Future<GetInteractionsModel> getInteractions(
-      {InteractionsQueryUseCaseParams? query}) async{
+      {InteractionsQueryUseCaseParams? query}) async {
     final result = await _remoteDataSource.getInteractions(
       InteractionsQueryDto(
         createdAtFrom: query?.createdAtFrom,
@@ -56,6 +64,10 @@ class InteractionsRepositoryImpl implements InteractionsRepository {
         status: query?.status,
       ),
     );
-    return result.toEntity();
+    final data = result.data;
+
+    if (data == null) throw Exception('No data found');
+
+    return data.toEntity();
   }
 }

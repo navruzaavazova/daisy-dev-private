@@ -17,11 +17,13 @@ class GoogleCalendarLocalDataSource {
 
   /// Статус: авторизован ли пользователь
   Future<void> saveAuthorized(bool isAuthorized) async {
-    await _localStorage.setBool(LocalStorageKey.isGoogleCalendarAuthorized, isAuthorized);
+    await _localStorage.setBool(
+        LocalStorageKey.isGoogleCalendarAuthorized, isAuthorized);
   }
 
   bool getAuthorized() {
-    return _localStorage.getBool(LocalStorageKey.isGoogleCalendarAuthorized) ?? false;
+    return _localStorage.getBool(LocalStorageKey.isGoogleCalendarAuthorized) ??
+        false;
   }
 
   /// Статус: включена ли синхронизация

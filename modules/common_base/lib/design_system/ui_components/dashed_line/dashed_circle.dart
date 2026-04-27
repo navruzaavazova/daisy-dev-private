@@ -1,7 +1,6 @@
 import 'package:flutter/material.dart';
 
 class DashedCircle extends StatelessWidget {
-
   const DashedCircle({
     super.key,
     required this.size,
@@ -10,7 +9,6 @@ class DashedCircle extends StatelessWidget {
     this.dashLength = 1,
     this.gapLength = 1,
     this.strokeWidth = 1,
-
   });
   final double size;
   final Color color;
@@ -35,7 +33,6 @@ class DashedCircle extends StatelessWidget {
 }
 
 class _DashedCirclePainter extends CustomPainter {
-
   _DashedCirclePainter({
     required this.color,
     required this.dashLength,

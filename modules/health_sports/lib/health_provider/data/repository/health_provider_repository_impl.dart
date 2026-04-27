@@ -10,6 +10,9 @@ class HealthProviderRepositoryImpl implements HealthProviderRepository {
   Future<List<HealthProviderModel>> getHealthProviders() async {
     final result = await _remoteDataSource.getHealthProviders();
 
+    if (result == null) throw Exception('No data found');
+
     return result.map((e) => e.toEntity()).toList();
+    ;
   }
 }

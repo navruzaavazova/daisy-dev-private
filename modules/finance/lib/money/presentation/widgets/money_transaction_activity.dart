@@ -10,7 +10,8 @@ class MoneyTransactionActivity extends StatelessWidget {
     required this.description,
     required this.amount,
     required this.isRepetitive,
-    required this.date, required this.percentage,
+    required this.date,
+    required this.percentage,
   });
   final String category;
   final int amount;

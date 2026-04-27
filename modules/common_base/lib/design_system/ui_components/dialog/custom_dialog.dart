@@ -13,7 +13,8 @@ class CustomDialog extends StatelessWidget {
     required this.leftText,
     required this.buttonBgColor,
     required this.leftButton,
-    required this.rightButton, required this.borderColor,
+    required this.rightButton,
+    required this.borderColor,
   });
   final Color bgColor;
   final String title;

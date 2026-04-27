@@ -6,8 +6,6 @@ class GarminDiModule extends BaseDiModule {
   const GarminDiModule();
   @override
   void initModule(GetIt getIt) {
-
-
     getIt.registerFactory<GarminRemoteDataSource>(
       () => GarminRemoteDataSource(
         apiService: getIt<ApiService>(),
@@ -36,7 +34,6 @@ class GarminDiModule extends BaseDiModule {
       ),
     );
 
-
     getIt.registerFactory<GarminAuthUrlBloc>(
       () => GarminAuthUrlBloc(
         garminAuthUrlUseCase: getIt<GarminAuthUrlUseCase>(),
@@ -48,6 +45,5 @@ class GarminDiModule extends BaseDiModule {
         unsyncUseCase: getIt<GarminUnsyncUseCase>(),
       ),
     );
-
   }
 }

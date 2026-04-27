@@ -11,7 +11,6 @@ class BackAgainScreen extends StatefulWidget {
 }
 
 class _BackAgainScreenState extends State<BackAgainScreen> {
-
   @override
   void initState() {
     super.initState();
@@ -58,7 +57,9 @@ class _BackAgainScreenState extends State<BackAgainScreen> {
                   ),
                   Center(
                     child: Padding(
-                      padding: EdgeInsets.only(top: 40.h,),
+                      padding: EdgeInsets.only(
+                        top: 40.h,
+                      ),
                       child: image.backImage.image(
                         fit: BoxFit.contain,
                         width: 250.h,

@@ -3,7 +3,6 @@ import 'package:family_relationships/family_relationships.dart';
 import 'package:flutter/material.dart';
 import 'package:navigation/navigation.dart';
 
-
 @RoutePage()
 class FamilyScreenWrapper extends StatelessWidget {
   const FamilyScreenWrapper({super.key});

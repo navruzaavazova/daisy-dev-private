@@ -20,7 +20,6 @@ class LeisureScreen extends StatelessWidget {
     final locale = context.appLocale;
     return Scaffold(
       backgroundColor: color.bgColors.bgCadmiumGreen,
-
       body: Padding(
         padding: EdgeInsets.symmetric(
           vertical: 10.h,

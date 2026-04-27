@@ -9,6 +9,5 @@ class VerifyTokenUseCase extends UseCase<String, NoParams> {
 
   final VerifyTokenRepository _repository;
   @override
-  FutureOr<String> makeRequest(NoParams params) =>
-      _repository.verifyToken();
+  FutureOr<String> makeRequest(NoParams params) => _repository.verifyToken();
 }

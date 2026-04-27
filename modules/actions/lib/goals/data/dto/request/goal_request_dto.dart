@@ -1,6 +1,7 @@
 import 'package:freezed_annotation/freezed_annotation.dart';
 
 part 'goal_request_dto.g.dart';
+
 @JsonSerializable(
   fieldRename: FieldRename.snake,
 )

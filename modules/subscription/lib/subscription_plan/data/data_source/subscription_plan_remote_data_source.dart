@@ -3,17 +3,17 @@ import 'package:network/network.dart';
 import 'package:subscription/subscription.dart';
 
 class SubscriptionPlanRemoteDataSource {
-
   const SubscriptionPlanRemoteDataSource({required ApiService apiService})
       : _apiService = apiService;
   final ApiService _apiService;
 
-  Future<List<SubscriptionPlanResponseDto>> plans() async {
-    return _apiService.get(
+  Future<List<SubscriptionPlanDto>?> plans() async {
+    final result = await _apiService.get<SubscriptionPlanResponse>(
       Endpoints.stripePrice,
-      parser: ListParser(
-        (json) => SubscriptionPlanResponseDto.fromJson(json),
+      parser: ObjectParser(
+        SubscriptionPlanResponse.fromJson,
       ),
     );
+    return result.data;
   }
 }

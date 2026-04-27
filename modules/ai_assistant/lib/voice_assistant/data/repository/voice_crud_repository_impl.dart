@@ -4,10 +4,10 @@ class VoiceCrudRepositoryImpl implements VoiceCrudRepository {
   VoiceCrudRepositoryImpl(
       {required VoiceAssistantRemoteDataSource remoteDataSource,
       required VoiceAssistantLocalDataSource localDataSource,
-      required  OpenAiSpeechService openAiSpeechService })
+      required OpenAiSpeechService openAiSpeechService})
       : _remoteDataSource = remoteDataSource,
         _localDataSource = localDataSource,
-          _openAiSpeechService = openAiSpeechService;
+        _openAiSpeechService = openAiSpeechService;
 
   final VoiceAssistantRemoteDataSource _remoteDataSource;
   final VoiceAssistantLocalDataSource _localDataSource;
@@ -35,6 +35,10 @@ class VoiceCrudRepositoryImpl implements VoiceCrudRepository {
         text: params.text,
       ),
     );
-    return result.toEntity();
+    final data = result.data;
+
+    if (data == null) throw Exception('No data found');
+
+    return data.toEntity();
   }
 }

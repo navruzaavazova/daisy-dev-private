@@ -1,7 +1,6 @@
 part of 'get_sub_category_stats_bloc.dart';
 
 @freezed
-
 abstract class GetSubCategoryStatsState with _$GetSubCategoryStatsState {
   const factory GetSubCategoryStatsState({
     @Default(Statuses.initial) final Statuses status,

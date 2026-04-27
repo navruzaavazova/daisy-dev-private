@@ -3,11 +3,11 @@ import 'package:flutter/material.dart';
 import 'package:leisure_relaxation/leisure_relaxation.dart';
 import 'package:navigation/navigation.dart';
 
-class LeisureActivityRouterImpl implements LeisureActivityRouter{
-    @override
+class LeisureActivityRouterImpl implements LeisureActivityRouter {
+  @override
   void navigateToBack(BuildContext context) => context.router.pop();
 
-    @override
+  @override
   void navigateToProfile(BuildContext context) => context.router.push(
         AccountOptionsScreenRoute(),
       );

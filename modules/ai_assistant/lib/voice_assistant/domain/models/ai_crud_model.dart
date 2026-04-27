@@ -1,4 +1,3 @@
-
 class AiCrudModel {
   AiCrudModel({
     required this.success,
@@ -8,4 +7,5 @@ class AiCrudModel {
 
   final bool success;
   final String detail;
-  final String transcription;}
+  final String transcription;
+}

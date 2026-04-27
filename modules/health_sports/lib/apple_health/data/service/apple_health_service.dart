@@ -68,104 +68,105 @@ class ImportAppleHealthService {
     await _permissionStorage.saveSyncEnabled(authorized);
     return authorized;
   }
-Future<void> import() async {
-  final savedPermission = _permissionStorage.getSyncEnabled();
-  bool authorized;
 
-  if (savedPermission == null) {
-    authorized = await requestPermission();
-  } else if (savedPermission == false) {
-    authorized = await _appleHealthService.requestPermissions();
-  } else {
-    authorized = true;
-  }
+  Future<void> import() async {
+    final savedPermission = _permissionStorage.getSyncEnabled();
+    bool authorized;
 
-  if (!authorized) {
-    print("❌ Нет разрешения — импорт отменён.");
-    return;
-  }
-
-  // ---------- 1. Получаем импортированные ----------
-  final now = DateTime.now();
-  final startOfDay = DateTime(now.year, now.month, now.day);
-
-  final existingResult = await _getActivitiesUseCase(
-    ActivitiesQueryModel(
-      category: 2,
-      startDateFrom: startOfDay,
-      endToDate: now,
-    ),
-  );
-
-  final importedIds = existingResult.fold<Set<String>>(
-    onFailure: (_) {
-      print("Ошибка получения Activity");
-      return <String>{};
-    },
-    onSuccess: (s) {
-      final ids = s.results
-          .map((e) => e.customActivityId)
-          .whereType<String>()
-          .toSet();
-
-      print("🔍 Импортированные customActivityId: $ids");
-      return ids;
-    },
-  );
-
-  // ---------- 2. Получаем данные Apple Health ----------
-  final healthData = await _appleHealthService.fetchHealthData();
-
-  print("📥 Найдено Health записей: ${healthData.length}");
-
-  // ---------- 3. Фильтруем ----------
-  final newItems = healthData.where((item) {
-    final exists = importedIds.contains(item.id);
-    if (exists) {
-      print("⏭ Пропуск (уже импортирован): ${item.id}");
+    if (savedPermission == null) {
+      authorized = await requestPermission();
+    } else if (savedPermission == false) {
+      authorized = await _appleHealthService.requestPermissions();
+    } else {
+      authorized = true;
     }
-    return !exists;
-  }).toList();
 
-  print("✨ Новых записей: ${newItems.length}");
+    if (!authorized) {
+      print("❌ Нет разрешения — импорт отменён.");
+      return;
+    }
 
-  // ---------- 4. Импортируем только новые ----------
-  for (final item in newItems) {
-    final value = toDoubleSafe(item.value);
-    if (value == null) continue;
+    // ---------- 1. Получаем импортированные ----------
+    final now = DateTime.now();
+    final startOfDay = DateTime(now.year, now.month, now.day);
 
-    final activityResult = await _createActivityUseCase(
-      ActivityUseCaseParams(
-        customActivityId: item.id,
-        title: _normalizeTitle(item.type),
-        startTime: item.startTime,
-        endTime: item.endTime,
-        subCategory: 7,
-        source: 'apple_health',
-        status: "completed",
+    final existingResult = await _getActivitiesUseCase(
+      ActivitiesQueryModel(
+        category: 2,
+        startDateFrom: startOfDay,
+        endToDate: now,
       ),
     );
 
-    await activityResult.fold(
-      onFailure: (_) async {
-        print("❌ Ошибка создания Activity");
+    final importedIds = existingResult.fold<Set<String>>(
+      onFailure: (_) {
+        print("Ошибка получения Activity");
+        return <String>{};
       },
-      onSuccess: (activity) async {
-        await _createHealthRecordUseCase(
-          CreateHealthRecordUseCaseParams(
-            user: activity.user,
-            activity: activity.id,
-            source: "apple_health",
-            value: value,
-            unit: normalizeUnit(item.unit),
-          ),
-        );
+      onSuccess: (s) {
+        final ids = s.results
+            .map((e) => e.customActivityId)
+            .whereType<String>()
+            .toSet();
+
+        print("🔍 Импортированные customActivityId: $ids");
+        return ids;
       },
     );
-  }
 
-  print("✅ Импорт завершён");
-}
+    // ---------- 2. Получаем данные Apple Health ----------
+    final healthData = await _appleHealthService.fetchHealthData();
+
+    print("📥 Найдено Health записей: ${healthData.length}");
+
+    // ---------- 3. Фильтруем ----------
+    final newItems = healthData.where((item) {
+      final exists = importedIds.contains(item.id);
+      if (exists) {
+        print("⏭ Пропуск (уже импортирован): ${item.id}");
+      }
+      return !exists;
+    }).toList();
+
+    print("✨ Новых записей: ${newItems.length}");
+
+    // ---------- 4. Импортируем только новые ----------
+    for (final item in newItems) {
+      final value = toDoubleSafe(item.value);
+      if (value == null) continue;
+
+      final activityResult = await _createActivityUseCase(
+        ActivityUseCaseParams(
+          customActivityId: item.id,
+          title: _normalizeTitle(item.type),
+          startTime: item.startTime,
+          endTime: item.endTime,
+          subCategory: 7,
+          source: 'apple_health',
+          status: "completed",
+        ),
+      );
+
+      await activityResult.fold(
+        onFailure: (_) async {
+          print("❌ Ошибка создания Activity");
+        },
+        onSuccess: (activity) async {
+          await _createHealthRecordUseCase(
+            CreateHealthRecordUseCaseParams(
+              user: activity.user,
+              activity: activity.id,
+              source: "apple_health",
+              value: value,
+              unit: normalizeUnit(item.unit),
+            ),
+          );
+        },
+      );
+    }
+
+    print("✅ Импорт завершён");
+  }
 
   // ---------------------------------------------------------------------------
   // Helpers

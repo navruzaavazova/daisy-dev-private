@@ -1,7 +1,6 @@
 part of 'daily_stats_bloc.dart';
 
 @freezed
-
 abstract class DailyStatsState with _$DailyStatsState {
   const factory DailyStatsState({
     @Default(Statuses.initial) final Statuses status,

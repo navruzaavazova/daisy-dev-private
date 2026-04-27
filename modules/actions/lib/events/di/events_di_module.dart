@@ -43,7 +43,7 @@ class EventsDiModule extends BaseDiModule {
         repository: getIt<EventsRepository>(),
       ),
     );
-     getIt.registerFactory<PutEventUseCase>(
+    getIt.registerFactory<PutEventUseCase>(
       () => PutEventUseCase(
         repository: getIt<EventsRepository>(),
       ),

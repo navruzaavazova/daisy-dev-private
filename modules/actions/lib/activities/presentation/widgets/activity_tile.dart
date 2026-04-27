@@ -41,20 +41,21 @@ class ActivityTile extends StatelessWidget {
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
               SizedBox(
-              width: 130.w,
-              height: 20.h,
-              child: Marquee(
-               text: "$category, ${Formatter.shortDateFormat.format(endDate)}",
-                style: textStyle.body.sbBody12,
-                scrollAxis: Axis.horizontal,
-                blankSpace: 20.0,
-                velocity: 30.0,
-                pauseAfterRound: Duration(seconds: 3),
-                startPadding: 10.0,
-                accelerationDuration: Duration(seconds: 1),
-                decelerationDuration: Duration(milliseconds: 500),
+                width: 130.w,
+                height: 20.h,
+                child: Marquee(
+                  text:
+                      "$category, ${Formatter.shortDateFormat.format(endDate)}",
+                  style: textStyle.body.sbBody12,
+                  scrollAxis: Axis.horizontal,
+                  blankSpace: 20.0,
+                  velocity: 30.0,
+                  pauseAfterRound: Duration(seconds: 3),
+                  startPadding: 10.0,
+                  accelerationDuration: Duration(seconds: 1),
+                  decelerationDuration: Duration(milliseconds: 500),
+                ),
               ),
-                              ),
               Padding(
                 padding: EdgeInsetsGeometry.only(
                   top: 3.h,

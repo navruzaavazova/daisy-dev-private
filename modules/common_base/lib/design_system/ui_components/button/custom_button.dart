@@ -56,8 +56,8 @@ class CustomButton extends StatelessWidget {
               borderRadius: BorderRadius.circular(borderRadius),
               boxShadow: [
                 BoxShadow(
-                  color: color.daisyWareframeColors.black
-                      .withValues(alpha: 0.25),
+                  color:
+                      color.daisyWareframeColors.black.withValues(alpha: 0.25),
                   offset: const Offset(0, 4),
                   blurRadius: 40,
                   spreadRadius: 0,
@@ -76,8 +76,9 @@ class CustomButton extends StatelessWidget {
             side: BorderSide(color: effectiveBorderColor),
           ),
         ).copyWith(
-          overlayColor:
-              overlayColor != null ? WidgetStateProperty.all(overlayColor) : null,
+          overlayColor: overlayColor != null
+              ? WidgetStateProperty.all(overlayColor)
+              : null,
         ),
         child: isLoading
             ? SizedBox(

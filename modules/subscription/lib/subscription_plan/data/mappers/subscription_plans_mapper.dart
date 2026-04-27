@@ -1,6 +1,6 @@
 import 'package:subscription/subscription.dart';
 
-extension SubscriptionPlansMapper on List<SubscriptionPlanResponseDto> {
+extension SubscriptionPlansMapper on List<SubscriptionPlanDto> {
   SubscriptionPlansModel toEntity() {
     final models = map(
       (dto) => SubscriptionPlanModel(

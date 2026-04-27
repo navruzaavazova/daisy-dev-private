@@ -28,17 +28,10 @@ class GarminAuthUrlBloc
     final result = await _garminAuthUrlUseCase(NoParams());
     result.fold(
       onFailure: (f) => emit(
-        state.copyWith(
-          error: f,
-          status: Statuses.error
-
-        ),
+        state.copyWith(error: f, status: Statuses.error),
       ),
       onSuccess: (s) => emit(
-        state.copyWith(
-          status: Statuses.success,
-          url: s
-        ),
+        state.copyWith(status: Statuses.success, url: s),
       ),
     );
   }

@@ -63,7 +63,8 @@ class _HealthRecordsStatsState extends State<HealthRecordsStats> {
               ),
             ),
             ActivityTimeContainer(
-              firstText: formatDuration(healthStats?.totalSeconds ?? 0, short: true),
+              firstText:
+                  formatDuration(healthStats?.totalSeconds ?? 0, short: true),
               secondText: '',
               icon: asset.restIcon.svg(
                 color: color.button.bgSecondary,

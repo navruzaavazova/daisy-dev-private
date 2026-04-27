@@ -3,7 +3,8 @@ import 'dart:async';
 import 'package:actions/actions.dart';
 import 'package:common_base/common_base.dart';
 
-class CreateEventUseCase extends UseCase<EventResponseModel, EventUseCaseParams>{
+class CreateEventUseCase
+    extends UseCase<EventResponseModel, EventUseCaseParams> {
   const CreateEventUseCase({
     required EventsRepository repository,
   }) : _repository = repository;

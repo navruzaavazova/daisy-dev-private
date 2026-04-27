@@ -25,8 +25,10 @@ class LeisureDashActivity extends StatelessWidget {
       ),
       child: Padding(
         padding: EdgeInsets.only(
-          top: 5.h, bottom: 5.h, left: 5.w, right: 13.w,
-
+          top: 5.h,
+          bottom: 5.h,
+          left: 5.w,
+          right: 13.w,
         ),
         child: Row(
           mainAxisAlignment: MainAxisAlignment.spaceBetween,

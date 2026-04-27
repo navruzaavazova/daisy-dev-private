@@ -18,5 +18,5 @@ enum InteractionType {
     }
   }
 
-   String get interactionString => name;
+  String get interactionString => name;
 }

@@ -1,6 +1,3 @@
-
-
-
 //Example json response
 
 // end_time

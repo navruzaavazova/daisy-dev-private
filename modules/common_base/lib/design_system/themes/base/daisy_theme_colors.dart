@@ -144,5 +144,4 @@ abstract class DaisyThemeColors {
   static const redDash = Color(0xFFD84379);
 
   static const orangeDash = Color(0xFFFBE2C9);
-
 }

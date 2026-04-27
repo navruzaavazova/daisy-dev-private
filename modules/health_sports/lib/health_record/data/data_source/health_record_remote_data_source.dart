@@ -8,40 +8,43 @@ class HealthRecordRemoteDataSource {
 
   final ApiService _apiService;
 
-  Future<HealthRecordResponseDto> createHealthRecord(CreateHealthRecordRequestDto request) async {
-    return _apiService.post(
+  Future<HealthRecordDto?> createHealthRecord(
+      CreateHealthRecordRequestDto request) async {
+    final result = await _apiService.post<HealthRecordResponse>(
       Endpoints.healthRecords,
       body: request.toJson(),
       parser: ObjectParser(
-        HealthRecordResponseDto.fromJson,
+        HealthRecordResponse.fromJson,
       ),
     );
+    return result.data;
   }
 
-  Future<HealthRecordResponseDto> getHealthRecordInfo({
+  Future<HealthRecordDto?> getHealthRecordInfo({
     required int id,
   }) async {
-    return _apiService.get(
+    final result = await _apiService.get<HealthRecordResponse>(
       '${Endpoints.healthRecords}$id/',
       parser: ObjectParser(
-        HealthRecordResponseDto.fromJson,
+        HealthRecordResponse.fromJson,
       ),
     );
+    return result.data;
   }
 
-  Future<HealthRecordResponseDto> editHealthRecord({
+  Future<HealthRecordDto?> editHealthRecord({
     required EditHealthRecordRequestDto request,
     required int id,
   }) async {
-    return _apiService.patch(
+    final result = await _apiService.patch<HealthRecordResponse>(
       '${Endpoints.healthRecords}$id/',
       body: request.toJson(),
       parser: ObjectParser(
-        HealthRecordResponseDto.fromJson,
+        HealthRecordResponse.fromJson,
       ),
     );
+    return result.data;
   }
-
 
   Future<void> deleteHealthRecord({
     required int id,
@@ -51,14 +54,15 @@ class HealthRecordRemoteDataSource {
     );
   }
 
-  Future<List<HealthRecordResponseDto>> getHealthRecords(
+  Future<List<HealthRecordDto>?> getHealthRecords(
       HealthRecordQueryDto query) async {
-    return _apiService.get(
+    final result = await _apiService.get<HealthRecordListResponse>(
       Endpoints.healthRecords,
       params: query.toJson(),
-      parser: ListParser(
-        HealthRecordResponseDto.fromJson,
+      parser: ObjectParser(
+        HealthRecordListResponse.fromJson,
       ),
     );
+    return result.data;
   }
 }

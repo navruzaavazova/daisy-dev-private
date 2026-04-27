@@ -26,44 +26,42 @@ class OpportunityContainer extends StatelessWidget {
             ),
             text: locale.unlimitedAIRequest,
           ),
-           IconTextRow(
+          IconTextRow(
             icon: asset.aiReports.svg(
-            width: 20.w,
-            height: 22.h,
+              width: 20.w,
+              height: 22.h,
+            ),
+            text: locale.aiReportsRecommendations,
           ),
-          text: locale.aiReportsRecommendations,
-          ),
-           IconTextRow(
+          IconTextRow(
             icon: asset.dataExport.svg(
-            width: 22.w,
-            height: 20.h,
+              width: 22.w,
+              height: 20.h,
+            ),
+            text: locale.dataExport,
           ),
-          text: locale.dataExport,
-          ),
-           IconTextRow(
+          IconTextRow(
             icon: asset.activityHistory.svg(
-            width: 22.w,
-            height: 20.h,
+              width: 22.w,
+              height: 20.h,
+            ),
+            text: locale.extendedActivityHistory,
           ),
-          text: locale.extendedActivityHistory,
+          IconTextRow(
+            icon: asset.flexibleGoals.svg(
+              width: 22.w,
+              height: 20.h,
+            ),
+            text: locale.flexibleGoalSetting,
           ),
-           IconTextRow(
-             icon: asset.flexibleGoals.svg(
-            width: 22.w,
-            height: 20.h,
+          IconTextRow(
+            icon: asset.apiSource.svg(
+              width: 22.w,
+              height: 20.h,
+            ),
+            text: locale.multipleApiIntegration,
           ),
-          text: locale.flexibleGoalSetting,
-          ),
-           IconTextRow(
-           icon: asset.apiSource.svg(
-            width: 22.w,
-            height: 20.h,
-          ),
-          text: locale.multipleApiIntegration,
-          ),
-
           UpgradeCost(price: 5, period: 'mo')
-
         ],
       ),
     );

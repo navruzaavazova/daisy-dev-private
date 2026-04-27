@@ -14,5 +14,4 @@ abstract interface class EventsRepository {
   Future<EventsListResponseModel> getEventsList(
       {EventQueryUseCaseParams? query});
   Future<void> deleteEvent({required EventId params});
-
 }

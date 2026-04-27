@@ -8,15 +8,17 @@ part 'garmin_sync_state.dart';
 part 'garmin_sync_bloc.freezed.dart';
 
 class GarminSyncBloc extends BaseBloc<GarminSyncEvent, GarminSyncState> {
-
-
   final GarminSyncUseCase _syncUseCase;
   final GarminUnsyncUseCase _unsyncUseCase;
 
-  GarminSyncBloc({required GarminSyncUseCase syncUseCase, required GarminUnsyncUseCase unsyncUseCase}) : _syncUseCase = syncUseCase, _unsyncUseCase = unsyncUseCase,
-  super(GarminSyncState()) {
+  GarminSyncBloc(
+      {required GarminSyncUseCase syncUseCase,
+      required GarminUnsyncUseCase unsyncUseCase})
+      : _syncUseCase = syncUseCase,
+        _unsyncUseCase = unsyncUseCase,
+        super(GarminSyncState()) {
     on<SyncGarminSyncEvent>(_sync);
-     on<UnsyncGarminSyncEvent>(_unsync);
+    on<UnsyncGarminSyncEvent>(_unsync);
   }
 
   Future<void> _sync(

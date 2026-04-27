@@ -84,9 +84,8 @@ class PlatformsForm extends StatelessWidget {
                       onPressed: () => context.read<SocialAuthBloc>().add(
                             GetGoogleTokenIdEvent(),
                           ),
-                      isLoading:
-                          true == state.googleIdTokenStatus.isLoading ||
-                              state.googleSignInStatus.isLoading,
+                      isLoading: true == state.googleIdTokenStatus.isLoading ||
+                          state.googleSignInStatus.isLoading,
                       borderRadius: 40.r,
                       buttonColor: color.button.bgSecondary,
                       height: 58.h,

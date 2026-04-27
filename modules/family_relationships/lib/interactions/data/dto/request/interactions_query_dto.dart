@@ -15,7 +15,6 @@ class InteractionsQueryDto {
     this.page,
     this.pageSize,
     this.status,
-
   });
   final DateTime? createdAtFrom;
   final DateTime? createdAtTo;

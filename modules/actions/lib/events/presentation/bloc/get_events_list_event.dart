@@ -7,7 +7,7 @@ abstract class GetEventsListEvent {
 
 class FetchEventsListEvent extends GetEventsListEvent {
   const FetchEventsListEvent({
-   this.category,
+    this.category,
     this.q,
     this.isSyncWithAppleCalendar,
     this.ordering,
@@ -24,7 +24,7 @@ class FetchEventsListEvent extends GetEventsListEvent {
 
 class FetchEventsListWithUpdateEvent extends GetEventsListEvent {
   const FetchEventsListWithUpdateEvent({
-   this.category,
+    this.category,
     this.q,
     this.isSyncWithAppleCalendar,
     this.ordering,

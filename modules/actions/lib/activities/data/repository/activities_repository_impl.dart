@@ -21,7 +21,11 @@ class ActivitiesRepositoryImpl implements ActivitiesRepository {
           status: params.status),
     );
 
-    return result.toEntity();
+    final data = result.data;
+
+    if (data == null) throw Exception('No data found');
+
+    return data.toEntity();
   }
 
   @override
@@ -36,7 +40,11 @@ class ActivitiesRepositoryImpl implements ActivitiesRepository {
     final result = await _remoteDataSource.getActivityInfo(
       activityId: id,
     );
-    return result.toEntity();
+    final data = result.data;
+
+    if (data == null) throw Exception('No data found');
+
+    return data.toEntity();
   }
 
   @override
@@ -54,7 +62,11 @@ class ActivitiesRepositoryImpl implements ActivitiesRepository {
           status: params.status),
       activityId: id,
     );
-    return result.toEntity();
+    final data = result.data;
+
+    if (data == null) throw Exception('No data found');
+
+    return data.toEntity();
   }
 
   @override
@@ -74,7 +86,11 @@ class ActivitiesRepositoryImpl implements ActivitiesRepository {
       pageSize: query.pageSize,
       q: query.q,
     ));
-    return result.toEntity();
+    final data = result.data;
+
+    if (data == null) throw Exception('No data found');
+
+    return data.toEntity();
   }
 
   @override
@@ -92,6 +108,10 @@ class ActivitiesRepositoryImpl implements ActivitiesRepository {
           status: params.status),
       activityId: id,
     );
-    return result.toEntity();
+    final data = result.data;
+
+    if (data == null) throw Exception('No data found');
+
+    return data.toEntity();
   }
 }

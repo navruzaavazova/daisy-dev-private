@@ -22,5 +22,4 @@ abstract class HealthRouter {
     required int categoryId,
     required String categoryName,
   });
-
 }

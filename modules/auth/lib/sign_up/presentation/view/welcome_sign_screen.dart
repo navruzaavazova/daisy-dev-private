@@ -20,7 +20,8 @@ class _WelcomeSignScreenState extends State<WelcomeSignScreen> {
   @override
   void initState() {
     super.initState();
-    _dotStream = Stream.periodic(const Duration(milliseconds: 500), (i) => (i % 3) + 1);
+    _dotStream =
+        Stream.periodic(const Duration(milliseconds: 500), (i) => (i % 3) + 1);
     Future.delayed(const Duration(seconds: 3), () {
       if (mounted) widget.router.navigateToSignUp(context);
     });

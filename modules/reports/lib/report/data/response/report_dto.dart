@@ -38,5 +38,4 @@ class ReportDto {
   final String? endDate;
   final List<ReportSubcategoryDto>? subcategories;
   final List<ReportAiInsightDto>? aiInsights;
-
 }

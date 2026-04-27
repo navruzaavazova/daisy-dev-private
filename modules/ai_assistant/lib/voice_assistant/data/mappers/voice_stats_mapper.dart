@@ -1,6 +1,6 @@
 import 'package:ai_assistant/ai_assistant.dart';
 
-extension VoiceStatsMapper on VoiceStatsResponseDto {
+extension VoiceStatsMapper on VoiceStatsDto {
   VoiceStatsModel toEntity() {
     return VoiceStatsModel(
       totalOperations: totalOperations,

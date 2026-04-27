@@ -11,7 +11,6 @@ class SmallCircle extends StatelessWidget {
   final double height;
   final Color color;
 
-
   @override
   Widget build(BuildContext context) {
     return SizedBox(

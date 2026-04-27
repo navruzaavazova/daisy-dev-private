@@ -10,8 +10,7 @@ class DeleteInteractionUseCase
   }) : _repository = repository;
   final InteractionsRepository _repository;
   @override
-  FutureOr<void> makeRequest(
-      DeleteInteractionUseCaseParams params) {
+  FutureOr<void> makeRequest(DeleteInteractionUseCaseParams params) {
     return _repository.deleteInteraction(
       params: params,
     );

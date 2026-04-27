@@ -11,10 +11,10 @@ class HealthAiRecommendation extends StatefulWidget {
 }
 
 class _HealthAiRecommendationState extends State<HealthAiRecommendation> {
-   List<InsightsModel> _insights = [];
+  List<InsightsModel> _insights = [];
 
   @override
-  void initState(){
+  void initState() {
     super.initState();
     context.read<AiInsightsBloc>().add(
           FetchAiInsightsEvent(category: 2),
@@ -43,26 +43,26 @@ class _HealthAiRecommendationState extends State<HealthAiRecommendation> {
         ),
         child: BlocBuilder<AiInsightsBloc, AiInsightsState>(
           builder: (context, state) {
-            if(state.status.isError){
+            if (state.status.isError) {
               return Text(
-              'No AI Insights now',
-              style: textStyle.body.rBody12,
-            );
-            }else if(state.status.isSuccess){
-               final insights = state.data?.insights;
-            final hasInsights = insights != null && insights.isNotEmpty;
+                'No AI Insights now',
+                style: textStyle.body.rBody12,
+              );
+            } else if (state.status.isSuccess) {
+              final insights = state.data?.insights;
+              final hasInsights = insights != null && insights.isNotEmpty;
 
-            _insights = hasInsights
-                ? insights
-                : [
-                    InsightsModel(
-                      highlight: 'Please add activity, event to see tips',
-                    ),
-                  ];
+              _insights = hasInsights
+                  ? insights
+                  : [
+                      InsightsModel(
+                        highlight: 'Please add activity, event to see tips',
+                      ),
+                    ];
               return Text(
                 _insights.first.recommendation ?? "No AI Insights now",
-              style: textStyle.body.rBody12,
-            );
+                style: textStyle.body.rBody12,
+              );
             }
             return Text(
               'Today you were active for 96 minutes - that\'s more than in the previous 3 days! Great progress!',

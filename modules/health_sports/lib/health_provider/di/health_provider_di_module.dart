@@ -26,7 +26,6 @@ class HealthProviderDiModule extends BaseDiModule {
     getIt.registerFactory<GetHealthProvidersBloc>(
       () => GetHealthProvidersBloc(
         providersUseCase: getIt<GetHealthProvidersUseCase>(),
-
       ),
     );
   }

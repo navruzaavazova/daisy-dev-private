@@ -18,15 +18,15 @@ class AccountOptionsScreenWrapper extends StatelessWidget {
     return DiScopeWidget(
       module: module,
       child: BlocDisposer<GetProfileInfoBloc>(
-        create: (context) => module.get<GetProfileInfoBloc>(),
-        builder: (_, bloc) {
-          return BlocProvider<GetProfileInfoBloc>(
-            create: (_) => bloc,
-          child: AccountOptionsScreen(
-            router: AccountOptionsRouterImpl(),
-          ),
-        );
-      }),
+          create: (context) => module.get<GetProfileInfoBloc>(),
+          builder: (_, bloc) {
+            return BlocProvider<GetProfileInfoBloc>(
+              create: (_) => bloc,
+              child: AccountOptionsScreen(
+                router: AccountOptionsRouterImpl(),
+              ),
+            );
+          }),
     );
   }
 }

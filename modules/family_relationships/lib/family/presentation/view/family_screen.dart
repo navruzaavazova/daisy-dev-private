@@ -15,7 +15,6 @@ class FamilyScreen extends StatelessWidget {
     return Scaffold(
       resizeToAvoidBottomInset: true,
       backgroundColor: color.bgColors.bgCadmiumGreen,
-
       body: Padding(
         padding: EdgeInsets.all(
           10.h,

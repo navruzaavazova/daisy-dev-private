@@ -47,8 +47,9 @@ class CustomCalendar extends StatelessWidget {
                     onPreviousMonth: () => context
                         .read<CalendarBloc>()
                         .add(const PreviousMonthEvent()),
-                    onNextMonth: () =>
-                        context.read<CalendarBloc>().add(const NextMonthEvent()),
+                    onNextMonth: () => context
+                        .read<CalendarBloc>()
+                        .add(const NextMonthEvent()),
                     onShowMonthYearPicker: () {},
                   ),
                   SizedBox(

@@ -12,7 +12,8 @@ class WorkStudyRouterImpl implements WorkStudyRouter {
     required BuildContext context,
     required int categoryId,
     required String categoryName,
-  }) => context.router.push(
+  }) =>
+      context.router.push(
         ActivitiesScreenRoute(
           categoryId: categoryId,
           categoryName: categoryName,
@@ -23,8 +24,9 @@ class WorkStudyRouterImpl implements WorkStudyRouter {
   Future<void> navigateToEvents({
     required BuildContext context,
     required int categoryId,
-     required String categoryName,
-  }) => context.router.push(
+    required String categoryName,
+  }) =>
+      context.router.push(
         EventsScreenRoute(
           categoryId: categoryId,
           categoryName: categoryName,
@@ -32,8 +34,7 @@ class WorkStudyRouterImpl implements WorkStudyRouter {
       );
 
   @override
-  void navigateToHome({
-    required BuildContext context, required  bool skipVerify
-  }) =>
+  void navigateToHome(
+          {required BuildContext context, required bool skipVerify}) =>
       context.router.replace(HomeScreenRoute(skipVerify: false));
 }

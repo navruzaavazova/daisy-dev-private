@@ -10,7 +10,7 @@ ExportReportDto _$ExportReportDtoFromJson(Map<String, dynamic> json) =>
     ExportReportDto(
       results: json['results'] == null
           ? null
-          : ReportResponseDto.fromJson(json['results'] as Map<String, dynamic>),
+          : ReportDto.fromJson(json['results'] as Map<String, dynamic>),
       id: (json['id'] as num).toInt(),
       user: (json['user'] as num).toInt(),
       userEmail: json['user_email'] as String,

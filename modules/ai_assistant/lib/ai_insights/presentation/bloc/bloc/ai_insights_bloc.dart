@@ -9,9 +9,9 @@ part 'ai_insights_bloc.freezed.dart';
 
 class AiInsightsBloc extends BaseBloc<AiInsightsEvent, AiInsightsState> {
   AiInsightsBloc({
-   required FetchAiInsightsUseCase fetchAiInsightsUseCase,
-  }) : _fetchAiInsightsUseCase = fetchAiInsightsUseCase,
-  super(AiInsightsState()){
+    required FetchAiInsightsUseCase fetchAiInsightsUseCase,
+  })  : _fetchAiInsightsUseCase = fetchAiInsightsUseCase,
+        super(AiInsightsState()) {
     on<FetchAiInsightsEvent>(_getInsights);
   }
 

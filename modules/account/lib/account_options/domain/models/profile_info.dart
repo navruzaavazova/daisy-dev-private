@@ -1,4 +1,3 @@
-
 class ProfileInfo {
   final int id;
   final String email;

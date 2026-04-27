@@ -19,11 +19,10 @@ class MoneyChart extends StatelessWidget {
       height: height,
       child: CustomPaint(
         painter: MoneyChartPainter(
-          data: data, // это List<BarValue>
-          animation: animation,
-          positiveColor: color.chartColors.highGradientColor,
-          negativeColor: color.chartColors.highGradientColor
-        ),
+            data: data, // это List<BarValue>
+            animation: animation,
+            positiveColor: color.chartColors.highGradientColor,
+            negativeColor: color.chartColors.highGradientColor),
         size: Size.infinite,
       ),
     );
@@ -51,14 +50,12 @@ class MoneyChartPainter extends CustomPainter {
     this.tailFactor = 0.6,
   });
 
-
   @override
   void paint(Canvas canvas, Size size) {
     final double space =
         (size.width - data.length * barWidth) / (data.length + 1);
     final double centerY = size.height / 2;
     final double minBarLengthShort = minBarLength * 0.01;
-
 
     final paint = Paint()
       ..strokeCap = StrokeCap.square

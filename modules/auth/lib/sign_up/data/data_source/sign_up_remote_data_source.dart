@@ -8,13 +8,14 @@ class SignUpRemoteDataSource {
 
   final ApiService _apiService;
 
-  Future<SignUpResponseDto> signUp(SignUpRequestDto request) async {
-    return _apiService.post(
+  Future<SignUpDto?> signUp(SignUpRequestDto request) async {
+    final result = await _apiService.post<SignUpResponse>(
       Endpoints.signUp,
       body: request.toJson(),
       parser: ObjectParser(
-        SignUpResponseDto.fromJson,
+        SignUpResponse.fromJson,
       ),
     );
+    return result.data;
   }
 }

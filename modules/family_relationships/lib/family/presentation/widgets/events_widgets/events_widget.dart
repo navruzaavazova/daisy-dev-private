@@ -44,16 +44,19 @@ class _EventsWidgetState extends State<EventsWidget> {
               );
         }).toList()
           ..sort(
-            (a, b) => a.startTime?.compareTo(
-              b.startTime ?? DateTime.now(),
-            ) ?? DateTime.now().compareTo(
-              b.startTime ?? DateTime.now(),
-            ),
+            (a, b) =>
+                a.startTime?.compareTo(
+                  b.startTime ?? DateTime.now(),
+                ) ??
+                DateTime.now().compareTo(
+                  b.startTime ?? DateTime.now(),
+                ),
           );
 
         final formattedUpcoming = upcomingEvents
             .map((e) {
-              final month = Formatter.mMDateFormat.format(e.startTime ?? DateTime.now());
+              final month =
+                  Formatter.mMDateFormat.format(e.startTime ?? DateTime.now());
               final day = e.startTime?.day ?? DateTime.now().day;
               return UpcomingEventModel(
                 date: "$month $day",
@@ -106,7 +109,8 @@ class _EventsWidgetState extends State<EventsWidget> {
                     ],
                   ),
                   GestureDetector(
-                      onTap: widget.toInteractions, child: InteractionsWrapper()),
+                      onTap: widget.toInteractions,
+                      child: InteractionsWrapper()),
                 ],
               ),
             ],

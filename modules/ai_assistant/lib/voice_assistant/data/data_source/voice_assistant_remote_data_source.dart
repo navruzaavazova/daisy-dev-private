@@ -9,7 +9,7 @@ class VoiceAssistantRemoteDataSource {
 
   final ApiService _apiService;
 
-  Future<AiCrudResponseDto> sendVoice({
+  Future<AiCrudResponse> sendVoice({
     required String path,
   }) async {
     final fileName = path.split(Platform.pathSeparator).last;
@@ -25,19 +25,18 @@ class VoiceAssistantRemoteDataSource {
       Endpoints.voiceCrud,
       body: formData,
       parser: ObjectParser(
-        AiCrudResponseDto.fromJson,
+        AiCrudResponse.fromJson,
       ),
     );
   }
 
-  Future<AiCrudResponseDto> sendText(TextCrudRequestDto request){
+  Future<AiCrudResponse> sendText(TextCrudRequestDto request) {
     return _apiService.post(
       Endpoints.textCrud,
       body: request.toJson(),
       parser: ObjectParser(
-        AiCrudResponseDto.fromJson,
+        AiCrudResponse.fromJson,
       ),
     );
-
   }
 }

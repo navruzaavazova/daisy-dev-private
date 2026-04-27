@@ -9,6 +9,6 @@ class CategoriesRepositoryImpl implements CategoriesRepository {
   @override
   Future<List<SubCategory>> getSubCategories() async {
     final result = await _categoriesRemoteDataSource.getSubCategories();
-    return result.toEntities();
+    return result?.toEntities() ?? [];
   }
 }

@@ -22,8 +22,7 @@ class CustomSegmentedControl extends StatefulWidget {
   final String? selectedSegment; // <-- добавлено
 
   @override
-  State<CustomSegmentedControl> createState() =>
-      _CustomSegmentedControlState();
+  State<CustomSegmentedControl> createState() => _CustomSegmentedControlState();
 }
 
 class _CustomSegmentedControlState extends State<CustomSegmentedControl> {

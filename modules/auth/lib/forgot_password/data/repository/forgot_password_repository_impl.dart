@@ -33,6 +33,9 @@ class ForgotPasswordRepositoryImpl implements ForgotPasswordRepository {
         otpCode: params.otpCode,
       ),
     );
+    if(response == null) {
+      throw Exception('OTP verification failed');
+    }
     return response.otpValid;
   }
 }

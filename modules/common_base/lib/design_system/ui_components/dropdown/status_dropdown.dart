@@ -2,7 +2,6 @@ import 'package:flutter/material.dart';
 import 'package:common_base/common_base.dart';
 
 class StatusDropdown extends StatelessWidget {
-
   const StatusDropdown({
     required this.onChanged,
     this.value,

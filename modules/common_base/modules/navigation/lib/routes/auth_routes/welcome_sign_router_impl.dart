@@ -8,5 +8,4 @@ class WelcomeSignRouterImpl implements WelcomeSignRouter {
   void navigateToSignUp(BuildContext context) => context.router.push(
         SignUpScreenRoute(),
       );
-
 }

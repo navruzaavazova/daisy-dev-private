@@ -17,7 +17,7 @@ class SocialAuthDiModule extends BaseDiModule {
         apiService: getIt<ApiService>(),
       ),
     );
-     getIt.registerFactory<AppleAuthService>(
+    getIt.registerFactory<AppleAuthService>(
       () => AppleAuthService(),
     );
 

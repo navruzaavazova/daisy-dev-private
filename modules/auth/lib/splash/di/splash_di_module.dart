@@ -13,7 +13,6 @@ class SplashDiModule extends BaseDiModule {
     getIt.registerFactory<SplashRepository>(
       () => SplashRepositoryImpl(
         splashLocalDataSource: getIt<SplashLocalDataSource>(),
-
       ),
     );
 
@@ -22,7 +21,6 @@ class SplashDiModule extends BaseDiModule {
         repository: getIt<SplashRepository>(),
       ),
     );
-
 
     getIt.registerFactory<SplashBloc>(
       () => SplashBloc(

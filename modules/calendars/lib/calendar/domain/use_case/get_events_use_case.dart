@@ -3,7 +3,8 @@ import 'dart:async';
 import 'package:calendars/calendars.dart';
 import 'package:common_base/common_base.dart';
 
-class GetEventsUseCase extends UseCase<List<AppleEventModel>, GetEventsUseCaseParams> {
+class GetEventsUseCase
+    extends UseCase<List<AppleEventModel>, GetEventsUseCaseParams> {
   const GetEventsUseCase({required CalendarRepository repository})
       : _repository = repository;
 

@@ -8,51 +8,55 @@ class EventsRemoteDataSource {
 
   final ApiService _apiService;
 
-  Future<EventResponseDto> createEvent(EventRequestDto request) async {
-    return _apiService.post(
+  Future<EventDto?> createEvent(EventRequestDto request) async {
+    final result = await _apiService.post<EventResponse>(
       Endpoints.events,
       body: request.toJson(),
       parser: ObjectParser(
-        EventResponseDto.fromJson,
+        EventResponse.fromJson,
       ),
     );
+    return result.data;
   }
 
-  Future<EventResponseDto> getEventInfo({
+  Future<EventDto?> getEventInfo({
     required EventId id,
   }) async {
-    return _apiService.get(
+    final result = await _apiService.get<EventResponse>(
       '${Endpoints.events}${id.id}/',
       parser: ObjectParser(
-        EventResponseDto.fromJson,
+        EventResponse.fromJson,
       ),
     );
+    return result.data;
   }
 
-  Future<EventResponseDto> putEvent({
+  Future<EventDto?> putEvent({
     required EventPatchRequestDto request,
     required EventId id,
   }) async {
-    return _apiService.put(
+    final result = await _apiService.put<EventResponse>(
       '${Endpoints.events}${id.id}/',
       body: request.toJson(),
       parser: ObjectParser(
-        EventResponseDto.fromJson,
+        EventResponse.fromJson,
       ),
     );
+    return result.data;
   }
 
-  Future<EventResponseDto> patchEvent({
+  Future<EventDto?> patchEvent({
     required EventPatchRequestDto request,
     required EventId id,
   }) async {
-    return _apiService.patch(
+    final result = await _apiService.patch<EventResponse>(
       '${Endpoints.events}${id.id}/',
       body: request.toJson(),
       parser: ObjectParser(
-        EventResponseDto.fromJson,
+        EventResponse.fromJson,
       ),
     );
+    return result.data;
   }
 
   Future<void> deleteEvent({
@@ -63,14 +67,14 @@ class EventsRemoteDataSource {
     );
   }
 
-  Future<EventsListResponseDto> getEventsList(
-      EventsQueryRequestDto query) async {
-    return _apiService.get(
+  Future<EventsListDto?> getEventsList(EventsQueryRequestDto query) async {
+    final result = await _apiService.get<EventsListResponse>(
       Endpoints.events,
       params: query.toJson(),
       parser: ObjectParser(
-        EventsListResponseDto.fromJson,
+        EventsListResponse.fromJson,
       ),
     );
+    return result.data;
   }
 }

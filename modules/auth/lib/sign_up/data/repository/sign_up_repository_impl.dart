@@ -19,6 +19,9 @@ class SignUpRepositoryImpl implements SignUpRepository {
         confirmPassword: params.confirmPassword,
       ),
     );
+    if(response == null) {
+      throw Exception('Sign up failed');
+    }
     await _localDataSource.saveUserData(response);
   }
 }

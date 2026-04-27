@@ -8,10 +8,9 @@ part 'whoop_url_state.dart';
 part 'whoop_url_bloc.freezed.dart';
 
 class WhoopUrlBloc extends BaseBloc<WhoopUrlEvent, WhoopUrlState> {
-  WhoopUrlBloc({
-    required WhoopAuthUrlUseCase authUrlUseCase
-  }) :  _authUrlUseCase = authUrlUseCase,
-  super(WhoopUrlState()) {
+  WhoopUrlBloc({required WhoopAuthUrlUseCase authUrlUseCase})
+      : _authUrlUseCase = authUrlUseCase,
+        super(WhoopUrlState()) {
     on<SetWhoopUrlEvent>(_getUrl);
   }
   final WhoopAuthUrlUseCase _authUrlUseCase;

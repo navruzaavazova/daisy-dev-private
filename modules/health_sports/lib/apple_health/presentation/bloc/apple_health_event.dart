@@ -7,18 +7,16 @@ abstract class AppleHealthEvent {
 
 class CheckPermission extends AppleHealthEvent {
   const CheckPermission();
-
 }
+
 class RequestPermission extends AppleHealthEvent {
   const RequestPermission();
-
 }
+
 class Import extends AppleHealthEvent {
   const Import();
-
 }
 
 class InitializeAppleHealth extends AppleHealthEvent {
   const InitializeAppleHealth();
 }
-

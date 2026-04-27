@@ -20,7 +20,7 @@ class PercentageLevel extends StatelessWidget {
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
               Text(
-               "${locale.effiencyLevel}:",
+                "${locale.effiencyLevel}:",
                 style: textStyle.body.sbBody14.copyWith(
                   color: color.textColors.textWhite,
                 ),

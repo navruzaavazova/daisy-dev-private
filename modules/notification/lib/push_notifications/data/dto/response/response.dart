@@ -1,1 +1,2 @@
-export 'push_notification_response_dto.dart';
+export 'push_notification_response.dart';
+export 'push_notification_dto.dart';

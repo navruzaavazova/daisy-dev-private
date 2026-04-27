@@ -6,7 +6,6 @@ class GoogleCalendarsSync extends StatelessWidget {
   const GoogleCalendarsSync({super.key, required this.state});
   final GoogleCalendarSyncState state;
 
-
   @override
   Widget build(BuildContext context) {
     final textStyle = context.themes.textStyles;

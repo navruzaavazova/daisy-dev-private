@@ -25,7 +25,9 @@ class CustomPetal60 extends StatelessWidget {
         final side = size ??
             math.min(
               constraints.maxWidth.isFinite ? constraints.maxWidth : _kBaseSize,
-              constraints.maxHeight.isFinite ? constraints.maxHeight : _kBaseSize,
+              constraints.maxHeight.isFinite
+                  ? constraints.maxHeight
+                  : _kBaseSize,
             );
 
         return SizedBox(

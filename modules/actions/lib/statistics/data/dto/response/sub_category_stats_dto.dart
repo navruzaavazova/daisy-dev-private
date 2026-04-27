@@ -47,9 +47,8 @@ class SubCategoryStatsDto {
   final num? timeVarianceHours;
 }
 
-
 ///"total_planned_duration": "00:00:00",
-   /// "total_actual_spent_time": "00:00:00",
+/// "total_actual_spent_time": "00:00:00",
 
 /// Example Json response
 // /// {

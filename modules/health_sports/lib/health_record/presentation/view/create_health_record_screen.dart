@@ -15,7 +15,6 @@ class CreateHealthRecordScreen extends StatelessWidget {
   Widget build(BuildContext context) {
     final color = context.themes.colors;
     final textStyle = context.themes.textStyles;
-    final locale = context.healthLocale;
     final asset = Assets.icons;
     return Scaffold(
       backgroundColor: color.bgColors.bgCadmiumGreen,

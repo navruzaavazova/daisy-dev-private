@@ -1,6 +1,5 @@
 part of 'voice_record_bloc.dart';
 
-
 @freezed
 abstract class VoiceRecordState with _$VoiceRecordState {
   const factory VoiceRecordState({

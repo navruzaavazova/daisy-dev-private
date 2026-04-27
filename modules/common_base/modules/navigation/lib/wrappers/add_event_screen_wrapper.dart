@@ -8,7 +8,6 @@ import 'package:navigation/navigation.dart';
 class AddEventScreenWrapper extends StatelessWidget {
   const AddEventScreenWrapper({
     required this.categoryId,
-
     this.module = const EventsDiModule(),
     super.key,
   });
@@ -27,7 +26,6 @@ class AddEventScreenWrapper extends StatelessWidget {
             create: (_) => bloc,
             child: AddEventScreen(
               categoryId: categoryId,
-
               router: AddEventRouterImpl(),
             ),
           );

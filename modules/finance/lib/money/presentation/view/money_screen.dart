@@ -17,7 +17,6 @@ class MoneyScreen extends StatelessWidget {
     final locale = context.appLocale;
     return Scaffold(
       backgroundColor: color.bgColors.bgCadmiumGreen,
-
       body: Padding(
         padding: EdgeInsets.all(
           10.h,
@@ -39,7 +38,7 @@ class MoneyScreen extends StatelessWidget {
             UpcomingWidget(
               navigateToAllUpcoming: () => router.navigateToUpcoming(context),
             ),
-            FinancialGoalsWidget(navigateToGoals: (){})
+            FinancialGoalsWidget(navigateToGoals: () {})
           ],
         ),
       ),

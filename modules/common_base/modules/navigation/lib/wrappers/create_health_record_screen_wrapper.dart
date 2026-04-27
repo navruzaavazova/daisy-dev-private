@@ -15,7 +15,6 @@ class CreateHealthRecordScreenWrapper extends StatelessWidget {
   final HealthRecordDiModule module;
   final int activityId;
 
-
   @override
   Widget build(BuildContext context) {
     return DiScopeWidget(
@@ -26,7 +25,7 @@ class CreateHealthRecordScreenWrapper extends StatelessWidget {
             return BlocProvider<CreateHealthRecordBloc>(
               create: (_) => bloc,
               child: CreateHealthRecordScreen(
-                  activityId: activityId,
+                activityId: activityId,
                 router: CreateHealthRecordRouterImpl(),
               ),
             );

@@ -8,7 +8,8 @@ class StatisticsLevel extends StatelessWidget {
       required this.planned,
       required this.completed,
       required this.plannedCount,
-      required this.completedCount, required this.isWeek});
+      required this.completedCount,
+      required this.isWeek});
   final List<int?> planned;
   final List<int?> completed;
   final int plannedCount;

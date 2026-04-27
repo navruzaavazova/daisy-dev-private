@@ -5,12 +5,10 @@ import 'package:navigation/navigation.dart';
 
 class SignUpRouterImpl implements SignUpRouter {
   @override
-  void navigateToMainScreen({
-    required BuildContext context, required  bool skipVerify
-  }) => context.router.replace(
-        HomeScreenRoute(
-          skipVerify: skipVerify
-        ),
+  void navigateToMainScreen(
+          {required BuildContext context, required bool skipVerify}) =>
+      context.router.replace(
+        HomeScreenRoute(skipVerify: skipVerify),
       );
 
   @override

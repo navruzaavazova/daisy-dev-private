@@ -1,6 +1,7 @@
 import 'package:actions/actions.dart';
 import 'package:health/health.dart';
 import 'package:health_sports/health_sports.dart';
+
 class GoogleFitService {
   final Health _health = Health();
 

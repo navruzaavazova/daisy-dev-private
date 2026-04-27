@@ -12,4 +12,3 @@ class SetCreateReportEvent extends CreateReportEvent {
 
   final PeriodEnum period;
 }
- 

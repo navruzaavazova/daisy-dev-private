@@ -5,7 +5,7 @@ class ActivityBarData {
   final int total;
   final Widget iconName;
 
-  const ActivityBarData( {
+  const ActivityBarData({
     required this.iconName,
     required this.done,
     required this.total,

@@ -4,7 +4,10 @@ import 'package:health_sports/health_sports.dart';
 
 class HealthRecordsScreen extends StatefulWidget {
   const HealthRecordsScreen(
-      {super.key, required this.router, required this.activityId, required this.user});
+      {super.key,
+      required this.router,
+      required this.activityId,
+      required this.user});
   final HealthRecordsRouter router;
   final int activityId;
   final int user;

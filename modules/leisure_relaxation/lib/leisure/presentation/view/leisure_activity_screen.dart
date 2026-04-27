@@ -16,7 +16,6 @@ class LeisureActivityScreen extends StatelessWidget {
     final locale = context.appLocale;
     return Scaffold(
       backgroundColor: color.bgColors.bgDeepJungleGreen,
-
       body: Padding(
         padding: EdgeInsets.symmetric(
           vertical: 25.h,
@@ -47,7 +46,8 @@ class LeisureActivityScreen extends StatelessWidget {
                 title: 'Watched YouTube',
                 duration: '02:32:15',
                 onTap: () {},
-                description: 'I was so exhausted and tired that I just wanted to watch a video about car restoration'),
+                description:
+                    'I was so exhausted and tired that I just wanted to watch a video about car restoration'),
             LeisureActivity(
                 category: 'Active rest (20%)',
                 days: '1 hour',

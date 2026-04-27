@@ -113,7 +113,8 @@ class _RecentInteractionsListState extends State<RecentInteractionsList> {
                           child: EventCard(
                             names: interactions[index].contactName,
                             emotion: interactions[index].emotionalStateDisplay,
-                            interactionType: interactions[index].interactionTypeDisplay,
+                            interactionType:
+                                interactions[index].interactionTypeDisplay,
                           ),
                         ),
                       ),

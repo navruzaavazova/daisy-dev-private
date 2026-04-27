@@ -26,7 +26,7 @@ class HealthRecordsScreenWrapper extends StatelessWidget {
               create: (_) => bloc,
               child: HealthRecordsScreen(
                 user: user,
-                  activityId: activityId,
+                activityId: activityId,
                 router: HealthRecordsRouterImpl(),
               ),
             );

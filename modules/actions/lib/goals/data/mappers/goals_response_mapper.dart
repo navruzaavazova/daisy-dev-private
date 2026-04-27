@@ -1,6 +1,6 @@
 import 'package:actions/actions.dart';
 
-extension GoalsResponseMapper on GoalResponseDto {
+extension GoalsResponseMapper on GoalDto {
   GoalResponseModel toEntity() {
     return GoalResponseModel(
       id: id,

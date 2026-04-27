@@ -6,7 +6,7 @@ class ProfileRepositoryImpl implements ProfileRepository {
   }) : _remoteDataSource = remoteDataSource;
   final ProfileRemoteDataSource _remoteDataSource;
   @override
-  Future<ProfileModel> editProfile(ProfileModelUseCaseParams params) async {
+  Future<ProfileModel?> editProfile(ProfileModelUseCaseParams params) async {
     final result = await _remoteDataSource.editProfile(
       ProfileRequestDto(
         firstName: params.firstName,
@@ -20,12 +20,20 @@ class ProfileRepositoryImpl implements ProfileRepository {
       ),
     );
 
+
+
+    if (result == null) throw Exception('No data found');
+
     return result.toEntity();
   }
 
   @override
-  Future<ProfileModel> getProfileInfo() async{
+  Future<ProfileModel?> getProfileInfo() async {
     final result = await _remoteDataSource.getProfileInfo();
+
+
+    if (result == null) throw Exception('No data found');
+
     return result.toEntity();
   }
 }

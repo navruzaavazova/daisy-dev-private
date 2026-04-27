@@ -3,7 +3,6 @@ import 'package:subscription/subscription_resume_cancel/data/mappers/resume_subs
 
 class SubscriptionResumeCancelRepositoryImpl
     implements SubscriptionResumeCancelRepository {
-
   const SubscriptionResumeCancelRepositoryImpl(
       {required SubscriptionResumeCancelRemoteDataSource remoteDataSource})
       : _remoteDataSource = remoteDataSource;
@@ -20,6 +19,10 @@ class SubscriptionResumeCancelRepositoryImpl
   @override
   Future<ResumeSubscriptionModel> resumeSubscription() async {
     final result = await _remoteDataSource.resume();
-    return result.toEntity();
+    final data = result.data;
+
+    if (data == null) throw Exception('No data found');
+
+    return data.toEntity();
   }
 }

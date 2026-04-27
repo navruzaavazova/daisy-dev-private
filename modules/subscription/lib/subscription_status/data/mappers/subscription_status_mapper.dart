@@ -1,6 +1,6 @@
 import 'package:subscription/subscription.dart';
 
-extension SubscriptionStatusMapper on SubscriptionStatusResponseDto {
+extension SubscriptionStatusMapper on SubscriptionStatusDto {
   SubscriptionStatusModel toEntity() {
     return SubscriptionStatusModel(
       stripeCustomerId: stripeCustomerId,

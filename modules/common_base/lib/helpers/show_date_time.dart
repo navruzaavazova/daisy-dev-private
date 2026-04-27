@@ -1,7 +1,8 @@
 import 'package:common_base/common_base.dart';
 import 'package:flutter/material.dart';
 
-Future<DateTime> showDateTime(BuildContext context, DateTime? initialDate) async {
+Future<DateTime> showDateTime(
+    BuildContext context, DateTime? initialDate) async {
   final color = context.themes.colors;
 
   final date = await showDatePicker(

@@ -15,9 +15,12 @@ class PaymentResultScreen extends StatelessWidget {
       backgroundColor: color.bgColors.bgWarmBlack,
       body: isSuccess
           ? PaymentSuccess(
-              resultFunc: () => router.navigateToMain(context: context, skipVerify: true),
+              resultFunc: () =>
+                  router.navigateToMain(context: context, skipVerify: true),
             )
-          : PaymentFail(resultFunc: () => router.navigateToUpgradePlan(context),),
+          : PaymentFail(
+              resultFunc: () => router.navigateToUpgradePlan(context),
+            ),
     );
   }
 }

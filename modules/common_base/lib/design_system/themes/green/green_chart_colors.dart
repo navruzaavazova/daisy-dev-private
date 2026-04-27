@@ -2,7 +2,7 @@ import 'dart:ui';
 
 import 'package:common_base/common_base.dart';
 
-class GreenChartColors extends ChartColors{
+class GreenChartColors extends ChartColors {
   @override
   Color get chartBorderColor => DaisyThemeColors.darkPastelGreen100;
 

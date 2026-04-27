@@ -9,13 +9,13 @@ class InteractionsRemoteDataSource {
 
   final ApiService _apiService;
 
-  Future<InteractionResponseDto> createInteraction(
+  Future<InteractionResponse> createInteraction(
       CreateInteractionRequestDto request) async {
     return _apiService.post(
       Endpoints.interactionLogs,
       body: request.toJson(),
       parser: ObjectParser(
-        InteractionResponseDto.fromJson,
+        InteractionResponse.fromJson,
       ),
     );
   }
@@ -28,7 +28,7 @@ class InteractionsRemoteDataSource {
     );
   }
 
-  Future<InteractionResponseDto> editInteraction({
+  Future<InteractionResponse> editInteraction({
     required EditInteractionRequestDto request,
     required int id,
   }) async {
@@ -36,18 +36,18 @@ class InteractionsRemoteDataSource {
       '${Endpoints.interactionLogs}$id/',
       body: request.toJson(),
       parser: ObjectParser(
-        InteractionResponseDto.fromJson,
+        InteractionResponse.fromJson,
       ),
     );
   }
 
-  Future<GetInteractionsResponseDto> getInteractions(
+  Future<GetInteractionsResponse> getInteractions(
       InteractionsQueryDto query) async {
     return _apiService.get(
       Endpoints.interactionLogs,
       params: query.toJson(),
       parser: ObjectParser(
-        GetInteractionsResponseDto.fromJson,
+        GetInteractionsResponse.fromJson,
       ),
     );
   }

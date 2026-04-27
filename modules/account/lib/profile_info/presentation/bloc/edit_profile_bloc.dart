@@ -12,11 +12,10 @@ part 'edit_profile_bloc.freezed.dart';
 class EditProfileBloc extends BaseBloc<EditProfileEvent, EditProfileState> {
   EditProfileBloc({
     required EditProfileUseCase editProfileUseCase,
-  }) : _editProfileUseCase = editProfileUseCase,
-  super(EditProfileState()){
+  })  : _editProfileUseCase = editProfileUseCase,
+        super(EditProfileState()) {
     on<SetEditProfileEvent>(_setEditProfile);
   }
-
 
   final EditProfileUseCase _editProfileUseCase;
 
@@ -28,8 +27,7 @@ class EditProfileBloc extends BaseBloc<EditProfileEvent, EditProfileState> {
       ),
     );
 
-    final result = await _editProfileUseCase(
-    ProfileModelUseCaseParams(
+    final result = await _editProfileUseCase(ProfileModelUseCaseParams(
       user: event.profile.user,
       firstName: event.profile.firstName,
       lastName: event.profile.lastName,
@@ -39,8 +37,7 @@ class EditProfileBloc extends BaseBloc<EditProfileEvent, EditProfileState> {
       isAppleCalendarEnabled: event.profile.isAppleCalendarEnabled,
       isGoogleCalendarEnabled: event.profile.isGoogleCalendarEnabled,
       timezone: event.profile.timezone,
-    )
-    );
+    ));
     result.fold(
       onFailure: (f) => emit(
         state.copyWith(
@@ -56,6 +53,4 @@ class EditProfileBloc extends BaseBloc<EditProfileEvent, EditProfileState> {
       ),
     );
   }
-
-
 }

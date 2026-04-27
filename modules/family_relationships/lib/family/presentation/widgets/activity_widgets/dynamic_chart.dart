@@ -29,15 +29,14 @@ class _DynamicActivityChartState extends State<DynamicActivityChart>
     );
     _animationController.forward();
 
-
     context.read<DailyStatsBloc>().add(
           SetDailyStatsEvent(
             categoryId: 3,
             startTime: DateTime.now().subtract(
-          Duration(
-            days: DateTime.now().weekday - 1,
-          ),
-        ),
+              Duration(
+                days: DateTime.now().weekday - 1,
+              ),
+            ),
             endTime: DateTime.now().add(
               const Duration(
                 days: 6,

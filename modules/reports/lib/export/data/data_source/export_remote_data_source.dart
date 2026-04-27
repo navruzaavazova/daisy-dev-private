@@ -9,11 +9,10 @@ class ExportRemoteDataSource {
 
   final ApiService _apiService;
 
-  Future<ExportResponseDto> exportReports() =>
-      _apiService.get(
+  Future<ExportResponse> exportReports() => _apiService.get(
         Endpoints.reports,
         parser: ObjectParser(
-          ExportResponseDto.fromJson,
+          ExportResponse.fromJson,
         ),
       );
 }

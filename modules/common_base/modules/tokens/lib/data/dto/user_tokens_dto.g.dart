@@ -12,7 +12,6 @@ UserTokensDto _$UserTokensDtoFromJson(Map<String, dynamic> json) =>
       refresh: json['refresh'] as String,
     );
 
-// ignore: unused_element
 Map<String, dynamic> _$UserTokensDtoToJson(UserTokensDto instance) =>
     <String, dynamic>{
       'access': instance.access,

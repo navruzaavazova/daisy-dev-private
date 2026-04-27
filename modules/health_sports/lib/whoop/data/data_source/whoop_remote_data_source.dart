@@ -8,28 +8,36 @@ class WhoopRemoteDataSource {
 
   final ApiService _apiService;
 
-  Future<WhoopUrlResponseDto> whoopAuthUrl() async {
-    return _apiService.get(
+  Future<WhoopUrlDto?> whoopAuthUrl() async {
+    final result = await _apiService.get<WhoopUrlResponse>(
       Endpoints.whoopAuthUrl,
       parser: ObjectParser(
-        WhoopUrlResponseDto.fromJson,
+        WhoopUrlResponse.fromJson,
       ),
     );
+
+    return result.data;
   }
-  Future<WhoopResponseDto> whoopSync() async {
-    return _apiService.get(
+
+  Future<WhoopDto?> whoopSync() async {
+    final result = await _apiService.get<WhoopResponse>(
       Endpoints.whoopSync,
       parser: ObjectParser(
-        WhoopResponseDto.fromJson,
+        WhoopResponse.fromJson,
       ),
     );
+
+    return result.data;
   }
-  Future<WhoopResponseDto> whoopUnsync() async {
-    return _apiService.get(
+
+  Future<WhoopDto?> whoopUnsync() async {
+    final result = await _apiService.get<WhoopResponse>(
       Endpoints.whoopUnsync,
       parser: ObjectParser(
-        WhoopResponseDto.fromJson,
+        WhoopResponse.fromJson,
       ),
     );
+
+    return result.data;
   }
 }

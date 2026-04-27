@@ -31,7 +31,7 @@ class EventResponseModel {
     this.createdAt,
     this.updatedAt,
   });
-final int? id;
+  final int? id;
   final String? customEventId;
   final int? user;
   final int? task;

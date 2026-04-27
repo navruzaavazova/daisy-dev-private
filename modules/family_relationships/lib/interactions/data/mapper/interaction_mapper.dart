@@ -1,6 +1,6 @@
 import 'package:family_relationships/family_relationships.dart';
 
-extension InteractionMapper on InteractionResponseDto {
+extension InteractionMapper on InteractionDto {
   InteractionModel toEntity() {
     return InteractionModel(
       id: id,

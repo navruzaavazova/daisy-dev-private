@@ -3,7 +3,6 @@ import 'package:freezed_annotation/freezed_annotation.dart';
 import 'package:health_sports/health_sports.dart';
 import 'package:network/network.dart';
 
-
 part 'google_fit_event.dart';
 part 'google_fit_state.dart';
 part 'google_fit_bloc.freezed.dart';

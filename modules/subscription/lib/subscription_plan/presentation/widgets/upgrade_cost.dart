@@ -15,16 +15,10 @@ class UpgradeCost extends StatelessWidget {
           WidgetSpan(
             child: Transform.translate(
               offset: const Offset(0, -15),
-              child: Text(
-                '\$',
-                style: textStyle.sbBody16
-              ),
+              child: Text('\$', style: textStyle.sbBody16),
             ),
           ),
-          TextSpan(
-            text: '$price',
-            style: textStyle.sbBody40
-          ),
+          TextSpan(text: '$price', style: textStyle.sbBody40),
           TextSpan(
             text: '/$period',
             style: textStyle.sbBody25,

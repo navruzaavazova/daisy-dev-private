@@ -18,14 +18,18 @@ class AccountOptionsRepositoryImpl implements AccountOptionsRepository {
   }
 
   @override
-  Future<ProfileInfo> getRemoteProfileInfo() async {
+  Future<ProfileInfo?> getRemoteProfileInfo() async {
     final result = await _remoteDataSource.profileInfo();
+    final data = result;
+
+    if (data == null) throw Exception('No data found');
     unawaited(
       _localDataSource.saveProfileInfo(
-        result,
+        data,
       ),
     );
-    return result.toEntity();
+
+    return data.toEntity();
   }
 
   @override

@@ -12,9 +12,9 @@ class GetInteractionsBloc
   GetInteractionsBloc({
     required GetInteractionUseCase getInteractionUseCase,
   })  : _getInteractionUseCase = getInteractionUseCase,
-        super(GetInteractionsState()){
-          on<FetchInteractionsEvent>(_getInteractions);
-        }
+        super(GetInteractionsState()) {
+    on<FetchInteractionsEvent>(_getInteractions);
+  }
 
   final GetInteractionUseCase _getInteractionUseCase;
 

@@ -2,7 +2,6 @@ import 'package:common_base/common_base.dart';
 import 'package:flutter/material.dart';
 
 class ActivityChartPainter extends CustomPainter {
-
   const ActivityChartPainter({
     required this.completedList,
     required this.totalList,

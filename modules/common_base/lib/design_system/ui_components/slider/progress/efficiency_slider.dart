@@ -1,7 +1,6 @@
 import 'package:flutter/material.dart';
 
 class EfficiencyLevel extends StatelessWidget {
-
   const EfficiencyLevel({
     super.key,
     required this.value,
@@ -57,7 +56,8 @@ class EfficiencyLevel extends StatelessWidget {
                   child: Container(
                     decoration: BoxDecoration(
                       color: bgColor,
-                      borderRadius: BorderRadius.circular(borderRadius - borderWidth),
+                      borderRadius:
+                          BorderRadius.circular(borderRadius - borderWidth),
                     ),
                   ),
                 ),

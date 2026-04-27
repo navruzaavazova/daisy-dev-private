@@ -8,18 +8,30 @@ class GarminRepositoryImpl implements GarminRepository {
   @override
   Future<GarminUrlModel> garminAuthUrl() async {
     final result = await _remoteDataSource.garminAuthUrl();
-    return result.toEntity();
+    final data = result;
+
+    if (data == null) throw Exception('No data found');
+
+    return data.toEntity();
   }
 
   @override
-  Future<GarminModel> garminSync() async{
+  Future<GarminModel> garminSync() async {
     final result = await _remoteDataSource.garminSync();
-    return result.toEntity();
+    final data = result.data;
+
+    if (data == null) throw Exception('No data found');
+
+    return data.toEntity();
   }
 
   @override
-  Future<GarminModel> garminUnsync() async{
+  Future<GarminModel> garminUnsync() async {
     final result = await _remoteDataSource.garminUnsync();
-    return result.toEntity();
+    final data = result.data;
+
+    if (data == null) throw Exception('No data found');
+
+    return data.toEntity();
   }
 }

@@ -15,16 +15,15 @@ class SplashScreenWrapper extends StatelessWidget {
     return DiScopeWidget(
       module: module,
       child: BlocDisposer<SplashBloc>(
-        create: (_) => module.get<SplashBloc>(),
-        builder: (context, bloc) {
-          return BlocProvider<SplashBloc>(
-            create: (context) => bloc,
-            child: SplashScreen(
-              router: SplashRouterImpl(),
-            ),
-          );
-        }
-      ),
+          create: (_) => module.get<SplashBloc>(),
+          builder: (context, bloc) {
+            return BlocProvider<SplashBloc>(
+              create: (context) => bloc,
+              child: SplashScreen(
+                router: SplashRouterImpl(),
+              ),
+            );
+          }),
     );
   }
 }

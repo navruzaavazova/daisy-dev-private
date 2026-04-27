@@ -12,9 +12,9 @@ class CreateInteractionBloc
   CreateInteractionBloc({
     required CreateInteractionUseCase createInteractionUseCase,
   })  : _createInteractionUseCase = createInteractionUseCase,
-        super(CreateInteractionState()){
-          on<SetCreateInteractionEvent>(_createInteraction);
-        }
+        super(CreateInteractionState()) {
+    on<SetCreateInteractionEvent>(_createInteraction);
+  }
 
   final CreateInteractionUseCase _createInteractionUseCase;
 

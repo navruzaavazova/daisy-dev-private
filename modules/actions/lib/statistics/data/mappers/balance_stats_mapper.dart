@@ -1,6 +1,6 @@
 import 'package:actions/actions.dart';
 
-extension BalanceStatsMapper on BalanceStatsResponseDto {
+extension BalanceStatsMapper on BalanceStatsDto {
   BalanceStatsResponseModel toEntity() {
     return BalanceStatsResponseModel(
       categoryId: categoryId,

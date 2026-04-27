@@ -44,7 +44,6 @@ class _SplashScreenState extends State<SplashScreen> {
           image: DecorationImage(
             image: image.bgSignUp.provider(),
             fit: BoxFit.cover,
-
           ),
         ),
         child: Scaffold(

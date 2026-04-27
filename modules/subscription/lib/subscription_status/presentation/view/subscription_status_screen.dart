@@ -3,8 +3,10 @@ import 'package:flutter/material.dart';
 import 'package:subscription/subscription.dart';
 
 class SubscriptionStatusScreen extends StatefulWidget {
-  const SubscriptionStatusScreen(
-      {super.key, required this.router, });
+  const SubscriptionStatusScreen({
+    super.key,
+    required this.router,
+  });
   final SubscriptionStatusRouter router;
 
   @override
@@ -49,7 +51,7 @@ class _SubscriptionStatusScreenState extends State<SubscriptionStatusScreen> {
         } else if (state.status.isError) {
           return Center(
             child: Padding(
-              padding:  EdgeInsets.all(20.0),
+              padding: EdgeInsets.all(20.0),
               child: Text(
                 locale.somethingWentWrong,
                 style: textStyle.body.mBody24.copyWith(
@@ -59,14 +61,17 @@ class _SubscriptionStatusScreenState extends State<SubscriptionStatusScreen> {
             ),
           );
         }
-        return (state.subscriptionStatus?.subStatus == SubscriptionStatus.inactive ||
-                state.subscriptionStatus?.subStatus == SubscriptionStatus.canceled)
+        return (state.subscriptionStatus?.subStatus ==
+                    SubscriptionStatus.inactive ||
+                state.subscriptionStatus?.subStatus ==
+                    SubscriptionStatus.canceled)
             ? SubscriptionFree(
                 upgradePlanFunc: () =>
                     widget.router.navigateToUpgradePlan(context),
               )
             : SubscriptionPro(
-              navigateToHome: () =>widget.router.navigateToHome(context: context, skipVerify: true),
+                navigateToHome: () => widget.router
+                    .navigateToHome(context: context, skipVerify: true),
                 back: () => widget.router.back(context),
                 expirationDate: state.subscriptionStatus?.currentPeriodEnd,
               );

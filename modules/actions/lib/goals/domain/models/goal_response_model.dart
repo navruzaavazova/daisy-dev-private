@@ -1,5 +1,4 @@
 class GoalResponseModel {
-
   const GoalResponseModel(
       {required this.id,
       required this.user,

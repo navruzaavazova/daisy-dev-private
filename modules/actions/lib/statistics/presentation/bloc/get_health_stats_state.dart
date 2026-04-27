@@ -1,6 +1,5 @@
 part of 'get_health_stats_bloc.dart';
 
-
 @freezed
 abstract class GetHealthStatsState with _$GetHealthStatsState {
   const factory GetHealthStatsState({

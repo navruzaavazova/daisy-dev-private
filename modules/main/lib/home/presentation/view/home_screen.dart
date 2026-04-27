@@ -164,9 +164,7 @@ class _HomeScreenState extends State<HomeScreen> {
                                             .withValues(alpha: 0.7),
                                         pageBuilder: (context, _, __) {
                                           return GestureDetector(
-                                            onTap: () => Navigator.pop(
-                                                context),
-
+                                            onTap: () => Navigator.pop(context),
                                             child: MeetingDialog(),
                                           );
                                         },
@@ -197,9 +195,7 @@ class _HomeScreenState extends State<HomeScreen> {
                                             .withValues(alpha: 0.7),
                                         pageBuilder: (context, _, __) {
                                           return GestureDetector(
-                                            onTap: () => Navigator.pop(
-                                                context),
-
+                                            onTap: () => Navigator.pop(context),
                                             child: TaskDialog(),
                                           );
                                         },
@@ -246,13 +242,11 @@ class _HomeScreenState extends State<HomeScreen> {
                                             .withValues(alpha: 0.7),
                                         pageBuilder: (context, _, __) {
                                           return GestureDetector(
-                                            onTap: () => Navigator.pop(
-                                                context),
-
+                                            onTap: () => Navigator.pop(context),
                                             child: ContactDialog(
                                               name: 'Sophia Williams',
                                               imageUrl: '',
-                                              toCall: (){},
+                                              toCall: () {},
                                             ),
                                           );
                                         },
@@ -272,7 +266,8 @@ class _HomeScreenState extends State<HomeScreen> {
                             onPressed: () {},
                             //TODO: Поставить ограничение на процент, если 0<percent<10, то показывать 10%
                             percent: 0,
-                            color: color.button.orangeDash.withValues(alpha: 0.5),
+                            color:
+                                color.button.orangeDash.withValues(alpha: 0.5),
                             height: 98.h,
                             borderRadius: 20.r,
                             title: locale.work,
@@ -291,8 +286,7 @@ class _HomeScreenState extends State<HomeScreen> {
                           DashboardIndicatorButton(
                             onPressed: () {},
                             percent: 0,
-                            color:
-                                color.button.redDash.withValues(alpha: 0.5),
+                            color: color.button.redDash.withValues(alpha: 0.5),
                             height: 98.h,
                             borderRadius: 20.r,
                             title: locale.health,
@@ -348,8 +342,7 @@ class _HomeScreenState extends State<HomeScreen> {
                           DashboardIndicatorButton(
                             onPressed: () {},
                             percent: 0,
-                            color:
-                                color.button.blueDash.withValues(alpha: 0.5),
+                            color: color.button.blueDash.withValues(alpha: 0.5),
                             height: 98.h,
                             borderRadius: 20.r,
                             title: 'Relax',

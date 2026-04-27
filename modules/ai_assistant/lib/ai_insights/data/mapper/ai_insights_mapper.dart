@@ -1,6 +1,6 @@
 import 'package:ai_assistant/ai_assistant.dart';
 
-extension AiInsightsMapper on AiInsightsResponseDto {
+extension AiInsightsMapper on AiInsightsDto {
   AiInsightsModel toEntity() {
     return AiInsightsModel(
       category: category,

@@ -21,8 +21,8 @@ class GoogleAuthBloc extends BaseBloc<GoogleAuthEvent, GoogleAuthState> {
   final IsGoogleCalendarAuthorizedUseCase _authorizedUseCase;
   final SendAuthCodeUseCase _sendAuthCodeUseCase;
 
-  Future<void> _onCheckStatus( CheckGoogleAuthStatus event,
-      Emitter<GoogleAuthState> emit) async {
+  Future<void> _onCheckStatus(
+      CheckGoogleAuthStatus event, Emitter<GoogleAuthState> emit) async {
     final result = await _authorizedUseCase(NoParams());
 
     result.fold(

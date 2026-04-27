@@ -5,12 +5,11 @@ import 'package:subscription/subscription.dart';
 
 class CancelSubscriptionUseCase
     extends UseCase<void, CancelSubscriptionUseCaseParams> {
-
   const CancelSubscriptionUseCase(
       {required SubscriptionResumeCancelRepository repository})
       : _repository = repository;
   final SubscriptionResumeCancelRepository _repository;
   @override
-  FutureOr<void> makeRequest(CancelSubscriptionUseCaseParams params) => _repository.cancelSubscription(params);
-
+  FutureOr<void> makeRequest(CancelSubscriptionUseCaseParams params) =>
+      _repository.cancelSubscription(params);
 }

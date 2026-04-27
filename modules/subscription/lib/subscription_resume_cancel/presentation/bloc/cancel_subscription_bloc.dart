@@ -11,8 +11,8 @@ class CancelSubscriptionBloc
     extends BaseBloc<CancelSubscriptionEvent, CancelSubscriptionState> {
   CancelSubscriptionBloc({
     required CancelSubscriptionUseCase cancelUseCase,
-  }) : _cancelUseCase = cancelUseCase,
-  super(CancelSubscriptionState()) {
+  })  : _cancelUseCase = cancelUseCase,
+        super(CancelSubscriptionState()) {
     on<SetCancelSubscriptionEvent>(_cancelSubscription);
   }
   final CancelSubscriptionUseCase _cancelUseCase;

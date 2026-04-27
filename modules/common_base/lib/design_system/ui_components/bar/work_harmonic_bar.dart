@@ -30,7 +30,7 @@ class WorkHarmonicBar extends StatelessWidget {
                   data.borderRadius,
                 ),
                 topRight: Radius.circular(
-                   data.borderRadius,
+                  data.borderRadius,
                 ),
               ),
             ),

@@ -31,7 +31,6 @@ class SignInDiModule extends BaseDiModule {
       ),
     );
 
-
     getIt.registerFactory<SignInBloc>(
       () => SignInBloc(
         signInUseCase: getIt<SignInUseCase>(),

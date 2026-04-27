@@ -17,8 +17,6 @@ class WelcomeUserScreen extends StatefulWidget {
 }
 
 class _WelcomeUserScreenState extends State<WelcomeUserScreen> {
-
-
   @override
   void initState() {
     super.initState();

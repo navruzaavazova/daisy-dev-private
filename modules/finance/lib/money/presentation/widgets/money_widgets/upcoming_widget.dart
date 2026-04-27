@@ -46,7 +46,11 @@ class _UpcomingWidgetState extends State<UpcomingWidget> {
     return Column(
       children: [
         Padding(
-          padding: EdgeInsets.only(left: 7.w, right: 7.w, bottom: 5.h,),
+          padding: EdgeInsets.only(
+            left: 7.w,
+            right: 7.w,
+            bottom: 5.h,
+          ),
           child: TextRow(
             leftText: locale.upcomingExpenses,
             rightText: locale.allUpcomingExpenses,
@@ -82,7 +86,8 @@ class _UpcomingWidgetState extends State<UpcomingWidget> {
                     child: UpcomingCard(
                       title: expense.title,
                       category: expense.category,
-                      dateTime: DateFormat('dd/MM/yyyy').format(expense.dueDate),
+                      dateTime:
+                          DateFormat('dd/MM/yyyy').format(expense.dueDate),
                       amount: expense.amount,
                       isRepetitive: expense.isRepetitive,
                     ),

@@ -87,12 +87,14 @@ class _ActivityGridState extends State<ActivityGrid> {
           final now = DateTime.now();
           final todayStart = DateTime(now.year, now.month, now.day);
           final todayEnd = todayStart.add(const Duration(days: 1));
-          final activities =
-              (state.activities?.results ?? []).where((activity) {
-            final start = activity.startTime ?? DateTime.now();
-            final end = activity.endTime ?? DateTime.now();
-            return start.isBefore(todayEnd) && end.isAfter(todayStart);
-          }) .take(5).toList();
+          final activities = (state.activities?.results ?? [])
+              .where((activity) {
+                final start = activity.startTime ?? DateTime.now();
+                final end = activity.endTime ?? DateTime.now();
+                return start.isBefore(todayEnd) && end.isAfter(todayStart);
+              })
+              .take(5)
+              .toList();
 
           if (activities.isEmpty) {
             return SliverToBoxAdapter(

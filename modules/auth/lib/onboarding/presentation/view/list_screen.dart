@@ -64,12 +64,21 @@ class ListScreen extends StatelessWidget {
                   ),
                   _HowItWorksList(textStyle: textStyle),
                   Padding(
-                    padding: EdgeInsets.only(top: 10.h,),
-                    child: Text("\"${locale.noJudgment}\"", style: textStyle.body.sfMBody16I.copyWith(color: Color(0xff7B7B7B)), textAlign: TextAlign.center,),
+                    padding: EdgeInsets.only(
+                      top: 10.h,
+                    ),
+                    child: Text(
+                      "\"${locale.noJudgment}\"",
+                      style: textStyle.body.sfMBody16I
+                          .copyWith(color: Color(0xff7B7B7B)),
+                      textAlign: TextAlign.center,
+                    ),
                   ),
                   Spacer(),
                   Padding(
-                    padding: EdgeInsets.only(bottom: 24.h,),
+                    padding: EdgeInsets.only(
+                      bottom: 24.h,
+                    ),
                     child: CustomButton(
                         onPressed: () => router.navigateToMicAccess(context),
                         borderRadius: 40.r,
@@ -177,7 +186,6 @@ class _HowItWorksItem extends StatelessWidget {
   Widget build(BuildContext context) {
     return Row(
       crossAxisAlignment: CrossAxisAlignment.center,
-
       children: [
         Container(
           width: 60.w,

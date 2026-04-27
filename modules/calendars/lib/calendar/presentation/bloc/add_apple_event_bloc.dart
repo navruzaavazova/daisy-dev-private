@@ -14,7 +14,7 @@ class AddAppleEventBloc extends Bloc<AddAppleEventEvent, AddAppleEventState> {
     required AddEventsUseCase addEventsUseCase,
   })  : _addEventsUseCase = addEventsUseCase,
         super(AddAppleEventState()) {
-    on<AddAppleEvent>(_addEvent); 
+    on<AddAppleEvent>(_addEvent);
   }
 
   final AddEventsUseCase _addEventsUseCase;

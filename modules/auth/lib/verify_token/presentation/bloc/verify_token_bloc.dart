@@ -43,11 +43,7 @@ class VerifyTokenBloc extends BaseBloc<VerifyTokenEvent, VerifyTokenState> {
         );
       },
       onSuccess: (s) => emit(
-        state.copyWith(
-          status: Statuses.success,
-          token: s
-        ),
-
+        state.copyWith(status: Statuses.success, token: s),
       ),
     );
   }

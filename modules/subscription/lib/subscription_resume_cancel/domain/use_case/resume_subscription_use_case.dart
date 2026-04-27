@@ -5,7 +5,6 @@ import 'package:subscription/subscription.dart';
 
 class ResumeSubscriptionUseCase
     extends UseCase<ResumeSubscriptionModel, NoParams> {
-
   const ResumeSubscriptionUseCase(
       {required SubscriptionResumeCancelRepository repository})
       : _repository = repository;

@@ -26,7 +26,10 @@ class ErrorDialog extends StatelessWidget {
   Widget build(BuildContext context) {
     return Dialog(
       child: Padding(
-        padding: EdgeInsets.symmetric(horizontal: 10.w, vertical: 20.h,),
+        padding: EdgeInsets.symmetric(
+          horizontal: 10.w,
+          vertical: 20.h,
+        ),
         child: Column(
           mainAxisAlignment: MainAxisAlignment.center,
           mainAxisSize: MainAxisSize.min,

@@ -2,7 +2,6 @@ import 'package:common_base/common_base.dart';
 import 'package:flutter/material.dart';
 
 class DailySegmentedControl extends StatefulWidget {
-
   const DailySegmentedControl({
     super.key,
     this.selectedIndex = 0,
@@ -47,9 +46,8 @@ class _DailySegmentedControlState extends State<DailySegmentedControl> {
             width: size,
             height: size,
             decoration: BoxDecoration(
-              color: isSelected
-                  ? color.switcherColors.white
-                  : Colors.transparent,
+              color:
+                  isSelected ? color.switcherColors.white : Colors.transparent,
               border: Border.all(
                 color: color.switcherColors.white,
                 width: 1,

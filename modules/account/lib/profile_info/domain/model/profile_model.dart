@@ -14,7 +14,7 @@ class ProfileModel {
     this.authProviders,
     this.healthDataProviders,
   });
-    final int? user;
+  final int? user;
   final String firstName;
   final String lastName;
   final String email;

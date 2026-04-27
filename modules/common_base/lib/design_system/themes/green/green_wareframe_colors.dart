@@ -11,11 +11,10 @@ class GreenDaisyWareframeColors extends DaisyWareframeColors {
 
   @override
   Color get grey3 => DaisyThemeColors.uniqueGrey;
-  
+
   @override
   Color get lightGrey => DaisyThemeColors.gainsboro;
 
   @override
   Color get white => DaisyThemeColors.white;
-
 }

@@ -7,7 +7,7 @@ class GetAmplitudeUseCase {
   }) : _repository = repository;
 
   final VoiceCrudRepository _repository;
-  
+
   Stream<double> makeRequest(NoParams params) {
     return _repository.getAmplitudeStream();
   }

@@ -28,7 +28,8 @@ class BlocScope extends StatelessWidget {
           create: (context) => BalanceStatsBloc(
             balanceStatsUseCase: diModule.get<BalanceStatsUseCase>(),
           ),
-        ),BlocProvider(
+        ),
+        BlocProvider(
           create: (context) => SummaryStatsBloc(
             summaryStatsUseCase: diModule.get<SummaryStatsUseCase>(),
           ),

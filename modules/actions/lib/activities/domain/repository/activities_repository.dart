@@ -17,5 +17,4 @@ abstract interface class ActivitiesRepository {
   Future<ActivityResponseModel> info({
     required ActivityId id,
   });
-
 }

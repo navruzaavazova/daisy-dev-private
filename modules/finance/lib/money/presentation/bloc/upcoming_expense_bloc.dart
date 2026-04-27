@@ -7,7 +7,8 @@ part 'upcoming_expense_event.dart';
 part 'upcoming_expense_state.dart';
 part 'upcoming_expense_bloc.freezed.dart';
 
-class UpcomingExpenseBloc extends BaseBloc<UpcomingExpenseEvent, UpcomingExpenseState> {
+class UpcomingExpenseBloc
+    extends BaseBloc<UpcomingExpenseEvent, UpcomingExpenseState> {
   UpcomingExpenseBloc() : super(UpcomingExpenseState()) {
     on<UpcomingExpenseEvent>((event, emit) {
       // TODO: implement event handler

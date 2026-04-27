@@ -10,8 +10,7 @@ class EditInteractionUseCase
   }) : _repository = repository;
   final InteractionsRepository _repository;
   @override
-  FutureOr<InteractionModel> makeRequest(
-      EditInteractionUseCaseParams params) {
+  FutureOr<InteractionModel> makeRequest(EditInteractionUseCaseParams params) {
     return _repository.editInteraction(
       params: params,
     );

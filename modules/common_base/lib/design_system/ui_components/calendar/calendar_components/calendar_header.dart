@@ -2,7 +2,9 @@ import 'package:common_base/common_base.dart';
 import 'package:flutter/material.dart';
 
 class CalendarHeader extends StatelessWidget {
-  const CalendarHeader({super.key, required this.currentMonth,
+  const CalendarHeader({
+    super.key,
+    required this.currentMonth,
     required this.onPreviousMonth,
     required this.onNextMonth,
     required this.onShowMonthYearPicker,

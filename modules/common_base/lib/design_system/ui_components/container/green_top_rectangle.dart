@@ -24,7 +24,6 @@ class GreenTopRectangle extends StatelessWidget {
             topRight: Radius.circular(
               14.r,
             ),
-
           ),
         ),
         child: child,

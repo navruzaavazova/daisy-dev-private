@@ -11,6 +11,6 @@ class AddEventsUseCase extends UseCase<String?, AddEventUseCaseParams> {
   @override
   FutureOr<String?> makeRequest(AddEventUseCaseParams params) =>
       _repository.addEvent(
-       params,
+        params,
       );
 }

@@ -101,28 +101,25 @@ class _WorkStudyScreenState extends State<WorkStudyScreen> {
                       ),
                     ),
                     WorkTaskWidget(
-                      onTap: () {
-                        showGeneralDialog(
-                                        context: context,
-                                        barrierDismissible: true,
-                                        barrierLabel: "Close",
-                                        barrierColor: color.bgColors.bgBlack
-                                            .withValues(alpha: 0.7),
-                                        pageBuilder: (context, _, __) {
-                                          return GestureDetector(
-                                            onTap: () => Navigator.pop(
-                                                context),
-
-                                            child: ContactDialog(
-                                              name: 'Sophia Williams',
-                                              imageUrl: '',
-                                              toCall: (){},
-                                            ),
-                                          );
-                                        },
-                                      );
-
-                      },
+                        onTap: () {
+                          showGeneralDialog(
+                            context: context,
+                            barrierDismissible: true,
+                            barrierLabel: "Close",
+                            barrierColor:
+                                color.bgColors.bgBlack.withValues(alpha: 0.7),
+                            pageBuilder: (context, _, __) {
+                              return GestureDetector(
+                                onTap: () => Navigator.pop(context),
+                                child: ContactDialog(
+                                  name: 'Sophia Williams',
+                                  imageUrl: '',
+                                  toCall: () {},
+                                ),
+                              );
+                            },
+                          );
+                        },
                         description:
                             'Complete the remaining screens and finalise all layouts as per the...'),
                     WorkTaskWidget(
