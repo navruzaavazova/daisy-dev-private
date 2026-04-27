@@ -1,0 +1,53 @@
+import 'package:flow_engine/features/finance/finance_flow_definition.dart';
+import 'package:flow_engine/features/relax/relax_flow_definition.dart';
+import 'package:flow_engine/features/social/meeting_flow_definition.dart';
+import 'package:flow_engine/features/tasks/task_flow_data.dart';
+import 'package:flow_engine/features/tasks/task_flow_definition.dart';
+import 'package:flow_engine/flow_step.dart';
+import 'package:flow_engine/services/gpt_extractor_service.dart';
+
+class VoiceStepProcessor {
+  VoiceStepProcessor._();
+
+  static Future<Object?> process({
+    required FlowStep step,
+    required String transcript,
+  }) =>
+      switch (step) {
+        // Social
+        SubcategoryStep() => GptExtractors.subcategory(transcript),
+        ContactStep() => GptExtractors.contact(transcript),
+        DateStep() => GptExtractors.date(transcript),
+        TimeStep() => GptExtractors.time(transcript),
+        LocationStep() => GptExtractors.location(transcript),
+        NotesStep() => Future<Object?>.value(transcript),
+
+        // Finance
+        GoalStep() => Future<Object?>.value(transcript),
+        BudgetStep() => GptExtractors.amount(transcript),
+        FinanceNotesStep() => Future<Object?>.value(transcript),
+
+        // Tasks
+        TitleStep() => Future<Object?>.value(transcript),
+        DueDateStep() => GptExtractors.date(transcript),
+        PriorityStep() => _priorityFromTranscript(transcript),
+
+        // Relax
+        HabitNameStep() => Future<Object?>.value(transcript),
+        RelaxDateStep() => GptExtractors.date(transcript),
+        TimeRangeStep() => GptExtractors.timeRange(transcript),
+        RelaxNotesStep() => Future<Object?>.value(transcript),
+
+        _ => Future<Object?>.value(null),
+      };
+
+  static Future<TaskPriority?> _priorityFromTranscript(String t) async {
+    final raw = await GptExtractors.priority(t);
+    return switch (raw?.toLowerCase()) {
+      'low' => TaskPriority.low,
+      'medium' || 'med' || 'normal' => TaskPriority.medium,
+      'high' || 'urgent' => TaskPriority.high,
+      _ => null,
+    };
+  }
+}

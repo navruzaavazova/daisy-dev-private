@@ -1,0 +1,67 @@
+import 'package:flow_engine/flow_data.dart';
+import 'package:flow_engine/flow_step.dart';
+
+sealed class FlowState<D extends FlowData> {
+  const FlowState();
+}
+
+final class FlowIdle<D extends FlowData> extends FlowState<D> {
+  const FlowIdle();
+}
+
+final class FlowActive<D extends FlowData> extends FlowState<D> {
+  const FlowActive({
+    required this.currentStep,
+    required this.collectedData,
+    required this.backStack,
+    required this.config,
+    this.isProcessing = false,
+  });
+
+  final FlowStep currentStep;
+  final D collectedData;
+  final List<FlowStep> backStack;
+  final StepConfig config;
+  final bool isProcessing;
+
+  FlowActive<D> copyWith({
+    FlowStep? currentStep,
+    D? collectedData,
+    List<FlowStep>? backStack,
+    StepConfig? config,
+    bool? isProcessing,
+  }) =>
+      FlowActive<D>(
+        currentStep: currentStep ?? this.currentStep,
+        collectedData: collectedData ?? this.collectedData,
+        backStack: backStack ?? this.backStack,
+        config: config ?? this.config,
+        isProcessing: isProcessing ?? this.isProcessing,
+      );
+}
+
+final class FlowReadyToConfirm<D extends FlowData> extends FlowState<D> {
+  const FlowReadyToConfirm(this.finalData);
+
+  final D finalData;
+}
+
+final class FlowComplete<D extends FlowData> extends FlowState<D> {
+  const FlowComplete(this.finalData);
+
+  final D finalData;
+}
+
+final class FlowFailed<D extends FlowData> extends FlowState<D> {
+  const FlowFailed({
+    required this.reason,
+    required this.partialData,
+    this.recoveryStep,
+  });
+
+  final String reason;
+  final FlowStep? recoveryStep;
+  final D partialData;
+
+  bool get isRecoverable => recoveryStep != null;
+}
