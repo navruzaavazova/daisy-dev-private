@@ -5,8 +5,13 @@ import 'package:navigation/navigation.dart';
 
 class SetPasswordRouterImpl implements SetPasswordRouter {
   @override
-  void navigateToVerify(BuildContext context) => context.router.replace(
-        VerifyScreenRoute(),
+  void navigateToVerify({
+    required BuildContext context,
+    required String email,
+  }) => context.router.replace(
+        VerifyScreenRoute(
+          email: email,
+        ),
       );
 
   @override

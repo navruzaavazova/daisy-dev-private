@@ -1377,9 +1377,38 @@ class SetPasswordScreenRoute extends _i59.PageRouteInfo<void> {
   static _i59.PageInfo page = _i59.PageInfo(
     name,
     builder: (data) {
-      return const _i41.SetPasswordScreenWrapper();
+      final args = data.argsAs<SetPasswordScreenRouteArgs>(
+        orElse: () => const SetPasswordScreenRouteArgs(),
+      );
+      return _i40.SetPasswordScreenWrapper(key: args.key, module: args.module);
     },
   );
+}
+
+class SetPasswordScreenRouteArgs {
+  const SetPasswordScreenRouteArgs({
+    this.key,
+    this.module = const _i15.SignUpDiModule(),
+  });
+
+  final _i58.Key? key;
+
+  final _i15.SignUpDiModule module;
+
+  @override
+  String toString() {
+    return 'SetPasswordScreenRouteArgs{key: $key, module: $module}';
+  }
+
+  @override
+  bool operator ==(Object other) {
+    if (identical(this, other)) return true;
+    if (other is! SetPasswordScreenRouteArgs) return false;
+    return key == other.key && module == other.module;
+  }
+
+  @override
+  int get hashCode => key.hashCode ^ module.hashCode;
 }
 
 /// generated route for
@@ -1452,10 +1481,7 @@ class SignUpScreenRoute extends _i59.PageRouteInfo<SignUpScreenRouteArgs> {
   static _i59.PageInfo page = _i59.PageInfo(
     name,
     builder: (data) {
-      final args = data.argsAs<SignUpScreenRouteArgs>(
-        orElse: () => const SignUpScreenRouteArgs(),
-      );
-      return _i43.SignUpScreenWrapper(key: args.key, module: args.module);
+      return const _i42.SignUpScreenWrapper();
     },
   );
 }
@@ -1752,9 +1778,43 @@ class VerifyScreenRoute extends _i59.PageRouteInfo<void> {
   static _i59.PageInfo page = _i59.PageInfo(
     name,
     builder: (data) {
-      return const _i51.VerifyScreenWrapper();
+      final args = data.argsAs<VerifyScreenRouteArgs>();
+      return _i50.VerifyScreenWrapper(
+        key: args.key,
+        email: args.email,
+        module: args.module,
+      );
     },
   );
+}
+
+class VerifyScreenRouteArgs {
+  const VerifyScreenRouteArgs({
+    this.key,
+    required this.email,
+    this.module = const _i15.VerifyOtpDiModule(),
+  });
+
+  final _i58.Key? key;
+
+  final String email;
+
+  final _i15.VerifyOtpDiModule module;
+
+  @override
+  String toString() {
+    return 'VerifyScreenRouteArgs{key: $key, email: $email, module: $module}';
+  }
+
+  @override
+  bool operator ==(Object other) {
+    if (identical(this, other)) return true;
+    if (other is! VerifyScreenRouteArgs) return false;
+    return key == other.key && email == other.email && module == other.module;
+  }
+
+  @override
+  int get hashCode => key.hashCode ^ email.hashCode ^ module.hashCode;
 }
 
 /// generated route for

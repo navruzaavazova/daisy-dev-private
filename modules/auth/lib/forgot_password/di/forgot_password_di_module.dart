@@ -23,8 +23,8 @@ class ForgotPasswordDiModule extends BaseDiModule {
       ),
     );
 
-    getIt.registerFactory<VerifyOtpUseCase>(
-      () => VerifyOtpUseCase(
+    getIt.registerFactory<VerifyResetOtpUseCase>(
+      () => VerifyResetOtpUseCase(
         repository: getIt<ForgotPasswordRepository>(),
       ),
     );
@@ -41,7 +41,7 @@ class ForgotPasswordDiModule extends BaseDiModule {
     );
     getIt.registerFactory<VerifyOtpBloc>(
       () => VerifyOtpBloc(
-        verifyOtpUseCase: getIt<VerifyOtpUseCase>(),
+        verifyResetOtpUseCase: getIt<VerifyResetOtpUseCase>(),
       ),
     );
 

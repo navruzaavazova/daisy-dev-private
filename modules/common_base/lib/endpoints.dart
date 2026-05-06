@@ -14,6 +14,8 @@ class Endpoints {
   static const signUp = '/api/v1/accounts/register/';
   static const signIn = '/api/v1/accounts/token/';
   static const resendActivationLink = '/api/v1/accounts/resend-activation/';
+  static const verifyEmailOtp = '/api/v1/accounts/email/verify-otp/';
+  static const resendEmailOtp = '/api/v1/accounts/email/resend-otp/';
 
   /// Auth with Apple and Google
   static const authApple = '/api/v1/accounts/auth/apple/';

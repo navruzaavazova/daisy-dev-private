@@ -1,6 +1,9 @@
 import 'package:flutter/material.dart';
 
 abstract interface class SetPasswordRouter {
-  void navigateToVerify(BuildContext context);
+  void navigateToVerify({
+    required BuildContext context,
+    required String email,
+  });
   void navigateToBack(BuildContext context);
 }

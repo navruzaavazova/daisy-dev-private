@@ -275,7 +275,7 @@ class _EditActivityState extends State<EditActivity> {
                         if (state.editStatus.isError) ...[
                           const SizedBox(height: 12),
                           Text(
-                            state.eventError?.first ?? locale.oops,
+                            state.message ?? locale.oops,
                             style: textStyle.body.mBody14.copyWith(
                               color: color.textColors.textFireOral,
                             ),

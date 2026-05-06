@@ -61,7 +61,7 @@ class EditActivityBloc extends BaseBloc<EditActivityEvent, EditActivityState> {
     result.fold(
       onFailure: (f) => emit(
         state.copyWith(
-          eventError: f is ServerFailure ? f.errorDto?.event : null,
+          message: f.message,
           error: f,
           editStatus: Statuses.error,
         ),
@@ -91,7 +91,7 @@ class EditActivityBloc extends BaseBloc<EditActivityEvent, EditActivityState> {
     result.fold(
       onFailure: (f) => emit(
         state.copyWith(
-          eventError: f is ServerFailure ? f.errorDto?.event : null,
+          message: f.message,
           error: f,
           deleteStatus: Statuses.error,
         ),

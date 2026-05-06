@@ -31,7 +31,7 @@ class ServerFailure extends NetworkFailure {
     required super.statusCode,
     this.errorDto,
   });
-  final ErrorDto? errorDto;
+  final ErrorDetailDto? errorDto;
 
   @override
   List<Object?> get props => [

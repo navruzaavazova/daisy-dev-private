@@ -36,8 +36,7 @@ class _ResetPasswordScreenState extends State<ResetPasswordScreen> {
     final textStyle = context.themes.textStyles;
     final locale = context.appLocale;
     final bloc = context.read<ResetPasswordBloc>();
-    String? newPasswordError;
-    String? confirmPassword;
+    String? message;
     return Scaffold(
       appBar: AppBar(
         backgroundColor: color.bgColors.bgWarmBlack,
@@ -60,8 +59,7 @@ class _ResetPasswordScreenState extends State<ResetPasswordScreen> {
               context,
             );
           } else if (state.status.isError) {
-            newPasswordError = state.newPassword?.first;
-            confirmPassword = state.nonFieldErrors?.first;
+           message = state.message;
             if (state.error?.message == locale.serverError) {
               showDialog(
                 context: context,
@@ -101,7 +99,7 @@ class _ResetPasswordScreenState extends State<ResetPasswordScreen> {
                         bgColor: color.inputField.bgActive,
                         defaultBorderColor: color.inputField.greyBorder,
                         cursorColor: color.inputField.cursorColor,
-                        errorText: newPasswordError,
+
                         onChanged: (p0) => bloc.add(
                           ResetSendEvent(),
                         ),
@@ -120,7 +118,7 @@ class _ResetPasswordScreenState extends State<ResetPasswordScreen> {
                         bgColor: color.inputField.bgActive,
                         defaultBorderColor: color.inputField.greyBorder,
                         cursorColor: color.inputField.cursorColor,
-                        errorText: confirmPassword,
+                        errorText: message,
                         onChanged: (p0) => bloc.add(
                           ResetSendEvent(),
                         ),

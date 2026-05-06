@@ -178,7 +178,7 @@ class _AddActivityState extends State<AddActivity> {
                         if (state.status.isError) ...[
                           const SizedBox(height: 12),
                           Text(
-                            state.eventError?.first ?? locale.oops,
+                            state.message ?? locale.oops,
                             style: textStyle.body.mBody14.copyWith(
                               color: color.textColors.textFireOral,
                             ),

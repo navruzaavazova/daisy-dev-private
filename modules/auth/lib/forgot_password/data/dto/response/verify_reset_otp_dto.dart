@@ -1,16 +1,16 @@
 import 'package:freezed_annotation/freezed_annotation.dart';
 
-part 'verify_otp_dto.g.dart';
+part 'verify_reset_otp_dto.g.dart';
 
 @JsonSerializable(
   fieldRename: FieldRename.snake,
 )
-class VerifyOtpDto {
-  const VerifyOtpDto({
+class VerifyResetOtpDto {
+  const VerifyResetOtpDto({
     required this.detail,
     required this.otpValid,
   });
-  factory VerifyOtpDto.fromJson(Map<String, dynamic> json) => _$VerifyOtpDtoFromJson(json);
+  factory VerifyResetOtpDto.fromJson(Map<String, dynamic> json) => _$VerifyResetOtpDtoFromJson(json);
 
   final String detail;
   final bool otpValid;

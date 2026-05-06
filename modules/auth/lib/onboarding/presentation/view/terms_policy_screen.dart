@@ -36,7 +36,11 @@ class _TermsPolicyScreenState extends State<TermsPolicyScreen> {
       setState(() => _emailValidationState = ValidationState.invalid);
       return;
     }
-    widget.router.navigateToSignUp(context);
+    context.read<SignUpFormBloc>().add(
+          EmailSignUpFormEvent(
+            email: email,
+          ),
+        );
   }
 
   @override
@@ -202,9 +206,16 @@ class _TermsPolicyScreenState extends State<TermsPolicyScreen> {
                   ),
                   if (!keyboardOpen) ...[
                     SizedBox(height: 20.h),
-                    _SwipeToConfirmButton(
-                      onConfirmed: _onProceed,
-                      label: locale.agreeProceed,
+                    BlocListener<SignUpFormBloc, SignUpFormState>(
+                      listenWhen: (previous, current) =>
+                          previous.email != current.email,
+                      listener: (context, state) {
+                        widget.router.navigateToSignUp(context);
+                      },
+                      child: _SwipeToConfirmButton(
+                        onConfirmed: _onProceed,
+                        label: locale.agreeProceed,
+                      ),
                     ),
                   ],
                 ],

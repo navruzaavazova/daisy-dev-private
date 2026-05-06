@@ -33,6 +33,8 @@ class PinputField extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final color = context.themes.colors;
+    final inputColor = color.inputField;
+    final textColor = color.textColors;
     final bool isError = errorText?.isNotEmpty ?? false;
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
@@ -47,14 +49,14 @@ class PinputField extends StatelessWidget {
             height: height,
             textStyle: textStyle.copyWith(
               color: isError
-                  ? color.inputField.inputError
+                  ? inputColor.borderError
                   : color.textColors.textBrand700,
             ),
             decoration: BoxDecoration(
               shape: BoxShape.circle,
-              color: fillColor,
+              color: isError ? inputColor.inputError : fillColor,
               border: Border.all(
-                color: isError ? color.inputField.inputError : borderColor,
+                color: isError ? inputColor.borderError : borderColor,
               ),
             ),
           ),
@@ -66,9 +68,13 @@ class PinputField extends StatelessWidget {
             left: 10.w,
             top: 4.h,
           ),
-          child: Text(
-            errorText ?? '',
-            style: TextStyle(color: color.inputField.inputError),
+          child: Center(
+            child: Text(
+              errorText ?? '',
+              style: TextStyle(
+                color: textColor.textPrimary600,
+              ),
+            ),
           ),
         )
       ],

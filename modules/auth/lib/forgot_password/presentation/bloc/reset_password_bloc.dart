@@ -40,9 +40,7 @@ class ResetPasswordBloc
     result.fold(
       onFailure: (f) => emit(
         state.copyWith(
-          nonFieldErrors:
-              f is ServerFailure ? f.errorDto?.nonFieldErrors : null,
-          newPassword: f is ServerFailure ? f.errorDto?.newPassword : null,
+         message: f.message,
           error: f,
           status: Statuses.error,
         ),

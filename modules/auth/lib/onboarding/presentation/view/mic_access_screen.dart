@@ -11,6 +11,20 @@ class MicAccessScreen extends StatelessWidget {
 
   final MicAccessRouter router;
 
+  Future<void> requestMicrophone(BuildContext context) async {
+    final status = await Permission.microphone.request();
+
+    if (!context.mounted) return;
+
+    if (status.isGranted || status.isLimited) {
+      router.navigateToTermsPolicy(context);
+    } else if (status.isPermanentlyDenied) {
+      await openAppSettings();
+    } else {
+      router.navigateToTermsPolicy(context);
+    }
+  }
+
   @override
   Widget build(BuildContext context) {
     final textStyle = context.themes.textStyles;
@@ -112,12 +126,7 @@ class MicAccessScreen extends StatelessWidget {
                   ),
                   Spacer(),
                   GestureDetector(
-                    onTap: () async {
-                      await Permission.microphone.request();
-                      if (context.mounted) {
-                        router.navigateToTermsPolicy(context);
-                      }
-                    },
+                    onTap: ()=> router.navigateToTermsPolicy(context),
                     child: Text(
                       locale.skipForNow,
                       style: textStyle.body.pLBody16,
@@ -129,11 +138,19 @@ class MicAccessScreen extends StatelessWidget {
                       bottom: 24.h,
                       top: 18.h,
                     ),
-                    child: PrimarySolidButton(
-                      onPressed: () => router.navigateToTermsPolicy(context),
-                      label: locale.allowAccess,
-                      height: 58.h,
-                    ),
+                    child: CustomButton(
+                        onPressed: () async {
+                          await requestMicrophone(context);
+                        },
+                        borderRadius: 40.r,
+                        buttonColor: Color(0xff0C1B2C),
+                        height: 58.h,
+                        width: double.infinity,
+                        child: Text(
+                          locale.allowAccess,
+                          style: textStyle.body.pMBody20
+                              .copyWith(color: colors.textColors.textWhite),
+                        )),
                   ),
                 ],
               ),

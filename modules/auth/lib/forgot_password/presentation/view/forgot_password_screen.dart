@@ -104,7 +104,7 @@ class _ForgotPasswordScreenState extends State<ForgotPasswordScreen> {
                           return null;
                         }
                       },
-                      errorText: state.emailError?.first,
+                      errorText: state.message,
                       onChanged: (p0) => bloc.add(
                         ResetEmailEvent(),
                       ),

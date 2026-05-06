@@ -20,12 +20,12 @@ class ForgotPasswordRemoteDataSource {
     return result.data;
   }
 
-  Future<VerifyOtpDto?> verifyOtp(VerifyOtpRequestDto request) async {
-    final result = await _apiService.post<VerifyOtpResponse>(
+  Future<VerifyResetOtpDto?> verifyResetOtp(VerifyResetOtpRequestDto request) async {
+    final result = await _apiService.post<VerifyResetOtpResponse>(
       Endpoints.verifyResetPasswordOtp,
       body: request.toJson(),
       parser: ObjectParser(
-        VerifyOtpResponse.fromJson,
+        VerifyResetOtpResponse.fromJson,
       ),
     );
     return result.data;

@@ -59,7 +59,7 @@ class CreateActivityBloc
     result.fold(
       onFailure: (f) => emit(
         state.copyWith(
-          eventError: f is ServerFailure ? f.errorDto?.event : null,
+          message: f.message,
           status: Statuses.error,
         ),
       ),

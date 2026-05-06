@@ -204,7 +204,7 @@ packages:
     source: path
     version: "0.0.1"
   connectivity_plus:
-    dependency: transitive
+    dependency: "direct main"
     description:
       name: connectivity_plus
       sha256: "051849e2bd7c7b3bc5844ea0d096609ddc3a859890ec3a9ac4a65a2620cc1f99"
@@ -1057,7 +1057,7 @@ packages:
     source: hosted
     version: "1.0.0"
   network:
-    dependency: transitive
+    dependency: "direct main"
     description:
       path: "modules/common_base/modules/network"
       relative: true
@@ -1072,7 +1072,7 @@ packages:
     source: hosted
     version: "0.5.0"
   notification:
-    dependency: transitive
+    dependency: "direct main"
     description:
       path: "modules/notification"
       relative: true
@@ -1430,7 +1430,7 @@ packages:
     source: hosted
     version: "6.1.0"
   shared_preferences:
-    dependency: transitive
+    dependency: "direct main"
     description:
       name: shared_preferences
       sha256: "6e8bf70b7fef813df4e9a36f658ac46d107db4b4cfe1048b477d4e453a8159f5"
@@ -1610,7 +1610,7 @@ packages:
     source: path
     version: "0.0.1"
   talker:
-    dependency: transitive
+    dependency: "direct main"
     description:
       name: talker
       sha256: "95ac627afecb6267507b7a720a4713dcab84ff82179dc5794b980235aeeb5254"
@@ -1618,7 +1618,7 @@ packages:
     source: hosted
     version: "4.9.2"
   talker_dio_logger:
-    dependency: transitive
+    dependency: "direct main"
     description:
       name: talker_dio_logger
       sha256: fc7c5596d99b63e2f1a521dc4142ccf2cc366e1e40e5c61a615c5fa10e93bc86
@@ -1658,7 +1658,7 @@ packages:
     source: hosted
     version: "0.9.4"
   tokens:
-    dependency: transitive
+    dependency: "direct main"
     description:
       path: "modules/common_base/modules/tokens"
       relative: true

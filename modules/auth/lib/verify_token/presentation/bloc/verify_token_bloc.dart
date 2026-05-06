@@ -37,7 +37,7 @@ class VerifyTokenBloc extends BaseBloc<VerifyTokenEvent, VerifyTokenState> {
         emit(
           state.copyWith(
             status: Statuses.error,
-            details: f is ServerFailure ? f.errorDto?.detail : null,
+            details: f.message,
             error: f,
           ),
         );

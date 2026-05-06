@@ -18,7 +18,7 @@ mixin _$CreateActivityState {
   ActivityResponseModel? get activities;
   DateTime? get startDate;
   DateTime? get endDate;
-  List<String>? get eventError;
+  String? get message;
   Failure? get error;
 
   /// Create a copy of CreateActivityState
@@ -40,18 +40,17 @@ mixin _$CreateActivityState {
             (identical(other.startDate, startDate) ||
                 other.startDate == startDate) &&
             (identical(other.endDate, endDate) || other.endDate == endDate) &&
-            const DeepCollectionEquality()
-                .equals(other.eventError, eventError) &&
+            (identical(other.message, message) || other.message == message) &&
             (identical(other.error, error) || other.error == error));
   }
 
   @override
-  int get hashCode => Object.hash(runtimeType, status, activities, startDate,
-      endDate, const DeepCollectionEquality().hash(eventError), error);
+  int get hashCode => Object.hash(
+      runtimeType, status, activities, startDate, endDate, message, error);
 
   @override
   String toString() {
-    return 'CreateActivityState(status: $status, activities: $activities, startDate: $startDate, endDate: $endDate, eventError: $eventError, error: $error)';
+    return 'CreateActivityState(status: $status, activities: $activities, startDate: $startDate, endDate: $endDate, message: $message, error: $error)';
   }
 }
 
@@ -66,7 +65,7 @@ abstract mixin class $CreateActivityStateCopyWith<$Res> {
       ActivityResponseModel? activities,
       DateTime? startDate,
       DateTime? endDate,
-      List<String>? eventError,
+      String? message,
       Failure? error});
 }
 
@@ -87,7 +86,7 @@ class _$CreateActivityStateCopyWithImpl<$Res>
     Object? activities = freezed,
     Object? startDate = freezed,
     Object? endDate = freezed,
-    Object? eventError = freezed,
+    Object? message = freezed,
     Object? error = freezed,
   }) {
     return _then(_self.copyWith(
@@ -107,10 +106,10 @@ class _$CreateActivityStateCopyWithImpl<$Res>
           ? _self.endDate
           : endDate // ignore: cast_nullable_to_non_nullable
               as DateTime?,
-      eventError: freezed == eventError
-          ? _self.eventError
-          : eventError // ignore: cast_nullable_to_non_nullable
-              as List<String>?,
+      message: freezed == message
+          ? _self.message
+          : message // ignore: cast_nullable_to_non_nullable
+              as String?,
       error: freezed == error
           ? _self.error
           : error // ignore: cast_nullable_to_non_nullable
@@ -217,7 +216,7 @@ extension CreateActivityStatePatterns on CreateActivityState {
             ActivityResponseModel? activities,
             DateTime? startDate,
             DateTime? endDate,
-            List<String>? eventError,
+            String? message,
             Failure? error)?
         $default, {
     required TResult orElse(),
@@ -226,7 +225,7 @@ extension CreateActivityStatePatterns on CreateActivityState {
     switch (_that) {
       case _CreateActivityState() when $default != null:
         return $default(_that.status, _that.activities, _that.startDate,
-            _that.endDate, _that.eventError, _that.error);
+            _that.endDate, _that.message, _that.error);
       case _:
         return orElse();
     }
@@ -252,7 +251,7 @@ extension CreateActivityStatePatterns on CreateActivityState {
             ActivityResponseModel? activities,
             DateTime? startDate,
             DateTime? endDate,
-            List<String>? eventError,
+            String? message,
             Failure? error)
         $default,
   ) {
@@ -260,7 +259,7 @@ extension CreateActivityStatePatterns on CreateActivityState {
     switch (_that) {
       case _CreateActivityState():
         return $default(_that.status, _that.activities, _that.startDate,
-            _that.endDate, _that.eventError, _that.error);
+            _that.endDate, _that.message, _that.error);
       case _:
         throw StateError('Unexpected subclass');
     }
@@ -285,7 +284,7 @@ extension CreateActivityStatePatterns on CreateActivityState {
             ActivityResponseModel? activities,
             DateTime? startDate,
             DateTime? endDate,
-            List<String>? eventError,
+            String? message,
             Failure? error)?
         $default,
   ) {
@@ -293,7 +292,7 @@ extension CreateActivityStatePatterns on CreateActivityState {
     switch (_that) {
       case _CreateActivityState() when $default != null:
         return $default(_that.status, _that.activities, _that.startDate,
-            _that.endDate, _that.eventError, _that.error);
+            _that.endDate, _that.message, _that.error);
       case _:
         return null;
     }
@@ -308,10 +307,9 @@ class _CreateActivityState extends CreateActivityState {
       this.activities,
       this.startDate,
       this.endDate,
-      final List<String>? eventError,
+      this.message,
       this.error})
-      : _eventError = eventError,
-        super._();
+      : super._();
 
   @override
   @JsonKey()
@@ -322,16 +320,8 @@ class _CreateActivityState extends CreateActivityState {
   final DateTime? startDate;
   @override
   final DateTime? endDate;
-  final List<String>? _eventError;
   @override
-  List<String>? get eventError {
-    final value = _eventError;
-    if (value == null) return null;
-    if (_eventError is EqualUnmodifiableListView) return _eventError;
-    // ignore: implicit_dynamic_type
-    return EqualUnmodifiableListView(value);
-  }
-
+  final String? message;
   @override
   final Failure? error;
 
@@ -355,18 +345,17 @@ class _CreateActivityState extends CreateActivityState {
             (identical(other.startDate, startDate) ||
                 other.startDate == startDate) &&
             (identical(other.endDate, endDate) || other.endDate == endDate) &&
-            const DeepCollectionEquality()
-                .equals(other._eventError, _eventError) &&
+            (identical(other.message, message) || other.message == message) &&
             (identical(other.error, error) || other.error == error));
   }
 
   @override
-  int get hashCode => Object.hash(runtimeType, status, activities, startDate,
-      endDate, const DeepCollectionEquality().hash(_eventError), error);
+  int get hashCode => Object.hash(
+      runtimeType, status, activities, startDate, endDate, message, error);
 
   @override
   String toString() {
-    return 'CreateActivityState(status: $status, activities: $activities, startDate: $startDate, endDate: $endDate, eventError: $eventError, error: $error)';
+    return 'CreateActivityState(status: $status, activities: $activities, startDate: $startDate, endDate: $endDate, message: $message, error: $error)';
   }
 }
 
@@ -383,7 +372,7 @@ abstract mixin class _$CreateActivityStateCopyWith<$Res>
       ActivityResponseModel? activities,
       DateTime? startDate,
       DateTime? endDate,
-      List<String>? eventError,
+      String? message,
       Failure? error});
 }
 
@@ -404,7 +393,7 @@ class __$CreateActivityStateCopyWithImpl<$Res>
     Object? activities = freezed,
     Object? startDate = freezed,
     Object? endDate = freezed,
-    Object? eventError = freezed,
+    Object? message = freezed,
     Object? error = freezed,
   }) {
     return _then(_CreateActivityState(
@@ -424,10 +413,10 @@ class __$CreateActivityStateCopyWithImpl<$Res>
           ? _self.endDate
           : endDate // ignore: cast_nullable_to_non_nullable
               as DateTime?,
-      eventError: freezed == eventError
-          ? _self._eventError
-          : eventError // ignore: cast_nullable_to_non_nullable
-              as List<String>?,
+      message: freezed == message
+          ? _self.message
+          : message // ignore: cast_nullable_to_non_nullable
+              as String?,
       error: freezed == error
           ? _self.error
           : error // ignore: cast_nullable_to_non_nullable

@@ -132,25 +132,38 @@ class _NameFieldScreenState extends State<NameFieldScreen> {
                       ],
                     ),
                   ),
-                  CustomButton(
-                    onPressed: _hasName
-                        ? () => widget.router.navigateToWelcomeUser(
-                              context: context,
-                              userName: _nameController.text,
-                            )
-                        : null,
-                    borderRadius: 40.r,
-                    buttonColor: _hasName
-                        ? color.button.bgDark200
-                        : color.button.bgGrey200,
-                    height: 65.h,
-                    width: double.infinity,
-                    child: Text(
-                      locale.tContinue,
-                      style: textStyle.body.pMBody20.copyWith(
-                        color: _hasName
-                            ? color.textColors.textWhite
-                            : color.textColors.textSoft400,
+                  BlocListener<SignUpFormBloc, SignUpFormState>(
+                    listenWhen: (previous, current) =>
+                        previous.name != current.name,
+                    listener: (context, state) {
+                      widget.router.navigateToWelcomeUser(
+                        context: context,
+                        userName: state.name ?? '',
+                      );
+                    },
+                    child: CustomButton(
+                      onPressed: _hasName
+                          ? () {
+                              context.read<SignUpFormBloc>().add(
+                                    NameSignUpFormEvent(
+                                      name: _nameController.text,
+                                    ),
+                                  );
+                            }
+                          : null,
+                      borderRadius: 40.r,
+                      buttonColor: _hasName
+                          ? color.button.bgDark200
+                          : color.button.bgGrey200,
+                      height: 65.h,
+                      width: double.infinity,
+                      child: Text(
+                        locale.tContinue,
+                        style: textStyle.body.pMBody20.copyWith(
+                          color: _hasName
+                              ? color.textColors.textWhite
+                              : color.textColors.textSoft400,
+                        ),
                       ),
                     ),
                   ),

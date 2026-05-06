@@ -119,15 +119,7 @@ class _SignInScreenState extends State<SignInScreen> {
                         state: state,
                         onChanged: (value) =>
                             context.read<SignInBloc>().add(SignInResetEvent()),
-                        email: state.email?.isNotEmpty == true
-                            ? state.email!.first
-                            : null,
-                        password: state.password?.isNotEmpty == true
-                            ? state.password!.first
-                            : null,
-                        nonField: state.nonFieldErrors?.isNotEmpty == true
-                            ? state.nonFieldErrors!.first
-                            : null,
+                        message: state.message,
                       ),
                       Align(
                         alignment: Alignment.centerRight,
@@ -159,12 +151,12 @@ class _SignInScreenState extends State<SignInScreen> {
                       SizedBox(height: 10.h),
                       CustomButton(
                         onPressed: () {
-                          // context.read<SignInBloc>().add(
-                          //     SetSignInEvent(
-                          //       email: emailController.text,
-                          //       password: passwordController.text,
-                          //     ),
-                          //   );
+                          context.read<SignInBloc>().add(
+                              SetSignInEvent(
+                                email: emailController.text,
+                                password: passwordController.text,
+                              ),
+                            );
                           showDialog(
                             context: context,
                             builder: (context) => WelcomeBackAlert(

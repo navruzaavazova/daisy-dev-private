@@ -6,7 +6,10 @@ part 'verify_otp_request_dto.g.dart';
   fieldRename: FieldRename.snake,
 )
 class VerifyOtpRequestDto {
-  const VerifyOtpRequestDto({required this.email, required this.otpCode});
+  const VerifyOtpRequestDto({
+    required this.email,
+    required this.otpCode,
+  });
 
   final String email;
   final String otpCode;

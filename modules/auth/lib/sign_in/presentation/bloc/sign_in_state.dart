@@ -4,9 +4,7 @@ part of 'sign_in_bloc.dart';
 abstract class SignInState with _$SignInState {
   const factory SignInState({
     Failure? error,
-    List<String>? nonFieldErrors,
-    List<String>? email,
-    List<String>? password,
+    String? message,
     @Default(Statuses.initial) Statuses signInStatus,
   }) = _SignInState;
   const SignInState._();

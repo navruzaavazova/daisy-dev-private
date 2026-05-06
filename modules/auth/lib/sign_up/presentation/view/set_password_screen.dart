@@ -26,6 +26,7 @@ class _SetPasswordScreenState extends State<SetPasswordScreen> {
     super.initState();
     _passwordController.addListener(_onPasswordsChanged);
     _confirmPasswordController.addListener(_onPasswordsChanged);
+    _goVerify();
   }
 
   void _onPasswordsChanged() {
@@ -34,6 +35,16 @@ class _SetPasswordScreenState extends State<SetPasswordScreen> {
 
     if (canSubmit != _canSubmit) {
       setState(() => _canSubmit = canSubmit);
+    }
+  }
+
+  void _goVerify() {
+    final email = context.read<SignUpFormBloc>().state.email;
+
+    if (email != null) {
+      Future.delayed(const Duration(milliseconds: 100), () {
+        widget.router.navigateToVerify(context: context, email: email);
+      });
     }
   }
 
@@ -68,139 +79,200 @@ class _SetPasswordScreenState extends State<SetPasswordScreen> {
           SafeArea(
             child: Padding(
               padding: EdgeInsets.symmetric(horizontal: 20.w),
-              child: Column(
-                children: [
-                  Padding(
-                    padding: EdgeInsets.symmetric(horizontal: 12.w),
-                    child: Align(
-                      alignment: Alignment.centerLeft,
-                      child: Text(
-                        locale.setPassword,
-                        style: textStyle.heading.cDSBHead36.copyWith(
-                          color: color.textColors.textBrand700,
+              child: BlocConsumer<SignUpBloc, SignUpState>(
+                listenWhen: (prev, curr) =>
+                    prev.signUpStatus != curr.signUpStatus,
+                listener: (context, state) {
+                  if (state.signUpStatus == Statuses.success) {
+                    final email = context.read<SignUpFormBloc>().state.email;
+
+                    if (email != null) {
+                      widget.router.navigateToVerify(
+                        context: context,
+                        email: email,
+                      );
+                    }
+                  }
+                  // Todo: показать ошибку, если state.signUpStatus == Statuses.error
+                },
+                builder: (context, state) {
+                  final isLoading = state.signUpStatus == Statuses.loading;
+
+                  return Column(
+                    children: [
+                      Padding(
+                        padding: EdgeInsets.symmetric(horizontal: 12.w),
+                        child: Align(
+                          alignment: Alignment.centerLeft,
+                          child: Text(
+                            locale.setPassword,
+                            style: textStyle.heading.cDSBHead36.copyWith(
+                              color: color.textColors.textBrand700,
+                            ),
+                          ),
                         ),
                       ),
-                    ),
-                  ),
-                  SizedBox(height: 14.h),
-                  Divider(
-                    height: 1.h,
-                    color: color.progressColors.lineGrey400,
-                    indent: 12.w,
-                    endIndent: 12.w,
-                  ),
-                  Expanded(
-                    child: ListView(
-                      children: [
-                        Padding(
-                          padding: EdgeInsets.only(
-                            top: hasKeyboard ? 10.h : 40.h,
-                          ),
-                          child: Hero(
-                            tag: aiPetal,
-                            child: AnimatedContainer(
-                              duration: const Duration(milliseconds: 300),
-                              curve: Curves.easeInOut,
-                              width: hasKeyboard ? 50.w : 170.w,
-                              height: hasKeyboard ? 50.h : 170.h,
-                              child: image.newAiPetal.image(
-                                fit: BoxFit.contain,
+                      SizedBox(height: 14.h),
+                      Divider(
+                        height: 1.h,
+                        color: color.progressColors.lineGrey400,
+                        indent: 12.w,
+                        endIndent: 12.w,
+                      ),
+                      Expanded(
+                        child: ListView(
+                          children: [
+                            Padding(
+                              padding: EdgeInsets.only(
+                                top: hasKeyboard ? 10.h : 40.h,
+                              ),
+                              child: Hero(
+                                tag: aiPetal,
+                                child: AnimatedContainer(
+                                  duration: const Duration(milliseconds: 300),
+                                  curve: Curves.easeInOut,
+                                  width: hasKeyboard ? 50.w : 170.w,
+                                  height: hasKeyboard ? 50.h : 170.h,
+                                  child: image.newAiPetal.image(
+                                    fit: BoxFit.contain,
+                                  ),
+                                ),
                               ),
                             ),
-                          ),
-                        ),
-                        Hero(
-                          tag: "letsCreateSuperSecretPassword",
-                          child: Text(
-                            locale.letsCreateSuperSecretPassword,
-                            textAlign: TextAlign.center,
-                            style: textStyle.heading.cDRHead36.copyWith(
-                              color: color.textColors.textBrand900,
-                              fontSize: hasKeyboard ? 24.sp : 36.sp,
+                            Hero(
+                              tag: "letsCreateSuperSecretPassword",
+                              child: Text(
+                                locale.letsCreateSuperSecretPassword,
+                                textAlign: TextAlign.center,
+                                style: textStyle.heading.cDRHead36.copyWith(
+                                  color: color.textColors.textBrand900,
+                                  fontSize: hasKeyboard ? 24.sp : 36.sp,
+                                ),
+                              ),
                             ),
-                          ),
-                        ),
-                        Hero(
-                          tag: passwordTextField,
-                          child: Text(
-                            locale.password,
-                            textAlign: TextAlign.center,
-                            style: textStyle.heading.cDSBHead36.copyWith(
-                              color: color.textColors.textBrand900,
-                              fontSize: hasKeyboard ? 24.sp : 36.sp,
+                            Hero(
+                              tag: passwordTextField,
+                              child: Text(
+                                locale.password,
+                                textAlign: TextAlign.center,
+                                style: textStyle.heading.cDSBHead36.copyWith(
+                                  color: color.textColors.textBrand900,
+                                  fontSize: hasKeyboard ? 24.sp : 36.sp,
+                                ),
+                              ),
                             ),
-                          ),
+                            SizedBox(height: 10.h),
+                            CustomInputField(
+                              label: locale.createStrongPassword,
+                              hintText: locale.enterPassword,
+                              controller: _passwordController,
+                              focusNode: _passwordFocusNode,
+                              textInputAction: TextInputAction.next,
+                              onSubmitted: (_) =>
+                                  _confirmPasswordFocusNode.requestFocus(),
+                              textStyle: textStyle.body.oRBody14,
+                              borderRadius: 10.r,
+                              hintTextStyle: textStyle.body.oRBody14.copyWith(
+                                  color: color.inputField.hintTextColor),
+                              height: 50.h,
+                              bgColor: color.inputField.bgActive,
+                              prefixIcon: Assets.icons.icKey.svg(
+                                width: 20.w,
+                                height: 20.h,
+                              ),
+                              validationState: state.signUpStatus.isError
+                                  ? ValidationState.invalid
+                                  : ValidationState.normal,
+                              onChanged: (_) => context.read<SignUpBloc>().add(
+                                    SignUpResetEvent(),
+                                  ),
+                              obscureToggleEnabled: true,
+                              defaultBorderColor: color.inputField.greenBorder,
+                              cursorColor: color.inputField.cursorColor,
+                              showShadow: true,
+                            ),
+                            SizedBox(height: 20.h),
+                            CustomInputField(
+                              label: locale.confirmPassword,
+                              hintText: locale.enterPassword,
+                              controller: _confirmPasswordController,
+                              focusNode: _confirmPasswordFocusNode,
+                              textInputAction: TextInputAction.done,
+                              onSubmitted: (_) =>
+                                  FocusScope.of(context).unfocus(),
+                              textStyle: textStyle.body.oRBody14,
+                              borderRadius: 10.r,
+                              hintTextStyle: textStyle.body.oRBody14.copyWith(
+                                  color: color.inputField.hintTextColor),
+                              height: 50.h,
+                              bgColor: color.inputField.bgActive,
+                              prefixIcon: Assets.icons.icConfirm.svg(
+                                width: 20.w,
+                                height: 20.h,
+                              ),
+                              obscureToggleEnabled: true,
+                              defaultBorderColor: color.inputField.greenBorder,
+                              cursorColor: color.inputField.cursorColor,
+                              onChanged: (_) => context.read<SignUpBloc>().add(
+                                    SignUpResetEvent(),
+                                  ),
+                              validationState: state.signUpStatus.isError
+                                  ? ValidationState.invalid
+                                  : ValidationState.normal,
+                              errorText: state.signUpStatus.isError
+                                  ? state.errorMessage
+                                  : null,
+                              showShadow: true,
+                            ),
+                          ],
                         ),
-                        SizedBox(height: 10.h),
-                        CustomInputField(
-                          label: locale.createStrongPassword,
-                          hintText: locale.enterPassword,
-                          controller: _passwordController,
-                          focusNode: _passwordFocusNode,
-                          textInputAction: TextInputAction.next,
-                          onSubmitted: (_) =>
-                              _confirmPasswordFocusNode.requestFocus(),
-                          textStyle: textStyle.body.oRBody14,
-                          borderRadius: 10.r,
-                          hintTextStyle: textStyle.body.oRBody14
-                              .copyWith(color: color.inputField.hintTextColor),
-                          height: 50.h,
-                          bgColor: color.inputField.bgActive,
-                          prefixIcon: Assets.icons.icKey.svg(
-                            width: 20.w,
-                            height: 20.h,
-                          ),
-                          obscureToggleEnabled: true,
-                          defaultBorderColor: color.inputField.greenBorder,
-                          cursorColor: color.inputField.cursorColor,
-                          showShadow: true,
-                        ),
-                        SizedBox(height: 20.h),
-                        CustomInputField(
-                          label: locale.confirmPassword,
-                          hintText: locale.enterPassword,
-                          controller: _confirmPasswordController,
-                          focusNode: _confirmPasswordFocusNode,
-                          textInputAction: TextInputAction.done,
-                          onSubmitted: (_) => FocusScope.of(context).unfocus(),
-                          textStyle: textStyle.body.oRBody14,
-                          borderRadius: 10.r,
-                          hintTextStyle: textStyle.body.oRBody14
-                              .copyWith(color: color.inputField.hintTextColor),
-                          height: 50.h,
-                          bgColor: color.inputField.bgActive,
-                          prefixIcon: Assets.icons.icConfirm.svg(
-                            width: 20.w,
-                            height: 20.h,
-                          ),
-                          obscureToggleEnabled: true,
-                          defaultBorderColor: color.inputField.greenBorder,
-                          cursorColor: color.inputField.cursorColor,
-                          showShadow: true,
-                        ),
-                      ],
-                    ),
-                  ),
-                  CustomButton(
-                    onPressed: _canSubmit
-                        ? () => widget.router.navigateToVerify(context)
-                        : null,
-                    borderRadius: 40.r,
-                    buttonColor: _canSubmit
-                        ? color.button.bgDark200
-                        : color.button.bgGrey200,
-                    height: 71.h,
-                    width: double.infinity,
-                    child: Text(
-                      locale.createPassword,
-                      style: textStyle.body.pMBody20.copyWith(
-                        color: _canSubmit
-                            ? color.textColors.textWhite
-                            : color.textColors.textSoft400,
                       ),
-                    ),
-                  ),
-                ],
+                      CustomButton(
+                        onPressed: _canSubmit && !isLoading
+                            ? () {
+                                final form =
+                                    context.read<SignUpFormBloc>().state;
+
+                                context.read<SignUpBloc>().add(
+                                      SetSignUpEvent(
+                                        firstName: form.name ?? '',
+                                        lastName: 'user',
+                                        age: form.age ?? 0,
+                                        gender: form.gender ?? '',
+                                        email: form.email ?? '',
+                                        password:
+                                            _passwordController.text.trim(),
+                                        confirmPassword:
+                                            _confirmPasswordController.text
+                                                .trim(),
+                                      ),
+                                    );
+                                    /// убрать
+                                widget.router.navigateToVerify(
+                                  context: context,
+                                  email: form.email ?? '',
+                                );
+                              }
+                            : null,
+                        isLoading: isLoading,
+                        borderRadius: 40.r,
+                        buttonColor: _canSubmit
+                            ? color.button.bgDark200
+                            : color.button.bgGrey200,
+                        height: 71.h,
+                        width: double.infinity,
+                        child: Text(
+                          locale.createPassword,
+                          style: textStyle.body.pMBody20.copyWith(
+                            color: _canSubmit
+                                ? color.textColors.textWhite
+                                : color.textColors.textSoft400,
+                          ),
+                        ),
+                      ),
+                    ],
+                  );
+                },
               ),
             ),
           ),

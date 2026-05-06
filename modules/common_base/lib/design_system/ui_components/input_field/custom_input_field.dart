@@ -71,7 +71,7 @@ class _CustomInputFieldState extends State<CustomInputField> {
       case ValidationState.valid:
         return color.greenBorder;
       case ValidationState.invalid:
-        return color.inputError;
+        return color.borderError;
       case ValidationState.normal:
         return widget.defaultBorderColor;
     }
@@ -80,8 +80,10 @@ class _CustomInputFieldState extends State<CustomInputField> {
   @override
   Widget build(BuildContext context) {
     final inputColor = context.themes.colors.inputField;
+    final textColor = context.themes.colors.textColors;
     final borderColor = _getBorderColor(inputColor);
     final icon = Assets.icons;
+    final bool isError = widget.validationState == ValidationState.invalid;
 
     final border = OutlineInputBorder(
       borderRadius: BorderRadius.circular(widget.borderRadius),
@@ -119,7 +121,11 @@ class _CustomInputFieldState extends State<CustomInputField> {
               focusNode: widget.focusNode,
               obscureText: _isObscured,
               obscuringCharacter: '*',
-              style: widget.textStyle,
+              style: widget.textStyle.copyWith(
+                color: isError
+                    ? textColor.textPrimary600
+                    : widget.textStyle.color,
+              ),
               cursorColor: widget.cursorColor,
               validator: widget.validator,
               onChanged: widget.onChanged,
@@ -127,7 +133,7 @@ class _CustomInputFieldState extends State<CustomInputField> {
               textInputAction: widget.textInputAction,
               decoration: InputDecoration(
                 filled: true,
-                fillColor: widget.bgColor,
+                fillColor: isError ? inputColor.inputError : widget.bgColor,
                 hintText: widget.hintText,
                 hintStyle: widget.hintTextStyle,
                 contentPadding: EdgeInsets.symmetric(
@@ -178,8 +184,8 @@ class _CustomInputFieldState extends State<CustomInputField> {
               child: Text(
                 widget.errorText!,
                 style: widget.textStyle.copyWith(
-                  color: inputColor.inputError,
-                  fontSize: 13,
+                  color: textColor.textPrimary600,
+                  fontSize: 12,
                   fontWeight: FontWeight.w400,
                 ),
               ),

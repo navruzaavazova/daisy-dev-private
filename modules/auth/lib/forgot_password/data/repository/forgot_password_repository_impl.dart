@@ -26,9 +26,9 @@ class ForgotPasswordRepositoryImpl implements ForgotPasswordRepository {
       );
 
   @override
-  Future<bool> verifyOtp(VerifyOtpUseCaseParams params) async {
-    final response = await _remoteDataSource.verifyOtp(
-      VerifyOtpRequestDto(
+  Future<bool> verifyResetOtp(VerifyResetOtpUseCaseParams params) async {
+    final response = await _remoteDataSource.verifyResetOtp(
+      VerifyResetOtpRequestDto(
         email: params.email,
         otpCode: params.otpCode,
       ),
