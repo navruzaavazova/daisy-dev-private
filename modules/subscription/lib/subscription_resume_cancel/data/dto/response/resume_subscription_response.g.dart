@@ -9,7 +9,10 @@ part of 'resume_subscription_response.dart';
 ResumeSubscriptionResponse _$ResumeSubscriptionResponseFromJson(
         Map<String, dynamic> json) =>
     ResumeSubscriptionResponse(
-      data: json['data'] as Map<String, dynamic>?,
+      data: json['data'] == null
+          ? null
+          : ResumeSubscriptionDto.fromJson(
+              json['data'] as Map<String, dynamic>),
       success: json['success'] as bool?,
       message: json['message'] as String?,
     );

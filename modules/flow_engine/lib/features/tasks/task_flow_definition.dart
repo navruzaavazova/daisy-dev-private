@@ -1,3 +1,4 @@
+import 'package:flow_engine/category_id.dart';
 import 'package:flow_engine/features/tasks/task_flow_data.dart';
 import 'package:flow_engine/flow_definition.dart';
 import 'package:flow_engine/flow_step.dart';
@@ -18,7 +19,7 @@ class TaskFlowDefinition extends FlowDefinition<TaskData> {
   const TaskFlowDefinition();
 
   @override
-  String get categoryId => 'tasks';
+  CategoryId get categoryId => CategoryId.tasks;
 
   @override
   List<FlowStep> get steps => const [

@@ -1,3 +1,4 @@
+import 'package:flow_engine/category_id.dart';
 import 'package:flow_engine/features/finance/finance_flow_data.dart';
 import 'package:flow_engine/flow_definition.dart';
 import 'package:flow_engine/flow_step.dart';
@@ -18,7 +19,7 @@ class FinanceFlowDefinition extends FlowDefinition<FinanceData> {
   const FinanceFlowDefinition();
 
   @override
-  String get categoryId => 'finance';
+  CategoryId get categoryId => CategoryId.finance;
 
   @override
   List<FlowStep> get steps => const [

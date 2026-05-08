@@ -1,10 +1,11 @@
+import 'package:flow_engine/category_id.dart';
 import 'package:flow_engine/flow_data.dart';
 import 'package:flow_engine/flow_step.dart';
 
 abstract class FlowDefinition<D extends FlowData> {
   const FlowDefinition();
 
-  String get categoryId;
+  CategoryId get categoryId;
 
   List<FlowStep> get steps;
 

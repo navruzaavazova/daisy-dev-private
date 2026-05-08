@@ -9,7 +9,9 @@ part of 'operations_by_type_response.dart';
 OperationsByTypeResponse _$OperationsByTypeResponseFromJson(
         Map<String, dynamic> json) =>
     OperationsByTypeResponse(
-      data: json['data'] as Map<String, dynamic>?,
+      data: json['data'] == null
+          ? null
+          : OperationsByTypeDto.fromJson(json['data'] as Map<String, dynamic>),
       success: json['success'] as bool?,
       message: json['message'] as String?,
     );

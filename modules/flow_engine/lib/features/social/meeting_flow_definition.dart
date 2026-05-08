@@ -1,3 +1,4 @@
+import 'package:flow_engine/category_id.dart';
 import 'package:flow_engine/features/social/meeting_flow_data.dart';
 import 'package:flow_engine/flow_definition.dart';
 import 'package:flow_engine/flow_step.dart';
@@ -31,7 +32,7 @@ class MeetingFlowDefinition extends FlowDefinition<MeetingData> {
   const MeetingFlowDefinition();
 
   @override
-  String get categoryId => 'social';
+  CategoryId get categoryId => CategoryId.social;
 
   @override
   List<FlowStep> get steps => const [

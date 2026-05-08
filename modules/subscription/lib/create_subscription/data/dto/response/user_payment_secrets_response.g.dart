@@ -9,7 +9,10 @@ part of 'user_payment_secrets_response.dart';
 UserPaymentSecretsResponse _$UserPaymentSecretsResponseFromJson(
         Map<String, dynamic> json) =>
     UserPaymentSecretsResponse(
-      data: json['data'] as Map<String, dynamic>?,
+      data: json['data'] == null
+          ? null
+          : UserPaymentSecretsDto.fromJson(
+              json['data'] as Map<String, dynamic>),
       success: json['success'] as bool?,
       message: json['message'] as String?,
     );

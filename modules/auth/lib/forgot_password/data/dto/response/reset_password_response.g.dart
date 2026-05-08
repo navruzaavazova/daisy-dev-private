@@ -9,7 +9,9 @@ part of 'reset_password_response.dart';
 ResetPasswordResponse _$ResetPasswordResponseFromJson(
         Map<String, dynamic> json) =>
     ResetPasswordResponse(
-      data: json['data'] as Map<String, dynamic>?,
+      data: json['data'] == null
+          ? null
+          : ResetPasswordDto.fromJson(json['data'] as Map<String, dynamic>),
       success: json['success'] as bool?,
       message: json['message'] as String?,
     );

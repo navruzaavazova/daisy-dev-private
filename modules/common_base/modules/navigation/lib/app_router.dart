@@ -160,6 +160,10 @@ class AppRouter extends RootStackRouter {
       path: RoutesPath.calendar,
     ),
     CustomRoute(
+      page: InteractionScreenRoute.page,
+      path: RoutesPath.interaction,
+    ),
+    CustomRoute(
       page: InteractionsScreenRoute.page,
       path: RoutesPath.interactions,
     ),

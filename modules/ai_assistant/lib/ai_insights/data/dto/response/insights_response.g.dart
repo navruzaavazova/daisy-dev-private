@@ -8,7 +8,9 @@ part of 'insights_response.dart';
 
 InsightsResponse _$InsightsResponseFromJson(Map<String, dynamic> json) =>
     InsightsResponse(
-      data: json['data'] as Map<String, dynamic>?,
+      data: json['data'] == null
+          ? null
+          : InsightsDto.fromJson(json['data'] as Map<String, dynamic>),
       success: json['success'] as bool?,
       message: json['message'] as String?,
     );

@@ -1,3 +1,4 @@
+import 'package:flow_engine/category_id.dart';
 import 'package:flow_engine/features/relax/relax_flow_data.dart';
 import 'package:flow_engine/flow_definition.dart';
 import 'package:flow_engine/flow_step.dart';
@@ -23,7 +24,7 @@ class RelaxFlowDefinition extends FlowDefinition<RelaxData> {
   const RelaxFlowDefinition();
 
   @override
-  String get categoryId => 'relax';
+  CategoryId get categoryId => CategoryId.relax;
 
   @override
   List<FlowStep> get steps => const [

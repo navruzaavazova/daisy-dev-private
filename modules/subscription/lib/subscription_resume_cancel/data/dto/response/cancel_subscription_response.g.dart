@@ -9,7 +9,10 @@ part of 'cancel_subscription_response.dart';
 CancelSubscriptionResponse _$CancelSubscriptionResponseFromJson(
         Map<String, dynamic> json) =>
     CancelSubscriptionResponse(
-      data: json['data'] as Map<String, dynamic>?,
+      data: json['data'] == null
+          ? null
+          : CancelSubscriptionDto.fromJson(
+              json['data'] as Map<String, dynamic>),
       success: json['success'] as bool?,
       message: json['message'] as String?,
     );

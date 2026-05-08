@@ -9,7 +9,10 @@ part of 'social_auth_user_token_response.dart';
 SocialAuthUserTokenResponse _$SocialAuthUserTokenResponseFromJson(
         Map<String, dynamic> json) =>
     SocialAuthUserTokenResponse(
-      data: json['data'] as Map<String, dynamic>?,
+      data: json['data'] == null
+          ? null
+          : SocialAuthUserTokenDto.fromJson(
+              json['data'] as Map<String, dynamic>),
       success: json['success'] as bool?,
       message: json['message'] as String?,
     );

@@ -8,7 +8,9 @@ part of 'verify_otp_response.dart';
 
 VerifyOtpResponse _$VerifyOtpResponseFromJson(Map<String, dynamic> json) =>
     VerifyOtpResponse(
-      data: json['data'] as Map<String, dynamic>?,
+      data: json['data'] == null
+          ? null
+          : VerifyOtpDto.fromJson(json['data'] as Map<String, dynamic>),
       success: json['success'] as bool?,
       message: json['message'] as String?,
     );

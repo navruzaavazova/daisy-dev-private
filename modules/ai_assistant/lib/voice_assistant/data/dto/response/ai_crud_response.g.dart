@@ -8,7 +8,9 @@ part of 'ai_crud_response.dart';
 
 AiCrudResponse _$AiCrudResponseFromJson(Map<String, dynamic> json) =>
     AiCrudResponse(
-      data: json['data'] as Map<String, dynamic>?,
+      data: json['data'] == null
+          ? null
+          : AiCrudDto.fromJson(json['data'] as Map<String, dynamic>),
       success: json['success'] as bool?,
       message: json['message'] as String?,
     );

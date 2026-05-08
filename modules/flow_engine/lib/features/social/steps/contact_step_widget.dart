@@ -1,4 +1,4 @@
-import 'package:flow_engine/features/social/meeting_flow_data.dart';
+import 'package:flow_engine/features/social/contacts_stub.dart';
 import 'package:flow_engine/flow_data.dart' show InputSource;
 import 'package:flow_engine/step_registry.dart';
 import 'package:flutter/material.dart';
@@ -8,12 +8,6 @@ class ContactStepWidget extends StatelessWidget {
 
   final FlowStepContext ctx;
 
-  static const _stub = [
-    Contact(id: '1', name: 'Amanda'),
-    Contact(id: '2', name: 'Bilal'),
-    Contact(id: '3', name: 'Carla'),
-  ];
-
   @override
   Widget build(BuildContext context) {
     final prefill = ctx.config.extras['prefillQuery'] as String?;
@@ -22,8 +16,8 @@ class ContactStepWidget extends StatelessWidget {
       mainAxisSize: MainAxisSize.min,
       children: [
         Text(ctx.config.question),
-        if (prefill != null) Text('Prefill: $prefill'),
-        for (final c in _stub)
+        if (prefill != null) Text('Heard: $prefill'),
+        for (final c in kStubContacts)
           TextButton(
             onPressed: () => ctx.onSubmit(c, source: InputSource.keyboard),
             child: Text(c.name),

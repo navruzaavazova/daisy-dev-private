@@ -9,7 +9,9 @@ part of 'get_interactions_response.dart';
 GetInteractionsResponse _$GetInteractionsResponseFromJson(
         Map<String, dynamic> json) =>
     GetInteractionsResponse(
-      data: json['data'] as Map<String, dynamic>?,
+      data: json['data'] == null
+          ? null
+          : GetInteractionsDto.fromJson(json['data'] as Map<String, dynamic>),
       success: json['success'] as bool?,
       message: json['message'] as String?,
     );

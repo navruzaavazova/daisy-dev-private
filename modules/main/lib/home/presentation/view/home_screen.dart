@@ -4,7 +4,6 @@ import 'package:actions/actions.dart';
 import 'package:auth/auth.dart';
 import 'package:calendars/calendars.dart';
 import 'package:common_base/common_base.dart';
-import 'package:flow_engine/dev/flow_engine_demo.dart';
 import 'package:flutter/material.dart';
 import 'package:main/main.dart';
 import 'package:network/network.dart';
@@ -391,13 +390,8 @@ class _HomeScreenState extends State<HomeScreen> {
             ),
           ),
         ),
-        //TODO (Rahim) : Rewrite implementation to correct routing and related code with the next iteration --- IGNORE ---
         floatingActionButton: GlowingButton(
-          onPressed: () => Navigator.of(context).push(
-            MaterialPageRoute<void>(
-              builder: (_) => const FlowEngineDemoPage(),
-            ),
-          ),
+          onPressed: () => widget.router.navigateToInteraction(context),
           borderRadius: 32.5.r,
           height: 64.h,
           width: 64.w,

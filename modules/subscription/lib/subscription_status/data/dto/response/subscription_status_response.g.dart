@@ -9,7 +9,10 @@ part of 'subscription_status_response.dart';
 SubscriptionStatusResponse _$SubscriptionStatusResponseFromJson(
         Map<String, dynamic> json) =>
     SubscriptionStatusResponse(
-      data: json['data'] as Map<String, dynamic>?,
+      data: json['data'] == null
+          ? null
+          : SubscriptionStatusDto.fromJson(
+              json['data'] as Map<String, dynamic>),
       success: json['success'] as bool?,
       message: json['message'] as String?,
     );

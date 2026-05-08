@@ -1,5 +1,6 @@
 import 'package:flow_engine/features/finance/finance_flow_data.dart';
 import 'package:flow_engine/features/relax/relax_flow_data.dart';
+import 'package:flow_engine/features/social/contacts_stub.dart';
 import 'package:flow_engine/features/social/meeting_flow_data.dart';
 import 'package:flow_engine/features/tasks/task_flow_data.dart';
 import 'package:flow_engine/flow_data.dart' show InputSource;
@@ -32,6 +33,11 @@ class SocialIntent extends IntentResult {
   MeetingData toFlowData() => MeetingData(
         subcategory: subcategory,
         rawContactName: rawContactName,
+        // Resolve the spoken name against the contact list once, here, so the
+        // engine sees `contact` already filled when there's an unambiguous
+        // match and skips the contact step entirely. If the match fails the
+        // widget falls back to manual selection with the prefill still shown.
+        contact: findContactMatch(rawContactName),
         scheduledDate: date,
         scheduledTime: time,
         location: location,

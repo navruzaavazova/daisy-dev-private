@@ -1,5 +1,5 @@
+export 'category_id.dart';
 export 'category_registry.dart';
-export 'di/flow_engine_di_module.dart';
 export 'features/finance/finance_flow_data.dart';
 export 'features/finance/finance_flow_definition.dart';
 export 'features/finance/steps/budget_step_widget.dart';
@@ -34,6 +34,7 @@ export 'flow_step.dart';
 export 'intent/intent_result.dart';
 export 'intent/intent_router.dart';
 export 'services/gpt_extractor_service.dart';
+export 'services/intent_extractor.dart';
 export 'services/whisper_service.dart';
 export 'step_registry.dart';
 export 'time_range.dart';

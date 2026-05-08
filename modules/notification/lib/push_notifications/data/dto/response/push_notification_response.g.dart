@@ -9,7 +9,9 @@ part of 'push_notification_response.dart';
 PushNotificationResponse _$PushNotificationResponseFromJson(
         Map<String, dynamic> json) =>
     PushNotificationResponse(
-      data: json['data'] as Map<String, dynamic>?,
+      data: json['data'] == null
+          ? null
+          : PushNotificationDto.fromJson(json['data'] as Map<String, dynamic>),
       success: json['success'] as bool?,
       message: json['message'] as String?,
     );

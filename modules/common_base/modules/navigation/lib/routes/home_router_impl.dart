@@ -10,6 +10,11 @@ class HomeRouterImpl implements HomeRouter {
       );
 
   @override
+  void navigateToInteraction(BuildContext context) => context.router.push(
+        InteractionScreenRoute(),
+      );
+
+  @override
   void navigateToFinance(BuildContext context) => context.router.push(
         MoneyScreenRoute(),
       );

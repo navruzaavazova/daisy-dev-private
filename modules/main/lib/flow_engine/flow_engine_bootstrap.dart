@@ -1,0 +1,154 @@
+import 'package:ai_assistant/ai_assistant.dart';
+import 'package:common_base/common_base.dart';
+import 'package:flow_engine/flow_engine.dart';
+
+class FlowEngineBootstrap {
+  const FlowEngineBootstrap({
+    this.useMockGptExtractors = true,
+    this.useMockIntentExtractor = false,
+  });
+
+  // Per-step field extractors fired during an active flow (one mic press →
+  // one field). Mocked by default until the per-step prompts are written.
+  final bool useMockGptExtractors;
+
+  // Whole-transcript classifier fired in the listening shell (one mic press →
+  // category + structured fields). Real OpenAI by default — that's the path
+  // the user enters from the home FAB.
+  final bool useMockIntentExtractor;
+
+  static bool _initialized = false;
+
+  static void initialize(
+    GetIt getIt, {
+    bool useMockGptExtractors = true,
+    bool useMockIntentExtractor = false,
+  }) {
+    if (_initialized) return;
+    _initialized = true;
+
+    Bloc.observer = const FlowBlocObserver();
+
+    if (useMockGptExtractors) {
+      GptExtractors.use(const MockGptExtractorService());
+    }
+
+    if (!getIt.isRegistered<WhisperService>()) {
+      getIt.registerFactory<WhisperService>(
+        () => OpenAiWhisperService(getIt<OpenAiSpeechService>()),
+      );
+    }
+
+    if (!getIt.isRegistered<IntentExtractor>()) {
+      if (useMockIntentExtractor) {
+        getIt.registerFactory<IntentExtractor>(
+          () => const MockIntentExtractor(),
+        );
+      } else {
+        getIt.registerFactory<IntentExtractor>(
+          () => OpenAiIntentExtractor(getIt<OpenAiSpeechService>()),
+        );
+      }
+    }
+
+    _registerBlocs(getIt);
+    _registerSteps();
+    _registerCategories();
+  }
+
+  static void _registerBlocs(GetIt getIt) {
+    getIt
+      ..registerFactory<FlowBloc<MeetingData>>(
+        () => FlowBloc<MeetingData>(
+          definition: const MeetingFlowDefinition(),
+        ),
+      )
+      ..registerFactory<FlowBloc<FinanceData>>(
+        () => FlowBloc<FinanceData>(
+          definition: const FinanceFlowDefinition(),
+        ),
+      )
+      ..registerFactory<FlowBloc<TaskData>>(
+        () => FlowBloc<TaskData>(
+          definition: const TaskFlowDefinition(),
+        ),
+      )
+      ..registerFactory<FlowBloc<RelaxData>>(
+        () => FlowBloc<RelaxData>(
+          definition: const RelaxFlowDefinition(),
+        ),
+      );
+  }
+
+  static void _registerSteps() {
+    StepRegistry.register(
+        'social.subcategory', (c) => SubcategoryStepWidget(ctx: c));
+    StepRegistry.register('social.contact', (c) => ContactStepWidget(ctx: c));
+    StepRegistry.register('social.date', (c) => DateStepWidget(ctx: c));
+    StepRegistry.register('social.time', (c) => TimeStepWidget(ctx: c));
+    StepRegistry.register('social.location', (c) => LocationStepWidget(ctx: c));
+    StepRegistry.register('social.notes', (c) => NotesStepWidget(ctx: c));
+
+    // Finance
+    StepRegistry.register('finance.goal', (c) => GoalStepWidget(ctx: c));
+    StepRegistry.register('finance.budget', (c) => BudgetStepWidget(ctx: c));
+    StepRegistry.register('finance.notes', (c) => NotesStepWidget(ctx: c));
+
+    // Tasks
+    StepRegistry.register('tasks.title', (c) => TitleStepWidget(ctx: c));
+    StepRegistry.register('tasks.due_date', (c) => DateStepWidget(ctx: c));
+    StepRegistry.register('tasks.priority', (c) => PriorityStepWidget(ctx: c));
+
+    // Relax
+    StepRegistry.register(
+        'relax.habit_name', (c) => HabitNameStepWidget(ctx: c));
+    StepRegistry.register('relax.date', (c) => DateStepWidget(ctx: c));
+    StepRegistry.register(
+        'relax.time_range', (c) => TimeRangeStepWidget(ctx: c));
+    StepRegistry.register('relax.notes', (c) => NotesStepWidget(ctx: c));
+  }
+
+  static void _registerCategories() {
+    CategoryRegistry.register<MeetingData>(
+      CategoryRegistration<MeetingData>(
+        definition: const MeetingFlowDefinition(),
+        confirmSheetBuilder: (_, data, onConfirm, onEdit) => ConfirmationSheet(
+          data: data,
+          onConfirm: onConfirm,
+          onEdit: onEdit,
+        ),
+      ),
+    );
+    CategoryRegistry.register<FinanceData>(
+      CategoryRegistration<FinanceData>(
+        definition: const FinanceFlowDefinition(),
+        confirmSheetBuilder: (_, data, onConfirm, onEdit) =>
+            FinanceConfirmSheet(
+          data: data,
+          onConfirm: onConfirm,
+          onEdit: onEdit,
+        ),
+      ),
+    );
+    CategoryRegistry.register<TaskData>(
+      CategoryRegistration<TaskData>(
+        definition: const TaskFlowDefinition(),
+        confirmSheetBuilder: (_, data, onConfirm, onEdit) => TaskConfirmSheet(
+          data: data,
+          onConfirm: onConfirm,
+          onEdit: onEdit,
+        ),
+      ),
+    );
+    CategoryRegistry.register<RelaxData>(
+      CategoryRegistration<RelaxData>(
+        definition: const RelaxFlowDefinition(),
+        confirmSheetBuilder: (_, data, onConfirm, onEdit) => RelaxConfirmSheet(
+          data: data,
+          onConfirm: onConfirm,
+          onEdit: onEdit,
+        ),
+      ),
+    );
+  }
+}

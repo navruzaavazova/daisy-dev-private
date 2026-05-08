@@ -1,4 +1,4 @@
-# melos_managed_dependency_overrides: account,actions,ai_assistant,auth,common_base,family_relationships,finance,health_sports,leisure_relaxation,main,navigation,network,notification,reports,subscription,tokens,work_study,flow_engine
+# melos_managed_dependency_overrides: account,actions,ai_assistant,auth,common_base,family_relationships,finance,flow_engine,health_sports,leisure_relaxation,main,navigation,network,notification,reports,subscription,tokens,work_study
 dependency_overrides:
   account:
     path: ../account

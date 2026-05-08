@@ -20,7 +20,16 @@ class VoiceAssistantDiModule extends BaseDiModule {
       ),
     );
     getIt.registerFactory<OpenAiSpeechService>(
-      () => OpenAiSpeechService(),
+      () {
+        const apiKey = String.fromEnvironment('OPENAI_API_KEY');
+        if (apiKey.isEmpty) {
+          throw StateError(
+            'OPENAI_API_KEY is not set. Pass it via --dart-define '
+            '(or --dart-define-from-file=secrets.json) when running the app.',
+          );
+        }
+        return OpenAiSpeechService(apiKey: apiKey);
+      },
     );
 
     getIt.registerFactory<VoiceCrudRepository>(

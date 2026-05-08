@@ -8,7 +8,9 @@ part of 'send_otp_response.dart';
 
 SendOtpResponse _$SendOtpResponseFromJson(Map<String, dynamic> json) =>
     SendOtpResponse(
-      data: json['data'] as Map<String, dynamic>?,
+      data: json['data'] == null
+          ? null
+          : SendOtpDto.fromJson(json['data'] as Map<String, dynamic>),
       success: json['success'] as bool?,
       message: json['message'] as String?,
     );

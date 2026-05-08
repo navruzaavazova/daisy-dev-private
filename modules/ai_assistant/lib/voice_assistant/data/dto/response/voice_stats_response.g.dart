@@ -8,7 +8,9 @@ part of 'voice_stats_response.dart';
 
 VoiceStatsResponse _$VoiceStatsResponseFromJson(Map<String, dynamic> json) =>
     VoiceStatsResponse(
-      data: json['data'] as Map<String, dynamic>?,
+      data: json['data'] == null
+          ? null
+          : VoiceStatsDto.fromJson(json['data'] as Map<String, dynamic>),
       success: json['success'] as bool?,
       message: json['message'] as String?,
     );

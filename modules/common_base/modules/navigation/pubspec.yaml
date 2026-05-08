@@ -39,6 +39,8 @@ dependencies:
     path: ../../../reports/
   ai_assistant:
     path: ../../../ai_assistant/
+  flow_engine:
+    path: ../../../flow_engine/
 
 dev_dependencies:
   flutter_test:

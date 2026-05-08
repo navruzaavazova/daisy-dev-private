@@ -9,7 +9,9 @@ part of 'subscription_plan_response.dart';
 SubscriptionPlanResponse _$SubscriptionPlanResponseFromJson(
         Map<String, dynamic> json) =>
     SubscriptionPlanResponse(
-      data: json['data'] as Map<String, dynamic>?,
+      data: (json['data'] as List<dynamic>?)
+          ?.map((e) => SubscriptionPlanDto.fromJson(e as Map<String, dynamic>))
+          .toList(),
       success: json['success'] as bool?,
       message: json['message'] as String?,
     );

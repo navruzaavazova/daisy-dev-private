@@ -25,6 +25,7 @@ abstract class RoutesPath {
 
   static const String workStudy = '/workStudy';
   static const String family = '/family';
+  static const String interaction = '/interaction';
   static const String interactions = '/interactions';
 
   static const String accountOptions = '/accountOptions';

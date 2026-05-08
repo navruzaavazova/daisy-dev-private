@@ -10,6 +10,7 @@ export 'family_screen_wrapper.dart';
 export 'health_records_screen_wrapper.dart';
 export 'health_screen_wrapper.dart';
 export 'home_screen_wrapper.dart';
+export 'interaction_screen_wrapper.dart';
 export 'interactions_screen_wrapper.dart';
 export 'leisure_activity_screen_wrapper.dart';
 export 'leisure_screen_wrapper.dart';

@@ -12,8 +12,6 @@ dependencies:
     sdk: flutter
   flutter_bloc: 9.1.1
   intl: 0.20.2
-  ai_assistant:
-    path: ../ai_assistant
   common_base:
     path: ../common_base
   network:

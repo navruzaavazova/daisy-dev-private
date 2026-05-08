@@ -8,7 +8,9 @@ part of 'interaction_response.dart';
 
 InteractionResponse _$InteractionResponseFromJson(Map<String, dynamic> json) =>
     InteractionResponse(
-      data: json['data'] as Map<String, dynamic>?,
+      data: json['data'] == null
+          ? null
+          : InteractionDto.fromJson(json['data'] as Map<String, dynamic>),
       success: json['success'] as bool?,
       message: json['message'] as String?,
     );

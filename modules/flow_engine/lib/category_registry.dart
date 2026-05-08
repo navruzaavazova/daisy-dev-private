@@ -1,3 +1,4 @@
+import 'package:flow_engine/category_id.dart';
 import 'package:flow_engine/flow_data.dart';
 import 'package:flow_engine/flow_definition.dart';
 import 'package:flutter/widgets.dart';
@@ -33,7 +34,7 @@ class CategoryRegistry {
   // Casting CategoryRegistration<MeetingData> → CategoryRegistration<FlowData>
   // would compile but blow up at call time, since function parameter types
   // are contravariant.
-  static final Map<String, _ErasedConfirmSheetBuilder> _map = {};
+  static final Map<CategoryId, _ErasedConfirmSheetBuilder> _map = {};
 
   static void register<D extends FlowData>(
     CategoryRegistration<D> registration,
@@ -49,7 +50,7 @@ class CategoryRegistry {
 
   static Widget buildConfirmSheet(
     BuildContext context,
-    String categoryId,
+    CategoryId categoryId,
     FlowData data,
     VoidCallback onConfirm,
     VoidCallback onEdit,
@@ -57,7 +58,7 @@ class CategoryRegistry {
     final builder = _map[categoryId];
     assert(
       builder != null,
-      '[CategoryRegistry] No category registered for "$categoryId". '
+      '[CategoryRegistry] No category registered for "${categoryId.id}". '
       'Call CategoryRegistry.register(...) in main().',
     );
     return builder!(context, data, onConfirm, onEdit);

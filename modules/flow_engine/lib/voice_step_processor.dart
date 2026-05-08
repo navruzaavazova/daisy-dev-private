@@ -1,5 +1,6 @@
 import 'package:flow_engine/features/finance/finance_flow_definition.dart';
 import 'package:flow_engine/features/relax/relax_flow_definition.dart';
+import 'package:flow_engine/features/social/contacts_stub.dart';
 import 'package:flow_engine/features/social/meeting_flow_definition.dart';
 import 'package:flow_engine/features/tasks/task_flow_data.dart';
 import 'package:flow_engine/features/tasks/task_flow_definition.dart';
@@ -16,7 +17,10 @@ class VoiceStepProcessor {
       switch (step) {
         // Social
         SubcategoryStep() => GptExtractors.subcategory(transcript),
-        ContactStep() => GptExtractors.contact(transcript),
+        // Voice gives a free-text name; resolve it locally against the
+        // (stub) contact list. No match → return null so the engine stays
+        // on this step and the user can pick from the list manually.
+        ContactStep() => Future<Object?>.value(findContactMatch(transcript)),
         DateStep() => GptExtractors.date(transcript),
         TimeStep() => GptExtractors.time(transcript),
         LocationStep() => GptExtractors.location(transcript),

@@ -9,7 +9,10 @@ part of 'create_subscription_response.dart';
 CreateSubscriptionResponse _$CreateSubscriptionResponseFromJson(
         Map<String, dynamic> json) =>
     CreateSubscriptionResponse(
-      data: json['data'] as Map<String, dynamic>?,
+      data: json['data'] == null
+          ? null
+          : CreateSubscriptionDto.fromJson(
+              json['data'] as Map<String, dynamic>),
       success: json['success'] as bool?,
       message: json['message'] as String?,
     );

@@ -1,5 +1,12 @@
 {
   "dart.flutterSdkPath": ".fvm/versions/3.35.0",
+  // Applied to every `flutter run` in this workspace — Run button, F5,
+  // launch.json entries, integrated terminal launches. Loads OPENAI_API_KEY
+  // (and any future build-time secrets) from `secrets.json` (gitignored,
+  // see `secrets.json.example` for the shape).
+  "dart.flutterRunAdditionalArgs": [
+    "--dart-define-from-file=secrets.json"
+  ],
   "cSpell.words": [
     "castleton",
     "pantone",
