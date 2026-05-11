@@ -37,16 +37,21 @@ class CustomButton extends StatelessWidget {
   bool get _isDisabled =>
       state == ButtonState.disabled || isLoading || onPressed == null;
 
+  bool get _isUnavailable =>
+      state == ButtonState.disabled || onPressed == null;
+
   @override
   Widget build(BuildContext context) {
     final color = context.themes.colors;
+    final loadingColor =
+        _textColorFrom(child) ?? color.textColors.textWhite;
 
-    final effectiveBackground = _isDisabled
+    final effectiveBackground = _isUnavailable
         ? (disabledColor ?? buttonColor.withOpacity(0.45))
         : buttonColor;
 
     final effectiveBorderColor =
-        _isDisabled ? effectiveBackground : (borderColor ?? buttonColor);
+        _isUnavailable ? effectiveBackground : (borderColor ?? buttonColor);
 
     return Container(
       height: height,
@@ -71,6 +76,7 @@ class CustomButton extends StatelessWidget {
           elevation: 0,
           shadowColor: Colors.transparent,
           backgroundColor: effectiveBackground,
+          disabledBackgroundColor: effectiveBackground,
           shape: RoundedRectangleBorder(
             borderRadius: BorderRadius.circular(borderRadius),
             side: BorderSide(color: effectiveBorderColor),
@@ -87,12 +93,24 @@ class CustomButton extends StatelessWidget {
                 child: CircularProgressIndicator(
                   strokeWidth: 2,
                   valueColor: AlwaysStoppedAnimation<Color>(
-                    color.button.bgSecondary,
+                    loadingColor,
                   ),
                 ),
               )
             : child,
       ),
     );
+  }
+
+  Color? _textColorFrom(Widget widget) {
+    if (widget is Text) {
+      return widget.style?.color;
+    }
+
+    if (widget is Center && widget.child != null) {
+      return _textColorFrom(widget.child!);
+    }
+
+    return null;
   }
 }

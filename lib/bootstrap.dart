@@ -26,7 +26,6 @@ Future<void> initializeApp({Flavor? flavor}) async {
 
   FlowEngineBootstrap.initialize(GetIt.instance);
 
-
   await Firebase.initializeApp(
     options: DefaultFirebaseOptions.currentPlatform,
   );

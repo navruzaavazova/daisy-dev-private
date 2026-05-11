@@ -18,106 +18,110 @@ class WelcomeScreen extends StatelessWidget {
     final colors = context.themes.colors;
     final icon = Assets.icons;
     final locale = context.appLocale;
-    return Stack(
-      children: [
-        Positioned.fill(
-          child: Container(
-            decoration: BoxDecoration(
-              gradient: LinearGradient(
-                colors: [
-                  Colors.white,
-                  Colors.transparent,
-                ],
-                begin: Alignment.topLeft,
-                end: Alignment.center,
+    return Scaffold(
+      backgroundColor: Colors.transparent,
+      body: Stack(
+        children: [
+          Positioned.fill(
+            child: Container(
+              decoration: BoxDecoration(
+                gradient: LinearGradient(
+                  colors: [
+                    Colors.white,
+                    Colors.transparent,
+                  ],
+                  begin: Alignment.topLeft,
+                  end: Alignment.center,
+                ),
               ),
             ),
           ),
-        ),
-        Positioned(
-          bottom: 0,
-          right: 0,
-          child: Assets.images.grassImage.image(fit: BoxFit.cover),
-        ),
-        Positioned.fill(
-          child: Assets.images.background.image(fit: BoxFit.cover),
-        ),
-        Scaffold(
-          backgroundColor: Colors.transparent,
-          body: SafeArea(
+          Positioned(
+            bottom: 0,
+            right: 0,
+            child: Assets.images.grassImage.image(fit: BoxFit.cover),
+          ),
+          Positioned.fill(
+            child: Assets.images.background.image(fit: BoxFit.cover),
+          ),
+          SafeArea(
             child: Padding(
               padding: EdgeInsets.only(
                 top: 48.h,
                 right: 22.w,
                 left: 22.w,
               ),
-              child: Column(
-                children: [
-                  icon.icDaisyHappy.svg(
-                    width: 245.w,
-                    height: 250.h,
-                  ),
-                  Padding(
-                    padding: EdgeInsets.only(
-                      top: 20.h,
-                      bottom: 36.h,
+              child: Container(
+                width: double.infinity,
+                height: double.infinity,
+                child: Column(
+                  children: [
+                    icon.icDaisyHappy.svg(
+                      width: 245.w,
+                      height: 250.h,
                     ),
-                    child: Column(
-                      children: [
-                        Text(
-                          locale.welcomeToDaisy,
-                          style: textStyle.heading.cDLHead48.copyWith(
-                            color: Color(0xff08121E),
+                    Padding(
+                      padding: EdgeInsets.only(
+                        top: 20.h,
+                        bottom: 36.h,
+                      ),
+                      child: Column(
+                        children: [
+                          Text(
+                            locale.welcomeToDaisy,
+                            style: textStyle.heading.cDLHead48.copyWith(
+                              color: Color(0xff08121E),
+                            ),
+                          ),
+                          Text(
+                            locale.daisy,
+                            style: textStyle.heading.cDSBHead48.copyWith(
+                              color: Color(0xff08121E),
+                            ),
+                          ),
+                        ],
+                      ),
+                    ),
+                    Text(
+                      locale.friendlyFace,
+                      style: textStyle.body.gRBody20.copyWith(
+                        color: colors.daisyWareframeColors.black.withValues(
+                          alpha: 0.6,
+                        ),
+                      ),
+                    ),
+                    Text(
+                      locale.alwaysKind,
+                      style: textStyle.body.gRBody20.copyWith(
+                        color: colors.daisyWareframeColors.black.withValues(
+                          alpha: 0.6,
+                        ),
+                      ),
+                    ),
+                    const Spacer(),
+                    Padding(
+                      padding: EdgeInsets.only(bottom: 24.h),
+                      child: GlowingButton(
+                        onPressed: () => router.navigateToVideo(context),
+                        glassColor: Colors.black.withValues(alpha: 0.08),
+                        borderRadius: 40.r,
+                        height: 71.h,
+                        width: double.infinity,
+                        child: Center(
+                          child: Text(
+                            locale.tContinue,
+                            style: textStyle.heading.pMHead20,
                           ),
                         ),
-                        Text(
-                          locale.daisy,
-                          style: textStyle.heading.cDSBHead48.copyWith(
-                            color: Color(0xff08121E),
-                          ),
-                        ),
-                      ],
-                    ),
-                  ),
-                  Text(
-                    locale.friendlyFace,
-                    style: textStyle.body.gRBody20.copyWith(
-                      color: colors.daisyWareframeColors.black.withValues(
-                        alpha: 0.6,
                       ),
                     ),
-                  ),
-                  Text(
-                    locale.alwaysKind,
-                    style: textStyle.body.gRBody20.copyWith(
-                      color: colors.daisyWareframeColors.black.withValues(
-                        alpha: 0.6,
-                      ),
-                    ),
-                  ),
-                  const Spacer(),
-                  Padding(
-                    padding: EdgeInsets.only(bottom: 24.h),
-                    child: GlowingButton(
-                      onPressed: () => router.navigateToVideo(context),
-                      glassColor: Colors.black.withValues(alpha: 0.08),
-                      borderRadius: 40.r,
-                      height: 71.h,
-                      width: double.infinity,
-                      child: Center(
-                        child: Text(
-                          locale.tContinue,
-                          style: textStyle.heading.pMHead20,
-                        ),
-                      ),
-                    ),
-                  ),
-                ],
+                  ],
+                ),
               ),
             ),
           ),
-        ),
-      ],
+        ],
+      ),
     );
   }
 }

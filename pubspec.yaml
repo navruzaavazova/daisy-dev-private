@@ -24,6 +24,7 @@ dependencies:
   shared_preferences: 2.5.3
   connectivity_plus: 6.1.4
 
+  timezone: ^0.10.1
   common_base:
     path: modules/common_base
   navigation:

@@ -1380,7 +1380,7 @@ class SetPasswordScreenRoute extends _i59.PageRouteInfo<void> {
       final args = data.argsAs<SetPasswordScreenRouteArgs>(
         orElse: () => const SetPasswordScreenRouteArgs(),
       );
-      return _i40.SetPasswordScreenWrapper(key: args.key, module: args.module);
+      return _i41.SetPasswordScreenWrapper(key: args.key, module: args.module);
     },
   );
 }
@@ -1391,7 +1391,7 @@ class SetPasswordScreenRouteArgs {
     this.module = const _i15.SignUpDiModule(),
   });
 
-  final _i58.Key? key;
+  final _i59.Key? key;
 
   final _i15.SignUpDiModule module;
 
@@ -1481,7 +1481,7 @@ class SignUpScreenRoute extends _i59.PageRouteInfo<SignUpScreenRouteArgs> {
   static _i59.PageInfo page = _i59.PageInfo(
     name,
     builder: (data) {
-      return const _i42.SignUpScreenWrapper();
+      return const _i43.SignUpScreenWrapper();
     },
   );
 }
@@ -1779,7 +1779,7 @@ class VerifyScreenRoute extends _i59.PageRouteInfo<void> {
     name,
     builder: (data) {
       final args = data.argsAs<VerifyScreenRouteArgs>();
-      return _i50.VerifyScreenWrapper(
+      return _i51.VerifyScreenWrapper(
         key: args.key,
         email: args.email,
         module: args.module,
@@ -1795,7 +1795,7 @@ class VerifyScreenRouteArgs {
     this.module = const _i15.VerifyOtpDiModule(),
   });
 
-  final _i58.Key? key;
+  final _i59.Key? key;
 
   final String email;
 

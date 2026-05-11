@@ -11,7 +11,8 @@ class VerifyTokenRepositoryImpl implements VerifyTokenRepository {
 
   @override
   Future<String> verifyToken() async {
-    final refreshToken = await _localDataSource.readUserTokens();
+    final refreshToken
+    = await _localDataSource.readUserTokens();
     if (refreshToken == null) {
       return '0';
     }

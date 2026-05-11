@@ -54,20 +54,16 @@ class _AppState extends State<App> with WidgetsBindingObserver {
             child: MultiBlocProvider(
               providers: [
                 BlocProvider(
-                  create: (context) =>
-                      module.get<DailyStatsBloc>(),
+                  create: (context) => module.get<DailyStatsBloc>(),
                 ),
                 BlocProvider(
-                  create: (context) =>
-                      module.get<BalanceStatsBloc>(),
+                  create: (context) => module.get<BalanceStatsBloc>(),
                 ),
                 BlocProvider(
-                  create: (context) =>
-                      module.get<SummaryStatsBloc>(),
+                  create: (context) => module.get<SummaryStatsBloc>(),
                 ),
                 BlocProvider(
-                  create: (context) =>
-                      module.get<GetEventsListBloc>(),
+                  create: (context) => module.get<GetEventsListBloc>(),
                 ),
                 BlocProvider(
                   create: (context) => module.get<VoiceCrudBloc>(),
@@ -76,66 +72,50 @@ class _AppState extends State<App> with WidgetsBindingObserver {
                   create: (context) => module.get<TextCrudBloc>(),
                 ),
                 BlocProvider(
-                  create: (context) =>
-                      module.get<GetSubCategoriesBloc>(),
+                  create: (context) => module.get<GetSubCategoriesBloc>(),
                 ),
                 BlocProvider(
-                  create: (context) =>
-                      module.get<EditAppleCalendarBloc>(),
+                  create: (context) => module.get<EditAppleCalendarBloc>(),
                 ),
                 BlocProvider(
-                  create: (context) =>
-                      module.get<GetAppleEventsBloc>(),
+                  create: (context) => module.get<GetAppleEventsBloc>(),
                 ),
                 BlocProvider(
-                  create: (context) =>
-                      module.get<AddAppleEventBloc>(),
+                  create: (context) => module.get<AddAppleEventBloc>(),
                 ),
                 BlocProvider(
-                  create: (context) =>
-                      module.get<CreateEventBloc>(),
+                  create: (context) => module.get<CreateEventBloc>(),
                 ),
                 BlocProvider(
-                  create: (context) =>
-                      module.get<CreateEventBloc>(),
+                  create: (context) => module.get<CreateEventBloc>(),
                 ),
                 BlocProvider(
-                  create: (context) =>
-                      module.get<GetEventsListBloc>(),
+                  create: (context) => module.get<GetEventsListBloc>(),
                 ),
                 BlocProvider(
-                  create: (context) =>
-                      module.get<VerifyTokenBloc>(),
+                  create: (context) => module.get<VerifyTokenBloc>(),
                 ),
                 BlocProvider(
-                  create: (context) =>
-                      module.get<AiInsightsBloc>(),
+                  create: (context) => module.get<AiInsightsBloc>(),
                 ),
                 BlocProvider(
-                  create: (context) =>
-                      module.get<GetActivitiesBloc>(),
+                  create: (context) => module.get<GetActivitiesBloc>(),
                 ),
                 BlocProvider(
-                  create: (context) =>
-                      module.get<GetHealthStatsBloc>(),
+                  create: (context) => module.get<GetHealthStatsBloc>(),
                 ),
                 BlocProvider(
-                  create: (context) =>
-                      module.get<GetSubCategoryStatsBloc>(),
+                  create: (context) => module.get<GetSubCategoryStatsBloc>(),
                 ),
                 BlocProvider(
-                  create: (context) =>
-                      module.get<CategoryStatsBloc>(),
+                  create: (context) => module.get<CategoryStatsBloc>(),
                 ),
                 BlocProvider(
-                  create: (context) =>
-                      module.get<GetProfileInfoBloc>(),
+                  create: (context) => module.get<GetProfileInfoBloc>(),
                 ),
                 BlocProvider(
-                  create: (context) =>
-                      module.get<SignUpFormBloc>(),
+                  create: (context) => module.get<SignUpFormBloc>(),
                 ),
-
               ],
               child: MaterialApp.router(
                 localizationsDelegates: AppLocalizations.delegates,

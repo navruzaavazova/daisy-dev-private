@@ -84,6 +84,7 @@ class _CustomInputFieldState extends State<CustomInputField> {
     final borderColor = _getBorderColor(inputColor);
     final icon = Assets.icons;
     final bool isError = widget.validationState == ValidationState.invalid;
+    final errorText = isError ? widget.errorText : null;
 
     final border = OutlineInputBorder(
       borderRadius: BorderRadius.circular(widget.borderRadius),
@@ -175,14 +176,14 @@ class _CustomInputFieldState extends State<CustomInputField> {
             ),
           ),
         ),
-        if (widget.errorText != null &&
-            widget.validationState == ValidationState.invalid)
-          SizedBox(
-            height: 20.h,
-            child: Padding(
-              padding: EdgeInsets.only(left: 4.w, top: 6.h),
+        SizedBox(
+          height: 20.h,
+          child: Padding(
+            padding: EdgeInsets.only(left: 4.w, top: 6.h),
+            child: Opacity(
+              opacity: errorText == null ? 0 : 1,
               child: Text(
-                widget.errorText!,
+                errorText ?? '',
                 style: widget.textStyle.copyWith(
                   color: textColor.textPrimary600,
                   fontSize: 12,
@@ -191,6 +192,7 @@ class _CustomInputFieldState extends State<CustomInputField> {
               ),
             ),
           ),
+        ),
       ],
     );
   }
