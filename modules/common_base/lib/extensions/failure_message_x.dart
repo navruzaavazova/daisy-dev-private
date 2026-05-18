@@ -38,38 +38,9 @@ extension FailureMessageX on Failure {
     return self.message.isNotEmpty ? self.message : 'Something went wrong.';
   }
 
-  /// Pulls the most-likely-meaningful field out of the typed [ErrorDto].
-  /// Preference order: explicit `detail`/`error` strings → first
-  /// non-field-error → first per-field validation.
-  static String? _extractFromErrorDto(ErrorDto? dto) {
-    if (dto == null) return null;
-
-    final detail = dto.detail?.trim();
-    if (detail != null && detail.isNotEmpty) return detail;
-
-    final error = dto.error?.trim();
-    if (error != null && error.isNotEmpty) return error;
-
-    final nonField = dto.nonFieldErrors?.firstWhere(
-      (m) => m.trim().isNotEmpty,
-      orElse: () => '',
-    );
-    if (nonField != null && nonField.isNotEmpty) return nonField;
-
-    for (final list in [
-      dto.email,
-      dto.password,
-      dto.confirmPassword,
-      dto.newPassword,
-      dto.firstName,
-      dto.event,
-    ]) {
-      if (list == null) continue;
-      for (final m in list) {
-        final trimmed = m.trim();
-        if (trimmed.isNotEmpty) return trimmed;
-      }
-    }
-    return null;
+  /// Pulls the user-facing message from the typed [ErrorDetailDto].
+  static String? _extractFromErrorDto(ErrorDetailDto? dto) {
+    final message = dto?.message?.trim();
+    return message != null && message.isNotEmpty ? message : null;
   }
 }

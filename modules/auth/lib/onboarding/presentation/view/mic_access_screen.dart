@@ -28,6 +28,7 @@ class MicAccessScreen extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final textStyle = context.themes.textStyles;
+    final colors = context.themes.colors;
     // final icon = Assets.icons;
     final locale = context.appLocale;
     return Stack(
