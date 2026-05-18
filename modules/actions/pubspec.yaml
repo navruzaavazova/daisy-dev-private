@@ -31,6 +31,8 @@ dependencies:
     path: ../common_base/modules/network/
   tokens:
     path: ../common_base/modules/tokens/
+  flow_engine:
+    path: ../flow_engine/
   work_study:
     path: ../work_study/
   calendars:

@@ -4,6 +4,7 @@ import 'package:ai_assistant/ai_assistant.dart';
 import 'package:common_base/common_base.dart';
 import 'package:flow_engine/flow_engine.dart';
 import 'package:flutter/material.dart';
+import 'package:network/network.dart';
 
 class InteractionScreen<D extends FlowData> extends StatelessWidget {
   const InteractionScreen({
@@ -61,6 +62,10 @@ class _InteractionViewState<D extends FlowData>
   final FocusNode _textFocus = FocusNode();
 
   StreamSubscription<String>? _transcriptSub;
+
+  // Guards against the FlowComplete listener firing twice and showing two
+  // success sheets on top of each other.
+  bool _completionHandled = false;
 
   @override
   void initState() {
@@ -197,54 +202,113 @@ class _InteractionViewState<D extends FlowData>
     await cubit.submitText(text);
   }
 
+  // Shows the success sheet (if the category registered one), then hands off
+  // to the route caller (either the explicit onComplete callback or a
+  // maybePop). Awaiting the sheet defers the pop until the user dismisses it,
+  // so the modal stays the visible surface while the InteractionScreen is
+  // still mounted underneath. Categories without a registered sheet just pop
+  // immediately — host stays category-agnostic.
+  Future<void> _onFlowComplete(BuildContext context, D data) async {
+    final categoryId = _categoryId;
+    if (categoryId != null) {
+      final sheet = CategoryRegistry.buildSuccessSheet(
+        context,
+        categoryId,
+        data,
+      );
+      if (sheet != null) {
+        await showModalBottomSheet<void>(
+          context: context,
+          isScrollControlled: true,
+          backgroundColor: context.themes.colors.bgColors.bgWhite,
+          builder: (_) => sheet,
+        );
+        if (!context.mounted) return;
+      }
+    }
+    final cb = widget.onComplete;
+    if (cb != null) {
+      cb(context, data);
+    } else {
+      Navigator.of(context).maybePop(data);
+    }
+  }
+
+  // FlowFailed exposes `reason` as a plain String (the bloc uses
+  // `e.toString()` at the throw site). Wrap into a typed Failure so the
+  // shared `showFailureSnackBar` extension can format it consistently.
+  Failure _failureFromReason(String reason) => CustomFailure(title: reason);
+
   // ── Flow → body wiring ──────────────────────────────────────────────────
 
   bool _hasFlow(FlowState<D> state) =>
       state is FlowActive<D> ||
       state is FlowReadyToConfirm<D> ||
+      state is FlowSubmitting<D> ||
       state is FlowFailed<D> ||
       state is FlowComplete<D>;
+
+  /// Steps may opt into hiding the petal entirely via [StepConfig.hidesPetal].
+  /// Confirm-sheets are tall lists by nature, so they get the same treatment.
+  /// Submitting reuses that — the spinner replaces the step content, no need
+  /// to keep the petal animating on top.
+  bool _hidesPetal(FlowState<D> state) => switch (state) {
+        FlowActive<D>() => state.config.hidesPetal,
+        FlowReadyToConfirm<D>() => true,
+        FlowSubmitting<D>() => true,
+        _ => false,
+      };
 
   String _contentKey(FlowState<D> state) => switch (state) {
         FlowIdle<D>() => 'idle',
         FlowActive<D>() => 'step-${state.currentStep.id}',
         FlowReadyToConfirm<D>() => 'confirm',
+        FlowSubmitting<D>() => 'submitting',
         FlowFailed<D>() => 'failed',
         FlowComplete<D>() => 'complete',
       };
 
   Widget _flowContent(BuildContext ctx, FlowState<D> state) => switch (state) {
         FlowIdle<D>() => const SizedBox.shrink(),
-        FlowActive<D>() => SingleChildScrollView(
-            child: StepRegistry.resolve(
-              FlowStepContext(
-                step: state.currentStep,
-                data: state.collectedData,
-                config: state.config,
-                onSubmit: (payload, {source = InputSource.keyboard}) =>
-                    _bloc?.add(StepCompleted(payload, source: source)),
-                onBack: () => _bloc?.add(const BackRequested()),
-                onSkip: state.currentStep.isOptional
-                    ? () => _bloc?.add(const StepSkipped())
-                    : null,
-              ),
+        FlowActive<D>() => StepRegistry.resolve(
+            FlowStepContext(
+              step: state.currentStep,
+              data: state.collectedData,
+              config: state.config,
+              onSubmit: (payload, {source = InputSource.keyboard}) =>
+                  _bloc?.add(StepCompleted(payload, source: source)),
+              onBack: () => _bloc?.add(const BackRequested()),
+              onSkip: state.currentStep.isOptional
+                  ? () => _bloc?.add(const StepSkipped())
+                  : null,
+              voiceTranscripts: ctx.read<ListeningCubit>().transcripts,
             ),
           ),
-        FlowReadyToConfirm<D>() => SingleChildScrollView(
-            child: CategoryRegistry.buildConfirmSheet(
-              ctx,
-              _categoryId!,
-              state.finalData,
-              () => _bloc?.add(const FlowConfirmed()),
-              () {},
-            ),
+        FlowReadyToConfirm<D>() => CategoryRegistry.buildConfirmSheet(
+            ctx,
+            _categoryId!,
+            state.finalData,
+            () => _bloc?.add(const FlowConfirmed()),
+            () {},
+          ),
+        FlowSubmitting<D>() => const Padding(
+            padding: EdgeInsets.symmetric(vertical: 32),
+            child: Center(child: CircularProgressIndicator()),
           ),
         FlowFailed<D>() => Column(
             crossAxisAlignment: CrossAxisAlignment.stretch,
             mainAxisSize: MainAxisSize.min,
             children: [
               Text('Error: ${state.reason}'),
-              if (state.isRecoverable)
+              // Submission failures get a one-tap resubmit. Step-level
+              // failures still get the "retry from scratch" affordance below.
+              if (state.recoveryStep == null)
+                TextButton(
+                  onPressed: () => _bloc
+                      ?.add(FlowResubmissionRequested(state.partialData)),
+                  child: const Text('Retry'),
+                )
+              else if (state.isRecoverable)
                 TextButton(
                   onPressed: () => _bloc?.startWithData(state.partialData),
                   child: const Text('Retry'),
@@ -255,7 +319,10 @@ class _InteractionViewState<D extends FlowData>
               ),
             ],
           ),
-        FlowComplete<D>() => const Center(child: Text('Saving…')),
+        FlowComplete<D>() => const Padding(
+            padding: EdgeInsets.symmetric(vertical: 24),
+            child: Text('Saving…', textAlign: TextAlign.center),
+          ),
       };
 
   // ── UI ──────────────────────────────────────────────────────────────────
@@ -287,27 +354,44 @@ class _InteractionViewState<D extends FlowData>
               context: ctx,
               listeningState: listeningState,
               hasFlow: false,
+              hidesPetal: false,
               contentBuilder: null,
             );
           }
           return BlocConsumer<FlowBloc<D>, FlowState<D>>(
             bloc: bloc,
+            listenWhen: (prev, curr) =>
+                prev.runtimeType != curr.runtimeType ||
+                curr is FlowFailed<D>,
             listener: (fctx, state) {
               if (state is FlowComplete<D>) {
-                final cb = widget.onComplete;
-                if (cb != null) {
-                  cb(fctx, state.finalData);
-                } else {
-                  Navigator.of(fctx).maybePop(state.finalData);
-                }
+                if (_completionHandled) return;
+                _completionHandled = true;
+                _onFlowComplete(fctx, state.finalData);
               } else if (state is FlowIdle<D>) {
                 Navigator.of(fctx).maybePop();
+              } else if (state is FlowFailed<D> &&
+                  state.recoveryStep == null) {
+                // recoveryStep == null is how FlowBloc._finalize marks
+                // submission failures (vs step-level validation). Surface
+                // them with a one-tap resubmit — the in-pane error view
+                // still hosts the canonical retry/reset buttons.
+                final failure = _failureFromReason(state.reason);
+                fctx.showFailureSnackBar(
+                  failure,
+                  action: SnackBarAction(
+                    label: 'Retry',
+                    onPressed: () => bloc
+                        .add(FlowResubmissionRequested(state.partialData)),
+                  ),
+                );
               }
             },
             builder: (fctx, state) => _shell(
               context: fctx,
               listeningState: listeningState,
               hasFlow: _hasFlow(state),
+              hidesPetal: _hidesPetal(state),
               contentBuilder: () => KeyedSubtree(
                 key: ValueKey(_contentKey(state)),
                 child: _flowContent(fctx, state),
@@ -323,6 +407,7 @@ class _InteractionViewState<D extends FlowData>
     required BuildContext context,
     required ListeningState listeningState,
     required bool hasFlow,
+    required bool hidesPetal,
     required Widget Function()? contentBuilder,
   }) {
     final textStyle = context.themes.textStyles;
@@ -330,82 +415,121 @@ class _InteractionViewState<D extends FlowData>
     final image = Assets.images;
     final locale = context.aiLocale;
 
+    // Hide entirely when the step opts out (or for confirm sheets), else
+    // stay at the natural size — slightly smaller while text-mode is open
+    // without a flow, since the input field needs the room. No automatic
+    // squeeze just because a step is active.
+    final petalMaxHeight = hidesPetal
+        ? 0.0
+        : (listeningState.isTextMode ? 200.h : 350.h);
+
+    final keyboardInset = MediaQuery.viewInsetsOf(context).bottom;
+    // Reserve a slot for the pinned _BottomBar at the screen bottom. The
+    // center pane is padded by max(_kBottomBarHeight, keyboardInset): when the
+    // keyboard is down it leaves room for the bar; when it's up it shrinks the
+    // pane above the keyboard, leaving the bar behind it (unraised) per
+    // design.
+    final centerPaneBottomPadding =
+        keyboardInset > _kBottomBarHeight ? keyboardInset : _kBottomBarHeight;
+
     return Scaffold(
-      resizeToAvoidBottomInset: listeningState.isTextMode,
-      body: Stack(
-        children: [
-          Positioned.fill(child: image.bgSignIn.image(fit: BoxFit.cover)),
-          SafeArea(
-            child: Padding(
-              padding: EdgeInsets.symmetric(horizontal: 30.w),
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: [
-                  Text(
-                    locale.daisyAI,
-                    style: textStyle.heading.cDSBHead36.copyWith(
-                      color: color.textColors.textBrand700,
+      resizeToAvoidBottomInset: false,
+      body: GestureDetector(
+        behavior: HitTestBehavior.translucent,
+        // Tap anywhere outside an interactive widget dismisses the keyboard.
+        onTap: () => FocusManager.instance.primaryFocus?.unfocus(),
+        child: Stack(
+          children: [
+            Positioned.fill(child: image.bgSignIn.image(fit: BoxFit.cover)),
+            SafeArea(
+              child: Padding(
+                padding: EdgeInsets.symmetric(horizontal: 30.w),
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    Text(
+                      locale.daisyAI,
+                      style: textStyle.heading.cDSBHead36.copyWith(
+                        color: color.textColors.textBrand700,
+                      ),
                     ),
-                  ),
-                  Padding(
-                    padding: EdgeInsets.symmetric(vertical: 14.h),
-                    child: Divider(
-                      height: 1.h,
-                      color: color.progressColors.lineGrey400,
+                    Padding(
+                      padding: EdgeInsets.symmetric(vertical: 14.h),
+                      child: Divider(
+                        height: 1.h,
+                        color: color.progressColors.lineGrey400,
+                      ),
                     ),
-                  ),
-                  _Petal(
-                    controller: _petalController,
-                    hasFlow: hasFlow,
-                    isTextMode: listeningState.isTextMode,
-                  ),
-                  Expanded(
-                    child: _CenterPane(
-                      hasFlow: hasFlow,
-                      isTextMode: listeningState.isTextMode,
-                      contentBuilder: contentBuilder,
-                      textController: _textController,
-                      textFocus: _textFocus,
-                      onSubmitText: _submitText,
+                    AnimatedContainer(
+                      duration: const Duration(milliseconds: 320),
+                      curve: Curves.easeOutCubic,
+                      constraints: BoxConstraints(maxHeight: petalMaxHeight),
+                      child: ClipRect(
+                        child: _Petal(controller: _petalController),
+                      ),
                     ),
-                  ),
-                  _BottomBar(
-                    listeningState: listeningState,
-                    onKeyboardTap: _onKeyboardTap,
-                  ),
-                ],
+                    Expanded(
+                      child: AnimatedPadding(
+                        duration: const Duration(milliseconds: 180),
+                        curve: Curves.easeOut,
+                        padding:
+                            EdgeInsets.only(bottom: centerPaneBottomPadding),
+                        child: _CenterPane(
+                          hasFlow: hasFlow,
+                          isTextMode: listeningState.isTextMode,
+                          contentBuilder: contentBuilder,
+                          textController: _textController,
+                          textFocus: _textFocus,
+                          onSubmitText: _submitText,
+                        ),
+                      ),
+                    ),
+                  ],
+                ),
               ),
             ),
-          ),
-        ],
+            // _BottomBar is pinned to the SafeArea bottom and intentionally
+            // left to be covered by the keyboard when it appears — moving it
+            // up would steal space from the step's CTA.
+            Positioned(
+              left: 30.w,
+              right: 30.w,
+              bottom: MediaQuery.paddingOf(context).bottom,
+              child: SizedBox(
+                height: _kBottomBarHeight,
+                child: _BottomBar(
+                  listeningState: listeningState,
+                  onKeyboardTap: _onKeyboardTap,
+                ),
+              ),
+            ),
+          ],
+        ),
       ),
     );
   }
 }
 
+// Height of the round-button row in [_BottomBar] — kept as a constant so the
+// shell can reserve matching space above it.
+const double _kBottomBarHeight = 64;
+
 // ── Subwidgets ───────────────────────────────────────────────────────────
 
 class _Petal extends StatelessWidget {
-  const _Petal({
-    required this.controller,
-    required this.hasFlow,
-    required this.isTextMode,
-  });
+  const _Petal({required this.controller});
 
   final AnimationController controller;
-  final bool hasFlow;
-  final bool isTextMode;
 
   @override
   Widget build(BuildContext context) {
-    return AnimatedContainer(
-      duration: const Duration(milliseconds: 320),
-      curve: Curves.easeOutCubic,
-      height: hasFlow ? 120.h : (isTextMode ? 200.h : 350.h),
-      alignment: Alignment.center,
+    return Center(
       child: RotationTransition(
         turns: controller,
-        child: Assets.images.newAiPetal.image(fit: BoxFit.contain),
+        child: FittedBox(
+          fit: BoxFit.contain,
+          child: Assets.images.newAiPetal.image(),
+        ),
       ),
     );
   }
@@ -431,27 +555,36 @@ class _CenterPane extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final cb = contentBuilder;
-    return AnimatedSwitcher(
-      duration: const Duration(milliseconds: 280),
-      switchInCurve: Curves.easeOutCubic,
-      switchOutCurve: Curves.easeInCubic,
-      transitionBuilder: (child, anim) => SlideTransition(
-        position: Tween<Offset>(
-          begin: const Offset(0.06, 0),
-          end: Offset.zero,
-        ).animate(anim),
-        child: FadeTransition(opacity: anim, child: child),
+    final child = hasFlow && cb != null
+        ? cb()
+        : (isTextMode
+            ? _TextInputArea(
+                key: const ValueKey('text-input'),
+                controller: textController,
+                focus: textFocus,
+                onSubmit: onSubmitText,
+              )
+            : const _IdlePrompt(key: ValueKey('prompt')));
+
+    // [reverse: true] anchors the child to the bottom of the viewport when it
+    // fits, and lets the user scroll *up* to see overflow when a step is
+    // taller than the available pane. Steps that need the whole pane should
+    // also set [StepConfig.fillsViewport] so the petal collapses out.
+    return SingleChildScrollView(
+      reverse: true,
+      child: AnimatedSwitcher(
+        duration: const Duration(milliseconds: 280),
+        switchInCurve: Curves.easeOutCubic,
+        switchOutCurve: Curves.easeInCubic,
+        transitionBuilder: (child, anim) => SlideTransition(
+          position: Tween<Offset>(
+            begin: const Offset(0.06, 0),
+            end: Offset.zero,
+          ).animate(anim),
+          child: FadeTransition(opacity: anim, child: child),
+        ),
+        child: child,
       ),
-      child: hasFlow && cb != null
-          ? cb()
-          : (isTextMode
-              ? _TextInputArea(
-                  key: const ValueKey('text-input'),
-                  controller: textController,
-                  focus: textFocus,
-                  onSubmit: onSubmitText,
-                )
-              : const _IdlePrompt(key: ValueKey('prompt'))),
     );
   }
 }
@@ -463,17 +596,14 @@ class _IdlePrompt extends StatelessWidget {
   Widget build(BuildContext context) {
     final textStyle = context.themes.textStyles;
     final color = context.themes.colors;
-    return Align(
-      alignment: Alignment.topCenter,
-      child: Padding(
-        padding: EdgeInsets.only(top: 40.h),
-        child: Text(
-          context.aiLocale.whatsTheTaskYouWantDaisyAddTask,
-          textAlign: TextAlign.center,
-          style: textStyle.body.sfRBody26.copyWith(
-            fontSize: 24.sp,
-            color: color.textColors.textBrand900,
-          ),
+    return Padding(
+      padding: EdgeInsets.symmetric(vertical: 40.h),
+      child: Text(
+        context.aiLocale.whatsTheTaskYouWantDaisyAddTask,
+        textAlign: TextAlign.center,
+        style: textStyle.body.sfRBody26.copyWith(
+          fontSize: 24.sp,
+          color: color.textColors.textBrand900,
         ),
       ),
     );
@@ -496,29 +626,26 @@ class _TextInputArea extends StatelessWidget {
   Widget build(BuildContext context) {
     final textStyle = context.themes.textStyles;
     final color = context.themes.colors;
-    return Align(
-      alignment: Alignment.topCenter,
-      child: Padding(
-        padding: EdgeInsets.only(top: 40.h),
-        child: TextField(
-          controller: controller,
-          focusNode: focus,
-          autofocus: true,
-          minLines: 1,
-          maxLines: 4,
-          textInputAction: TextInputAction.send,
-          onSubmitted: (_) => onSubmit(),
-          style: textStyle.body.sfRBody26.copyWith(
-            fontSize: 18.sp,
-            color: color.textColors.textBrand900,
-          ),
-          decoration: InputDecoration(
-            hintText: 'Type your intent…',
-            border: const OutlineInputBorder(),
-            suffixIcon: IconButton(
-              icon: const Icon(Icons.send),
-              onPressed: onSubmit,
-            ),
+    return Padding(
+      padding: EdgeInsets.symmetric(vertical: 40.h),
+      child: TextField(
+        controller: controller,
+        focusNode: focus,
+        autofocus: true,
+        minLines: 1,
+        maxLines: 4,
+        textInputAction: TextInputAction.send,
+        onSubmitted: (_) => onSubmit(),
+        style: textStyle.body.sfRBody26.copyWith(
+          fontSize: 18.sp,
+          color: color.textColors.textBrand900,
+        ),
+        decoration: InputDecoration(
+          hintText: 'Type your intent…',
+          border: const OutlineInputBorder(),
+          suffixIcon: IconButton(
+            icon: const Icon(Icons.send),
+            onPressed: onSubmit,
           ),
         ),
       ),
@@ -619,3 +746,4 @@ class _RoundButton extends StatelessWidget {
     );
   }
 }
+

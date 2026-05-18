@@ -12,6 +12,7 @@ class FlowStepContext {
     required this.onSubmit,
     required this.onBack,
     this.onSkip,
+    this.voiceTranscripts,
   });
 
   final FlowStep step;
@@ -20,6 +21,13 @@ class FlowStepContext {
   final void Function(Object payload, {InputSource source}) onSubmit;
   final VoidCallback onBack;
   final VoidCallback? onSkip;
+
+  // Broadcast of completed Whisper transcripts coming from the listening
+  // shell. Plumbed from the screen so step widgets can react (e.g. fill a
+  // TextField live) without having to import the `ai_assistant` cubit and
+  // creating a flow_engine → ai_assistant cycle. Null when no voice source
+  // is wired (tests, isolated harnesses).
+  final Stream<String>? voiceTranscripts;
 }
 
 class StepRegistry {

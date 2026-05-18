@@ -1,12 +1,19 @@
+import 'package:flow_engine/category_registry.dart';
 import 'package:flow_engine/flow_data.dart';
 import 'package:flow_engine/flow_definition.dart';
 import 'package:flow_engine/flow_event.dart';
 import 'package:flow_engine/flow_state.dart';
 import 'package:flow_engine/flow_step.dart';
+import 'package:flow_engine/submission/flow_submitter.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 
 class FlowBloc<D extends FlowData> extends Bloc<FlowEvent, FlowState<D>> {
-  FlowBloc({required this.definition}) : super(FlowIdle<D>()) {
+  FlowBloc({
+    required this.definition,
+    FlowSubmitter<FlowData>? submitter,
+  })  : _submitter = submitter ??
+            CategoryRegistry.tryBuildSubmitter(definition.categoryId),
+        super(FlowIdle<D>()) {
     on<FlowStarted>(_onFlowStarted);
     on<FlowStartedWithData>(_onFlowStartedWithData);
     on<StepCompleted>(_onStepCompleted);
@@ -14,19 +21,71 @@ class FlowBloc<D extends FlowData> extends Bloc<FlowEvent, FlowState<D>> {
     on<StepSkipped>(_onStepSkipped);
     on<ErrorOccurred>(_onErrorOccurred);
     on<FlowConfirmed>(_onFlowConfirmed);
+    on<FlowResubmissionRequested>(_onResubmissionRequested);
     on<FlowReset>(_onFlowReset);
   }
 
   final FlowDefinition<D> definition;
 
+  /// Resolved at construction. When non-null, terminal states route through
+  /// [_finalize] for an awaited network round-trip before [FlowComplete].
+  /// When null, the engine behaves exactly as it did pre-submission: emits
+  /// [FlowComplete] directly.
+  final FlowSubmitter<FlowData>? _submitter;
+
   void start() => add(const FlowStarted());
 
   void startWithData(D preseeded) => add(FlowStartedWithData(preseeded));
 
-  void _onFlowStarted(FlowStarted event, Emitter<FlowState<D>> emit) {
+  /// Single fan-out point for "the user finished collecting." Confirmation
+  /// flows pause at the confirm sheet first (the submitter fires later, from
+  /// `_onFlowConfirmed`); non-confirmation flows go straight through
+  /// [_finalize]. Used by every handler that previously emitted FlowComplete
+  /// or FlowReadyToConfirm directly — keeps the routing in one place.
+  Future<void> _emitTerminal(D data, Emitter<FlowState<D>> emit) async {
+    if (definition.requiresConfirmation) {
+      emit(FlowReadyToConfirm<D>(data));
+      return;
+    }
+    await _finalize(data, emit);
+  }
+
+  /// Routes through the registered submitter when one exists. Emits
+  /// [FlowSubmitting] while the network call is in flight, then either
+  /// [FlowComplete] (success — using the data returned by the submitter, so
+  /// server-assigned fields like `id` ride along) or [FlowFailed] (throw —
+  /// the caller's `partialData` is the unmodified input so [FlowResubmissionRequested]
+  /// can retry without re-collecting fields).
+  ///
+  /// Confirmation-required flows are special-cased: we still emit
+  /// [FlowReadyToConfirm] first so the user gets a chance to review before
+  /// the network request fires (the submitter runs from `_onFlowConfirmed`).
+  Future<void> _finalize(D data, Emitter<FlowState<D>> emit) async {
+    final submitter = _submitter;
+    if (submitter == null) {
+      emit(FlowComplete<D>(data));
+      return;
+    }
+    emit(FlowSubmitting<D>(data));
+    try {
+      final result = await submitter.submit(data);
+      emit(FlowComplete<D>(result as D));
+    } catch (e) {
+      emit(FlowFailed<D>(
+        reason: e.toString(),
+        partialData: data,
+        recoveryStep: null,
+      ));
+    }
+  }
+
+  Future<void> _onFlowStarted(
+    FlowStarted event,
+    Emitter<FlowState<D>> emit,
+  ) async {
     final first = _firstEnterable(definition.steps, definition.initialData);
     if (first == null) {
-      emit(FlowReadyToConfirm<D>(definition.initialData));
+      await _emitTerminal(definition.initialData, emit);
       return;
     }
     emit(
@@ -39,18 +98,18 @@ class FlowBloc<D extends FlowData> extends Bloc<FlowEvent, FlowState<D>> {
     );
   }
 
-  void _onFlowStartedWithData(
+  Future<void> _onFlowStartedWithData(
     FlowStartedWithData event,
     Emitter<FlowState<D>> emit,
-  ) {
+  ) async {
     final preseeded = event.data as D;
     if (preseeded.isComplete) {
-      emit(FlowReadyToConfirm<D>(preseeded));
+      await _emitTerminal(preseeded, emit);
       return;
     }
     final firstMissing = _firstMissingStep(preseeded);
     if (firstMissing == null) {
-      emit(FlowReadyToConfirm<D>(preseeded));
+      await _emitTerminal(preseeded, emit);
       return;
     }
     emit(
@@ -63,7 +122,10 @@ class FlowBloc<D extends FlowData> extends Bloc<FlowEvent, FlowState<D>> {
     );
   }
 
-  void _onStepCompleted(StepCompleted event, Emitter<FlowState<D>> emit) {
+  Future<void> _onStepCompleted(
+    StepCompleted event,
+    Emitter<FlowState<D>> emit,
+  ) async {
     final current = state;
     if (current is! FlowActive<D>) return;
 
@@ -90,13 +152,13 @@ class FlowBloc<D extends FlowData> extends Bloc<FlowEvent, FlowState<D>> {
     );
 
     if (newData.isComplete) {
-      emit(FlowReadyToConfirm<D>(newData));
+      await _emitTerminal(newData, emit);
       return;
     }
 
     final next = _nextEnterable(current.currentStep, newData);
     if (next == null) {
-      emit(FlowReadyToConfirm<D>(newData));
+      await _emitTerminal(newData, emit);
       return;
     }
 
@@ -130,7 +192,10 @@ class FlowBloc<D extends FlowData> extends Bloc<FlowEvent, FlowState<D>> {
     );
   }
 
-  void _onStepSkipped(StepSkipped event, Emitter<FlowState<D>> emit) {
+  Future<void> _onStepSkipped(
+    StepSkipped event,
+    Emitter<FlowState<D>> emit,
+  ) async {
     final current = state;
     if (current is! FlowActive<D>) return;
     if (!current.currentStep.isOptional) return;
@@ -142,7 +207,7 @@ class FlowBloc<D extends FlowData> extends Bloc<FlowEvent, FlowState<D>> {
 
     final next = _nextEnterable(current.currentStep, newData);
     if (next == null || newData.isComplete) {
-      emit(FlowReadyToConfirm<D>(newData));
+      await _emitTerminal(newData, emit);
       return;
     }
 
@@ -173,10 +238,24 @@ class FlowBloc<D extends FlowData> extends Bloc<FlowEvent, FlowState<D>> {
     );
   }
 
-  void _onFlowConfirmed(FlowConfirmed event, Emitter<FlowState<D>> emit) {
+  Future<void> _onFlowConfirmed(
+    FlowConfirmed event,
+    Emitter<FlowState<D>> emit,
+  ) async {
     final current = state;
     if (current is! FlowReadyToConfirm<D>) return;
-    emit(FlowComplete<D>(current.finalData));
+    await _finalize(current.finalData, emit);
+  }
+
+  /// Retry after a submission failure. Reuses `partialData` so users don't
+  /// re-enter fields. Accepted from [FlowFailed] (post-submission) only —
+  /// step-level errors flow through [FlowReset]/[BackRequested] instead.
+  Future<void> _onResubmissionRequested(
+    FlowResubmissionRequested event,
+    Emitter<FlowState<D>> emit,
+  ) async {
+    if (state is! FlowFailed<D>) return;
+    await _finalize(event.data as D, emit);
   }
 
   void _onFlowReset(FlowReset event, Emitter<FlowState<D>> emit) {

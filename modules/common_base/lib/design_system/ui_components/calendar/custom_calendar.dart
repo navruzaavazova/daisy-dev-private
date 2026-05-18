@@ -2,14 +2,20 @@ import 'package:common_base/common_base.dart';
 import 'package:flutter/material.dart';
 
 class CustomCalendar extends StatelessWidget {
-  const CustomCalendar({super.key, required this.onDateSelected});
+  const CustomCalendar({
+    super.key,
+    required this.onDateSelected,
+    this.initialDate,
+  });
   final ValueChanged<DateTime> onDateSelected;
+  final DateTime? initialDate;
 
   @override
   Widget build(BuildContext context) {
     final color = context.themes.colors;
     return BlocProvider<CalendarBloc>(
-      create: (_) => CalendarBloc()..add(const CalendarInitialized()),
+      create: (_) => CalendarBloc(initialSelectedDate: initialDate)
+        ..add(const CalendarInitialized()),
       child: Container(
         width: double.infinity,
         decoration: BoxDecoration(

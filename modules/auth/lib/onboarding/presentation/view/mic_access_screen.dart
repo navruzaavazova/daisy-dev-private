@@ -14,7 +14,6 @@ class MicAccessScreen extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final textStyle = context.themes.textStyles;
-    final colors = context.themes.colors;
     // final icon = Assets.icons;
     final locale = context.appLocale;
     return Stack(
@@ -130,17 +129,11 @@ class MicAccessScreen extends StatelessWidget {
                       bottom: 24.h,
                       top: 18.h,
                     ),
-                    child: CustomButton(
-                        onPressed: () => router.navigateToTermsPolicy(context),
-                        borderRadius: 40.r,
-                        buttonColor: Color(0xff0C1B2C),
-                        height: 58.h,
-                        width: double.infinity,
-                        child: Text(
-                          locale.allowAccess,
-                          style: textStyle.body.pMBody20
-                              .copyWith(color: colors.textColors.textWhite),
-                        )),
+                    child: PrimarySolidButton(
+                      onPressed: () => router.navigateToTermsPolicy(context),
+                      label: locale.allowAccess,
+                      height: 58.h,
+                    ),
                   ),
                 ],
               ),

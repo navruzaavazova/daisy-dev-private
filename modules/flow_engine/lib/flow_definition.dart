@@ -24,4 +24,10 @@ abstract class FlowDefinition<D extends FlowData> {
   StepConfig configFor(FlowStep step, D data);
 
   String? validate(FlowStep step, D current, Object payload) => null;
+
+  /// When false, the flow short-circuits past [FlowReadyToConfirm] and emits
+  /// [FlowComplete] as soon as all required steps are filled. Useful for
+  /// flows whose final step is itself the user's commit action (e.g. the
+  /// tasks flow, where pressing "Add Task" *is* the confirmation).
+  bool get requiresConfirmation => true;
 }

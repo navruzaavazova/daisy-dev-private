@@ -46,6 +46,16 @@ final class FlowReadyToConfirm<D extends FlowData> extends FlowState<D> {
   final D finalData;
 }
 
+/// Terminal-but-not-yet state: collection is done, the submitter is shipping
+/// the data to the backend. The host should show a non-blocking loading hint
+/// (and disable further edits) until either [FlowComplete] or [FlowFailed]
+/// follows. Flows with no registered submitter skip this state entirely.
+final class FlowSubmitting<D extends FlowData> extends FlowState<D> {
+  const FlowSubmitting(this.data);
+
+  final D data;
+}
+
 final class FlowComplete<D extends FlowData> extends FlowState<D> {
   const FlowComplete(this.finalData);
 

@@ -1,6 +1,8 @@
+import 'package:actions/actions.dart';
 import 'package:ai_assistant/ai_assistant.dart';
 import 'package:common_base/common_base.dart';
 import 'package:flow_engine/flow_engine.dart';
+import 'package:network/network.dart';
 
 class FlowEngineBootstrap {
   const FlowEngineBootstrap({
@@ -51,9 +53,28 @@ class FlowEngineBootstrap {
       }
     }
 
+    _registerSubmitters(getIt);
     _registerBlocs(getIt);
     _registerSteps();
-    _registerCategories();
+    _registerCategories(getIt);
+  }
+
+  /// FlowSubmitter implementations are registered globally (not via per-screen
+  /// DiScopeWidgets) because they're consulted by FlowBloc at flow-finalize
+  /// time, which can happen from any entry point (intent flow, picker flow,
+  /// etc.) — not just the screen that owns the category's bloc.
+  static void _registerSubmitters(GetIt getIt) {
+    if (!getIt.isRegistered<TaskFlowSubmitter>()) {
+      getIt.registerFactory<TaskFlowSubmitter>(
+        () => TaskFlowSubmitter(
+          repository: TasksRepositoryImpl(
+            remoteDataSource: TasksRemoteDataSource(
+              apiService: getIt<ApiService>(),
+            ),
+          ),
+        ),
+      );
+    }
   }
 
   static void _registerBlocs(GetIt getIt) {
@@ -95,8 +116,8 @@ class FlowEngineBootstrap {
     StepRegistry.register('finance.notes', (c) => NotesStepWidget(ctx: c));
 
     // Tasks
+    StepRegistry.register('tasks.due_date', (c) => TaskDateStepWidget(ctx: c));
     StepRegistry.register('tasks.title', (c) => TitleStepWidget(ctx: c));
-    StepRegistry.register('tasks.due_date', (c) => DateStepWidget(ctx: c));
     StepRegistry.register('tasks.priority', (c) => PriorityStepWidget(ctx: c));
 
     // Relax
@@ -108,7 +129,7 @@ class FlowEngineBootstrap {
     StepRegistry.register('relax.notes', (c) => NotesStepWidget(ctx: c));
   }
 
-  static void _registerCategories() {
+  static void _registerCategories(GetIt getIt) {
     CategoryRegistry.register<MeetingData>(
       CategoryRegistration<MeetingData>(
         definition: const MeetingFlowDefinition(),
@@ -138,6 +159,8 @@ class FlowEngineBootstrap {
           onConfirm: onConfirm,
           onEdit: onEdit,
         ),
+        successSheetBuilder: (_, data) => TaskSuccessSheet(data: data),
+        submitterFactory: () => getIt<TaskFlowSubmitter>(),
       ),
     );
     CategoryRegistry.register<RelaxData>(

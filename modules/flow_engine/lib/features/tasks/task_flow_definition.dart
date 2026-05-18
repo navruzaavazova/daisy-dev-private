@@ -21,10 +21,15 @@ class TaskFlowDefinition extends FlowDefinition<TaskData> {
   @override
   CategoryId get categoryId => CategoryId.tasks;
 
+  // The title step's "Add Task" button is the user's commit; no separate
+  // confirmation screen — the host shows a success modal on FlowComplete.
+  @override
+  bool get requiresConfirmation => false;
+
   @override
   List<FlowStep> get steps => const [
-        TitleStep(),
         DueDateStep(),
+        TitleStep(),
         PriorityStep(),
       ];
 
@@ -65,8 +70,9 @@ class TaskFlowDefinition extends FlowDefinition<TaskData> {
   @override
   FlowStep? recoveryFor(FlowStep failedStep, TaskData data) =>
       switch (failedStep) {
-        DueDateStep() => const TitleStep(),
-        _ => const TitleStep(),
+        TitleStep() => const DueDateStep(),
+        PriorityStep() => const TitleStep(),
+        _ => const DueDateStep(),
       };
 
   @override
@@ -80,13 +86,14 @@ class TaskFlowDefinition extends FlowDefinition<TaskData> {
 
   @override
   StepConfig configFor(FlowStep step, TaskData data) => switch (step) {
-        TitleStep() => const StepConfig(
-            question: 'What needs doing?',
+        DueDateStep() => const StepConfig(
+            question: 'When is it due?',
             showBack: false,
           ),
-        DueDateStep() => StepConfig(
-            question: 'When is it due?',
-            hint: data.title,
+        TitleStep() => const StepConfig(
+            question: 'What needs doing?',
+            ctaLabel: 'Add Task',
+            hidesPetal: true,
           ),
         PriorityStep() => const StepConfig(
             question: 'How urgent is it?',

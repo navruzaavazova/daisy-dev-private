@@ -6,12 +6,13 @@ part 'calendar_event.dart';
 part 'calendar_state.dart';
 part 'calendar_bloc.freezed.dart';
 
-CalendarState _createInitialCalendarState() {
-  final now = DateTime.now();
-  final month = DateTime(now.year, now.month, 1);
+CalendarState _createInitialCalendarState([DateTime? initialSelectedDate]) {
+  final anchor = initialSelectedDate ?? DateTime.now();
+  final month = DateTime(anchor.year, anchor.month, 1);
   return CalendarState(
     currentMonth: month,
     dates: _generateDaysForMonth(month),
+    selectedDate: initialSelectedDate,
   );
 }
 
@@ -27,7 +28,8 @@ List<DateTime> _generateDaysForMonth(DateTime month) {
 }
 
 class CalendarBloc extends BaseBloc<CalendarEvent, CalendarState> {
-  CalendarBloc() : super(_createInitialCalendarState()) {
+  CalendarBloc({DateTime? initialSelectedDate})
+      : super(_createInitialCalendarState(initialSelectedDate)) {
     on<CalendarInitialized>(_onInit);
     on<NextMonthEvent>(_onNextMonth);
     on<PreviousMonthEvent>(_onPreviousMonth);

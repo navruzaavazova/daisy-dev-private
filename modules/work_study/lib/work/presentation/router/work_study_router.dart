@@ -14,4 +14,9 @@ abstract interface class WorkStudyRouter {
     required int categoryId,
     required String categoryName,
   });
+  Future<void> navigateToWorkCalendar(BuildContext context);
+
+  // Opens the interaction screen pre-selected to the tasks category — the "+"
+  // shortcut on the Today row. Skips the listening shell.
+  Future<void> navigateToTasksInteraction(BuildContext context);
 }

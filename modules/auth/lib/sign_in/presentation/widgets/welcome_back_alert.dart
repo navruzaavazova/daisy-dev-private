@@ -30,10 +30,7 @@ class WelcomeBackAlert extends StatelessWidget {
               crossAxisAlignment: CrossAxisAlignment.center,
               children: [
                 SizedBox(height: 13.h),
-                icon.icCheckmark.svg(
-                  width: 65.w,
-                  height: 65.h,
-                ),
+                const SuccessCheck(),
                 SizedBox(height: 10.h),
                 Text(
                   locale.allSet,

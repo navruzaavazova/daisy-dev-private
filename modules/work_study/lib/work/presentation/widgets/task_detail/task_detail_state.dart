@@ -1,4 +1,4 @@
-import 'package:work_study/work_study.dart';
+import 'task_detail_status.dart';
 
 class TaskDetailState {
   final TaskDetailStatus status;

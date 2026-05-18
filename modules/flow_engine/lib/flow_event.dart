@@ -42,4 +42,13 @@ final class FlowStartedWithData extends FlowEvent {
   final Object data;
 }
 
+/// Retry hook after a submission failure. Carries the data the user already
+/// collected (which the bloc surfaced on [FlowFailed.partialData]) so we
+/// don't make them re-type every field.
+final class FlowResubmissionRequested extends FlowEvent {
+  const FlowResubmissionRequested(this.data);
+
+  final Object data;
+}
+
 enum InputSource { voice, keyboard }

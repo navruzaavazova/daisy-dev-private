@@ -4,6 +4,7 @@ enum TaskPriority { low, medium, high }
 
 class TaskData extends FlowData {
   const TaskData({
+    this.id,
     this.title,
     this.dueDate,
     this.priority,
@@ -11,6 +12,9 @@ class TaskData extends FlowData {
     this.source = InputSource.keyboard,
   });
 
+  /// Populated by the submitter once the backend assigns one. Local-only
+  /// during collection.
+  final int? id;
   final String? title;
   final DateTime? dueDate;
   final TaskPriority? priority;
@@ -20,6 +24,7 @@ class TaskData extends FlowData {
   final InputSource source;
 
   TaskData copyWith({
+    int? id,
     String? title,
     DateTime? dueDate,
     TaskPriority? priority,
@@ -27,6 +32,7 @@ class TaskData extends FlowData {
     InputSource? source,
   }) =>
       TaskData(
+        id: id ?? this.id,
         title: title ?? this.title,
         dueDate: dueDate ?? this.dueDate,
         priority: priority ?? this.priority,
@@ -46,6 +52,7 @@ class TaskData extends FlowData {
   @override
   Map<String, dynamic> toJson() => {
         'category': 'tasks',
+        'id': id,
         'title': title,
         'due_date': dueDate?.toIso8601String().split('T').first,
         'priority': priority?.name,

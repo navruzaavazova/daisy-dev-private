@@ -1,6 +1,7 @@
 import 'package:common_base/common_base.dart';
 import 'package:flutter/material.dart';
-import 'package:work_study/work_study.dart';
+
+import '../../../localization/locale.dart';
 
 class TodayRow extends StatelessWidget {
   const TodayRow({super.key, required this.tapPlus, required this.tapCalendar});

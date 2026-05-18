@@ -13,7 +13,6 @@ class ListScreen extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final textStyle = context.themes.textStyles;
-    final colors = context.themes.colors;
     final icon = Assets.icons;
     final locale = context.appLocale;
     return Stack(
@@ -79,17 +78,10 @@ class ListScreen extends StatelessWidget {
                     padding: EdgeInsets.only(
                       bottom: 24.h,
                     ),
-                    child: CustomButton(
-                        onPressed: () => router.navigateToMicAccess(context),
-                        borderRadius: 40.r,
-                        buttonColor: Color(0xff0C1B2C),
-                        height: 71.h,
-                        width: double.infinity,
-                        child: Text(
-                          locale.tContinue,
-                          style: textStyle.body.pMBody20
-                              .copyWith(color: colors.textColors.textWhite),
-                        )),
+                    child: PrimarySolidButton(
+                      onPressed: () => router.navigateToMicAccess(context),
+                      label: locale.tContinue,
+                    ),
                   ),
                 ],
               ),

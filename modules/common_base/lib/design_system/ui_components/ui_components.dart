@@ -14,6 +14,7 @@ export 'input_field/input_field.dart';
 export 'line/line.dart';
 export 'segmented_control/segmented_control.dart';
 export 'slider/slider.dart';
+export 'success_check/success_check.dart';
 export 'text/text.dart';
 export 'cards/cards.dart';
 export 'calendar/calendar.dart';

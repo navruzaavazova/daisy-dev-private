@@ -32,7 +32,10 @@ class VoiceStepProcessor {
         FinanceNotesStep() => Future<Object?>.value(transcript),
 
         // Tasks
-        TitleStep() => Future<Object?>.value(transcript),
+        // Title is filled live in TitleStepWidget — return null so the
+        // engine doesn't auto-advance; the widget submits when the user
+        // confirms via Continue / IME action.
+        TitleStep() => Future<Object?>.value(null),
         DueDateStep() => GptExtractors.date(transcript),
         PriorityStep() => _priorityFromTranscript(transcript),
 

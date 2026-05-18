@@ -9,18 +9,19 @@ import 'package:work_study/work_study.dart';
 class WorkStudyScreenWrapper extends StatelessWidget {
   const WorkStudyScreenWrapper({
     super.key,
-    this.module = const ActivitiesDiModule(),
+    this.tasksModule = const TasksDiModule(),
   });
-  final ActivitiesDiModule module;
+
+  final TasksDiModule tasksModule;
 
   @override
   Widget build(BuildContext context) {
     return DiScopeWidget(
-      module: module,
-      child: BlocDisposer<GetActivitiesBloc>(
-        create: (context) => module.get<GetActivitiesBloc>(),
+      module: tasksModule,
+      child: BlocDisposer<GetTasksBloc>(
+        create: (_) => tasksModule.get<GetTasksBloc>(),
         builder: (_, bloc) {
-          return BlocProvider<GetActivitiesBloc>(
+          return BlocProvider<GetTasksBloc>(
             create: (_) => bloc,
             child: WorkStudyScreen(
               router: WorkStudyRouterImpl(),

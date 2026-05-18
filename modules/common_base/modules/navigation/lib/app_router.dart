@@ -100,6 +100,10 @@ class AppRouter extends RootStackRouter {
       path: RoutesPath.workStudy,
     ),
     CustomRoute(
+      page: WorkCalendarScreenRoute.page,
+      path: RoutesPath.workCalendar,
+    ),
+    CustomRoute(
       page: FamilyScreenRoute.page,
       path: RoutesPath.family,
     ),

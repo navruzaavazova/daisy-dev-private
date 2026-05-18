@@ -1,6 +1,10 @@
 import 'package:common_base/common_base.dart';
 import 'package:flutter/material.dart';
-import 'package:work_study/work_study.dart';
+
+import '../../../../localization/locale.dart';
+import 'task_detail_state.dart';
+import 'task_detail_status.dart';
+import 'task_top_row.dart';
 
 class TaskDetailDialog extends StatefulWidget {
   const TaskDetailDialog(

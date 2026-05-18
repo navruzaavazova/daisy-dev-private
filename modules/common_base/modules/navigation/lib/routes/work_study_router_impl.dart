@@ -1,4 +1,5 @@
 import 'package:auto_route/auto_route.dart';
+import 'package:flow_engine/flow_engine.dart';
 import 'package:flutter/material.dart';
 import 'package:navigation/navigation.dart';
 import 'package:work_study/work_study.dart';
@@ -37,4 +38,12 @@ class WorkStudyRouterImpl implements WorkStudyRouter {
   void navigateToHome(
           {required BuildContext context, required bool skipVerify}) =>
       context.router.replace(HomeScreenRoute(skipVerify: false));
+
+  @override
+  Future<void> navigateToWorkCalendar(BuildContext context) =>
+      context.router.push(const WorkCalendarScreenRoute());
+
+  @override
+  Future<void> navigateToTasksInteraction(BuildContext context) =>
+      context.router.push(InteractionScreenRoute(categoryId: CategoryId.tasks));
 }

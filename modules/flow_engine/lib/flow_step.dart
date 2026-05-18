@@ -18,6 +18,7 @@ class StepConfig {
     this.ctaLabel = 'Continue',
     this.showSkip = false,
     this.showBack = true,
+    this.hidesPetal = false,
     this.extras = const {},
   });
 
@@ -26,5 +27,12 @@ class StepConfig {
   final String ctaLabel;
   final bool showSkip;
   final bool showBack;
+
+  /// When true, the InteractionScreen hides the petal so this step's widget
+  /// gets the full pane (e.g. long category-picker lists, in-step confirmation
+  /// panes, focused text-entry steps). Default behavior keeps the petal
+  /// visible at its natural size.
+  final bool hidesPetal;
+
   final Map<String, Object> extras;
 }

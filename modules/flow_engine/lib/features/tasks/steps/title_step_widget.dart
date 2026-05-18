@@ -1,7 +1,22 @@
+import 'dart:async';
+
+import 'package:common_base/common_base.dart';
+import 'package:flow_engine/features/tasks/task_flow_data.dart';
 import 'package:flow_engine/flow_data.dart' show InputSource;
 import 'package:flow_engine/step_registry.dart';
 import 'package:flutter/material.dart';
+import 'package:intl/intl.dart';
 
+// Title input for the tasks flow. Two parallel entry points:
+//   - Voice: the global mic button records → Whisper transcribes → the
+//     transcript arrives via `ctx.voiceTranscripts`. The field fills with a
+//     typewriter animation so the user can see (and edit) what was heard.
+//   - Keyboard: the user taps the field and types directly. Submitting via
+//     the IME "done" action or the Add Task button dispatches the title.
+//
+// The Add Task CTA only appears once the field has non-empty content. The
+// button label is sourced from `ctx.config.ctaLabel` so the flow definition
+// owns the wording (currently "Add Task" for TitleStep).
 class TitleStepWidget extends StatefulWidget {
   const TitleStepWidget({required this.ctx, super.key});
 
@@ -12,30 +27,223 @@ class TitleStepWidget extends StatefulWidget {
 }
 
 class _TitleStepWidgetState extends State<TitleStepWidget> {
-  final _controller = TextEditingController();
+  late final TextEditingController _controller;
+  late final FocusNode _focus;
+  StreamSubscription<String>? _transcriptSub;
+  Timer? _typewriter;
+
+  @override
+  void initState() {
+    super.initState();
+    _focus = FocusNode()..addListener(_handleFocusChange);
+
+    final data = widget.ctx.data;
+    final seeded = data is TaskData ? data.title : null;
+    _controller = TextEditingController(text: seeded ?? '');
+
+    _transcriptSub = widget.ctx.voiceTranscripts?.listen(_handleTranscript);
+  }
 
   @override
   void dispose() {
+    _transcriptSub?.cancel();
+    _typewriter?.cancel();
+    _focus
+      ..removeListener(_handleFocusChange)
+      ..dispose();
     _controller.dispose();
     super.dispose();
   }
 
+  void _handleFocusChange() {
+    // User tapped in to edit while a typewriter pass was running — bail
+    // out of the animation and leave the partial text for them to continue.
+    if (_focus.hasFocus && (_typewriter?.isActive ?? false)) {
+      _typewriter?.cancel();
+    }
+  }
+
+  void _handleTranscript(String transcript) {
+    if (!mounted) return;
+    _typewriter?.cancel();
+    _controller.text = '';
+    final chars = transcript.characters.toList();
+    var i = 0;
+    _typewriter = Timer.periodic(const Duration(milliseconds: 28), (t) {
+      if (!mounted || i >= chars.length) {
+        t.cancel();
+        return;
+      }
+      _controller
+        ..text = _controller.text + chars[i]
+        ..selection =
+            TextSelection.collapsed(offset: _controller.text.length);
+      i++;
+    });
+  }
+
+  // A title is considered "real" only once it has the minimum word count.
+  // Gates both the CTA and IME-submit so the same rule applies regardless of
+  // how the user tries to submit.
+  static const int _minWordCount = 3;
+
+  static bool _meetsWordCount(String text) =>
+      text.trim().split(RegExp(r'\s+')).where((w) => w.isNotEmpty).length >=
+      _minWordCount;
+
+  void _submit() {
+    final text = _controller.text.trim();
+    if (!_meetsWordCount(text)) return;
+    _focus.unfocus();
+    widget.ctx.onSubmit(text, source: InputSource.keyboard);
+  }
+
   @override
   Widget build(BuildContext context) {
+    final color = context.themes.colors;
+    final textStyle = context.themes.textStyles;
+    final data = widget.ctx.data;
+    final dueDate = data is TaskData ? data.dueDate : null;
+    final ctaLabel = widget.ctx.config.ctaLabel;
+
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       mainAxisSize: MainAxisSize.min,
       children: [
-        Text(widget.ctx.config.question),
-        TextField(controller: _controller),
-        TextButton(
-          onPressed: () => widget.ctx.onSubmit(
-            _controller.text,
-            source: InputSource.keyboard,
+        Text(
+          widget.ctx.config.question,
+          style: textStyle.body.sfRBody26.copyWith(
+            fontSize: 22.sp,
+            color: color.textColors.textBrand900,
           ),
-          child: Text(widget.ctx.config.ctaLabel),
+        ),
+        SizedBox(height: 24.h),
+        TextField(
+          controller: _controller,
+          focusNode: _focus,
+          minLines: 1,
+          maxLines: 4,
+          textCapitalization: TextCapitalization.sentences,
+          textInputAction: TextInputAction.done,
+          onSubmitted: (_) => _submit(),
+          style: textStyle.heading.cDSBHead36.copyWith(
+            color: color.textColors.textBrand900,
+          ),
+          decoration: InputDecoration(
+            hintText: 'Add your Task',
+            hintStyle: textStyle.heading.cDSBHead36.copyWith(
+              color: color.textColors.textBlack.withValues(alpha: 0.2),
+            ),
+            isCollapsed: true,
+            border: InputBorder.none,
+            enabledBorder: InputBorder.none,
+            focusedBorder: InputBorder.none,
+          ),
+        ),
+        SizedBox(height: 24.h),
+        if (dueDate != null)
+          Center(
+            child: _DueDateChip(
+              date: dueDate,
+              onClear: widget.ctx.onBack,
+            ),
+          ),
+        SizedBox(height: 16.h),
+        ValueListenableBuilder<TextEditingValue>(
+          valueListenable: _controller,
+          builder: (_, value, __) {
+            final canSubmit = _meetsWordCount(value.text);
+            return AnimatedSwitcher(
+              duration: const Duration(milliseconds: 200),
+              child: canSubmit
+                  ? Padding(
+                    padding: const EdgeInsets.only(bottom: 16),
+                    child: PrimarySolidButton(
+                        key: const ValueKey('title-cta'),
+                        onPressed: _submit,
+                        label: ctaLabel,
+                      ),
+                  )
+                  : const SizedBox(key: ValueKey('title-cta-empty')),
+            );
+          },
         ),
       ],
+    );
+  }
+}
+
+class _DueDateChip extends StatelessWidget {
+  const _DueDateChip({required this.date, required this.onClear});
+
+  final DateTime date;
+  final VoidCallback onClear;
+
+  String _formatted() {
+    final now = DateTime.now();
+    final today = DateTime(now.year, now.month, now.day);
+    final normalized = DateTime(date.year, date.month, date.day);
+    final diff = normalized.difference(today).inDays;
+    final suffix = switch (diff) {
+      0 => 'Today',
+      1 => 'Tomorrow',
+      -1 => 'Yesterday',
+      _ => DateFormat('EEE').format(normalized),
+    };
+    return '${DateFormat('d MMM').format(normalized)}, $suffix';
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final color = context.themes.colors;
+    final textStyle = context.themes.textStyles;
+
+    return Container(
+      padding: EdgeInsets.symmetric(horizontal: 8.w, vertical: 6.h),
+      decoration: BoxDecoration(
+        color: color.bgColors.bgWhite,
+        borderRadius: BorderRadius.circular(999),
+        border: Border.all(color: color.button.bgGrey200),
+      ),
+      child: Row(
+        mainAxisSize: MainAxisSize.min,
+        children: [
+          Container(
+            width: 28.w,
+            height: 28.w,
+            alignment: Alignment.center,
+            decoration: BoxDecoration(
+              color: color.textColors.textBrand700.withValues(alpha: 0.12),
+              borderRadius: BorderRadius.circular(8.r),
+            ),
+            child: Icon(
+              Icons.calendar_today_outlined,
+              size: 14.r,
+              color: color.textColors.textBrand700,
+            ),
+          ),
+          SizedBox(width: 10.w),
+          Text(
+            _formatted(),
+            style: textStyle.body.cDMBody14.copyWith(
+              color: color.textColors.textBlack,
+            ),
+          ),
+          SizedBox(width: 8.w),
+          GestureDetector(
+            onTap: onClear,
+            behavior: HitTestBehavior.opaque,
+            child: Padding(
+              padding: EdgeInsets.all(4.r),
+              child: Icon(
+                Icons.close,
+                size: 16.r,
+                color: color.textColors.textBlack,
+              ),
+            ),
+          ),
+        ],
+      ),
     );
   }
 }
