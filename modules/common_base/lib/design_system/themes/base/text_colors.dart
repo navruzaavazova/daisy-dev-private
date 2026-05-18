@@ -46,4 +46,6 @@ abstract class TextColors {
   Color get textGrey300;
 
   Color get textBlack;
+
+  Color get textPrimary600;
 }

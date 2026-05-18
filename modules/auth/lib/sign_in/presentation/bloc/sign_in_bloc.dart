@@ -36,10 +36,7 @@ class SignInBloc extends BaseBloc<SignInEvent, SignInState> {
       onFailure: (f) => emit(
         state.copyWith(
           error: f,
-          nonFieldErrors:
-              f is ServerFailure ? f.errorDto?.nonFieldErrors : null,
-          email: f is ServerFailure ? f.errorDto?.email : null,
-          password: f is ServerFailure ? f.errorDto?.password : null,
+          message: f.message,
           signInStatus: Statuses.error,
         ),
       ),

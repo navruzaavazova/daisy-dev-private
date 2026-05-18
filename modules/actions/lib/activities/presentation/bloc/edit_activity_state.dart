@@ -8,7 +8,7 @@ abstract class EditActivityState with _$EditActivityState {
     @Default(Statuses.initial) Statuses deleteStatus,
     DateTime? startDate,
     DateTime? endDate,
-    List<String>? eventError,
+    String? message,
     Failure? error,
   }) = _EditActivityState;
   const EditActivityState._();

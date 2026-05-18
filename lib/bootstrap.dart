@@ -4,6 +4,7 @@ import 'package:common_base/common_base.dart';
 import 'package:daisy_ai/app.dart';
 import 'package:firebase_core/firebase_core.dart';
 import 'package:firebase_crashlytics/firebase_crashlytics.dart';
+import 'core_di_module.dart';
 import 'firebase_options.dart';
 import 'package:flutter/material.dart';
 import 'package:main/main.dart';
@@ -24,7 +25,6 @@ Future<void> initializeApp({Flavor? flavor}) async {
   await BaseDiModule.initDi(coreDiModule);
 
   FlowEngineBootstrap.initialize(GetIt.instance);
-
 
   await Firebase.initializeApp(
     options: DefaultFirebaseOptions.currentPlatform,

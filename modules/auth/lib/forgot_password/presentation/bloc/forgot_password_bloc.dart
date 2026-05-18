@@ -37,7 +37,7 @@ class ForgotPasswordBloc
       onFailure: (f) {
         emit(
           state.copyWith(
-            emailError: f is ServerFailure ? f.errorDto?.email : null,
+            message: f.message,
             error: f,
             status: Statuses.error,
           ),

@@ -30,7 +30,10 @@ class _CreateAccountScreenState extends State<CreateAccountScreen> {
           ),
         ),
         Padding(
-          padding: EdgeInsets.symmetric(horizontal: 20.w, vertical: 10.h),
+          padding: EdgeInsets.symmetric(
+            horizontal: 20.w,
+            vertical: 10.h,
+          ),
           child: SafeArea(
             child: Column(
               children: [
@@ -121,8 +124,11 @@ class _CreateAccountScreenState extends State<CreateAccountScreen> {
                 ),
                 SizedBox(height: 16.h),
                 PlatformsForm(
-                  navigateToHome: () {},
-                  navigateToBack: () {},
+                  navigateToHome: () => widget.router.navigateToMain(
+                    context: context,
+                    skipVerify: true,
+                  ),
+                  navigateToBack: () => widget.router.navigateToBack(context),
                 ),
                 SizedBox(height: 20.h),
                 Row(

@@ -15,13 +15,37 @@ class SignUpRepositoryImpl implements SignUpRepository {
       SignUpRequestDto(
         firstName: params.firstName,
         email: params.email,
+        lastName: params.lastName,
+        age: params.age,
+        gender: params.gender,
         password: params.password,
         confirmPassword: params.confirmPassword,
       ),
     );
-    if(response == null) {
+    if (response == null) {
       throw Exception('Sign up failed');
     }
     await _localDataSource.saveUserData(response);
+  }
+
+  @override
+  Future<String?> resendOtp(ResendOtpUseCaseParams params) async {
+    final response = await _remoteDataSource.resendOtp(
+      ResendOtpRequestDto(
+        email: params.email,
+      ),
+    );
+    return response?.message;
+  }
+
+  @override
+  Future<bool?> verifyOtp(VerifyOtpUseCaseParams params) async {
+    final response = await _remoteDataSource.verifyOtp(
+      VerifyOtpRequestDto(
+        email: params.email,
+        otpCode: params.otp,
+      ),
+    );
+    return response?.otpValid;
   }
 }

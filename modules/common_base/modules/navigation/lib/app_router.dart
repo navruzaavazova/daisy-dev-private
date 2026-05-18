@@ -12,11 +12,11 @@ class AppRouter extends RootStackRouter {
   final List<CustomRoute> routes = [
     CustomRoute(
       page: SplashScreenRoute.page,
+      initial: true,
       path: RoutesPath.splash,
     ),
     CustomRoute(
       page: WelcomeScreenRoute.page,
-      initial: true,
       path: RoutesPath.onboardingWelcome,
     ),
     CustomRoute(

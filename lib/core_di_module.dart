@@ -142,5 +142,6 @@ class CoreDiModule extends BaseDiModule {
     const ActivitiesDiModule().initModule(getIt);
     const PushNotificationDiModule().initModule(getIt);
     const ProfileDiModule().initModule(getIt);
+    const SignUpFormDiModule().initModule(getIt);
   }
 }

@@ -15,7 +15,7 @@ T _$identity<T>(T value) => value;
 /// @nodoc
 mixin _$ForgotPasswordState {
   Failure? get error;
-  List<String>? get emailError;
+  String? get message;
   Statuses get status;
 
   /// Create a copy of ForgotPasswordState
@@ -32,18 +32,16 @@ mixin _$ForgotPasswordState {
         (other.runtimeType == runtimeType &&
             other is ForgotPasswordState &&
             (identical(other.error, error) || other.error == error) &&
-            const DeepCollectionEquality()
-                .equals(other.emailError, emailError) &&
+            (identical(other.message, message) || other.message == message) &&
             (identical(other.status, status) || other.status == status));
   }
 
   @override
-  int get hashCode => Object.hash(runtimeType, error,
-      const DeepCollectionEquality().hash(emailError), status);
+  int get hashCode => Object.hash(runtimeType, error, message, status);
 
   @override
   String toString() {
-    return 'ForgotPasswordState(error: $error, emailError: $emailError, status: $status)';
+    return 'ForgotPasswordState(error: $error, message: $message, status: $status)';
   }
 }
 
@@ -53,7 +51,7 @@ abstract mixin class $ForgotPasswordStateCopyWith<$Res> {
           ForgotPasswordState value, $Res Function(ForgotPasswordState) _then) =
       _$ForgotPasswordStateCopyWithImpl;
   @useResult
-  $Res call({Failure? error, List<String>? emailError, Statuses status});
+  $Res call({Failure? error, String? message, Statuses status});
 }
 
 /// @nodoc
@@ -70,7 +68,7 @@ class _$ForgotPasswordStateCopyWithImpl<$Res>
   @override
   $Res call({
     Object? error = freezed,
-    Object? emailError = freezed,
+    Object? message = freezed,
     Object? status = null,
   }) {
     return _then(_self.copyWith(
@@ -78,10 +76,10 @@ class _$ForgotPasswordStateCopyWithImpl<$Res>
           ? _self.error
           : error // ignore: cast_nullable_to_non_nullable
               as Failure?,
-      emailError: freezed == emailError
-          ? _self.emailError
-          : emailError // ignore: cast_nullable_to_non_nullable
-              as List<String>?,
+      message: freezed == message
+          ? _self.message
+          : message // ignore: cast_nullable_to_non_nullable
+              as String?,
       status: null == status
           ? _self.status
           : status // ignore: cast_nullable_to_non_nullable
@@ -183,14 +181,14 @@ extension ForgotPasswordStatePatterns on ForgotPasswordState {
 
   @optionalTypeArgs
   TResult maybeWhen<TResult extends Object?>(
-    TResult Function(Failure? error, List<String>? emailError, Statuses status)?
+    TResult Function(Failure? error, String? message, Statuses status)?
         $default, {
     required TResult orElse(),
   }) {
     final _that = this;
     switch (_that) {
       case _ForgotPasswordState() when $default != null:
-        return $default(_that.error, _that.emailError, _that.status);
+        return $default(_that.error, _that.message, _that.status);
       case _:
         return orElse();
     }
@@ -211,13 +209,12 @@ extension ForgotPasswordStatePatterns on ForgotPasswordState {
 
   @optionalTypeArgs
   TResult when<TResult extends Object?>(
-    TResult Function(Failure? error, List<String>? emailError, Statuses status)
-        $default,
+    TResult Function(Failure? error, String? message, Statuses status) $default,
   ) {
     final _that = this;
     switch (_that) {
       case _ForgotPasswordState():
-        return $default(_that.error, _that.emailError, _that.status);
+        return $default(_that.error, _that.message, _that.status);
       case _:
         throw StateError('Unexpected subclass');
     }
@@ -237,14 +234,13 @@ extension ForgotPasswordStatePatterns on ForgotPasswordState {
 
   @optionalTypeArgs
   TResult? whenOrNull<TResult extends Object?>(
-    TResult? Function(
-            Failure? error, List<String>? emailError, Statuses status)?
+    TResult? Function(Failure? error, String? message, Statuses status)?
         $default,
   ) {
     final _that = this;
     switch (_that) {
       case _ForgotPasswordState() when $default != null:
-        return $default(_that.error, _that.emailError, _that.status);
+        return $default(_that.error, _that.message, _that.status);
       case _:
         return null;
     }
@@ -255,24 +251,13 @@ extension ForgotPasswordStatePatterns on ForgotPasswordState {
 
 class _ForgotPasswordState extends ForgotPasswordState {
   const _ForgotPasswordState(
-      {this.error,
-      final List<String>? emailError,
-      this.status = Statuses.initial})
-      : _emailError = emailError,
-        super._();
+      {this.error, this.message, this.status = Statuses.initial})
+      : super._();
 
   @override
   final Failure? error;
-  final List<String>? _emailError;
   @override
-  List<String>? get emailError {
-    final value = _emailError;
-    if (value == null) return null;
-    if (_emailError is EqualUnmodifiableListView) return _emailError;
-    // ignore: implicit_dynamic_type
-    return EqualUnmodifiableListView(value);
-  }
-
+  final String? message;
   @override
   @JsonKey()
   final Statuses status;
@@ -292,18 +277,16 @@ class _ForgotPasswordState extends ForgotPasswordState {
         (other.runtimeType == runtimeType &&
             other is _ForgotPasswordState &&
             (identical(other.error, error) || other.error == error) &&
-            const DeepCollectionEquality()
-                .equals(other._emailError, _emailError) &&
+            (identical(other.message, message) || other.message == message) &&
             (identical(other.status, status) || other.status == status));
   }
 
   @override
-  int get hashCode => Object.hash(runtimeType, error,
-      const DeepCollectionEquality().hash(_emailError), status);
+  int get hashCode => Object.hash(runtimeType, error, message, status);
 
   @override
   String toString() {
-    return 'ForgotPasswordState(error: $error, emailError: $emailError, status: $status)';
+    return 'ForgotPasswordState(error: $error, message: $message, status: $status)';
   }
 }
 
@@ -315,7 +298,7 @@ abstract mixin class _$ForgotPasswordStateCopyWith<$Res>
       __$ForgotPasswordStateCopyWithImpl;
   @override
   @useResult
-  $Res call({Failure? error, List<String>? emailError, Statuses status});
+  $Res call({Failure? error, String? message, Statuses status});
 }
 
 /// @nodoc
@@ -332,7 +315,7 @@ class __$ForgotPasswordStateCopyWithImpl<$Res>
   @pragma('vm:prefer-inline')
   $Res call({
     Object? error = freezed,
-    Object? emailError = freezed,
+    Object? message = freezed,
     Object? status = null,
   }) {
     return _then(_ForgotPasswordState(
@@ -340,10 +323,10 @@ class __$ForgotPasswordStateCopyWithImpl<$Res>
           ? _self.error
           : error // ignore: cast_nullable_to_non_nullable
               as Failure?,
-      emailError: freezed == emailError
-          ? _self._emailError
-          : emailError // ignore: cast_nullable_to_non_nullable
-              as List<String>?,
+      message: freezed == message
+          ? _self.message
+          : message // ignore: cast_nullable_to_non_nullable
+              as String?,
       status: null == status
           ? _self.status
           : status // ignore: cast_nullable_to_non_nullable

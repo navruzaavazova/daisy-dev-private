@@ -50,6 +50,11 @@ class _OnboardingVoiceScreenState extends State<OnboardingVoiceScreen> {
     if (value.trim().isEmpty) return;
 
     FocusScope.of(context).unfocus();
+    context.read<SignUpFormBloc>().add(
+          AgeSignUpFormEvent(
+            age: int.parse(value),
+          ),
+        );
     widget.router.navigateToInteract(context);
   }
 

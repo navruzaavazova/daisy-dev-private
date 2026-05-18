@@ -19,7 +19,12 @@ dependencies:
   firebase_core: 4.2.0
   firebase_crashlytics: 5.0.3
   firebase_analytics: 12.0.3
-  timezone: ^0.9.0 
+  talker: 4.9.2
+  talker_dio_logger: 4.9.2
+  shared_preferences: 2.5.3
+  connectivity_plus: 6.1.4
+
+  timezone: ^0.10.1
   common_base:
     path: modules/common_base
   navigation:
@@ -50,6 +55,12 @@ dependencies:
     path: modules/ai_assistant/
   reports:
     path: modules/reports/
+  notification:
+    path: modules/notification/
+  network:
+    path: modules/common_base/modules/network/
+  tokens:
+    path: modules/common_base/modules/tokens/
 
 dependency_overrides:
   pub_updater: ^0.4.0

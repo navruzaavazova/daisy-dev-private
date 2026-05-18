@@ -29,25 +29,22 @@ class SignUpBloc extends BaseBloc<SignUpEvent, SignUpState> {
       SignUpUseCaseParams(
         firstName: event.firstName,
         email: event.email,
+        lastName: event.lastName,
+        age: event.age,
+        gender: event.gender,
         password: event.password,
         confirmPassword: event.confirmPassword,
       ),
     );
     result.fold(
       onFailure: (f) {
-        if (f is ServerFailure) {
-          /// TODO: переделать!
-          emit(
-            state.copyWith(
-              error: f,
-              email: f.errorDto?.email,
-              password: f.errorDto?.password,
-              confirmPassword: f.errorDto?.confirmPassword,
-              name: f.errorDto?.firstName,
-              signUpStatus: Statuses.error,
-            ),
-          );
-        }
+        emit(
+          state.copyWith(
+            signUpStatus: Statuses.error,
+            error: f,
+            errorMessage: f.message,
+          ),
+        );
       },
       onSuccess: (s) => emit(
         state.copyWith(

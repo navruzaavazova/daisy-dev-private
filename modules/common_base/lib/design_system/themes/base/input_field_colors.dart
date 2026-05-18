@@ -14,4 +14,6 @@ abstract class InputFieldColors {
   Color get activeColor;
 
   Color get cursorColor;
+
+  Color get borderError;
 }

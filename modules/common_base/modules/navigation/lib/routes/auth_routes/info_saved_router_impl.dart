@@ -8,6 +8,11 @@ class InfoSavedRouterImpl implements InfoSavedRouter {
   void navigateToBack(BuildContext context) => context.router.pop();
 
   @override
+  void navigateToSignIn(BuildContext context) => context.router.replace(
+        SignInScreenRoute(),
+      );
+
+  @override
   void navigateToHome({
     required BuildContext context,
     required bool skipVerify,

@@ -1,6 +1,5 @@
 import 'package:auth/auth.dart';
 import 'package:auto_route/auto_route.dart';
-import 'package:common_base/common_base.dart';
 import 'package:flutter/material.dart';
 import 'package:navigation/navigation.dart';
 
@@ -8,25 +7,15 @@ import 'package:navigation/navigation.dart';
 class SignUpScreenWrapper extends StatelessWidget {
   const SignUpScreenWrapper({
     super.key,
-    this.module = const SignUpDiModule(),
+
   });
 
-  final SignUpDiModule module;
+
 
   @override
   Widget build(BuildContext context) {
-    return DiScopeWidget(
-      module: module,
-      child: BlocDisposer<SignUpBloc>(
-          create: (_) => module.get<SignUpBloc>(),
-          builder: (_, bloc) {
-            return BlocProvider<SignUpBloc>(
-              create: (_) => bloc,
-              child: SignUpScreen(
-                router: SignUpRouterImpl(),
-              ),
-            );
-          }),
+    return SignUpScreen(
+      router: SignUpRouterImpl(),
     );
   }
 }

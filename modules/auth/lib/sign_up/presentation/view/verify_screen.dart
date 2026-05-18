@@ -8,9 +8,11 @@ class VerifyScreen extends StatefulWidget {
   const VerifyScreen({
     super.key,
     required this.router,
+    required this.email,
   });
 
   final VerifyScreenRouter router;
+  final String email;
 
   @override
   State<VerifyScreen> createState() => _VerifyScreenState();
@@ -41,6 +43,11 @@ class _VerifyScreenState extends State<VerifyScreen> {
     });
   }
 
+  void _restartTimer() {
+    setState(() => _secondsLeft = 600);
+    _startTimer();
+  }
+
   @override
   void initState() {
     super.initState();
@@ -62,103 +69,178 @@ class _VerifyScreenState extends State<VerifyScreen> {
     final locale = context.appLocale;
     final image = Assets.images;
 
-    return Scaffold(
-      resizeToAvoidBottomInset: false,
-      body: Stack(
-        children: [
-          Positioned.fill(
-            child: image.bgSignIn.image(fit: BoxFit.cover),
-          ),
-          SafeArea(
-            child: Padding(
-              padding: EdgeInsets.symmetric(horizontal: 20.w),
-              child: Column(
-                children: [
-                  Padding(
-                    padding: EdgeInsets.symmetric(horizontal: 12.w),
-                    child: Align(
-                      alignment: Alignment.centerLeft,
-                      child: Text(
-                        locale.verifyUsingOTP,
-                        style: textStyle.heading.cDSBHead36.copyWith(
-                          color: color.textColors.textBrand700,
+    return BlocConsumer<VerifyCodeBloc, VerifyCodeState>(
+      listenWhen: (previous, current) =>
+          previous.verifyCodeStatus != current.verifyCodeStatus ||
+          previous.resendCodeStatus != current.resendCodeStatus,
+      listener: (context, state) {
+        if (state.verifyCodeStatus == Statuses.success &&
+            state.otpValid == true) {
+          widget.router.navigateToInfoSaved(context);
+        }
+        if (state.resendCodeStatus == Statuses.success) {
+          _restartTimer();
+        }
+      },
+      builder: (context, state) {
+        final isVerifying = state.verifyCodeStatus == Statuses.loading;
+        final isResending = state.resendCodeStatus == Statuses.loading;
+        final isTimerFinished = _secondsLeft == 0;
+        final hasOtpError = state.verifyCodeStatus == Statuses.error ||
+            (state.verifyCodeStatus == Statuses.success &&
+                state.otpValid == false);
+
+        return Scaffold(
+          resizeToAvoidBottomInset: false,
+          body: Stack(
+            children: [
+              Positioned.fill(
+                child: image.bgSignIn.image(fit: BoxFit.cover),
+              ),
+              SafeArea(
+                child: Padding(
+                  padding: EdgeInsets.symmetric(horizontal: 20.w),
+                  child: Column(
+                    children: [
+                      Padding(
+                        padding: EdgeInsets.symmetric(horizontal: 12.w),
+                        child: Align(
+                          alignment: Alignment.centerLeft,
+                          child: Text(
+                            locale.verifyUsingOTP,
+                            style: textStyle.heading.cDSBHead36.copyWith(
+                              color: color.textColors.textBrand700,
+                            ),
+                          ),
                         ),
                       ),
-                    ),
-                  ),
-                  SizedBox(height: 14.h),
-                  Divider(
-                    height: 1.h,
-                    color: color.progressColors.lineGrey400,
-                    indent: 12.w,
-                    endIndent: 12.w,
-                  ),
-                  image.lockImage.image(
-                    fit: BoxFit.contain,
-                    width: 150.h,
-                    height: 150.h,
-                  ),
-                  Text(
-                    locale.weveSentVerificationCode,
-                    textAlign: TextAlign.center,
-                    style: textStyle.body.gRBody20.copyWith(
-                      fontSize: 14.sp,
-                    ),
-                  ),
-                  Text(
-                    "example@gmail.com",
-                    textAlign: TextAlign.center,
-                    style: textStyle.body.gRBody20.copyWith(
-                      color: color.textColors.textTertiary600,
-                      fontSize: 14.sp,
-                    ),
-                  ),
-                  Center(
-                    child: ConstrainedBox(
-                      constraints: BoxConstraints(maxWidth: 230.w),
-                      child: Text(
-                        locale.pleaseCheck,
+                      SizedBox(height: 14.h),
+                      Divider(
+                        height: 1.h,
+                        color: color.progressColors.lineGrey400,
+                        indent: 12.w,
+                        endIndent: 12.w,
+                      ),
+                      image.lockImage.image(
+                        fit: BoxFit.contain,
+                        width: 150.h,
+                        height: 150.h,
+                      ),
+                      Text(
+                        locale.weveSentVerificationCode,
                         textAlign: TextAlign.center,
                         style: textStyle.body.gRBody20.copyWith(
                           fontSize: 14.sp,
                         ),
                       ),
-                    ),
-                  ),
-                  Padding(
-                    padding: EdgeInsets.only(top: 23.h, bottom: 10.h),
-                    child: PinputField(
-                      fillColor: color.button.secondary50,
-                      length: 4,
-                      width: 78.02.w,
-                      height: 78.02.h,
-                      otpController: otpController,
-                      otpFocusNode: otpFocusNode,
-                      textStyle: textStyle.body.sfMBody20.copyWith(
-                        fontSize: 40.sp,
+                      Text(
+                        widget.email,
+                        textAlign: TextAlign.center,
+                        style: textStyle.body.gRBody20.copyWith(
+                          color: color.textColors.textTertiary600,
+                          fontSize: 14.sp,
+                        ),
                       ),
-                      borderColor: color.button.brand200,
-                      onChanged: (value) {
-                        setState(() {});
-                      },
-                      onCompleted: (value) {
-                        widget.router.navigateToInfoSaved(context);
-                      },
-                    ),
+                      Center(
+                        child: ConstrainedBox(
+                          constraints: BoxConstraints(maxWidth: 230.w),
+                          child: Text(
+                            locale.pleaseCheck,
+                            textAlign: TextAlign.center,
+                            style: textStyle.body.gRBody20.copyWith(
+                              fontSize: 14.sp,
+                            ),
+                          ),
+                        ),
+                      ),
+                      Padding(
+                        padding: EdgeInsets.only(top: 23.h, bottom: 10.h),
+                        child: PinputField(
+                          errorText: hasOtpError
+                              ? state.errorMessage ?? 'Invalid OTP code'
+                              : null,
+                          fillColor: color.button.secondary50,
+                          length: 4,
+                          width: 78.02.w,
+                          height: 78.02.h,
+                          otpController: otpController,
+                          otpFocusNode: otpFocusNode,
+                          textStyle: textStyle.body.sfMBody20.copyWith(
+                            fontSize: 40.sp,
+                          ),
+                          borderColor: color.button.brand200,
+                          onChanged: (value) {
+                            setState(() {});
+                          },
+                          onCompleted: (value) {
+                            if (!isVerifying) {
+                              context.read<VerifyCodeBloc>().add(
+                                    SetVerifyCodeEvent(
+                                      email: widget.email,
+                                      otp: value,
+                                    ),
+                                  );
+                            }
+                          },
+                        ),
+                      ),
+                      if (isVerifying) ...[
+                        SizedBox(height: 8.h),
+                        SizedBox(
+                          width: 20.w,
+                          height: 20.h,
+                          child: CircularProgressIndicator(
+                            strokeWidth: 2,
+                            color: color.button.brand200,
+                          ),
+                        ),
+                      ],
+                      if (!isTimerFinished)
+                        Text(
+                          "${locale.resendOTP} $formattedTime ${locale.sec}",
+                          style: textStyle.body.sfMBody14.copyWith(
+                            fontSize: 12.sp,
+                            color: color.textColors.textGray600,
+                          ),
+                        )
+                      else
+                        Row(
+                          mainAxisAlignment: MainAxisAlignment.center,
+                          children: [
+                            Text(
+                              "Didn’t receive the code? ",
+                              style: textStyle.body.sfMBody14.copyWith(
+                                fontSize: 12.sp,
+                                color: color.textColors.textGray600,
+                              ),
+                            ),
+                            GestureDetector(
+                              onTap: isResending
+                                  ? null
+                                  : () {
+                                      context.read<VerifyCodeBloc>().add(
+                                            ResendCodeEvent(
+                                                email: widget.email),
+                                          );
+                                    },
+                              child: Text(
+                                'Resend it.',
+                                style: textStyle.body.sfMBody14.copyWith(
+                                  fontSize: 12.sp,
+                                  color: color.textColors.textBrand700,
+                                ),
+                              ),
+                            ),
+                          ],
+                        ),
+                    ],
                   ),
-                  Text(
-                    "${locale.resendOTP} $formattedTime ${locale.sec}",
-                    style: textStyle.body.sfMBody14.copyWith(
-                      fontSize: 12.sp,
-                      color: color.textColors.textGray600,
-                    ),
-                  ),
-                ],
+                ),
               ),
-            ),
+            ],
           ),
-        ],
-      ),
+        );
+      },
     );
   }
 }

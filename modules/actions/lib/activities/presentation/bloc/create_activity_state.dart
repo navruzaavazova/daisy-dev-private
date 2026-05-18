@@ -7,7 +7,7 @@ abstract class CreateActivityState with _$CreateActivityState {
     ActivityResponseModel? activities,
     DateTime? startDate,
     DateTime? endDate,
-    List<String>? eventError,
+    String? message,
     Failure? error,
   }) = _CreateActivityState;
   const CreateActivityState._();

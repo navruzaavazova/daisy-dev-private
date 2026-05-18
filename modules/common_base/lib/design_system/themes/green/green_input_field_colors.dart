@@ -12,7 +12,7 @@ class GreenInputFieldColors extends InputFieldColors {
   Color get greyBorder => DaisyThemeColors.greyScale300;
 
   @override
-  Color get inputError => DaisyThemeColors.red400;
+  Color get inputError => DaisyThemeColors.primary50;
 
   @override
   Color get activeColor => DaisyThemeColors.strong950;
@@ -22,4 +22,7 @@ class GreenInputFieldColors extends InputFieldColors {
 
   @override
   Color get cursorColor => DaisyThemeColors.strong950;
+
+  @override
+  Color get borderError => DaisyThemeColors.primary400;
 }

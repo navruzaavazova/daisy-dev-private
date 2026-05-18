@@ -9,15 +9,15 @@ part 'verify_otp_bloc.freezed.dart';
 
 class VerifyOtpBloc extends BaseBloc<VerifyOtpEvent, VerifyOtpState> {
   VerifyOtpBloc({
-    required VerifyOtpUseCase verifyOtpUseCase,
-  })  : _verifyOtpUseCase = verifyOtpUseCase,
+    required VerifyResetOtpUseCase verifyResetOtpUseCase,
+  })  : _verifyResetOtpUseCase = verifyResetOtpUseCase,
         super(VerifyOtpState()) {
     on<SetVerifyOtpEvent>(_verifyOtp);
     on<SetOtpCompletedEvent>(_otpCompleted);
     on<ResetVerifyOtpEvent>(_resetOtp);
   }
 
-  final VerifyOtpUseCase _verifyOtpUseCase;
+  final VerifyResetOtpUseCase _verifyResetOtpUseCase;
 
   Future<void> _verifyOtp(
       SetVerifyOtpEvent event, Emitter<VerifyOtpState> emit) async {
@@ -27,8 +27,8 @@ class VerifyOtpBloc extends BaseBloc<VerifyOtpEvent, VerifyOtpState> {
       ),
     );
 
-    final result = await _verifyOtpUseCase(
-      VerifyOtpUseCaseParams(
+    final result = await _verifyResetOtpUseCase(
+      VerifyResetOtpUseCaseParams(
         email: event.email,
         otpCode: state.otpValue ?? '',
       ),
@@ -37,7 +37,7 @@ class VerifyOtpBloc extends BaseBloc<VerifyOtpEvent, VerifyOtpState> {
     result.fold(
       onFailure: (f) => emit(
         state.copyWith(
-          errorDetail: f is ServerFailure ? f.errorDto?.detail : null,
+          errorDetail: f.message,
           error: f,
           status: Statuses.error,
         ),

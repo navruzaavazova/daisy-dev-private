@@ -6,13 +6,15 @@ import 'package:navigation/navigation.dart';
 class SplashRouterImpl implements SplashRouter {
   @override
   void navigateToStart(BuildContext context) => context.router.replace(
-        StartScreenRoute(),
+        WelcomeScreenRoute(),
       );
 
   @override
   void navigateToMain(
           {required BuildContext context, required bool skipVerify}) =>
       context.router.replace(
-        HomeScreenRoute(skipVerify: skipVerify),
+        HomeScreenRoute(
+          skipVerify: skipVerify,
+        ),
       );
 }
