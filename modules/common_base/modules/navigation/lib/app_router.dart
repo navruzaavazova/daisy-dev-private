@@ -156,6 +156,22 @@ class AppRouter extends RootStackRouter {
       path: RoutesPath.health,
     ),
     CustomRoute(
+      page: HealthConnectionScreenRoute.page,
+      path: RoutesPath.healthConnection,
+    ),
+    CustomRoute(
+      page: DeviceConnectionScreenRoute.page,
+      path: RoutesPath.deviceConnection,
+    ),
+    CustomRoute(
+      page: BluetoothSearchScreenRoute.page,
+      path: RoutesPath.bluetoothSearch,
+    ),
+    CustomRoute(
+      page: BluetoothPairingScreenRoute.page,
+      path: RoutesPath.bluetoothPairing,
+    ),
+    CustomRoute(
       page: LeisureScreenRoute.page,
       path: RoutesPath.leisure,
     ),

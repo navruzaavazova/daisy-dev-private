@@ -13,6 +13,8 @@ abstract class ButtonColors {
 
   Color get bgDark200;
 
+  Color get info50;
+
   Color get brandMain;
 
   Color get bgGrey200;
@@ -31,6 +33,8 @@ abstract class ButtonColors {
 
   Color get tertiary300;
 
+  Color get secondary400;
+
   Color get secondary500;
 
   Color get bgSub;
@@ -46,4 +50,22 @@ abstract class ButtonColors {
   Color get redDash;
 
   Color get orangeDash;
+
+  Color get primary500;
+
+  Color get heartGreen;
+
+  Color get bloodWhite;
+
+  Color get strokeSoft200;
+
+  Color get bgSub300;
+
+  Color get brown100;
+
+  Color get blue100;
+
+  Color get teal200;
 }
+
+///create getter upper

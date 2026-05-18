@@ -47,6 +47,10 @@ abstract class RoutesPath {
   static const String leisureActivity = '/leisureActivity';
 
   static const String health = '/health';
+  static const String healthConnection = '/healthConnection';
+  static const String deviceConnection = '/deviceConnection';
+  static const String bluetoothSearch = '/bluetoothSearch';
+  static const String bluetoothPairing = '/bluetoothPairing';
 
   static const String subscriptionStatus = '/subscriptionStatus';
   static const String upgradePlan = '/upgradePlan';

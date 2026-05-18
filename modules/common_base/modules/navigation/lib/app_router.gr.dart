@@ -1014,8 +1014,11 @@ class HealthScreenRoute extends _i66.PageRouteInfo<HealthScreenRouteArgs> {
   static _i66.PageInfo page = _i66.PageInfo(
     name,
     builder: (data) {
-      final args = data.argsAs<HealthScreenRouteArgs>(
-        orElse: () => const HealthScreenRouteArgs(),
+      final args = data.argsAs<HealthScreenRouteArgs>();
+      return _i24.HealthScreenWrapper(
+        isNewUser: args.isNewUser,
+        module: args.module,
+        key: args.key,
       );
       return _i24.HealthScreenWrapper(key: args.key, module: args.module);
     },
@@ -1024,6 +1027,8 @@ class HealthScreenRoute extends _i66.PageRouteInfo<HealthScreenRouteArgs> {
 
 class HealthScreenRouteArgs {
   const HealthScreenRouteArgs({
+    required this.isNewUser,
+    this.module = const _i12.HealthDiModule(),
     this.key,
     this.module = const _i12.AppleHealthDiModule(),
   });

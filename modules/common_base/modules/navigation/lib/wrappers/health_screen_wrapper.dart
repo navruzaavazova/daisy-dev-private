@@ -6,24 +6,31 @@ import 'package:navigation/navigation.dart';
 
 @RoutePage()
 class HealthScreenWrapper extends StatelessWidget {
-  const HealthScreenWrapper(
-      {super.key, this.module = const AppleHealthDiModule()});
-  final AppleHealthDiModule module;
+  const HealthScreenWrapper({
+    required this.isNewUser,
+    this.module = const HealthDiModule(),
+    super.key,
+  });
+  final bool isNewUser;
+  final HealthDiModule module;
 
   @override
   Widget build(BuildContext context) {
     return DiScopeWidget(
       module: module,
-      child: BlocDisposer<AppleHealthBloc>(
-        create: (context) => module.get<AppleHealthBloc>(),
-        builder: (_, bloc) {
-          return BlocProvider<AppleHealthBloc>(
-            create: (_) => bloc,
-            child: HealthScreen(
-              router: HealthRouterImpl(),
-            ),
-          );
-        },
+      child: MultiBlocProvider(
+        providers: [
+          BlocProvider<AppleHealthBloc>(
+            create: (_) => module.get<AppleHealthBloc>(),
+          ),
+          BlocProvider<HealthDashboardBloc>(
+            create: (_) => module.get<HealthDashboardBloc>(),
+          ),
+        ],
+        child: HealthScreen(
+          isNewUser: isNewUser,
+          router: HealthRouterImpl(),
+        ),
       ),
     );
   }

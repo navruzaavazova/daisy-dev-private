@@ -4,21 +4,22 @@ import 'package:flutter/material.dart';
 class GlowingButton extends StatelessWidget {
   const GlowingButton({
     required this.child,
-    required this.onPressed,
     required this.borderRadius,
     required this.height,
     required this.width,
     required this.glassColor,
     this.borderColor,
+    this.onPressed,
     super.key,
   });
 
   final Widget child;
-  final VoidCallback onPressed;
+
   final double borderRadius;
   final double height;
   final double width;
   final Color glassColor;
+  final VoidCallback? onPressed;
   final Color? borderColor;
 
   @override

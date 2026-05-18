@@ -48,8 +48,10 @@ class MicAccessScreen extends StatelessWidget {
           ),
         ),
         Positioned.fill(
-          child: Assets.images.backgroundUp
-              .image(fit: BoxFit.cover, opacity: AlwaysStoppedAnimation(0.8)),
+          child: Assets.images.backgroundUp.image(
+            fit: BoxFit.cover,
+            opacity: AlwaysStoppedAnimation(0.8),
+          ),
         ),
         Scaffold(
           backgroundColor: Colors.transparent,
@@ -127,7 +129,7 @@ class MicAccessScreen extends StatelessWidget {
                   ),
                   Spacer(),
                   GestureDetector(
-                    onTap: ()=> router.navigateToTermsPolicy(context),
+                    onTap: () => router.navigateToTermsPolicy(context),
                     child: Text(
                       locale.skipForNow,
                       style: textStyle.body.pLBody16,

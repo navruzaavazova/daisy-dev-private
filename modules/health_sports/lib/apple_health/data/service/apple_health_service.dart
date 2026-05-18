@@ -6,23 +6,53 @@ class AppleHealthService {
   final Health _health = Health();
 
   Future<bool> requestPermissions() async {
-    final types = _commonTypes;
+    final types = _importTypes;
     final permissions = types.map((e) => HealthDataAccess.READ).toList();
     return _health.requestAuthorization(types, permissions: permissions);
   }
 
   Future<List<ActivityHealthRecord>> fetchHealthData() async {
+    return _fetchHealthData(types: _importTypes);
+  }
+
+  Future<HealthDashboardMetrics> fetchDashboardMetrics() async {
+    final records = await _fetchHealthData(
+      types: _dashboardTypes,
+      startTime: _startOfToday(),
+    );
+
+    return HealthDashboardMetrics.fromRecords(
+      sourceName: 'Apple Health',
+      records: records,
+    );
+  }
+
+  Future<List<ActivityHealthRecord>> _fetchHealthData({
+    required List<HealthDataType> types,
+    DateTime? startTime,
+    DateTime? endTime,
+  }) async {
     final now = DateTime.now();
-    final start = now.subtract(
-      const Duration(
-        days: 1,
-      ),
-    );
-    final data = await _health.getHealthDataFromTypes(
-      startTime: start,
-      endTime: now,
-      types: _commonTypes,
-    );
+    final start = startTime ??
+        now.subtract(
+          const Duration(
+            days: 1,
+          ),
+        );
+    final data = <HealthDataPoint>[];
+    for (final type in types) {
+      try {
+        final items = await _health.getHealthDataFromTypes(
+          startTime: start,
+          endTime: endTime ?? now,
+          types: [type],
+        );
+        data.addAll(items);
+      } catch (_) {
+        continue;
+      }
+    }
+
     return data
         .map(
           (e) => ActivityHealthRecord(
@@ -37,10 +67,55 @@ class AppleHealthService {
         .toList();
   }
 
-  List<HealthDataType> get _commonTypes => [
+  DateTime _startOfToday() {
+    final now = DateTime.now();
+    return DateTime(now.year, now.month, now.day);
+  }
+
+  List<HealthDataType> get _importTypes => [
         HealthDataType.STEPS,
         HealthDataType.HEART_RATE,
         HealthDataType.WORKOUT,
+        HealthDataType.SLEEP_IN_BED,
+        HealthDataType.SLEEP_ASLEEP,
+        HealthDataType.SLEEP_AWAKE,
+        HealthDataType.SLEEP_DEEP,
+        HealthDataType.SLEEP_LIGHT,
+        HealthDataType.SLEEP_REM,
+        HealthDataType.SLEEP_SESSION,
+        HealthDataType.SLEEP_AWAKE_IN_BED,
+        HealthDataType.SLEEP_UNKNOWN,
+        HealthDataType.BLOOD_PRESSURE_DIASTOLIC,
+        HealthDataType.BLOOD_PRESSURE_SYSTOLIC,
+        HealthDataType.TOTAL_CALORIES_BURNED,
+        HealthDataType.ACTIVE_ENERGY_BURNED,
+        HealthDataType.WALKING_SPEED,
+        HealthDataType.DISTANCE_WALKING_RUNNING,
+        HealthDataType.APPLE_MOVE_TIME,
+        HealthDataType.APPLE_STAND_TIME,
+      ];
+
+  List<HealthDataType> get _dashboardTypes => [
+        HealthDataType.STEPS,
+        HealthDataType.HEART_RATE,
+        HealthDataType.WORKOUT,
+        HealthDataType.SLEEP_IN_BED,
+        HealthDataType.SLEEP_ASLEEP,
+        HealthDataType.SLEEP_AWAKE,
+        HealthDataType.SLEEP_DEEP,
+        HealthDataType.SLEEP_LIGHT,
+        HealthDataType.SLEEP_REM,
+        HealthDataType.SLEEP_SESSION,
+        HealthDataType.SLEEP_AWAKE_IN_BED,
+        HealthDataType.SLEEP_UNKNOWN,
+        HealthDataType.BLOOD_PRESSURE_DIASTOLIC,
+        HealthDataType.BLOOD_PRESSURE_SYSTOLIC,
+        HealthDataType.TOTAL_CALORIES_BURNED,
+        HealthDataType.ACTIVE_ENERGY_BURNED,
+        HealthDataType.WALKING_SPEED,
+        HealthDataType.DISTANCE_WALKING_RUNNING,
+        HealthDataType.APPLE_MOVE_TIME,
+        HealthDataType.APPLE_STAND_TIME,
       ];
 }
 
@@ -73,10 +148,9 @@ class ImportAppleHealthService {
     final savedPermission = _permissionStorage.getSyncEnabled();
     bool authorized;
 
-    if (savedPermission == null) {
-      authorized = await requestPermission();
-    } else if (savedPermission == false) {
+    if (savedPermission == false) {
       authorized = await _appleHealthService.requestPermissions();
+      await _permissionStorage.saveSyncEnabled(authorized);
     } else {
       authorized = true;
     }
