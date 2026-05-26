@@ -3,18 +3,14 @@ import 'package:network/network.dart';
 class ApiServiceImpl implements ApiService {
   ApiServiceImpl(
     this._client, {
-    required NetworkInfoService networkInfo,
     required NetworkErrorHandler errorHandler,
     List<Interceptor> interceptors = const [],
-  })  : _errorHandler = errorHandler,
-        _networkInfo = networkInfo {
+  }) : _errorHandler = errorHandler {
     /// Добавление интерсепторов
     _client.interceptors.insertAll(0, interceptors);
   }
 
   final Dio _client;
-
-  final NetworkInfoService _networkInfo;
 
   final NetworkErrorHandler _errorHandler;
 
@@ -166,14 +162,10 @@ class ApiServiceImpl implements ApiService {
     required DataParser<T>? parser,
   }) async {
     return _errorHandler.tryCall<T>(() async {
-      if (await _networkInfo.isConnected) {
-        final response = await request();
-        final data = response.data;
-        if (parser != null) return parser.parse(data);
-        return data;
-      } else {
-        throw const NoConnectionError();
-      }
+      final response = await request();
+      final data = response.data;
+      if (parser != null) return parser.parse(data);
+      return data;
     });
   }
 }

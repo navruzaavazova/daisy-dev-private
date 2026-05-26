@@ -1,21 +1,15 @@
-// ignore_for_file: unused_field
-
 import 'package:common_base/common_base.dart';
 import 'package:jwt_decoder/jwt_decoder.dart';
-import 'package:network/network.dart';
 import 'package:tokens/tokens.dart';
 
 class TokenRepositoryImpl implements TokenRepository {
   const TokenRepositoryImpl({
     required TokensStorage tokenStorage,
-    required NetworkInfoService networkInfoService,
     required TokenRemoteDataSource tokenRemoteDataSource,
   })  : _tokensStorage = tokenStorage,
-        _networkInfoService = networkInfoService,
         _tokenRemoteDataSource = tokenRemoteDataSource;
 
   final TokensStorage _tokensStorage;
-  final NetworkInfoService _networkInfoService;
   final TokenRemoteDataSource _tokenRemoteDataSource;
 
   @override
@@ -47,25 +41,21 @@ class TokenRepositoryImpl implements TokenRepository {
 
   @override
   Future<void> refreshToken() async {
-    final result = await _networkInfoService.isConnected;
-    if (result) {
-      final refreshToken = await _tokensStorage.readRefreshToken();
+    final refreshToken = await _tokensStorage.readRefreshToken();
 
-      if (refreshToken == null) {
-        throw Exception('Refresh token not found');
-      }
-
-      final userTokens =
-          await _tokenRemoteDataSource.getNewTokens(refreshToken);
-      await Future.wait([
-        saveAccessToken(
-          userTokens.access,
-        ),
-        saveRefreshToken(
-          userTokens.refresh,
-        ),
-      ]);
+    if (refreshToken == null) {
+      throw Exception('Refresh token not found');
     }
+
+    final userTokens = await _tokenRemoteDataSource.getNewTokens(refreshToken);
+    await Future.wait([
+      saveAccessToken(
+        userTokens.access,
+      ),
+      saveRefreshToken(
+        userTokens.refresh,
+      ),
+    ]);
   }
 
   @override

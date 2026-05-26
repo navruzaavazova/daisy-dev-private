@@ -40,8 +40,8 @@ class WorkStudyRouterImpl implements WorkStudyRouter {
       context.router.replace(HomeScreenRoute(skipVerify: false));
 
   @override
-  Future<void> navigateToWorkCalendar(BuildContext context) =>
-      context.router.push(const WorkCalendarScreenRoute());
+  Future<DateTime?> navigateToWorkCalendar(BuildContext context) =>
+      context.router.push<DateTime>(WorkCalendarScreenRoute());
 
   @override
   Future<void> navigateToTasksInteraction(BuildContext context) =>

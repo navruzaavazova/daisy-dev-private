@@ -363,6 +363,36 @@ abstract class L10n {
   /// In en, this message translates to:
   /// **'All day'**
   String get allDay;
+
+  /// No description provided for @deleteConfirmMessage.
+  ///
+  /// In en, this message translates to:
+  /// **'Are you sure you want to delete this task? This can\'t be undone.'**
+  String get deleteConfirmMessage;
+
+  /// No description provided for @cancel.
+  ///
+  /// In en, this message translates to:
+  /// **'Cancel'**
+  String get cancel;
+
+  /// No description provided for @delete.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete'**
+  String get delete;
+
+  /// No description provided for @noTasksHere.
+  ///
+  /// In en, this message translates to:
+  /// **'No tasks here yet.'**
+  String get noTasksHere;
+
+  /// No description provided for @noTasksForDay.
+  ///
+  /// In en, this message translates to:
+  /// **'No tasks for this day yet.'**
+  String get noTasksForDay;
 }
 
 class _L10nDelegate extends LocalizationsDelegate<L10n> {

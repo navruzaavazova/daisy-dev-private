@@ -128,7 +128,7 @@ class PushNotificationService {
     );
 
     await _localNotifications.initialize(
-      settings: settings,
+      settings,
       onDidReceiveBackgroundNotificationResponse:
           onReceiveBackgroundNotification,
       onDidReceiveNotificationResponse: onReceiveBackgroundNotification,
@@ -172,8 +172,13 @@ class PushNotificationService {
       iOS: ios,
     );
 
-    await _localNotifications.show(id: id, title: title, body: body, notificationDetails: details,
-        payload: json.encode(message.data));
+    await _localNotifications.show(
+      id,
+      title,
+      body,
+      details,
+      payload: json.encode(message.data),
+    );
   }
 
   int _getId(String? notificationId) {

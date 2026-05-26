@@ -1917,18 +1917,58 @@ class WelcomeUserScreenRouteArgs {
 
 /// generated route for
 /// [_i57.WorkCalendarScreenWrapper]
-class WorkCalendarScreenRoute extends _i59.PageRouteInfo<void> {
-  const WorkCalendarScreenRoute({List<_i59.PageRouteInfo>? children})
-      : super(WorkCalendarScreenRoute.name, initialChildren: children);
+class WorkCalendarScreenRoute
+    extends _i59.PageRouteInfo<WorkCalendarScreenRouteArgs> {
+  WorkCalendarScreenRoute({
+    _i60.Key? key,
+    _i4.TasksDiModule tasksModule = const _i4.TasksDiModule(),
+    List<_i59.PageRouteInfo>? children,
+  }) : super(
+          WorkCalendarScreenRoute.name,
+          args: WorkCalendarScreenRouteArgs(key: key, tasksModule: tasksModule),
+          initialChildren: children,
+        );
 
   static const String name = 'WorkCalendarScreenRoute';
 
   static _i59.PageInfo page = _i59.PageInfo(
     name,
     builder: (data) {
-      return const _i57.WorkCalendarScreenWrapper();
+      final args = data.argsAs<WorkCalendarScreenRouteArgs>(
+        orElse: () => const WorkCalendarScreenRouteArgs(),
+      );
+      return _i57.WorkCalendarScreenWrapper(
+        key: args.key,
+        tasksModule: args.tasksModule,
+      );
     },
   );
+}
+
+class WorkCalendarScreenRouteArgs {
+  const WorkCalendarScreenRouteArgs({
+    this.key,
+    this.tasksModule = const _i4.TasksDiModule(),
+  });
+
+  final _i60.Key? key;
+
+  final _i4.TasksDiModule tasksModule;
+
+  @override
+  String toString() {
+    return 'WorkCalendarScreenRouteArgs{key: $key, tasksModule: $tasksModule}';
+  }
+
+  @override
+  bool operator ==(Object other) {
+    if (identical(this, other)) return true;
+    if (other is! WorkCalendarScreenRouteArgs) return false;
+    return key == other.key && tasksModule == other.tasksModule;
+  }
+
+  @override
+  int get hashCode => key.hashCode ^ tasksModule.hashCode;
 }
 
 /// generated route for

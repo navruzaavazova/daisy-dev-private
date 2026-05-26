@@ -92,7 +92,6 @@ class CoreDiModule extends BaseDiModule {
 
     getIt.registerFactory<TokenRepository>(
       () => TokenRepositoryImpl(
-        networkInfoService: getIt<NetworkInfoService>(),
         tokenRemoteDataSource: getIt<TokenRemoteDataSource>(),
         tokenStorage: getIt<TokensStorage>(),
       ),
@@ -114,7 +113,6 @@ class CoreDiModule extends BaseDiModule {
     getIt.registerLazySingleton<ApiService>(
       () => ApiServiceImpl(
         getIt<Dio>(),
-        networkInfo: getIt<NetworkInfoService>(),
         errorHandler: getIt<NetworkErrorHandler>(),
         interceptors: [
           getIt<AuthInterceptor>(),

@@ -144,4 +144,20 @@ class L10nEn extends L10n {
 
   @override
   String get allDay => 'All day';
+
+  @override
+  String get deleteConfirmMessage =>
+      'Are you sure you want to delete this task? This can\'t be undone.';
+
+  @override
+  String get cancel => 'Cancel';
+
+  @override
+  String get delete => 'Delete';
+
+  @override
+  String get noTasksHere => 'No tasks here yet.';
+
+  @override
+  String get noTasksForDay => 'No tasks for this day yet.';
 }

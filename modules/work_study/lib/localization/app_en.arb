@@ -44,5 +44,10 @@
   "day": "day",
   "value": "value",
   "progress": "progress",
-  "allDay": "All day"
+  "allDay": "All day",
+  "deleteConfirmMessage": "Are you sure you want to delete this task? This can't be undone.",
+  "cancel": "Cancel",
+  "delete": "Delete",
+  "noTasksHere": "No tasks here yet.",
+  "noTasksForDay": "No tasks for this day yet."
 }

@@ -1,13 +1,31 @@
+import 'package:actions/actions.dart';
 import 'package:auto_route/auto_route.dart';
+import 'package:common_base/common_base.dart';
 import 'package:flutter/material.dart';
 import 'package:work_study/work_study.dart';
 
 @RoutePage()
 class WorkCalendarScreenWrapper extends StatelessWidget {
-  const WorkCalendarScreenWrapper({super.key});
+  const WorkCalendarScreenWrapper({
+    super.key,
+    this.tasksModule = const TasksDiModule(),
+  });
+
+  final TasksDiModule tasksModule;
 
   @override
   Widget build(BuildContext context) {
-    return const WorkCalendarScreen();
+    return DiScopeWidget(
+      module: tasksModule,
+      child: BlocDisposer<GetTasksBloc>(
+        create: (_) => tasksModule.get<GetTasksBloc>(),
+        builder: (_, bloc) {
+          return BlocProvider<GetTasksBloc>(
+            create: (_) => bloc,
+            child: const WorkCalendarScreen(),
+          );
+        },
+      ),
+    );
   }
 }

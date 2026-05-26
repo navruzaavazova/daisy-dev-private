@@ -23,4 +23,19 @@ class TasksRemoteDataSource {
       parser: ObjectParser(TaskResponse.fromJson),
     );
   }
+
+  Future<TaskResponse> patchTask(
+    int id,
+    PatchTaskRequestDto request,
+  ) async {
+    return _apiService.patch(
+      '${Endpoints.tasks}$id/',
+      body: request.toJson(),
+      parser: ObjectParser(TaskResponse.fromJson),
+    );
+  }
+
+  Future<void> deleteTask(int id) async {
+    return _apiService.delete('${Endpoints.tasks}$id/');
+  }
 }

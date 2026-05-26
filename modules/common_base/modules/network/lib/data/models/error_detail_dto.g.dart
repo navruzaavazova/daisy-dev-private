@@ -8,12 +8,12 @@ part of 'error_detail_dto.dart';
 
 ErrorDetailDto _$ErrorDetailDtoFromJson(Map<String, dynamic> json) =>
     ErrorDetailDto(
-      code: json['error'] as String?,
+      code: json['code'] as String?,
       message: json['message'] as String?,
     );
 
 Map<String, dynamic> _$ErrorDetailDtoToJson(ErrorDetailDto instance) =>
     <String, dynamic>{
-      'error': instance.code,
+      'code': instance.code,
       'message': instance.message,
     };

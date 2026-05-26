@@ -1,13 +1,10 @@
 import 'package:actions/actions.dart';
 import 'package:common_base/common_base.dart';
 import 'package:flutter/material.dart';
-import 'package:network/network.dart';
-import 'package:work_study/work/presentation/widgets/today_row.dart';
-import 'package:work_study/work/presentation/widgets/work_bars.dart';
+import 'package:work_study/work/presentation/widgets/widgets.dart';
 
 import '../../../localization/locale.dart';
 import '../router/work_study_router.dart';
-import '../widgets/work_task_widget.dart';
 
 class WorkStudyScreen extends StatefulWidget {
   const WorkStudyScreen({
@@ -22,21 +19,23 @@ class WorkStudyScreen extends StatefulWidget {
 
 class _WorkStudyScreenState extends State<WorkStudyScreen> {
   static const int _pageSize = 20;
-  static const double _paginationThreshold = 200;
 
-  final ScrollController _scrollController = ScrollController();
+  late final TaskPaginationController _paginator;
   late DateTime _selectedDay;
   int _currentPage = 1;
-  // Re-entrancy guard: prevents the near-bottom listener from firing a second
-  // page request while one is still in flight.
-  bool _isFetchingNextPage = false;
 
   @override
   void initState() {
     super.initState();
     final today = DateTime.now();
     _selectedDay = DateTime(today.year, today.month, today.day);
-    _scrollController.addListener(_onScroll);
+    _paginator = TaskPaginationController(
+      onLoadMore: () => _fetchForSelectedDay(page: _currentPage + 1),
+      canLoadMore: () {
+        final s = context.read<GetTasksBloc>().state;
+        return !s.isLoading && s.hasNext;
+      },
+    );
 
     WidgetsBinding.instance.addPostFrameCallback((_) {
       if (!mounted) return;
@@ -46,9 +45,7 @@ class _WorkStudyScreenState extends State<WorkStudyScreen> {
 
   @override
   void dispose() {
-    _scrollController
-      ..removeListener(_onScroll)
-      ..dispose();
+    _paginator.dispose();
     super.dispose();
   }
 
@@ -65,24 +62,19 @@ class _WorkStudyScreenState extends State<WorkStudyScreen> {
   }
 
   void _onDaySelected(DateTime day) {
-    if (day == _selectedDay) return;
-    _selectedDay = day;
-    _isFetchingNextPage = false;
+    final normalized = DateTime(day.year, day.month, day.day);
+    if (normalized == _selectedDay) return;
+    // setState so the bar strip rebuilds with the new selection (it's keyed
+    // on _selectedDay) — covers both bar taps and a day returned from the
+    // calendar screen.
+    setState(() => _selectedDay = normalized);
+    _paginator.release();
     _fetchForSelectedDay(page: 1);
   }
 
-  void _onScroll() {
-    if (_isFetchingNextPage) return;
-    final position = _scrollController.position;
-    if (position.pixels < position.maxScrollExtent - _paginationThreshold) {
-      return;
-    }
-    final bloc = context.read<GetTasksBloc>();
-    final state = bloc.state;
-    if (state.isLoading || !state.hasNext) return;
-
-    _isFetchingNextPage = true;
-    _fetchForSelectedDay(page: _currentPage + 1);
+  Future<void> _openCalendar() async {
+    final picked = await widget.router.navigateToWorkCalendar(context);
+    if (picked != null) _onDaySelected(picked);
   }
 
   @override
@@ -109,15 +101,9 @@ class _WorkStudyScreenState extends State<WorkStudyScreen> {
               prev.loadedCount != next.loadedCount ||
               prev.status != next.status,
           listener: (context, state) {
-            // Settle the re-entrancy guard the moment a request finishes,
-            // success or failure.
             if (state.status != Statuses.loading) {
-              _isFetchingNextPage = false;
+              _paginator.release();
             }
-            // Pagination failure: list already has items, the next-page
-            // fetch broke. Keep the loaded list visible, surface the error
-            // as a snackbar, and roll back the page cursor so a subsequent
-            // bottom-scroll retries the same page.
             final isPaginationError = state.hasError &&
                 (state.tasks?.results.isNotEmpty ?? false);
             if (isPaginationError) {
@@ -143,7 +129,7 @@ class _WorkStudyScreenState extends State<WorkStudyScreen> {
                 state.isLoading && tasks.isNotEmpty && state.hasNext;
 
             return CustomScrollView(
-              controller: _scrollController,
+              controller: _paginator,
               physics: const AlwaysScrollableScrollPhysics(),
               slivers: [
                 SliverPadding(
@@ -156,8 +142,7 @@ class _WorkStudyScreenState extends State<WorkStudyScreen> {
                     child: _BarsCard(
                       tapPlus: () =>
                           widget.router.navigateToTasksInteraction(context),
-                      tapCalendar: () =>
-                          widget.router.navigateToWorkCalendar(context),
+                      tapCalendar: _openCalendar,
                       selectedDay: _selectedDay,
                       onDaySelected: _onDaySelected,
                     ),
@@ -185,7 +170,7 @@ class _WorkStudyScreenState extends State<WorkStudyScreen> {
                 else if (state.hasError && tasks.isEmpty)
                   SliverFillRemaining(
                     hasScrollBody: false,
-                    child: _ErrorView(
+                    child: TaskErrorView(
                       failure: state.error,
                       onRetry: () => _fetchForSelectedDay(page: 1),
                     ),
@@ -193,7 +178,7 @@ class _WorkStudyScreenState extends State<WorkStudyScreen> {
                 else if (tasks.isEmpty)
                   const SliverFillRemaining(
                     hasScrollBody: false,
-                    child: _EmptyView(),
+                    child: TaskEmptyView(message: 'No tasks for this day yet.'),
                   )
                 else
                   SliverPadding(
@@ -207,18 +192,7 @@ class _WorkStudyScreenState extends State<WorkStudyScreen> {
                     ),
                   ),
                 if (showTrailingSpinner)
-                  SliverToBoxAdapter(
-                    child: Padding(
-                      padding: EdgeInsets.symmetric(vertical: 16.h),
-                      child: const Center(
-                        child: SizedBox(
-                          width: 24,
-                          height: 24,
-                          child: CircularProgressIndicator(strokeWidth: 2),
-                        ),
-                      ),
-                    ),
-                  ),
+                  const SliverToBoxAdapter(child: TaskTrailingLoader()),
                 SliverPadding(padding: EdgeInsets.only(bottom: 24.h)),
               ],
             );
@@ -268,6 +242,7 @@ class _BarsCard extends StatelessWidget {
             ),
             SizedBox(height: 16.h),
             WorkBars(
+              key: ValueKey(selectedDay),
               initialSelected: selectedDay,
               onSelected: onDaySelected,
             ),
@@ -278,57 +253,3 @@ class _BarsCard extends StatelessWidget {
   }
 }
 
-class _EmptyView extends StatelessWidget {
-  const _EmptyView();
-
-  @override
-  Widget build(BuildContext context) {
-    final textStyle = context.themes.textStyles;
-    final color = context.themes.colors;
-    return Center(
-      child: Padding(
-        padding: EdgeInsets.symmetric(horizontal: 32.w),
-        child: Text(
-          'No tasks for this day yet.',
-          textAlign: TextAlign.center,
-          style: textStyle.body.sfRBody14.copyWith(
-            color: color.textColors.textGrey700,
-          ),
-        ),
-      ),
-    );
-  }
-}
-
-class _ErrorView extends StatelessWidget {
-  const _ErrorView({required this.onRetry, this.failure});
-
-  final VoidCallback onRetry;
-  final Failure? failure;
-
-  @override
-  Widget build(BuildContext context) {
-    final textStyle = context.themes.textStyles;
-    final color = context.themes.colors;
-    final message = failure?.toUserMessage() ?? "Couldn't load tasks.";
-    return Center(
-      child: Padding(
-        padding: EdgeInsets.symmetric(horizontal: 32.w),
-        child: Column(
-          mainAxisSize: MainAxisSize.min,
-          children: [
-            Text(
-              message,
-              textAlign: TextAlign.center,
-              style: textStyle.body.sfRBody14.copyWith(
-                color: color.textColors.textGrey900,
-              ),
-            ),
-            SizedBox(height: 12.h),
-            TextButton(onPressed: onRetry, child: const Text('Retry')),
-          ],
-        ),
-      ),
-    );
-  }
-}

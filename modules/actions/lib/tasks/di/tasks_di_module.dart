@@ -23,8 +23,25 @@ class TasksDiModule extends BaseDiModule {
       () => GetTasksUseCase(repository: getIt<TasksRepository>()),
     );
 
+    getIt.registerFactory<UpdateTaskUseCase>(
+      () => UpdateTaskUseCase(repository: getIt<TasksRepository>()),
+    );
+
+    getIt.registerFactory<DeleteTaskUseCase>(
+      () => DeleteTaskUseCase(repository: getIt<TasksRepository>()),
+    );
+
     getIt.registerFactory<GetTasksBloc>(
       () => GetTasksBloc(getTasksUseCase: getIt<GetTasksUseCase>()),
+    );
+
+    // Seeded with the tapped task at open time (param1).
+    getIt.registerFactoryParam<TaskDetailCubit, TaskModel, void>(
+      (task, _) => TaskDetailCubit(
+        task: task,
+        updateTask: getIt<UpdateTaskUseCase>(),
+        deleteTask: getIt<DeleteTaskUseCase>(),
+      ),
     );
   }
 }

@@ -15,6 +15,6 @@ class NetworkInfoServiceImpl implements NetworkInfoService {
   @override
   Stream<bool> get listener =>
       connectivity.onConnectivityChanged.asyncMap<bool>(
-        (event) => event.contains(ConnectivityResult.none),
+        (event) => !event.contains(ConnectivityResult.none),
       );
 }

@@ -20,19 +20,18 @@ class WorkTaskWidget extends StatelessWidget {
 
     return RepaintBoundary(
       child: Padding(
-        padding: EdgeInsets.only(bottom: 10.h),
+        padding: EdgeInsets.only(bottom: 12.h),
         child: GestureDetector(
           onTap: onTap,
           child: CommonContainer(
             width: double.infinity,
-            height: 70.h,
             borderRadius: 20.r,
             borderColor: color.button.bgSecondary,
             bgColor: color.button.bgSub,
             child: Padding(
               padding: EdgeInsets.symmetric(
-                horizontal: 15.w,
-                vertical: 15.h,
+                horizontal: 16.w,
+                vertical: 18.h,
               ),
               child: Text(
                 task.title,

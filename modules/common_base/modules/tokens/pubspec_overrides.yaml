@@ -1,7 +1,5 @@
 # melos_managed_dependency_overrides: account,actions,ai_assistant,auth,calendars,common_base,family_relationships,finance,flow_engine,health_sports,leisure_relaxation,main,navigation,notification,reports,subscription,work_study
 dependency_overrides:
-  network:
-    path: ../network
   account:
     path: ../../../account
   actions:
@@ -28,6 +26,8 @@ dependency_overrides:
     path: ../../../main
   navigation:
     path: ../navigation
+  network:
+    path: ../network
   notification:
     path: ../../../notification
   reports:
