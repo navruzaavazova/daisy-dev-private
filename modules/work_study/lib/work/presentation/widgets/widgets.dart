@@ -11,3 +11,5 @@ export 'task_list_states.dart';
 export 'task_pagination_controller.dart';
 export 'task_status_tab.dart';
 export 'task_detail/task_detail.dart';
+export 'work_bars.dart';
+export 'today_row.dart';

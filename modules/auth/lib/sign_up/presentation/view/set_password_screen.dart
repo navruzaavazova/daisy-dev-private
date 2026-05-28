@@ -26,7 +26,6 @@ class _SetPasswordScreenState extends State<SetPasswordScreen> {
     super.initState();
     _passwordController.addListener(_onPasswordsChanged);
     _confirmPasswordController.addListener(_onPasswordsChanged);
-    _goVerify();
   }
 
   void _onPasswordsChanged() {
@@ -35,16 +34,6 @@ class _SetPasswordScreenState extends State<SetPasswordScreen> {
 
     if (canSubmit != _canSubmit) {
       setState(() => _canSubmit = canSubmit);
-    }
-  }
-
-  void _goVerify() {
-    final email = context.read<SignUpFormBloc>().state.email;
-
-    if (email != null) {
-      Future.delayed(const Duration(milliseconds: 100), () {
-        widget.router.navigateToVerify(context: context, email: email);
-      });
     }
   }
 
@@ -81,7 +70,8 @@ class _SetPasswordScreenState extends State<SetPasswordScreen> {
               padding: EdgeInsets.symmetric(horizontal: 20.w),
               child: BlocConsumer<SignUpBloc, SignUpState>(
                 listenWhen: (prev, curr) =>
-                    prev.signUpStatus != curr.signUpStatus,
+                    prev.signUpStatus != curr.signUpStatus ||
+                    prev.shouldNavigateToVerify != curr.shouldNavigateToVerify,
                 listener: (context, state) {
                   if (state.signUpStatus == Statuses.success) {
                     final email = context.read<SignUpFormBloc>().state.email;
@@ -92,6 +82,14 @@ class _SetPasswordScreenState extends State<SetPasswordScreen> {
                         email: email,
                       );
                     }
+                  }
+                  if (state.shouldNavigateToVerify) {
+                    final email =
+                        context.read<SignUpFormBloc>().state.email ?? '';
+                    widget.router.navigateToVerify(
+                      context: context,
+                      email: email,
+                    );
                   }
                   // Todo: показать ошибку, если state.signUpStatus == Statuses.error
                 },
@@ -233,6 +231,13 @@ class _SetPasswordScreenState extends State<SetPasswordScreen> {
                                 final form =
                                     context.read<SignUpFormBloc>().state;
 
+                                context.read<SignUpFormBloc>().add(
+                                      SetPasswordSignUpFormEvent(
+                                        password:
+                                            _passwordController.text.trim(),
+                                      ),
+                                    );
+
                                 context.read<SignUpBloc>().add(
                                       SetSignUpEvent(
                                         firstName: form.name ?? '',
@@ -247,11 +252,6 @@ class _SetPasswordScreenState extends State<SetPasswordScreen> {
                                                 .trim(),
                                       ),
                                     );
-                                    /// убрать
-                                widget.router.navigateToVerify(
-                                  context: context,
-                                  email: form.email ?? '',
-                                );
                               }
                             : null,
                         isLoading: isLoading,

@@ -32,66 +32,67 @@ class WelcomeHealthScreen extends StatelessWidget {
             ),
           ),
           SafeArea(
-            child: Padding(
-              padding: EdgeInsets.symmetric(
-                horizontal: 24.w,
-              ),
-              child: Column(
-                mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                children: [
-                  MainTopBar(
-                    back: back,
-                    title: locale.health,
-                    icon: Padding(
-                      padding: EdgeInsets.all(
-                        17,
-                      ),
-                      child: icon.workNotificationRed.svg(
-                        width: 18.w,
-                        height: 18.h,
-                      ),
+            child: Column(
+              children: [
+                MainTopBar(
+                  onBackPressed: back,
+                  title: locale.health,
+                  icon: Padding(
+                    padding: EdgeInsets.all(
+                      17,
+                    ),
+                    child: icon.workNotificationRed.svg(
+                      width: 18.w,
+                      height: 18.h,
                     ),
                   ),
-                  image.welcomeHealth.image(
-                    fit: BoxFit.cover,
-                    width: 240.w,
-                    height: 240.h,
-                  ),
-                  Column(
-                    spacing: 25.h,
-                    children: [
-                      Text(
-                        locale.welcomeToHealth,
-                        style: textStyle.body.cDSBBody24,
-                        textAlign: TextAlign.center,
-                      ),
-                      Text(
-                        locale.daisyHealthHelp,
-                        style: textStyle.body.sfRBody18.copyWith(
-                          color: color.textColors.textBlack.withValues(
-                            alpha: 0.6,
-                          ),
-                          fontSize: 20.sp,
+                ),
+                Expanded(
+                  child: Padding(
+                    padding: EdgeInsets.symmetric(horizontal: 24.w, vertical: 25.h),
+                    child: Column(
+                      spacing: 25.h,
+                      mainAxisAlignment: MainAxisAlignment.center,
+                      children: [
+                        image.welcomeHealth.image(
+                          fit: BoxFit.cover,
+                          width: 240.w,
+                          height: 240.h,
                         ),
-                        textAlign: TextAlign.center,
-                      ),
-                    ],
-                  ),
-                  CustomButton(
-                    onPressed: toHealthConnection,
-                    borderRadius: 40.r,
-                    buttonColor: color.button.bgDark200,
-                    height: 87.h,
-                    width: double.infinity,
-                    child: Text(
-                      locale.getStarted,
-                      style: textStyle.body.pMBody20.copyWith(
-                        color: color.textColors.textWhite,
-                      ),
+                        Text(
+                          locale.welcomeToHealth,
+                          style: textStyle.body.cDSBBody24,
+                          textAlign: TextAlign.center,
+                        ),
+                        Text(
+                          locale.daisyHealthHelp,
+                          style: textStyle.body.sfRBody18.copyWith(
+                            color: color.textColors.textBlack.withValues(
+                              alpha: 0.6,
+                            ),
+                            fontSize: 20.sp,
+                          ),
+                          textAlign: TextAlign.center,
+                        ),
+                        Spacer(),
+                        CustomButton(
+                          onPressed: toHealthConnection,
+                          borderRadius: 40.r,
+                          buttonColor: color.button.bgDark200,
+                          height: 87.h,
+                          width: double.infinity,
+                          child: Text(
+                            locale.getStarted,
+                            style: textStyle.body.pMBody20.copyWith(
+                              color: color.textColors.textWhite,
+                            ),
+                          ),
+                        ),
+                      ],
                     ),
                   ),
-                ],
-              ),
+                )
+              ],
             ),
           ),
         ],

@@ -17,6 +17,12 @@ class Endpoints {
   static const verifyEmailOtp = '/api/v1/accounts/email/verify-otp/';
   static const resendEmailOtp = '/api/v1/accounts/email/resend-otp/';
 
+  /// Documentation
+  static const documents = '/api/v1/legal/documents/';
+  static String documentCurrent(String slug) =>
+      '/api/v1/legal/documents/$slug/current/';
+  static const submitDocument = '/api/v1/onboarding/submit/';
+
   /// Auth with Apple and Google
   static const authApple = '/api/v1/accounts/auth/apple/';
   static const authGoogle = '/api/v1/accounts/auth/google/';

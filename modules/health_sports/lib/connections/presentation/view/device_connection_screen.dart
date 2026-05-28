@@ -32,27 +32,28 @@ class DeviceConnectionScreen extends StatelessWidget {
             ),
           ),
           SafeArea(
-            child: Padding(
-              padding: EdgeInsets.symmetric(
-                horizontal: 24.w,
-              ),
-              child: Column(
-                children: [
-                  MainTopBar(
-                    back: () => router.back(context),
-                    title: locale.health,
-                    icon: Padding(
-                      padding: EdgeInsets.all(17),
-                      child: icon.workNotificationRed.svg(
-                        width: 18.w,
-                        height: 18.h,
-                      ),
+            child: Column(
+              children: [
+                MainTopBar(
+                  onBackPressed: () => router.back(context),
+                  title: locale.health,
+                  icon: Padding(
+                    padding: EdgeInsets.all(17),
+                    child: icon.workNotificationRed.svg(
+                      width: 18.w,
+                      height: 18.h,
                     ),
                   ),
-                  if (isGarmin) GarminSync(),
-                  if(!isGarmin) WhoopSync(),
-                ],
-              ),
+                ),
+                Padding(
+                    padding: EdgeInsets.symmetric(horizontal: 24.w),
+                    child: Column(
+                      children: [
+                        if (isGarmin) GarminSync(),
+                        if (!isGarmin) WhoopSync(),
+                      ],
+                    )),
+              ],
             ),
           ),
         ],

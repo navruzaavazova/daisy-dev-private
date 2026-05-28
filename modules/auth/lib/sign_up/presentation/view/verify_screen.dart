@@ -52,6 +52,14 @@ class _VerifyScreenState extends State<VerifyScreen> {
   void initState() {
     super.initState();
     _startTimer();
+    final password =
+        context.read<SignUpFormBloc>().state.password ?? '';
+    context.read<VerifyCodeBloc>().add(
+          SetAutoSignInCredentialsEvent(
+            email: widget.email,
+            password: password,
+          ),
+        );
   }
 
   @override
@@ -72,10 +80,10 @@ class _VerifyScreenState extends State<VerifyScreen> {
     return BlocConsumer<VerifyCodeBloc, VerifyCodeState>(
       listenWhen: (previous, current) =>
           previous.verifyCodeStatus != current.verifyCodeStatus ||
-          previous.resendCodeStatus != current.resendCodeStatus,
+          previous.resendCodeStatus != current.resendCodeStatus ||
+          previous.autoSignInStatus != current.autoSignInStatus,
       listener: (context, state) {
-        if (state.verifyCodeStatus == Statuses.success &&
-            state.otpValid == true) {
+        if (state.autoSignInStatus == Statuses.success) {
           widget.router.navigateToInfoSaved(context);
         }
         if (state.resendCodeStatus == Statuses.success) {
@@ -160,13 +168,13 @@ class _VerifyScreenState extends State<VerifyScreen> {
                               ? state.errorMessage ?? 'Invalid OTP code'
                               : null,
                           fillColor: color.button.secondary50,
-                          length: 4,
+                          length: 6,
                           width: 78.02.w,
                           height: 78.02.h,
                           otpController: otpController,
                           otpFocusNode: otpFocusNode,
                           textStyle: textStyle.body.sfMBody20.copyWith(
-                            fontSize: 40.sp,
+                            fontSize: 25.sp,
                           ),
                           borderColor: color.button.brand200,
                           onChanged: (value) {

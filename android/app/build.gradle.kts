@@ -18,9 +18,9 @@ android {
         targetCompatibility = JavaVersion.VERSION_17
     }
 
-    kotlinOptions {
-        jvmTarget = JavaVersion.VERSION_17.toString()
-    }
+//     kotlinOptions {
+//         jvmTarget = JavaVersion.VERSION_17.toString()
+// }
 
     defaultConfig {
         applicationId = "aidaisy.ai"
@@ -38,6 +38,13 @@ android {
             // isMinifyEnabled = false
             // isShrinkResources = false
         }
+    }
+}
+kotlin {
+    compilerOptions {
+        jvmTarget.set(
+            org.jetbrains.kotlin.gradle.dsl.JvmTarget.JVM_17
+        )
     }
 }
 

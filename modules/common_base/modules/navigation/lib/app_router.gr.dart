@@ -1975,6 +1975,32 @@ class TermsPolicyScreenRoute extends _i66.PageRouteInfo<void> {
   );
 }
 
+class TermsPolicyScreenRouteArgs {
+  const TermsPolicyScreenRouteArgs({
+    this.key,
+    this.module = const _i18.OnboardingDiModule(),
+  });
+
+  final _i64.Key? key;
+
+  final _i18.OnboardingDiModule module;
+
+  @override
+  String toString() {
+    return 'TermsPolicyScreenRouteArgs{key: $key, module: $module}';
+  }
+
+  @override
+  bool operator ==(Object other) {
+    if (identical(this, other)) return true;
+    if (other is! TermsPolicyScreenRouteArgs) return false;
+    return key == other.key && module == other.module;
+  }
+
+  @override
+  int get hashCode => key.hashCode ^ module.hashCode;
+}
+
 /// generated route for
 /// [_i56.UpgradePlanScreenWrapper]
 class UpgradePlanScreenRoute

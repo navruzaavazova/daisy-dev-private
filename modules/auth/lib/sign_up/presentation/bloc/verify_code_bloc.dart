@@ -11,15 +11,22 @@ class VerifyCodeBloc extends BaseBloc<VerifyCodeEvent, VerifyCodeState> {
   VerifyCodeBloc({
     required VerifyOtpUseCase verifyOtpUseCase,
     required ResendOtpUseCase resendOtpUseCase,
+    required SignInUseCase signInUseCase,
   })  : _verifyOtpUseCase = verifyOtpUseCase,
         _resendOtpUseCase = resendOtpUseCase,
+        _signInUseCase = signInUseCase,
         super(const VerifyCodeState()) {
     on<SetVerifyCodeEvent>(_onSetVerifyCodeEvent);
     on<ResendCodeEvent>(_onResendCodeEvent);
+    on<SetAutoSignInCredentialsEvent>(_onSetAutoSignInCredentials);
   }
 
   final VerifyOtpUseCase _verifyOtpUseCase;
   final ResendOtpUseCase _resendOtpUseCase;
+  final SignInUseCase _signInUseCase;
+
+  String? _pendingEmail;
+  String? _pendingPassword;
   Future<void> _onSetVerifyCodeEvent(
       SetVerifyCodeEvent event, Emitter<VerifyCodeState> emit) async {
     emit(
@@ -33,7 +40,7 @@ class VerifyCodeBloc extends BaseBloc<VerifyCodeEvent, VerifyCodeState> {
         otp: event.otp,
       ),
     );
-    result.fold(onFailure: (l) {
+    await result.fold(onFailure: (l) async {
       emit(
         state.copyWith(
           verifyCodeStatus: Statuses.error,
@@ -41,14 +48,47 @@ class VerifyCodeBloc extends BaseBloc<VerifyCodeEvent, VerifyCodeState> {
           errorMessage: l.message,
         ),
       );
-    }, onSuccess: (r) {
+    }, onSuccess: (r) async {
       emit(
         state.copyWith(
           verifyCodeStatus: Statuses.success,
           otpValid: r,
         ),
       );
+
+      if (r == true &&
+          _pendingEmail != null &&
+          _pendingPassword != null) {
+        emit(state.copyWith(autoSignInStatus: Statuses.loading));
+
+        final signInResult = await _signInUseCase(
+          SignInUseCaseParams(
+            email: _pendingEmail!,
+            password: _pendingPassword!,
+          ),
+        );
+
+        signInResult.fold(
+          onFailure: (f) => emit(
+            state.copyWith(
+              autoSignInStatus: Statuses.error,
+              errorMessage: f.message,
+            ),
+          ),
+          onSuccess: (_) => emit(
+            state.copyWith(autoSignInStatus: Statuses.success),
+          ),
+        );
+      }
     });
+  }
+
+  void _onSetAutoSignInCredentials(
+    SetAutoSignInCredentialsEvent event,
+    Emitter<VerifyCodeState> emit,
+  ) {
+    _pendingEmail = event.email;
+    _pendingPassword = event.password;
   }
 
   Future<void> _onResendCodeEvent(

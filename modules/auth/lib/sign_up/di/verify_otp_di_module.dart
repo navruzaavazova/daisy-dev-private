@@ -6,6 +6,7 @@ class VerifyOtpDiModule extends BaseDiModule {
       : super(
           dependencies: const [
             SignUpDiModule(),
+            SignInDiModule(),
           ],
         );
   @override
@@ -26,6 +27,7 @@ class VerifyOtpDiModule extends BaseDiModule {
       () => VerifyCodeBloc(
         verifyOtpUseCase: getIt.get<VerifyOtpUseCase>(),
         resendOtpUseCase: getIt.get<ResendOtpUseCase>(),
+        signInUseCase: getIt.get<SignInUseCase>(),
       ),
     );
   }

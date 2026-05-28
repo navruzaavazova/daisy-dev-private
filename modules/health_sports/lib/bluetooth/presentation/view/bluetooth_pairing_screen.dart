@@ -78,30 +78,27 @@ class _BluetoothPairingScreenState extends State<BluetoothPairingScreen> {
     return Scaffold(
       backgroundColor: color.bgColors.bgWhite,
       resizeToAvoidBottomInset: false,
+      appBar: MainTopBar(
+        onBackPressed: () => widget.router.back(context),
+        title: locale.health,
+        icon: Padding(
+          padding: EdgeInsets.all(17),
+          child: icon.healthIcon.svg(
+            width: 18.w,
+            height: 18.h,
+            colorFilter: ColorFilter.mode(
+              color.textColors.textBrand700,
+              BlendMode.srcIn,
+            ),
+          ),
+        ),
+      ),
       body: SafeArea(
         child: Padding(
-          padding: EdgeInsets.symmetric(horizontal: 24.w),
+          padding: EdgeInsets.symmetric(horizontal: 24.w, vertical: 5.h),
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-              MainTopBar(
-                back: () => widget.router.back(context),
-                title: locale.health,
-                icon: Padding(
-                  padding: EdgeInsets.all(17),
-                  child: icon.healthIcon.svg(
-                    width: 18.w,
-                    height: 18.h,
-                    colorFilter: ColorFilter.mode(
-                      color.textColors.textBrand700,
-                      BlendMode.srcIn,
-                    ),
-                  ),
-                ),
-              ),
-              SizedBox(
-                height: 5.h,
-              ),
               image.pairKeyLogo.image(
                 width: 77.w,
                 height: 94.h,

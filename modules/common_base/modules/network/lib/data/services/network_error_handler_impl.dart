@@ -27,7 +27,7 @@ class NetworkErrorHandlerImpl implements NetworkErrorHandler {
         ParseError() => throw const ParseFailure(),
       };
     } on DioException catch (e, s) {
-      _talker.error(e, s);
+      _talker.error(e, s); 
 
       final statusCode = e.response?.statusCode;
 
@@ -52,6 +52,8 @@ class NetworkErrorHandlerImpl implements NetworkErrorHandler {
         statusCode: statusCode,
         errorDto: errorMessage?.error,
       );
+    } on Failure catch (e) {
+      rethrow;
     } catch (e, s) {
       _talker.error(e, s);
       throw UnhandledFailure(e, s);

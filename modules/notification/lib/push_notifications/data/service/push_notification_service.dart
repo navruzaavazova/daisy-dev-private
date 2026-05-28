@@ -173,10 +173,10 @@ class PushNotificationService {
     );
 
     await _localNotifications.show(
-      id,
-      title,
-      body,
-      details,
+      id: id,
+      title: title,
+      body: body,
+      notificationDetails: details,
       payload: json.encode(message.data),
     );
   }

@@ -31,3 +31,8 @@ class GenderSignUpFormEvent extends SignUpFormEvent {
   });
   final String gender;
 }
+
+class SetPasswordSignUpFormEvent extends SignUpFormEvent {
+  const SetPasswordSignUpFormEvent({required this.password});
+  final String password;
+}

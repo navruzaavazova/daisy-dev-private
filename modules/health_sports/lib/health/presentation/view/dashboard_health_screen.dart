@@ -19,9 +19,7 @@ class _DashboardHealthScreenState extends State<DashboardHealthScreen> {
     Future.microtask(
       () {
         if (!mounted) return;
-        context
-            .read<HealthDashboardBloc>()
-            .add(const LoadHealthDashboardMetrics());
+        context.read<HealthDashboardBloc>().add(const LoadHealthDashboardMetrics());
       },
     );
   }
@@ -40,12 +38,12 @@ class _DashboardHealthScreenState extends State<DashboardHealthScreen> {
     return BlocConsumer<HealthDashboardBloc, HealthDashboardState>(
       listener: (context, state) {
         if (state.status == Statuses.error) {
-         ScaffoldMessenger.of(context).showSnackBar(
-          SnackBar(
-            content: Text(state.status.isError ? 'An unknown error occurred' : ''),
-            backgroundColor: color.textColors.textFireOral,
-          ),
-         );
+          ScaffoldMessenger.of(context).showSnackBar(
+            SnackBar(
+              content: Text(state.status.isError ? 'An unknown error occurred' : ''),
+              backgroundColor: color.textColors.textFireOral,
+            ),
+          );
         }
         if (state.status == Statuses.success) {
           ScaffoldMessenger.of(context).showSnackBar(
@@ -66,144 +64,131 @@ class _DashboardHealthScreenState extends State<DashboardHealthScreen> {
       },
       builder: (context, state) {
         final metrics = _metricsForState(state);
-        final totalActivityTime = metrics.walkingTime +
-            metrics.runTime +
-            metrics.relaxTime +
-            metrics.workoutTime;
-        final hasHealthData =
-            state.status == Statuses.success && metrics.hasData;
+        final totalActivityTime =
+            metrics.walkingTime + metrics.runTime + metrics.relaxTime + metrics.workoutTime;
+        final hasHealthData = state.status == Statuses.success && metrics.hasData;
 
         return Scaffold(
           backgroundColor: color.bgColors.bgWhite,
-          body: Column(
-            crossAxisAlignment: CrossAxisAlignment.start,
-            children: [
-              Padding(
-                padding: EdgeInsets.only(top: 45.h, left: 18.w, right: 18.w),
-                child: MainTopBar(
-                  back: widget.back,
-                  title: locale.health,
-                  icon: Padding(
-                    padding: EdgeInsets.all(17),
-                    child: icon.workNotificationRed.svg(
-                      width: 18.w,
-                      height: 18.h,
-                    ),
-                  ),
-                ),
+          appBar: MainTopBar(
+            onBackPressed: widget.back,
+            title: locale.health,
+            icon: Padding(
+              padding: EdgeInsets.all(17),
+              child: icon.workNotificationRed.svg(
+                width: 18.w,
+                height: 18.h,
               ),
-              Expanded(
-                child: SingleChildScrollView(
+            ),
+          ),
+          body: SingleChildScrollView(
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Padding(
+                  padding: EdgeInsets.symmetric(
+                    horizontal: 18.w,
+                  ),
                   child: Column(
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
-                      Padding(
-                        padding: EdgeInsets.symmetric(
-                          horizontal: 18.w,
-                        ),
-                        child: Column(
-                          crossAxisAlignment: CrossAxisAlignment.start,
-                          children: [
-                            Text(
-                              locale.overallBodyPerformance,
-                              style: textStyle.body.oLBody16.copyWith(
-                                color: color.textColors.textSoft400,
-                              ),
-                            ),
-                            Text(
-                              "85% ${locale.fit}",
-                              style: textStyle.body.oLBody16.copyWith(
-                                fontSize: 36.sp,
-                              ),
-                            ),
-                          ],
+                      Text(
+                        locale.overallBodyPerformance,
+                        style: textStyle.body.oLBody16.copyWith(
+                          color: color.textColors.textSoft400,
                         ),
                       ),
-                      if (state.status == Statuses.loading)
-                        Padding(
-                          padding: EdgeInsets.symmetric(horizontal: 18.w),
-                          child: LinearProgressIndicator(
-                            color: color.button.brandMain,
-                            backgroundColor: color.button.bgSub,
-                          ),
+                      Text(
+                        "85% ${locale.fit}",
+                        style: textStyle.body.oLBody16.copyWith(
+                          fontSize: 36.sp,
                         ),
-                      Padding(
-                        padding: EdgeInsets.only(
-                          left: 18.w,
-                          right: 18.w,
-                          bottom: 28.h,
-                        ),
-                        child: FitActivities(
-                          sleep: hasHealthData ? metrics.relaxTime : null,
-                          kcal: hasHealthData ? metrics.kcalBurned : null,
-                          steps: hasHealthData ? metrics.steps : null,
-                          distance: hasHealthData ? metrics.distance : null,
-                          bm: hasHealthData ? metrics.bm : null,
-                          tempo: hasHealthData ? metrics.tempo : null,
-                        ),
-                      ),
-                      Stack(
-                        children: [
-                          HealthBg(),
-                          Padding(
-                            padding: EdgeInsets.only(
-                              top: 48.0.h,
-                              left: 18.0.w,
-                              right: 18.0.w,
-                              bottom: 30.h,
-                            ),
-                            child: Column(
-                              spacing: 19.h,
-                              children: [
-                                HeartBlood(
-                                  heartRate: _formatMetric(metrics.heartRate),
-                                  bloodPressureSystolic: _formatMetric(
-                                    metrics.bloodPressureSystolic,
-                                  ),
-                                  bloodPressureDiastolic: _formatMetric(
-                                    metrics.bloodPressureDiastolic,
-                                  ),
-                                ),
-                                EnergyIndicator(
-                                  value: _energyPercent(metrics.kcalBurned),
-                                ),
-                                DailyActivity(
-                                  hours: _formatDuration(totalActivityTime),
-                                  kcal: _formatMetric(metrics.kcalBurned),
-                                ),
-                                // TodayStatistics(
-                                //   title: locale.todayActivity,
-                                //   items: todayStatisticsItems,
-                                //   onTapAdd: () {},
-                                //   onTapCalendar: () {},
-                                //   onSelected: (index) {},
-                                // ),
-                                ActivitiesType(
-                                  runningTime: _formatDuration(metrics.runTime),
-                                  runningValue: _formatMetric(metrics.steps),
-                                  runningUnit: locale.steps.toLowerCase(),
-                                  workOutTime: _formatDuration(
-                                    metrics.workoutTime,
-                                  ),
-                                  workOutValue: _formatMetric(metrics.steps),
-                                  workOutUnit: locale.steps.toLowerCase(),
-                                  relaxValue: _formatDuration(
-                                    metrics.relaxTime,
-                                  ),
-                                  relaxUnit: "",
-                                  kcalValue: _formatMetric(metrics.kcalBurned),
-                                  deviceName: metrics.sourceName,
-                                ),
-                              ],
-                            ),
-                          ),
-                        ],
                       ),
                     ],
                   ),
                 ),
-              ),
-            ],
+                if (state.status == Statuses.loading)
+                  Padding(
+                    padding: EdgeInsets.symmetric(horizontal: 18.w),
+                    child: LinearProgressIndicator(
+                      color: color.button.brandMain,
+                      backgroundColor: color.button.bgSub,
+                    ),
+                  ),
+                Padding(
+                  padding: EdgeInsets.only(
+                    left: 18.w,
+                    right: 18.w,
+                    bottom: 28.h,
+                  ),
+                  child: FitActivities(
+                    sleep: hasHealthData ? metrics.relaxTime : null,
+                    kcal: hasHealthData ? metrics.kcalBurned : null,
+                    steps: hasHealthData ? metrics.steps : null,
+                    distance: hasHealthData ? metrics.distance : null,
+                    bm: hasHealthData ? metrics.bm : null,
+                    tempo: hasHealthData ? metrics.tempo : null,
+                  ),
+                ),
+                Stack(
+                  children: [
+                    HealthBg(),
+                    Padding(
+                      padding: EdgeInsets.only(
+                        top: 48.0.h,
+                        left: 18.0.w,
+                        right: 18.0.w,
+                        bottom: 30.h,
+                      ),
+                      child: Column(
+                        spacing: 19.h,
+                        children: [
+                          HeartBlood(
+                            heartRate: _formatMetric(metrics.heartRate),
+                            bloodPressureSystolic: _formatMetric(
+                              metrics.bloodPressureSystolic,
+                            ),
+                            bloodPressureDiastolic: _formatMetric(
+                              metrics.bloodPressureDiastolic,
+                            ),
+                          ),
+                          EnergyIndicator(
+                            value: _energyPercent(metrics.kcalBurned),
+                          ),
+                          DailyActivity(
+                            hours: _formatDuration(totalActivityTime),
+                            kcal: _formatMetric(metrics.kcalBurned),
+                          ),
+                          // TodayStatistics(
+                          //   title: locale.todayActivity,
+                          //   items: todayStatisticsItems,
+                          //   onTapAdd: () {},
+                          //   onTapCalendar: () {},
+                          //   onSelected: (index) {},
+                          // ),
+                          ActivitiesType(
+                            runningTime: _formatDuration(metrics.runTime),
+                            runningValue: _formatMetric(metrics.steps),
+                            runningUnit: locale.steps.toLowerCase(),
+                            workOutTime: _formatDuration(
+                              metrics.workoutTime,
+                            ),
+                            workOutValue: _formatMetric(metrics.steps),
+                            workOutUnit: locale.steps.toLowerCase(),
+                            relaxValue: _formatDuration(
+                              metrics.relaxTime,
+                            ),
+                            relaxUnit: "",
+                            kcalValue: _formatMetric(metrics.kcalBurned),
+                            deviceName: metrics.sourceName,
+                          ),
+                        ],
+                      ),
+                    ),
+                  ],
+                ),
+              ],
+            ),
           ),
         );
       },
