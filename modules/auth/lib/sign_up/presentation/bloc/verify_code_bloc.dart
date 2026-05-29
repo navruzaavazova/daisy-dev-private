@@ -12,9 +12,11 @@ class VerifyCodeBloc extends BaseBloc<VerifyCodeEvent, VerifyCodeState> {
     required VerifyOtpUseCase verifyOtpUseCase,
     required ResendOtpUseCase resendOtpUseCase,
     required SignInUseCase signInUseCase,
+    required LocalStorage localStorage,
   })  : _verifyOtpUseCase = verifyOtpUseCase,
         _resendOtpUseCase = resendOtpUseCase,
         _signInUseCase = signInUseCase,
+        _localStorage = localStorage,
         super(const VerifyCodeState()) {
     on<SetVerifyCodeEvent>(_onSetVerifyCodeEvent);
     on<ResendCodeEvent>(_onResendCodeEvent);
@@ -24,6 +26,7 @@ class VerifyCodeBloc extends BaseBloc<VerifyCodeEvent, VerifyCodeState> {
   final VerifyOtpUseCase _verifyOtpUseCase;
   final ResendOtpUseCase _resendOtpUseCase;
   final SignInUseCase _signInUseCase;
+  final LocalStorage _localStorage;
 
   String? _pendingEmail;
   String? _pendingPassword;
@@ -68,17 +71,24 @@ class VerifyCodeBloc extends BaseBloc<VerifyCodeEvent, VerifyCodeState> {
           ),
         );
 
+        Failure? signInFailure;
         signInResult.fold(
-          onFailure: (f) => emit(
-            state.copyWith(
-              autoSignInStatus: Statuses.error,
-              errorMessage: f.message,
-            ),
-          ),
-          onSuccess: (_) => emit(
-            state.copyWith(autoSignInStatus: Statuses.success),
-          ),
+          onFailure: (f) => signInFailure = f,
+          onSuccess: (_) {},
         );
+
+        if (signInFailure != null) {
+          emit(state.copyWith(
+            autoSignInStatus: Statuses.error,
+            errorMessage: signInFailure!.message,
+          ));
+        } else {
+          await _localStorage.setBool(
+            LocalStorageKey.isHealthNewUser,
+            true,
+          );
+          emit(state.copyWith(autoSignInStatus: Statuses.success));
+        }
       }
     });
   }

@@ -1,4 +1,5 @@
 //import 'package:common_base/common_base.dart';
+import 'package:actions/actions.dart';
 import 'package:common_base/common_base.dart';
 import 'package:flutter/material.dart';
 import 'package:health_sports/health_sports.dart';
@@ -20,6 +21,7 @@ class _DashboardHealthScreenState extends State<DashboardHealthScreen> {
       () {
         if (!mounted) return;
         context.read<HealthDashboardBloc>().add(const LoadHealthDashboardMetrics());
+        context.read<BalanceStatsBloc>().add(const SetBalanceStatsEvent(period: 'week'));
       },
     );
   }
@@ -89,32 +91,101 @@ class _DashboardHealthScreenState extends State<DashboardHealthScreen> {
                   padding: EdgeInsets.symmetric(
                     horizontal: 18.w,
                   ),
-                  child: Column(
-                    crossAxisAlignment: CrossAxisAlignment.start,
+                  child: Row(
+                    mainAxisAlignment: MainAxisAlignment.spaceBetween,
                     children: [
-                      Text(
-                        locale.overallBodyPerformance,
-                        style: textStyle.body.oLBody16.copyWith(
-                          color: color.textColors.textSoft400,
-                        ),
+                      Column(
+                        crossAxisAlignment: CrossAxisAlignment.start,
+                        children: [
+                          Text(
+                            locale.overallBodyPerformance,
+                            style: textStyle.body.oLBody16.copyWith(
+                              color: color.textColors.textSoft400,
+                            ),
+                          ),
+                          BlocBuilder<BalanceStatsBloc, BalanceStatsState>(
+                            builder: (context, balanceState) {
+                              final health = balanceState.balanceStats?.data.firstWhere(
+                                (e) => e.categorySlug == 'health',
+                                orElse: () => const BalanceStatsResponseModel(
+                                  categoryId: 2,
+                                  categoryName: 'Health',
+                                  categorySlug: 'health',
+                                  plannedHours: 0,
+                                  actualHours: 0,
+                                  plannedDuration: '',
+                                  actualDuration: '',
+                                  difference: 0,
+                                  percentage: 0,
+                                  balanceStatus: 'balanced',
+                                  subcategories: [],
+                                  period: '',
+                                  startDate: '',
+                                  endDate: '',
+                                ),
+                              );
+                              final percentage = health?.percentage.toStringAsFixed(0) ?? '0';
+                              return Text(
+                                "$percentage% ${locale.fit}",
+                                style: textStyle.body.oLBody16.copyWith(
+                                  fontSize: 36.sp,
+                                ),
+                              );
+                            },
+                          ),
+                        ],
                       ),
-                      Text(
-                        "85% ${locale.fit}",
-                        style: textStyle.body.oLBody16.copyWith(
-                          fontSize: 36.sp,
+                      GestureDetector(
+                        onTap: () {
+                          // Handle tap event
+                        },
+                        child: CommonContainer(
+                          borderRadius: 100.r,
+                          width: 91.w,
+                          height: 52.h,
+                          borderColor: color.colorTransparent.transparent,
+                          bgColor: color.bgColors.bgBlack.withValues(
+                            alpha: 0.05,
+                          ),
+                          child: Padding(
+                            padding: EdgeInsets.only(
+                              right: 13.w,
+                              top: 10.h,
+                              bottom: 10.h,
+                              left:24.w
+                            ),
+                            child: Row(
+                              mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                              children: [
+                                SizedBox(
+                                  height: 24.h,
+                                  width: 13.w,
+                                  child: icon.icPlusNew.svg(
+                                    width: 13.w,
+                                    height: 24.h,
+                                  ),
+                                ),
+                                icon.icHealthSmartWatch.svg(
+                                  width: 32.w,
+                                  height: 32.h,
+                                  color: color.bgColors.bgBlack,
+                                ),
+                              ],
+                            ),
+                          ),
                         ),
                       ),
                     ],
                   ),
                 ),
-                if (state.status == Statuses.loading)
-                  Padding(
-                    padding: EdgeInsets.symmetric(horizontal: 18.w),
-                    child: LinearProgressIndicator(
-                      color: color.button.brandMain,
-                      backgroundColor: color.button.bgSub,
-                    ),
-                  ),
+                // if (state.status == Statuses.loading)
+                //   Padding(
+                //     padding: EdgeInsets.symmetric(horizontal: 18.w),
+                //     child: LinearProgressIndicator(
+                //       color: color.button.brandMain,
+                //       backgroundColor: color.button.bgSub,
+                //     ),
+                //   ),
                 Padding(
                   padding: EdgeInsets.only(
                     left: 18.w,

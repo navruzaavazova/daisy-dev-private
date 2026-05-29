@@ -13,6 +13,8 @@ class DeviceConnectionScreenWrapper extends StatelessWidget {
     return DeviceConnectionScreen(
       isGarmin: isGarmin,
       router: DeviceConnectionRouterImpl(),
+      garminRouter: GarminSyncRouterImpl(),
+      whoopRouter: WhoopSyncRouterImpl(),
     );
   }
 }

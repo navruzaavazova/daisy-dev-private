@@ -5,12 +5,18 @@ import 'package:navigation/navigation.dart';
 
 @RoutePage()
 class BluetoothPairingScreenWrapper extends StatelessWidget {
-  const BluetoothPairingScreenWrapper({super.key});
+  const BluetoothPairingScreenWrapper({
+    required this.deviceType,
+    super.key,
+  });
+
+  final String deviceType;
 
   @override
   Widget build(BuildContext context) {
     return BluetoothPairingScreen(
       router: BluetoothPairingRouterImpl(),
+      deviceType: deviceType,
     );
   }
 }

@@ -164,6 +164,10 @@ class AppRouter extends RootStackRouter {
       path: RoutesPath.deviceConnection,
     ),
     CustomRoute(
+      page: GarminWebViewScreenRoute.page,
+      path: RoutesPath.garminWebView,
+    ),
+    CustomRoute(
       page: BluetoothSearchScreenRoute.page,
       path: RoutesPath.bluetoothSearch,
     ),

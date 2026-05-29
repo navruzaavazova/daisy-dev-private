@@ -1,3 +1,5 @@
+import 'dart:io';
+
 import 'package:common_base/common_base.dart';
 import 'package:flutter/material.dart';
 import 'package:health_sports/health_sports.dart';
@@ -15,6 +17,59 @@ class HealthConnection extends StatefulWidget {
 }
 
 class _HealthConnectionState extends State<HealthConnection> {
+  String? _connectedDeviceType;
+  bool _nativeHealthLinked = false;
+
+  @override
+  void initState() {
+    super.initState();
+    context.read<GetHealthProvidersBloc>().add(const SetGetHealthProvidersEvent());
+    _refreshNativePermission();  // fire-and-forget, updates state when done
+  }
+
+  Future<void> _refreshNativePermission() async {
+    // On iOS, HealthKit.hasPermissions() always returns null due to Apple's
+    // privacy restrictions — apps cannot detect the actual auth status.
+    // We rely on HealthPermissionStorage which is set to true after the user
+    // completes the authorization flow via ImportAppleHealthService.
+    final bool result;
+    if (Platform.isIOS) {
+      result = GetIt.instance<HealthPermissionStorage>().getSyncEnabled();
+    } else {
+      result = await GoogleFitService().hasPermissions();
+    }
+    if (mounted) setState(() => _nativeHealthLinked = result);
+  }
+
+  Future<void> _onAddNativeHealth() async {
+    await widget.router.navigateToHealthDashboard(context);
+    if (mounted) _refreshNativePermission();
+  }
+
+  Widget _connectedDeviceImage(AssetBundle bundle, String deviceType) {
+    final image = Assets.images;
+    switch (deviceType) {
+      case 'garmin':
+        return image.garminImage.image(
+          width: 90.w,
+          height: 90.h,
+          fit: BoxFit.contain,
+        );
+      case 'apple':
+        return image.appleWatch.image(
+          width: 90.w,
+          height: 90.h,
+          fit: BoxFit.contain,
+        );
+      default:
+        return image.whoopImage.image(
+          width: 90.w,
+          height: 90.h,
+          fit: BoxFit.contain,
+        );
+    }
+  }
+
   @override
   Widget build(BuildContext context) {
     final color = context.themes.colors;
@@ -79,8 +134,13 @@ class _HealthConnectionState extends State<HealthConnection> {
                             bottom: 8.h,
                           ),
                           child: GestureDetector(
-                            onTap: () => widget.router
-                                .navigateToBluetoothSearch(context),
+                            onTap: () async {
+                              final result = await widget.router
+                                  .navigateToBluetoothSearch(context);
+                              if (result != null && mounted) {
+                                setState(() => _connectedDeviceType = result);
+                              }
+                            },
                             child: CommonContainer(
                               hasShadow: true,
                               borderRadius: 20,
@@ -130,31 +190,41 @@ class _HealthConnectionState extends State<HealthConnection> {
                                     color:
                                         color.daisyWareframeColors.lightGrey,
                                   ),
-                                  Padding(
-                                    padding: EdgeInsets.symmetric(
-                                      vertical: 20.h,
-                                    ),
-                                    child: image.connectionWatch.image(
-                                      width: 90.w,
-                                      height: 90.h,
-                                      fit: BoxFit.cover,
-                                    ),
-                                  ),
-                                  SizedBox(
-                                    height: 70,
-                                    width: 220.w,
-                                    child: Text(
-                                      locale.noDevicesFound,
-                                      style:
-                                          textStyle.body.sfRBody14.copyWith(
-                                        color: color.textColors.textBlack
-                                            .withValues(
-                                          alpha: 0.6,
-                                        ),
+                                  if (_connectedDeviceType != null)
+                                    Padding(
+                                      padding: EdgeInsets.symmetric(
+                                        vertical: 20.h,
                                       ),
-                                      textAlign: TextAlign.center,
+                                      child: _connectedDeviceImage(
+                                        DefaultAssetBundle.of(context),
+                                        _connectedDeviceType!,
+                                      ),
+                                    )
+                                  else ...[
+                                    Padding(
+                                      padding: EdgeInsets.symmetric(
+                                        vertical: 20.h,
+                                      ),
+                                      child: image.connectionWatch.image(
+                                        width: 90.w,
+                                        height: 90.h,
+                                        fit: BoxFit.cover,
+                                      ),
                                     ),
-                                  ),
+                                    SizedBox(
+                                      height: 70,
+                                      width: 220.w,
+                                      child: Text(
+                                        locale.noDevicesFound,
+                                        style: textStyle.body.sfRBody14
+                                            .copyWith(
+                                          color: color.textColors.textBlack
+                                              .withValues(alpha: 0.6),
+                                        ),
+                                        textAlign: TextAlign.center,
+                                      ),
+                                    ),
+                                  ],
                                 ],
                               ),
                             ),
@@ -185,29 +255,67 @@ class _HealthConnectionState extends State<HealthConnection> {
                                 ),
                               ],
                             ),
-                            ServiceCard(
-                              onDelete: () {},
-                              onAddAccount: () =>
-                                  widget.router.navigateToDeviceConnection(
-                                context: context,
-                                isGarmin: false,
-                              ),
-                              watchName: locale.whoopFitness,
-                              watchModel: locale.linkServices,
+                            BlocBuilder<GetHealthProvidersBloc,
+                                GetHealthProvidersState>(
+                              builder: (context, state) {
+                                HealthProviderModel? findProvider(String name) {
+                                  try {
+                                    return state.providers?.firstWhere(
+                                      (e) => e.provider == name,
+                                    );
+                                  } catch (_) {
+                                    return null;
+                                  }
+                                }
+
+                                final garmin = findProvider('garmin');
+                                final whoop = findProvider('whoop');
+                                final garminLinked =
+                                    garmin != null && garmin.isSynced;
+                                final whoopLinked =
+                                    whoop != null && whoop.isSynced;
+
+                                return Column(
+                                  spacing: 10.h,
+                                  children: [
+                                    ServiceCard(
+                                      onDelete: () {},
+                                      onAddAccount: whoopLinked
+                                          ? null
+                                          : () =>
+                                              widget.router
+                                                  .navigateToDeviceConnection(
+                                                context: context,
+                                                isGarmin: false,
+                                              ),
+                                      watchName: locale.whoopFitness,
+                                      watchModel: locale.linkServices,
+                                    ),
+                                    ServiceCard(
+                                      onDelete: () {},
+                                      onAddAccount: garminLinked
+                                          ? null
+                                          : () =>
+                                              widget.router
+                                                  .navigateToDeviceConnection(
+                                                context: context,
+                                                isGarmin: true,
+                                              ),
+                                      watchName: locale.garminHealth,
+                                      watchModel: locale.linkServices,
+                                    ),
+                                  ],
+                                );
+                              },
                             ),
                             ServiceCard(
                               onDelete: () {},
-                              onAddAccount: () =>
-                                  widget.router.navigateToDeviceConnection(
-                                context: context,
-                                isGarmin: true,
-                              ),
-                              watchName: locale.garminHealth,
-                              watchModel: locale.linkServices,
-                            ),
-                            ServiceCard(
-                              onDelete: () {},
-                              watchName: locale.appleHealth,
+                              onAddAccount: _nativeHealthLinked
+                                  ? null
+                                  : _onAddNativeHealth,
+                              watchName: Platform.isIOS
+                                  ? locale.appleHealth
+                                  : locale.googleFit,
                               watchModel: locale.linkServices,
                             ),
                           ],

@@ -51,6 +51,7 @@ abstract class RoutesPath {
   static const String deviceConnection = '/deviceConnection';
   static const String bluetoothSearch = '/bluetoothSearch';
   static const String bluetoothPairing = '/bluetoothPairing';
+  static const String garminWebView = '/garminWebView';
 
   static const String subscriptionStatus = '/subscriptionStatus';
   static const String upgradePlan = '/upgradePlan';

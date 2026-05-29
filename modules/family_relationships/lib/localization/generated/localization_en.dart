@@ -11,7 +11,7 @@ class L10nEn extends L10n {
   L10nEn([String locale = 'en']) : super(locale);
 
   @override
-  String get familyRelationships => 'Family & Relationships';
+  String get familyRelationships => 'Family';
 
   @override
   String get activity => 'Activity';

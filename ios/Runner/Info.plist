@@ -41,6 +41,10 @@
 	<true/>
 	<key>NSCalendarsUsageDescription</key>
 	<string>Access most functions for calendar viewing and editing.</string>
+	<key>NSBluetoothAlwaysUsageDescription</key>
+	<string>Daisy AI uses Bluetooth to connect to fitness devices like WHOOP and Garmin</string>
+	<key>NSBluetoothPeripheralUsageDescription</key>
+	<string>Daisy AI uses Bluetooth to connect to fitness devices like WHOOP and Garmin</string>
 	<key>NSCalendarsWriteOnlyAccessUsageDescription</key>
 	<string>Add and update your tasks as events in your calendar.</string>
 	<key>NSCameraUsageDescription</key>

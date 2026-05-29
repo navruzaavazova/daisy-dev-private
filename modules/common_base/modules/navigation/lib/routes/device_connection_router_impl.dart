@@ -5,4 +5,7 @@ import 'package:health_sports/health_sports.dart';
 class DeviceConnectionRouterImpl implements DeviceConnectionRouter {
   @override
   void back(BuildContext context) => context.router.pop();
+
+  @override
+  void navigateToWebView(BuildContext context) {}
 }

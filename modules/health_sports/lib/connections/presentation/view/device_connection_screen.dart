@@ -6,11 +6,15 @@ class DeviceConnectionScreen extends StatelessWidget {
   const DeviceConnectionScreen({
     required this.router,
     required this.isGarmin,
+    required this.garminRouter,
+    required this.whoopRouter,
     super.key,
   });
 
   final DeviceConnectionRouter router;
   final bool isGarmin;
+  final GarminSyncRouter garminRouter;
+  final WhoopSyncRouter whoopRouter;
 
   @override
   Widget build(BuildContext context) {
@@ -45,14 +49,16 @@ class DeviceConnectionScreen extends StatelessWidget {
                     ),
                   ),
                 ),
-                Padding(
-                    padding: EdgeInsets.symmetric(horizontal: 24.w),
-                    child: Column(
-                      children: [
-                        if (isGarmin) GarminSync(),
-                        if (!isGarmin) WhoopSync(),
-                      ],
-                    )),
+                Expanded(
+                  child: Padding(
+                      padding: EdgeInsets.symmetric(horizontal: 24.w),
+                      child: Column(
+                        children: [
+                          if (isGarmin) GarminSync(router: garminRouter),
+                          if (!isGarmin) WhoopSync(router: whoopRouter),
+                        ],
+                      )),
+                ),
               ],
             ),
           ),

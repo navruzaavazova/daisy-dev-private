@@ -116,14 +116,22 @@ class _ServiceCardState extends State<ServiceCard> {
                           ),
                         ],
                       ),
+                      if (widget.onAddAccount == null)
+                        Text(
+                          locale.accountLinked,
+                          style: textStyle.body.sfSBBody12.copyWith(
+                            color: color.textColors.textBlack.withValues(
+                              alpha: 0.6,
+                            ),
+                          ),
+                        ),
                       if (widget.onAddAccount != null)
                         GlowingButton(
                           onPressed: widget.onAddAccount!,
                           borderRadius: 100.r,
                           height: 32.h,
                           width: 102.w,
-                          glassColor:
-                              color.bgColors.bgBlack.withValues(alpha: 0.05),
+                          glassColor: color.bgColors.bgBlack.withValues(alpha: 0.05),
                           child: Center(
                             child: Text(
                               locale.addAccount,

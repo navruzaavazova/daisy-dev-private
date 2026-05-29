@@ -8,7 +8,10 @@ class BluetoothSearchRouterImpl implements BluetoothSearchRouter {
   void back(BuildContext context) => context.router.pop();
 
   @override
-  void navigateToBluetoothPairing(BuildContext context) => context.router.push(
-        BluetoothPairingScreenRoute(),
-      );
+  Future<String?> navigateToBluetoothPairing(BuildContext context, String deviceType) =>
+      context.router.push<String>(BluetoothPairingScreenRoute(deviceType: deviceType));
+
+  @override
+  void backWithResult(BuildContext context, String deviceType) =>
+      context.router.pop(deviceType);
 }

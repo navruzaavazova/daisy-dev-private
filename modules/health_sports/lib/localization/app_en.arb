@@ -80,5 +80,15 @@
   "connect": "Connect",
   "accountLinkedSuccessfully":"Account has been linked successfully!",
   "goToDashboard": "Go to Dashbaord",
-  "allSet": "All set 🎉"
+  "allSet": "All set 🎉",
+  "accountDontLinked": "Account doesn't linked 😔",
+  "tryAgain": "Try again later",
+  "connectionPending": "Under review. You can check the device status in the devices list.",
+  "bluetoothDisabled": "Bluetooth is disabled. Please enable Bluetooth to scan for devices.",
+  "enableBluetoothInSettings": "Please enable Bluetooth in your device settings to scan for devices.",
+  "ok": "OK",
+  "enableBluetooth": "Enable Bluetooth",
+
+  "accountLinked": "Account linked",
+  "googleFit": "Google Fit"
 }

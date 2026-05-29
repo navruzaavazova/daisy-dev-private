@@ -573,6 +573,60 @@ abstract class L10n {
   /// In en, this message translates to:
   /// **'All set 🎉'**
   String get allSet;
+
+  /// No description provided for @accountDontLinked.
+  ///
+  /// In en, this message translates to:
+  /// **'Account doesn\'t linked 😔'**
+  String get accountDontLinked;
+
+  /// No description provided for @tryAgain.
+  ///
+  /// In en, this message translates to:
+  /// **'Try again later'**
+  String get tryAgain;
+
+  /// No description provided for @connectionPending.
+  ///
+  /// In en, this message translates to:
+  /// **'Under review. You can check the device status in the devices list.'**
+  String get connectionPending;
+
+  /// No description provided for @bluetoothDisabled.
+  ///
+  /// In en, this message translates to:
+  /// **'Bluetooth is disabled. Please enable Bluetooth to scan for devices.'**
+  String get bluetoothDisabled;
+
+  /// No description provided for @enableBluetoothInSettings.
+  ///
+  /// In en, this message translates to:
+  /// **'Please enable Bluetooth in your device settings to scan for devices.'**
+  String get enableBluetoothInSettings;
+
+  /// No description provided for @ok.
+  ///
+  /// In en, this message translates to:
+  /// **'OK'**
+  String get ok;
+
+  /// No description provided for @enableBluetooth.
+  ///
+  /// In en, this message translates to:
+  /// **'Enable Bluetooth'**
+  String get enableBluetooth;
+
+  /// No description provided for @accountLinked.
+  ///
+  /// In en, this message translates to:
+  /// **'Account linked'**
+  String get accountLinked;
+
+  /// No description provided for @googleFit.
+  ///
+  /// In en, this message translates to:
+  /// **'Google Fit'**
+  String get googleFit;
 }
 
 class _L10nDelegate extends LocalizationsDelegate<L10n> {

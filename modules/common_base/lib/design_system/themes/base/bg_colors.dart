@@ -18,4 +18,6 @@ abstract class BgColors {
   Color get bgBlack;
 
   Color get bgWeak50;
+
+  Color get bgSub;
 }

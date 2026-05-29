@@ -230,6 +230,13 @@ class $AssetsIconsGen {
   /// File path: assets/icons/ic_energy.svg
   SvgGenImage get icEnergy => const SvgGenImage('assets/icons/ic_energy.svg');
 
+  /// File path: assets/icons/ic_family.svg
+  SvgGenImage get icFamily => const SvgGenImage('assets/icons/ic_family.svg');
+
+  /// File path: assets/icons/ic_family_dash.svg
+  SvgGenImage get icFamilyDash =>
+      const SvgGenImage('assets/icons/ic_family_dash.svg');
+
   /// File path: assets/icons/ic_family_new.svg
   SvgGenImage get icFamilyNew =>
       const SvgGenImage('assets/icons/ic_family_new.svg');
@@ -242,6 +249,13 @@ class $AssetsIconsGen {
 
   /// File path: assets/icons/ic_fire2.svg
   SvgGenImage get icFire2 => const SvgGenImage('assets/icons/ic_fire2.svg');
+
+  /// File path: assets/icons/ic_firends.svg
+  SvgGenImage get icFirends => const SvgGenImage('assets/icons/ic_firends.svg');
+
+  /// File path: assets/icons/ic_health_smart_watch.svg
+  SvgGenImage get icHealthSmartWatch =>
+      const SvgGenImage('assets/icons/ic_health_smart_watch.svg');
 
   /// File path: assets/icons/ic_heart.svg
   SvgGenImage get icHeart => const SvgGenImage('assets/icons/ic_heart.svg');
@@ -277,12 +291,23 @@ class $AssetsIconsGen {
   SvgGenImage get icOtpDone =>
       const SvgGenImage('assets/icons/ic_otp_done.svg');
 
+  /// File path: assets/icons/ic_parents.svg
+  SvgGenImage get icParents => const SvgGenImage('assets/icons/ic_parents.svg');
+
   /// File path: assets/icons/ic_person+walk.svg
   SvgGenImage get icPersonWalk =>
       const SvgGenImage('assets/icons/ic_person+walk.svg');
 
   /// File path: assets/icons/ic_plus.svg
   SvgGenImage get icPlus => const SvgGenImage('assets/icons/ic_plus.svg');
+
+  /// File path: assets/icons/ic_plus_new.svg
+  SvgGenImage get icPlusNew =>
+      const SvgGenImage('assets/icons/ic_plus_new.svg');
+
+  /// File path: assets/icons/ic_relatives.svg
+  SvgGenImage get icRelatives =>
+      const SvgGenImage('assets/icons/ic_relatives.svg');
 
   /// File path: assets/icons/ic_running.svg
   SvgGenImage get icRunning => const SvgGenImage('assets/icons/ic_running.svg');
@@ -552,10 +577,14 @@ class $AssetsIconsGen {
     icDoneNew,
     icDumbbell,
     icEnergy,
+    icFamily,
+    icFamilyDash,
     icFamilyNew,
     icFemale,
     icFire,
     icFire2,
+    icFirends,
+    icHealthSmartWatch,
     icHeart,
     icJhon,
     icKey,
@@ -566,8 +595,11 @@ class $AssetsIconsGen {
     icMoon,
     icNewMail,
     icOtpDone,
+    icParents,
     icPersonWalk,
     icPlus,
+    icPlusNew,
+    icRelatives,
     icRunning,
     icSmallDaisy,
     icStop,

@@ -5,4 +5,8 @@ import 'package:health_sports/health_sports.dart';
 class BluetoothPairingRouterImpl implements BluetoothPairingRouter {
   @override
   void back(BuildContext context) => context.router.pop();
+
+  @override
+  void backWithDevice(BuildContext context, String deviceType) =>
+      context.router.pop(deviceType);
 }

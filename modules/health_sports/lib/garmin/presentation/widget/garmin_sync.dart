@@ -3,7 +3,12 @@ import 'package:flutter/material.dart';
 import 'package:health_sports/health_sports.dart';
 
 class GarminSync extends StatefulWidget {
-  const GarminSync({super.key});
+  const GarminSync({
+    required this.router,
+    super.key,
+  });
+
+  final GarminSyncRouter router;
 
   @override
   State<GarminSync> createState() => _GarminSyncState();
@@ -12,6 +17,7 @@ class GarminSync extends StatefulWidget {
 class _GarminSyncState extends State<GarminSync> {
   final TextEditingController _emailController = TextEditingController();
   ValidationState _emailValidationState = ValidationState.normal;
+  bool _showAccountAdded = false;
 
   static final _emailRegex = RegExp(
     r'^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}$',
@@ -57,24 +63,15 @@ class _GarminSyncState extends State<GarminSync> {
           return BlocProvider<GarminAuthUrlBloc>(
             create: (_) => bloc,
             child: BlocConsumer<GarminAuthUrlBloc, GarminAuthUrlState>(
-              listenWhen: (prev, curr) =>
-                  prev.error != curr.error || prev.status != curr.status,
+              listenWhen: (prev, curr) => prev.error != curr.error || prev.status != curr.status,
               listener: (context, state) async {
                 if (state.status.isSuccess) {
-                  final link = state.url?.url;
-                  final isOpened =
-                      link != null && await AppUrlLauncher.open(link);
-
-                  if (!isOpened && context.mounted) {
-                    ScaffoldMessenger.of(context).showSnackBar(
-                      SnackBar(
-                        content: const Text(
-                          'An unknown error occurred with the link',
-                        ),
-                        backgroundColor: colors.button.bgPrimary,
-                        duration: const Duration(seconds: 3),
-                      ),
-                    );
+                  final url = state.url?.url;
+                  if (url != null && context.mounted) {
+                    await widget.router.navigateToGarminWebView(context, url);
+                    if (context.mounted) {
+                      setState(() => _showAccountAdded = true);
+                    }
                   }
                 } else if (state.status.isError) {
                   ScaffoldMessenger.of(context).showSnackBar(
@@ -89,6 +86,15 @@ class _GarminSyncState extends State<GarminSync> {
                 }
               },
               builder: (context, state) {
+                if (_showAccountAdded) {
+                  return Expanded(
+                    child: AccountAdded(
+                      isSuccess: true,
+                      title: locale.connectionPending,
+                      goDashboard: () => widget.router.back(context),
+                    ),
+                  );
+                }
                 return Expanded(
                   child: LayoutBuilder(
                     builder: (context, constraints) {
@@ -128,20 +134,17 @@ class _GarminSyncState extends State<GarminSync> {
                                   controller: _emailController,
                                   label: locale.email,
                                   hintText: 'Liam@gmail.com',
-                                  hintTextStyle:
-                                      textStyle.body.oRBody14.copyWith(
+                                  hintTextStyle: textStyle.body.oRBody14.copyWith(
                                     color: colors.inputField.hintTextColor,
                                   ),
                                   textStyle: textStyle.body.oRBody14.copyWith(
                                     color: colors.inputField.activeColor,
                                   ),
                                   bgColor: colors.inputField.bgActive,
-                                  defaultBorderColor:
-                                      colors.inputField.greyBorder,
+                                  defaultBorderColor: colors.inputField.greyBorder,
                                   cursorColor: colors.inputField.cursorColor,
                                   validationState: _emailValidationState,
-                                  errorText:
-                                      'Please enter a valid email address',
+                                  errorText: 'Please enter a valid email address',
                                   height: 52.h,
                                   onChanged: _onEmailChanged,
                                 ),

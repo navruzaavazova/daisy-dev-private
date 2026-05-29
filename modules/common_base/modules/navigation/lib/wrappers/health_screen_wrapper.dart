@@ -5,7 +5,7 @@ import 'package:health_sports/health_sports.dart';
 import 'package:navigation/navigation.dart';
 
 @RoutePage()
-class HealthScreenWrapper extends StatelessWidget {
+class HealthScreenWrapper extends StatefulWidget {
   const HealthScreenWrapper({
     required this.isNewUser,
     this.module = const HealthDiModule(),
@@ -15,20 +15,38 @@ class HealthScreenWrapper extends StatelessWidget {
   final HealthDiModule module;
 
   @override
+  State<HealthScreenWrapper> createState() => _HealthScreenWrapperState();
+}
+
+class _HealthScreenWrapperState extends State<HealthScreenWrapper> {
+  late final bool _isNewUser;
+
+  @override
+  void initState() {
+    super.initState();
+    final storage = GetIt.instance<LocalStorage>();
+    final stored = storage.getBool(LocalStorageKey.isHealthNewUser);
+    _isNewUser = stored ?? false;
+    if (_isNewUser) {
+      storage.setBool(LocalStorageKey.isHealthNewUser, false);
+    }
+  }
+
+  @override
   Widget build(BuildContext context) {
     return DiScopeWidget(
-      module: module,
+      module: widget.module,
       child: MultiBlocProvider(
         providers: [
           BlocProvider<AppleHealthBloc>(
-            create: (_) => module.get<AppleHealthBloc>(),
+            create: (_) => widget.module.get<AppleHealthBloc>(),
           ),
           BlocProvider<HealthDashboardBloc>(
-            create: (_) => module.get<HealthDashboardBloc>(),
+            create: (_) => widget.module.get<HealthDashboardBloc>(),
           ),
         ],
         child: HealthScreen(
-          isNewUser: isNewUser,
+          isNewUser: _isNewUser,
           router: HealthRouterImpl(),
         ),
       ),

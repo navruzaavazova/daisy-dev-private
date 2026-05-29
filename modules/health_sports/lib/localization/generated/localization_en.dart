@@ -257,4 +257,34 @@ class L10nEn extends L10n {
 
   @override
   String get allSet => 'All set 🎉';
+
+  @override
+  String get accountDontLinked => 'Account doesn\'t linked 😔';
+
+  @override
+  String get tryAgain => 'Try again later';
+
+  @override
+  String get connectionPending =>
+      'Under review. You can check the device status in the devices list.';
+
+  @override
+  String get bluetoothDisabled =>
+      'Bluetooth is disabled. Please enable Bluetooth to scan for devices.';
+
+  @override
+  String get enableBluetoothInSettings =>
+      'Please enable Bluetooth in your device settings to scan for devices.';
+
+  @override
+  String get ok => 'OK';
+
+  @override
+  String get enableBluetooth => 'Enable Bluetooth';
+
+  @override
+  String get accountLinked => 'Account linked';
+
+  @override
+  String get googleFit => 'Google Fit';
 }

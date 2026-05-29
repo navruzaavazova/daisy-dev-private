@@ -8,6 +8,7 @@ import 'package:health_sports/health_sports.dart';
 class BluetoothPairingScreen extends StatefulWidget {
   const BluetoothPairingScreen({
     required this.router,
+    required this.deviceType,
     this.hasError = false,
     this.onPairKeyChanged,
     this.onPairKeyCompleted,
@@ -15,6 +16,7 @@ class BluetoothPairingScreen extends StatefulWidget {
   });
 
   final BluetoothPairingRouter router;
+  final String deviceType;
   final bool hasError;
   final ValueChanged<String>? onPairKeyChanged;
   final ValueChanged<String>? onPairKeyCompleted;
@@ -28,6 +30,7 @@ class _BluetoothPairingScreenState extends State<BluetoothPairingScreen> {
   final FocusNode otpFocusNode = FocusNode();
   Timer? _timer;
   int _secondsLeft = 120;
+  bool _showAccountAdded = false;
 
   String get formattedTime {
     final minutes = (_secondsLeft ~/ 60).toString().padLeft(2, '0');
@@ -94,74 +97,79 @@ class _BluetoothPairingScreenState extends State<BluetoothPairingScreen> {
         ),
       ),
       body: SafeArea(
-        child: Padding(
-          padding: EdgeInsets.symmetric(horizontal: 24.w, vertical: 5.h),
-          child: Column(
-            crossAxisAlignment: CrossAxisAlignment.start,
-            children: [
-              image.pairKeyLogo.image(
-                width: 77.w,
-                height: 94.h,
-                fit: BoxFit.contain,
-              ),
-              SizedBox(height: 18.h),
-              Text(
-                locale.enterPairKey,
-                style: textStyle.body.cDSBBody24,
-              ),
-              SizedBox(height: 12.h),
-              Text(
-                locale.pairKeyDescription,
-                style: textStyle.body.sfRBody14.copyWith(
-                  color: color.textColors.textBlack.withValues(alpha: 0.6),
+        child: _showAccountAdded
+            ? Padding(
+                padding: EdgeInsets.symmetric(horizontal: 24.w, vertical: 5.h),
+                child: Column(
+                  children: [
+                    Expanded(
+                      child: AccountAdded(
+                        isSuccess: true,
+                        title: locale.connectionPending,
+                        goDashboard: () => widget.router.backWithDevice(
+                          context,
+                          widget.deviceType,
+                        ),
+                      ),
+                    ),
+                  ],
+                ),
+              )
+            : Padding(
+                padding: EdgeInsets.symmetric(horizontal: 24.w, vertical: 5.h),
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    image.pairKeyLogo.image(
+                      width: 77.w,
+                      height: 94.h,
+                      fit: BoxFit.contain,
+                    ),
+                    SizedBox(height: 18.h),
+                    Text(
+                      locale.enterPairKey,
+                      style: textStyle.body.cDSBBody24,
+                    ),
+                    SizedBox(height: 12.h),
+                    Text(
+                      locale.pairKeyDescription,
+                      style: textStyle.body.sfRBody14.copyWith(
+                        color: color.textColors.textBlack.withValues(alpha: 0.6),
+                      ),
+                    ),
+                    Padding(
+                      padding: EdgeInsets.only(top: 23.h, bottom: 10.h),
+                      child: PinputField(
+                        fillColor: color.button.secondary50,
+                        length: 4,
+                        width: 78.02.w,
+                        height: 78.02.h,
+                        otpController: otpController,
+                        otpFocusNode: otpFocusNode,
+                        textStyle: textStyle.body.sfMBody20.copyWith(
+                          fontSize: 40.sp,
+                        ),
+                        borderColor: color.button.brand200,
+                        onChanged: (value) {
+                          setState(() {});
+                        },
+                        onCompleted: (value) {
+                          setState(() => _showAccountAdded = true);
+                        },
+                      ),
+                    ),
+                    Center(
+                      child: Text(
+                        "${locale.resendPairKeyAfter} $formattedTime ${locale.sec}",
+                        style: textStyle.body.sfMBody14.copyWith(
+                          fontSize: 12.sp,
+                          color: color.textColors.textGray600,
+                        ),
+                      ),
+                    ),
+                  ],
                 ),
               ),
-
-              Padding(
-                padding: EdgeInsets.only(top: 23.h, bottom: 10.h),
-                child: PinputField(
-                  fillColor: color.button.secondary50,
-                  length: 4,
-                  width: 78.02.w,
-                  height: 78.02.h,
-                  otpController: otpController,
-                  otpFocusNode: otpFocusNode,
-                  textStyle: textStyle.body.sfMBody20.copyWith(
-                    fontSize: 40.sp,
-                  ),
-                  borderColor: color.button.brand200,
-                  onChanged: (value) {
-                    setState(() {});
-                  },
-                  onCompleted: (value) {
-                    // TODO: Implement pairing logic
-                  },
-                ),
-              ),
-              // if (isVerifying) ...[
-              //   SizedBox(height: 8.h),
-              //   SizedBox(
-              //     width: 20.w,
-              //     height: 20.h,
-              //     child: CircularProgressIndicator(
-              //       strokeWidth: 2,
-              //       color: color.button.brand200,
-              //     ),
-              //   ),
-              // ],
-
-              Center(
-                child: Text(
-                  "${locale.resendPairKeyAfter} $formattedTime ${locale.sec}",
-                  style: textStyle.body.sfMBody14.copyWith(
-                    fontSize: 12.sp,
-                    color: color.textColors.textGray600,
-                  ),
-                ),
-              ),
-            ],
-          ),
-        ),
       ),
     );
   }

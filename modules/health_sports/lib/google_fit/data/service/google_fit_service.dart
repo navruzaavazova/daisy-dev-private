@@ -5,6 +5,12 @@ import 'package:health_sports/health_sports.dart';
 class GoogleFitService {
   final Health _health = Health();
 
+  Future<bool> hasPermissions() async {
+    final types = _importTypes;
+    final permissions = types.map((e) => HealthDataAccess.READ).toList();
+    return await _health.hasPermissions(types, permissions: permissions) == true;
+  }
+
   Future<bool> requestPermissions() async {
     final types = _importTypes;
     final permissions = types.map((e) => HealthDataAccess.READ).toList();

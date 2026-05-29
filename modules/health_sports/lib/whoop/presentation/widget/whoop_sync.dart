@@ -3,7 +3,12 @@ import 'package:flutter/material.dart';
 import 'package:health_sports/health_sports.dart';
 
 class WhoopSync extends StatefulWidget {
-  const WhoopSync({super.key});
+  const WhoopSync({
+    required this.router,
+    super.key,
+  });
+
+  final WhoopSyncRouter router;
 
   @override
   State<WhoopSync> createState() => _WhoopSyncState();
@@ -12,6 +17,7 @@ class WhoopSync extends StatefulWidget {
 class _WhoopSyncState extends State<WhoopSync> {
   final TextEditingController _emailController = TextEditingController();
   ValidationState _emailValidationState = ValidationState.normal;
+  bool _showAccountAdded = false;
 
   static final _emailRegex = RegExp(
     r'^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}$',
@@ -61,20 +67,12 @@ class _WhoopSyncState extends State<WhoopSync> {
                   prev.error != curr.error || prev.status != curr.status,
               listener: (context, state) async {
                 if (state.status.isSuccess) {
-                  final link = state.url?.url;
-                  final isOpened =
-                      link != null && await AppUrlLauncher.open(link);
-
-                  if (!isOpened && context.mounted) {
-                    ScaffoldMessenger.of(context).showSnackBar(
-                      SnackBar(
-                        content: const Text(
-                          'An unknown error occurred with the link',
-                        ),
-                        backgroundColor: colors.button.bgPrimary,
-                        duration: const Duration(seconds: 3),
-                      ),
-                    );
+                  final url = state.url?.url;
+                  if (url != null && context.mounted) {
+                    await widget.router.navigateToWhoopWebView(context, url);
+                    if (context.mounted) {
+                      setState(() => _showAccountAdded = true);
+                    }
                   }
                 } else if (state.status.isError) {
                   ScaffoldMessenger.of(context).showSnackBar(
@@ -89,6 +87,15 @@ class _WhoopSyncState extends State<WhoopSync> {
                 }
               },
               builder: (context, state) {
+                if (_showAccountAdded) {
+                  return Expanded(
+                    child: AccountAdded(
+                      isSuccess: true,
+                      title: locale.connectionPending,
+                      goDashboard: () => widget.router.back(context),
+                    ),
+                  );
+                }
                 return Expanded(
                   child: LayoutBuilder(
                     builder: (context, constraints) {

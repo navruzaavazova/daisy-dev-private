@@ -8,9 +8,8 @@ class HealthConnectionRouterImpl implements HealthConnectionRouter {
   void back(BuildContext context) => context.router.pop();
 
   @override
-  void navigateToBluetoothSearch(BuildContext context) => context.router.push(
-        BluetoothSearchScreenRoute(),
-      );
+  Future<String?> navigateToBluetoothSearch(BuildContext context) =>
+      context.router.push<String>(BluetoothSearchScreenRoute());
 
   @override
   void navigateToDeviceConnection({
@@ -23,4 +22,8 @@ class HealthConnectionRouterImpl implements HealthConnectionRouter {
       ),
     );
   }
+
+  @override
+  Future<void> navigateToHealthDashboard(BuildContext context) =>
+      context.router.push(HealthScreenRoute(isNewUser: false));
 }

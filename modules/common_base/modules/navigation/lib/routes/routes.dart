@@ -36,3 +36,6 @@ export 'subscription_status_router_impl.dart';
 export 'upgrade_plan_router_impl.dart';
 export 'work_study_router_impl.dart';
 export 'voice_router_impl.dart';
+export 'garmin_web_view_router_impl.dart';
+export 'garmin_sync_router_impl.dart';
+export 'whoop_sync_router_impl.dart';

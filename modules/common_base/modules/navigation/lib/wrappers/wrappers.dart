@@ -33,3 +33,4 @@ export 'upgrade_plan_screen_wrapper.dart';
 export 'work_calendar_screen_wrapper.dart';
 export 'work_study_screen_wrapper.dart';
 export 'voice_screen_wrapper.dart';
+export 'garmin_web_view_screen_wrapper.dart';

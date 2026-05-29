@@ -28,6 +28,7 @@ class VerifyOtpDiModule extends BaseDiModule {
         verifyOtpUseCase: getIt.get<VerifyOtpUseCase>(),
         resendOtpUseCase: getIt.get<ResendOtpUseCase>(),
         signInUseCase: getIt.get<SignInUseCase>(),
+        localStorage: getIt.get<LocalStorage>(),
       ),
     );
   }

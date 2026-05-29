@@ -97,7 +97,7 @@ abstract class L10n {
   /// No description provided for @familyRelationships.
   ///
   /// In en, this message translates to:
-  /// **'Family & Relationships'**
+  /// **'Family'**
   String get familyRelationships;
 
   /// No description provided for @activity.
