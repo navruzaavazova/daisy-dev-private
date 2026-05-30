@@ -1,4 +1,5 @@
 import 'package:auto_route/auto_route.dart';
+import 'package:flow_engine/flow_engine.dart' show CategoryId;
 import 'package:flutter/material.dart';
 import 'package:main/main.dart';
 import 'package:navigation/navigation.dart';
@@ -12,6 +13,15 @@ class HomeRouterImpl implements HomeRouter {
   @override
   void navigateToInteraction(BuildContext context) => context.router.push(
         InteractionScreenRoute(),
+      );
+
+  @override
+  void navigateToInteractionCategory(
+    BuildContext context,
+    CategoryId categoryId,
+  ) =>
+      context.router.push(
+        InteractionScreenRoute(categoryId: categoryId),
       );
 
   @override

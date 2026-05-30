@@ -88,6 +88,11 @@ class _HomeScreenState extends State<HomeScreen> {
                             goVoice: () => widget.router.navigateToAssistant(
                               context,
                             ),
+                            goCategory: (category) =>
+                                widget.router.navigateToInteractionCategory(
+                              context,
+                              category,
+                            ),
                           ),
                         );
                       },

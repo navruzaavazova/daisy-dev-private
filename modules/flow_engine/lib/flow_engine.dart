@@ -10,6 +10,7 @@ export 'features/relax/relax_flow_definition.dart';
 export 'features/relax/steps/habit_name_step_widget.dart';
 export 'features/relax/steps/relax_confirm_sheet.dart';
 export 'features/relax/steps/time_range_step_widget.dart';
+export 'features/social/connections/connections.dart';
 export 'features/social/meeting_flow_data.dart';
 export 'features/social/meeting_flow_definition.dart';
 export 'features/social/steps/confirm_sheet.dart';

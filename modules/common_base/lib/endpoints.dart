@@ -81,6 +81,9 @@ class Endpoints {
   //Sub-categories
   static const subCategories = '/api/v1/sub-categories/';
 
+  //Relationships
+  static const connectionsList = '/api/v1/relationships/connections/';
+
   //Contacts
   static const contacts = '/api/v1/contacts/';
   static const contactsBulkCreate = '/api/v1/contacts/bulk-create/';

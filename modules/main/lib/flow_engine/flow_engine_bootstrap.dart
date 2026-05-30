@@ -57,6 +57,10 @@ class FlowEngineBootstrap {
     _registerBlocs(getIt);
     _registerSteps();
     _registerCategories(getIt);
+
+    // Connections data → domain stack, consumed by the social contact step.
+    // ApiService is already registered by CoreDiModule at this point.
+    const ConnectionsDiModule().initModule(getIt);
   }
 
   /// FlowSubmitter implementations are registered globally (not via per-screen

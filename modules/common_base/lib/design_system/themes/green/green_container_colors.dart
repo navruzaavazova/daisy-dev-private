@@ -17,4 +17,16 @@ class GreenContainerColors extends ContainerColors {
 
   @override
   List<Color> get bgGradient => DaisyThemeGradientsColors.calendarColorGradient;
+
+  @override
+  Color get lavender => DaisyThemeColors.lavender200;
+
+  @override
+  Color get sage => DaisyThemeColors.sage200;
+
+  @override
+  Color get sky => DaisyThemeColors.sky200;
+
+  @override
+  Color get olive => DaisyThemeColors.olive200;
 }

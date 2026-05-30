@@ -150,4 +150,12 @@ abstract class DaisyThemeColors {
   static const primary400 = Color(0xffF97176);
 
   static const primary50 = Color(0xffFEF2F2);
+
+  static const lavender200 = Color(0xffBEC8F9);
+
+  static const sage200 = Color(0xffC9E0DD);
+
+  static const sky200 = Color(0xffBFDBFE);
+
+  static const olive200 = Color(0xffD9E2B1);
 }

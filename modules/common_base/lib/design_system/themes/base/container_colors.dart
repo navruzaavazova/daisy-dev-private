@@ -10,4 +10,14 @@ abstract class ContainerColors {
   Color get pantoneBgColor;
 
   List<Color> get bgGradient;
+
+  Color get lavender;
+
+  Color get sage;
+
+  Color get sky;
+
+  Color get olive;
+
+  List<Color> get subcategoryPalette => [lavender, sage, sky, olive];
 }
