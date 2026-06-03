@@ -14,7 +14,6 @@ class FamilyScreen extends StatelessWidget {
     final locale = context.familyLocale;
     return Scaffold(
       resizeToAvoidBottomInset: true,
-      backgroundColor: color.bgColors.bgCadmiumGreen,
       body: Padding(
         padding: EdgeInsets.all(
           10.h,
@@ -92,7 +91,29 @@ class FamilyScreen extends StatelessWidget {
                     }),
                   ),
                 ),
-              )
+              ),
+              GestureDetector(
+                onTap: () => router.navigateToPlanMeetUp(context),
+                child: CommonContainer(
+                  borderRadius: 15.r,
+                  borderColor: color.containerColors.pastelBgColor.withValues(
+                    alpha: 0.7,
+                  ),
+                  bgColor: color.containerColors.bgColor,
+                  child: Padding(
+                    padding: EdgeInsets.symmetric(vertical: 18.h),
+                    child: Center(
+                      child: Text(
+                        // TODO(l10n): add `planMeetUp` to app_en.arb + gen-l10n.
+                        'Plan Meet Up',
+                        style: context.themes.textStyles.body.mBody24.copyWith(
+                          color: color.textColors.textWhite,
+                        ),
+                      ),
+                    ),
+                  ),
+                ),
+              ),
             ],
           ),
         ),

@@ -19,4 +19,6 @@ abstract class FamilyRouter {
     required BuildContext context,
     required int categoryId,
   });
+
+  Future<void> navigateToPlanMeetUp(BuildContext context);
 }

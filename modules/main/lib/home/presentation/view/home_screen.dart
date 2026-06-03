@@ -318,9 +318,11 @@ class _HomeScreenState extends State<HomeScreen> {
                               width: 36.w,
                               height: 36.h,
                             ),
-                            child: PercentRow(
-                              icon: icon.dashPolygon,
-                              percent: '85',
+                            child: StartButton(
+                              onPressed: () {
+                                widget.router.navigateToFamily(context);
+                              },
+                              text: locale.start,
                             ),
                           ),
                           SizedBox(height: 12.h),

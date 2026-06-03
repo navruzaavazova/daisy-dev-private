@@ -38,6 +38,33 @@ class L10nEn extends L10n {
   String get parents => 'Parents';
 
   @override
+  String get planMeetUp => 'Plan Meet-up';
+
+  @override
+  String get date => 'Date';
+
+  @override
+  String get time => 'Time';
+
+  @override
+  String get location => 'Location';
+
+  @override
+  String get notes => 'Notes';
+
+  @override
+  String get quickSuggestion => 'Quick Suggestion';
+
+  @override
+  String get update => 'Update';
+
+  @override
+  String get addLocation => 'Add location';
+
+  @override
+  String get addNotes => 'Add notes';
+
+  @override
   String get sun => 'Sun';
 
   @override
@@ -161,4 +188,48 @@ class L10nEn extends L10n {
 
   @override
   String get loadMore => 'Load more';
+
+  @override
+  String get addMember => 'Add Member';
+
+  @override
+  String get fullName => 'Full Name';
+
+  @override
+  String get fullNameHint => 'Enter full name';
+
+  @override
+  String get emailAddress => 'Email Address';
+
+  @override
+  String get emailHint => 'name@example.com';
+
+  @override
+  String get phoneNumber => 'Phone Number';
+
+  @override
+  String get phoneHint => 'Enter phone number';
+
+  @override
+  String get avatarUrl => 'Avatar URL';
+
+  @override
+  String get avatarHint => 'Paste image link (optional)';
+
+  @override
+  String get save => 'Save';
+
+  @override
+  String get addMemberSuccess => 'You successfully added the member';
+
+  @override
+  String addConnectionSuccess(String category) {
+    return 'You have successfully added the connection to the \"$category\"';
+  }
+
+  @override
+  String get done => 'Done';
+
+  @override
+  String get nameRequired => 'Name is required';
 }
