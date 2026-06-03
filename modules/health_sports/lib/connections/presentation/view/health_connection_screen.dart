@@ -17,14 +17,26 @@ class HealthConnection extends StatefulWidget {
 }
 
 class _HealthConnectionState extends State<HealthConnection> {
+  // Persists across screen navigation within the same app session.
+  // Cleared only when the user explicitly disconnects or the app restarts.
+  static String? _persistedDeviceType;
+
   String? _connectedDeviceType;
   bool _nativeHealthLinked = false;
 
   @override
   void initState() {
     super.initState();
+    _connectedDeviceType = _persistedDeviceType;
     context.read<GetHealthProvidersBloc>().add(const SetGetHealthProvidersEvent());
-    _refreshNativePermission();  // fire-and-forget, updates state when done
+    _refreshNativePermission();
+  }
+
+  void _setConnectedDevice(String? deviceType) {
+    setState(() {
+      _connectedDeviceType = deviceType;
+      _persistedDeviceType = deviceType;
+    });
   }
 
   Future<void> _refreshNativePermission() async {
@@ -46,28 +58,37 @@ class _HealthConnectionState extends State<HealthConnection> {
     if (mounted) _refreshNativePermission();
   }
 
-  Widget _connectedDeviceImage(AssetBundle bundle, String deviceType) {
+  Widget _connectedDeviceImage(AssetBundle bundle, String deviceName) {
     final image = Assets.images;
-    switch (deviceType) {
-      case 'garmin':
-        return image.garminImage.image(
-          width: 90.w,
-          height: 90.h,
-          fit: BoxFit.contain,
-        );
-      case 'apple':
-        return image.appleWatch.image(
-          width: 90.w,
-          height: 90.h,
-          fit: BoxFit.contain,
-        );
-      default:
-        return image.whoopImage.image(
-          width: 90.w,
-          height: 90.h,
-          fit: BoxFit.contain,
-        );
+    final lower = deviceName.toLowerCase();
+
+    Widget? deviceImage;
+    if (lower.contains('whoop')) {
+      deviceImage = image.whoopImage.image(fit: BoxFit.contain);
+    } else if (lower.contains('garmin')) {
+      deviceImage = image.garminImage.image(fit: BoxFit.contain);
+    } else if (lower == 'apple' || lower.contains('apple')) {
+      deviceImage = image.appleWatch.image(fit: BoxFit.contain);
     }
+    final textStyle = context.themes.textStyles;
+    final color = context.themes.colors;
+
+    return Column(
+      mainAxisSize: MainAxisSize.min,
+      children: [
+        if (deviceImage != null) deviceImage,
+        Text(
+          deviceName,
+          style: textStyle.body.cDMBody24,
+        ),
+        Text(
+          'Connected via Bluetooth',
+          style: textStyle.body.sfMBody14.copyWith(
+            color: color.textColors.textGray600,
+          ),
+        ),
+      ],
+    );
   }
 
   @override
@@ -121,8 +142,7 @@ class _HealthConnectionState extends State<HealthConnection> {
                             Text(
                               locale.daisyHealthHelp,
                               style: textStyle.body.sfRBody14.copyWith(
-                                color: color.textColors.textBlack
-                                    .withValues(alpha: 0.6),
+                                color: color.textColors.textBlack.withValues(alpha: 0.6),
                               ),
                               textAlign: TextAlign.center,
                             ),
@@ -135,11 +155,11 @@ class _HealthConnectionState extends State<HealthConnection> {
                           ),
                           child: GestureDetector(
                             onTap: () async {
-                              final result = await widget.router
-                                  .navigateToBluetoothSearch(context);
-                              if (result != null && mounted) {
-                                setState(() => _connectedDeviceType = result);
-                              }
+                              final result = await widget.router.navigateToBluetoothSearch(context);
+                              if (!mounted) return;
+                              if (result == null) return; // user just went back, no change
+                              // empty string = user explicitly disconnected all devices
+                              _setConnectedDevice(result.isEmpty ? null : result);
                             },
                             child: CommonContainer(
                               hasShadow: true,
@@ -154,27 +174,22 @@ class _HealthConnectionState extends State<HealthConnection> {
                                       vertical: 4.h,
                                     ),
                                     child: Row(
-                                      mainAxisAlignment:
-                                          MainAxisAlignment.spaceBetween,
+                                      mainAxisAlignment: MainAxisAlignment.spaceBetween,
                                       children: [
                                         Text(
                                           locale.connectFitnessPal,
-                                          style: textStyle.body.cDMBody16
-                                              .copyWith(
-                                            color:
-                                                color.textColors.textBrand900,
+                                          style: textStyle.body.cDMBody16.copyWith(
+                                            color: color.textColors.textBrand900,
                                           ),
                                         ),
                                         CommonContainer(
                                           borderRadius: 26.5,
                                           width: 40.w,
                                           height: 40.h,
-                                          borderColor: color
-                                              .colorTransparent.transparent,
+                                          borderColor: color.colorTransparent.transparent,
                                           bgColor: color.button.bgSub,
                                           child: Padding(
-                                            padding:
-                                                const EdgeInsets.all(11.0),
+                                            padding: const EdgeInsets.all(11.0),
                                             child: icon.chevronRight.svg(
                                               width: 18.w,
                                               height: 18.h,
@@ -187,14 +202,11 @@ class _HealthConnectionState extends State<HealthConnection> {
                                   SingleLine(
                                     width: double.infinity,
                                     height: 1,
-                                    color:
-                                        color.daisyWareframeColors.lightGrey,
+                                    color: color.daisyWareframeColors.lightGrey,
                                   ),
                                   if (_connectedDeviceType != null)
                                     Padding(
-                                      padding: EdgeInsets.symmetric(
-                                        vertical: 20.h,
-                                      ),
+                                      padding: EdgeInsets.symmetric(vertical: 40.h, horizontal: 36),
                                       child: _connectedDeviceImage(
                                         DefaultAssetBundle.of(context),
                                         _connectedDeviceType!,
@@ -216,10 +228,8 @@ class _HealthConnectionState extends State<HealthConnection> {
                                       width: 220.w,
                                       child: Text(
                                         locale.noDevicesFound,
-                                        style: textStyle.body.sfRBody14
-                                            .copyWith(
-                                          color: color.textColors.textBlack
-                                              .withValues(alpha: 0.6),
+                                        style: textStyle.body.sfRBody14.copyWith(
+                                          color: color.textColors.textBlack.withValues(alpha: 0.6),
                                         ),
                                         textAlign: TextAlign.center,
                                       ),
@@ -234,8 +244,7 @@ class _HealthConnectionState extends State<HealthConnection> {
                           spacing: 10.h,
                           children: [
                             Row(
-                              mainAxisAlignment:
-                                  MainAxisAlignment.spaceBetween,
+                              mainAxisAlignment: MainAxisAlignment.spaceBetween,
                               crossAxisAlignment: CrossAxisAlignment.center,
                               spacing: 10.w,
                               children: [
@@ -249,14 +258,37 @@ class _HealthConnectionState extends State<HealthConnection> {
                                   child: SingleLine(
                                     width: double.infinity,
                                     height: 1,
-                                    color:
-                                        color.daisyWareframeColors.lightGrey,
+                                    color: color.daisyWareframeColors.lightGrey,
                                   ),
+                                ),
+                                BlocBuilder<GetHealthProvidersBloc, GetHealthProvidersState>(
+                                  builder: (context, state) {
+                                    HealthProviderModel? find(String name) {
+                                      try {
+                                        return state.providers?.firstWhere(
+                                          (e) => e.provider == name,
+                                        );
+                                      } catch (_) {
+                                        return null;
+                                      }
+                                    }
+
+                                    final garmin = find('garmin');
+                                    final whoop = find('whoop');
+
+                                    if (garmin?.isSynced != true && whoop?.isSynced != true) {
+                                      return const SizedBox.shrink();
+                                    }
+
+                                    return DeviceSyncButton(
+                                      isGarminSynced: garmin?.isSynced ?? false,
+                                      isWhoopSynced: whoop?.isSynced ?? false,
+                                    );
+                                  },
                                 ),
                               ],
                             ),
-                            BlocBuilder<GetHealthProvidersBloc,
-                                GetHealthProvidersState>(
+                            BlocBuilder<GetHealthProvidersBloc, GetHealthProvidersState>(
                               builder: (context, state) {
                                 HealthProviderModel? findProvider(String name) {
                                   try {
@@ -270,10 +302,8 @@ class _HealthConnectionState extends State<HealthConnection> {
 
                                 final garmin = findProvider('garmin');
                                 final whoop = findProvider('whoop');
-                                final garminLinked =
-                                    garmin != null && garmin.isSynced;
-                                final whoopLinked =
-                                    whoop != null && whoop.isSynced;
+                                final garminLinked = garmin != null && garmin.isSynced;
+                                final whoopLinked = whoop != null && whoop.isSynced;
 
                                 return Column(
                                   spacing: 10.h,
@@ -282,9 +312,7 @@ class _HealthConnectionState extends State<HealthConnection> {
                                       onDelete: () {},
                                       onAddAccount: whoopLinked
                                           ? null
-                                          : () =>
-                                              widget.router
-                                                  .navigateToDeviceConnection(
+                                          : () => widget.router.navigateToDeviceConnection(
                                                 context: context,
                                                 isGarmin: false,
                                               ),
@@ -295,9 +323,7 @@ class _HealthConnectionState extends State<HealthConnection> {
                                       onDelete: () {},
                                       onAddAccount: garminLinked
                                           ? null
-                                          : () =>
-                                              widget.router
-                                                  .navigateToDeviceConnection(
+                                          : () => widget.router.navigateToDeviceConnection(
                                                 context: context,
                                                 isGarmin: true,
                                               ),
@@ -310,12 +336,8 @@ class _HealthConnectionState extends State<HealthConnection> {
                             ),
                             ServiceCard(
                               onDelete: () {},
-                              onAddAccount: _nativeHealthLinked
-                                  ? null
-                                  : _onAddNativeHealth,
-                              watchName: Platform.isIOS
-                                  ? locale.appleHealth
-                                  : locale.googleFit,
+                              onAddAccount: _nativeHealthLinked ? null : _onAddNativeHealth,
+                              watchName: Platform.isIOS ? locale.appleHealth : locale.googleFit,
                               watchModel: locale.linkServices,
                             ),
                           ],

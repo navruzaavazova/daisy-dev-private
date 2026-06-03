@@ -90,5 +90,7 @@
   "enableBluetooth": "Enable Bluetooth",
 
   "accountLinked": "Account linked",
-  "googleFit": "Google Fit"
+  "googleFit": "Google Fit",
+  "syncOn": "Sync on",
+  "syncOff": "Sync off"
 }

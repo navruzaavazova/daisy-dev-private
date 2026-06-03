@@ -627,6 +627,18 @@ abstract class L10n {
   /// In en, this message translates to:
   /// **'Google Fit'**
   String get googleFit;
+
+  /// No description provided for @syncOn.
+  ///
+  /// In en, this message translates to:
+  /// **'Sync on'**
+  String get syncOn;
+
+  /// No description provided for @syncOff.
+  ///
+  /// In en, this message translates to:
+  /// **'Sync off'**
+  String get syncOff;
 }
 
 class _L10nDelegate extends LocalizationsDelegate<L10n> {

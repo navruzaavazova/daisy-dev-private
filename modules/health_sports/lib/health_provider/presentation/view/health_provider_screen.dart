@@ -107,6 +107,7 @@ class _HealthProviderScreenState extends State<HealthProviderScreen> {
                                 back: () => widget.router.back(context),
                                 isSynced: whoop.isSynced,
                               ),
+                       
                       ],
                     );
                   }

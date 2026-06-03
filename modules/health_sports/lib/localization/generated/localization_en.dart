@@ -287,4 +287,10 @@ class L10nEn extends L10n {
 
   @override
   String get googleFit => 'Google Fit';
+
+  @override
+  String get syncOn => 'Sync on';
+
+  @override
+  String get syncOff => 'Sync off';
 }
