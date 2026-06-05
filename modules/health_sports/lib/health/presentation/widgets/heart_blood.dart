@@ -30,7 +30,7 @@ class HeartBlood extends StatelessWidget {
             height: 159.h,
             width: double.infinity,
             glassColor: color.button.heartGreen.withValues(
-              alpha: 0.05,
+              alpha: 0.1,
             ),
             child: Padding(
               padding: EdgeInsets.symmetric(
@@ -44,7 +44,6 @@ class HeartBlood extends StatelessWidget {
                     icon: icon.icCardiogram,
                     size: 24.w,
                     padding: 19.w,
-                    opacity: 0.48,
                     borderRadius: 31.r,
                   ),
                   Spacer(),
@@ -82,7 +81,7 @@ class HeartBlood extends StatelessWidget {
             height: 159.h,
             width: double.infinity,
             glassColor: color.button.bloodWhite.withValues(
-              alpha: 0.6,
+              alpha: 0.8,
             ),
             child: Padding(
               padding: EdgeInsets.symmetric(

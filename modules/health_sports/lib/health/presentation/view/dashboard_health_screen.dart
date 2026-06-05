@@ -1,9 +1,7 @@
 //import 'package:common_base/common_base.dart';
-import 'package:actions/actions.dart';
 import 'package:common_base/common_base.dart';
 import 'package:flutter/material.dart';
 import 'package:health_sports/health_sports.dart';
-//import 'package:health_sports/health_sports.dart';
 
 class DashboardHealthScreen extends StatefulWidget {
   const DashboardHealthScreen({super.key, required this.back});
@@ -21,15 +19,10 @@ class _DashboardHealthScreenState extends State<DashboardHealthScreen> {
       () {
         if (!mounted) return;
         context.read<HealthDashboardBloc>().add(const LoadHealthDashboardMetrics());
-        context.read<BalanceStatsBloc>().add(const SetBalanceStatsEvent(period: 'week'));
       },
     );
   }
 
-  // Future<void> healthInit() async {
-  //   context.read<AppleHealthBloc>().add(const InitializeAppleHealth());
-  //   context.read<GoogleFitBloc>().add(const InitializeGoogleFit());
-  // }
   @override
   Widget build(BuildContext context) {
     final locale = context.healthLocale;
@@ -103,35 +96,11 @@ class _DashboardHealthScreenState extends State<DashboardHealthScreen> {
                               color: color.textColors.textSoft400,
                             ),
                           ),
-                          BlocBuilder<BalanceStatsBloc, BalanceStatsState>(
-                            builder: (context, balanceState) {
-                              final health = balanceState.balanceStats?.data.firstWhere(
-                                (e) => e.categorySlug == 'health',
-                                orElse: () => const BalanceStatsResponseModel(
-                                  categoryId: 2,
-                                  categoryName: 'Health',
-                                  categorySlug: 'health',
-                                  plannedHours: 0,
-                                  actualHours: 0,
-                                  plannedDuration: '',
-                                  actualDuration: '',
-                                  difference: 0,
-                                  percentage: 0,
-                                  balanceStatus: 'balanced',
-                                  subcategories: [],
-                                  period: '',
-                                  startDate: '',
-                                  endDate: '',
-                                ),
-                              );
-                              final percentage = health?.percentage.toStringAsFixed(0) ?? '0';
-                              return Text(
-                                "$percentage% ${locale.fit}",
-                                style: textStyle.body.oLBody16.copyWith(
-                                  fontSize: 36.sp,
-                                ),
-                              );
-                            },
+                          Text(
+                            "0% ${locale.fit}",
+                            style: textStyle.body.oLBody16.copyWith(
+                              fontSize: 36.sp,
+                            ),
                           ),
                         ],
                       ),
@@ -148,12 +117,8 @@ class _DashboardHealthScreenState extends State<DashboardHealthScreen> {
                             alpha: 0.05,
                           ),
                           child: Padding(
-                            padding: EdgeInsets.only(
-                              right: 13.w,
-                              top: 10.h,
-                              bottom: 10.h,
-                              left:24.w
-                            ),
+                            padding:
+                                EdgeInsets.only(right: 13.w, top: 10.h, bottom: 10.h, left: 24.w),
                             child: Row(
                               mainAxisAlignment: MainAxisAlignment.spaceBetween,
                               children: [

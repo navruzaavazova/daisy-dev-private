@@ -29,7 +29,7 @@ class _HealthScreenState extends State<HealthScreen> {
 
   @override
   Widget build(BuildContext context) {
-    return !isNewUser
+    return isNewUser
         ? WelcomeHealthScreen(
             back: () => router.navigateToBack(
               context,

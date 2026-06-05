@@ -17,6 +17,7 @@ StatsQueryDto _$StatsQueryDtoFromJson(Map<String, dynamic> json) =>
       categoryId: (json['category_id'] as num?)?.toInt(),
       subCategoryId: (json['sub_category_id'] as num?)?.toInt(),
       compact: json['compact'] as bool?,
+      source: json['source'] as String?,
     );
 
 Map<String, dynamic> _$StatsQueryDtoToJson(StatsQueryDto instance) =>
@@ -28,4 +29,5 @@ Map<String, dynamic> _$StatsQueryDtoToJson(StatsQueryDto instance) =>
       if (instance.categoryId case final value?) 'category_id': value,
       if (instance.subCategoryId case final value?) 'sub_category_id': value,
       if (instance.compact case final value?) 'compact': value,
+      if (instance.source case final value?) 'source': value,
     };

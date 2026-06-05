@@ -10,8 +10,10 @@ class SetGetHealthStatsEvent extends GetHealthStatsEvent {
     this.startTime,
     this.endTime,
     this.categoryId,
+    this.source,
   });
   final DateTime? startTime;
   final DateTime? endTime;
   final int? categoryId;
+  final String? source;
 }

@@ -86,6 +86,7 @@ class StatisticsRepositoryImpl implements StatisticsRepository {
         startTime: params.startTime,
         endTime: params.endTime,
         categoryId: params.categoryId,
+        source: params.source
       ),
     );
 
