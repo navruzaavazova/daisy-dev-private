@@ -24,6 +24,9 @@ class _HealthConnectionState extends State<HealthConnection> {
   String? _connectedDeviceType;
   bool _nativeHealthLinked = false;
 
+  final _garminModule = const GarminDiModule();
+  final _whoopModule = const WhoopDiModule();
+
   @override
   void initState() {
     super.initState();
@@ -51,6 +54,17 @@ class _HealthConnectionState extends State<HealthConnection> {
       result = await GoogleFitService().hasPermissions();
     }
     if (mounted) setState(() => _nativeHealthLinked = result);
+  }
+
+  void _showSyncError(BuildContext context) {
+    final color = context.themes.colors;
+    ScaffoldMessenger.of(context).showSnackBar(
+      SnackBar(
+        content: const Text('An unknown error occurred with server'),
+        backgroundColor: color.button.bgPrimary,
+        duration: const Duration(seconds: 3),
+      ),
+    );
   }
 
   Future<void> _onAddNativeHealth() async {
@@ -98,9 +112,30 @@ class _HealthConnectionState extends State<HealthConnection> {
     final icon = Assets.icons;
     final locale = context.healthLocale;
     final textStyle = context.themes.textStyles;
-    return Scaffold(
-      backgroundColor: color.bgColors.bgWhite,
-      body: Stack(
+    return BlocListener<GetHealthProvidersBloc, GetHealthProvidersState>(
+      listenWhen: (prev, curr) => prev.providers != curr.providers,
+      listener: (context, state) {
+        final providers = state.providers;
+        if (providers == null) return;
+
+        HealthProviderModel? find(String name) {
+          try {
+            return providers.firstWhere((e) => e.provider == name);
+          } catch (_) {
+            return null;
+          }
+        }
+
+        final garmin = find('garmin');
+        final whoop = find('whoop');
+
+        final storage = GetIt.instance<HealthSyncSourceStorage>();
+        storage.saveGarminSynced(garmin?.isSynced ?? false);
+        storage.saveWhoopSynced(whoop?.isSynced ?? false);
+      },
+      child: Scaffold(
+        backgroundColor: color.bgColors.bgWhite,
+        body: Stack(
         children: [
           Positioned(
             bottom: 15,
@@ -240,107 +275,144 @@ class _HealthConnectionState extends State<HealthConnection> {
                             ),
                           ),
                         ),
-                        Column(
-                          spacing: 10.h,
-                          children: [
-                            Row(
-                              mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                              crossAxisAlignment: CrossAxisAlignment.center,
-                              spacing: 10.w,
-                              children: [
-                                Text(
-                                  locale.linkServices,
-                                  style: textStyle.body.cDMBody16.copyWith(
-                                    color: color.textColors.textBrand900,
+                        DiScopeWidget(
+                          module: _garminModule,
+                          child: BlocDisposer<GarminSyncBloc>(
+                            create: (_) => _garminModule.get<GarminSyncBloc>(),
+                            builder: (_, garminBloc) => BlocProvider<GarminSyncBloc>(
+                              create: (_) => garminBloc,
+                              child: DiScopeWidget(
+                                module: _whoopModule,
+                                child: BlocDisposer<WhoopSyncBloc>(
+                                  create: (_) => _whoopModule.get<WhoopSyncBloc>(),
+                                  builder: (_, whoopBloc) => BlocProvider<WhoopSyncBloc>(
+                                    create: (_) => whoopBloc,
+                                    child: MultiBlocListener(
+                                      listeners: [
+                                        BlocListener<GarminSyncBloc, GarminSyncState>(
+                                          listenWhen: (prev, curr) =>
+                                              prev.status != curr.status || prev.error != curr.error,
+                                          listener: (context, state) {
+                                            if (state.status.isSuccess) {
+                                              context.read<GetHealthProvidersBloc>().add(const SetGetHealthProvidersEvent());
+                                            } else if (state.status.isError) {
+                                              _showSyncError(context);
+                                            }
+                                          },
+                                        ),
+                                        BlocListener<WhoopSyncBloc, WhoopSyncState>(
+                                          listenWhen: (prev, curr) =>
+                                              prev.status != curr.status || prev.error != curr.error,
+                                          listener: (context, state) {
+                                            if (state.status.isSuccess) {
+                                              context.read<GetHealthProvidersBloc>().add(const SetGetHealthProvidersEvent());
+                                            } else if (state.status.isError) {
+                                              _showSyncError(context);
+                                            }
+                                          },
+                                        ),
+                                      ],
+                                      child: Column(
+                                        spacing: 10.h,
+                                        children: [
+                                          Row(
+                                            mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                                            crossAxisAlignment: CrossAxisAlignment.center,
+                                            spacing: 10.w,
+                                            children: [
+                                              Text(
+                                                locale.linkServices,
+                                                style: textStyle.body.cDMBody16.copyWith(
+                                                  color: color.textColors.textBrand900,
+                                                ),
+                                              ),
+                                              Expanded(
+                                                child: SingleLine(
+                                                  width: double.infinity,
+                                                  height: 1,
+                                                  color: color.daisyWareframeColors.lightGrey,
+                                                ),
+                                              ),
+                                            ],
+                                          ),
+                                          BlocBuilder<GetHealthProvidersBloc, GetHealthProvidersState>(
+                                            builder: (context, state) {
+                                              HealthProviderModel? findProvider(String name) {
+                                                try {
+                                                  return state.providers?.firstWhere(
+                                                    (e) => e.provider == name,
+                                                  );
+                                                } catch (_) {
+                                                  return null;
+                                                }
+                                              }
+
+                                              final garmin = findProvider('garmin');
+                                              final whoop = findProvider('whoop');
+
+                                              return Column(
+                                                spacing: 10.h,
+                                                children: [
+                                                  ServiceCard(
+                                                    onDelete: () {},
+                                                    onAddAccount: whoop != null
+                                                        ? null
+                                                        : () => widget.router.navigateToDeviceConnection(
+                                                              context: context,
+                                                              isGarmin: false,
+                                                            ),
+                                                    onSyncToggle: whoop != null
+                                                        ? () {
+                                                            if (whoop.isSynced) {
+                                                              context.read<WhoopSyncBloc>().add(UnsyncWhoopSyncEvent());
+                                                            } else {
+                                                              context.read<WhoopSyncBloc>().add(const SyncWhoopSyncEvent());
+                                                            }
+                                                          }
+                                                        : null,
+                                                    isSynced: whoop?.isSynced ?? false,
+                                                    watchName: locale.whoopFitness,
+                                                    watchModel: locale.linkServices,
+                                                  ),
+                                                  ServiceCard(
+                                                    onDelete: () {},
+                                                    onAddAccount: garmin != null
+                                                        ? null
+                                                        : () => widget.router.navigateToDeviceConnection(
+                                                              context: context,
+                                                              isGarmin: true,
+                                                            ),
+                                                    onSyncToggle: garmin != null
+                                                        ? () {
+                                                            if (garmin.isSynced) {
+                                                              context.read<GarminSyncBloc>().add(UnsyncGarminSyncEvent());
+                                                            } else {
+                                                              context.read<GarminSyncBloc>().add(const SyncGarminSyncEvent());
+                                                            }
+                                                          }
+                                                        : null,
+                                                    isSynced: garmin?.isSynced ?? false,
+                                                    watchName: locale.garminHealth,
+                                                    watchModel: locale.linkServices,
+                                                  ),
+                                                ],
+                                              );
+                                            },
+                                          ),
+                                          ServiceCard(
+                                            onDelete: () {},
+                                            onAddAccount: _nativeHealthLinked ? null : _onAddNativeHealth,
+                                            watchName: Platform.isIOS ? locale.appleHealth : locale.googleFit,
+                                            watchModel: locale.linkServices,
+                                          ),
+                                        ],
+                                      ),
+                                    ),
                                   ),
                                 ),
-                                Expanded(
-                                  child: SingleLine(
-                                    width: double.infinity,
-                                    height: 1,
-                                    color: color.daisyWareframeColors.lightGrey,
-                                  ),
-                                ),
-                                BlocBuilder<GetHealthProvidersBloc, GetHealthProvidersState>(
-                                  builder: (context, state) {
-                                    HealthProviderModel? find(String name) {
-                                      try {
-                                        return state.providers?.firstWhere(
-                                          (e) => e.provider == name,
-                                        );
-                                      } catch (_) {
-                                        return null;
-                                      }
-                                    }
-
-                                    final garmin = find('garmin');
-                                    final whoop = find('whoop');
-
-                                    if (garmin?.isSynced != true && whoop?.isSynced != true) {
-                                      return const SizedBox.shrink();
-                                    }
-
-                                    return DeviceSyncButton(
-                                      isGarminSynced: garmin?.isSynced ?? false,
-                                      isWhoopSynced: whoop?.isSynced ?? false,
-                                    );
-                                  },
-                                ),
-                              ],
+                              ),
                             ),
-                            BlocBuilder<GetHealthProvidersBloc, GetHealthProvidersState>(
-                              builder: (context, state) {
-                                HealthProviderModel? findProvider(String name) {
-                                  try {
-                                    return state.providers?.firstWhere(
-                                      (e) => e.provider == name,
-                                    );
-                                  } catch (_) {
-                                    return null;
-                                  }
-                                }
-
-                                final garmin = findProvider('garmin');
-                                final whoop = findProvider('whoop');
-                                final garminLinked = garmin != null && garmin.isSynced;
-                                final whoopLinked = whoop != null && whoop.isSynced;
-
-                                return Column(
-                                  spacing: 10.h,
-                                  children: [
-                                    ServiceCard(
-                                      onDelete: () {},
-                                      onAddAccount: whoopLinked
-                                          ? null
-                                          : () => widget.router.navigateToDeviceConnection(
-                                                context: context,
-                                                isGarmin: false,
-                                              ),
-                                      watchName: locale.whoopFitness,
-                                      watchModel: locale.linkServices,
-                                    ),
-                                    ServiceCard(
-                                      onDelete: () {},
-                                      onAddAccount: garminLinked
-                                          ? null
-                                          : () => widget.router.navigateToDeviceConnection(
-                                                context: context,
-                                                isGarmin: true,
-                                              ),
-                                      watchName: locale.garminHealth,
-                                      watchModel: locale.linkServices,
-                                    ),
-                                  ],
-                                );
-                              },
-                            ),
-                            ServiceCard(
-                              onDelete: () {},
-                              onAddAccount: _nativeHealthLinked ? null : _onAddNativeHealth,
-                              watchName: Platform.isIOS ? locale.appleHealth : locale.googleFit,
-                              watchModel: locale.linkServices,
-                            ),
-                          ],
+                          ),
                         ),
                       ],
                     ),
@@ -350,6 +422,7 @@ class _HealthConnectionState extends State<HealthConnection> {
             ),
           ),
         ],
+      ),
       ),
     );
   }

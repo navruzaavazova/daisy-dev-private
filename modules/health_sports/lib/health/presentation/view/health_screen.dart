@@ -42,6 +42,9 @@ class _HealthScreenState extends State<HealthScreen> {
             back: () => router.navigateToBack(
               context,
             ),
+            onNavigateToConnections:() => router.navigateToHealthConnection(
+              context,
+            ),
           );
   }
 }

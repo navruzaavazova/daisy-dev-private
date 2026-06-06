@@ -7,12 +7,16 @@ class DeviceSyncButton extends StatelessWidget {
     super.key,
     required this.isGarminSynced,
     required this.isWhoopSynced,
+    required this.isGarminLinked,
+    required this.isWhoopLinked,
     this.garminModule = const GarminDiModule(),
     this.whoopModule = const WhoopDiModule(),
   });
 
   final bool isGarminSynced;
   final bool isWhoopSynced;
+  final bool isGarminLinked;
+  final bool isWhoopLinked;
   final GarminDiModule garminModule;
   final WhoopDiModule whoopModule;
 
@@ -33,6 +37,8 @@ class DeviceSyncButton extends StatelessWidget {
                 child: _DeviceSyncButtonBody(
                   isGarminSynced: isGarminSynced,
                   isWhoopSynced: isWhoopSynced,
+                  isGarminLinked: isGarminLinked,
+                  isWhoopLinked: isWhoopLinked,
                 ),
               ),
             ),
@@ -47,10 +53,40 @@ class _DeviceSyncButtonBody extends StatelessWidget {
   const _DeviceSyncButtonBody({
     required this.isGarminSynced,
     required this.isWhoopSynced,
+    required this.isGarminLinked,
+    required this.isWhoopLinked,
   });
 
   final bool isGarminSynced;
   final bool isWhoopSynced;
+  final bool isGarminLinked;
+  final bool isWhoopLinked;
+
+  Future<void> _refreshProviders() async {
+    final useCase = GetIt.instance<GetHealthProvidersUseCase>();
+    final result = await useCase(NoParams());
+    result.fold(
+      onFailure: (_) {},
+      onSuccess: (providers) {
+        final storage = GetIt.instance<HealthSyncSourceStorage>();
+        HealthProviderModel? find(String name) {
+          try {
+            return providers.firstWhere((e) => e.provider == name);
+          } catch (_) {
+            return null;
+          }
+        }
+        final garmin = find('garmin');
+        final whoop = find('whoop');
+        storage.saveGarminSynced(garmin?.isSynced ?? false);
+        storage.saveWhoopSynced(whoop?.isSynced ?? false);
+        if (garmin?.id != null) storage.saveGarminId(garmin!.id);
+        if (whoop?.id != null) storage.saveWhoopId(whoop!.id);
+        storage.saveGarminMain(garmin?.isMain ?? false);
+        storage.saveWhoopMain(whoop?.isMain ?? false);
+      },
+    );
+  }
 
   void _showError(BuildContext context, Color color) {
     ScaffoldMessenger.of(context).showSnackBar(
@@ -74,9 +110,7 @@ class _DeviceSyncButtonBody extends StatelessWidget {
               prev.status != curr.status || prev.error != curr.error,
           listener: (context, state) {
             if (state.status.isSuccess) {
-              context
-                  .read<GetHealthProvidersBloc>()
-                  .add(const SetGetHealthProvidersEvent());
+              _refreshProviders();
             } else if (state.status.isError) {
               _showError(context, color.button.bgPrimary);
             }
@@ -87,9 +121,7 @@ class _DeviceSyncButtonBody extends StatelessWidget {
               prev.status != curr.status || prev.error != curr.error,
           listener: (context, state) {
             if (state.status.isSuccess) {
-              context
-                  .read<GetHealthProvidersBloc>()
-                  .add(const SetGetHealthProvidersEvent());
+              _refreshProviders();
             } else if (state.status.isError) {
               _showError(context, color.button.bgPrimary);
             }
@@ -103,17 +135,32 @@ class _DeviceSyncButtonBody extends StatelessWidget {
               final isLoading = garminState.status.isLoading ||
                   whoopState.status.isLoading;
 
+              final isSyncOn = !isGarminSynced && !isWhoopSynced;
+
               return CustomButton(
                 onPressed: () {
-                  if (isGarminSynced) {
-                    context
-                        .read<GarminSyncBloc>()
-                        .add(UnsyncGarminSyncEvent());
-                  }
-                  if (isWhoopSynced) {
-                    context
-                        .read<WhoopSyncBloc>()
-                        .add(UnsyncWhoopSyncEvent());
+                  if (isSyncOn) {
+                    if (isGarminLinked) {
+                      context
+                          .read<GarminSyncBloc>()
+                          .add(const SyncGarminSyncEvent());
+                    }
+                    if (isWhoopLinked) {
+                      context
+                          .read<WhoopSyncBloc>()
+                          .add(const SyncWhoopSyncEvent());
+                    }
+                  } else {
+                    if (isGarminSynced) {
+                      context
+                          .read<GarminSyncBloc>()
+                          .add(UnsyncGarminSyncEvent());
+                    }
+                    if (isWhoopSynced) {
+                      context
+                          .read<WhoopSyncBloc>()
+                          .add(UnsyncWhoopSyncEvent());
+                    }
                   }
                 },
                 isLoading: isLoading,
@@ -123,9 +170,10 @@ class _DeviceSyncButtonBody extends StatelessWidget {
                 width: 100.w,
                 child: Center(
                   child: Text(
-                    'Sync Off',
+                    isSyncOn ? 'Sync On' : 'Sync Off',
                     style: textStyle.body.sfSBBody16.copyWith(
                       color: color.textColors.textWhite,
+                      fontSize: 14,
                     ),
                   ),
                 ),

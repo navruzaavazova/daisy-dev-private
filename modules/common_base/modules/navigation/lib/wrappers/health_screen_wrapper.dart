@@ -1,3 +1,4 @@
+import 'package:actions/actions.dart';
 import 'package:auto_route/auto_route.dart';
 import 'package:common_base/common_base.dart';
 import 'package:flutter/material.dart';
@@ -43,6 +44,12 @@ class _HealthScreenWrapperState extends State<HealthScreenWrapper> {
           ),
           BlocProvider<HealthDashboardBloc>(
             create: (_) => widget.module.get<HealthDashboardBloc>(),
+          ),
+          BlocProvider<GetHealthProvidersBloc>(
+            create: (_) => widget.module.get<GetHealthProvidersBloc>(),
+          ),
+          BlocProvider<GetHealthStatsBloc>(
+            create: (_) => GetIt.instance<GetHealthStatsBloc>(),
           ),
         ],
         child: HealthScreen(

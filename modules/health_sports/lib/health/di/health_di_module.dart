@@ -8,6 +8,7 @@ class HealthDiModule extends BaseDiModule {
   void initModule(GetIt getIt) {
     const AppleHealthDiModule().initModule(getIt);
     const GoogleFitDiModule().initModule(getIt);
+    const HealthProviderDiModule().initModule(getIt);
     if (!getIt.isRegistered<HealthDashboardService>()) {
       getIt.registerFactory<HealthDashboardService>(
         () => HealthDashboardService(

@@ -133,7 +133,7 @@ class Endpoints {
   //Reports
   static const reports = '/api/v1/reports/';
 
-  static const healthStats = '/api/v1/stats/health-records/';
+  static const healthStats = '/api/v1/stats/health-sports/';
 
   static const subCategoryStats = '/api/v1/stats/sub-category/';
 

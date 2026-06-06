@@ -8,6 +8,8 @@ class ServiceCard extends StatefulWidget {
     required this.watchName,
     required this.watchModel,
     this.onAddAccount,
+    this.onSyncToggle,
+    this.isSynced = false,
     super.key,
   });
 
@@ -15,6 +17,8 @@ class ServiceCard extends StatefulWidget {
   final String watchName;
   final String watchModel;
   final VoidCallback? onAddAccount;
+  final VoidCallback? onSyncToggle;
+  final bool isSynced;
 
   @override
   State<ServiceCard> createState() => _ServiceCardState();
@@ -116,7 +120,21 @@ class _ServiceCardState extends State<ServiceCard> {
                           ),
                         ],
                       ),
-                      if (widget.onAddAccount == null)
+                      if (widget.onSyncToggle != null)
+                        GlowingButton(
+                          onPressed: widget.onSyncToggle!,
+                          borderRadius: 100.r,
+                          height: 32.h,
+                          width: 102.w,
+                          glassColor: color.bgColors.bgBlack.withValues(alpha: 0.05),
+                          child: Center(
+                            child: Text(
+                              widget.isSynced ? locale.syncOff : locale.syncOn,
+                              style: textStyle.body.sfSBBody12,
+                            ),
+                          ),
+                        )
+                      else if (widget.onAddAccount == null)
                         Text(
                           locale.accountLinked,
                           style: textStyle.body.sfSBBody12.copyWith(
@@ -124,8 +142,8 @@ class _ServiceCardState extends State<ServiceCard> {
                               alpha: 0.6,
                             ),
                           ),
-                        ),
-                      if (widget.onAddAccount != null)
+                        )
+                      else
                         GlowingButton(
                           onPressed: widget.onAddAccount!,
                           borderRadius: 100.r,

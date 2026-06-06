@@ -18,8 +18,8 @@ class StatsQueryDto {
 
   Map<String, dynamic> toJson() => _$StatsQueryDtoToJson(this);
 
-  final DateTime? startTime;
-  final DateTime? endTime;
+  final String? startTime;
+  final String? endTime;
   final int? categoryId;
   final int? subCategoryId;
   final bool? compact;

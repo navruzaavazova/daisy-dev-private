@@ -18,4 +18,14 @@ class HealthProviderRemoteDataSource {
 
     return result.data;
   }
+
+  Future<void> patchHealthProvider({
+    required int id,
+    required PatchHealthProviderRequestDto request,
+  }) async {
+    await _apiService.patch<void>(
+      '${Endpoints.healthProvider}$id/',
+      body: request.toJson(),
+    );
+  }
 }

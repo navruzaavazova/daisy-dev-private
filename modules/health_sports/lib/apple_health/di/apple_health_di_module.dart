@@ -19,6 +19,13 @@ class AppleHealthDiModule extends BaseDiModule {
         ),
       );
     }
+    if (!getIt.isRegistered<HealthSyncSourceStorage>()) {
+      getIt.registerFactory<HealthSyncSourceStorage>(
+        () => HealthSyncSourceStorage(
+          localStorage: getIt<LocalStorage>(),
+        ),
+      );
+    }
     if (!getIt.isRegistered<HealthRecordRemoteDataSource>()) {
       getIt.registerFactory<HealthRecordRemoteDataSource>(
         () => HealthRecordRemoteDataSource(

@@ -20,7 +20,7 @@ class GarminRepositoryImpl implements GarminRepository {
     final result = await _remoteDataSource.garminSync();
     final data = result.data;
 
-    if (data == null) throw Exception('No data found');
+    if (data == null) return const GarminModel(detail: '');
 
     return data.toEntity();
   }
@@ -30,7 +30,7 @@ class GarminRepositoryImpl implements GarminRepository {
     final result = await _remoteDataSource.garminUnsync();
     final data = result.data;
 
-    if (data == null) throw Exception('No data found');
+    if (data == null) return const GarminModel(detail: '');
 
     return data.toEntity();
   }

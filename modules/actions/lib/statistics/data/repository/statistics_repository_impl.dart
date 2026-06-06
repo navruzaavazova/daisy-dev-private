@@ -1,6 +1,17 @@
 import 'package:actions/actions.dart';
 import 'package:actions/statistics/data/mappers/sub_category_stats_mapper.dart';
 
+String? _toUtcString(DateTime? dt) {
+  if (dt == null) return null;
+  final u = dt.toUtc();
+  return '${u.year.toString().padLeft(4, '0')}'
+      '-${u.month.toString().padLeft(2, '0')}'
+      '-${u.day.toString().padLeft(2, '0')}'
+      'T${u.hour.toString().padLeft(2, '0')}'
+      ':${u.minute.toString().padLeft(2, '0')}'
+      ':${u.second.toString().padLeft(2, '0')}Z';
+}
+
 class StatisticsRepositoryImpl implements StatisticsRepository {
   const StatisticsRepositoryImpl({
     required StatisticsRemoteDataSource statisticsRemoteDataSource,
@@ -12,8 +23,8 @@ class StatisticsRepositoryImpl implements StatisticsRepository {
       {required StatsQueryUseCaseParams params}) async {
     final result = await _remoteDataSource.getDailyStats(
       StatsQueryDto(
-        startTime: params.startTime,
-        endTime: params.endTime,
+        startTime: _toUtcString(params.startTime),
+        endTime: _toUtcString(params.endTime),
         categoryId: params.categoryId,
       ),
     );
@@ -39,8 +50,8 @@ class StatisticsRepositoryImpl implements StatisticsRepository {
       {required StatsQueryUseCaseParams params}) async {
     final result = await _remoteDataSource.getSummaryStats(
       StatsQueryDto(
-        startTime: params.startTime,
-        endTime: params.endTime,
+        startTime: _toUtcString(params.startTime),
+        endTime: _toUtcString(params.endTime),
         categoryId: params.categoryId,
       ),
     );
@@ -69,8 +80,8 @@ class StatisticsRepositoryImpl implements StatisticsRepository {
       {required StatsQueryUseCaseParams params}) async {
     final result = await _remoteDataSource.getCategoryStats(
       StatsQueryDto(
-        startTime: params.startTime,
-        endTime: params.endTime,
+        startTime: _toUtcString(params.startTime),
+        endTime: _toUtcString(params.endTime),
         categoryId: params.categoryId,
       ),
     );
@@ -83,10 +94,10 @@ class StatisticsRepositoryImpl implements StatisticsRepository {
       {required StatsQueryUseCaseParams params}) async{
     final result = await _remoteDataSource.getHealthStats(
       StatsQueryDto(
-        startTime: params.startTime,
-        endTime: params.endTime,
+        startTime: _toUtcString(params.startTime),
+        endTime: _toUtcString(params.endTime),
         categoryId: params.categoryId,
-        source: params.source
+        source: params.source,
       ),
     );
 
@@ -96,10 +107,10 @@ class StatisticsRepositoryImpl implements StatisticsRepository {
   @override
   Future<List<SubCategoryStatsModel>?> getSubCategoryStats(
       {required StatsQueryUseCaseParams params}) async{
-    final   result = await _remoteDataSource.getSubCategoryStats(
+    final result = await _remoteDataSource.getSubCategoryStats(
       StatsQueryDto(
-        startTime: params.startTime,
-        endTime: params.endTime,
+        startTime: _toUtcString(params.startTime),
+        endTime: _toUtcString(params.endTime),
         categoryId: params.categoryId,
       ),
     );
