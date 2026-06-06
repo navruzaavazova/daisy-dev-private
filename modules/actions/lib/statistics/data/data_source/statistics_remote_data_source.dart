@@ -30,6 +30,17 @@ class StatisticsRemoteDataSource {
     return result.data;
   }
 
+  Future<List<TaskStatsDto>?> getTaskStats(StatsQueryDto query) async {
+    final result = await _apiService.get<TaskStatsResponse>(
+      Endpoints.tasksStats,
+      params: query.toJson(),
+      parser: ObjectParser(
+        TaskStatsResponse.fromJson,
+      ),
+    );
+    return result.data;
+  }
+
   Future<BalanceRootStatsDto?> getBalanceStats(
       StatsBalanceQueryDto query) async {
     final result = await _apiService.get<BalanceRootStatsResponse>(

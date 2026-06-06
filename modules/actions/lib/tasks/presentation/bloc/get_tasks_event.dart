@@ -36,3 +36,15 @@ class FetchTasksEvent extends GetTasksEvent {
   final DateTime? completedDateFrom;
   final DateTime? completedDateTo;
 }
+
+/// Marks the task complete (PATCH `{status: completed}`), optimistically.
+class CompleteTaskEvent extends GetTasksEvent {
+  const CompleteTaskEvent(this.id);
+  final int id;
+}
+
+/// Deletes the task (DELETE), optimistically.
+class DeleteTaskEvent extends GetTasksEvent {
+  const DeleteTaskEvent(this.id);
+  final int id;
+}

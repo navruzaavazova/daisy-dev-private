@@ -8,4 +8,7 @@ enum LocalStorageKey {
   isGoogleCalendarAuthorized,
   isAppleHealthSync,
   isGoogleFitSync,
+  workCalendarSyncEnabled,
+  workCalendarSyncTargetId,
+  workTaskEventMap,
 }

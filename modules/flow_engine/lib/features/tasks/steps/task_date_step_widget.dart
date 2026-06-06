@@ -112,31 +112,28 @@ class TaskDateStepWidget extends StatelessWidget {
           color: context.themes.colors.petalColors.petal20,
         ), textAlign: TextAlign.center,),
         SizedBox(height: 32.h),
-        Row(
+        Wrap(
+          alignment: WrapAlignment.center,
+          spacing: 12.w,
+          runSpacing: 12.h,
           children: [
-            Expanded(
-              child: _DateChip(
-                label: 'Today', //TODO(rahim): localize this string
-                onTap: () => _submit(today),
-              ),
+            _DateChip(
+              label: 'Today', //TODO(rahim): localize this string
+              icon: Assets.images.voiceTodayCalendar,
+              iconTint: const Color(0xFF818CF8),
+              onTap: () => _submit(today),
             ),
-            SizedBox(width: 8.w),
-            Expanded(
-              child: _DateChip(
-                label: 'Tomorrow', //TODO(rahim): localize this string
-                onTap: () => _submit(tomorrow),
-                icon: CircleAvatar(
-                  radius: 10.r,
-                  backgroundColor: context.themes.colors.containerColors.pastelBgColor,
-                ),
-              ),
+            _DateChip(
+              label: 'Tommorow', //TODO(rahim): localize this string
+              icon: Assets.images.voiceTomorrowCalendar,
+              iconTint: const Color(0xFF7D9895),
+              onTap: () => _submit(tomorrow),
             ),
-            SizedBox(width: 8.w),
-            Expanded(
-              child: _DateChip(
-                label: 'Custom', //TODO(rahim): localize this string
-                onTap: () => _openCustomCalendar(context),
-              ),
+            _DateChip(
+              label: 'Custom', //TODO(rahim): localize this string
+              icon: Assets.images.voiceCustomCalendar,
+              iconTint: const Color(0xFFA69388),
+              onTap: () => _openCustomCalendar(context),
             ),
           ],
         ),
@@ -147,45 +144,68 @@ class TaskDateStepWidget extends StatelessWidget {
 }
 
 class _DateChip extends StatelessWidget {
-  const _DateChip({required this.label, required this.onTap, this.icon,});
+  const _DateChip({
+    required this.label,
+    required this.icon,
+    required this.iconTint,
+    required this.onTap,
+  });
 
   final String label;
+  final SvgGenImage icon;
+  final Color iconTint;
   final VoidCallback onTap;
-  final Widget? icon;
 
   @override
   Widget build(BuildContext context) {
-    final color = context.themes.colors;
+    final colors = context.themes.colors;
     final textStyle = context.themes.textStyles;
-    return InkWell(
-      onTap: onTap,
-      borderRadius: BorderRadius.circular(26.5.r),
-      child: Container(
-        padding: EdgeInsets.symmetric(vertical: 14.h),
-        decoration: BoxDecoration(
-          borderRadius: BorderRadius.circular(26.5.r),
-          color: color.bgColors.bgWhite,
-        ),
-        alignment: Alignment.center,
-        child: Row(
-          mainAxisAlignment: MainAxisAlignment.center,
-          children: [
-            if (icon != null) Padding(
-              padding:const  EdgeInsets.only(right: 5.0),
-              child: icon!,
-            ),
-            Flexible(
-              child: Text(
-                label,
-                maxLines: 1,
-                overflow: TextOverflow.clip,
-                textAlign: TextAlign.center,
-                style: textStyle.body.sbBody12.copyWith(
-                  color: color.textColors.textBlack,
+    return DecoratedBox(
+      decoration: BoxDecoration(
+        color: colors.bgColors.bgWhite,
+        borderRadius: BorderRadius.circular(100.r),
+        boxShadow: [
+          BoxShadow(
+            color: colors.bgColors.bgBlack.withValues(alpha: 0.04),
+            blurRadius: 12.r,
+            offset: Offset(0, 4.h),
+          ),
+        ],
+      ),
+      child: Material(
+        color: colors.colorTransparent.transparent,
+        borderRadius: BorderRadius.circular(100.r),
+        child: InkWell(
+          onTap: onTap,
+          borderRadius: BorderRadius.circular(100.r),
+          child: Padding(
+            padding: EdgeInsets.symmetric(horizontal: 10.w, vertical: 8.h),
+            child: Row(
+              mainAxisSize: MainAxisSize.min,
+              children: [
+                Container(
+                  width: 28.r,
+                  height: 28.r,
+                  alignment: Alignment.center,
+                  decoration: BoxDecoration(
+                    color: iconTint.withValues(alpha: 0.12),
+                    borderRadius: BorderRadius.circular(8.r),
+                  ),
+                  child: icon.svg(width: 16.r, height: 16.r),
                 ),
-              ),
+                SizedBox(width: 8.w),
+                Text(
+                  label,
+                  maxLines: 1,
+                  overflow: TextOverflow.clip,
+                  style: textStyle.body.mBody14.copyWith(
+                    color: colors.textColors.textGrey900,
+                  ),
+                ),
+                SizedBox(width: 4.w),
+              ],
             ),
-          ],
+          ),
         ),
       ),
     );

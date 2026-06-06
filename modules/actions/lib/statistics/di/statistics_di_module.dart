@@ -21,6 +21,11 @@ class StatisticsDiModule extends BaseDiModule {
         repository: getIt<StatisticsRepository>(),
       ),
     );
+    getIt.registerFactory<TaskStatsUseCase>(
+      () => TaskStatsUseCase(
+        repository: getIt<StatisticsRepository>(),
+      ),
+    );
     getIt.registerFactory<SummaryStatsUseCase>(
       () => SummaryStatsUseCase(
         repository: getIt<StatisticsRepository>(),

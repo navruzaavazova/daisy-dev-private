@@ -1,4 +1,7 @@
+export 'swipeable_task_tile.dart';
 export 'today_row.dart';
+export 'work_calendar_sync_sheet.dart';
+export 'week_pager.dart';
 export 'work_bars.dart';
 export 'work_task_widget.dart';
 export 'task_date_format.dart';

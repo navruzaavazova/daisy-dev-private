@@ -19,12 +19,106 @@ class HomeScreen extends StatefulWidget {
 }
 
 class _HomeScreenState extends State<HomeScreen> {
+  // This-week task totals (all categories) from /stats/tasks/ — drives the
+  // Work card. Tasks have their own stats endpoint, separate from the
+  // per-category (events) stats used by the other cards.
+  int _workDone = 0;
+  int _workPending = 0;
+  int _workTotal = 0;
+
+  double get _workDonePercent =>
+      _workTotal > 0 ? (_workDone / _workTotal) * 100 : 0;
+
   @override
   void initState() {
     super.initState();
     if (widget.skipVerify == false) {
       context.read<VerifyTokenBloc>().add(const SetVerifyToken());
     }
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      if (!mounted) return;
+      _loadCategoryStats();
+      _loadWorkTaskStats();
+    });
+  }
+
+  ({DateTime start, DateTime end}) get _thisWeek {
+    final now = DateTime.now();
+    final today = DateTime(now.year, now.month, now.day);
+    final monday = today.subtract(Duration(days: now.weekday - 1));
+    final sunday =
+        DateTime(monday.year, monday.month, monday.day + 6, 23, 59, 59);
+    return (start: monday, end: sunday);
+  }
+
+  /// (Re)fetch this-week per-category stats. Called on first load and whenever
+  /// the user returns to home (so newly created/completed tasks show up).
+  void _loadCategoryStats() {
+    final week = _thisWeek;
+    context
+        .read<CategoryStatsBloc>()
+        .add(SetCategoryStatsEvent(startTime: week.start, endTime: week.end));
+  }
+
+  /// Refresh everything the dashboard shows. Wired to [Updater.onResume].
+  void _refreshOnReturn() {
+    _loadCategoryStats();
+    _loadWorkTaskStats();
+  }
+
+  /// Work card data: this-week task completion from /stats/tasks/ (no category
+  /// filter), summed across days. Tasks aren't reflected in the per-category
+  /// stats, so we read them from the task stats endpoint directly.
+  Future<void> _loadWorkTaskStats() async {
+    final week = _thisWeek;
+    final result = await GetIt.I<TaskStatsUseCase>()(
+      StatsQueryUseCaseParams(startTime: week.start, endTime: week.end),
+    );
+    if (!mounted) return;
+    result.fold(
+      onFailure: (_) {},
+      onSuccess: (stats) {
+        var done = 0;
+        var pending = 0;
+        var total = 0;
+        for (final s in stats ?? const <TaskStatsModel>[]) {
+          done += s.completed;
+          pending += s.notCompleted;
+          total += s.total;
+        }
+        setState(() {
+          _workDone = done;
+          _workPending = pending;
+          _workTotal = total;
+        });
+      },
+    );
+  }
+
+  /// First category whose name contains any of [keywords] (case-insensitive).
+  CategoryStatsResponseModel? _statFor(
+    List<CategoryStatsResponseModel> stats,
+    List<String> keywords,
+  ) {
+    for (final s in stats) {
+      final name = s.categoryName.toLowerCase();
+      if (keywords.any(name.contains)) return s;
+    }
+    return null;
+  }
+
+  String _pendingText(int n) => '$n Pending ${n == 1 ? 'Task' : 'Tasks'}';
+
+  String _pendingLabel(CategoryStatsResponseModel? stat) =>
+      _pendingText(stat?.notCompleted ?? 0);
+
+  /// Completion progress for the bar fill: done out of total, as 0–100.
+  /// e.g. 2 of 2 tasks done → 100. Derived from counts so it's always
+  /// self-consistent with the pending count shown below.
+  double _percentFor(CategoryStatsResponseModel? stat) {
+    final total = stat?.total ?? 0;
+    if (total <= 0) return 0;
+    return (stat!.completed / total) * 100;
   }
 
   @override
@@ -39,7 +133,28 @@ class _HomeScreenState extends State<HomeScreen> {
     final boldStyle = textStyle.body.cDSBBody24;
     final lightStyle = textStyle.body.cDRBody24;
 
-    return BlocListener<VerifyTokenBloc, VerifyTokenState>(
+    // Per-category pending counts + completion % (this week). Rebuilds when the
+    // stats land; empty until then.
+    final categoryStats =
+        context.watch<CategoryStatsBloc>().state.categoryStats ??
+            const <CategoryStatsResponseModel>[];
+    final healthStat = _statFor(categoryStats, ['health', 'sport']);
+    final familyStat = _statFor(categoryStats, ['family', 'relationship']);
+    final financeStat = _statFor(categoryStats, ['financ', 'money']);
+    final relaxStat = _statFor(categoryStats, ['relax', 'leisure']);
+
+    // Show the done-% (PercentRow) when there are tasks this week, otherwise
+    // the "Start" CTA. Tapping either navigates to the category.
+    Widget trailing(int total, double percent, VoidCallback onTap) => total > 0
+        ? PercentRow(
+            icon: icon.dashPolygon,
+            percent: '${percent.round()}',
+          )
+        : StartButton(onPressed: onTap, text: locale.start);
+
+    return Updater(
+      onResume: _refreshOnReturn,
+      child: BlocListener<VerifyTokenBloc, VerifyTokenState>(
       listenWhen: (prev, curr) =>
           prev.error != curr.error || prev.status != curr.status,
       listener: (context, state) {
@@ -267,99 +382,106 @@ class _HomeScreenState extends State<HomeScreen> {
                           ),
                           SizedBox(height: 30.h),
                           DashboardIndicatorButton(
-                            onPressed: () {},
+                            onPressed: () =>
+                                widget.router.navigateToWork(context),
                             //TODO: Поставить ограничение на процент, если 0<percent<10, то показывать 10%
-                            percent: 0,
+                            percent: _workDonePercent,
                             color:
                                 color.button.orangeDash.withValues(alpha: 0.5),
                             height: 98.h,
                             borderRadius: 20.r,
                             title: locale.work,
-                            subtitle: "2 Pending Tasks",
+                            subtitle: _pendingText(_workPending),
                             icon: image.work.image(
                               width: 36.w,
                               height: 36.h,
                             ),
-                            child: StartButton(
-                              onPressed: () =>
-                                  widget.router.navigateToWork(context),
-                              text: locale.start,
+                            child: trailing(
+                              _workTotal,
+                              _workDonePercent,
+                              () => widget.router.navigateToWork(context),
                             ),
                           ),
                           SizedBox(height: 12.h),
                           DashboardIndicatorButton(
-                            onPressed: () {},
-                            percent: 0,
+                            onPressed: () =>
+                                widget.router.navigateToHealth(context),
+                            percent: _percentFor(healthStat),
                             color: color.button.redDash.withValues(alpha: 0.5),
                             height: 98.h,
                             borderRadius: 20.r,
                             title: locale.health,
-                            subtitle: "2 Pending Tasks",
+                            subtitle: _pendingLabel(healthStat),
                             icon: image.heart.image(
                               width: 36.w,
                               height: 36.h,
                             ),
-                            child: StartButton(
-                              onPressed: () {},
-                              text: locale.start,
+                            child: trailing(
+                              healthStat?.total ?? 0,
+                              _percentFor(healthStat),
+                              () => widget.router.navigateToHealth(context),
                             ),
                           ),
                           SizedBox(height: 12.h),
                           DashboardIndicatorButton(
-                            onPressed: () {},
-                            percent: 0,
+                            onPressed: () =>
+                                widget.router.navigateToFamily(context),
+                            percent: _percentFor(familyStat),
                             color:
                                 color.button.greenDash.withValues(alpha: 0.5),
                             height: 98.h,
                             borderRadius: 20.r,
                             title: locale.family,
-                            subtitle: "2 Pending Tasks",
+                            subtitle: _pendingLabel(familyStat),
                             icon: image.family.image(
                               width: 36.w,
                               height: 36.h,
                             ),
-                            child: StartButton(
-                              onPressed: () {
-                                widget.router.navigateToFamily(context);
-                              },
-                              text: locale.start,
+                            child: trailing(
+                              familyStat?.total ?? 0,
+                              _percentFor(familyStat),
+                              () => widget.router.navigateToFamily(context),
                             ),
                           ),
                           SizedBox(height: 12.h),
                           DashboardIndicatorButton(
-                            onPressed: () {},
-                            percent: 0,
+                            onPressed: () =>
+                                widget.router.navigateToFinance(context),
+                            percent: _percentFor(financeStat),
                             color:
                                 color.button.tertiary300.withValues(alpha: 0.5),
                             height: 98.h,
                             borderRadius: 20.r,
                             title: 'Finance',
-                            subtitle: "2 Pending Tasks",
+                            subtitle: _pendingLabel(financeStat),
                             icon: image.finance.image(
                               width: 36.w,
                               height: 36.h,
                             ),
-                            child: StartButton(
-                              onPressed: () {},
-                              text: locale.start,
+                            child: trailing(
+                              financeStat?.total ?? 0,
+                              _percentFor(financeStat),
+                              () => widget.router.navigateToFinance(context),
                             ),
                           ),
                           SizedBox(height: 12.h),
                           DashboardIndicatorButton(
-                            onPressed: () {},
-                            percent: 0,
+                            onPressed: () =>
+                                widget.router.navigateToLeisure(context),
+                            percent: _percentFor(relaxStat),
                             color: color.button.blueDash.withValues(alpha: 0.5),
                             height: 98.h,
                             borderRadius: 20.r,
                             title: 'Relax',
-                            subtitle: "2 Pending Tasks",
+                            subtitle: _pendingLabel(relaxStat),
                             icon: image.relax.image(
                               width: 36.w,
                               height: 36.h,
                             ),
-                            child: StartButton(
-                              onPressed: () {},
-                              text: locale.start,
+                            child: trailing(
+                              relaxStat?.total ?? 0,
+                              _percentFor(relaxStat),
+                              () => widget.router.navigateToLeisure(context),
                             ),
                           ),
                           SizedBox(height: 40.h),
@@ -413,6 +535,7 @@ class _HomeScreenState extends State<HomeScreen> {
           ),
         ),
         floatingActionButtonLocation: FloatingActionButtonLocation.endDocked,
+      ),
       ),
     );
   }

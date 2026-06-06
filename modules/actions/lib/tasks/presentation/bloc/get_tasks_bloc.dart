@@ -1,5 +1,7 @@
 import 'package:actions/tasks/domain/models/models.dart';
+import 'package:actions/tasks/domain/use_case/delete_task_use_case.dart';
 import 'package:actions/tasks/domain/use_case/get_tasks_use_case.dart';
+import 'package:actions/tasks/domain/use_case/update_task_use_case.dart';
 import 'package:common_base/common_base.dart';
 import 'package:freezed_annotation/freezed_annotation.dart';
 import 'package:network/network.dart';
@@ -9,13 +11,25 @@ part 'get_tasks_state.dart';
 part 'get_tasks_bloc.freezed.dart';
 
 class GetTasksBloc extends BaseBloc<GetTasksEvent, GetTasksState> {
-  GetTasksBloc({required GetTasksUseCase getTasksUseCase})
-      : _getTasksUseCase = getTasksUseCase,
+  GetTasksBloc({
+    required GetTasksUseCase getTasksUseCase,
+    required UpdateTaskUseCase updateTaskUseCase,
+    required DeleteTaskUseCase deleteTaskUseCase,
+  })  : _getTasksUseCase = getTasksUseCase,
+        _updateTaskUseCase = updateTaskUseCase,
+        _deleteTaskUseCase = deleteTaskUseCase,
         super(const GetTasksState()) {
     on<FetchTasksEvent>(_onFetch);
+    on<CompleteTaskEvent>(_onComplete);
+    on<DeleteTaskEvent>(_onDelete);
   }
 
   final GetTasksUseCase _getTasksUseCase;
+  final UpdateTaskUseCase _updateTaskUseCase;
+  final DeleteTaskUseCase _deleteTaskUseCase;
+
+  /// Ids with a complete/delete request in flight — blocks duplicate swipes.
+  final Set<int> _mutating = {};
 
   Future<void> _onFetch(
     FetchTasksEvent event,
@@ -67,5 +81,103 @@ class GetTasksBloc extends BaseBloc<GetTasksEvent, GetTasksState> {
         }
       },
     );
+  }
+
+  /// Optimistically marks a task completed (struck-through in the UI) and
+  /// PATCHes `{status: completed}`. Reverts the tile on failure. On success
+  /// bumps [GetTasksState.statsDirtyTick] so the host can refresh the bars.
+  Future<void> _onComplete(
+    CompleteTaskEvent event,
+    Emitter<GetTasksState> emit,
+  ) async {
+    final list = state.tasks;
+    if (list == null || _mutating.contains(event.id)) return;
+    final index = list.results.indexWhere((t) => t.id == event.id);
+    if (index == -1) return;
+    final original = list.results[index];
+    if (original.isCompleted) return;
+
+    _mutating.add(event.id);
+    final optimistic = original.copyWith(status: 'completed');
+    emit(state.copyWith(tasks: _replaceAt(list, index, optimistic)));
+
+    final result = await _updateTaskUseCase(
+      PatchTaskParams(id: event.id, status: 'completed'),
+    );
+    _mutating.remove(event.id);
+
+    result.fold(
+      onFailure: (f) => emit(
+        state.copyWith(
+          tasks: _replaceById(state.tasks, event.id, original),
+          error: f,
+        ),
+      ),
+      onSuccess: (updated) => emit(
+        state.copyWith(
+          tasks: _replaceById(state.tasks, event.id, updated),
+          statsDirtyTick: state.statsDirtyTick + 1,
+        ),
+      ),
+    );
+  }
+
+  /// Optimistically removes a task and DELETEs it. Re-inserts at its original
+  /// index on failure. Bumps [GetTasksState.statsDirtyTick] on success.
+  Future<void> _onDelete(
+    DeleteTaskEvent event,
+    Emitter<GetTasksState> emit,
+  ) async {
+    final list = state.tasks;
+    if (list == null || _mutating.contains(event.id)) return;
+    final index = list.results.indexWhere((t) => t.id == event.id);
+    if (index == -1) return;
+    final original = list.results[index];
+
+    _mutating.add(event.id);
+    final pruned = [...list.results]..removeAt(index);
+    emit(state.copyWith(
+      tasks: list.copyWith(
+        results: pruned,
+        count: (list.count - 1).clamp(0, list.count),
+      ),
+    ));
+
+    final result = await _deleteTaskUseCase(event.id);
+    _mutating.remove(event.id);
+
+    result.fold(
+      onFailure: (f) {
+        final current = state.tasks;
+        if (current == null) {
+          emit(state.copyWith(error: f));
+          return;
+        }
+        final restored = [...current.results]
+          ..insert(index.clamp(0, current.results.length), original);
+        emit(state.copyWith(
+          tasks: current.copyWith(
+            results: restored,
+            count: current.count + 1,
+          ),
+          error: f,
+        ));
+      },
+      onSuccess: (_) =>
+          emit(state.copyWith(statsDirtyTick: state.statsDirtyTick + 1)),
+    );
+  }
+
+  TasksListModel _replaceAt(TasksListModel list, int index, TaskModel task) {
+    final next = [...list.results];
+    next[index] = task;
+    return list.copyWith(results: next);
+  }
+
+  TasksListModel? _replaceById(TasksListModel? list, int id, TaskModel task) {
+    if (list == null) return null;
+    final index = list.results.indexWhere((t) => t.id == id);
+    if (index == -1) return list;
+    return _replaceAt(list, index, task);
   }
 }

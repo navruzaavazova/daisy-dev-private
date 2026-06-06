@@ -13,3 +13,5 @@ export 'sub_category_stats_dto.dart';
 export 'summary_stats_response.dart';
 export 'summary_stats_dto.dart';
 export 'sub_category_stats_response.dart';
+export 'task_stats_response.dart';
+export 'task_stats_dto.dart';

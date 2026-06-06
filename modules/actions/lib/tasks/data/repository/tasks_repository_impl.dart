@@ -6,12 +6,17 @@ import 'package:actions/tasks/data/mappers/task_mapper.dart';
 import 'package:actions/tasks/data/mappers/tasks_list_mapper.dart';
 import 'package:actions/tasks/domain/models/models.dart';
 import 'package:actions/tasks/domain/repository/tasks_repository.dart';
+import 'package:actions/tasks/domain/sync/task_calendar_sync_service.dart';
 
 class TasksRepositoryImpl implements TasksRepository {
-  const TasksRepositoryImpl({required TasksRemoteDataSource remoteDataSource})
-      : _remoteDataSource = remoteDataSource;
+  const TasksRepositoryImpl({
+    required TasksRemoteDataSource remoteDataSource,
+    required TaskCalendarSyncService calendarSync,
+  })  : _remoteDataSource = remoteDataSource,
+        _calendarSync = calendarSync;
 
   final TasksRemoteDataSource _remoteDataSource;
+  final TaskCalendarSyncService _calendarSync;
 
   @override
   Future<TasksListModel> getTasks(TasksQueryModel query) async {
@@ -55,7 +60,9 @@ class TasksRepositoryImpl implements TasksRepository {
     final data = response.data;
     if (data == null) throw Exception('No data found');
 
-    return data.toEntity();
+    final task = data.toEntity();
+    await _calendarSync.onTaskCreated(task);
+    return task;
   }
 
   @override
@@ -75,9 +82,14 @@ class TasksRepositoryImpl implements TasksRepository {
     final data = response.data;
     if (data == null) throw Exception('No data found');
 
-    return data.toEntity();
+    final task = data.toEntity();
+    await _calendarSync.onTaskUpdated(task);
+    return task;
   }
 
   @override
-  Future<void> deleteTask(int id) => _remoteDataSource.deleteTask(id);
+  Future<void> deleteTask(int id) async {
+    await _remoteDataSource.deleteTask(id);
+    await _calendarSync.onTaskDeleted(id);
+  }
 }

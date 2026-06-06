@@ -15,6 +15,7 @@ StatsQueryDto _$StatsQueryDtoFromJson(Map<String, dynamic> json) =>
           ? null
           : DateTime.parse(json['end_time'] as String),
       categoryId: (json['category_id'] as num?)?.toInt(),
+      subCategoryId: (json['sub_category_id'] as num?)?.toInt(),
       compact: json['compact'] as bool?,
     );
 
@@ -25,5 +26,6 @@ Map<String, dynamic> _$StatsQueryDtoToJson(StatsQueryDto instance) =>
       if (instance.endTime?.toIso8601String() case final value?)
         'end_time': value,
       if (instance.categoryId case final value?) 'category_id': value,
+      if (instance.subCategoryId case final value?) 'sub_category_id': value,
       if (instance.compact case final value?) 'compact': value,
     };

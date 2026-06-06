@@ -1,6 +1,7 @@
 import 'package:actions/actions.dart';
 import 'package:common_base/common_base.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter_slidable/flutter_slidable.dart';
 
 import '../../../localization/locale.dart';
 import '../widgets/widgets.dart';
@@ -22,9 +23,6 @@ class _WorkCalendarScreenState extends State<WorkCalendarScreen>
   late final TabController _tabController;
   TaskStatusTab _tab = TaskStatusTab.all;
   int _currentPage = 1;
-  // Set when a *fresh* list (first page) is requested; consumed once the data
-  // lands to play a quick fade-in. Not set for pagination, so appending pages
-  // doesn't re-fade the whole list.
   bool _fadeOnNextLoad = false;
 
   @override
@@ -89,8 +87,6 @@ class _WorkCalendarScreenState extends State<WorkCalendarScreen>
 
   Future<void> _openTask(TaskModel task) async {
     final outcome = await showTaskDetailSheet(context, task);
-    // Any mutation (update/delete) → reload from the top so the list reflects
-    // the change. The sheet stays decoupled: it just reports what happened.
     if (outcome != null && mounted) {
       _paginator.release();
       _fetch(page: 1);
@@ -143,7 +139,8 @@ class _WorkCalendarScreenState extends State<WorkCalendarScreen>
             final showTrailingSpinner =
                 state.isLoading && tasks.isNotEmpty && state.hasNext;
 
-            return CustomScrollView(
+            return SlidableAutoCloseBehavior(
+              child: CustomScrollView(
               controller: _paginator,
               physics: const AlwaysScrollableScrollPhysics(),
               slivers: [
@@ -213,11 +210,20 @@ class _WorkCalendarScreenState extends State<WorkCalendarScreen>
                                     EdgeInsets.symmetric(horizontal: 26.w),
                                 sliver: SliverList.builder(
                                   itemCount: group.tasks.length,
-                                  itemBuilder: (_, i) => WorkTaskWidget(
-                                    key: ValueKey(group.tasks[i].id),
-                                    task: group.tasks[i],
-                                    onTap: () => _openTask(group.tasks[i]),
-                                  ),
+                                  itemBuilder: (_, i) {
+                                    final task = group.tasks[i];
+                                    return SwipeableTaskTile(
+                                      key: ValueKey(task.id),
+                                      task: task,
+                                      onTap: () => _openTask(task),
+                                      onConfirm: () => context
+                                          .read<GetTasksBloc>()
+                                          .add(CompleteTaskEvent(task.id)),
+                                      onDelete: () => context
+                                          .read<GetTasksBloc>()
+                                          .add(DeleteTaskEvent(task.id)),
+                                    );
+                                  },
                                 ),
                               ),
                             ],
@@ -229,6 +235,7 @@ class _WorkCalendarScreenState extends State<WorkCalendarScreen>
                   const SliverToBoxAdapter(child: TaskTrailingLoader()),
                 SliverPadding(padding: EdgeInsets.only(bottom: 24.h)),
               ],
+              ),
             );
           },
         ),

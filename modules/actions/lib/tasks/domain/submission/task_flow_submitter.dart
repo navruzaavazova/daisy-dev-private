@@ -34,10 +34,13 @@ class TaskFlowSubmitter implements FlowSubmitter<TaskData> {
     }
 
     // TODO(rahim): refine when the flow adds time pickers. Today is a
-    // whole-day task: 00:00:00 → 23:59:59 local, normalized to UTC at the
-    // boundary.
-    final start = DateTime(dueDate.year, dueDate.month, dueDate.day);
-    final end = DateTime(
+    // whole-day task spanning 00:00:00 → 23:59:59 on the picked calendar date.
+    // Build the boundary in UTC so the date survives the repository's
+    // `.toUtc()` serialization unchanged. Using local time here shifts the
+    // calendar date by a day in any non-UTC zone (e.g. UTC+4 midnight maps to
+    // the previous day in UTC) — that was the "tomorrow becomes today" bug.
+    final start = DateTime.utc(dueDate.year, dueDate.month, dueDate.day);
+    final end = DateTime.utc(
       dueDate.year,
       dueDate.month,
       dueDate.day,

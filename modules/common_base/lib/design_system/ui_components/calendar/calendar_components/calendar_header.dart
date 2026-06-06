@@ -26,11 +26,6 @@ class CalendarHeader extends StatelessWidget {
           ),
           style: textStyle.body.cDMBody16,
         ),
-        SizedBox(width: 7.w),
-        icon.workChevronDown.svg(
-          width: 16.w,
-          height: 16.h,
-        ),
         Spacer(),
         GestureDetector(
           onTap: onPreviousMonth,
