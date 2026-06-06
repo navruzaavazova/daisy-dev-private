@@ -8,6 +8,6 @@ class PlanMeetUpRouterImpl implements PlanMeetUpRouter {
   void back(BuildContext context) => context.router.pop();
 
   @override
-  Future<void> navigateToRecentInteractions(BuildContext context) =>
-      context.router.push(RecentInteractionsScreenRoute());
+  Future<List<Person>?> navigateToRecentInteractions(BuildContext context) =>
+      context.router.push<List<Person>>(RecentInteractionsScreenRoute());
 }

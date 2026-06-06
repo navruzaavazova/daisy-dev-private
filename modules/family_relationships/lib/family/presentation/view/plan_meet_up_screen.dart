@@ -4,6 +4,7 @@ import 'package:family_relationships/family/domain/models/plan_meet_up_params.da
 import 'package:family_relationships/family/presentation/bloc/plan_meet_up/plan_meet_up_bloc.dart';
 import 'package:family_relationships/family/presentation/router/plan_meet_up_router.dart';
 import 'package:family_relationships/localization/localization.dart';
+import 'package:family_relationships/people/domain/model/person.dart';
 import 'package:flutter/material.dart';
 import 'package:network/network.dart';
 
@@ -25,6 +26,7 @@ class _PlanMeetUpScreenState extends State<PlanMeetUpScreen> {
   DateTime _date = DateTime(2026, 3, 12);
   TimeOfDay _time = const TimeOfDay(hour: 15, minute: 0);
   MeetUpSuggestion? _suggestion = MeetUpSuggestion.coffeeShop;
+  List<Person> _attendees = const [];
 
   @override
   void dispose() {
@@ -53,6 +55,12 @@ class _PlanMeetUpScreenState extends State<PlanMeetUpScreen> {
     if (picked != null) setState(() => _time = picked);
   }
 
+  Future<void> _pickAttendees() async {
+    final result = await widget.router.navigateToRecentInteractions(context);
+    if (!mounted || result == null) return;
+    setState(() => _attendees = result);
+  }
+
   void _submit() {
     context.read<PlanMeetUpBloc>().add(
           SubmitMeetUpEvent(
@@ -62,6 +70,7 @@ class _PlanMeetUpScreenState extends State<PlanMeetUpScreen> {
               location: _locationController.text.trim(),
               notes: _notesController.text.trim(),
               suggestion: _suggestion,
+              contactIds: _attendees.map((p) => p.id).toList(),
             ),
           ),
         );
@@ -102,8 +111,8 @@ class _PlanMeetUpScreenState extends State<PlanMeetUpScreen> {
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
                   _AttendeesRow(
-                    onTap: () =>
-                        widget.router.navigateToRecentInteractions(context),
+                    attendees: _attendees,
+                    onTap: _pickAttendees,
                   ),
                   SizedBox(height: 24.h),
                   _FieldLabel(locale.date),
@@ -169,67 +178,109 @@ class _PlanMeetUpScreenState extends State<PlanMeetUpScreen> {
 }
 
 class _AttendeesRow extends StatelessWidget {
-  const _AttendeesRow({required this.onTap});
+  const _AttendeesRow({required this.attendees, required this.onTap});
 
+  /// Currently selected attendees, returned from the picker.
+  final List<Person> attendees;
   final VoidCallback onTap;
+
+  static const _size = 40.0;
+  static const _overlap = 20.0;
+  static const _maxVisible = 4;
 
   @override
   Widget build(BuildContext context) {
     final colors = context.themes.colors;
-    const size = 40.0;
-    const overlap = 20.0;
+    final palette = [
+      colors.containerColors.lavender,
+      colors.containerColors.sage,
+      colors.containerColors.sky,
+      colors.containerColors.olive,
+    ];
 
-    Widget avatar(Color color) => Container(
-          width: size.r,
-          height: size.r,
-          decoration: BoxDecoration(
-            color: color,
-            shape: BoxShape.circle,
-            border: Border.all(color: colors.bgColors.bgWeak50, width: 2),
-          ),
-          child: Icon(Icons.person, color: colors.bgColors.bgWhite, size: 28.sp),
-        );
+    final visible = attendees.take(_maxVisible).toList();
+    final extra = attendees.length - visible.length;
+    final step = (_size - _overlap).w;
 
-    // The whole avatar cluster is the tap target → opens Recent Interactions.
+    // Slots laid left→right: attendee avatars, optional "+N" bubble, add button.
+    final bubbles = <Widget>[
+      for (var i = 0; i < visible.length; i++)
+        _initialsBubble(context, visible[i].initials, palette[i % palette.length]),
+      if (extra > 0) _initialsBubble(context, '+$extra', colors.bgColors.bgWeak50),
+      _addBubble(context),
+    ];
+
+    // The whole cluster is the tap target → opens the attendee picker.
     return GestureDetector(
       behavior: HitTestBehavior.opaque,
       onTap: onTap,
-      child: SizedBox(
-        height: size.r,
-        width: (size + (size - overlap) * 2).w,
-        child: Stack(
-          children: [
-            Positioned(left: 0, child: avatar(colors.containerColors.sky)),
-            Positioned(
-              left: (size - overlap).w,
-              child: avatar(colors.containerColors.olive),
+      child: Row(
+        mainAxisSize: MainAxisSize.min,
+        children: [
+          SizedBox(
+            height: _size.r,
+            width: _size.w + step * (bubbles.length - 1),
+            child: Stack(
+              children: [
+                for (var i = 0; i < bubbles.length; i++)
+                  Positioned(left: step * i, child: bubbles[i]),
+              ],
             ),
-            Positioned(
-              left: (size - overlap) * 2.w,
-              child: Container(
-                width: size.r,
-                height: size.r,
-                decoration: BoxDecoration(
-                  color: colors.bgColors.bgWhite,
-                  shape: BoxShape.circle,
-                  border: Border.all(color: colors.bgColors.bgWeak50, width: 2),
-                  boxShadow: const [
-                    BoxShadow(
-                      color: Color(0x0F000000),
-                      blurRadius: 6,
-                      offset: Offset(0, 2),
-                    ),
-                  ],
-                ),
-                child: Icon(
-                  Icons.add,
-                  color: colors.textColors.textStaticBlack,
-                  size: 24.sp,
-                ),
-              ),
+          ),
+          if (attendees.isEmpty) ...[
+            SizedBox(width: 12.w),
+            Text(
+              'Add attendees',
+              style: context.themes.textStyles.body.rBody14
+                  .copyWith(color: colors.textColors.textGrey700),
             ),
           ],
-        ),
+        ],
+      ),
+    );
+  }
+
+  Widget _initialsBubble(BuildContext context, String text, Color color) {
+    final colors = context.themes.colors;
+    return Container(
+      width: _size.r,
+      height: _size.r,
+      alignment: Alignment.center,
+      decoration: BoxDecoration(
+        color: color,
+        shape: BoxShape.circle,
+        border: Border.all(color: colors.bgColors.bgWeak50, width: 2),
+      ),
+      child: Text(
+        text,
+        style: context.themes.textStyles.body.sbBody12
+            .copyWith(color: colors.textColors.textStaticBlack),
+      ),
+    );
+  }
+
+  Widget _addBubble(BuildContext context) {
+    final colors = context.themes.colors;
+    return Container(
+      width: _size.r,
+      height: _size.r,
+      alignment: Alignment.center,
+      decoration: BoxDecoration(
+        color: colors.bgColors.bgWhite,
+        shape: BoxShape.circle,
+        border: Border.all(color: colors.bgColors.bgWeak50, width: 2),
+        boxShadow: const [
+          BoxShadow(
+            color: Color(0x0F000000),
+            blurRadius: 6,
+            offset: Offset(0, 2),
+          ),
+        ],
+      ),
+      child: Icon(
+        Icons.add,
+        color: colors.textColors.textStaticBlack,
+        size: 24.sp,
       ),
     );
   }

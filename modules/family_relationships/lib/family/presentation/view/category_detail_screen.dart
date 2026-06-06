@@ -1,29 +1,80 @@
 import 'package:common_base/common_base.dart';
-import 'package:family_relationships/family/domain/models/category_detail.dart';
+import 'package:family_relationships/family/di/family_di_module.dart';
+import 'package:family_relationships/family/domain/models/group_statistics.dart';
+import 'package:family_relationships/family/presentation/bloc/groups/group_members_bloc.dart';
+import 'package:family_relationships/family/presentation/bloc/groups/group_statistics_bloc.dart';
 import 'package:family_relationships/family/presentation/router/category_detail_router.dart';
+import 'package:family_relationships/people/domain/model/person.dart';
 import 'package:flutter/material.dart';
 
-/// Category detail (e.g. "Family") — header stats + members list. UI-only for
-/// now; [_detail] is placeholder data until a GetCategoryDetail use case/bloc
-/// is wired.
 class CategoryDetailScreen extends StatelessWidget {
-  const CategoryDetailScreen({required this.title, required this.router, super.key});
+  const CategoryDetailScreen({
+    required this.title,
+    required this.groupId,
+    required this.router,
+    this.module = const FamilyDiModule(),
+    super.key,
+  });
 
-  /// Relationship category label shown in the top bar (e.g. "Family").
+
+  final String title;
+  final int groupId;
+
+  final CategoryDetailRouter router;
+  final FamilyDiModule module;
+
+  @override
+  Widget build(BuildContext context) {
+    return DiScopeWidget<FamilyDiModule>(
+      module: module,
+      builder: (context, module) => MultiBlocProvider(
+        providers: [
+          BlocProvider<GroupMembersBloc>(
+            create: (_) => module.get<GroupMembersBloc>()
+              ..add(FetchGroupMembersEvent(groupId)),
+          ),
+          BlocProvider<GroupStatisticsBloc>(
+            create: (_) => module.get<GroupStatisticsBloc>()
+              ..add(FetchGroupStatisticsEvent(groupId)),
+          ),
+        ],
+        child: _CategoryDetailView(title: title, router: router),
+      ),
+    );
+  }
+}
+
+class _CategoryDetailView extends StatefulWidget {
+  const _CategoryDetailView({required this.title, required this.router});
+
   final String title;
   final CategoryDetailRouter router;
 
-  // TODO(api): replace with data from a GetCategoryDetail use case/bloc keyed
-  // by [title]/category id.
-  static const _detail = CategoryDetail(
-    interactionPercent: 70,
-    lastContact: 'Jan 22',
-    spend: '05/W',
-    members: [
-      CategoryMember(name: 'Martin William', title: 'Spending quality time'),
-      CategoryMember(name: 'Emma Johnson', title: 'Travel planning'),
-    ],
-  );
+  @override
+  State<_CategoryDetailView> createState() => _CategoryDetailViewState();
+}
+
+class _CategoryDetailViewState extends State<_CategoryDetailView> {
+  final _scrollController = ScrollController();
+
+  @override
+  void initState() {
+    super.initState();
+    _scrollController.addListener(_onScroll);
+  }
+
+  @override
+  void dispose() {
+    _scrollController.dispose();
+    super.dispose();
+  }
+
+  void _onScroll() {
+    final pos = _scrollController.position;
+    if (pos.pixels >= pos.maxScrollExtent - 240) {
+      context.read<GroupMembersBloc>().add(const LoadMoreGroupMembersEvent());
+    }
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -32,8 +83,8 @@ class CategoryDetailScreen extends StatelessWidget {
     return Scaffold(
       backgroundColor: colors.bgColors.bgWeak50,
       appBar: MainTopBar(
-        title: title,
-        onBackPressed: () => router.back(context),
+        title: widget.title,
+        onBackPressed: () => widget.router.back(context),
         icon: Icon(
           Icons.more_horiz,
           size: 22.sp,
@@ -43,54 +94,147 @@ class CategoryDetailScreen extends StatelessWidget {
       body: SafeArea(
         top: false,
         child: SingleChildScrollView(
+          controller: _scrollController,
           padding: EdgeInsets.fromLTRB(20.w, 16.h, 20.w, 24.h),
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-              _StatsRow(detail: _detail),
-              SizedBox(height: 28.h),
-              _MembersHeader(
-                count: _detail.members.length,
-                onAddTap: () =>
-                    router.navigateToAddPerson(context, categoryTitle: title),
+              BlocBuilder<GroupStatisticsBloc, GroupStatisticsState>(
+                builder: (context, state) => _StatsRow(
+                  stats: state.stats,
+                  loading: state.isLoading,
+                ),
               ),
-              SizedBox(height: 14.h),
-              ..._detail.members.map((m) => Padding(
-                    padding: EdgeInsets.only(bottom: 14.h),
-                    child: _MemberCard(member: m),
-                  )),
+              SizedBox(height: 28.h),
+              BlocBuilder<GroupMembersBloc, GroupMembersState>(
+                builder: (context, state) {
+                  return Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      _MembersHeader(
+                        count: state.count,
+                        onAddTap: () => widget.router.navigateToAddPerson(
+                          context,
+                          categoryTitle: widget.title,
+                        ),
+                      ),
+                      SizedBox(height: 14.h),
+                      ..._membersBody(context, state),
+                    ],
+                  );
+                },
+              ),
             ],
           ),
         ),
       ),
     );
   }
+
+  List<Widget> _membersBody(BuildContext context, GroupMembersState state) {
+    if (state.isLoading) {
+      return [
+        Padding(
+          padding: EdgeInsets.only(top: 40.h),
+          child: const Center(
+            child: ExcludeSemantics(child: CircularProgressIndicator()),
+          ),
+        ),
+      ];
+    }
+    if (state.status.isError) {
+      return [
+        _MembersMessage(
+          text: 'Could not load members.',
+          onRetry: () => context
+              .read<GroupMembersBloc>()
+              .add(FetchGroupMembersEvent(state.groupId)),
+        ),
+      ];
+    }
+    if (state.isEmpty) {
+      return [const _MembersMessage(text: 'No members in this group yet.')];
+    }
+
+    return [
+      ...state.members.map(
+        (m) => Padding(
+          padding: EdgeInsets.only(bottom: 14.h),
+          child: _MemberCard(member: m),
+        ),
+      ),
+      if (state.isLoadingMore)
+        Padding(
+          padding: EdgeInsets.symmetric(vertical: 8.h),
+          child: const Center(
+            child: ExcludeSemantics(child: CircularProgressIndicator()),
+          ),
+        ),
+    ];
+  }
 }
 
 class _StatsRow extends StatelessWidget {
-  const _StatsRow({required this.detail});
+  const _StatsRow({required this.stats, required this.loading});
 
-  final CategoryDetail detail;
+  final GroupStatistics? stats;
+  final bool loading;
 
   @override
   Widget build(BuildContext context) {
-    return Row(
-      children: [
-        Expanded(
-          child: _StatCard(
-            value: '${detail.interactionPercent}%',
-            label: 'Interaction',
-          ),
-        ),
-        SizedBox(width: 12.w),
-        Expanded(
-          child: _StatCard(value: detail.lastContact, label: 'Last Contact'),
-        ),
-        SizedBox(width: 12.w),
-        Expanded(child: _StatCard(value: detail.spend, label: 'Spend')),
-      ],
+    
+    final s = stats;
+    const dash = '—';
+    final interaction = s == null ? dash : '${s.interactionScore.round()}%';
+    final lastContact =
+        s == null ? dash : (_monthDay(s.lastContactedAt) ?? dash);
+    final weekly = s == null
+        ? dash
+        : '${s.actualWeeklyInteractions}/${s.weeklyTargetInteractions}';
+    return IntrinsicHeight(
+      child: Row(
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        spacing: 8,
+        children: [
+          Expanded(child: _StatCard(value: interaction, label: 'Interaction')),
+          Expanded(child: _StatCard(value: lastContact, label: 'Last Contact')),
+          Expanded(child: _StatCard(value: weekly, label: 'Weekly')),
+        ],
+      ),
     );
   }
+}
+
+const _months = [
+  'Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', //
+  'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec',
+];
+
+/// Formats a date as "MMM d" (e.g. "Jan 22"); null for null input.
+String? _monthDay(DateTime? date) {
+  if (date == null) return null;
+  return '${_months[date.month - 1]} ${date.day}';
+}
+
+/// Per-member metrics summary, e.g. "12 interactions · 3 this week · last
+/// Jan 22". Built from the member's `metrics` map; null when absent.
+String? _metricsLine(Person member) {
+  final m = member.metrics;
+  if (m == null || m.isEmpty) return null;
+
+  final parts = <String>[];
+  final count = m['interaction_count'];
+  if (count != null && count.isNotEmpty) {
+    parts.add('$count ${count == '1' ? 'interaction' : 'interactions'}');
+  }
+  final weekly = m['weekly_activity'];
+  if (weekly != null && weekly.isNotEmpty && weekly != '0') {
+    parts.add('$weekly this week');
+  }
+  final last = _monthDay(DateTime.tryParse(m['last_contacted_at'] ?? ''));
+  parts.add(last == null ? 'not contacted yet' : 'last $last');
+
+  return parts.isEmpty ? null : parts.join(' · ');
 }
 
 class _StatCard extends StatelessWidget {
@@ -111,11 +255,13 @@ class _StatCard extends StatelessWidget {
         border: Border.all(color: colors.containerColors.strokeSoftBorder),
       ),
       child: Column(
+        mainAxisAlignment: MainAxisAlignment.center,
         children: [
           FittedBox(
             fit: BoxFit.scaleDown,
             child: Text(
               value,
+              maxLines: 1,
               style: textStyles.heading.cDSBHead30.copyWith(
                 fontSize: 22.sp,
                 color: colors.textColors.textStaticBlack,
@@ -125,6 +271,7 @@ class _StatCard extends StatelessWidget {
           SizedBox(height: 6.h),
           Text(
             label,
+            textAlign: TextAlign.center,
             style: textStyles.body.rBody14
                 .copyWith(color: colors.textColors.textGrey700),
           ),
@@ -169,12 +316,13 @@ class _MembersHeader extends StatelessWidget {
 class _MemberCard extends StatelessWidget {
   const _MemberCard({required this.member});
 
-  final CategoryMember member;
+  final Person member;
 
   @override
   Widget build(BuildContext context) {
     final colors = context.themes.colors;
     final textStyles = context.themes.textStyles;
+    final metricsLine = _metricsLine(member);
 
     return Container(
       padding: EdgeInsets.symmetric(horizontal: 14.w, vertical: 14.h),
@@ -193,7 +341,7 @@ class _MemberCard extends StatelessWidget {
               mainAxisSize: MainAxisSize.min,
               children: [
                 Text(
-                  member.name,
+                  member.displayName.isEmpty ? 'Unnamed' : member.displayName,
                   maxLines: 1,
                   overflow: TextOverflow.ellipsis,
                   style: textStyles.body.mBody24.copyWith(
@@ -202,14 +350,27 @@ class _MemberCard extends StatelessWidget {
                     color: colors.textColors.textStaticBlack,
                   ),
                 ),
-                SizedBox(height: 4.h),
-                Text(
-                  member.title,
-                  maxLines: 1,
-                  overflow: TextOverflow.ellipsis,
-                  style: textStyles.body.rBody14
-                      .copyWith(color: colors.textColors.textGrey700),
-                ),
+                if (member.subtitle != null) ...[
+                  SizedBox(height: 4.h),
+                  Text(
+                    member.subtitle!,
+                    maxLines: 1,
+                    overflow: TextOverflow.ellipsis,
+                    style: textStyles.body.rBody14
+                        .copyWith(color: colors.textColors.textGrey700),
+                  ),
+                ],
+                if (metricsLine != null) ...[
+                  SizedBox(height: 4.h),
+                  Text(
+                    metricsLine,
+                    maxLines: 1,
+                    overflow: TextOverflow.ellipsis,
+                    style: textStyles.body.rBody12.copyWith(
+                      color: colors.textColors.textTertiary600,
+                    ),
+                  ),
+                ],
               ],
             ),
           ),
@@ -228,16 +389,7 @@ class _MemberCard extends StatelessWidget {
 class _Avatar extends StatelessWidget {
   const _Avatar({required this.member});
 
-  final CategoryMember member;
-
-  String get _initials {
-    final parts =
-        member.name.trim().split(' ').where((p) => p.isNotEmpty).toList();
-    if (parts.isEmpty) return '?';
-    if (parts.length == 1) return parts.first.characters.first.toUpperCase();
-    return (parts.first.characters.first + parts.last.characters.first)
-        .toUpperCase();
-  }
+  final Person member;
 
   @override
   Widget build(BuildContext context) {
@@ -249,7 +401,7 @@ class _Avatar extends StatelessWidget {
       alignment: Alignment.center,
       color: colors.containerColors.sage,
       child: Text(
-        _initials,
+        member.initials,
         style: context.themes.textStyles.body.mBody24.copyWith(
           fontSize: 16.sp,
           fontWeight: FontWeight.w600,
@@ -273,6 +425,50 @@ class _Avatar extends StatelessWidget {
                     progress == null ? child : fallback,
               )
             : fallback,
+      ),
+    );
+  }
+}
+
+class _MembersMessage extends StatelessWidget {
+  const _MembersMessage({required this.text, this.onRetry});
+
+  final String text;
+  final VoidCallback? onRetry;
+
+  @override
+  Widget build(BuildContext context) {
+    final colors = context.themes.colors;
+    final textStyles = context.themes.textStyles;
+    return Container(
+      width: double.infinity,
+      padding: EdgeInsets.symmetric(vertical: 32.h, horizontal: 16.w),
+      decoration: BoxDecoration(
+        color: colors.bgColors.bgWhite,
+        borderRadius: BorderRadius.circular(18.r),
+        border: Border.all(color: colors.containerColors.strokeSoftBorder),
+      ),
+      child: Column(
+        children: [
+          Text(
+            text,
+            textAlign: TextAlign.center,
+            style: textStyles.body.rBody14
+                .copyWith(color: colors.textColors.textGrey700),
+          ),
+          if (onRetry != null) ...[
+            SizedBox(height: 10.h),
+            GestureDetector(
+              behavior: HitTestBehavior.opaque,
+              onTap: onRetry,
+              child: Text(
+                'Retry',
+                style: textStyles.body.sbBody14
+                    .copyWith(color: colors.textColors.textTertiary600),
+              ),
+            ),
+          ],
+        ],
       ),
     );
   }

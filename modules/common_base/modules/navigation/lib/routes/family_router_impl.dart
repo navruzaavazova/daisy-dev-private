@@ -60,4 +60,14 @@ class FamilyRouterImpl implements FamilyRouter {
       context.router.push(
         PlanMeetUpScreenRoute(),
       );
+
+  @override
+  Future<void> navigateToCategoryDetail({
+    required BuildContext context,
+    required int groupId,
+    required String title,
+  }) =>
+      context.router.push(
+        CategoryDetailScreenRoute(groupId: groupId, title: title),
+      );
 }

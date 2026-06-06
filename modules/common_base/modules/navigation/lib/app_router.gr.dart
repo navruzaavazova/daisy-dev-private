@@ -390,11 +390,16 @@ class CategoryDetailScreenRoute
     extends _i63.PageRouteInfo<CategoryDetailScreenRouteArgs> {
   CategoryDetailScreenRoute({
     required String title,
+    required int groupId,
     _i64.Key? key,
     List<_i63.PageRouteInfo>? children,
   }) : super(
           CategoryDetailScreenRoute.name,
-          args: CategoryDetailScreenRouteArgs(title: title, key: key),
+          args: CategoryDetailScreenRouteArgs(
+            title: title,
+            groupId: groupId,
+            key: key,
+          ),
           initialChildren: children,
         );
 
@@ -404,32 +409,44 @@ class CategoryDetailScreenRoute
     name,
     builder: (data) {
       final args = data.argsAs<CategoryDetailScreenRouteArgs>();
-      return _i9.CategoryDetailScreenWrapper(title: args.title, key: args.key);
+      return _i9.CategoryDetailScreenWrapper(
+        title: args.title,
+        groupId: args.groupId,
+        key: args.key,
+      );
     },
   );
 }
 
 class CategoryDetailScreenRouteArgs {
-  const CategoryDetailScreenRouteArgs({required this.title, this.key});
+  const CategoryDetailScreenRouteArgs({
+    required this.title,
+    required this.groupId,
+    this.key,
+  });
 
   final String title;
+
+  final int groupId;
 
   final _i64.Key? key;
 
   @override
   String toString() {
-    return 'CategoryDetailScreenRouteArgs{title: $title, key: $key}';
+    return 'CategoryDetailScreenRouteArgs{title: $title, groupId: $groupId, key: $key}';
   }
 
   @override
   bool operator ==(Object other) {
     if (identical(this, other)) return true;
     if (other is! CategoryDetailScreenRouteArgs) return false;
-    return title == other.title && key == other.key;
+    return title == other.title &&
+        groupId == other.groupId &&
+        key == other.key;
   }
 
   @override
-  int get hashCode => title.hashCode ^ key.hashCode;
+  int get hashCode => title.hashCode ^ groupId.hashCode ^ key.hashCode;
 }
 
 /// generated route for

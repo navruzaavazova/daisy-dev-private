@@ -21,4 +21,12 @@ abstract class FamilyRouter {
   });
 
   Future<void> navigateToPlanMeetUp(BuildContext context);
+
+  /// Opens the detail screen for a relationship group, carrying its [groupId]
+  /// (used to load members) and [title] for the app bar.
+  Future<void> navigateToCategoryDetail({
+    required BuildContext context,
+    required int groupId,
+    required String title,
+  });
 }

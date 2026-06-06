@@ -35,7 +35,6 @@ class MainTopBar extends StatelessWidget implements PreferredSizeWidget {
     final color = context.themes.colors;
     final textStyle = context.themes.textStyles;
     final asset = Assets.icons;
-
     final canPop = ModalRoute.of(context)?.canPop ?? false;
     final showBack =
         automaticallyImplyLeading && (onBackPressed != null || canPop);
@@ -67,9 +66,16 @@ class MainTopBar extends StatelessWidget implements PreferredSizeWidget {
               )
             else
               SizedBox(width: _itemSize.w),
-            Text(
-              title,
-              style: textStyle.body.cDMBody24,
+            Expanded(
+              child: Padding(
+                padding: const EdgeInsets.all(11.5),
+                child: Text(
+                  title,
+                  textAlign: TextAlign.center,
+                  maxLines: 2,
+                  style: textStyle.body.cDMBody24,
+                ),
+              ),
             ),
             if (icon != null)
               CommonContainer(

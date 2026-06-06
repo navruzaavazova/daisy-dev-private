@@ -84,6 +84,7 @@ class Endpoints {
   //Relationships
   static const connectionsList = '/api/v1/relationships/connections/';
   static const people = '/api/v1/relationships/people/';
+  static const groups = '/api/v1/relationships/groups/';
 
   //Contacts
   static const contacts = '/api/v1/contacts/';

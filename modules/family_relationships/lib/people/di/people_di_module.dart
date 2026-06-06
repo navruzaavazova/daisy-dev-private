@@ -3,7 +3,9 @@ import 'package:family_relationships/people/data/data_source/people_remote_data_
 import 'package:family_relationships/people/data/repository/people_repository_impl.dart';
 import 'package:family_relationships/people/domain/repository/people_repository.dart';
 import 'package:family_relationships/people/domain/use_case/add_member_use_case.dart';
+import 'package:family_relationships/people/domain/use_case/get_people_use_case.dart';
 import 'package:family_relationships/people/presentation/bloc/create_person_bloc.dart';
+import 'package:family_relationships/people/presentation/bloc/people_picker_bloc.dart';
 import 'package:network/network.dart';
 
 class PeopleDiModule extends BaseDiModule {
@@ -25,9 +27,19 @@ class PeopleDiModule extends BaseDiModule {
       () => AddMemberUseCase(repository: getIt<PeopleRepository>()),
     );
 
+    getIt.registerFactory<GetPeopleUseCase>(
+      () => GetPeopleUseCase(repository: getIt<PeopleRepository>()),
+    );
+
     getIt.registerFactory<CreatePersonBloc>(
       () => CreatePersonBloc(
         addMemberUseCase: getIt<AddMemberUseCase>(),
+      ),
+    );
+
+    getIt.registerFactory<PeoplePickerBloc>(
+      () => PeoplePickerBloc(
+        getPeopleUseCase: getIt<GetPeopleUseCase>(),
       ),
     );
   }

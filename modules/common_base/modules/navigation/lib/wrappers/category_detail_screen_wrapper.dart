@@ -5,14 +5,20 @@ import 'package:navigation/navigation.dart';
 
 @RoutePage()
 class CategoryDetailScreenWrapper extends StatelessWidget {
-  const CategoryDetailScreenWrapper({required this.title, super.key});
+  const CategoryDetailScreenWrapper({
+    required this.title,
+    required this.groupId,
+    super.key,
+  });
 
   final String title;
+  final int groupId;
 
   @override
   Widget build(BuildContext context) {
     return CategoryDetailScreen(
       title: title,
+      groupId: groupId,
       router: CategoryDetailRouterImpl(),
     );
   }
