@@ -6,15 +6,19 @@ class HealthDashboardService {
   const HealthDashboardService({
     required AppleHealthService appleHealthService,
     required GoogleFitService googleFitService,
+    required HealthPermissionStorage permissionStorage,
   })  : _appleHealthService = appleHealthService,
-        _googleFitService = googleFitService;
+        _googleFitService = googleFitService,
+        _permissionStorage = permissionStorage;
 
   final AppleHealthService _appleHealthService;
   final GoogleFitService _googleFitService;
+  final HealthPermissionStorage _permissionStorage;
 
   Future<HealthDashboardMetrics> fetchMetrics() async {
     if (Platform.isIOS) {
-      await _appleHealthService.requestPermissions();
+      final authorized = await _appleHealthService.requestPermissions();
+      await _permissionStorage.saveSyncEnabled(authorized);
       try {
         return await _appleHealthService.fetchDashboardMetrics();
       } catch (_) {

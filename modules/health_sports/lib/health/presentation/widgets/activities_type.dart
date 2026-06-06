@@ -1,58 +1,30 @@
+import 'package:actions/actions.dart';
 import 'package:common_base/common_base.dart';
 import 'package:flutter/material.dart';
 import 'package:health_sports/health_sports.dart';
-import 'package:health_sports/localization/generated/localization.dart'
-    as health_l10n;
-
-enum _ActivityType {
-  running,
-  workout,
-  kcal,
-  yoga,
-}
 
 class _ActivityData {
   const _ActivityData({
-    required this.type,
+    required this.index,
     required this.icon,
-    required this.time,
+    this.iconBgColor,
+    required this.deviceName,
     required this.title,
     required this.smallText,
-    this.iconBgColor,
+    required this.activity,
   });
 
-  final _ActivityType type;
+  final int index;
   final SvgGenImage icon;
-  final String time;
+  final Color? iconBgColor;
+  final String deviceName;
   final String title;
   final String smallText;
-  final Color? iconBgColor;
+  final ActivityResponseModel activity;
 }
 
 class ActivitiesType extends StatefulWidget {
-  const ActivitiesType({
-    super.key,
-    required this.runningTime,
-    required this.runningValue,
-    required this.runningUnit,
-    required this.workOutTime,
-    required this.workOutValue,
-    required this.workOutUnit,
-    required this.relaxValue,
-    required this.relaxUnit,
-    required this.kcalValue,
-    required this.deviceName,
-  });
-  final String runningTime;
-  final String runningValue;
-  final String runningUnit;
-  final String workOutTime;
-  final String workOutValue;
-  final String workOutUnit;
-  final String relaxValue;
-  final String relaxUnit;
-  final String kcalValue;
-  final String deviceName;
+  const ActivitiesType({super.key});
 
   @override
   State<ActivitiesType> createState() => _ActivitiesTypeState();
@@ -62,191 +34,278 @@ class _ActivitiesTypeState extends State<ActivitiesType> {
   static const _animationDuration = Duration(milliseconds: 320);
   static const _animationCurve = Curves.easeInOutCubic;
 
-  _ActivityType _selectedActivity = _ActivityType.running;
+  int _selectedIndex = 0;
+
+  @override
+  void initState() {
+    super.initState();
+    Future.microtask(() {
+      if (!mounted) return;
+      final now = DateTime.now();
+      context.read<GetActivitiesBloc>().add(FetchActivitiesEvent(
+            page: 1,
+            pageSize: 20,
+            startDate: DateTime(now.year, now.month, now.day),
+            endDate: DateTime(now.year, now.month, now.day, 23, 59, 59),
+          ));
+    });
+  }
 
   @override
   Widget build(BuildContext context) {
     final color = context.themes.colors;
-    final locale = context.healthLocale;
     final textStyle = context.themes.textStyles;
     final icon = Assets.icons;
-    final selectedActivity = _dataForType(
-      _selectedActivity,
-      color: color,
-      locale: locale,
-      icon: icon,
-    );
 
-    return Column(
-      spacing: 13.h,
-      children: [
-        AnimatedSwitcher(
-          duration: _animationDuration,
-          switchInCurve: _animationCurve,
-          switchOutCurve: _animationCurve,
-          layoutBuilder: (currentChild, previousChildren) {
-            return Stack(
-              alignment: Alignment.center,
-              children: [
-                ...previousChildren,
-                if (currentChild != null) currentChild,
-              ],
-            );
-          },
-          transitionBuilder: (child, animation) {
-            final curvedAnimation = CurvedAnimation(
-              parent: animation,
-              curve: _animationCurve,
-            );
-
-            return FadeTransition(
-              opacity: curvedAnimation,
-              child: ScaleTransition(
-                scale: Tween<double>(begin: 0.96, end: 1).animate(
-                  curvedAnimation,
-                ),
-                child: child,
+    return BlocBuilder<GetActivitiesBloc, GetActivitiesState>(
+      builder: (context, state) {
+        if (state.status == Statuses.loading || state.status == Statuses.initial) {
+          return SizedBox(
+            height: 76.h,
+            child: Center(
+              child: CircularProgressIndicator(
+                color: color.button.bgSecondary,
+                strokeWidth: 2,
               ),
-            );
-          },
-          child: _LargeActivityCard(
-            key: ValueKey(selectedActivity.type),
-            activity: selectedActivity,
-            deviceName: widget.deviceName,
-            textStyle: textStyle,
-            color: color,
-          ),
-        ),
+            ),
+          );
+        }
 
-        Row(
-          mainAxisAlignment: MainAxisAlignment.spaceBetween,
-          children: _smallActivityTypes.map((type) {
-            final activity = _dataForType(
-              type,
-              color: color,
-              locale: locale,
-              icon: icon,
-            );
+        final results = state.activities?.results ?? [];
+        if (results.isEmpty) return const SizedBox.shrink();
 
-            return AnimatedSwitcher(
+        final dataList = results.asMap().entries.map((entry) {
+          return _buildActivityData(entry.key, entry.value, color, icon);
+        }).toList();
+
+        final safeIndex = _selectedIndex.clamp(0, dataList.length - 1);
+        final selectedActivity = dataList[safeIndex];
+        final smallActivities = dataList
+            .asMap()
+            .entries
+            .where((e) => e.key != safeIndex)
+            .map((e) => e.value)
+            .toList();
+
+        return Column(
+          spacing: 13.h,
+          children: [
+            AnimatedSwitcher(
               duration: _animationDuration,
               switchInCurve: _animationCurve,
               switchOutCurve: _animationCurve,
+              layoutBuilder: (currentChild, previousChildren) {
+                return Stack(
+                  alignment: Alignment.center,
+                  children: [
+                    ...previousChildren,
+                    if (currentChild != null) currentChild,
+                  ],
+                );
+              },
               transitionBuilder: (child, animation) {
                 final curvedAnimation = CurvedAnimation(
                   parent: animation,
                   curve: _animationCurve,
                 );
-
                 return FadeTransition(
                   opacity: curvedAnimation,
                   child: ScaleTransition(
-                    scale: Tween<double>(begin: 0.88, end: 1).animate(
-                      curvedAnimation,
-                    ),
+                    scale: Tween<double>(begin: 0.96, end: 1).animate(curvedAnimation),
                     child: child,
                   ),
                 );
               },
-              child: _SmallActivityCard(
-                key: ValueKey(activity.type),
-                activity: activity,
-                canSelect: true,
-                onTap: () => _selectActivity(activity.type),
+              child: _LargeActivityCard(
+                key: ValueKey(selectedActivity.index),
+                activity: selectedActivity,
+                onChevronTap: () => _showHealthRecordsDialog(context, selectedActivity),
                 textStyle: textStyle,
                 color: color,
               ),
-            );
-          }).toList(),
-        ),
-      ],
+            ),
+            if (smallActivities.isNotEmpty)
+              SingleChildScrollView(
+                scrollDirection: Axis.horizontal,
+                child: Row(
+                  spacing: 8.w,
+                  children: smallActivities.map((data) {
+                    return AnimatedSwitcher(
+                      duration: _animationDuration,
+                      switchInCurve: _animationCurve,
+                      switchOutCurve: _animationCurve,
+                      transitionBuilder: (child, animation) {
+                        final curvedAnimation = CurvedAnimation(
+                          parent: animation,
+                          curve: _animationCurve,
+                        );
+                        return FadeTransition(
+                          opacity: curvedAnimation,
+                          child: ScaleTransition(
+                            scale:
+                                Tween<double>(begin: 0.88, end: 1).animate(curvedAnimation),
+                            child: child,
+                          ),
+                        );
+                      },
+                      child: _SmallActivityCard(
+                        key: ValueKey(data.index),
+                        activity: data,
+                        onTap: () => _selectActivity(data.index),
+                        textStyle: textStyle,
+                        color: color,
+                      ),
+                    );
+                  }).toList(),
+                ),
+              ),
+          ],
+        );
+      },
     );
   }
 
-  List<_ActivityType> get _smallActivityTypes {
-    switch (_selectedActivity) {
-      case _ActivityType.running:
-        return const [
-          _ActivityType.workout,
-          _ActivityType.kcal,
-          _ActivityType.yoga,
-        ];
-      case _ActivityType.workout:
-        return const [
-          _ActivityType.running,
-          _ActivityType.kcal,
-          _ActivityType.yoga,
-        ];
-      case _ActivityType.yoga:
-        return const [
-          _ActivityType.workout,
-          _ActivityType.kcal,
-          _ActivityType.running,
-        ];
-      case _ActivityType.kcal:
-        return const [
-          _ActivityType.workout,
-          _ActivityType.running,
-          _ActivityType.yoga,
-        ];
-    }
+  void _selectActivity(int index) {
+    if (index == _selectedIndex) return;
+    setState(() => _selectedIndex = index);
   }
 
-  void _selectActivity(_ActivityType type) {
-    if (type == _selectedActivity) {
-      return;
-    }
+  _ActivityData _buildActivityData(
+    int index,
+    ActivityResponseModel activity,
+    AppThemeColors color,
+    $AssetsIconsGen icon,
+  ) {
+    final records = activity.healthRecords;
+    final firstRecord = (records != null && records.isNotEmpty) ? records.first : null;
 
-    setState(() {
-      _selectedActivity = type;
-    });
+    final value = firstRecord != null
+        ? (firstRecord.value % 1 == 0
+            ? firstRecord.value.toStringAsFixed(0)
+            : firstRecord.value.toStringAsFixed(1))
+        : '';
+    final unit = firstRecord?.unitDisplay ?? firstRecord?.unit ?? '';
+    final deviceName = firstRecord?.deviceName ?? '';
+
+    final titleSuffix = value.isNotEmpty ? '. $value $unit' : '';
+    final title = '${activity.subCategoryDisplay}$titleSuffix'.trim();
+
+    return _ActivityData(
+      index: index,
+      icon: _iconForSubCategory(activity.subCategoryDisplay, icon),
+      iconBgColor: _bgColorForSubCategory(activity.subCategoryDisplay, color),
+      deviceName: deviceName,
+      title: title,
+      smallText: activity.subCategoryDisplay,
+      activity: activity,
+    );
   }
 
-  _ActivityData _dataForType(
-    _ActivityType type, {
-    required AppThemeColors color,
-    required health_l10n.L10n locale,
-    required $AssetsIconsGen icon,
-  }) {
-    switch (type) {
-      case _ActivityType.running:
-        return _ActivityData(
-          type: type,
-          icon: icon.icRunning,
-          time: widget.runningTime,
-          title:
-              '${locale.basicRun}. ${widget.runningValue} ${widget.runningUnit}',
-          smallText: widget.runningTime,
-        );
-      case _ActivityType.workout:
-        return _ActivityData(
-          type: type,
-          icon: icon.icDumbbell,
-          time: widget.workOutTime,
-          title:
-              '${locale.workout}. ${widget.workOutValue} ${widget.workOutUnit}',
-          smallText: widget.workOutTime,
-          iconBgColor: color.button.blue100,
-        );
-      case _ActivityType.kcal:
-        return _ActivityData(
-          type: type,
-          icon: icon.icFire2,
-          time: locale.kcalBurned,
-          title: '${widget.kcalValue} ${locale.kCal}',
-          smallText: widget.kcalValue,
-          iconBgColor: color.button.teal200,
-        );
-      case _ActivityType.yoga:
-        return _ActivityData(
-          type: type,
-          icon: icon.icYoga,
-          time: widget.relaxValue,
-          title: '${widget.relaxValue} ${widget.relaxUnit}'.trim(),
-          smallText: widget.relaxValue,
-          iconBgColor: color.button.brown100,
-        );
+  SvgGenImage _iconForSubCategory(String subCat, $AssetsIconsGen icons) {
+    final lower = subCat.toLowerCase();
+    if (lower.contains('workout') ||
+        lower.contains('activity') ||
+        lower.contains('strength') ||
+        lower.contains('hiit') ||
+        lower.contains('team')) {
+      return icons.icDumbbell;
     }
+    if (lower.contains('nutrition')) {
+      return icons.icFire2;
+    }
+    if (lower.contains('yoga') ||
+        lower.contains('sleep') ||
+        lower.contains('meditation') ||
+        lower.contains('mobility') ||
+        lower.contains('stretch') ||
+        lower.contains('recovery') ||
+        lower.contains('battery') ||
+        lower.contains('blood')) {
+      return icons.icYoga;
+    }
+    return icons.icRunning;
+  }
+
+  Color? _bgColorForSubCategory(String subCat, AppThemeColors color) {
+    final lower = subCat.toLowerCase();
+    if (lower.contains('workout') ||
+        lower.contains('activity') ||
+        lower.contains('strength') ||
+        lower.contains('hiit') ||
+        lower.contains('team')) {
+      return color.button.blue100;
+    }
+    if (lower.contains('nutrition')) {
+      return color.button.teal200;
+    }
+    if (lower.contains('yoga') ||
+        lower.contains('sleep') ||
+        lower.contains('meditation') ||
+        lower.contains('mobility') ||
+        lower.contains('stretch') ||
+        lower.contains('recovery') ||
+        lower.contains('battery') ||
+        lower.contains('blood')) {
+      return color.button.brown100;
+    }
+    return null;
+  }
+
+  void _showHealthRecordsDialog(BuildContext context, _ActivityData data) {
+    final records = data.activity.healthRecords ?? [];
+    final activityTitle = data.activity.title ?? data.activity.subCategoryDisplay;
+    final textStyle = context.themes.textStyles;
+    final color = context.themes.colors;
+
+    showDialog<void>(
+      context: context,
+      builder: (_) => AlertDialog(
+        backgroundColor: color.bgColors.bgWhite,
+        title: Text(
+          'HealthRecords of "$activityTitle":',
+          style: textStyle.body.oRBody14.copyWith(
+            color: color.textColors.textStrong950,
+            fontWeight: FontWeight.w600,
+          ),
+        ),
+        content: records.isEmpty
+            ? Text(
+                'No records',
+                style: textStyle.body.oRBody14.copyWith(
+                  color: color.textColors.textSub600,
+                ),
+              )
+            : Column(
+                mainAxisSize: MainAxisSize.min,
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: records.map((r) {
+                  final display = r.value % 1 == 0
+                      ? r.value.toStringAsFixed(0)
+                      : r.value.toStringAsFixed(1);
+                  return Padding(
+                    padding: EdgeInsets.only(bottom: 4.h),
+                    child: Text(
+                      '$display ${r.unitDisplay}',
+                      style: textStyle.body.oRBody14.copyWith(
+                        color: color.textColors.textSub600,
+                      ),
+                    ),
+                  );
+                }).toList(),
+              ),
+        actions: [
+          TextButton(
+            onPressed: () => Navigator.pop(context),
+            child: Text(
+              'OK',
+              style: textStyle.body.oRBody14.copyWith(
+                color: color.textColors.textStrong950,
+              ),
+            ),
+          ),
+        ],
+      ),
+    );
   }
 }
 
@@ -254,18 +313,19 @@ class _LargeActivityCard extends StatelessWidget {
   const _LargeActivityCard({
     super.key,
     required this.activity,
-    required this.deviceName,
+    required this.onChevronTap,
     required this.textStyle,
     required this.color,
   });
 
   final _ActivityData activity;
-  final String deviceName;
+  final VoidCallback onChevronTap;
   final AppThemeTextStyles textStyle;
   final AppThemeColors color;
 
   @override
   Widget build(BuildContext context) {
+    final icon = Assets.icons;
     return CommonContainer(
       borderRadius: 26.5.r,
       width: double.infinity,
@@ -283,31 +343,39 @@ class _LargeActivityCard extends StatelessWidget {
               padding: 12.5.w,
               bgColor: activity.iconBgColor,
             ),
-            SizedBox(
-              width: 10.w,
-            ),
-            Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                Text(
-                  activity.time,
-                  style: textStyle.body.oRBody14.copyWith(
-                    color: color.textColors.textSub600,
+            SizedBox(width: 10.w),
+            Expanded(
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                mainAxisAlignment: MainAxisAlignment.center,
+                children: [
+                  if (activity.deviceName.isNotEmpty)
+                    Text(
+                      activity.deviceName,
+                      style: textStyle.body.oRBody14.copyWith(
+                        color: color.textColors.textSub600,
+                      ),
+                    ),
+                  Text(
+                    activity.title,
+                    maxLines: 1,
+                    overflow: TextOverflow.ellipsis,
+                    style: textStyle.body.oRBody14.copyWith(
+                      color: color.textColors.textStrong950,
+                    ),
                   ),
-                ),
-                Text(
-                  activity.title,
-                  style: textStyle.body.oRBody14.copyWith(
-                    color: color.textColors.textStrong950,
-                  ),
-                ),
-              ],
+                ],
+              ),
             ),
-            Spacer(),
-            Text(
-              deviceName,
-              style: textStyle.body.oRBody14.copyWith(
-                color: color.textColors.textSub600,
+            GestureDetector(
+              onTap: onChevronTap,
+              behavior: HitTestBehavior.opaque,
+              child: Padding(
+                padding: EdgeInsets.only(left: 8.w),
+                child: icon.chevronRight.svg(
+                  width: 3.5.w,
+                  height: 7.h,
+                ),
               ),
             ),
           ],
@@ -321,14 +389,12 @@ class _SmallActivityCard extends StatelessWidget {
   const _SmallActivityCard({
     super.key,
     required this.activity,
-    required this.canSelect,
     required this.onTap,
     required this.textStyle,
     required this.color,
   });
 
   final _ActivityData activity;
-  final bool canSelect;
   final VoidCallback onTap;
   final AppThemeTextStyles textStyle;
   final AppThemeColors color;

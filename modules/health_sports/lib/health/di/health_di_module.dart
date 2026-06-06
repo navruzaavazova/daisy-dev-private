@@ -14,6 +14,7 @@ class HealthDiModule extends BaseDiModule {
         () => HealthDashboardService(
           appleHealthService: getIt<AppleHealthService>(),
           googleFitService: getIt<GoogleFitService>(),
+          permissionStorage: getIt<HealthPermissionStorage>(),
         ),
       );
     }

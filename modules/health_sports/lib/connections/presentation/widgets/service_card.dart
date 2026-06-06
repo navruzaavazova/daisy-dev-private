@@ -9,7 +9,9 @@ class ServiceCard extends StatefulWidget {
     required this.watchModel,
     this.onAddAccount,
     this.onSyncToggle,
+    this.onTap,
     this.isSynced = false,
+    this.isMain = false,
     super.key,
   });
 
@@ -18,7 +20,9 @@ class ServiceCard extends StatefulWidget {
   final String watchModel;
   final VoidCallback? onAddAccount;
   final VoidCallback? onSyncToggle;
+  final VoidCallback? onTap;
   final bool isSynced;
+  final bool isMain;
 
   @override
   State<ServiceCard> createState() => _ServiceCardState();
@@ -35,6 +39,7 @@ class _ServiceCardState extends State<ServiceCard> {
     final icon = Assets.icons;
 
     return GestureDetector(
+      onTap: widget.onTap,
       onHorizontalDragUpdate: (details) {
         if (widget.onAddAccount != null) return;
 
@@ -104,13 +109,27 @@ class _ServiceCardState extends State<ServiceCard> {
                         crossAxisAlignment: CrossAxisAlignment.start,
                         spacing: 5.h,
                         children: [
-                          Text(
-                            widget.watchName,
-                            style: textStyle.body.sfSBBody16.copyWith(
-                              color: color.textColors.textBlack.withValues(
-                                alpha: 0.6,
+                          Row(
+                            spacing: 6,
+                            children: [
+                              Text(
+                                widget.watchName,
+                                style: textStyle.body.sfSBBody16.copyWith(
+                                  color: color.textColors.textBlack.withValues(
+                                    alpha: 0.6,
+                                  ),
+                                ),
                               ),
-                            ),
+                              if (widget.isMain)
+                                Container(
+                                  width: 8,
+                                  height: 8,
+                                  decoration: const BoxDecoration(
+                                    color: Color(0xff10BF3D),
+                                    shape: BoxShape.circle,
+                                  ),
+                                ),
+                            ],
                           ),
                           Text(
                             widget.watchModel,
