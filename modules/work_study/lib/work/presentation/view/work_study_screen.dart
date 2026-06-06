@@ -1,6 +1,9 @@
 import 'package:actions/actions.dart';
 import 'package:common_base/common_base.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter_slidable/flutter_slidable.dart';
+import 'package:intl/intl.dart';
+import 'package:work_study/work/presentation/bloc/bloc.dart';
 import 'package:work_study/work/presentation/widgets/widgets.dart';
 
 import '../../../localization/locale.dart';
@@ -20,15 +23,25 @@ class WorkStudyScreen extends StatefulWidget {
 class _WorkStudyScreenState extends State<WorkStudyScreen> {
   static const int _pageSize = 20;
 
+  // Large center page so the week strip can scroll many weeks in either
+  // direction. Page N maps to the week starting [_baseMonday] + (N - _basePage)
+  // weeks.
+  static const int _basePage = 10000;
+
   late final TaskPaginationController _paginator;
+  late final PageController _weekController;
+  late final DateTime _baseMonday;
   late DateTime _selectedDay;
   int _currentPage = 1;
+  int _lastStatsTick = 0;
 
   @override
   void initState() {
     super.initState();
     final today = DateTime.now();
     _selectedDay = DateTime(today.year, today.month, today.day);
+    _baseMonday = WorkWeekStatsCubit.mondayOf(today);
+    _weekController = PageController(initialPage: _basePage);
     _paginator = TaskPaginationController(
       onLoadMore: () => _fetchForSelectedDay(page: _currentPage + 1),
       canLoadMore: () {
@@ -40,13 +53,28 @@ class _WorkStudyScreenState extends State<WorkStudyScreen> {
     WidgetsBinding.instance.addPostFrameCallback((_) {
       if (!mounted) return;
       _fetchForSelectedDay(page: 1);
+      _loadWeek(_selectedDay);
     });
   }
 
   @override
   void dispose() {
     _paginator.dispose();
+    _weekController.dispose();
     super.dispose();
+  }
+
+  /// Load stats for the week containing [day] only. The cubit caches and
+  /// de-dupes per week, so re-entrancy (initState + the pager's first settle)
+  /// makes at most one network call per week — no neighbor prefetch, so landing
+  /// fires a single `/stats/tasks/` request.
+  void _loadWeek(DateTime day) =>
+      context.read<WorkWeekStatsCubit>().loadWeek(day);
+
+  int _pageForDay(DateTime day) {
+    final monday = WorkWeekStatsCubit.mondayOf(day);
+    final weeks = (monday.difference(_baseMonday).inDays / 7).round();
+    return _basePage + weeks;
   }
 
   void _fetchForSelectedDay({required int page}) {
@@ -64,12 +92,38 @@ class _WorkStudyScreenState extends State<WorkStudyScreen> {
   void _onDaySelected(DateTime day) {
     final normalized = DateTime(day.year, day.month, day.day);
     if (normalized == _selectedDay) return;
-    // setState so the bar strip rebuilds with the new selection (it's keyed
-    // on _selectedDay) — covers both bar taps and a day returned from the
-    // calendar screen.
+    // setState so the strip repaints the new selection — covers bar taps and a
+    // day returned from the calendar screen.
     setState(() => _selectedDay = normalized);
+    _jumpToWeekOf(normalized);
     _paginator.release();
     _fetchForSelectedDay(page: 1);
+  }
+
+  /// Animate the week pager to the week containing [day] (no-op if already
+  /// there). Used when a date is picked from the month calendar.
+  void _jumpToWeekOf(DateTime day) {
+    if (!_weekController.hasClients) return;
+    final target = _pageForDay(day);
+    if (_weekController.page?.round() == target) return;
+    _weekController.animateToPage(
+      target,
+      duration: const Duration(milliseconds: 300),
+      curve: Curves.easeOut,
+    );
+  }
+
+  void _onWeekChanged(DateTime weekStart) => _loadWeek(weekStart);
+
+  /// Open the edit/delete bottom sheet. Any mutation there → reload the day's
+  /// tasks and refresh the week bars.
+  Future<void> _openTask(TaskModel task) async {
+    final outcome = await showTaskDetailSheet(context, task);
+    if (outcome != null && mounted) {
+      _paginator.release();
+      _fetchForSelectedDay(page: 1);
+      context.read<WorkWeekStatsCubit>().reload(_selectedDay);
+    }
   }
 
   Future<void> _openCalendar() async {
@@ -77,15 +131,51 @@ class _WorkStudyScreenState extends State<WorkStudyScreen> {
     if (picked != null) _onDaySelected(picked);
   }
 
+  /// "Today" when the selection is today, else the selected date like
+  /// "12th Jan, Tue".
+  String _headerTitle(String todayLabel) {
+    final now = DateTime.now();
+    if (_selectedDay.year == now.year &&
+        _selectedDay.month == now.month &&
+        _selectedDay.day == now.day) {
+      return todayLabel;
+    }
+    final d = _selectedDay.day;
+    return '$d${_ordinalSuffix(d)} ${DateFormat('MMM, EEE').format(_selectedDay)}';
+  }
+
+  static String _ordinalSuffix(int n) {
+    if (n >= 11 && n <= 13) return 'th';
+    switch (n % 10) {
+      case 1:
+        return 'st';
+      case 2:
+        return 'nd';
+      case 3:
+        return 'rd';
+      default:
+        return 'th';
+    }
+  }
+
+  /// Re-fetch the selected day's tasks and its week stats when returning to
+  /// this screen (e.g. after creating a task in the flow). Wired to
+  /// [Updater.onResume].
+  void _refreshOnReturn() {
+    _paginator.release();
+    _fetchForSelectedDay(page: 1);
+    context.read<WorkWeekStatsCubit>().reload(_selectedDay);
+  }
+
   @override
   Widget build(BuildContext context) {
-    final color = context.themes.colors;
     final asset = Assets.icons;
     final locale = context.workLocale;
     final textStyle = context.themes.textStyles;
-    return Scaffold(
+    return Updater(
+      onResume: _refreshOnReturn,
+      child: Scaffold(
       resizeToAvoidBottomInset: true,
-      backgroundColor: color.bgColors.bgWeak50,
       appBar: MainTopBar(
         title: locale.work,
         onBackPressed: () => widget.router.navigateToBack(context),
@@ -99,10 +189,17 @@ class _WorkStudyScreenState extends State<WorkStudyScreen> {
         child: BlocConsumer<GetTasksBloc, GetTasksState>(
           listenWhen: (prev, next) =>
               prev.loadedCount != next.loadedCount ||
-              prev.status != next.status,
+              prev.status != next.status ||
+              prev.statsDirtyTick != next.statsDirtyTick ||
+              prev.error != next.error,
           listener: (context, state) {
             if (state.status != Statuses.loading) {
               _paginator.release();
+            }
+            // A swipe complete/delete succeeded → refresh the week bars.
+            if (state.statsDirtyTick != _lastStatsTick) {
+              _lastStatsTick = state.statsDirtyTick;
+              context.read<WorkWeekStatsCubit>().reload(_selectedDay);
             }
             final isPaginationError = state.hasError &&
                 (state.tasks?.results.isNotEmpty ?? false);
@@ -128,7 +225,8 @@ class _WorkStudyScreenState extends State<WorkStudyScreen> {
             final showTrailingSpinner =
                 state.isLoading && tasks.isNotEmpty && state.hasNext;
 
-            return CustomScrollView(
+            return SlidableAutoCloseBehavior(
+              child: CustomScrollView(
               controller: _paginator,
               physics: const AlwaysScrollableScrollPhysics(),
               slivers: [
@@ -140,11 +238,17 @@ class _WorkStudyScreenState extends State<WorkStudyScreen> {
                   ),
                   sliver: SliverToBoxAdapter(
                     child: _BarsCard(
+                      title: _headerTitle(locale.today),
                       tapPlus: () =>
                           widget.router.navigateToTasksInteraction(context),
                       tapCalendar: _openCalendar,
+                      tapSync: () => showWorkCalendarSyncSheet(context),
+                      weekController: _weekController,
+                      basePage: _basePage,
+                      baseMonday: _baseMonday,
                       selectedDay: _selectedDay,
                       onDaySelected: _onDaySelected,
+                      onWeekChanged: _onWeekChanged,
                     ),
                   ),
                 ),
@@ -185,19 +289,31 @@ class _WorkStudyScreenState extends State<WorkStudyScreen> {
                     padding: EdgeInsets.symmetric(horizontal: 26.w),
                     sliver: SliverList.builder(
                       itemCount: tasks.length,
-                      itemBuilder: (_, i) => WorkTaskWidget(
-                        key: ValueKey(tasks[i].id),
-                        task: tasks[i],
-                      ),
+                      itemBuilder: (_, i) {
+                        final task = tasks[i];
+                        return SwipeableTaskTile(
+                          key: ValueKey(task.id),
+                          task: task,
+                          onTap: () => _openTask(task),
+                          onConfirm: () => context
+                              .read<GetTasksBloc>()
+                              .add(CompleteTaskEvent(task.id)),
+                          onDelete: () => context
+                              .read<GetTasksBloc>()
+                              .add(DeleteTaskEvent(task.id)),
+                        );
+                      },
                     ),
                   ),
                 if (showTrailingSpinner)
                   const SliverToBoxAdapter(child: TaskTrailingLoader()),
                 SliverPadding(padding: EdgeInsets.only(bottom: 24.h)),
               ],
+              ),
             );
           },
         ),
+      ),
       ),
     );
   }
@@ -205,16 +321,28 @@ class _WorkStudyScreenState extends State<WorkStudyScreen> {
 
 class _BarsCard extends StatelessWidget {
   const _BarsCard({
+    required this.title,
     required this.tapPlus,
     required this.tapCalendar,
+    required this.tapSync,
+    required this.weekController,
+    required this.basePage,
+    required this.baseMonday,
     required this.selectedDay,
     required this.onDaySelected,
+    required this.onWeekChanged,
   });
 
+  final String title;
   final VoidCallback tapPlus;
   final VoidCallback tapCalendar;
+  final VoidCallback tapSync;
+  final PageController weekController;
+  final int basePage;
+  final DateTime baseMonday;
   final DateTime selectedDay;
   final ValueChanged<DateTime> onDaySelected;
+  final ValueChanged<DateTime> onWeekChanged;
 
   @override
   Widget build(BuildContext context) {
@@ -233,7 +361,12 @@ class _BarsCard extends StatelessWidget {
                 right: 11.w,
                 bottom: 17.h,
               ),
-              child: TodayRow(tapPlus: tapPlus, tapCalendar: tapCalendar),
+              child: TodayRow(
+                title: title,
+                tapPlus: tapPlus,
+                tapCalendar: tapCalendar,
+                tapSync: tapSync,
+              ),
             ),
             SingleLine(
               width: double.infinity,
@@ -241,10 +374,13 @@ class _BarsCard extends StatelessWidget {
               color: color.button.bgGrey200,
             ),
             SizedBox(height: 16.h),
-            WorkBars(
-              key: ValueKey(selectedDay),
-              initialSelected: selectedDay,
-              onSelected: onDaySelected,
+            WeekPager(
+              controller: weekController,
+              basePage: basePage,
+              baseMonday: baseMonday,
+              selectedDay: selectedDay,
+              onDaySelected: onDaySelected,
+              onWeekChanged: onWeekChanged,
             ),
           ],
         ),

@@ -2,74 +2,53 @@ import 'package:common_base/common_base.dart';
 import 'package:flutter/material.dart';
 import 'package:intl/intl.dart';
 
-/// Horizontal week strip ending at today (today = rightmost bar).
-/// Tapping a bar reports the picked [DateTime] (00:00 local) upward.
-///
-/// Counts/progress are still placeholders — once the bar-summary endpoint
-/// lands, swap [_BarData] for a real model and feed it via a stream/bloc.
-class WorkBars extends StatefulWidget {
-  const WorkBars({
+import '../bloc/work_week_stats_cubit.dart';
+
+/// One Monday→Sunday week of day bars. Driven entirely by props so the parent
+/// [PageView] can recycle it as the user scrolls between weeks. Each bar is
+/// filled to `completed / total` for that day; a fully-completed day shows the
+/// `✓✓` icon instead of a percentage.
+class WeekStrip extends StatelessWidget {
+  const WeekStrip({
     super.key,
-    this.onSelected,
-    this.initialSelected,
+    required this.weekStart,
+    required this.selectedDay,
+    required this.stats,
+    required this.onDaySelected,
   });
 
-  /// Fires the picked day at midnight local time.
-  final ValueChanged<DateTime>? onSelected;
+  /// Monday of the week, at local midnight.
+  final DateTime weekStart;
+  final DateTime selectedDay;
+  final WeekStats? stats;
+  final ValueChanged<DateTime> onDaySelected;
 
-  /// Pre-selected day; defaults to today.
-  final DateTime? initialSelected;
-
-  @override
-  State<WorkBars> createState() => _WorkBarsState();
-}
-
-class _WorkBarsState extends State<WorkBars> {
-  static const int _dayCount = 7;
-
-  late List<DateTime> _days;
-  late int _selectedIndex;
-
-  @override
-  void initState() {
-    super.initState();
-    _days = _buildTrailingWeek(DateTime.now());
-    final preselected = widget.initialSelected != null
-        ? _stripTime(widget.initialSelected!)
-        : _days.last;
-    _selectedIndex = _days.indexWhere((d) => d == preselected);
-    if (_selectedIndex == -1) _selectedIndex = _days.length - 1;
-  }
-
-  /// Last 7 days inclusive — today is the rightmost element.
-  static List<DateTime> _buildTrailingWeek(DateTime anchor) {
-    final today = _stripTime(anchor);
-    return List<DateTime>.generate(
-      _dayCount,
-      (i) => today.subtract(Duration(days: _dayCount - 1 - i)),
-    );
-  }
-
-  static DateTime _stripTime(DateTime d) => DateTime(d.year, d.month, d.day);
+  static bool _sameDay(DateTime a, DateTime b) =>
+      a.year == b.year && a.month == b.month && a.day == b.day;
 
   @override
   Widget build(BuildContext context) {
+    final loading = stats?.loading ?? false;
+    final days = List<DateTime>.generate(
+      7,
+      (i) => DateTime(weekStart.year, weekStart.month, weekStart.day + i),
+    );
+
     return Row(
       mainAxisAlignment: MainAxisAlignment.spaceBetween,
-      children: List.generate(_days.length, (index) {
-        final day = _days[index];
+      children: days.map((day) {
+        final stat = stats?.byDay[DateTime(day.year, day.month, day.day)];
+        final total = stat?.total ?? 0;
+        final progress = total > 0 ? stat!.completed / total : 0.0;
         return WorkBar(
           day: DateFormat('E').format(day).substring(0, 1),
           value: day.day.toString(),
-          progress: 0,
-          isSelected: _selectedIndex == index,
-          onTap: () {
-            if (_selectedIndex == index) return;
-            setState(() => _selectedIndex = index);
-            widget.onSelected?.call(day);
-          },
+          progress: progress,
+          isLoading: loading && stat == null,
+          isSelected: _sameDay(day, selectedDay),
+          onTap: () => onDaySelected(day),
         );
-      }),
+      }).toList(),
     );
   }
 }
@@ -82,12 +61,14 @@ class WorkBar extends StatelessWidget {
     required this.progress,
     required this.onTap,
     required this.isSelected,
+    this.isLoading = false,
   });
 
   final String day;
   final String value;
   final double progress;
   final bool isSelected;
+  final bool isLoading;
   final VoidCallback onTap;
 
   String get progressText => '${(progress * 100).toStringAsFixed(0)}%';
@@ -150,10 +131,15 @@ class WorkBar extends StatelessWidget {
           ),
         ),
         SizedBox(height: 16.h),
-        if (progress < 1.0)
-          Text(progressText, style: textStyle.body.sfMBody10)
+        // Bottom label: blank while the week's stats are loading (so we don't
+        // flash a misleading "0%"), the ✓✓ icon when the day is fully done,
+        // otherwise the completion percentage.
+        if (isLoading)
+          SizedBox(height: 14.h)
+        else if (progress >= 1.0)
+          icon.workCheckDouble.svg(width: 14.w, height: 14.h)
         else
-          icon.workCheckDouble.svg(width: 14.w, height: 14.h),
+          Text(progressText, style: textStyle.body.sfMBody10),
       ],
     );
   }

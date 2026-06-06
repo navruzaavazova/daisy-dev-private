@@ -11,6 +11,7 @@ class StatsQueryDto {
     this.startTime,
     this.endTime,
     this.categoryId,
+    this.subCategoryId,
     this.compact,
   });
 
@@ -19,5 +20,6 @@ class StatsQueryDto {
   final DateTime? startTime;
   final DateTime? endTime;
   final int? categoryId;
+  final int? subCategoryId;
   final bool? compact;
 }

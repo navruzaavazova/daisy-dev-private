@@ -89,6 +89,8 @@ class Endpoints {
   //Statistics
   static const dailyStats = '/api/v1/stats/';
 
+  static const tasksStats = '/api/v1/stats/tasks/';
+
   static const commonStats = '/api/v1/stats/summary/';
 
   static const balanceStats = '/api/v1/stats/balance/';

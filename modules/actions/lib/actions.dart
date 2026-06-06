@@ -1,5 +1,6 @@
 library actions;
 
+export 'common/updater.dart';
 export 'activities/activities.dart';
 export 'goals/goals.dart';
 export 'tasks/tasks.dart';

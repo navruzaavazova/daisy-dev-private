@@ -121,8 +121,15 @@ class _AppState extends State<App> with WidgetsBindingObserver {
                 localizationsDelegates: AppLocalizations.delegates,
                 supportedLocales: AppLocalizations.supportedLocales,
                 debugShowCheckedModeBanner: false,
-                routerDelegate: AutoRouterDelegate(delegate.controller),
+                routerDelegate: AutoRouterDelegate(
+                  delegate.controller,
+                  navigatorObservers: () => [AutoRouteObserver()],
+                ),
                 theme: ThemeData(
+                  // App-wide neutral scaffold background, so screens don't fall
+                  // back to Material 3's tinted default surface. Single source
+                  // of truth — screens shouldn't set their own backgroundColor.
+                  scaffoldBackgroundColor: DaisyThemeColors.bgWeak50,
                   extensions: [greenThemeExtension],
                 ),
                 routeInformationProvider: _appRouter.routeInfoProvider(),

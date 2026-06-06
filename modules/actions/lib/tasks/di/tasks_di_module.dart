@@ -16,6 +16,7 @@ class TasksDiModule extends BaseDiModule {
     getIt.registerFactory<TasksRepository>(
       () => TasksRepositoryImpl(
         remoteDataSource: getIt<TasksRemoteDataSource>(),
+        calendarSync: getIt<TaskCalendarSyncService>(),
       ),
     );
 
@@ -32,7 +33,11 @@ class TasksDiModule extends BaseDiModule {
     );
 
     getIt.registerFactory<GetTasksBloc>(
-      () => GetTasksBloc(getTasksUseCase: getIt<GetTasksUseCase>()),
+      () => GetTasksBloc(
+        getTasksUseCase: getIt<GetTasksUseCase>(),
+        updateTaskUseCase: getIt<UpdateTaskUseCase>(),
+        deleteTaskUseCase: getIt<DeleteTaskUseCase>(),
+      ),
     );
 
     // Seeded with the tapped task at open time (param1).

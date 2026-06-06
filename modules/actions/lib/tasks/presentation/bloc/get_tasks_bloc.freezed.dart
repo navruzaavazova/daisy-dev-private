@@ -16,7 +16,11 @@ T _$identity<T>(T value) => value;
 mixin _$GetTasksState {
   Statuses get status;
   TasksListModel? get tasks;
-  Failure? get error;
+  Failure?
+      get error; // Bumped whenever a complete/delete mutation succeeds, so the host can
+// refetch dependent data (e.g. the week stats bars) without coupling this
+// bloc to the stats cubit.
+  int get statsDirtyTick;
 
   /// Create a copy of GetTasksState
   /// with the given fields replaced by the non-null parameter values.
@@ -33,15 +37,18 @@ mixin _$GetTasksState {
             other is GetTasksState &&
             (identical(other.status, status) || other.status == status) &&
             (identical(other.tasks, tasks) || other.tasks == tasks) &&
-            (identical(other.error, error) || other.error == error));
+            (identical(other.error, error) || other.error == error) &&
+            (identical(other.statsDirtyTick, statsDirtyTick) ||
+                other.statsDirtyTick == statsDirtyTick));
   }
 
   @override
-  int get hashCode => Object.hash(runtimeType, status, tasks, error);
+  int get hashCode =>
+      Object.hash(runtimeType, status, tasks, error, statsDirtyTick);
 
   @override
   String toString() {
-    return 'GetTasksState(status: $status, tasks: $tasks, error: $error)';
+    return 'GetTasksState(status: $status, tasks: $tasks, error: $error, statsDirtyTick: $statsDirtyTick)';
   }
 }
 
@@ -51,7 +58,11 @@ abstract mixin class $GetTasksStateCopyWith<$Res> {
           GetTasksState value, $Res Function(GetTasksState) _then) =
       _$GetTasksStateCopyWithImpl;
   @useResult
-  $Res call({Statuses status, TasksListModel? tasks, Failure? error});
+  $Res call(
+      {Statuses status,
+      TasksListModel? tasks,
+      Failure? error,
+      int statsDirtyTick});
 }
 
 /// @nodoc
@@ -70,6 +81,7 @@ class _$GetTasksStateCopyWithImpl<$Res>
     Object? status = null,
     Object? tasks = freezed,
     Object? error = freezed,
+    Object? statsDirtyTick = null,
   }) {
     return _then(_self.copyWith(
       status: null == status
@@ -84,6 +96,10 @@ class _$GetTasksStateCopyWithImpl<$Res>
           ? _self.error
           : error // ignore: cast_nullable_to_non_nullable
               as Failure?,
+      statsDirtyTick: null == statsDirtyTick
+          ? _self.statsDirtyTick
+          : statsDirtyTick // ignore: cast_nullable_to_non_nullable
+              as int,
     ));
   }
 }
@@ -181,14 +197,16 @@ extension GetTasksStatePatterns on GetTasksState {
 
   @optionalTypeArgs
   TResult maybeWhen<TResult extends Object?>(
-    TResult Function(Statuses status, TasksListModel? tasks, Failure? error)?
+    TResult Function(Statuses status, TasksListModel? tasks, Failure? error,
+            int statsDirtyTick)?
         $default, {
     required TResult orElse(),
   }) {
     final _that = this;
     switch (_that) {
       case _GetTasksState() when $default != null:
-        return $default(_that.status, _that.tasks, _that.error);
+        return $default(
+            _that.status, _that.tasks, _that.error, _that.statsDirtyTick);
       case _:
         return orElse();
     }
@@ -209,13 +227,15 @@ extension GetTasksStatePatterns on GetTasksState {
 
   @optionalTypeArgs
   TResult when<TResult extends Object?>(
-    TResult Function(Statuses status, TasksListModel? tasks, Failure? error)
+    TResult Function(Statuses status, TasksListModel? tasks, Failure? error,
+            int statsDirtyTick)
         $default,
   ) {
     final _that = this;
     switch (_that) {
       case _GetTasksState():
-        return $default(_that.status, _that.tasks, _that.error);
+        return $default(
+            _that.status, _that.tasks, _that.error, _that.statsDirtyTick);
       case _:
         throw StateError('Unexpected subclass');
     }
@@ -235,13 +255,15 @@ extension GetTasksStatePatterns on GetTasksState {
 
   @optionalTypeArgs
   TResult? whenOrNull<TResult extends Object?>(
-    TResult? Function(Statuses status, TasksListModel? tasks, Failure? error)?
+    TResult? Function(Statuses status, TasksListModel? tasks, Failure? error,
+            int statsDirtyTick)?
         $default,
   ) {
     final _that = this;
     switch (_that) {
       case _GetTasksState() when $default != null:
-        return $default(_that.status, _that.tasks, _that.error);
+        return $default(
+            _that.status, _that.tasks, _that.error, _that.statsDirtyTick);
       case _:
         return null;
     }
@@ -251,7 +273,11 @@ extension GetTasksStatePatterns on GetTasksState {
 /// @nodoc
 
 class _GetTasksState extends GetTasksState {
-  const _GetTasksState({this.status = Statuses.initial, this.tasks, this.error})
+  const _GetTasksState(
+      {this.status = Statuses.initial,
+      this.tasks,
+      this.error,
+      this.statsDirtyTick = 0})
       : super._();
 
   @override
@@ -261,6 +287,12 @@ class _GetTasksState extends GetTasksState {
   final TasksListModel? tasks;
   @override
   final Failure? error;
+// Bumped whenever a complete/delete mutation succeeds, so the host can
+// refetch dependent data (e.g. the week stats bars) without coupling this
+// bloc to the stats cubit.
+  @override
+  @JsonKey()
+  final int statsDirtyTick;
 
   /// Create a copy of GetTasksState
   /// with the given fields replaced by the non-null parameter values.
@@ -277,15 +309,18 @@ class _GetTasksState extends GetTasksState {
             other is _GetTasksState &&
             (identical(other.status, status) || other.status == status) &&
             (identical(other.tasks, tasks) || other.tasks == tasks) &&
-            (identical(other.error, error) || other.error == error));
+            (identical(other.error, error) || other.error == error) &&
+            (identical(other.statsDirtyTick, statsDirtyTick) ||
+                other.statsDirtyTick == statsDirtyTick));
   }
 
   @override
-  int get hashCode => Object.hash(runtimeType, status, tasks, error);
+  int get hashCode =>
+      Object.hash(runtimeType, status, tasks, error, statsDirtyTick);
 
   @override
   String toString() {
-    return 'GetTasksState(status: $status, tasks: $tasks, error: $error)';
+    return 'GetTasksState(status: $status, tasks: $tasks, error: $error, statsDirtyTick: $statsDirtyTick)';
   }
 }
 
@@ -297,7 +332,11 @@ abstract mixin class _$GetTasksStateCopyWith<$Res>
       __$GetTasksStateCopyWithImpl;
   @override
   @useResult
-  $Res call({Statuses status, TasksListModel? tasks, Failure? error});
+  $Res call(
+      {Statuses status,
+      TasksListModel? tasks,
+      Failure? error,
+      int statsDirtyTick});
 }
 
 /// @nodoc
@@ -316,6 +355,7 @@ class __$GetTasksStateCopyWithImpl<$Res>
     Object? status = null,
     Object? tasks = freezed,
     Object? error = freezed,
+    Object? statsDirtyTick = null,
   }) {
     return _then(_GetTasksState(
       status: null == status
@@ -330,6 +370,10 @@ class __$GetTasksStateCopyWithImpl<$Res>
           ? _self.error
           : error // ignore: cast_nullable_to_non_nullable
               as Failure?,
+      statsDirtyTick: null == statsDirtyTick
+          ? _self.statsDirtyTick
+          : statsDirtyTick // ignore: cast_nullable_to_non_nullable
+              as int,
     ));
   }
 }

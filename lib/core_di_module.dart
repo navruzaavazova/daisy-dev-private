@@ -3,6 +3,7 @@ import 'package:actions/actions.dart';
 import 'package:ai_assistant/ai_assistant.dart';
 import 'package:auth/auth.dart';
 import 'package:calendars/calendar/di/calendar_di_module.dart';
+import 'package:calendars/calendars.dart' show AppleCalendarService;
 import 'package:common_base/common_base.dart';
 import 'package:flutter/foundation.dart';
 import 'package:navigation/navigation.dart';
@@ -134,6 +135,15 @@ class CoreDiModule extends BaseDiModule {
     const StatisticsDiModule().initModule(getIt);
     const CategoriesDiModule().initModule(getIt);
     const CalendarDiModule().initModule(getIt);
+    getIt.registerLazySingleton<TaskCalendarStore>(
+      () => TaskCalendarStore(localStorage: getIt<LocalStorage>()),
+    );
+    getIt.registerLazySingleton<TaskCalendarSyncService>(
+      () => TaskCalendarSyncService(
+        calendarService: getIt<AppleCalendarService>(),
+        store: getIt<TaskCalendarStore>(),
+      ),
+    );
     const EventsDiModule().initModule(getIt);
     const VerifyTokenDiModule().initModule(getIt);
     const AiInsightsDiModule().initModule(getIt);

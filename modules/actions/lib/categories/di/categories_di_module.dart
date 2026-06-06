@@ -24,6 +24,12 @@ class CategoriesDiModule extends BaseDiModule {
       ),
     );
 
+    getIt.registerFactory<GetCategoriesUseCase>(
+      () => GetCategoriesUseCase(
+        repository: getIt<CategoriesRepository>(),
+      ),
+    );
+
     getIt.registerFactory<GetSubCategoriesBloc>(
       () => GetSubCategoriesBloc(
         subCategoryUseCase: getIt<SubCategoryUseCase>(),

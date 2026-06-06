@@ -71,6 +71,7 @@ class FlowEngineBootstrap {
             remoteDataSource: TasksRemoteDataSource(
               apiService: getIt<ApiService>(),
             ),
+            calendarSync: getIt<TaskCalendarSyncService>(),
           ),
         ),
       );

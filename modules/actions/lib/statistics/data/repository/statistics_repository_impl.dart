@@ -21,6 +21,20 @@ class StatisticsRepositoryImpl implements StatisticsRepository {
   }
 
   @override
+  Future<List<TaskStatsModel>?> getTaskStats(
+      {required StatsQueryUseCaseParams params}) async {
+    final result = await _remoteDataSource.getTaskStats(
+      StatsQueryDto(
+        startTime: params.startTime,
+        endTime: params.endTime,
+        categoryId: params.categoryId,
+        subCategoryId: params.subCategoryId,
+      ),
+    );
+    return result?.map((e) => e.toEntity()).toList();
+  }
+
+  @override
   Future<SummaryStatsResponseModel?> getSummaryStats(
       {required StatsQueryUseCaseParams params}) async {
     final result = await _remoteDataSource.getSummaryStats(

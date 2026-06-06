@@ -21,8 +21,16 @@ class WorkStudyScreenWrapper extends StatelessWidget {
       child: BlocDisposer<GetTasksBloc>(
         create: (_) => tasksModule.get<GetTasksBloc>(),
         builder: (_, bloc) {
-          return BlocProvider<GetTasksBloc>(
-            create: (_) => bloc,
+          return MultiBlocProvider(
+            providers: [
+              BlocProvider<GetTasksBloc>(create: (_) => bloc),
+              BlocProvider<WorkWeekStatsCubit>(
+                create: (_) => WorkWeekStatsCubit(
+                  taskStatsUseCase: tasksModule.get<TaskStatsUseCase>(),
+                  getCategoriesUseCase: tasksModule.get<GetCategoriesUseCase>(),
+                ),
+              ),
+            ],
             child: WorkStudyScreen(
               router: WorkStudyRouterImpl(),
             ),
