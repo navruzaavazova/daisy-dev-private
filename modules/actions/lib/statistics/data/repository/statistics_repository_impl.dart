@@ -36,8 +36,8 @@ class StatisticsRepositoryImpl implements StatisticsRepository {
       {required StatsQueryUseCaseParams params}) async {
     final result = await _remoteDataSource.getTaskStats(
       StatsQueryDto(
-        startTime: params.startTime,
-        endTime: params.endTime,
+        startTime: params.startTime.toString(),
+        endTime: params.endTime.toString(),
         categoryId: params.categoryId,
         subCategoryId: params.subCategoryId,
       ),

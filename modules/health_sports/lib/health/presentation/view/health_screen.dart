@@ -8,8 +8,10 @@ class HealthScreen extends StatefulWidget {
   const HealthScreen({
     super.key,
     required this.router,
+    required this.isNewUser
   });
   final HealthRouter router;
+  final bool isNewUser;
 
   @override
   State<HealthScreen> createState() => _HealthScreenState();
@@ -29,23 +31,23 @@ class _HealthScreenState extends State<HealthScreen> {
 
   @override
   Widget build(BuildContext context) {
-    return isNewUser
+    return widget.isNewUser
         ? WelcomeHealthScreen(
-            back: () => router.navigateToBack(
+            back: () => widget.router.navigateToBack(
               context,
             ),
-            toHealthConnection: () => router.navigateToHealthConnection(
+            toHealthConnection: () => widget.router.navigateToHealthConnection(
               context,
             ),
           )
         : DashboardHealthScreen(
-            back: () => router.navigateToBack(
+            back: () => widget.router.navigateToBack(
               context,
             ),
-            onNavigateToConnections: () => router.navigateToHealthConnection(
+            onNavigateToConnections: () => widget.router.navigateToHealthConnection(
               context,
             ),
-            home: () => router.navigateToHome(
+            home: () => widget.router.navigateToHome(
               context: context,
               skipVerify: true,
             ),

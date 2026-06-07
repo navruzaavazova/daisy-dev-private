@@ -6,7 +6,10 @@ abstract interface class HomeRouter {
   void navigateToFinance(BuildContext context);
   void navigateToLeisure(BuildContext context);
   void navigateToFamily(BuildContext context);
-  void navigateToHealth(BuildContext context);
+  void navigateToHealth({
+    required BuildContext context,
+    required bool isNewUser,
+  });
   void navigateToAssistant(BuildContext context);
   void navigateToInteraction(BuildContext context);
 

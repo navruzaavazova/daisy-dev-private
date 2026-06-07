@@ -30,8 +30,11 @@ class HomeRouterImpl implements HomeRouter {
       );
 
   @override
-  void navigateToHealth(BuildContext context) => context.router.push(
-        HealthScreenRoute(),
+  void navigateToHealth({
+    required BuildContext context,
+    required bool isNewUser,
+  }) => context.router.push(
+        HealthScreenRoute(isNewUser: isNewUser),
       );
 
   @override

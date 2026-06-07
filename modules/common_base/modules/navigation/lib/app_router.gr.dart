@@ -1007,7 +1007,11 @@ class HealthScreenRoute extends _i66.PageRouteInfo<HealthScreenRouteArgs> {
     List<_i66.PageRouteInfo>? children,
   }) : super(
           HealthScreenRoute.name,
-          args: HealthScreenRouteArgs(key: key, module: module),
+          args: HealthScreenRouteArgs(
+            isNewUser: isNewUser,
+            module: module,
+            key: key,
+          ),
           initialChildren: children,
         );
 
@@ -1041,18 +1045,20 @@ class HealthScreenRouteArgs {
 
   @override
   String toString() {
-    return 'HealthScreenRouteArgs{key: $key, module: $module}';
+    return 'HealthScreenRouteArgs{isNewUser: $isNewUser, module: $module, key: $key}';
   }
 
   @override
   bool operator ==(Object other) {
     if (identical(this, other)) return true;
     if (other is! HealthScreenRouteArgs) return false;
-    return key == other.key && module == other.module;
+    return isNewUser == other.isNewUser &&
+        module == other.module &&
+        key == other.key;
   }
 
   @override
-  int get hashCode => key.hashCode ^ module.hashCode;
+  int get hashCode => isNewUser.hashCode ^ module.hashCode ^ key.hashCode;
 }
 
 /// generated route for
