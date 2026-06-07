@@ -24,6 +24,8 @@ class AppleCalendarService {
             name: c.name ?? '',
             isReadOnly: c.isReadOnly ?? true,
             isDefault: c.isDefault ?? false,
+            accountName: c.accountName ?? '',
+            accountType: c.accountType ?? '',
           ),
         )
         .toList();

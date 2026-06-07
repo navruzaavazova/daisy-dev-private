@@ -4,6 +4,8 @@ import 'package:family_relationships/people/data/dto/request/create_person_reque
 import 'package:family_relationships/people/data/dto/response/create_connection_response.dart';
 import 'package:family_relationships/people/data/dto/response/create_person_response.dart';
 import 'package:family_relationships/people/data/dto/response/people_list_response.dart';
+import 'package:family_relationships/people/data/dto/response/person_detail_response.dart';
+import 'package:family_relationships/people/data/dto/response/person_interactions_response.dart';
 import 'package:network/network.dart';
 
 class PeopleRemoteDataSource {
@@ -43,12 +45,50 @@ class PeopleRemoteDataSource {
     );
   }
 
+  /// `GET /relationships/people/{id}/` — a single person with details +
+  /// recent interactions.
+  Future<PersonDetailResponse> getPersonDetail(int id) async {
+    return _apiService.get(
+      '${Endpoints.people}$id/',
+      parser: ObjectParser(PersonDetailResponse.fromJson),
+    );
+  }
+
+  /// `GET /relationships/interactions/` — interactions, filtered to a [person].
+  Future<PersonInteractionsResponse> getPersonInteractions({
+    required int person,
+    int? pageSize,
+    String? ordering,
+  }) async {
+    final params = <String, dynamic>{
+      'person': person,
+      if (pageSize != null) 'page_size': pageSize,
+      if (ordering != null && ordering.isNotEmpty) 'ordering': ordering,
+    };
+
+    return _apiService.get(
+      Endpoints.relationshipInteractions,
+      params: params,
+      parser: ObjectParser(PersonInteractionsResponse.fromJson),
+    );
+  }
+
+  /// `POST /relationships/people/` (multipart/form-data) — creates a person,
+  /// uploading the chosen avatar image as a binary file part when present.
   Future<CreatePersonResponse> createPerson(
     CreatePersonRequestDto request,
   ) async {
-    return _apiService.post(
+    final formData = FormData.fromMap(request.toFields());
+    final avatarPath = request.avatarPath;
+    if (avatarPath != null && avatarPath.isNotEmpty) {
+      formData.files.add(
+        MapEntry('avatar', await MultipartFile.fromFile(avatarPath)),
+      );
+    }
+
+    return _apiService.postObject(
       Endpoints.people,
-      body: request.toJson(),
+      body: formData,
       parser: ObjectParser(CreatePersonResponse.fromJson),
     );
   }
@@ -60,6 +100,18 @@ class PeopleRemoteDataSource {
       Endpoints.connectionsList,
       body: request.toJson(),
       parser: ObjectParser(CreateConnectionResponse.fromJson),
+    );
+  }
+
+  /// `POST /relationships/groups/{id}/members/add/` — adds an existing person
+  /// (by [personId]) to the group [groupId].
+  Future<void> addGroupMember({
+    required int groupId,
+    required int personId,
+  }) async {
+    await _apiService.post<dynamic>(
+      '${Endpoints.groups}$groupId/members/add/',
+      body: {'person_id': personId},
     );
   }
 }

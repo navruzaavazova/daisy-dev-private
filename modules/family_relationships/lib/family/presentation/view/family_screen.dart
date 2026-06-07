@@ -1,38 +1,13 @@
+import 'package:actions/actions.dart';
 import 'package:common_base/common_base.dart';
 import 'package:family_relationships/family_relationships.dart';
 import 'package:flutter/material.dart';
+import 'package:intl/intl.dart';
 
 class FamilyScreen extends StatelessWidget {
   const FamilyScreen({super.key, required this.router});
 
   final FamilyRouter router;
-
-  // TODO(api): replace with real activity stats (completed vs total per day).
-  static const _activity = <_DayActivity>[
-    _DayActivity(weekday: 'Mon', date: 21, total: 0.32, completed: 0.18),
-    _DayActivity(weekday: 'Tue', date: 22, total: 0.52, completed: 0.34),
-    _DayActivity(weekday: 'Wed', date: 23, total: 0.80, completed: 0.66),
-    _DayActivity(weekday: 'Thu', date: 24, total: 0.56, completed: 0.22),
-    _DayActivity(weekday: 'Fri', date: 25, total: 0.30, completed: 0.17),
-    _DayActivity(weekday: 'Sat', date: 26, total: 0.64, completed: 0.42),
-    _DayActivity(weekday: 'Sun', date: 27, total: 0.84, completed: 0.54),
-  ];
-
-  // TODO(api): replace with real upcoming events from the events bloc.
-  static const _events = <_FamilyEvent>[
-    _FamilyEvent(
-      date: '23rd Mar',
-      title: 'Mom Birthday Events',
-      avatars: 2,
-      showCalendar: true,
-    ),
-    _FamilyEvent(
-      date: '25th Mar',
-      title: 'John and Maria Anniversary Party',
-      avatars: 4,
-      showCalendar: false,
-    ),
-  ];
 
   @override
   Widget build(BuildContext context) {
@@ -56,49 +31,50 @@ class FamilyScreen extends StatelessWidget {
           ),
         ),
       ),
-      body: SafeArea(
-        top: false,
-        child: SingleChildScrollView(
-          padding: EdgeInsets.fromLTRB(20.w, 8.h, 20.w, 28.h),
-          child: Column(
-            crossAxisAlignment: CrossAxisAlignment.start,
-            children: [
-              _SectionTitle('Activity Level'),
-              SizedBox(height: 16.h),
-              const _ActivityCard(activity: _activity),
-              SizedBox(height: 16.h),
-              _MeetupCard(onPlanTap: () => router.navigateToPlanMeetUp(context)),
-              SizedBox(height: 26.h),
-              _SectionHeader(
-                title: 'Relationships',
-                action: 'Recent Interaction',
-                onActionTap: () => router.navigateToInteractions(context),
-              ),
-              SizedBox(height: 16.h),
-              _RelationshipsSection(
-                onGroupTap: (group) => router.navigateToCategoryDetail(
-                  context: context,
-                  groupId: group.id,
-                  title: group.name,
+      body: DiScopeWidget<FamilyDiModule>(
+        module: const FamilyDiModule(),
+        builder: (context, module) => BlocProvider<DashboardBloc>(
+          create: (_) =>
+              module.get<DashboardBloc>()..add(const LoadDashboardEvent()),
+          child: SingleChildScrollView(
+            padding: EdgeInsets.fromLTRB(20.w, 8.h, 20.w, 0.h),
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                _SectionTitle('Activity Level'),
+                SizedBox(height: 16.h),
+                const _ActivityCard(),
+                SizedBox(height: 16.h),
+                _MeetupCard(
+                  onPlanTap: () => router.navigateToPlanMeetUp(context),
                 ),
-              ),
-              SizedBox(height: 26.h),
-              _SectionHeader(
-                title: 'Upcoming Events',
-                action: 'Add',
-                onActionTap: () => router.navigateToAddEvent(
-                  context: context,
-                  categoryId: 3,
+                SizedBox(height: 26.h),
+                _SectionHeader(
+                  title: 'Relationships',
                 ),
-              ),
-              SizedBox(height: 16.h),
-              ..._events.map(
-                (e) => Padding(
-                  padding: EdgeInsets.only(bottom: 14.h),
-                  child: _EventCard(event: e),
+                SizedBox(height: 16.h),
+                _RelationshipsSection(
+                  onGroupTap: (id, name) => router.navigateToCategoryDetail(
+                    context: context,
+                    groupId: id,
+                    title: name,
+                  ),
                 ),
-              ),
-            ],
+                SizedBox(height: 26.h),
+                _SectionHeader(
+                  title: 'Upcoming Events',
+                  action: 'See All',
+                  onActionTap: () => router.navigateToEventsList(context),
+                ),
+                SizedBox(height: 16.h),
+                _UpcomingEventsSection(
+                  onEventTap: (id) => router.navigateToEventDetail(
+                    context: context,
+                    eventId: id,
+                  ),
+                ),
+              ],
+            ),
           ),
         ),
       ),
@@ -125,17 +101,17 @@ class _SectionTitle extends StatelessWidget {
   }
 }
 
-/// Section title with a trailing tappable action label on the right.
+
 class _SectionHeader extends StatelessWidget {
   const _SectionHeader({
     required this.title,
-    required this.action,
-    required this.onActionTap,
+     this.action,
+     this.onActionTap,
   });
 
   final String title;
-  final String action;
-  final VoidCallback onActionTap;
+  final String? action;
+  final VoidCallback? onActionTap;
 
   @override
   Widget build(BuildContext context) {
@@ -145,13 +121,14 @@ class _SectionHeader extends StatelessWidget {
       crossAxisAlignment: CrossAxisAlignment.end,
       children: [
         Expanded(child: _SectionTitle(title)),
-        GestureDetector(
+        if(action != null)
+          GestureDetector(
           behavior: HitTestBehavior.opaque,
           onTap: onActionTap,
           child: Padding(
             padding: EdgeInsets.only(bottom: 4.h),
             child: Text(
-              action,
+              action ?? '',
               style: textStyles.body.rBody16.copyWith(
                 color: colors.textColors.textGrey700,
               ),
@@ -186,102 +163,40 @@ class _Card extends StatelessWidget {
   }
 }
 
-class _DayActivity {
-  const _DayActivity({
-    required this.weekday,
-    required this.date,
-    required this.total,
-    required this.completed,
-  });
-
-  final String weekday;
-  final int date;
-
-  /// Bar fill ratios in the 0..1 range relative to the chart height.
-  final double total;
-  final double completed;
-}
-
+/// Weekly activity chart, driven by [DashboardBloc]. A two-tone bar per day
+/// (light = target, saturated = actual) plus a week navigator that shifts the
+/// range and refetches.
 class _ActivityCard extends StatelessWidget {
-  const _ActivityCard({required this.activity});
-
-  final List<_DayActivity> activity;
+  const _ActivityCard();
 
   @override
   Widget build(BuildContext context) {
     final colors = context.themes.colors;
     final textStyles = context.themes.textStyles;
-    return _Card(
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.start,
-        children: [
-          Row(
+    return BlocBuilder<DashboardBloc, DashboardState>(
+      builder: (context, state) {
+        final bloc = context.read<DashboardBloc>();
+        final activity = state.data?.activity ?? const <ActivityDay>[];
+        return _Card(
+          child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-              Expanded(
-                child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: [
-                    Text(
-                      'Activity',
-                      style: textStyles.body.sbBody16.copyWith(
-                        color: colors.textColors.textStaticBlack,
-                      ),
-                    ),
-                    SizedBox(height: 2.h),
-                    Text(
-                      'Weekly',
-                      style: textStyles.body.rBody12.copyWith(
-                        color: colors.textColors.textGrey700,
-                      ),
-                    ),
-                  ],
-                ),
-              ),
-              Text(
-                'Jan 21 - 27',
-                style: textStyles.body.rBody14.copyWith(
-                  color: colors.textColors.textGrey700,
-                ),
-              ),
-              SizedBox(width: 4.w),
-              Icon(
-                Icons.unfold_more,
-                size: 18.sp,
-                color: colors.textColors.textGrey700,
-              ),
-            ],
-          ),
-          SizedBox(height: 22.h),
-          SizedBox(
-            height: 150.h,
-            child: Row(
-              mainAxisAlignment: MainAxisAlignment.spaceBetween,
-              crossAxisAlignment: CrossAxisAlignment.end,
-              children: activity
-                  .map((day) => _ActivityBar(day: day))
-                  .toList(),
-            ),
-          ),
-          SizedBox(height: 10.h),
-          Row(
-            mainAxisAlignment: MainAxisAlignment.spaceBetween,
-            children: activity
-                .map(
-                  (day) => SizedBox(
-                    width: 34.w,
+              Row(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Expanded(
                     child: Column(
+                      crossAxisAlignment: CrossAxisAlignment.start,
                       children: [
                         Text(
-                          day.weekday,
-                          textAlign: TextAlign.center,
-                          style: textStyles.body.rBody12.copyWith(
-                            color: colors.textColors.textGrey700,
+                          'Activity',
+                          style: textStyles.body.sbBody16.copyWith(
+                            color: colors.textColors.textStaticBlack,
                           ),
                         ),
+                        SizedBox(height: 2.h),
                         Text(
-                          '${day.date}',
-                          textAlign: TextAlign.center,
+                          'Weekly',
                           style: textStyles.body.rBody12.copyWith(
                             color: colors.textColors.textGrey700,
                           ),
@@ -289,21 +204,183 @@ class _ActivityCard extends StatelessWidget {
                       ],
                     ),
                   ),
+                  _WeekNavigator(
+                    label: _weekLabel(state.weekStart),
+                    onPrev: () =>
+                        bloc.add(const ShiftDashboardWeekEvent(-1)),
+                    onNext: state.canGoNext
+                        ? () => bloc.add(const ShiftDashboardWeekEvent(1))
+                        : null,
+                  ),
+                ],
+              ),
+              SizedBox(height: 22.h),
+              if (state.isInitialLoading)
+                SizedBox(
+                  height: 180.h,
+                  child: const Center(
+                    child:
+                        ExcludeSemantics(child: CircularProgressIndicator()),
+                  ),
                 )
-                .toList(),
+              else if (activity.isEmpty)
+                SizedBox(
+                  height: 180.h,
+                  child: Center(
+                    child: Text(
+                      'No activity this week.',
+                      style: textStyles.body.rBody14.copyWith(
+                        color: colors.textColors.textGrey700,
+                      ),
+                    ),
+                  ),
+                )
+              else
+                _ActivityChart(activity: activity),
+            ],
           ),
-        ],
+        );
+      },
+    );
+  }
+}
+
+/// "MMM d - d" within a month, "MMM d - MMM d" across months.
+String _weekLabel(DateTime weekStart) {
+  final end = weekStart.add(const Duration(days: 6));
+  final start = DateFormat('MMM d').format(weekStart);
+  return weekStart.month == end.month
+      ? '$start - ${end.day}'
+      : '$start - ${DateFormat('MMM d').format(end)}';
+}
+
+class _WeekNavigator extends StatelessWidget {
+  const _WeekNavigator({
+    required this.label,
+    required this.onPrev,
+    this.onNext,
+  });
+
+  final String label;
+  final VoidCallback onPrev;
+
+  /// Null disables the arrow (e.g. can't navigate to a future week).
+  final VoidCallback? onNext;
+
+  @override
+  Widget build(BuildContext context) {
+    final colors = context.themes.colors;
+    final textStyles = context.themes.textStyles;
+    return Row(
+      mainAxisSize: MainAxisSize.min,
+      children: [
+        _arrow(context, Icons.chevron_left, onPrev),
+        Padding(
+          padding: EdgeInsets.symmetric(horizontal: 6.w),
+          child: Text(
+            label,
+            style: textStyles.body.rBody14.copyWith(
+              color: colors.textColors.textGrey700,
+            ),
+          ),
+        ),
+        _arrow(context, Icons.chevron_right, onNext),
+      ],
+    );
+  }
+
+  Widget _arrow(BuildContext context, IconData icon, VoidCallback? onTap) {
+    final colors = context.themes.colors;
+    return GestureDetector(
+      behavior: HitTestBehavior.opaque,
+      onTap: onTap,
+      child: Icon(
+        icon,
+        size: 22.sp,
+        color: onTap == null
+            ? colors.textColors.textGrey700.withValues(alpha: 0.3)
+            : colors.textColors.textStaticBlack,
       ),
     );
   }
 }
 
-/// A single two-tone bar: a light "total" column with a saturated "completed"
-/// segment anchored to the bottom.
-class _ActivityBar extends StatelessWidget {
-  const _ActivityBar({required this.day});
+class _ActivityChart extends StatelessWidget {
+  const _ActivityChart({required this.activity});
 
-  final _DayActivity day;
+  final List<ActivityDay> activity;
+
+  @override
+  Widget build(BuildContext context) {
+    final colors = context.themes.colors;
+    final textStyles = context.themes.textStyles;
+
+    // Normalise bar heights against the week's peak (target or actual).
+    var maxVal = 0.0;
+    for (final d in activity) {
+      if (d.target > maxVal) maxVal = d.target;
+      if (d.actual > maxVal) maxVal = d.actual;
+    }
+    final denom = maxVal <= 0 ? 1.0 : maxVal;
+
+    return Column(
+      children: [
+        SizedBox(
+          height: 150.h,
+          child: Row(
+            mainAxisAlignment: MainAxisAlignment.spaceBetween,
+            crossAxisAlignment: CrossAxisAlignment.end,
+            children: activity
+                .map(
+                  (day) => _ActivityBar(
+                    targetFactor: day.target / denom,
+                    actualFactor: day.actual / denom,
+                  ),
+                )
+                .toList(),
+          ),
+        ),
+        SizedBox(height: 10.h),
+        Row(
+          mainAxisAlignment: MainAxisAlignment.spaceBetween,
+          children: activity
+              .map(
+                (day) => SizedBox(
+                  width: 34.w,
+                  child: Column(
+                    children: [
+                      Text(
+                        day.weekdayCompact,
+                        textAlign: TextAlign.center,
+                        style: textStyles.body.rBody12.copyWith(
+                          color: colors.textColors.textGrey700,
+                        ),
+                      ),
+                      Text(
+                        '${day.dateCompact}',
+                        textAlign: TextAlign.center,
+                        style: textStyles.body.rBody12.copyWith(
+                          color: colors.textColors.textGrey700,
+                        ),
+                      ),
+                    ],
+                  ),
+                ),
+              )
+              .toList(),
+        ),
+      ],
+    );
+  }
+}
+
+/// A single two-tone bar: a light "target" column with a saturated "actual"
+/// segment anchored to the bottom. Factors are 0..1 of the chart height.
+class _ActivityBar extends StatelessWidget {
+  const _ActivityBar({required this.targetFactor, required this.actualFactor});
+
+  final double targetFactor;
+  final double actualFactor;
 
   @override
   Widget build(BuildContext context) {
@@ -315,7 +392,7 @@ class _ActivityBar extends StatelessWidget {
         alignment: Alignment.bottomCenter,
         children: [
           FractionallySizedBox(
-            heightFactor: day.total.clamp(0.0, 1.0),
+            heightFactor: targetFactor.clamp(0.0, 1.0),
             child: Container(
               decoration: BoxDecoration(
                 color: base.withValues(alpha: 0.4),
@@ -324,7 +401,7 @@ class _ActivityBar extends StatelessWidget {
             ),
           ),
           FractionallySizedBox(
-            heightFactor: day.completed.clamp(0.0, 1.0),
+            heightFactor: actualFactor.clamp(0.0, 1.0),
             child: Container(
               decoration: BoxDecoration(
                 color: base,
@@ -400,53 +477,47 @@ class _MeetupCard extends StatelessWidget {
   }
 }
 
-/// Relationships grid, wired to `GET /relationships/groups/`.
-///
-/// Self-contained: scopes [FamilyDiModule] and drives a [GroupsBloc]. The API's
-/// `icon`/`color` are intentionally not used — each card's icon and colour come
-/// from the design system (see [_styleFor]); only `name` and `member_count` are
-/// surfaced.
+/// Relationships grid, driven by the shared [DashboardBloc]
+/// (`GET /relationships/dashboard/`). The API's `icon`/`color` are intentionally
+/// ignored — each card's icon and colour come from the design system (see
+/// [_styleFor]); `name` and `interaction_score` are surfaced.
 class _RelationshipsSection extends StatelessWidget {
   const _RelationshipsSection({required this.onGroupTap});
 
-  final ValueChanged<RelationshipGroup> onGroupTap;
+  /// Called with the tapped relationship's group id + name.
+  final void Function(int id, String name) onGroupTap;
 
   @override
   Widget build(BuildContext context) {
-    return DiScopeWidget<FamilyDiModule>(
-      module: const FamilyDiModule(),
-      builder: (context, module) => BlocDisposer<GroupsBloc>(
-        create: (_) => module.get<GroupsBloc>()..add(const FetchGroupsEvent()),
-        builder: (_, bloc) => BlocBuilder<GroupsBloc, GroupsState>(
-          bloc: bloc,
-          builder: (context, state) {
-            if (state.isLoading) {
-              return SizedBox(
-                height: 344.h,
-                child: const Center(
-                  // Kept out of the semantics tree: an indeterminate spinner
-                  // re-dirties semantics every frame, which trips the new
-                  // semantics engine's parent-data check during transitions.
-                  child: ExcludeSemantics(child: CircularProgressIndicator()),
-                ),
-              );
-            }
-            if (state.status.isError) {
-              return _GridMessage(
-                text: 'Could not load relationships.',
-                onRetry: () => bloc.add(const FetchGroupsEvent()),
-              );
-            }
-            if (state.isEmpty) {
-              return const _GridMessage(text: 'No relationship groups yet.');
-            }
-            return _RelationshipsGrid(
-              groups: state.groups,
-              onGroupTap: onGroupTap,
-            );
-          },
-        ),
-      ),
+    return BlocBuilder<DashboardBloc, DashboardState>(
+      builder: (context, state) {
+        if (state.isInitialLoading) {
+          return SizedBox(
+            height: 344.h,
+            child: const Center(
+              // Kept out of the semantics tree: an indeterminate spinner
+              // re-dirties semantics every frame, which trips the new
+              // semantics engine's parent-data check during transitions.
+              child: ExcludeSemantics(child: CircularProgressIndicator()),
+            ),
+          );
+        }
+        if (state.hasError) {
+          return _GridMessage(
+            text: 'Could not load relationships.',
+            onRetry: () =>
+                context.read<DashboardBloc>().add(const LoadDashboardEvent()),
+          );
+        }
+        final relationships = state.data?.relationships ?? const [];
+        if (relationships.isEmpty) {
+          return const _GridMessage(text: 'No relationship groups yet.');
+        }
+        return _RelationshipsGrid(
+          relationships: relationships,
+          onGroupTap: onGroupTap,
+        );
+      },
     );
   }
 }
@@ -491,27 +562,34 @@ _GroupStyle _styleFor(BuildContext context, String name, int index) {
   return _GroupStyle(color, icon);
 }
 
-class _RelationshipsGrid extends StatelessWidget {
-  const _RelationshipsGrid({required this.groups, required this.onGroupTap});
+/// Whole numbers render without a decimal; fractional scores keep one place.
+String _formatScore(double v) =>
+    v == v.roundToDouble() ? v.toInt().toString() : v.toStringAsFixed(1);
 
-  final List<RelationshipGroup> groups;
-  final ValueChanged<RelationshipGroup> onGroupTap;
+class _RelationshipsGrid extends StatelessWidget {
+  const _RelationshipsGrid({
+    required this.relationships,
+    required this.onGroupTap,
+  });
+
+  final List<DashboardRelationship> relationships;
+  final void Function(int id, String name) onGroupTap;
 
   @override
   Widget build(BuildContext context) {
     final rows = <Widget>[];
-    for (var i = 0; i < groups.length; i += 2) {
-      final left = groups[i];
-      final right = i + 1 < groups.length ? groups[i + 1] : null;
+    for (var i = 0; i < relationships.length; i += 2) {
+      final left = relationships[i];
+      final right = i + 1 < relationships.length ? relationships[i + 1] : null;
       if (rows.isNotEmpty) rows.add(SizedBox(height: 14.h));
       rows.add(
         Row(
           children: [
             Expanded(
               child: _RelationshipCard(
-                group: left,
+                relationship: left,
                 style: _styleFor(context, left.name, i),
-                onTap: () => onGroupTap(left),
+                onTap: () => onGroupTap(left.id, left.name),
               ),
             ),
             SizedBox(width: 14.w),
@@ -519,9 +597,9 @@ class _RelationshipsGrid extends StatelessWidget {
               child: right == null
                   ? const SizedBox.shrink()
                   : _RelationshipCard(
-                      group: right,
+                      relationship: right,
                       style: _styleFor(context, right.name, i + 1),
-                      onTap: () => onGroupTap(right),
+                      onTap: () => onGroupTap(right.id, right.name),
                     ),
             ),
           ],
@@ -534,12 +612,12 @@ class _RelationshipsGrid extends StatelessWidget {
 
 class _RelationshipCard extends StatelessWidget {
   const _RelationshipCard({
-    required this.group,
+    required this.relationship,
     required this.style,
     required this.onTap,
   });
 
-  final RelationshipGroup group;
+  final DashboardRelationship relationship;
   final _GroupStyle style;
   final VoidCallback onTap;
 
@@ -586,7 +664,7 @@ class _RelationshipCard extends StatelessWidget {
           ),
           const Spacer(),
           Text(
-            group.name,
+            relationship.name,
             maxLines: 1,
             overflow: TextOverflow.ellipsis,
             style: textStyles.body.mBody14.copyWith(
@@ -599,7 +677,7 @@ class _RelationshipCard extends StatelessWidget {
             textBaseline: TextBaseline.alphabetic,
             children: [
               Text(
-                '${group.memberCount}',
+                _formatScore(relationship.interactionScore),
                 style: textStyles.heading.sfBHead48.copyWith(
                   fontSize: 34.sp,
                   color: colors.textColors.textStaticBlack,
@@ -609,7 +687,7 @@ class _RelationshipCard extends StatelessWidget {
               Padding(
                 padding: EdgeInsets.only(bottom: 6.h),
                 child: Text(
-                  group.memberCount == 1 ? 'Member' : 'Members',
+                  'Score',
                   style: textStyles.body.rBody12.copyWith(
                     color: colors.textColors.textStaticBlack
                         .withValues(alpha: 0.7),
@@ -669,145 +747,95 @@ class _GridMessage extends StatelessWidget {
   }
 }
 
-class _FamilyEvent {
-  const _FamilyEvent({
-    required this.date,
-    required this.title,
-    required this.avatars,
-    required this.showCalendar,
-  });
+/// Upcoming events on the dashboard, driven by the shared `GetEventsListBloc`
+/// (`GET /events/`). Family events are category 3; we fetch newest-first then
+/// keep the next few that haven't happened yet, soonest at the top. Wrapped in
+/// [Updater] so returning from Plan Meet-up refetches and shows the new event.
+class _UpcomingEventsSection extends StatelessWidget {
+  const _UpcomingEventsSection({required this.onEventTap});
 
-  final String date;
-  final String title;
-  final int avatars;
-  final bool showCalendar;
-}
-
-class _EventCard extends StatelessWidget {
-  const _EventCard({required this.event});
-
-  final _FamilyEvent event;
+  final ValueChanged<int> onEventTap;
 
   @override
   Widget build(BuildContext context) {
-    final colors = context.themes.colors;
-    final textStyles = context.themes.textStyles;
-    return _Card(
-      padding: EdgeInsets.symmetric(horizontal: 18.w, vertical: 16.h),
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.start,
-        children: [
-          Row(
+    return BlocProvider<GetEventsListBloc>(
+      create: (_) => GetIt.I<GetEventsListBloc>()..add(_kEventsQuery),
+      child: _UpcomingEventsView(onEventTap: onEventTap),
+    );
+  }
+}
+
+/// Family events live under category 3 (matches the "Add event" entry point).
+/// Ordered newest-first so all future events sit ahead of past ones in the
+/// first page; the actual "soonest upcoming" trim happens client-side.
+const _kEventsQuery = FetchEventsListEvent(
+  category: '3',
+  ordering: '-start_time',
+  pageSize: 50,
+  page: 1,
+);
+
+class _UpcomingEventsView extends StatelessWidget {
+  const _UpcomingEventsView({required this.onEventTap});
+
+  final ValueChanged<int> onEventTap;
+
+  void _refetch(BuildContext context) =>
+      context.read<GetEventsListBloc>().add(_kEventsQuery);
+
+  @override
+  Widget build(BuildContext context) {
+    return Updater(
+      onResume: () => _refetch(context),
+      child: BlocBuilder<GetEventsListBloc, GetEventsListState>(
+        builder: (context, state) {
+          if (state.status == Statuses.initial || state.status.isLoading) {
+            return SizedBox(
+              height: 120.h,
+              child: const Center(
+                child: ExcludeSemantics(child: CircularProgressIndicator()),
+              ),
+            );
+          }
+          if (state.status.isError) {
+            return _GridMessage(
+              text: 'Could not load events.',
+              onRetry: () => _refetch(context),
+            );
+          }
+          final events = _upcomingEvents(state.eventsList?.results);
+          if (events.isEmpty) {
+            return const _GridMessage(text: 'No upcoming events yet.');
+          }
+          return Column(
             children: [
-              Expanded(
-                child: Text(
-                  event.date,
-                  style: textStyles.body.rBody14.copyWith(
-                    color: colors.textColors.textGrey700,
+              for (final e in events)
+                Padding(
+                  padding: EdgeInsets.only(bottom: 14.h),
+                  child: FamilyEventCard(
+                    event: e,
+                    onTap: (e.id ?? 0) > 0 ? () => onEventTap(e.id!) : null,
                   ),
                 ),
-              ),
-              if (event.showCalendar) ...[
-                _EventActionIcon(icon: Icons.calendar_today_outlined),
-                SizedBox(width: 14.w),
-              ],
-              _EventActionIcon(icon: Icons.call_outlined),
-              SizedBox(width: 14.w),
-              _EventActionIcon(icon: Icons.card_giftcard),
             ],
-          ),
-          SizedBox(height: 16.h),
-          Row(
-            crossAxisAlignment: CrossAxisAlignment.end,
-            children: [
-              Expanded(
-                child: Text(
-                  event.title,
-                  style: textStyles.body.sbBody20.copyWith(
-                    color: colors.textColors.textStaticBlack,
-                  ),
-                ),
-              ),
-              SizedBox(width: 12.w),
-              _AvatarStack(count: event.avatars),
-            ],
-          ),
-        ],
+          );
+        },
       ),
     );
   }
 }
 
-class _EventActionIcon extends StatelessWidget {
-  const _EventActionIcon({required this.icon});
+/// Statuses that should never appear under "Upcoming".
+const _hiddenEventStatuses = {'completed', 'deleted', 'cancelled'};
 
-  final IconData icon;
-
-  @override
-  Widget build(BuildContext context) {
-    return Icon(
-      icon,
-      size: 20.sp,
-      color: context.themes.colors.textColors.textStaticBlack,
-    );
-  }
-}
-
-/// Overlapping avatar circles followed by a dashed "add" circle.
-class _AvatarStack extends StatelessWidget {
-  const _AvatarStack({required this.count});
-
-  final int count;
-
-  static const _palette = [
-    Color(0xffBEC8F9),
-    Color(0xffC9E0DD),
-    Color(0xffBFDBFE),
-    Color(0xffD9E2B1),
-  ];
-
-  @override
-  Widget build(BuildContext context) {
-    final colors = context.themes.colors;
-    final double size = 30.r;
-    const double overlap = 10;
-
-    final avatars = List.generate(count, (i) {
-      return Padding(
-        padding: EdgeInsets.only(left: i == 0 ? 0 : (size - overlap)),
-        child: Container(
-          width: size,
-          height: size,
-          decoration: BoxDecoration(
-            color: _palette[i % _palette.length],
-            shape: BoxShape.circle,
-            border: Border.all(color: colors.bgColors.bgWhite, width: 2),
-          ),
-          child: Icon(
-            Icons.person,
-            size: 16.sp,
-            color: colors.bgColors.bgWhite,
-          ),
-        ),
-      );
-    });
-
-    return Row(
-      mainAxisSize: MainAxisSize.min,
-      children: [
-        ...avatars,
-        SizedBox(width: 6.w),
-        DashedCircle(
-          size: size,
-          color: colors.containerColors.strokeSoftBorder,
-          strokeWidth: 1,
-          child: Icon(
-            Icons.add,
-            size: 16.sp,
-            color: colors.textColors.textGrey700,
-          ),
-        ),
-      ],
-    );
-  }
+/// Future, still-open events only (soonest first), capped for the dashboard.
+List<EventResponseModel> _upcomingEvents(List<EventResponseModel>? results) {
+  if (results == null) return const [];
+  final now = DateTime.now();
+  final upcoming = results
+      .where((e) => e.startTime != null && !e.startTime!.isBefore(now))
+      .where((e) => !_hiddenEventStatuses.contains(e.status?.toLowerCase()))
+      .toList()
+    ..sort((a, b) => a.startTime!.compareTo(b.startTime!));
+  return upcoming.take(4).toList();
 }

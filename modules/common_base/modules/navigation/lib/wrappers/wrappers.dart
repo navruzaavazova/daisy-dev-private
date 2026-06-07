@@ -7,6 +7,8 @@ export 'auth_wrappers/auth_wrappers.dart';
 export 'calendar_screen_wrapper.dart';
 export 'category_detail_screen_wrapper.dart';
 export 'create_health_record_screen_wrapper.dart';
+export 'event_detail_screen_wrapper.dart';
+export 'events_list_screen_wrapper.dart';
 export 'events_screen_wrapper.dart';
 export 'family_screen_wrapper.dart';
 export 'health_records_screen_wrapper.dart';

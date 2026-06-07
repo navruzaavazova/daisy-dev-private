@@ -11,8 +11,24 @@ class CategoryDetailRouterImpl implements CategoryDetailRouter {
   Future<bool?> navigateToAddPerson(
     BuildContext context, {
     required String categoryTitle,
+    required int groupId,
   }) =>
       context.router.push<bool>(
-        AddPersonScreenRoute(categoryTitle: categoryTitle),
+        AddPersonScreenRoute(categoryTitle: categoryTitle, groupId: groupId),
+      );
+
+  @override
+  Future<void> navigateToPersonDetail(
+    BuildContext context, {
+    required int personId,
+    required String title,
+    String? relation,
+  }) =>
+      context.router.push(
+        PersonDetailScreenRoute(
+          personId: personId,
+          title: title,
+          relation: relation,
+        ),
       );
 }

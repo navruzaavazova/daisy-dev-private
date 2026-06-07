@@ -1,8 +1,12 @@
+import 'package:actions/actions.dart';
+import 'package:calendars/calendars.dart';
 import 'package:common_base/common_base.dart';
 import 'package:family_relationships/family/domain/models/meet_up_suggestion.dart';
 import 'package:family_relationships/family/domain/models/plan_meet_up_params.dart';
+import 'package:family_relationships/family/data/store/meet_up_calendar_store.dart';
 import 'package:family_relationships/family/presentation/bloc/plan_meet_up/plan_meet_up_bloc.dart';
 import 'package:family_relationships/family/presentation/router/plan_meet_up_router.dart';
+import 'package:family_relationships/family/presentation/widgets/meet_up_success_sheet.dart';
 import 'package:family_relationships/localization/localization.dart';
 import 'package:family_relationships/people/domain/model/person.dart';
 import 'package:flutter/material.dart';
@@ -10,28 +14,94 @@ import 'package:network/network.dart';
 
 
 class PlanMeetUpScreen extends StatefulWidget {
-  const PlanMeetUpScreen({required this.router, super.key});
+  const PlanMeetUpScreen({required this.router, this.event, super.key});
 
   final PlanMeetUpRouter router;
+
+  /// When provided, the form opens in edit mode: pre-filled from this event and
+  /// submitting issues a `PATCH /events/{id}/` instead of creating a new one.
+  final EventResponseModel? event;
 
   @override
   State<PlanMeetUpScreen> createState() => _PlanMeetUpScreenState();
 }
 
 class _PlanMeetUpScreenState extends State<PlanMeetUpScreen> {
-  final _locationController = TextEditingController(text: 'Dubai');
-  final _notesController =
-      TextEditingController(text: 'Discuss for some business Idea');
+  final _titleController = TextEditingController();
+  final _descriptionController = TextEditingController();
 
-  DateTime _date = DateTime(2026, 3, 12);
-  TimeOfDay _time = const TimeOfDay(hour: 15, minute: 0);
-  MeetUpSuggestion? _suggestion = MeetUpSuggestion.coffeeShop;
+  DateTime _date = DateTime.now();
+  TimeOfDay _time = TimeOfDay.now();
+  MeetUpSuggestion? _suggestion;
   List<Person> _attendees = const [];
+
+  /// Optional device-calendar mirroring (Apple / a synced Google calendar).
+  /// When [_syncToCalendar] is on, the meet-up is also written to
+  /// [_calendarId] after it's created on the backend. Both are seeded from (and
+  /// saved back to) [_calendarStore] so the choice persists across meet-ups.
+  final _calendarStore = GetIt.I<MeetUpCalendarStore>();
+  bool _syncToCalendar = false;
+  String? _calendarId;
+
+  /// The start/end of the most recent submit, replayed when the backend
+  /// confirms success so the device-calendar event matches what was saved.
+  DateTime? _lastSubmittedStart;
+  DateTime? _lastSubmittedEnd;
+
+  bool get _isEdit => widget.event != null;
+
+  @override
+  void initState() {
+    super.initState();
+    final event = widget.event;
+    if (event != null) {
+      // Edit mode: seed the form from the event. Device-calendar mirroring is
+      // intentionally left off (there's no link to the existing calendar entry,
+      // so re-writing would duplicate it).
+      _titleController.text = event.title?.trim() ?? '';
+      _descriptionController.text = event.description?.trim() ?? '';
+      final start = event.startTime?.toLocal();
+      if (start != null) {
+        _date = start;
+        _time = TimeOfDay.fromDateTime(start);
+      }
+      _attendees = _attendeesFrom(event.relatedPeopleDetails);
+    } else {
+      _syncToCalendar = _calendarStore.isEnabled;
+      _calendarId = _calendarStore.targetCalendarId;
+    }
+  }
+
+  /// Builds attendee [Person]s from the raw `related_people_details` maps so the
+  /// edit form shows (and re-submits) the existing attendees.
+  List<Person> _attendeesFrom(List<dynamic>? details) {
+    if (details == null) return const [];
+    final people = <Person>[];
+    for (final raw in details) {
+      if (raw is! Map) continue;
+      final id = (raw['id'] as num?)?.toInt();
+      if (id == null) continue;
+      final name = [
+        raw['full_name'],
+        raw['display_name'],
+        raw['name'],
+        [raw['first_name'], raw['last_name']]
+            .whereType<String>()
+            .where((s) => s.trim().isNotEmpty)
+            .join(' '),
+      ].whereType<String>().firstWhere(
+            (s) => s.trim().isNotEmpty,
+            orElse: () => 'Person',
+          );
+      people.add(Person(id: id, displayName: name.trim()));
+    }
+    return people;
+  }
 
   @override
   void dispose() {
-    _locationController.dispose();
-    _notesController.dispose();
+    _titleController.dispose();
+    _descriptionController.dispose();
     super.dispose();
   }
 
@@ -41,18 +111,34 @@ class _PlanMeetUpScreenState extends State<PlanMeetUpScreen> {
   String get _formattedTime => _time.format(context);
 
   Future<void> _pickDate() async {
-    final picked = await showDatePicker(
-      context: context,
+    final picked = await showDateSheet(
+      context,
       initialDate: _date,
-      firstDate: DateTime(2020),
-      lastDate: DateTime(2100),
+      title: 'Pick a day',
     );
     if (picked != null) setState(() => _date = picked);
   }
 
   Future<void> _pickTime() async {
-    final picked = await showTimePicker(context: context, initialTime: _time);
+    final picked = await showTimeSheet(context, initialTime: _time, title: 'From');
     if (picked != null) setState(() => _time = picked);
+  }
+
+  /// Quick suggestions are optional. Picking one pre-fills the notes/
+  /// description; tapping the selected one again clears the selection (and the
+  /// auto-filled text, if untouched).
+  void _onSuggestionSelected(MeetUpSuggestion suggestion) {
+    setState(() {
+      if (_suggestion == suggestion) {
+        if (_descriptionController.text.trim() == suggestion.description) {
+          _descriptionController.clear();
+        }
+        _suggestion = null;
+      } else {
+        _suggestion = suggestion;
+        _descriptionController.text = suggestion.description;
+      }
+    });
   }
 
   Future<void> _pickAttendees() async {
@@ -61,19 +147,101 @@ class _PlanMeetUpScreenState extends State<PlanMeetUpScreen> {
     setState(() => _attendees = result);
   }
 
+  Future<void> _openCalendarSync() async {
+    final result = await showCalendarSyncSheet(
+      context,
+      enabled: _syncToCalendar,
+      calendarId: _calendarId,
+      title: 'Add to calendar',
+      subtitle: 'Save this meet-up to a calendar on your phone.',
+      toggleLabel: 'Save to calendar',
+    );
+    if (!mounted || result == null) return;
+    setState(() {
+      _syncToCalendar = result.enabled;
+      _calendarId = result.calendarId;
+    });
+    // Remember the choice so the next meet-up defaults to it.
+    await _calendarStore.save(
+      enabled: result.enabled,
+      calendarId: result.calendarId,
+    );
+  }
+
+  /// Best-effort mirror of the just-created meet-up into the chosen device
+  /// calendar. Permission was already granted when the user picked a calendar,
+  /// so a failure here shouldn't block the (already-saved) meet-up. The created
+  /// [eventId] is linked to the device entry so it can later be removed (on
+  /// complete/delete).
+  Future<void> _writeToDeviceCalendar(int? eventId) async {
+    final calendarId = _calendarId;
+    final start = _lastSubmittedStart;
+    final end = _lastSubmittedEnd;
+    if (!_syncToCalendar || calendarId == null || start == null || end == null) {
+      return;
+    }
+    try {
+      final deviceEventId = await GetIt.I<AppleCalendarService>().addEvent(
+        calendarId: calendarId,
+        title: _titleController.text.trim(),
+        startTime: start,
+        endTime: end,
+      );
+      if (eventId != null &&
+          deviceEventId != null &&
+          deviceEventId.isNotEmpty) {
+        await _calendarStore.saveLink(eventId, calendarId, deviceEventId);
+      }
+    } catch (e) {
+      debugPrint('PlanMeetUp: device calendar write failed — $e');
+    }
+  }
+
   void _submit() {
+    final title = _titleController.text.trim();
+    if (title.isEmpty) {
+      context.showFailureSnackBar(
+        const CustomFailure(title: 'Please add a title'),
+      );
+      return;
+    }
+
+    final start = DateTime(
+      _date.year,
+      _date.month,
+      _date.day,
+      _time.hour,
+      _time.minute,
+    );
+    // No duration field on the form: keep the existing length when editing,
+    // else default a new meet-up to one hour.
+    final end = start.add(_meetUpDuration);
+
+    // Remember for the device-calendar mirror replayed on backend success.
+    _lastSubmittedStart = start;
+    _lastSubmittedEnd = end;
+
     context.read<PlanMeetUpBloc>().add(
           SubmitMeetUpEvent(
             PlanMeetUpParams(
-              date: _date,
-              time: _formattedTime,
-              location: _locationController.text.trim(),
-              notes: _notesController.text.trim(),
-              suggestion: _suggestion,
-              contactIds: _attendees.map((p) => p.id).toList(),
+              eventId: widget.event?.id,
+              title: title,
+              description: _descriptionController.text.trim(),
+              startTime: start,
+              endTime: end,
+              relatedPeople: _attendees.map((p) => p.id).toList(),
             ),
           ),
         );
+  }
+
+  /// Preserve the original duration when editing; one hour for a new meet-up.
+  Duration get _meetUpDuration {
+    final event = widget.event;
+    final s = event?.startTime;
+    final e = event?.endTime;
+    if (s != null && e != null && e.isAfter(s)) return e.difference(s);
+    return const Duration(hours: 1);
   }
 
   @override
@@ -84,18 +252,44 @@ class _PlanMeetUpScreenState extends State<PlanMeetUpScreen> {
     return Scaffold(
       backgroundColor: colors.bgColors.bgWeak50,
       appBar: MainTopBar(
-        title: locale.planMeetUp,
+        title: _isEdit ? 'Edit Meet-up' : locale.planMeetUp,
         onBackPressed: () => widget.router.back(context),
+        // Calendar mirroring only applies when creating a meet-up.
+        icon: _isEdit
+            ? null
+            : GestureDetector(
+                behavior: HitTestBehavior.opaque,
+                onTap: _openCalendarSync,
+                child: Center(
+                  child: Icon(
+                    _syncToCalendar
+                        ? Icons.event_available_rounded
+                        : Icons.calendar_month_outlined,
+                    size: 20.sp,
+                    color: _syncToCalendar
+                        ? colors.textColors.textBrand700
+                        : colors.textColors.textGrey800,
+                  ),
+                ),
+              ),
       ),
       body: BlocListener<PlanMeetUpBloc, PlanMeetUpState>(
         listenWhen: (prev, curr) => prev.status != curr.status,
-        listener: (context, state) {
+        listener: (context, state) async {
           if (state.status.isSuccess) {
-            ScaffoldMessenger.of(context).showSnackBar(
-              SnackBar(content: Text('${locale.planMeetUp} ✓')),
+            // Editing doesn't re-mirror to the device calendar (no link exists).
+            if (!_isEdit) await _writeToDeviceCalendar(state.createdEventId);
+            if (!context.mounted) return;
+            await MeetUpSuccessSheet.show(
+              context,
+              eventTitle: _titleController.text.trim(),
+              kind: _isEdit
+                  ? MeetUpSuccessKind.updated
+                  : MeetUpSuccessKind.planned,
             );
+            if (!context.mounted) return;
             widget.router.back(context);
-          } else if (state.status.isError) { 
+          } else if (state.status.isError) {
             context.showFailureSnackBar(
               state.error ?? const CustomFailure(title: 'Something went wrong'),
             );
@@ -115,6 +309,15 @@ class _PlanMeetUpScreenState extends State<PlanMeetUpScreen> {
                     onTap: _pickAttendees,
                   ),
                   SizedBox(height: 24.h),
+                  // TODO(l10n): add `title`/`addTitle` keys to the family locale.
+                  _FieldLabel('Title'),
+                  SizedBox(height: 8.h),
+                  _InputField(
+                    icon: Icons.title_rounded,
+                    controller: _titleController,
+                    hintText: 'Add title',
+                  ),
+                  SizedBox(height: 12.h),
                   _FieldLabel(locale.date),
                   SizedBox(height: 8.h),
                   _PickerField(
@@ -131,19 +334,11 @@ class _PlanMeetUpScreenState extends State<PlanMeetUpScreen> {
                     onTap: _pickTime,
                   ),
                   SizedBox(height: 12.h),
-                  _FieldLabel(locale.location),
-                  SizedBox(height: 8.h),
-                  _InputField(
-                    icon: Icons.location_on_outlined,
-                    controller: _locationController,
-                    hintText: locale.addLocation,
-                  ),
-                  SizedBox(height: 12.h),
                   _FieldLabel(locale.notes),
                   SizedBox(height: 8.h),
                   _InputField(
                     icon: Icons.sticky_note_2_outlined,
-                    controller: _notesController,
+                    controller: _descriptionController,
                     hintText: locale.addNotes,
                   ),
                   SizedBox(height: 20.h),
@@ -155,7 +350,7 @@ class _PlanMeetUpScreenState extends State<PlanMeetUpScreen> {
                   SizedBox(height: 16.h),
                   _SuggestionGrid(
                     selected: _suggestion,
-                    onSelect: (s) => setState(() => _suggestion = s),
+                    onSelect: _onSuggestionSelected,
                   ),
                 ],
               ),

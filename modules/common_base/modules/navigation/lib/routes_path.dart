@@ -30,6 +30,9 @@ abstract class RoutesPath {
   static const String recentInteractions = '/recentInteractions';
   static const String categoryDetail = '/categoryDetail';
   static const String addPerson = '/addPerson';
+  static const String personDetail = '/personDetail';
+  static const String eventDetail = '/eventDetail';
+  static const String eventsList = '/eventsList';
   static const String interaction = '/interaction';
   static const String interactions = '/interactions';
 

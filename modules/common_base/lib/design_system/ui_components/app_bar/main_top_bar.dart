@@ -11,21 +11,13 @@ class MainTopBar extends StatelessWidget implements PreferredSizeWidget {
   });
 
   final String title;
-
-  /// Override for the back button tap. If null and the route can pop,
-  /// the back button calls [Navigator.maybePop] automatically.
   final VoidCallback? onBackPressed;
-
-  /// Optional widget rendered inside the trailing circular slot. When null,
-  /// an empty slot of the same size is reserved to keep [title] centered.
   final Widget? icon;
-
-  /// Mirrors [AppBar.automaticallyImplyLeading]: when false the back button
-  /// is hidden even if the route can pop.
   final bool automaticallyImplyLeading;
 
-  static const double _itemSize = 53;
+  static const double _itemSize = 65;
   static const double _horizontalPadding = 26;
+  static const double _verticalPadding = 8;
 
   @override
   Size get preferredSize => Size.fromHeight(_itemSize.h);
@@ -42,7 +34,7 @@ class MainTopBar extends StatelessWidget implements PreferredSizeWidget {
     return SafeArea(
       bottom: false,
       child: Padding(
-        padding: EdgeInsets.symmetric(horizontal: _horizontalPadding.w),
+        padding: EdgeInsets.symmetric(horizontal: _horizontalPadding.w, vertical: _verticalPadding),
         child: Row(
           mainAxisAlignment: MainAxisAlignment.spaceBetween,
           children: [

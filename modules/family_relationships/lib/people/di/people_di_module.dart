@@ -4,8 +4,12 @@ import 'package:family_relationships/people/data/repository/people_repository_im
 import 'package:family_relationships/people/domain/repository/people_repository.dart';
 import 'package:family_relationships/people/domain/use_case/add_member_use_case.dart';
 import 'package:family_relationships/people/domain/use_case/get_people_use_case.dart';
+import 'package:family_relationships/people/domain/use_case/get_person_detail_use_case.dart';
+import 'package:family_relationships/people/domain/use_case/get_person_interactions_use_case.dart';
 import 'package:family_relationships/people/presentation/bloc/create_person_bloc.dart';
 import 'package:family_relationships/people/presentation/bloc/people_picker_bloc.dart';
+import 'package:family_relationships/people/presentation/bloc/person_detail_bloc.dart';
+import 'package:family_relationships/people/presentation/bloc/person_interactions_bloc.dart';
 import 'package:network/network.dart';
 
 class PeopleDiModule extends BaseDiModule {
@@ -31,6 +35,14 @@ class PeopleDiModule extends BaseDiModule {
       () => GetPeopleUseCase(repository: getIt<PeopleRepository>()),
     );
 
+    getIt.registerFactory<GetPersonDetailUseCase>(
+      () => GetPersonDetailUseCase(repository: getIt<PeopleRepository>()),
+    );
+
+    getIt.registerFactory<GetPersonInteractionsUseCase>(
+      () => GetPersonInteractionsUseCase(repository: getIt<PeopleRepository>()),
+    );
+
     getIt.registerFactory<CreatePersonBloc>(
       () => CreatePersonBloc(
         addMemberUseCase: getIt<AddMemberUseCase>(),
@@ -40,6 +52,18 @@ class PeopleDiModule extends BaseDiModule {
     getIt.registerFactory<PeoplePickerBloc>(
       () => PeoplePickerBloc(
         getPeopleUseCase: getIt<GetPeopleUseCase>(),
+      ),
+    );
+
+    getIt.registerFactory<PersonDetailBloc>(
+      () => PersonDetailBloc(
+        getPersonDetailUseCase: getIt<GetPersonDetailUseCase>(),
+      ),
+    );
+
+    getIt.registerFactory<PersonInteractionsBloc>(
+      () => PersonInteractionsBloc(
+        getPersonInteractionsUseCase: getIt<GetPersonInteractionsUseCase>(),
       ),
     );
   }

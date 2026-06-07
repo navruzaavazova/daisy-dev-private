@@ -124,6 +124,18 @@ class AppRouter extends RootStackRouter {
       path: RoutesPath.addPerson,
     ),
     CustomRoute(
+      page: PersonDetailScreenRoute.page,
+      path: RoutesPath.personDetail,
+    ),
+    CustomRoute(
+      page: EventDetailScreenRoute.page,
+      path: RoutesPath.eventDetail,
+    ),
+    CustomRoute(
+      page: EventsListScreenRoute.page,
+      path: RoutesPath.eventsList,
+    ),
+    CustomRoute(
       page: AccountOptionsScreenRoute.page,
       path: RoutesPath.accountOptions,
     ),

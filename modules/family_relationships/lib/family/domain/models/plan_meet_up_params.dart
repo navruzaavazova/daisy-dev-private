@@ -1,22 +1,24 @@
-import 'package:family_relationships/family/domain/models/meet_up_suggestion.dart';
-
-/// Immutable form payload for planning a meet-up. Built up by the UI and
-/// handed to the bloc on submit; the data layer will map this to the request
-/// DTO once the API is wired.
+/// Immutable form payload for planning (or editing) a meet-up. Built by the UI
+/// and handed to the bloc on submit; the data layer maps it to the `POST` body
+/// when [eventId] is null, or the `PATCH /events/{id}/` body when it's set.
 class PlanMeetUpParams {
   const PlanMeetUpParams({
-    required this.date,
-    required this.time,
-    required this.location,
-    required this.notes,
-    this.suggestion,
-    this.contactIds = const [],
+    required this.title,
+    required this.description,
+    required this.startTime,
+    required this.endTime,
+    this.relatedPeople = const [],
+    this.eventId,
   });
 
-  final DateTime date;
-  final String time;
-  final String location;
-  final String notes;
-  final MeetUpSuggestion? suggestion;
-  final List<int> contactIds;
+  final String title;
+  final String description;
+  final DateTime startTime;
+  final DateTime endTime;
+
+  /// Person ids of the attendees.
+  final List<int> relatedPeople;
+
+  /// When set, the submit edits this existing event instead of creating one.
+  final int? eventId;
 }

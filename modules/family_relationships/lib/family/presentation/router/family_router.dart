@@ -29,4 +29,13 @@ abstract class FamilyRouter {
     required int groupId,
     required String title,
   });
+
+  /// Opens the event detail screen for the event with [eventId].
+  Future<void> navigateToEventDetail({
+    required BuildContext context,
+    required int eventId,
+  });
+
+  /// Opens the full ("See All") events list.
+  Future<void> navigateToEventsList(BuildContext context);
 }

@@ -16,6 +16,10 @@ T _$identity<T>(T value) => value;
 mixin _$PlanMeetUpState {
   Statuses get status;
   PlanMeetUpParams? get params;
+
+  /// Id of the event just created (null on update) — used to link the
+  /// mirrored device-calendar entry.
+  int? get createdEventId;
   Failure? get error;
 
   /// Create a copy of PlanMeetUpState
@@ -33,15 +37,18 @@ mixin _$PlanMeetUpState {
             other is PlanMeetUpState &&
             (identical(other.status, status) || other.status == status) &&
             (identical(other.params, params) || other.params == params) &&
+            (identical(other.createdEventId, createdEventId) ||
+                other.createdEventId == createdEventId) &&
             (identical(other.error, error) || other.error == error));
   }
 
   @override
-  int get hashCode => Object.hash(runtimeType, status, params, error);
+  int get hashCode =>
+      Object.hash(runtimeType, status, params, createdEventId, error);
 
   @override
   String toString() {
-    return 'PlanMeetUpState(status: $status, params: $params, error: $error)';
+    return 'PlanMeetUpState(status: $status, params: $params, createdEventId: $createdEventId, error: $error)';
   }
 }
 
@@ -51,7 +58,11 @@ abstract mixin class $PlanMeetUpStateCopyWith<$Res> {
           PlanMeetUpState value, $Res Function(PlanMeetUpState) _then) =
       _$PlanMeetUpStateCopyWithImpl;
   @useResult
-  $Res call({Statuses status, PlanMeetUpParams? params, Failure? error});
+  $Res call(
+      {Statuses status,
+      PlanMeetUpParams? params,
+      int? createdEventId,
+      Failure? error});
 }
 
 /// @nodoc
@@ -69,6 +80,7 @@ class _$PlanMeetUpStateCopyWithImpl<$Res>
   $Res call({
     Object? status = null,
     Object? params = freezed,
+    Object? createdEventId = freezed,
     Object? error = freezed,
   }) {
     return _then(_self.copyWith(
@@ -80,6 +92,10 @@ class _$PlanMeetUpStateCopyWithImpl<$Res>
           ? _self.params
           : params // ignore: cast_nullable_to_non_nullable
               as PlanMeetUpParams?,
+      createdEventId: freezed == createdEventId
+          ? _self.createdEventId
+          : createdEventId // ignore: cast_nullable_to_non_nullable
+              as int?,
       error: freezed == error
           ? _self.error
           : error // ignore: cast_nullable_to_non_nullable
@@ -181,14 +197,16 @@ extension PlanMeetUpStatePatterns on PlanMeetUpState {
 
   @optionalTypeArgs
   TResult maybeWhen<TResult extends Object?>(
-    TResult Function(Statuses status, PlanMeetUpParams? params, Failure? error)?
+    TResult Function(Statuses status, PlanMeetUpParams? params,
+            int? createdEventId, Failure? error)?
         $default, {
     required TResult orElse(),
   }) {
     final _that = this;
     switch (_that) {
       case _PlanMeetUpState() when $default != null:
-        return $default(_that.status, _that.params, _that.error);
+        return $default(
+            _that.status, _that.params, _that.createdEventId, _that.error);
       case _:
         return orElse();
     }
@@ -209,13 +227,15 @@ extension PlanMeetUpStatePatterns on PlanMeetUpState {
 
   @optionalTypeArgs
   TResult when<TResult extends Object?>(
-    TResult Function(Statuses status, PlanMeetUpParams? params, Failure? error)
+    TResult Function(Statuses status, PlanMeetUpParams? params,
+            int? createdEventId, Failure? error)
         $default,
   ) {
     final _that = this;
     switch (_that) {
       case _PlanMeetUpState():
-        return $default(_that.status, _that.params, _that.error);
+        return $default(
+            _that.status, _that.params, _that.createdEventId, _that.error);
       case _:
         throw StateError('Unexpected subclass');
     }
@@ -235,14 +255,15 @@ extension PlanMeetUpStatePatterns on PlanMeetUpState {
 
   @optionalTypeArgs
   TResult? whenOrNull<TResult extends Object?>(
-    TResult? Function(
-            Statuses status, PlanMeetUpParams? params, Failure? error)?
+    TResult? Function(Statuses status, PlanMeetUpParams? params,
+            int? createdEventId, Failure? error)?
         $default,
   ) {
     final _that = this;
     switch (_that) {
       case _PlanMeetUpState() when $default != null:
-        return $default(_that.status, _that.params, _that.error);
+        return $default(
+            _that.status, _that.params, _that.createdEventId, _that.error);
       case _:
         return null;
     }
@@ -253,7 +274,10 @@ extension PlanMeetUpStatePatterns on PlanMeetUpState {
 
 class _PlanMeetUpState extends PlanMeetUpState {
   const _PlanMeetUpState(
-      {this.status = Statuses.initial, this.params, this.error})
+      {this.status = Statuses.initial,
+      this.params,
+      this.createdEventId,
+      this.error})
       : super._();
 
   @override
@@ -261,6 +285,11 @@ class _PlanMeetUpState extends PlanMeetUpState {
   final Statuses status;
   @override
   final PlanMeetUpParams? params;
+
+  /// Id of the event just created (null on update) — used to link the
+  /// mirrored device-calendar entry.
+  @override
+  final int? createdEventId;
   @override
   final Failure? error;
 
@@ -279,15 +308,18 @@ class _PlanMeetUpState extends PlanMeetUpState {
             other is _PlanMeetUpState &&
             (identical(other.status, status) || other.status == status) &&
             (identical(other.params, params) || other.params == params) &&
+            (identical(other.createdEventId, createdEventId) ||
+                other.createdEventId == createdEventId) &&
             (identical(other.error, error) || other.error == error));
   }
 
   @override
-  int get hashCode => Object.hash(runtimeType, status, params, error);
+  int get hashCode =>
+      Object.hash(runtimeType, status, params, createdEventId, error);
 
   @override
   String toString() {
-    return 'PlanMeetUpState(status: $status, params: $params, error: $error)';
+    return 'PlanMeetUpState(status: $status, params: $params, createdEventId: $createdEventId, error: $error)';
   }
 }
 
@@ -299,7 +331,11 @@ abstract mixin class _$PlanMeetUpStateCopyWith<$Res>
       __$PlanMeetUpStateCopyWithImpl;
   @override
   @useResult
-  $Res call({Statuses status, PlanMeetUpParams? params, Failure? error});
+  $Res call(
+      {Statuses status,
+      PlanMeetUpParams? params,
+      int? createdEventId,
+      Failure? error});
 }
 
 /// @nodoc
@@ -317,6 +353,7 @@ class __$PlanMeetUpStateCopyWithImpl<$Res>
   $Res call({
     Object? status = null,
     Object? params = freezed,
+    Object? createdEventId = freezed,
     Object? error = freezed,
   }) {
     return _then(_PlanMeetUpState(
@@ -328,6 +365,10 @@ class __$PlanMeetUpStateCopyWithImpl<$Res>
           ? _self.params
           : params // ignore: cast_nullable_to_non_nullable
               as PlanMeetUpParams?,
+      createdEventId: freezed == createdEventId
+          ? _self.createdEventId
+          : createdEventId // ignore: cast_nullable_to_non_nullable
+              as int?,
       error: freezed == error
           ? _self.error
           : error // ignore: cast_nullable_to_non_nullable

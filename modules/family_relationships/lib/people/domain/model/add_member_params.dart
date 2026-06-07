@@ -1,20 +1,29 @@
-import 'package:family_relationships/people/domain/model/relationship_type.dart';
-
-/// Params for adding a member: creates a person, then a connection of [type].
+/// Params for adding a member: creates a person, then adds them to group
+/// [groupId] via `POST /relationships/groups/{id}/members/add/`.
 class AddMemberParams {
   const AddMemberParams({
-    required this.name,
-    required this.type,
+    required this.groupId,
+    this.firstName,
+    this.lastName,
     this.email,
     this.phone,
-    this.avatar,
+    this.avatarPath,
+    this.birthday,
+    this.location,
     this.notes,
   });
 
-  final String name;
-  final RelationshipType type;
+  final int groupId;
+  final String? firstName;
+  final String? lastName;
   final String? email;
   final String? phone;
-  final String? avatar;
+
+  /// Local file path of the chosen avatar image.
+  final String? avatarPath;
+
+  /// ISO date string, `YYYY-MM-DD`.
+  final String? birthday;
+  final String? location;
   final String? notes;
 }

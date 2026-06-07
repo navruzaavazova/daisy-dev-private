@@ -1,3 +1,4 @@
+import 'package:actions/actions.dart' show Updater;
 import 'package:common_base/common_base.dart';
 import 'package:family_relationships/family/di/family_di_module.dart';
 import 'package:family_relationships/family/domain/models/group_statistics.dart';
@@ -15,7 +16,6 @@ class CategoryDetailScreen extends StatelessWidget {
     this.module = const FamilyDiModule(),
     super.key,
   });
-
 
   final String title;
   final int groupId;
@@ -38,16 +38,25 @@ class CategoryDetailScreen extends StatelessWidget {
               ..add(FetchGroupStatisticsEvent(groupId)),
           ),
         ],
-        child: _CategoryDetailView(title: title, router: router),
+        child: _CategoryDetailView(
+          title: title,
+          groupId: groupId,
+          router: router,
+        ),
       ),
     );
   }
 }
 
 class _CategoryDetailView extends StatefulWidget {
-  const _CategoryDetailView({required this.title, required this.router});
+  const _CategoryDetailView({
+    required this.title,
+    required this.groupId,
+    required this.router,
+  });
 
   final String title;
+  final int groupId;
   final CategoryDetailRouter router;
 
   @override
@@ -76,55 +85,69 @@ class _CategoryDetailViewState extends State<_CategoryDetailView> {
     }
   }
 
+  void _refreshOnReturn() {
+    if (!mounted) return;
+    context
+        .read<GroupMembersBloc>()
+        .add(FetchGroupMembersEvent(widget.groupId));
+    context
+        .read<GroupStatisticsBloc>()
+        .add(FetchGroupStatisticsEvent(widget.groupId));
+  }
+
   @override
   Widget build(BuildContext context) {
     final colors = context.themes.colors;
 
-    return Scaffold(
-      backgroundColor: colors.bgColors.bgWeak50,
-      appBar: MainTopBar(
-        title: widget.title,
-        onBackPressed: () => widget.router.back(context),
-        icon: Icon(
-          Icons.more_horiz,
-          size: 22.sp,
-          color: colors.textColors.textStaticBlack,
+    return Updater(
+      onResume: _refreshOnReturn,
+      child: Scaffold(
+        backgroundColor: colors.bgColors.bgWeak50,
+        appBar: MainTopBar(
+          title: widget.title,
+          onBackPressed: () => widget.router.back(context),
+          icon: Icon(
+            Icons.more_horiz,
+            size: 22.sp,
+            color: colors.textColors.textStaticBlack,
+          ),
         ),
-      ),
-      body: SafeArea(
-        top: false,
-        child: SingleChildScrollView(
-          controller: _scrollController,
-          padding: EdgeInsets.fromLTRB(20.w, 16.h, 20.w, 24.h),
-          child: Column(
-            crossAxisAlignment: CrossAxisAlignment.start,
-            children: [
-              BlocBuilder<GroupStatisticsBloc, GroupStatisticsState>(
-                builder: (context, state) => _StatsRow(
-                  stats: state.stats,
-                  loading: state.isLoading,
+        body: SafeArea(
+          top: false,
+          child: SingleChildScrollView(
+            controller: _scrollController,
+            padding: EdgeInsets.fromLTRB(20.w, 16.h, 20.w, 24.h),
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                BlocBuilder<GroupStatisticsBloc, GroupStatisticsState>(
+                  builder: (context, state) => _StatsRow(
+                    stats: state.stats,
+                    loading: state.isLoading,
+                  ),
                 ),
-              ),
-              SizedBox(height: 28.h),
-              BlocBuilder<GroupMembersBloc, GroupMembersState>(
-                builder: (context, state) {
-                  return Column(
-                    crossAxisAlignment: CrossAxisAlignment.start,
-                    children: [
-                      _MembersHeader(
-                        count: state.count,
-                        onAddTap: () => widget.router.navigateToAddPerson(
-                          context,
-                          categoryTitle: widget.title,
+                SizedBox(height: 28.h),
+                BlocBuilder<GroupMembersBloc, GroupMembersState>(
+                  builder: (context, state) {
+                    return Column(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
+                        _MembersHeader(
+                          count: state.count,
+                          onAddTap: () => widget.router.navigateToAddPerson(
+                            context,
+                            categoryTitle: widget.title,
+                            groupId: widget.groupId,
+                          ),
                         ),
-                      ),
-                      SizedBox(height: 14.h),
-                      ..._membersBody(context, state),
-                    ],
-                  );
-                },
-              ),
-            ],
+                        SizedBox(height: 14.h),
+                        ..._membersBody(context, state),
+                      ],
+                    );
+                  },
+                ),
+              ],
+            ),
           ),
         ),
       ),
@@ -160,7 +183,14 @@ class _CategoryDetailViewState extends State<_CategoryDetailView> {
       ...state.members.map(
         (m) => Padding(
           padding: EdgeInsets.only(bottom: 14.h),
-          child: _MemberCard(member: m),
+          child: _MemberCard(
+            member: m,
+            onTap: () => widget.router.navigateToPersonDetail(
+              context,
+              personId: m.id,
+              title: widget.title,
+            ),
+          ),
         ),
       ),
       if (state.isLoadingMore)
@@ -182,7 +212,6 @@ class _StatsRow extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    
     final s = stats;
     const dash = '—';
     final interaction = s == null ? dash : '${s.interactionScore.round()}%';
@@ -210,14 +239,13 @@ const _months = [
   'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec',
 ];
 
-/// Formats a date as "MMM d" (e.g. "Jan 22"); null for null input.
+
 String? _monthDay(DateTime? date) {
   if (date == null) return null;
   return '${_months[date.month - 1]} ${date.day}';
 }
 
-/// Per-member metrics summary, e.g. "12 interactions · 3 this week · last
-/// Jan 22". Built from the member's `metrics` map; null when absent.
+
 String? _metricsLine(Person member) {
   final m = member.metrics;
   if (m == null || m.isEmpty) return null;
@@ -314,9 +342,10 @@ class _MembersHeader extends StatelessWidget {
 }
 
 class _MemberCard extends StatelessWidget {
-  const _MemberCard({required this.member});
+  const _MemberCard({required this.member, required this.onTap});
 
   final Person member;
+  final VoidCallback onTap;
 
   @override
   Widget build(BuildContext context) {
@@ -324,14 +353,17 @@ class _MemberCard extends StatelessWidget {
     final textStyles = context.themes.textStyles;
     final metricsLine = _metricsLine(member);
 
-    return Container(
-      padding: EdgeInsets.symmetric(horizontal: 14.w, vertical: 14.h),
-      decoration: BoxDecoration(
-        color: colors.bgColors.bgWhite,
-        borderRadius: BorderRadius.circular(18.r),
-        border: Border.all(color: colors.containerColors.strokeSoftBorder),
-      ),
-      child: Row(
+    return GestureDetector(
+      behavior: HitTestBehavior.opaque,
+      onTap: onTap,
+      child: Container(
+        padding: EdgeInsets.symmetric(horizontal: 14.w, vertical: 14.h),
+        decoration: BoxDecoration(
+          color: colors.bgColors.bgWhite,
+          borderRadius: BorderRadius.circular(18.r),
+          border: Border.all(color: colors.containerColors.strokeSoftBorder),
+        ),
+        child: Row(
         children: [
           _Avatar(member: member),
           SizedBox(width: 14.w),
@@ -380,7 +412,8 @@ class _MemberCard extends StatelessWidget {
             size: 22.sp,
             color: colors.textColors.textGrey700,
           ),
-        ],
+          ],
+        ),
       ),
     );
   }

@@ -21,6 +21,7 @@ dependencies:
   flutter_screenutil: 5.9.3
   freezed_annotation: 3.1.0
   fl_chart: 1.2.0
+  image_picker: 1.2.1
   common_base:
     path: ../common_base/
   navigation:
@@ -29,6 +30,8 @@ dependencies:
     path: ../common_base/modules/network
   actions:
     path: ../actions/
+  calendars:
+    path: ../calendars/
   ai_assistant:
     path: ../ai_assistant/
 

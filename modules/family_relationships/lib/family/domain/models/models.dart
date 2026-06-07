@@ -1,5 +1,6 @@
 export 'category_detail.dart';
 export 'daily_stat.dart';
+export 'dashboard_data.dart';
 export 'get_group_members_params.dart';
 export 'group_statistics.dart';
 export 'meet_up_suggestion.dart';

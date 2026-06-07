@@ -7,18 +7,24 @@ abstract class CreatePersonEvent {
 
 class SubmitCreatePersonEvent extends CreatePersonEvent {
   const SubmitCreatePersonEvent({
-    required this.name,
-    required this.type,
+    required this.groupId,
+    this.firstName,
+    this.lastName,
     this.email,
     this.phone,
-    this.avatar,
+    this.avatarPath,
+    this.birthday,
+    this.location,
     this.notes,
   });
 
-  final String name;
-  final RelationshipType type;
+  final int groupId;
+  final String? firstName;
+  final String? lastName;
   final String? email;
   final String? phone;
-  final String? avatar;
+  final String? avatarPath;
+  final String? birthday;
+  final String? location;
   final String? notes;
 }
