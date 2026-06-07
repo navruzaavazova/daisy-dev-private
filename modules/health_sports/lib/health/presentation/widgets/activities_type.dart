@@ -7,20 +7,23 @@ class _ActivityData {
   const _ActivityData({
     required this.index,
     required this.icon,
-    this.iconBgColor,
+
     required this.deviceName,
     required this.title,
     required this.smallText,
     required this.activity,
+    this.subTitle,
+    this.iconBgColor,
   });
 
   final int index;
   final SvgGenImage icon;
-  final Color? iconBgColor;
   final String deviceName;
   final String title;
   final String smallText;
   final ActivityResponseModel activity;
+  final String? subTitle;
+  final Color? iconBgColor;
 }
 
 class ActivitiesType extends StatefulWidget {
@@ -47,6 +50,7 @@ class _ActivitiesTypeState extends State<ActivitiesType> {
             pageSize: 20,
             startDate: DateTime(now.year, now.month, now.day),
             endDate: DateTime(now.year, now.month, now.day, 23, 59, 59),
+            includeHealthRecords: true,
           ));
     });
   }
@@ -80,12 +84,8 @@ class _ActivitiesTypeState extends State<ActivitiesType> {
 
         final safeIndex = _selectedIndex.clamp(0, dataList.length - 1);
         final selectedActivity = dataList[safeIndex];
-        final smallActivities = dataList
-            .asMap()
-            .entries
-            .where((e) => e.key != safeIndex)
-            .map((e) => e.value)
-            .toList();
+        final smallActivities =
+            dataList.asMap().entries.where((e) => e.key != safeIndex).map((e) => e.value).toList();
 
         return Column(
           spacing: 13.h,
@@ -142,8 +142,7 @@ class _ActivitiesTypeState extends State<ActivitiesType> {
                         return FadeTransition(
                           opacity: curvedAnimation,
                           child: ScaleTransition(
-                            scale:
-                                Tween<double>(begin: 0.88, end: 1).animate(curvedAnimation),
+                            scale: Tween<double>(begin: 0.88, end: 1).animate(curvedAnimation),
                             child: child,
                           ),
                         );
@@ -185,10 +184,10 @@ class _ActivitiesTypeState extends State<ActivitiesType> {
             : firstRecord.value.toStringAsFixed(1))
         : '';
     final unit = firstRecord?.unitDisplay ?? firstRecord?.unit ?? '';
-    final deviceName = firstRecord?.deviceName ?? '';
+    final deviceName = firstRecord?.sourceDisplay ?? '';
 
     final titleSuffix = value.isNotEmpty ? '. $value $unit' : '';
-    final title = '${activity.subCategoryDisplay}$titleSuffix'.trim();
+    final title = (activity.title ?? '').trim();
 
     return _ActivityData(
       index: index,
@@ -196,6 +195,7 @@ class _ActivitiesTypeState extends State<ActivitiesType> {
       iconBgColor: _bgColorForSubCategory(activity.subCategoryDisplay, color),
       deviceName: deviceName,
       title: title,
+      subTitle: titleSuffix,
       smallText: activity.subCategoryDisplay,
       activity: activity,
     );
@@ -279,9 +279,8 @@ class _ActivitiesTypeState extends State<ActivitiesType> {
                 mainAxisSize: MainAxisSize.min,
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: records.map((r) {
-                  final display = r.value % 1 == 0
-                      ? r.value.toStringAsFixed(0)
-                      : r.value.toStringAsFixed(1);
+                  final display =
+                      r.value % 1 == 0 ? r.value.toStringAsFixed(0) : r.value.toStringAsFixed(1);
                   return Padding(
                     padding: EdgeInsets.only(bottom: 4.h),
                     child: Text(
@@ -349,13 +348,6 @@ class _LargeActivityCard extends StatelessWidget {
                 crossAxisAlignment: CrossAxisAlignment.start,
                 mainAxisAlignment: MainAxisAlignment.center,
                 children: [
-                  if (activity.deviceName.isNotEmpty)
-                    Text(
-                      activity.deviceName,
-                      style: textStyle.body.oRBody14.copyWith(
-                        color: color.textColors.textSub600,
-                      ),
-                    ),
                   Text(
                     activity.title,
                     maxLines: 1,
@@ -364,18 +356,30 @@ class _LargeActivityCard extends StatelessWidget {
                       color: color.textColors.textStrong950,
                     ),
                   ),
+                  Text(
+                    activity.subTitle ?? '',
+                    maxLines: 1,
+                    overflow: TextOverflow.ellipsis,
+                    style: textStyle.body.oRBody12.copyWith(
+                      color: color.textColors.textGray600,
+                    ),
+                  ),
                 ],
               ),
             ),
+            if (activity.deviceName.isNotEmpty)
+              Text(
+                activity.deviceName,
+                style: textStyle.body.oRBody14.copyWith(
+                  color: color.textColors.textSub600,
+                ),
+              ),
             GestureDetector(
               onTap: onChevronTap,
               behavior: HitTestBehavior.opaque,
               child: Padding(
                 padding: EdgeInsets.only(left: 8.w),
-                child: icon.chevronRight.svg(
-                  width: 3.5.w,
-                  height: 7.h,
-                ),
+                child: icon.chevronRight.svg(),
               ),
             ),
           ],

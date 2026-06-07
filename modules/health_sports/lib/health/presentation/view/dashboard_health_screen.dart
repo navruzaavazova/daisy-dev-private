@@ -271,6 +271,7 @@ class _DashboardHealthScreenState extends State<DashboardHealthScreen> {
                                 distance: hasExternalData ? healthStats.totalMeters : null,
                                 bm: hasExternalData ? healthStats.avgRestingBpm?.toDouble() : null,
                                 tempo: hasExternalData ? healthStats.avgStrain : null,
+                                isMeters: true,
                               )
                             : FitActivities(
                                 sleep: hasNativeData ? metrics.relaxTime : null,

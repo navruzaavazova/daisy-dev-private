@@ -42,4 +42,5 @@ Map<String, dynamic> _$ActivityQueryRequestDtoToJson(
       if (instance.status case final value?) 'status': value,
       if (instance.subCategory case final value?) 'sub_category': value,
       if (instance.taskId case final value?) 'task_id': value,
+      if (instance.includeHealthRecords case final value?) 'include_health_records': value,
     };

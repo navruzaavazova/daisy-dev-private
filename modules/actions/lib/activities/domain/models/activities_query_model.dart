@@ -14,6 +14,7 @@ class ActivitiesQueryModel {
     this.status,
     this.subCategory,
     this.taskId,
+    this.includeHealthRecords,
   })  : endDateFrom = _formatDate(endDateFrom),
         endToDate = _formatDate(endToDate),
         startDateFrom = _formatDate(startDateFrom),
@@ -33,6 +34,7 @@ class ActivitiesQueryModel {
   final String? status;
   final String? subCategory;
   final int? taskId;
+  final bool? includeHealthRecords;
 
   static String? _formatDate(DateTime? date) {
     if (date == null) return null;

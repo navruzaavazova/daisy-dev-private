@@ -11,6 +11,7 @@ class FitActivities extends StatelessWidget {
     this.kcal,
     this.steps,
     this.distance,
+    this.isMeters
   });
 
   final double? bm;
@@ -19,6 +20,7 @@ class FitActivities extends StatelessWidget {
   final double? kcal;
   final double? steps;
   final double? distance;
+  final bool? isMeters;
 
   static const _defaultBm = 0.0;
   static const _defaultTempo = 0.0;
@@ -96,8 +98,7 @@ class FitActivities extends StatelessWidget {
                   width: middleWidth,
                   height: 64.h,
                   child: Padding(
-                    padding:
-                        EdgeInsets.symmetric(vertical: 6.w, horizontal: 6.w),
+                    padding: EdgeInsets.symmetric(vertical: 6.w, horizontal: 6.w),
                     child: Column(
                       crossAxisAlignment: CrossAxisAlignment.start,
                       mainAxisAlignment: MainAxisAlignment.spaceBetween,
@@ -131,8 +132,7 @@ class FitActivities extends StatelessWidget {
                   width: middleWidth,
                   height: 57.h,
                   child: Padding(
-                    padding:
-                        EdgeInsets.symmetric(vertical: 7.w, horizontal: 6.w),
+                    padding: EdgeInsets.symmetric(vertical: 7.w, horizontal: 6.w),
                     child: Row(
                       crossAxisAlignment: CrossAxisAlignment.start,
                       children: [
@@ -171,8 +171,7 @@ class FitActivities extends StatelessWidget {
                 width: double.infinity,
                 height: 136.h,
                 child: Padding(
-                  padding:
-                      EdgeInsets.symmetric(vertical: 10.w, horizontal: 10.w),
+                  padding: EdgeInsets.symmetric(vertical: 10.w, horizontal: 10.w),
                   child: Column(
                       crossAxisAlignment: CrossAxisAlignment.start,
                       mainAxisAlignment: MainAxisAlignment.spaceBetween,
@@ -189,13 +188,14 @@ class FitActivities extends StatelessWidget {
                             MetricRichText(
                               parts: [
                                 MetricTextPart(
-                                  text: _formatNumber(
-                                    distance ?? _defaultDistance,
+                                  text: _formatDistance(
+                                    isMeters == true
+                                        ? (distance ?? _defaultDistance) * 0.000621371
+                                        : (distance ?? _defaultDistance),
                                   ),
                                   style: valueStyle,
                                 ),
-                                MetricTextPart(
-                                    text: locale.miles, style: unitStyle),
+                                MetricTextPart(text: locale.miles, style: unitStyle),
                               ],
                             ),
                             const Spacer(),
@@ -263,5 +263,9 @@ class FitActivities extends StatelessWidget {
       return value.toStringAsFixed(0);
     }
     return value.toStringAsFixed(1);
+  }
+
+  String _formatDistance(double value) {
+    return value.toStringAsFixed(2);
   }
 }

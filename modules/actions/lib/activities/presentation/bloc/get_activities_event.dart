@@ -14,6 +14,7 @@ class FetchActivitiesEvent extends GetActivitiesEvent {
     this.page,
     this.startDate,
     this.endDate,
+    this.includeHealthRecords,
   });
   final int? categoryId;
   final String? q;
@@ -22,4 +23,5 @@ class FetchActivitiesEvent extends GetActivitiesEvent {
   final int? page;
   final DateTime? startDate;
   final DateTime? endDate;
+  final bool? includeHealthRecords;
 }

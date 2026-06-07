@@ -36,7 +36,8 @@ class GetActivitiesBloc
           pageSize: event.pageSize,
           ordering: event.ordering,
           startDateFrom: event.startDate,
-          endToDate: event.endDate),
+          endToDate: event.endDate,
+          includeHealthRecords: event.includeHealthRecords),
     );
 
     result.fold(

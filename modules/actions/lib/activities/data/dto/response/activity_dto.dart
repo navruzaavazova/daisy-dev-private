@@ -9,12 +9,6 @@ part 'activity_dto.g.dart';
 class ActivityDto {
   const ActivityDto({
     required this.id,
-    required this.user,
-    required this.source,
-    required this.sourceDisplay,
-    required this.durationSeconds,
-    required this.durationMinutes,
-    required this.durationHours,
     required this.category,
     required this.categoryDisplay,
     required this.subCategory,
@@ -23,7 +17,14 @@ class ActivityDto {
     required this.statusDisplay,
     required this.isVoiceAdded,
     required this.createdAt,
-    required this.updatedAt,
+    this.user,
+    this.source,
+    this.sourceDisplay,
+    this.durationSeconds,
+    this.durationMinutes,
+    this.durationHours,
+    this.updatedAt,
+    this.completedAt,
     this.customActivityId,
     this.event,
     this.title,
@@ -36,7 +37,7 @@ class ActivityDto {
 
   final int id;
   final String? customActivityId;
-  final int user;
+  final int? user;
   final int? event;
   final String? source;
   final String? sourceDisplay;
@@ -44,9 +45,9 @@ class ActivityDto {
   final DateTime? startTime;
   final DateTime? endTime;
   final String? duration;
-  final int durationSeconds;
-  final double durationMinutes;
-  final double durationHours;
+  final int? durationSeconds;
+  final double? durationMinutes;
+  final double? durationHours;
   final int category;
   final String categoryDisplay;
   final int subCategory;
@@ -55,7 +56,8 @@ class ActivityDto {
   final String statusDisplay;
   final bool isVoiceAdded;
   final DateTime createdAt;
-  final DateTime updatedAt;
+  final DateTime? updatedAt;
+  final DateTime? completedAt;
   final List<ActivityHealthRecordDto>? healthRecords;
 }
 

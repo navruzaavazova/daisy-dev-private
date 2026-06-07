@@ -223,9 +223,11 @@ class ImportGoogleFitService {
           print("❌ Ошибка создания Activity");
         },
         onSuccess: (activity) async {
+          final userId = activity.user;
+          if (userId == null) return;
           await _createHealthRecordUseCase(
             CreateHealthRecordUseCaseParams(
-              user: activity.user,
+              user: userId,
               activity: activity.id,
               source: "google_fit",
               value: value,
