@@ -676,14 +676,6 @@ class $AssetsImagesGen {
   AssetGenImage get aiPetalVelvet =>
       const AssetGenImage('assets/images/ai_petal_velvet.png');
 
-  /// File path: assets/images/apple_image.png
-  AssetGenImage get appleImage =>
-      const AssetGenImage('assets/images/apple_image.png');
-
-  /// File path: assets/images/apple_watch.png
-  AssetGenImage get appleWatch =>
-      const AssetGenImage('assets/images/apple_watch.png');
-
   /// File path: assets/images/back_image.png
   AssetGenImage get backImage =>
       const AssetGenImage('assets/images/back_image.png');
@@ -715,10 +707,6 @@ class $AssetsImagesGen {
   /// File path: assets/images/bg_sign_up.png
   AssetGenImage get bgSignUp =>
       const AssetGenImage('assets/images/bg_sign_up.png');
-
-  /// File path: assets/images/bluetooth.png
-  AssetGenImage get bluetooth =>
-      const AssetGenImage('assets/images/bluetooth.png');
 
   /// File path: assets/images/connection_logo.png
   AssetGenImage get connectionLogo =>
@@ -757,20 +745,9 @@ class $AssetsImagesGen {
   AssetGenImage get flowerFrame =>
       const AssetGenImage('assets/images/flower_frame.png');
 
-  /// File path: assets/images/garmin.png
-  AssetGenImage get garmin => const AssetGenImage('assets/images/garmin.png');
-
-  /// File path: assets/images/garmin_image.png
-  AssetGenImage get garminImage =>
-      const AssetGenImage('assets/images/garmin_image.png');
-
   /// File path: assets/images/grass_image.png
   AssetGenImage get grassImage =>
       const AssetGenImage('assets/images/grass_image.png');
-
-  /// File path: assets/images/health_check.png
-  AssetGenImage get healthCheck =>
-      const AssetGenImage('assets/images/health_check.png');
 
   /// File path: assets/images/heart.png
   AssetGenImage get heart => const AssetGenImage('assets/images/heart.png');
@@ -817,10 +794,6 @@ class $AssetsImagesGen {
   AssetGenImage get relaxationFrame =>
       const AssetGenImage('assets/images/relaxation_frame.png');
 
-  /// File path: assets/images/search_health.png
-  AssetGenImage get searchHealth =>
-      const AssetGenImage('assets/images/search_health.png');
-
   /// File path: assets/images/voice_access.png
   AssetGenImage get voiceAccess =>
       const AssetGenImage('assets/images/voice_access.png');
@@ -845,17 +818,12 @@ class $AssetsImagesGen {
   SvgGenImage get volniFrame =>
       const SvgGenImage('assets/images/volni_frame.svg');
 
-  /// File path: assets/images/welcome_health.png
-  AssetGenImage get welcomeHealth =>
-      const AssetGenImage('assets/images/welcome_health.png');
+  /// File path: assets/images/whoop.png
+  AssetGenImage get whoop => const AssetGenImage('assets/images/whoop.png');
 
   /// File path: assets/images/whoop_expandd.png
   AssetGenImage get whoopExpandd =>
       const AssetGenImage('assets/images/whoop_expandd.png');
-
-  /// File path: assets/images/whoop_image.png
-  AssetGenImage get whoopImage =>
-      const AssetGenImage('assets/images/whoop_image.png');
 
   /// File path: assets/images/work.png
   AssetGenImage get work => const AssetGenImage('assets/images/work.png');
@@ -875,8 +843,6 @@ class $AssetsImagesGen {
     aiPetal,
     aiPetalDark,
     aiPetalVelvet,
-    appleImage,
-    appleWatch,
     backImage,
     background,
     backgroundUp,
@@ -885,7 +851,6 @@ class $AssetsImagesGen {
     bgSaved,
     bgSignIn,
     bgSignUp,
-    bluetooth,
     connectionLogo,
     connectionWatch,
     dividerLeft,
@@ -896,10 +861,7 @@ class $AssetsImagesGen {
     finance,
     financeDark,
     flowerFrame,
-    garmin,
-    garminImage,
     grassImage,
-    healthCheck,
     heart,
     heartDark,
     howDaisy,
@@ -912,16 +874,14 @@ class $AssetsImagesGen {
     relax,
     relaxDark,
     relaxationFrame,
-    searchHealth,
     voiceAccess,
     voiceCustomCalendar,
     voiceEasiest,
     voiceTodayCalendar,
     voiceTomorrowCalendar,
     volniFrame,
-    welcomeHealth,
+    whoop,
     whoopExpandd,
-    whoopImage,
     work,
     workDark,
     zigzag,
