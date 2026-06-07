@@ -12,11 +12,11 @@ class HealthConnectionRouterImpl implements HealthConnectionRouter {
       context.router.push<String>(BluetoothSearchScreenRoute());
 
   @override
-  void navigateToDeviceConnection({
+  Future<bool?> navigateToDeviceConnection({
     required BuildContext context,
     required bool isGarmin,
   }) {
-    context.router.push(
+    return context.router.push<bool>(
       DeviceConnectionScreenRoute(
         isGarmin: isGarmin,
       ),

@@ -9,10 +9,12 @@ class DashboardHealthScreen extends StatefulWidget {
   const DashboardHealthScreen({
     super.key,
     required this.back,
+    this.home,
     this.onNavigateToConnections,
   });
   final VoidCallback back;
   final VoidCallback? onNavigateToConnections;
+  final VoidCallback? home;
 
   @override
   State<DashboardHealthScreen> createState() => _DashboardHealthScreenState();
@@ -50,6 +52,18 @@ class _DashboardHealthScreenState extends State<DashboardHealthScreen> {
           endTime: now.toUtc(),
           source: _selectedSource,
         ));
+  }
+
+  String get _sourceName {
+    switch (_selectedSource) {
+      case 'whoop':
+        return 'Whoop';
+      case 'garmin':
+        return 'Garmin';
+      case 'native':
+      default:
+        return Platform.isIOS ? 'Apple Health' : 'Google Fit';
+    }
   }
 
   String? get _sourceLabel {
@@ -177,7 +191,7 @@ class _DashboardHealthScreenState extends State<DashboardHealthScreen> {
               return Scaffold(
                 backgroundColor: color.bgColors.bgWhite,
                 appBar: MainTopBar(
-                  onBackPressed: widget.back,
+                  onBackPressed: widget.home,
                   title: locale.health,
                   icon: Padding(
                     padding: EdgeInsets.all(17),
@@ -200,15 +214,15 @@ class _DashboardHealthScreenState extends State<DashboardHealthScreen> {
                               crossAxisAlignment: CrossAxisAlignment.start,
                               children: [
                                 Text(
-                                  locale.overallBodyPerformance,
+                                  locale.yourDataFrom,
                                   style: textStyle.body.oLBody16.copyWith(
                                     color: color.textColors.textSoft400,
                                   ),
                                 ),
                                 Text(
-                                  "0% ${locale.fit}",
+                                  _sourceName,
                                   style: textStyle.body.oLBody16.copyWith(
-                                    fontSize: 36.sp,
+                                    fontSize: 28.sp,
                                   ),
                                 ),
                               ],
@@ -311,13 +325,12 @@ class _DashboardHealthScreenState extends State<DashboardHealthScreen> {
                                           : null)
                                       : _formatMetric(metrics.bloodPressureDiastolic),
                                 ),
-                                EnergyIndicator(
-                                  value: isExternal
-                                      ? (hasExternalData
-                                          ? (healthStats.avgBodyBatteryPct ?? 0) / 100.0
-                                          : 0.0)
-                                      : _energyPercent(metrics.kcalBurned),
-                                ),
+                                if (isExternal)
+                                  EnergyIndicator(
+                                    value: hasExternalData
+                                        ? (healthStats.avgBodyBatteryPct ?? 0) / 100.0
+                                        : 0.0,
+                                  ),
                                 DailyActivity(
                                   hours: isExternal
                                       ? _formatDuration(Duration(
@@ -328,7 +341,10 @@ class _DashboardHealthScreenState extends State<DashboardHealthScreen> {
                                           hasExternalData ? healthStats.totalKcal : null)
                                       : _formatMetric(metrics.kcalBurned),
                                 ),
-                                const ActivitiesType(),
+                                ActivitiesType(
+                                  nativeActivities:
+                                      isExternal ? null : metrics.activities,
+                                ),
                               ],
                             ),
                           ),
@@ -357,11 +373,6 @@ class _DashboardHealthScreenState extends State<DashboardHealthScreen> {
     if (hours > 0 && minutes > 0) return '${hours}h ${minutes}m';
     if (hours > 0) return '${hours}h';
     return '${minutes}m';
-  }
-
-  double _energyPercent(double kcalBurned) {
-    const dailyKcalGoal = 1000.0;
-    return ((kcalBurned / dailyKcalGoal) * 100).clamp(0, 100).toDouble();
   }
 
   HealthDashboardMetrics _metricsForState(HealthDashboardState state) {

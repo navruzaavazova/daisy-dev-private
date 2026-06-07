@@ -54,6 +54,15 @@ class _HealthConnectionState extends State<HealthConnection> {
     );
   }
 
+  void _showDisconnected(BuildContext context) {
+    ScaffoldMessenger.of(context).showSnackBar(
+      const SnackBar(
+        content: Text('Device disconnected'),
+        duration: Duration(seconds: 3),
+      ),
+    );
+  }
+
   void _trySetMain(BuildContext context, HealthProviderModel provider) {
     showDialog<void>(
       context: context,
@@ -80,9 +89,75 @@ class _HealthConnectionState extends State<HealthConnection> {
     );
   }
 
+  void _tryDisconnect(
+    BuildContext context, {
+    required String deviceName,
+    required VoidCallback onConfirm,
+  }) {
+    showDialog<void>(
+      context: context,
+      builder: (_) => AlertDialog(
+        title: Center(
+          child: Text(
+            'Disconnect $deviceName?',
+          ),
+        ),
+        actions: [
+          TextButton(
+            onPressed: () => Navigator.pop(context),
+            child: const Text(
+              'Cancel',
+              style: TextStyle(
+                color: Colors.black,
+              ),
+            ),
+          ),
+          TextButton(
+            onPressed: () {
+              Navigator.pop(context);
+              onConfirm();
+            },
+            child: const Text(
+              'Confirm',
+              style: TextStyle(
+                color: Colors.black,
+              ),
+            ),
+          ),
+        ],
+      ),
+    );
+  }
+
   Future<void> _onAddNativeHealth() async {
     await widget.router.navigateToHealthDashboard(context);
     if (mounted) _refreshNativePermission();
+  }
+
+  Future<void> _onConnectDevice(
+    BuildContext context, {
+    required bool isGarmin,
+  }) async {
+    final connected = await widget.router.navigateToDeviceConnection(
+      context: context,
+      isGarmin: isGarmin,
+    );
+    if (!context.mounted || connected != true) return;
+
+    // Single providers refresh after a successful webview connection.
+    context.read<GetHealthProvidersBloc>().add(const SetGetHealthProvidersEvent());
+
+    await showModalBottomSheet<void>(
+      context: context,
+      backgroundColor: Colors.transparent,
+      barrierColor: Colors.black.withValues(alpha: 0.5),
+      isScrollControlled: true,
+      builder: (sheetContext) => AccountAdded(
+        isSuccess: true,
+        title: context.healthLocale.connectionPending,
+        goDashboard: () => Navigator.of(sheetContext).pop(),
+      ),
+    );
   }
 
   @override
@@ -116,8 +191,7 @@ class _HealthConnectionState extends State<HealthConnection> {
             storage.saveWhoopSynced(whoop?.isSynced ?? false);
 
             final synced = providers
-                .where((e) =>
-                    e.isSynced && (e.provider == 'garmin' || e.provider == 'whoop'))
+                .where((e) => e.isSynced && (e.provider == 'garmin' || e.provider == 'whoop'))
                 .toList();
             if (synced.length == 1 && !synced.first.isMain) {
               context.read<GetHealthProvidersBloc>().add(PatchHealthProviderEvent(
@@ -130,8 +204,7 @@ class _HealthConnectionState extends State<HealthConnection> {
         ),
         BlocListener<GetHealthProvidersBloc, GetHealthProvidersState>(
           listenWhen: (prev, curr) =>
-              prev.patchStatus != curr.patchStatus &&
-              curr.patchStatus == Statuses.success,
+              prev.patchStatus != curr.patchStatus && curr.patchStatus == Statuses.success,
           listener: (context, state) {
             final storage = GetIt.instance<HealthSyncSourceStorage>();
             if (state.patchedProvider == 'garmin') {
@@ -212,11 +285,14 @@ class _HealthConnectionState extends State<HealthConnection> {
                               bgColor: color.bgColors.bgWhite,
                               child: BlocBuilder<GetHealthProvidersBloc, GetHealthProvidersState>(
                                 builder: (context, state) {
-                                  final isGarminSynced =
-                                      state.providers?.any((e) => e.provider == 'garmin' && e.isSynced) ?? false;
-                                  final isWhoopSynced =
-                                      state.providers?.any((e) => e.provider == 'whoop' && e.isSynced) ?? false;
-                                  final hasAnyDevice = _nativeHealthLinked || isGarminSynced || isWhoopSynced;
+                                  final isGarminSynced = state.providers
+                                          ?.any((e) => e.provider == 'garmin' && e.isSynced) ??
+                                      false;
+                                  final isWhoopSynced = state.providers
+                                          ?.any((e) => e.provider == 'whoop' && e.isSynced) ??
+                                      false;
+                                  final hasAnyDevice =
+                                      _nativeHealthLinked || isGarminSynced || isWhoopSynced;
 
                                   HealthProviderModel? findMain(String name) {
                                     try {
@@ -271,7 +347,8 @@ class _HealthConnectionState extends State<HealthConnection> {
                                           child: Text(
                                             locale.noDevicesFound,
                                             style: textStyle.body.sfRBody14.copyWith(
-                                              color: color.textColors.textBlack.withValues(alpha: 0.6),
+                                              color:
+                                                  color.textColors.textBlack.withValues(alpha: 0.6),
                                             ),
                                             textAlign: TextAlign.center,
                                           ),
@@ -291,14 +368,17 @@ class _HealthConnectionState extends State<HealthConnection> {
                                           mainAxisAlignment: MainAxisAlignment.spaceBetween,
                                           children: [
                                             Text(
-                                              locale.connectFitnessPal,
+                                              hasAnyDevice
+                                                  ? locale.goToDashboard
+                                                  : locale.connectFitnessPal,
                                               style: textStyle.body.cDMBody16.copyWith(
                                                 color: color.textColors.textBrand900,
                                               ),
                                             ),
                                             if (hasAnyDevice)
                                               GestureDetector(
-                                                onTap: () => widget.router.navigateToHealthDashboard(context),
+                                                onTap: () => widget.router
+                                                    .navigateToHealthDashboard(context),
                                                 child: CommonContainer(
                                                   borderRadius: 26.5,
                                                   width: 40.w,
@@ -371,6 +451,34 @@ class _HealthConnectionState extends State<HealthConnection> {
                                               }
                                             },
                                           ),
+                                          BlocListener<GarminSyncBloc, GarminSyncState>(
+                                            listenWhen: (prev, curr) =>
+                                                prev.disconnectStatus != curr.disconnectStatus,
+                                            listener: (context, state) {
+                                              if (state.disconnectStatus.isSuccess) {
+                                                context
+                                                    .read<GetHealthProvidersBloc>()
+                                                    .add(const SetGetHealthProvidersEvent());
+                                                _showDisconnected(context);
+                                              } else if (state.disconnectStatus.isError) {
+                                                _showSyncError(context);
+                                              }
+                                            },
+                                          ),
+                                          BlocListener<WhoopSyncBloc, WhoopSyncState>(
+                                            listenWhen: (prev, curr) =>
+                                                prev.disconnectStatus != curr.disconnectStatus,
+                                            listener: (context, state) {
+                                              if (state.disconnectStatus.isSuccess) {
+                                                context
+                                                    .read<GetHealthProvidersBloc>()
+                                                    .add(const SetGetHealthProvidersEvent());
+                                                _showDisconnected(context);
+                                              } else if (state.disconnectStatus.isError) {
+                                                _showSyncError(context);
+                                              }
+                                            },
+                                          ),
                                         ],
                                         child: Column(
                                           spacing: 10.h,
@@ -415,12 +523,21 @@ class _HealthConnectionState extends State<HealthConnection> {
                                                   spacing: 10.h,
                                                   children: [
                                                     ServiceCard(
-                                                      onDelete: () {},
+                                                      onDelete: () {
+                                                        if (whoop == null) return;
+                                                        _tryDisconnect(
+                                                          context,
+                                                          deviceName: locale.whoopFitness,
+                                                          onConfirm: () =>
+                                                              context.read<WhoopSyncBloc>().add(
+                                                                    const DisconnectWhoopSyncEvent(),
+                                                                  ),
+                                                        );
+                                                      },
                                                       onAddAccount: whoop != null
                                                           ? null
-                                                          : () => widget.router
-                                                                  .navigateToDeviceConnection(
-                                                                context: context,
+                                                          : () => _onConnectDevice(
+                                                                context,
                                                                 isGarmin: false,
                                                               ),
                                                       onSyncToggle: whoop != null
@@ -444,12 +561,21 @@ class _HealthConnectionState extends State<HealthConnection> {
                                                       watchModel: locale.linkServices,
                                                     ),
                                                     ServiceCard(
-                                                      onDelete: () {},
+                                                      onDelete: () {
+                                                        if (garmin == null) return;
+                                                        _tryDisconnect(
+                                                          context,
+                                                          deviceName: locale.garminHealth,
+                                                          onConfirm: () =>
+                                                              context.read<GarminSyncBloc>().add(
+                                                                    const DisconnectGarminSyncEvent(),
+                                                                  ),
+                                                        );
+                                                      },
                                                       onAddAccount: garmin != null
                                                           ? null
-                                                          : () => widget.router
-                                                                  .navigateToDeviceConnection(
-                                                                context: context,
+                                                          : () => _onConnectDevice(
+                                                                context,
                                                                 isGarmin: true,
                                                               ),
                                                       onSyncToggle: garmin != null

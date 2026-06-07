@@ -448,6 +448,12 @@ abstract class L10n {
   /// **'Fit'**
   String get fit;
 
+  /// No description provided for @yourDataFrom.
+  ///
+  /// In en, this message translates to:
+  /// **'Your data from'**
+  String get yourDataFrom;
+
   /// No description provided for @heartPressure.
   ///
   /// In en, this message translates to:

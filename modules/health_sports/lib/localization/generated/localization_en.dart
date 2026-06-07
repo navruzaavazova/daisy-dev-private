@@ -192,6 +192,9 @@ class L10nEn extends L10n {
   String get fit => 'Fit';
 
   @override
+  String get yourDataFrom => 'Your data from';
+
+  @override
   String get heartPressure => 'Heart pressure';
 
   @override

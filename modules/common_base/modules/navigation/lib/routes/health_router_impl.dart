@@ -48,9 +48,7 @@ class HealthRouterImpl implements HealthRouter {
 
   @override
   void navigateToActivities(
-          {required BuildContext context,
-          required int categoryId,
-          required String categoryName}) =>
+          {required BuildContext context, required int categoryId, required String categoryName}) =>
       context.router.push(ActivitiesScreenRoute(
         categoryId: categoryId,
         categoryName: categoryName,
@@ -59,5 +57,13 @@ class HealthRouterImpl implements HealthRouter {
   @override
   void navigateToHealthConnection(BuildContext context) => context.router.push(
         HealthConnectionScreenRoute(),
+      );
+
+  @override
+  void navigateToHome({required BuildContext context, required skipVerify}) =>
+      context.router.replace(
+        HomeScreenRoute(
+          skipVerify: skipVerify,
+        ),
       );
 }

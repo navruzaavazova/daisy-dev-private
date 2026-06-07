@@ -34,4 +34,7 @@ class GarminRepositoryImpl implements GarminRepository {
 
     return data.toEntity();
   }
+
+  @override
+  Future<void> garminDisconnect() => _remoteDataSource.garminDisconnect();
 }

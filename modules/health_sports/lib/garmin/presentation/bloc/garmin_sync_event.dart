@@ -12,3 +12,7 @@ class SyncGarminSyncEvent extends GarminSyncEvent {
 class UnsyncGarminSyncEvent extends GarminSyncEvent {
   const UnsyncGarminSyncEvent();
 }
+
+class DisconnectGarminSyncEvent extends GarminSyncEvent {
+  const DisconnectGarminSyncEvent();
+}

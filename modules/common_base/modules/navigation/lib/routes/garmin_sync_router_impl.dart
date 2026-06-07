@@ -9,7 +9,7 @@ class GarminSyncRouterImpl implements GarminSyncRouter {
       context.router.push(GarminWebViewScreenRoute(url: url));
 
   @override
-  void back(BuildContext context) => context.router.pop();
+  void back(BuildContext context) => context.router.pop(true);
 
   @override
   void navigateToHealthDashboard(BuildContext context) => context.router.replace(HealthScreenRoute(

@@ -17,7 +17,6 @@ class GarminSync extends StatefulWidget {
 class _GarminSyncState extends State<GarminSync> {
   final TextEditingController _emailController = TextEditingController();
   ValidationState _emailValidationState = ValidationState.normal;
-  bool _showAccountAdded = false;
 
   static final _emailRegex = RegExp(
     r'^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}$',
@@ -70,7 +69,9 @@ class _GarminSyncState extends State<GarminSync> {
                   if (url != null && context.mounted) {
                     await widget.router.navigateToGarminWebView(context, url);
                     if (context.mounted) {
-                      setState(() => _showAccountAdded = true);
+                      // pop device_connection(true) -> back to HealthConnection,
+                      // which shows the AccountAdded modal and refreshes providers.
+                      widget.router.back(context);
                     }
                   }
                 } else if (state.status.isError) {
@@ -86,15 +87,6 @@ class _GarminSyncState extends State<GarminSync> {
                 }
               },
               builder: (context, state) {
-                if (_showAccountAdded) {
-                  return Expanded(
-                    child: AccountAdded(
-                      isSuccess: true,
-                      title: locale.connectionPending,
-                      goDashboard: () => widget.router.back(context),
-                    ),
-                  );
-                }
                 return Expanded(
                   child: LayoutBuilder(
                     builder: (context, constraints) {

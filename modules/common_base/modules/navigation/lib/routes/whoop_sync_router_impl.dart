@@ -9,5 +9,5 @@ class WhoopSyncRouterImpl implements WhoopSyncRouter {
       context.router.push(GarminWebViewScreenRoute(url: url));
 
   @override
-  void back(BuildContext context) => context.router.pop();
+  void back(BuildContext context) => context.router.pop(true);
 }

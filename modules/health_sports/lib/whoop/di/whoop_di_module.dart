@@ -33,6 +33,11 @@ class WhoopDiModule extends BaseDiModule {
         repository: getIt<WhoopRepository>(),
       ),
     );
+    getIt.registerFactory<WhoopDisconnectUseCase>(
+      () => WhoopDisconnectUseCase(
+        repository: getIt<WhoopRepository>(),
+      ),
+    );
 
     getIt.registerFactory<WhoopUrlBloc>(
       () => WhoopUrlBloc(
@@ -43,6 +48,7 @@ class WhoopDiModule extends BaseDiModule {
       () => WhoopSyncBloc(
         syncUseCase: getIt<WhoopSyncUseCase>(),
         unsyncUseCase: getIt<WhoopUnsyncUseCase>(),
+        disconnectUseCase: getIt<WhoopDisconnectUseCase>(),
       ),
     );
   }

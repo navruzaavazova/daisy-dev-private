@@ -19,8 +19,7 @@ class Endpoints {
 
   /// Documentation
   static const documents = '/api/v1/legal/documents/';
-  static String documentCurrent(String slug) =>
-      '/api/v1/legal/documents/$slug/current/';
+  static String documentCurrent(String slug) => '/api/v1/legal/documents/$slug/current/';
   static const submitDocument = '/api/v1/onboarding/submit/';
 
   /// Auth with Apple and Google
@@ -28,14 +27,10 @@ class Endpoints {
   static const authGoogle = '/api/v1/accounts/auth/google/';
 
   /// Forgot Password
-  static const requestResetPasswordOtp =
-      '/api/v1/accounts/password/reset/request/';
-  static const requestResetPasswordOtpResend =
-      '/api/v1/accounts/password/reset/resend-otp/';
-  static const verifyResetPasswordOtp =
-      '/api/v1/accounts/password/reset/verify-otp/';
-  static const resetPasswordConfirm =
-      '/api/v1/accounts/password/reset/confirm/';
+  static const requestResetPasswordOtp = '/api/v1/accounts/password/reset/request/';
+  static const requestResetPasswordOtpResend = '/api/v1/accounts/password/reset/resend-otp/';
+  static const verifyResetPasswordOtp = '/api/v1/accounts/password/reset/verify-otp/';
+  static const resetPasswordConfirm = '/api/v1/accounts/password/reset/confirm/';
 
   ///Log out
   static const logOut = '/api/v1/accounts/logout/';
@@ -52,25 +47,18 @@ class Endpoints {
   static const stripePrice = '/api/v1/billing/stripe/prices/';
   static const stripeSecrets = '/api/v1/billing/stripe/secrets/';
   static const subscriptionCreate = '/api/v1/billing/stripe/subscription/';
-  static const subscriptionResume =
-      '/api/v1/billing/stripe/subscription/resume/';
-  static const subscriptionCancel =
-      '/api/v1/billing/stripe/subscription/cancel/';
-  static const paymentMethodUpdate =
-      '/api/v1/billing/stripe/payment-method/update/';
+  static const subscriptionResume = '/api/v1/billing/stripe/subscription/resume/';
+  static const subscriptionCancel = '/api/v1/billing/stripe/subscription/cancel/';
+  static const paymentMethodUpdate = '/api/v1/billing/stripe/payment-method/update/';
   static const invoiceUpcoming = '/api/v1/billing/stripe/invoice/upcoming/';
   static const stripeWebhook = '/api/v1/billing/stripe/subscription/webhook/';
 
   //Google calendar
-  static const calendarAuthCode =
-      '/api/v1/accounts/auth/google/authorization-token/';
+  static const calendarAuthCode = '/api/v1/accounts/auth/google/authorization-token/';
   static const calendarList = '/api/v1/calendars/google/';
-  static const importGoogleCalendarEvents =
-      '/api/v1/calendars/google/{calendar_id}/import-events/';
-  static const googleCalendarSync =
-      '/api/v1/calendars/google/{calendar_id}/sync/';
-  static const googleCalendarUnSync =
-      '/api/v1/calendars/google/{calendar_id}/unsync/';
+  static const importGoogleCalendarEvents = '/api/v1/calendars/google/{calendar_id}/import-events/';
+  static const googleCalendarSync = '/api/v1/calendars/google/{calendar_id}/sync/';
+  static const googleCalendarUnSync = '/api/v1/calendars/google/{calendar_id}/unsync/';
 
   //Goals
   static const goals = '/api/v1/goals/';
@@ -113,8 +101,7 @@ class Endpoints {
   //Interaction Logs
   static const interactionLogs = '/api/v1/interaction-logs/';
 
-  static const interactionLogsBulkDelete =
-      '/api/v1/interaction-logs/bulk-delete/';
+  static const interactionLogsBulkDelete = '/api/v1/interaction-logs/bulk-delete/';
 
   //Voice Assistant
   static const voiceCrud = '/api/v1/assistant/voice-crud/';
@@ -140,16 +127,17 @@ class Endpoints {
   //Garmin
 
   static const garminAuthUrl = '/api/v1/health/garmin/auth-url/';
-  static const garminImportActivities =
-      '/api/ v1/health/garmin/import-activities/';
+  static const garminImportActivities = '/api/ v1/health/garmin/import-activities/';
   static const garminSync = '/api/v1/health/garmin/sync/';
   static const garminUnsync = '/api/v1/health/garmin/unsync/';
+  static const garminDisconnect = '/api/v1/health/garmin/disconnect/';
 
   //Whoop
   static const whoopAuthUrl = '/api/v1/health/whoop/auth-url/';
   static const whoopImportWorkouts = '/api/v1/health/whoop/import-workouts/';
   static const whoopSync = '/api/v1/health/whoop/sync/';
   static const whoopUnsync = '/api/v1/health/whoop/unsync/';
+  static const whoopDisconnect = '/api/v1/health/whoop/disconnect/';
 
   //Health providers
   static const healthProvider = '/api/v1/health/health-data-providers/';

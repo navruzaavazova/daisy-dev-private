@@ -7,11 +7,11 @@ class _ActivityData {
   const _ActivityData({
     required this.index,
     required this.icon,
-
     required this.deviceName,
     required this.title,
     required this.smallText,
-    required this.activity,
+    required this.dialogTitle,
+    required this.records,
     this.subTitle,
     this.iconBgColor,
   });
@@ -21,13 +21,19 @@ class _ActivityData {
   final String deviceName;
   final String title;
   final String smallText;
-  final ActivityResponseModel activity;
+  final String dialogTitle;
+  final List<NativeActivityRecordItem> records;
   final String? subTitle;
   final Color? iconBgColor;
 }
 
 class ActivitiesType extends StatefulWidget {
-  const ActivitiesType({super.key});
+  const ActivitiesType({super.key, this.nativeActivities});
+
+  /// Если задано — виджет работает в native-режиме: строит карточки из
+  /// данных устройства (Apple Health / Google Fit) и не обращается к
+  /// [GetActivitiesBloc]. Иначе — backend-режим (активности с сервера).
+  final List<NativeActivityGroup>? nativeActivities;
 
   @override
   State<ActivitiesType> createState() => _ActivitiesTypeState();
@@ -39,9 +45,12 @@ class _ActivitiesTypeState extends State<ActivitiesType> {
 
   int _selectedIndex = 0;
 
+  bool get _isNativeMode => widget.nativeActivities != null;
+
   @override
   void initState() {
     super.initState();
+    if (_isNativeMode) return;
     Future.microtask(() {
       if (!mounted) return;
       final now = DateTime.now();
@@ -56,10 +65,32 @@ class _ActivitiesTypeState extends State<ActivitiesType> {
   }
 
   @override
+  void didUpdateWidget(covariant ActivitiesType oldWidget) {
+    super.didUpdateWidget(oldWidget);
+    // Сброс выбора при переключении источника, чтобы индекс не залипал.
+    if (oldWidget.nativeActivities != widget.nativeActivities) {
+      _selectedIndex = 0;
+    }
+  }
+
+  @override
   Widget build(BuildContext context) {
     final color = context.themes.colors;
     final textStyle = context.themes.textStyles;
     final icon = Assets.icons;
+
+    if (_isNativeMode) {
+      final groups = widget.nativeActivities ?? const [];
+      if (groups.isEmpty) return const SizedBox.shrink();
+
+      final dataList = groups
+          .asMap()
+          .entries
+          .map((e) => _buildNativeActivityData(e.key, e.value, color, icon))
+          .toList();
+
+      return _buildCards(dataList, textStyle, color);
+    }
 
     return BlocBuilder<GetActivitiesBloc, GetActivitiesState>(
       builder: (context, state) {
@@ -82,85 +113,93 @@ class _ActivitiesTypeState extends State<ActivitiesType> {
           return _buildActivityData(entry.key, entry.value, color, icon);
         }).toList();
 
-        final safeIndex = _selectedIndex.clamp(0, dataList.length - 1);
-        final selectedActivity = dataList[safeIndex];
-        final smallActivities =
-            dataList.asMap().entries.where((e) => e.key != safeIndex).map((e) => e.value).toList();
+        return _buildCards(dataList, textStyle, color);
+      },
+    );
+  }
 
-        return Column(
-          spacing: 13.h,
-          children: [
-            AnimatedSwitcher(
-              duration: _animationDuration,
-              switchInCurve: _animationCurve,
-              switchOutCurve: _animationCurve,
-              layoutBuilder: (currentChild, previousChildren) {
-                return Stack(
-                  alignment: Alignment.center,
-                  children: [
-                    ...previousChildren,
-                    if (currentChild != null) currentChild,
-                  ],
-                );
-              },
-              transitionBuilder: (child, animation) {
-                final curvedAnimation = CurvedAnimation(
-                  parent: animation,
-                  curve: _animationCurve,
-                );
-                return FadeTransition(
-                  opacity: curvedAnimation,
-                  child: ScaleTransition(
-                    scale: Tween<double>(begin: 0.96, end: 1).animate(curvedAnimation),
-                    child: child,
-                  ),
-                );
-              },
-              child: _LargeActivityCard(
-                key: ValueKey(selectedActivity.index),
-                activity: selectedActivity,
-                onChevronTap: () => _showHealthRecordsDialog(context, selectedActivity),
-                textStyle: textStyle,
-                color: color,
+  Widget _buildCards(
+    List<_ActivityData> dataList,
+    AppThemeTextStyles textStyle,
+    AppThemeColors color,
+  ) {
+    final safeIndex = _selectedIndex.clamp(0, dataList.length - 1);
+    final selectedActivity = dataList[safeIndex];
+    final smallActivities =
+        dataList.asMap().entries.where((e) => e.key != safeIndex).map((e) => e.value).toList();
+
+    return Column(
+      spacing: 13.h,
+      children: [
+        AnimatedSwitcher(
+          duration: _animationDuration,
+          switchInCurve: _animationCurve,
+          switchOutCurve: _animationCurve,
+          layoutBuilder: (currentChild, previousChildren) {
+            return Stack(
+              alignment: Alignment.center,
+              children: [
+                ...previousChildren,
+                if (currentChild != null) currentChild,
+              ],
+            );
+          },
+          transitionBuilder: (child, animation) {
+            final curvedAnimation = CurvedAnimation(
+              parent: animation,
+              curve: _animationCurve,
+            );
+            return FadeTransition(
+              opacity: curvedAnimation,
+              child: ScaleTransition(
+                scale: Tween<double>(begin: 0.96, end: 1).animate(curvedAnimation),
+                child: child,
               ),
-            ),
-            if (smallActivities.isNotEmpty)
-              SingleChildScrollView(
-                scrollDirection: Axis.horizontal,
-                child: Row(
-                  spacing: 8.w,
-                  children: smallActivities.map((data) {
-                    return AnimatedSwitcher(
-                      duration: _animationDuration,
-                      switchInCurve: _animationCurve,
-                      switchOutCurve: _animationCurve,
-                      transitionBuilder: (child, animation) {
-                        final curvedAnimation = CurvedAnimation(
-                          parent: animation,
-                          curve: _animationCurve,
-                        );
-                        return FadeTransition(
-                          opacity: curvedAnimation,
-                          child: ScaleTransition(
-                            scale: Tween<double>(begin: 0.88, end: 1).animate(curvedAnimation),
-                            child: child,
-                          ),
-                        );
-                      },
-                      child: _SmallActivityCard(
-                        key: ValueKey(data.index),
-                        activity: data,
-                        onTap: () => _selectActivity(data.index),
-                        textStyle: textStyle,
-                        color: color,
+            );
+          },
+          child: _LargeActivityCard(
+            key: ValueKey(selectedActivity.index),
+            activity: selectedActivity,
+            onChevronTap: () => _showHealthRecordsDialog(context, selectedActivity),
+            textStyle: textStyle,
+            color: color,
+          ),
+        ),
+        if (smallActivities.isNotEmpty)
+          SingleChildScrollView(
+            scrollDirection: Axis.horizontal,
+            child: Row(
+              spacing: 8.w,
+              children: smallActivities.map((data) {
+                return AnimatedSwitcher(
+                  duration: _animationDuration,
+                  switchInCurve: _animationCurve,
+                  switchOutCurve: _animationCurve,
+                  transitionBuilder: (child, animation) {
+                    final curvedAnimation = CurvedAnimation(
+                      parent: animation,
+                      curve: _animationCurve,
+                    );
+                    return FadeTransition(
+                      opacity: curvedAnimation,
+                      child: ScaleTransition(
+                        scale: Tween<double>(begin: 0.88, end: 1).animate(curvedAnimation),
+                        child: child,
                       ),
                     );
-                  }).toList(),
-                ),
-              ),
-          ],
-        );
-      },
+                  },
+                  child: _SmallActivityCard(
+                    key: ValueKey(data.index),
+                    activity: data,
+                    onTap: () => _selectActivity(data.index),
+                    textStyle: textStyle,
+                    color: color,
+                  ),
+                );
+              }).toList(),
+            ),
+          ),
+      ],
     );
   }
 
@@ -186,8 +225,16 @@ class _ActivitiesTypeState extends State<ActivitiesType> {
     final unit = firstRecord?.unitDisplay ?? firstRecord?.unit ?? '';
     final deviceName = firstRecord?.sourceDisplay ?? '';
 
-    final titleSuffix = value.isNotEmpty ? '. $value $unit' : '';
+    final titleSuffix = value.isNotEmpty ? '$value $unit' : '';
     final title = (activity.title ?? '').trim();
+
+    final dialogRecords = (records ?? [])
+        .map((r) => NativeActivityRecordItem(
+              valueText:
+                  r.value % 1 == 0 ? r.value.toStringAsFixed(0) : r.value.toStringAsFixed(1),
+              unit: r.unitDisplay,
+            ))
+        .toList();
 
     return _ActivityData(
       index: index,
@@ -197,7 +244,28 @@ class _ActivitiesTypeState extends State<ActivitiesType> {
       title: title,
       subTitle: titleSuffix,
       smallText: activity.subCategoryDisplay,
-      activity: activity,
+      dialogTitle: activity.title ?? activity.subCategoryDisplay,
+      records: dialogRecords,
+    );
+  }
+
+  _ActivityData _buildNativeActivityData(
+    int index,
+    NativeActivityGroup group,
+    AppThemeColors color,
+    $AssetsIconsGen icon,
+  ) {
+    final unitSuffix = group.unit.isNotEmpty ? ' ${group.unit}' : '';
+    return _ActivityData(
+      index: index,
+      icon: _iconForSubCategory(group.key, icon),
+      iconBgColor: _bgColorForSubCategory(group.key, color),
+      deviceName: '',
+      title: group.title,
+      subTitle: '. ${group.valueText}$unitSuffix',
+      smallText: group.title,
+      dialogTitle: group.title,
+      records: group.records,
     );
   }
 
@@ -210,8 +278,11 @@ class _ActivitiesTypeState extends State<ActivitiesType> {
         lower.contains('team')) {
       return icons.icDumbbell;
     }
-    if (lower.contains('nutrition')) {
+    if (lower.contains('nutrition') || lower.contains('calorie')) {
       return icons.icFire2;
+    }
+    if (lower.contains('heart')) {
+      return icons.icHeart;
     }
     if (lower.contains('yoga') ||
         lower.contains('sleep') ||
@@ -235,7 +306,7 @@ class _ActivitiesTypeState extends State<ActivitiesType> {
         lower.contains('team')) {
       return color.button.blue100;
     }
-    if (lower.contains('nutrition')) {
+    if (lower.contains('nutrition') || lower.contains('calorie')) {
       return color.button.teal200;
     }
     if (lower.contains('yoga') ||
@@ -245,15 +316,15 @@ class _ActivitiesTypeState extends State<ActivitiesType> {
         lower.contains('stretch') ||
         lower.contains('recovery') ||
         lower.contains('battery') ||
-        lower.contains('blood')) {
+        lower.contains('blood') ||
+        lower.contains('heart')) {
       return color.button.brown100;
     }
     return null;
   }
 
   void _showHealthRecordsDialog(BuildContext context, _ActivityData data) {
-    final records = data.activity.healthRecords ?? [];
-    final activityTitle = data.activity.title ?? data.activity.subCategoryDisplay;
+    final records = data.records;
     final textStyle = context.themes.textStyles;
     final color = context.themes.colors;
 
@@ -262,7 +333,7 @@ class _ActivitiesTypeState extends State<ActivitiesType> {
       builder: (_) => AlertDialog(
         backgroundColor: color.bgColors.bgWhite,
         title: Text(
-          'HealthRecords of "$activityTitle":',
+          'HealthRecords of "${data.dialogTitle}":',
           style: textStyle.body.oRBody14.copyWith(
             color: color.textColors.textStrong950,
             fontWeight: FontWeight.w600,
@@ -279,12 +350,11 @@ class _ActivitiesTypeState extends State<ActivitiesType> {
                 mainAxisSize: MainAxisSize.min,
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: records.map((r) {
-                  final display =
-                      r.value % 1 == 0 ? r.value.toStringAsFixed(0) : r.value.toStringAsFixed(1);
+                  final unitSuffix = r.unit.isNotEmpty ? ' ${r.unit}' : '';
                   return Padding(
                     padding: EdgeInsets.only(bottom: 4.h),
                     child: Text(
-                      '$display ${r.unitDisplay}',
+                      '${r.valueText}$unitSuffix',
                       style: textStyle.body.oRBody14.copyWith(
                         color: color.textColors.textSub600,
                       ),

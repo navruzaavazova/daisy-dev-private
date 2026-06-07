@@ -29,6 +29,9 @@ class WhoopRepositoryImpl implements WhoopRepository {
   }
 
   @override
+  Future<void> whoopDisconnect() => _remoteDataSource.whoopDisconnect();
+
+  @override
   Future<WhoopUrlModel> whoopUrl() async {
     final result = await _remoteDataSource.whoopAuthUrl();
     final data = result;

@@ -40,4 +40,8 @@ class WhoopRemoteDataSource {
 
     return result.data;
   }
+
+  Future<void> whoopDisconnect() async {
+    await _apiService.delete<void>(Endpoints.whoopDisconnect);
+  }
 }

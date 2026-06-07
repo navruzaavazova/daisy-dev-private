@@ -12,7 +12,7 @@ abstract class HealthRouter {
     required int activityId,
     required int user,
   });
- void navigateToEvents({
+  void navigateToEvents({
     required BuildContext context,
     required String categoryName,
     required int categoryId,
@@ -24,4 +24,8 @@ abstract class HealthRouter {
   });
 
   void navigateToHealthConnection(BuildContext context);
+  void navigateToHome({
+    required BuildContext context,
+    required skipVerify,
+  });
 }

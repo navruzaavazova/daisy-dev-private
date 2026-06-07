@@ -50,6 +50,7 @@ class AccountAdded extends StatelessWidget {
                   isSuccess ? locale.allSet : locale.accountDontLinked,
                   style: textStyle.body.sfMBody20.copyWith(
                     fontWeight: FontWeight.w300,
+                    fontSize: 18.sp,
                   ),
                 ),
                 SizedBox(height: 5.h),
@@ -58,7 +59,7 @@ class AccountAdded extends StatelessWidget {
                     title,
                     textAlign: TextAlign.center,
                     style: textStyle.body.cDSBBody18.copyWith(
-                      fontSize: 20.sp,
+                      fontSize: 18.sp,
                     ),
                   ),
                 ),

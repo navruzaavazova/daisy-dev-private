@@ -33,6 +33,11 @@ class GarminDiModule extends BaseDiModule {
         repository: getIt<GarminRepository>(),
       ),
     );
+    getIt.registerFactory<GarminDisconnectUseCase>(
+      () => GarminDisconnectUseCase(
+        repository: getIt<GarminRepository>(),
+      ),
+    );
 
     getIt.registerFactory<GarminAuthUrlBloc>(
       () => GarminAuthUrlBloc(
@@ -43,6 +48,7 @@ class GarminDiModule extends BaseDiModule {
       () => GarminSyncBloc(
         syncUseCase: getIt<GarminSyncUseCase>(),
         unsyncUseCase: getIt<GarminUnsyncUseCase>(),
+        disconnectUseCase: getIt<GarminDisconnectUseCase>(),
       ),
     );
   }

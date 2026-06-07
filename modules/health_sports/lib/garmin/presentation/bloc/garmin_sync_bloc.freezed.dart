@@ -17,6 +17,7 @@ mixin _$GarminSyncState {
   Failure? get error;
   GarminModel? get url;
   Statuses get status;
+  Statuses get disconnectStatus;
 
   /// Create a copy of GarminSyncState
   /// with the given fields replaced by the non-null parameter values.
@@ -33,15 +34,18 @@ mixin _$GarminSyncState {
             other is GarminSyncState &&
             (identical(other.error, error) || other.error == error) &&
             (identical(other.url, url) || other.url == url) &&
-            (identical(other.status, status) || other.status == status));
+            (identical(other.status, status) || other.status == status) &&
+            (identical(other.disconnectStatus, disconnectStatus) ||
+                other.disconnectStatus == disconnectStatus));
   }
 
   @override
-  int get hashCode => Object.hash(runtimeType, error, url, status);
+  int get hashCode =>
+      Object.hash(runtimeType, error, url, status, disconnectStatus);
 
   @override
   String toString() {
-    return 'GarminSyncState(error: $error, url: $url, status: $status)';
+    return 'GarminSyncState(error: $error, url: $url, status: $status, disconnectStatus: $disconnectStatus)';
   }
 }
 
@@ -51,7 +55,11 @@ abstract mixin class $GarminSyncStateCopyWith<$Res> {
           GarminSyncState value, $Res Function(GarminSyncState) _then) =
       _$GarminSyncStateCopyWithImpl;
   @useResult
-  $Res call({Failure? error, GarminModel? url, Statuses status});
+  $Res call(
+      {Failure? error,
+      GarminModel? url,
+      Statuses status,
+      Statuses disconnectStatus});
 }
 
 /// @nodoc
@@ -70,6 +78,7 @@ class _$GarminSyncStateCopyWithImpl<$Res>
     Object? error = freezed,
     Object? url = freezed,
     Object? status = null,
+    Object? disconnectStatus = null,
   }) {
     return _then(_self.copyWith(
       error: freezed == error
@@ -83,6 +92,10 @@ class _$GarminSyncStateCopyWithImpl<$Res>
       status: null == status
           ? _self.status
           : status // ignore: cast_nullable_to_non_nullable
+              as Statuses,
+      disconnectStatus: null == disconnectStatus
+          ? _self.disconnectStatus
+          : disconnectStatus // ignore: cast_nullable_to_non_nullable
               as Statuses,
     ));
   }
@@ -181,14 +194,16 @@ extension GarminSyncStatePatterns on GarminSyncState {
 
   @optionalTypeArgs
   TResult maybeWhen<TResult extends Object?>(
-    TResult Function(Failure? error, GarminModel? url, Statuses status)?
+    TResult Function(Failure? error, GarminModel? url, Statuses status,
+            Statuses disconnectStatus)?
         $default, {
     required TResult orElse(),
   }) {
     final _that = this;
     switch (_that) {
       case _GarminSyncState() when $default != null:
-        return $default(_that.error, _that.url, _that.status);
+        return $default(
+            _that.error, _that.url, _that.status, _that.disconnectStatus);
       case _:
         return orElse();
     }
@@ -209,13 +224,15 @@ extension GarminSyncStatePatterns on GarminSyncState {
 
   @optionalTypeArgs
   TResult when<TResult extends Object?>(
-    TResult Function(Failure? error, GarminModel? url, Statuses status)
+    TResult Function(Failure? error, GarminModel? url, Statuses status,
+            Statuses disconnectStatus)
         $default,
   ) {
     final _that = this;
     switch (_that) {
       case _GarminSyncState():
-        return $default(_that.error, _that.url, _that.status);
+        return $default(
+            _that.error, _that.url, _that.status, _that.disconnectStatus);
       case _:
         throw StateError('Unexpected subclass');
     }
@@ -235,13 +252,15 @@ extension GarminSyncStatePatterns on GarminSyncState {
 
   @optionalTypeArgs
   TResult? whenOrNull<TResult extends Object?>(
-    TResult? Function(Failure? error, GarminModel? url, Statuses status)?
+    TResult? Function(Failure? error, GarminModel? url, Statuses status,
+            Statuses disconnectStatus)?
         $default,
   ) {
     final _that = this;
     switch (_that) {
       case _GarminSyncState() when $default != null:
-        return $default(_that.error, _that.url, _that.status);
+        return $default(
+            _that.error, _that.url, _that.status, _that.disconnectStatus);
       case _:
         return null;
     }
@@ -251,7 +270,11 @@ extension GarminSyncStatePatterns on GarminSyncState {
 /// @nodoc
 
 class _GarminSyncState extends GarminSyncState {
-  const _GarminSyncState({this.error, this.url, this.status = Statuses.initial})
+  const _GarminSyncState(
+      {this.error,
+      this.url,
+      this.status = Statuses.initial,
+      this.disconnectStatus = Statuses.initial})
       : super._();
 
   @override
@@ -261,6 +284,9 @@ class _GarminSyncState extends GarminSyncState {
   @override
   @JsonKey()
   final Statuses status;
+  @override
+  @JsonKey()
+  final Statuses disconnectStatus;
 
   /// Create a copy of GarminSyncState
   /// with the given fields replaced by the non-null parameter values.
@@ -277,15 +303,18 @@ class _GarminSyncState extends GarminSyncState {
             other is _GarminSyncState &&
             (identical(other.error, error) || other.error == error) &&
             (identical(other.url, url) || other.url == url) &&
-            (identical(other.status, status) || other.status == status));
+            (identical(other.status, status) || other.status == status) &&
+            (identical(other.disconnectStatus, disconnectStatus) ||
+                other.disconnectStatus == disconnectStatus));
   }
 
   @override
-  int get hashCode => Object.hash(runtimeType, error, url, status);
+  int get hashCode =>
+      Object.hash(runtimeType, error, url, status, disconnectStatus);
 
   @override
   String toString() {
-    return 'GarminSyncState(error: $error, url: $url, status: $status)';
+    return 'GarminSyncState(error: $error, url: $url, status: $status, disconnectStatus: $disconnectStatus)';
   }
 }
 
@@ -297,7 +326,11 @@ abstract mixin class _$GarminSyncStateCopyWith<$Res>
       __$GarminSyncStateCopyWithImpl;
   @override
   @useResult
-  $Res call({Failure? error, GarminModel? url, Statuses status});
+  $Res call(
+      {Failure? error,
+      GarminModel? url,
+      Statuses status,
+      Statuses disconnectStatus});
 }
 
 /// @nodoc
@@ -316,6 +349,7 @@ class __$GarminSyncStateCopyWithImpl<$Res>
     Object? error = freezed,
     Object? url = freezed,
     Object? status = null,
+    Object? disconnectStatus = null,
   }) {
     return _then(_GarminSyncState(
       error: freezed == error
@@ -329,6 +363,10 @@ class __$GarminSyncStateCopyWithImpl<$Res>
       status: null == status
           ? _self.status
           : status // ignore: cast_nullable_to_non_nullable
+              as Statuses,
+      disconnectStatus: null == disconnectStatus
+          ? _self.disconnectStatus
+          : disconnectStatus // ignore: cast_nullable_to_non_nullable
               as Statuses,
     ));
   }
