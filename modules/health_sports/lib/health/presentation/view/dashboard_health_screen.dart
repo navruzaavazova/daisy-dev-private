@@ -211,7 +211,6 @@ class _DashboardHealthScreenState extends State<DashboardHealthScreen> {
               final isExternal = _isExternalSource;
 
               final metrics = _metricsForState(state);
-              final totalActivityTime = metrics.walkingTime + metrics.runTime + metrics.relaxTime + metrics.workoutTime;
 
               final hasNativeData = !isExternal && state.status == Statuses.success && metrics.hasData;
               final hasExternalData = isExternal && healthStatsState.status == Statuses.success && healthStats != null;
@@ -355,7 +354,7 @@ class _DashboardHealthScreenState extends State<DashboardHealthScreen> {
                                   hours: isExternal
                                       ? _formatDuration(
                                           Duration(seconds: hasExternalData ? healthStats.totalSeconds : 0))
-                                      : _formatDuration(totalActivityTime),
+                                      : _formatDuration(metrics.totalActiveDuration),
                                   kcal: isExternal
                                       ? _formatMetric(hasExternalData ? healthStats.totalKcal : null)
                                       : _formatMetric(metrics.kcalBurned),

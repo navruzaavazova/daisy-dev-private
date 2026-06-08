@@ -22,7 +22,7 @@ dependencies:
   flutter_screenutil: 5.9.3
   freezed_annotation: 3.1.0
   shimmer: 3.0.0
-  flutter_slidable: ^4.0.3
+  flutter_slidable: 4.0.3
   common_base:
     path: ../common_base/
   navigation:

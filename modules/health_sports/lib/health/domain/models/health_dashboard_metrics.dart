@@ -16,6 +16,7 @@ class HealthDashboardMetrics {
     this.runTime = Duration.zero,
     this.relaxTime = Duration.zero,
     this.workoutTime = Duration.zero,
+    this.totalActiveDuration = Duration.zero,
     this.activities = const [],
   });
 
@@ -32,6 +33,12 @@ class HealthDashboardMetrics {
   final Duration runTime;
   final Duration relaxTime;
   final Duration workoutTime;
+
+  /// Общее «активное» время за день (union интервалов steps/distance/calories/
+  /// workout, перекрытия считаются один раз). Heart rate, давление, сон и
+  /// скорость не учитываются. Только native.
+  final Duration totalActiveDuration;
+
   final List<NativeActivityGroup> activities;
 
   bool get hasData {
@@ -204,6 +211,8 @@ class HealthDashboardMetrics {
             ? activeCalories
             : workoutCalories;
 
+    final totalActiveDuration = _activeDuration(records);
+
     final activities = <NativeActivityGroup>[];
     if (steps > 0) {
       activities.add(NativeActivityGroup(
@@ -294,8 +303,48 @@ class HealthDashboardMetrics {
       runTime: runTime,
       relaxTime: relaxTime,
       workoutTime: workoutTime,
+      totalActiveDuration: totalActiveDuration,
       activities: activities,
     );
+  }
+
+  // Общее активное время за день: union интервалов записей шагов, дистанции,
+  // калорий и тренировок. Перекрытия (один период замерен сразу несколькими
+  // типами) считаются один раз. Пассивные метрики (пульс, давление, сон,
+  // скорость) не учитываются.
+  static const _activeTypes = <String>{
+    'STEPS',
+    'DISTANCE_WALKING_RUNNING',
+    'DISTANCE_DELTA',
+    'TOTAL_CALORIES_BURNED',
+    'ACTIVE_ENERGY_BURNED',
+    'WORKOUT',
+  };
+
+  static Duration _activeDuration(List<ActivityHealthRecord> records) {
+    final intervals = records
+        .where((r) => _activeTypes.contains(r.type.toUpperCase()))
+        .where((r) => r.endTime.isAfter(r.startTime))
+        .map((r) => (start: r.startTime, end: r.endTime))
+        .toList()
+      ..sort((a, b) => a.start.compareTo(b.start));
+    if (intervals.isEmpty) return Duration.zero;
+
+    var total = Duration.zero;
+    var curStart = intervals.first.start;
+    var curEnd = intervals.first.end;
+    for (final iv in intervals.skip(1)) {
+      if (iv.start.isAfter(curEnd)) {
+        // Разрыв — закрываем текущий слитый интервал.
+        total += curEnd.difference(curStart);
+        curStart = iv.start;
+        curEnd = iv.end;
+      } else if (iv.end.isAfter(curEnd)) {
+        curEnd = iv.end;
+      }
+    }
+    total += curEnd.difference(curStart);
+    return total;
   }
 
   static String _formatNum(double value) {
