@@ -14,3 +14,10 @@ GarminUrlResponse _$GarminUrlResponseFromJson(Map<String, dynamic> json) =>
       success: json['success'] as bool?,
       message: json['message'] as String?,
     );
+
+Map<String, dynamic> _$GarminUrlResponseToJson(GarminUrlResponse instance) =>
+    <String, dynamic>{
+      'data': instance.data,
+      'success': instance.success,
+      'message': instance.message,
+    };

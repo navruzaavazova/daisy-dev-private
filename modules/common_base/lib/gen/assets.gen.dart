@@ -745,6 +745,13 @@ class $AssetsImagesGen {
   AssetGenImage get flowerFrame =>
       const AssetGenImage('assets/images/flower_frame.png');
 
+  /// File path: assets/images/garmin.png
+  AssetGenImage get garmin => const AssetGenImage('assets/images/garmin.png');
+
+  /// File path: assets/images/garmin_image.png
+  AssetGenImage get garminImage =>
+      const AssetGenImage('assets/images/garmin_image.png');
+
   /// File path: assets/images/grass_image.png
   AssetGenImage get grassImage =>
       const AssetGenImage('assets/images/grass_image.png');
@@ -818,12 +825,20 @@ class $AssetsImagesGen {
   SvgGenImage get volniFrame =>
       const SvgGenImage('assets/images/volni_frame.svg');
 
+  /// File path: assets/images/welcome_health.png
+  AssetGenImage get welcomeHealth =>
+      const AssetGenImage('assets/images/welcome_health.png');
+
   /// File path: assets/images/whoop.png
   AssetGenImage get whoop => const AssetGenImage('assets/images/whoop.png');
 
   /// File path: assets/images/whoop_expandd.png
   AssetGenImage get whoopExpandd =>
       const AssetGenImage('assets/images/whoop_expandd.png');
+
+  /// File path: assets/images/whoop_image.png
+  AssetGenImage get whoopImage =>
+      const AssetGenImage('assets/images/whoop_image.png');
 
   /// File path: assets/images/work.png
   AssetGenImage get work => const AssetGenImage('assets/images/work.png');
@@ -861,6 +876,8 @@ class $AssetsImagesGen {
     finance,
     financeDark,
     flowerFrame,
+    garmin,
+    garminImage,
     grassImage,
     heart,
     heartDark,
@@ -880,8 +897,10 @@ class $AssetsImagesGen {
     voiceTodayCalendar,
     voiceTomorrowCalendar,
     volniFrame,
+    welcomeHealth,
     whoop,
     whoopExpandd,
+    whoopImage,
     work,
     workDark,
     zigzag,

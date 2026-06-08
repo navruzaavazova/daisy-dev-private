@@ -146,13 +146,7 @@ class _BluetoothSearchBody extends StatelessWidget {
                         child: Column(
                           crossAxisAlignment: CrossAxisAlignment.start,
                           children: [
-                            Padding(
-                              padding: EdgeInsets.only(bottom: 28.h),
-                              child: image.searchHealth.image(
-                                width: 94.w,
-                                height: 94.h,
-                              ),
-                            ),
+                           
 
                             // ── Bluetooth disabled ──────────────────────────
                             if (state.phase == ScanPhase.bluetoothOff) ...[
