@@ -61,6 +61,9 @@ class FlowEngineBootstrap {
     // Connections data → domain stack, consumed by the social contact step.
     // ApiService is already registered by CoreDiModule at this point.
     const ConnectionsDiModule().initModule(getIt);
+
+    // Groups data → domain stack, consumed by the social subcategory step.
+    const GroupsDiModule().initModule(getIt);
   }
 
   /// FlowSubmitter implementations are registered globally (not via per-screen
@@ -78,6 +81,12 @@ class FlowEngineBootstrap {
             calendarSync: getIt<TaskCalendarSyncService>(),
           ),
         ),
+      );
+    }
+
+    if (!getIt.isRegistered<MeetingFlowSubmitter>()) {
+      getIt.registerFactory<MeetingFlowSubmitter>(
+        () => MeetingFlowSubmitter(apiService: getIt<ApiService>()),
       );
     }
   }
@@ -110,10 +119,14 @@ class FlowEngineBootstrap {
     StepRegistry.register(
         'social.subcategory', (c) => SubcategoryStepWidget(ctx: c));
     StepRegistry.register('social.contact', (c) => ContactStepWidget(ctx: c));
-    StepRegistry.register('social.date', (c) => DateStepWidget(ctx: c));
+    // Date + title reuse the task flow's widgets (same collect-time UX); the
+    // social definition tunes them via config (hint, minWords, date chip).
+    StepRegistry.register('social.date', (c) => TaskDateStepWidget(ctx: c));
+    StepRegistry.register('social.title', (c) => TitleStepWidget(ctx: c));
     StepRegistry.register('social.time', (c) => TimeStepWidget(ctx: c));
-    StepRegistry.register('social.location', (c) => LocationStepWidget(ctx: c));
-    StepRegistry.register('social.notes', (c) => NotesStepWidget(ctx: c));
+    // Notes reuse the generic title widget (free-text + voice prefill), tuned
+    // via the NotesStep config (hint, minWords).
+    StepRegistry.register('social.notes', (c) => TitleStepWidget(ctx: c));
 
     // Finance
     StepRegistry.register('finance.goal', (c) => GoalStepWidget(ctx: c));
@@ -138,11 +151,16 @@ class FlowEngineBootstrap {
     CategoryRegistry.register<MeetingData>(
       CategoryRegistration<MeetingData>(
         definition: const MeetingFlowDefinition(),
+        // Kept for the registration contract but never shown — the social flow
+        // sets requiresConfirmation=false, so it submits directly and shows the
+        // success sheet instead of a confirm/edit review.
         confirmSheetBuilder: (_, data, onConfirm, onEdit) => ConfirmationSheet(
           data: data,
           onConfirm: onConfirm,
           onEdit: onEdit,
         ),
+        successSheetBuilder: (_, data) => MeetingSuccessSheet(data: data),
+        submitterFactory: () => getIt<MeetingFlowSubmitter>(),
       ),
     );
     CategoryRegistry.register<FinanceData>(

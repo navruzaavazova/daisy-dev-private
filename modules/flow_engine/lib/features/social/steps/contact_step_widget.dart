@@ -18,14 +18,28 @@ class _ContactStepWidgetState extends State<ContactStepWidget> {
   late final ConnectionsCubit _cubit;
   final ScrollController _scrollController = ScrollController();
 
+  /// Attendees picked so far — the step is multi-select.
+  final List<Contact> _selected = [];
+
   String? get _subcategory =>
       widget.ctx.config.extras['subcategory'] as String?;
+
+  /// Group chosen in the subcategory step — its members are the contacts.
+  int? get _groupId {
+    final data = widget.ctx.data;
+    return data is MeetingData ? data.subcategoryId : null;
+  }
 
   @override
   void initState() {
     super.initState();
+    final data = widget.ctx.data;
+    if (data is MeetingData) _selected.addAll(data.contacts);
     _cubit = ConnectionsCubit(
       getConnections: GetIt.I<GetConnectionsUseCase>(),
+      getGroupMembers: GetIt.I<GetGroupMembersUseCase>(),
+      groupId: _groupId,
+      // Fallback only (voice path without a group id): filter by type.
       type: RelationshipType.queryParamForLabel(_subcategory),
     )..load();
     _scrollController.addListener(_onScroll);
@@ -47,14 +61,32 @@ class _ContactStepWidgetState extends State<ContactStepWidget> {
     }
   }
 
-  void _select(ConnectionModel connection) {
+  bool _isSelected(ConnectionModel c) =>
+      _selected.any((x) => x.id == c.personId.toString());
+
+  void _toggle(ConnectionModel c) {
+    final id = c.personId.toString();
+    setState(() {
+      final idx = _selected.indexWhere((x) => x.id == id);
+      if (idx >= 0) {
+        _selected.removeAt(idx);
+      } else {
+        _selected.add(
+          Contact(
+            id: id,
+            name: c.name,
+            phone: c.phone,
+            email: c.email,
+          ),
+        );
+      }
+    });
+  }
+
+  void _submit() {
+    if (_selected.isEmpty) return;
     widget.ctx.onSubmit(
-      Contact(
-        id: connection.personId.toString(),
-        name: connection.name,
-        phone: connection.phone,
-        email: connection.email,
-      ),
+      List<Contact>.from(_selected),
       source: InputSource.keyboard,
     );
   }
@@ -102,11 +134,21 @@ class _ContactStepWidgetState extends State<ContactStepWidget> {
               builder: (context, state) => _ConnectionsListView(
                 state: state,
                 scrollController: _scrollController,
-                onSelect: _select,
+                isSelected: _isSelected,
+                onToggle: _toggle,
                 onRetry: _cubit.load,
               ),
             ),
           ),
+          SizedBox(height: 16.h),
+          PrimarySolidButton(
+            onPressed: _selected.isEmpty ? null : _submit,
+            label: _selected.isEmpty
+                ? widget.ctx.config.ctaLabel
+                : '${widget.ctx.config.ctaLabel} (${_selected.length})',
+          ),
+          // Lift the CTA off the bottom edge.
+          SizedBox(height: 24.h),
         ],
       ),
     );
@@ -117,13 +159,15 @@ class _ConnectionsListView extends StatelessWidget {
   const _ConnectionsListView({
     required this.state,
     required this.scrollController,
-    required this.onSelect,
+    required this.isSelected,
+    required this.onToggle,
     required this.onRetry,
   });
 
   final ConnectionsState state;
   final ScrollController scrollController;
-  final ValueChanged<ConnectionModel> onSelect;
+  final bool Function(ConnectionModel) isSelected;
+  final ValueChanged<ConnectionModel> onToggle;
   final VoidCallback onRetry;
 
   @override
@@ -160,7 +204,8 @@ class _ConnectionsListView extends StatelessWidget {
         final connection = state.connections[index];
         return _ConnectionTile(
           connection: connection,
-          onTap: () => onSelect(connection),
+          selected: isSelected(connection),
+          onTap: () => onToggle(connection),
         );
       },
     );
@@ -168,9 +213,14 @@ class _ConnectionsListView extends StatelessWidget {
 }
 
 class _ConnectionTile extends StatelessWidget {
-  const _ConnectionTile({required this.connection, required this.onTap});
+  const _ConnectionTile({
+    required this.connection,
+    required this.selected,
+    required this.onTap,
+  });
 
   final ConnectionModel connection;
+  final bool selected;
   final VoidCallback onTap;
 
   @override
@@ -180,7 +230,9 @@ class _ConnectionTile extends StatelessWidget {
     final radius = BorderRadius.circular(18.r);
 
     return Material(
-      color: colors.bgColors.bgWeak50,
+      color: selected
+          ? colors.textColors.textBrand700.withValues(alpha: 0.08)
+          : colors.bgColors.bgWeak50,
       borderRadius: radius,
       child: InkWell(
         onTap: onTap,
@@ -223,9 +275,13 @@ class _ConnectionTile extends StatelessWidget {
               ),
               SizedBox(width: 8.w),
               Icon(
-                Icons.chevron_right,
-                size: 22.sp,
-                color: colors.textColors.textGrey700,
+                selected
+                    ? Icons.check_circle_rounded
+                    : Icons.radio_button_unchecked,
+                size: 24.sp,
+                color: selected
+                    ? colors.textColors.textBrand700
+                    : colors.textColors.textGrey700,
               ),
             ],
           ),

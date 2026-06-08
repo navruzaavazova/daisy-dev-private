@@ -132,7 +132,6 @@ class _PersonDetailViewState extends State<_PersonDetailView> {
                   _ProfileCard(
                     person: person,
                     relation: widget.relation,
-                    onNoteTap: () => _notesFocus.requestFocus(),
                   ),
                   SizedBox(height: 24.h),
                   _SectionTitle('Details'),
@@ -189,12 +188,23 @@ class _ProfileCard extends StatelessWidget {
   const _ProfileCard({
     required this.person,
     required this.relation,
-    required this.onNoteTap,
   });
 
   final PersonDetail person;
   final String? relation;
-  final VoidCallback onNoteTap;
+
+  // Hands off to the carrier apps via url scheme: `tel:` (Phone) / `sms:`
+  // (Messages). No-ops with a hint when the contact has no number.
+  Future<void> _contact(BuildContext context, String scheme) async {
+    final phone = person.phone;
+    if (phone == null || phone.trim().isEmpty) {
+      ScaffoldMessenger.of(context).showSnackBar(
+        const SnackBar(content: Text('No phone number for this contact.')),
+      );
+      return;
+    }
+    await AppUrlLauncher.open('$scheme:${phone.clearPhone}');
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -248,31 +258,19 @@ class _ProfileCard extends StatelessWidget {
           ),
           SizedBox(height: 20.h),
           Row(
-            mainAxisAlignment: MainAxisAlignment.spaceBetween,
+            mainAxisAlignment: MainAxisAlignment.spaceEvenly,
             children: [
               _ProfileAction(
                 icon: Icons.call,
                 label: 'Call',
                 color: colors.containerColors.sage,
-                onTap: () {/* TODO(wire): launch tel:${person.phone} */},
+                onTap: () => _contact(context, 'tel'),
               ),
               _ProfileAction(
                 icon: Icons.chat_bubble_outline,
                 label: 'Message',
                 color: colors.containerColors.sky,
-                onTap: () {/* TODO(wire): launch sms:${person.phone} */},
-              ),
-              _ProfileAction(
-                icon: Icons.checklist_rounded,
-                label: 'Plan',
-                color: colors.containerColors.lavender,
-                onTap: () {/* TODO(wire): open plan meet-up for this person */},
-              ),
-              _ProfileAction(
-                icon: Icons.sticky_note_2_outlined,
-                label: 'Note',
-                color: colors.containerColors.olive,
-                onTap: onNoteTap,
+                onTap: () => _contact(context, 'sms'),
               ),
             ],
           ),

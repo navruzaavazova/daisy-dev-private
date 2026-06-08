@@ -21,9 +21,9 @@ class MockIntentExtractor implements IntentExtractor {
     return SocialIntent(
       subcategory: 'family',
       rawContactName: 'Amanda',
+      title: 'Coffee',
       date: DateTime(tomorrow.year, tomorrow.month, tomorrow.day),
       time: const TimeOfDay(hour: 18, minute: 0),
-      location: 'coffeeshop',
     );
   }
 }

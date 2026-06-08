@@ -41,9 +41,9 @@ class OpenAiIntentExtractor implements IntentExtractor {
         return SocialIntent(
           subcategory: p['subcategory'] as String?,
           rawContactName: p['rawContactName'] as String?,
+          title: p['title'] as String?,
           date: _parseDate(p['date'] as String?),
           time: _parseTime(p['time'] as String?),
-          location: p['location'] as String?,
           notes: p['notes'] as String?,
         );
       case 'finance':
@@ -193,12 +193,24 @@ FIELD EXTRACTION RULES
 Fill ONLY what the user explicitly said or strongly implied.
 Everything else MUST be null. Under-fill rather than guess.
 
-social.subcategory values:
+social.subcategory values (ADVISORY HINT ONLY):
   "family"   — partner, children, parents, siblings, relatives, "my family"
   "friends"  — friends, acquaintances, social connections
   "personal" — romantic (non-family), or clearly personal but uncategorized
   null       — cannot be determined (engine will ask)
   Note: "work" is NOT a valid subcategory — work meetings → tasks.
+  Important: the user always picks their actual relationship group from their
+  own list afterwards, so this is only a hint. Never withhold the social
+  classification just because the group is unclear — set null and move on.
+
+social.title — a SHORT label for the planned activity, if stated.
+  "coffee with mom"        → "Coffee"
+  "lunch with Sarah"       → "Lunch"
+  "catch up with my bro"   → "Catch up"
+  "dinner with the family" → "Dinner"
+  "call mom"               → "Call"
+  No clear activity stated ("meet someone", "spend time") → null (engine asks)
+  Keep it to 1–3 words, capitalized. Do NOT include the person's name.
 
 Date resolution (use CURRENT DATE):
   "tomorrow" → CURRENT DATE + 1 day → YYYY-MM-DD
@@ -242,14 +254,18 @@ EXAMPLES
 
 "I want to meet with someone"
 → category:social, social:{subcategory:null, rawContactName:null,
-   date:null, time:null, location:null, notes:null}
+   title:null, date:null, time:null, notes:null}
 
 "Meet with someone for business"
 → category:tasks, tasks:{title:"Business meeting", dueDate:null, priority:null}
 
-"Lunch with Sarah at noon Friday at the coffeeshop"
+"Plan a coffee with mom tomorrow at 3pm"
+→ category:social, social:{subcategory:"family", rawContactName:"mom",
+   title:"Coffee", date:<tomorrow YYYY-MM-DD>, time:"15:00", notes:null}
+
+"Lunch with Sarah at noon Friday"
 → category:social, social:{subcategory:"friends", rawContactName:"Sarah",
-   date:<friday YYYY-MM-DD>, time:"12:00", location:"the coffeeshop", notes:null}
+   title:"Lunch", date:<friday YYYY-MM-DD>, time:"12:00", notes:null}
 
 "Business meeting with the team tomorrow at 3pm"
 → category:tasks, tasks:{title:"Business meeting with the team",
@@ -257,7 +273,7 @@ EXAMPLES
 
 "Call mom"
 → category:social, social:{subcategory:"family", rawContactName:"mom",
-   date:null, time:null, location:null, notes:null}
+   title:"Call", date:null, time:null, notes:null}
 
 "Call the dentist"
 → category:tasks, tasks:{title:"Call the dentist", dueDate:null, priority:null}
@@ -277,7 +293,7 @@ EXAMPLES
 
 "Spend time with my family"
 → category:social, social:{subcategory:"family", rawContactName:null,
-   date:null, time:null, location:null, notes:null}
+   title:null, date:null, time:null, notes:null}
 
 "blah blah nonsense"
 → category:unrecognized, social:null, finance:null, tasks:null, relax:null
@@ -298,17 +314,17 @@ EXAMPLES
             'enum': ['family', 'friends', 'personal', null],
           },
           'rawContactName': {'type': ['string', 'null']},
+          'title': {'type': ['string', 'null']},
           'date': {'type': ['string', 'null']},
           'time': {'type': ['string', 'null']},
-          'location': {'type': ['string', 'null']},
           'notes': {'type': ['string', 'null']},
         },
         'required': [
           'subcategory',
           'rawContactName',
+          'title',
           'date',
           'time',
-          'location',
           'notes',
         ],
         'additionalProperties': false,

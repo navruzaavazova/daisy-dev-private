@@ -1,6 +1,5 @@
 import 'package:flow_engine/features/finance/finance_flow_data.dart';
 import 'package:flow_engine/features/relax/relax_flow_data.dart';
-import 'package:flow_engine/features/social/contacts_stub.dart';
 import 'package:flow_engine/features/social/meeting_flow_data.dart';
 import 'package:flow_engine/features/tasks/task_flow_data.dart';
 import 'package:flow_engine/flow_data.dart' show InputSource;
@@ -14,33 +13,28 @@ class SocialIntent extends IntentResult {
   const SocialIntent({
     this.rawContactName,
     this.subcategory,
+    this.title,
     this.date,
     this.time,
-    this.location,
     this.notes,
   });
 
   final String? rawContactName;
   final String? subcategory;
+  final String? title;
   final DateTime? date;
   final TimeOfDay? time;
-  final String? location;
   final String? notes;
 
-  bool get isComplete =>
-      rawContactName != null && date != null && time != null;
-
   MeetingData toFlowData() => MeetingData(
-        subcategory: subcategory,
+        // Neither the group nor the contact is preseeded: both must be resolved
+        // against backend data (groups, then that group's members), so the user
+        // always picks them. The spoken category label and contact name ride
+        // along only as UI hints (the contact-search prefill).
         rawContactName: rawContactName,
-        // Resolve the spoken name against the contact list once, here, so the
-        // engine sees `contact` already filled when there's an unambiguous
-        // match and skips the contact step entirely. If the match fails the
-        // widget falls back to manual selection with the prefill still shown.
-        contact: findContactMatch(rawContactName),
+        title: title,
         scheduledDate: date,
         scheduledTime: time,
-        location: location,
         notes: notes,
         source: InputSource.voice,
       );

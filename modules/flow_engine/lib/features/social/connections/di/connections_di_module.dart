@@ -3,6 +3,7 @@ import 'package:flow_engine/features/social/connections/data/data_source/connect
 import 'package:flow_engine/features/social/connections/data/repository/connections_repository_impl.dart';
 import 'package:flow_engine/features/social/connections/domain/repository/connections_repository.dart';
 import 'package:flow_engine/features/social/connections/domain/use_case/get_connections_use_case.dart';
+import 'package:flow_engine/features/social/connections/domain/use_case/get_group_members_use_case.dart';
 import 'package:network/network.dart';
 
 /// Registers the connections data → domain stack. The [ConnectionsCubit] is
@@ -26,6 +27,9 @@ class ConnectionsDiModule extends BaseDiModule {
       )
       ..registerFactory<GetConnectionsUseCase>(
         () => GetConnectionsUseCase(repository: getIt<ConnectionsRepository>()),
+      )
+      ..registerFactory<GetGroupMembersUseCase>(
+        () => GetGroupMembersUseCase(repository: getIt<ConnectionsRepository>()),
       );
   }
 }

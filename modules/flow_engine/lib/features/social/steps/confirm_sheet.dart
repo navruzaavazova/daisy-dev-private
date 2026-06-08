@@ -21,7 +21,10 @@ class ConfirmationSheet extends StatelessWidget {
       children: [
         const Text('Confirm meeting'),
         Text('Subcategory: ${data.subcategory ?? '-'}'),
-        Text('Contact: ${data.contact?.name ?? '-'}'),
+        Text(
+          'Contacts: '
+          '${data.contacts.isEmpty ? '-' : data.contacts.map((c) => c.name).join(', ')}',
+        ),
         Text('Date: ${data.scheduledDate ?? '-'}'),
         Text('Time: ${data.scheduledTime ?? '-'}'),
         Text('Location: ${data.location ?? '-'}'),

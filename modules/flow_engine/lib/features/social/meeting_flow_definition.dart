@@ -1,4 +1,5 @@
 import 'package:flow_engine/category_id.dart';
+import 'package:flow_engine/features/social/groups/domain/models/social_group.dart';
 import 'package:flow_engine/features/social/meeting_flow_data.dart';
 import 'package:flow_engine/flow_definition.dart';
 import 'package:flow_engine/flow_step.dart';
@@ -10,6 +11,10 @@ class SubcategoryStep extends FlowStep {
 
 class ContactStep extends FlowStep {
   const ContactStep() : super(id: 'social.contact');
+}
+
+class MeetingTitleStep extends FlowStep {
+  const MeetingTitleStep() : super(id: 'social.title');
 }
 
 class DateStep extends FlowStep {
@@ -34,13 +39,18 @@ class MeetingFlowDefinition extends FlowDefinition<MeetingData> {
   @override
   CategoryId get categoryId => CategoryId.social;
 
+  // No review screen — completing the last step commits the meet-up directly,
+  // then a confirmation bottom sheet is shown.
+  @override
+  bool get requiresConfirmation => false;
+
   @override
   List<FlowStep> get steps => const [
         SubcategoryStep(),
         ContactStep(),
         DateStep(),
+        MeetingTitleStep(),
         TimeStep(),
-        LocationStep(),
         NotesStep(),
       ];
 
@@ -54,8 +64,21 @@ class MeetingFlowDefinition extends FlowDefinition<MeetingData> {
     Object payload,
   ) =>
       switch (step) {
-        SubcategoryStep() => current.copyWith(subcategory: payload as String),
-        ContactStep() => current.copyWith(contact: payload as Contact),
+        SubcategoryStep() => switch (payload) {
+            // Tapping a group tile carries both the display name and its id.
+            final SocialGroup g =>
+              current.copyWith(subcategory: g.name, subcategoryId: g.id),
+            // Voice/preseeded paths may still supply just the label.
+            final String s => current.copyWith(subcategory: s),
+            _ => current,
+          },
+        ContactStep() => switch (payload) {
+            final List<Contact> cs => current.copyWith(contacts: cs),
+            // Defensive: a single contact (e.g. a legacy/voice path) still works.
+            final Contact c => current.copyWith(contacts: [c]),
+            _ => current,
+          },
+        MeetingTitleStep() => current.copyWith(title: payload as String),
         DateStep() => current.copyWith(scheduledDate: payload as DateTime),
         TimeStep() => current.copyWith(scheduledTime: payload as TimeOfDay),
         LocationStep() => current.copyWith(location: payload as String),
@@ -79,8 +102,11 @@ class MeetingFlowDefinition extends FlowDefinition<MeetingData> {
 
   @override
   bool canEnter(FlowStep step, MeetingData data) => switch (step) {
-        SubcategoryStep() => data.subcategory == null,
-        ContactStep() => data.contact == null,
+        // Keyed on the backend group id — a spoken/preseeded category name
+        // isn't enough; the later steps need the resolved group id.
+        SubcategoryStep() => data.subcategoryId == null,
+        ContactStep() => data.contacts.isEmpty,
+        MeetingTitleStep() => data.title == null,
         DateStep() => data.scheduledDate == null,
         TimeStep() => data.scheduledTime == null,
         LocationStep() => true,
@@ -93,7 +119,8 @@ class MeetingFlowDefinition extends FlowDefinition<MeetingData> {
       switch (failedStep) {
         ContactStep() => const SubcategoryStep(),
         DateStep() => const ContactStep(),
-        TimeStep() => const DateStep(),
+        MeetingTitleStep() => const DateStep(),
+        TimeStep() => const MeetingTitleStep(),
         _ => const SubcategoryStep(),
       };
 
@@ -105,27 +132,53 @@ class MeetingFlowDefinition extends FlowDefinition<MeetingData> {
           ),
         ContactStep() => StepConfig(
             question: 'Who specifically?',
+            ctaLabel: 'Continue',
             hint: data.rawContactName,
+            // The members list fills the screen — hide the petal for room.
+            hidesPetal: true,
             extras: {
               if (data.subcategory != null) 'subcategory': data.subcategory!,
               if (data.rawContactName != null)
                 'prefillQuery': data.rawContactName!,
             },
           ),
+        MeetingTitleStep() => StepConfig(
+            question: "What's the title?",
+            ctaLabel: 'Continue',
+            hint: 'Add a title',
+            extras: {
+              // Short meet-up titles are fine — relax the tasks 3-word rule.
+              'minWords': 1,
+              if (data.scheduledDate != null)
+                'selectedDate': data.scheduledDate!,
+              if (data.title != null) 'currentTitle': data.title!,
+            },
+          ),
         DateStep() => StepConfig(
             question: 'When do you want to meet?',
-            hint: data.contact != null ? 'With ${data.contact!.name}' : null,
+            hint: data.contacts.isEmpty
+                ? null
+                : 'With ${data.contacts.map((c) => c.name).join(', ')}',
           ),
-        TimeStep() => const StepConfig(question: 'What time?'),
+        TimeStep() => const StepConfig(
+            question: 'What time do you want to meet?',
+            ctaLabel: 'Continue',
+          ),
         LocationStep() => const StepConfig(
             question: 'Where will you meet?',
             ctaLabel: 'Add location',
             showSkip: true,
           ),
-        NotesStep() => const StepConfig(
+        // Reuses the title widget (generic free-text + voice). Relaxed word
+        // count and a notes-flavoured hint; seeds the field on re-entry.
+        NotesStep() => StepConfig(
             question: 'Any notes to add?',
             ctaLabel: 'Add note',
-            showSkip: true,
+            hint: 'Add a note',
+            extras: {
+              'minWords': 1,
+              if (data.notes != null) 'currentTitle': data.notes!,
+            },
           ),
         _ => const StepConfig(question: ''),
       };

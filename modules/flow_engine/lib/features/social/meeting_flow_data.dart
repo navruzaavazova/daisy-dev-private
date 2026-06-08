@@ -13,8 +13,10 @@ class Contact {
 class MeetingData extends FlowData {
   const MeetingData({
     this.subcategory,
+    this.subcategoryId,
     this.rawContactName,
-    this.contact,
+    this.contacts = const [],
+    this.title,
     this.scheduledDate,
     this.scheduledTime,
     this.location,
@@ -23,8 +25,14 @@ class MeetingData extends FlowData {
   });
 
   final String? subcategory;
+
+  /// Backend group id behind [subcategory] — carried for the later steps.
+  final int? subcategoryId;
   final String? rawContactName;
-  final Contact? contact;
+
+  /// Selected attendees — the meet-up supports multiple people.
+  final List<Contact> contacts;
+  final String? title;
   final DateTime? scheduledDate;
   final TimeOfDay? scheduledTime;
   final String? location;
@@ -35,8 +43,10 @@ class MeetingData extends FlowData {
 
   MeetingData copyWith({
     String? subcategory,
+    int? subcategoryId,
     String? rawContactName,
-    Contact? contact,
+    List<Contact>? contacts,
+    String? title,
     DateTime? scheduledDate,
     TimeOfDay? scheduledTime,
     String? location,
@@ -45,8 +55,10 @@ class MeetingData extends FlowData {
   }) =>
       MeetingData(
         subcategory: subcategory ?? this.subcategory,
+        subcategoryId: subcategoryId ?? this.subcategoryId,
         rawContactName: rawContactName ?? this.rawContactName,
-        contact: contact ?? this.contact,
+        contacts: contacts ?? this.contacts,
+        title: title ?? this.title,
         scheduledDate: scheduledDate ?? this.scheduledDate,
         scheduledTime: scheduledTime ?? this.scheduledTime,
         location: location ?? this.location,
@@ -56,16 +68,20 @@ class MeetingData extends FlowData {
 
   @override
   bool get isComplete =>
-      subcategory != null &&
-      contact != null &&
+      subcategoryId != null &&
+      contacts.isNotEmpty &&
+      title != null &&
       scheduledDate != null &&
       scheduledTime != null;
 
   @override
   List<String> get missingRequiredStepIds => [
-        if (subcategory == null) 'social.subcategory',
-        if (contact == null) 'social.contact',
+        // Gated on the group id, not the name — voice can preseed a category
+        // label but the real group must still be picked to get its id.
+        if (subcategoryId == null) 'social.subcategory',
+        if (contacts.isEmpty) 'social.contact',
         if (scheduledDate == null) 'social.date',
+        if (title == null) 'social.title',
         if (scheduledTime == null) 'social.time',
       ];
 
@@ -73,8 +89,10 @@ class MeetingData extends FlowData {
   Map<String, dynamic> toJson() => {
         'category': 'social',
         'subcategory': subcategory,
-        'contact_id': contact?.id,
-        'contact_name': contact?.name,
+        'group_id': subcategoryId,
+        'title': title,
+        'related_people': contacts.map((c) => c.id).toList(),
+        'contact_names': contacts.map((c) => c.name).toList(),
         'scheduled_date':
             scheduledDate?.toIso8601String().split('T').first,
         'scheduled_time': scheduledTime == null
