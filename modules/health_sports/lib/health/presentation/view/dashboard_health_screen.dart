@@ -30,10 +30,18 @@ class _DashboardHealthScreenState extends State<DashboardHealthScreen> {
   void initState() {
     super.initState();
     final storedSource = GetIt.instance<HealthSyncSourceStorage>().getSource();
+    // After a log out the health keys are wiped, so a null stored source means
+    // a fresh session — drop the stale in-memory pick so we don't surface the
+    // previous account's source.
+    if (storedSource == null) _persistedSource = null;
     _selectedSource = _persistedSource ?? storedSource;
     _persistedSource ??= storedSource;
     Future.microtask(() {
       if (!mounted) return;
+      // Refresh synced devices from the backend so the source picker reflects
+      // reality on first entry too — local flags are only a cache populated by
+      // the Connections screen.
+      context.read<GetHealthProvidersBloc>().add(const SetGetHealthProvidersEvent());
       if (_isExternalSource) {
         _loadHealthStats();
       } else {
@@ -159,7 +167,32 @@ class _DashboardHealthScreenState extends State<DashboardHealthScreen> {
     final textStyle = context.themes.textStyles;
     final color = context.themes.colors;
 
-    return BlocBuilder<GetHealthStatsBloc, GetHealthStatsState>(
+    return BlocListener<GetHealthProvidersBloc, GetHealthProvidersState>(
+      listenWhen: (prev, curr) => prev.providers != curr.providers,
+      listener: (context, state) {
+        final providers = state.providers;
+        if (providers == null) return;
+
+        HealthProviderModel? find(String name) {
+          try {
+            return providers.firstWhere((e) => e.provider == name);
+          } catch (_) {
+            return null;
+          }
+        }
+
+        final garmin = find('garmin');
+        final whoop = find('whoop');
+
+        final storage = GetIt.instance<HealthSyncSourceStorage>();
+        storage.saveGarminSynced(garmin?.isSynced ?? false);
+        storage.saveWhoopSynced(whoop?.isSynced ?? false);
+        if (garmin?.id != null) storage.saveGarminId(garmin!.id);
+        if (whoop?.id != null) storage.saveWhoopId(whoop!.id);
+        storage.saveGarminMain(garmin?.isMain ?? false);
+        storage.saveWhoopMain(whoop?.isMain ?? false);
+      },
+      child: BlocBuilder<GetHealthStatsBloc, GetHealthStatsState>(
         builder: (context, healthStatsState) {
           final healthStats = healthStatsState.healthStats;
 
@@ -178,13 +211,10 @@ class _DashboardHealthScreenState extends State<DashboardHealthScreen> {
               final isExternal = _isExternalSource;
 
               final metrics = _metricsForState(state);
-              final totalActivityTime =
-                  metrics.walkingTime + metrics.runTime + metrics.relaxTime + metrics.workoutTime;
+              final totalActivityTime = metrics.walkingTime + metrics.runTime + metrics.relaxTime + metrics.workoutTime;
 
-              final hasNativeData =
-                  !isExternal && state.status == Statuses.success && metrics.hasData;
-              final hasExternalData =
-                  isExternal && healthStatsState.status == Statuses.success && healthStats != null;
+              final hasNativeData = !isExternal && state.status == Statuses.success && metrics.hasData;
+              final hasExternalData = isExternal && healthStatsState.status == Statuses.success && healthStats != null;
 
               final sourceLabel = _sourceLabel;
 
@@ -247,8 +277,7 @@ class _DashboardHealthScreenState extends State<DashboardHealthScreen> {
                                         ),
                                       )
                                     : Padding(
-                                        padding: EdgeInsets.only(
-                                            right: 13.w, top: 10.h, bottom: 10.h, left: 24.w),
+                                        padding: EdgeInsets.only(right: 13.w, top: 10.h, bottom: 10.h, left: 24.w),
                                         child: Row(
                                           mainAxisAlignment: MainAxisAlignment.spaceBetween,
                                           children: [
@@ -277,9 +306,7 @@ class _DashboardHealthScreenState extends State<DashboardHealthScreen> {
                         padding: EdgeInsets.only(left: 18.w, right: 18.w, bottom: 28.h),
                         child: isExternal
                             ? FitActivities(
-                                sleep: hasExternalData
-                                    ? Duration(seconds: healthStats.totalSleepSeconds ?? 0)
-                                    : null,
+                                sleep: hasExternalData ? Duration(seconds: healthStats.totalSleepSeconds ?? 0) : null,
                                 kcal: hasExternalData ? healthStats.totalKcal : null,
                                 steps: hasExternalData ? healthStats.totalSteps : null,
                                 distance: hasExternalData ? healthStats.totalMeters : null,
@@ -311,39 +338,30 @@ class _DashboardHealthScreenState extends State<DashboardHealthScreen> {
                               children: [
                                 HeartBlood(
                                   heartRate: isExternal
-                                      ? _formatMetric(
-                                          hasExternalData ? healthStats.avgAvgBpm : null)
+                                      ? _formatMetric(hasExternalData ? healthStats.avgAvgBpm : null)
                                       : _formatMetric(metrics.heartRate),
                                   bloodPressureSystolic: isExternal
-                                      ? _formatMetric(hasExternalData
-                                          ? healthStats.avgSystolicMmhg?.toDouble()
-                                          : null)
+                                      ? _formatMetric(hasExternalData ? healthStats.avgSystolicMmhg?.toDouble() : null)
                                       : _formatMetric(metrics.bloodPressureSystolic),
                                   bloodPressureDiastolic: isExternal
-                                      ? _formatMetric(hasExternalData
-                                          ? healthStats.avgDiastolicMmhg?.toDouble()
-                                          : null)
+                                      ? _formatMetric(hasExternalData ? healthStats.avgDiastolicMmhg?.toDouble() : null)
                                       : _formatMetric(metrics.bloodPressureDiastolic),
                                 ),
                                 if (isExternal)
                                   EnergyIndicator(
-                                    value: hasExternalData
-                                        ? (healthStats.avgBodyBatteryPct ?? 0) / 100.0
-                                        : 0.0,
+                                    value: hasExternalData ? (healthStats.avgBodyBatteryPct ?? 0) / 100.0 : 0.0,
                                   ),
                                 DailyActivity(
                                   hours: isExternal
-                                      ? _formatDuration(Duration(
-                                          seconds: hasExternalData ? healthStats.totalSeconds : 0))
+                                      ? _formatDuration(
+                                          Duration(seconds: hasExternalData ? healthStats.totalSeconds : 0))
                                       : _formatDuration(totalActivityTime),
                                   kcal: isExternal
-                                      ? _formatMetric(
-                                          hasExternalData ? healthStats.totalKcal : null)
+                                      ? _formatMetric(hasExternalData ? healthStats.totalKcal : null)
                                       : _formatMetric(metrics.kcalBurned),
                                 ),
                                 ActivitiesType(
-                                  nativeActivities:
-                                      isExternal ? null : metrics.activities,
+                                  nativeActivities: isExternal ? null : metrics.activities,
                                 ),
                               ],
                             ),
@@ -357,7 +375,8 @@ class _DashboardHealthScreenState extends State<DashboardHealthScreen> {
             },
           );
         },
-      );
+      ),
+    );
   }
 
   String _formatMetric(double? value) {

@@ -1,8 +1,7 @@
 import 'package:common_base/common_base.dart';
 
 class HealthSyncSourceStorage {
-  HealthSyncSourceStorage({required LocalStorage localStorage})
-      : _localStorage = localStorage;
+  HealthSyncSourceStorage({required LocalStorage localStorage}) : _localStorage = localStorage;
 
   final LocalStorage _localStorage;
 
@@ -61,5 +60,21 @@ class HealthSyncSourceStorage {
 
   bool getWhoopMain() {
     return _localStorage.getBool(LocalStorageKey.isWhoopMain) ?? false;
+  }
+
+  // Wipes every health-sync key. Called on log out so a previous account's
+  // synced devices (Garmin/Whoop) never leak into the next session on the
+  // same device — these flags live in SharedPreferences, which the token
+  // clear path doesn't touch.
+  Future<void> clear() async {
+    await Future.wait([
+      _localStorage.remove(LocalStorageKey.healthSyncSource),
+      _localStorage.remove(LocalStorageKey.isGarminSynced),
+      _localStorage.remove(LocalStorageKey.isWhoopSynced),
+      _localStorage.remove(LocalStorageKey.garminProviderId),
+      _localStorage.remove(LocalStorageKey.whoopProviderId),
+      _localStorage.remove(LocalStorageKey.isGarminMain),
+      _localStorage.remove(LocalStorageKey.isWhoopMain),
+    ]);
   }
 }

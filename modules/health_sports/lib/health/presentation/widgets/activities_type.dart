@@ -13,6 +13,7 @@ class _ActivityData {
     required this.dialogTitle,
     required this.records,
     this.subTitle,
+    this.durationText = '',
     this.iconBgColor,
   });
 
@@ -24,6 +25,7 @@ class _ActivityData {
   final String dialogTitle;
   final List<NativeActivityRecordItem> records;
   final String? subTitle;
+  final String durationText;
   final Color? iconBgColor;
 }
 
@@ -83,11 +85,8 @@ class _ActivitiesTypeState extends State<ActivitiesType> {
       final groups = widget.nativeActivities ?? const [];
       if (groups.isEmpty) return const SizedBox.shrink();
 
-      final dataList = groups
-          .asMap()
-          .entries
-          .map((e) => _buildNativeActivityData(e.key, e.value, color, icon))
-          .toList();
+      final dataList =
+          groups.asMap().entries.map((e) => _buildNativeActivityData(e.key, e.value, color, icon)).toList();
 
       return _buildCards(dataList, textStyle, color);
     }
@@ -125,8 +124,7 @@ class _ActivitiesTypeState extends State<ActivitiesType> {
   ) {
     final safeIndex = _selectedIndex.clamp(0, dataList.length - 1);
     final selectedActivity = dataList[safeIndex];
-    final smallActivities =
-        dataList.asMap().entries.where((e) => e.key != safeIndex).map((e) => e.value).toList();
+    final smallActivities = dataList.asMap().entries.where((e) => e.key != safeIndex).map((e) => e.value).toList();
 
     return Column(
       spacing: 13.h,
@@ -170,6 +168,7 @@ class _ActivitiesTypeState extends State<ActivitiesType> {
             scrollDirection: Axis.horizontal,
             child: Row(
               spacing: 8.w,
+              mainAxisAlignment: MainAxisAlignment.start,
               children: smallActivities.map((data) {
                 return AnimatedSwitcher(
                   duration: _animationDuration,
@@ -218,9 +217,7 @@ class _ActivitiesTypeState extends State<ActivitiesType> {
     final firstRecord = (records != null && records.isNotEmpty) ? records.first : null;
 
     final value = firstRecord != null
-        ? (firstRecord.value % 1 == 0
-            ? firstRecord.value.toStringAsFixed(0)
-            : firstRecord.value.toStringAsFixed(1))
+        ? (firstRecord.value % 1 == 0 ? firstRecord.value.toStringAsFixed(0) : firstRecord.value.toStringAsFixed(1))
         : '';
     final unit = firstRecord?.unitDisplay ?? firstRecord?.unit ?? '';
     final deviceName = firstRecord?.sourceDisplay ?? '';
@@ -228,10 +225,9 @@ class _ActivitiesTypeState extends State<ActivitiesType> {
     final titleSuffix = value.isNotEmpty ? '$value $unit' : '';
     final title = (activity.title ?? '').trim();
 
-    final dialogRecords = (records ?? [])
+    final dialogRecords = (records ?? const <ActivityHealthRecordModel>[])
         .map((r) => NativeActivityRecordItem(
-              valueText:
-                  r.value % 1 == 0 ? r.value.toStringAsFixed(0) : r.value.toStringAsFixed(1),
+              valueText: r.value % 1 == 0 ? r.value.toStringAsFixed(0) : r.value.toStringAsFixed(1),
               unit: r.unitDisplay,
             ))
         .toList();
@@ -243,6 +239,7 @@ class _ActivitiesTypeState extends State<ActivitiesType> {
       deviceName: deviceName,
       title: title,
       subTitle: titleSuffix,
+      durationText: _formatDurationSeconds(activity.durationSeconds),
       smallText: activity.subCategoryDisplay,
       dialogTitle: activity.title ?? activity.subCategoryDisplay,
       records: dialogRecords,
@@ -262,7 +259,8 @@ class _ActivitiesTypeState extends State<ActivitiesType> {
       iconBgColor: _bgColorForSubCategory(group.key, color),
       deviceName: '',
       title: group.title,
-      subTitle: '. ${group.valueText}$unitSuffix',
+      subTitle: '${group.valueText}$unitSuffix',
+      durationText: group.durationText,
       smallText: group.title,
       dialogTitle: group.title,
       records: group.records,
@@ -323,6 +321,42 @@ class _ActivitiesTypeState extends State<ActivitiesType> {
     return null;
   }
 
+  // Нормализует единицу измерения для диалога: метры -> "meters", мили -> "mi",
+  // остальное отдаём как есть (unitDisplay с бэка).
+  String _formatRecordUnit(String unit) {
+    switch (unit.trim().toLowerCase()) {
+      case 'meters':
+      case 'meter':
+      case 'metre':
+      case 'metres':
+      case 'm':
+      case 'met':
+        return 'meters';
+      case 'mi':
+      case 'mile':
+      case 'miles':
+        return 'mi';
+      default:
+        return unit;
+    }
+  }
+
+  // Длительность активности: "1 h 15 min" при >= часа, иначе "15 min 30 sec".
+  String _formatDurationSeconds(int? seconds) {
+    final total = seconds ?? 0;
+    if (total <= 0) return '';
+    final h = total ~/ 3600;
+    final m = (total % 3600) ~/ 60;
+    final s = total % 60;
+    if (h > 0) {
+      return m > 0 ? '$h h $m min' : '$h h';
+    }
+    if (m > 0) {
+      return s > 0 ? '$m min $s sec' : '$m min';
+    }
+    return '$s sec';
+  }
+
   void _showHealthRecordsDialog(BuildContext context, _ActivityData data) {
     final records = data.records;
     final textStyle = context.themes.textStyles;
@@ -349,12 +383,18 @@ class _ActivitiesTypeState extends State<ActivitiesType> {
             : Column(
                 mainAxisSize: MainAxisSize.min,
                 crossAxisAlignment: CrossAxisAlignment.start,
-                children: records.map((r) {
-                  final unitSuffix = r.unit.isNotEmpty ? ' ${r.unit}' : '';
+                children: records.asMap().entries.map((entry) {
+                  final number = entry.key + 1;
+                  final r = entry.value;
+                  final unit = _formatRecordUnit(r.unit);
+                  final unitSuffix = unit.isNotEmpty ? ' $unit' : '';
+                  // Для native показываем интервал времени замера, для backend —
+                  // обычную подпись "Record" (времени там нет).
+                  final label = (r.timeText != null && r.timeText!.isNotEmpty) ? r.timeText! : 'Record';
                   return Padding(
                     padding: EdgeInsets.only(bottom: 4.h),
                     child: Text(
-                      '${r.valueText}$unitSuffix',
+                      '$number. $label = ${r.valueText}$unitSuffix',
                       style: textStyle.body.oRBody14.copyWith(
                         color: color.textColors.textSub600,
                       ),
@@ -419,19 +459,19 @@ class _LargeActivityCard extends StatelessWidget {
                 mainAxisAlignment: MainAxisAlignment.center,
                 children: [
                   Text(
-                    activity.title,
-                    maxLines: 1,
-                    overflow: TextOverflow.ellipsis,
-                    style: textStyle.body.oRBody14.copyWith(
-                      color: color.textColors.textStrong950,
-                    ),
-                  ),
-                  Text(
-                    activity.subTitle ?? '',
+                    activity.durationText.isNotEmpty ? activity.durationText : (activity.subTitle ?? ''),
                     maxLines: 1,
                     overflow: TextOverflow.ellipsis,
                     style: textStyle.body.oRBody12.copyWith(
                       color: color.textColors.textGray600,
+                    ),
+                  ),
+                  Text(
+                    '${activity.title}: ${activity.subTitle ?? ''}',
+                    maxLines: 1,
+                    overflow: TextOverflow.ellipsis,
+                    style: textStyle.body.oRBody14.copyWith(
+                      color: color.textColors.textStrong950,
                     ),
                   ),
                 ],
@@ -481,7 +521,7 @@ class _SmallActivityCard extends StatelessWidget {
       child: CommonContainer(
         borderRadius: 26.5,
         width: 105.w,
-        borderColor: color.colorTransparent.transparent,
+        borderColor: color.button.strokeSoft200,
         bgColor: color.button.bgSub,
         child: Padding(
           padding: EdgeInsets.symmetric(horizontal: 6.w, vertical: 6.h),

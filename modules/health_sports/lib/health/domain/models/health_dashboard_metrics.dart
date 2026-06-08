@@ -73,6 +73,12 @@ class HealthDashboardMetrics {
     var sleepTime = Duration.zero;
     var totalWorkoutTime = Duration.zero;
 
+    // Суммарное время замеров по группам (для durationText карточки).
+    var stepsTime = Duration.zero;
+    var heartTime = Duration.zero;
+    var distanceTime = Duration.zero;
+    var calorieTime = Duration.zero;
+
     final stepsRecords = <NativeActivityRecordItem>[];
     final heartRecords = <NativeActivityRecordItem>[];
     final calorieRecords = <NativeActivityRecordItem>[];
@@ -91,7 +97,9 @@ class HealthDashboardMetrics {
             heartRecords.add(NativeActivityRecordItem(
               valueText: _formatNum(value),
               unit: 'bpm',
+              timeText: _formatTimeRange(record.startTime, record.endTime),
             ));
+            heartTime += record.endTime.difference(record.startTime);
           }
         case 'BLOOD_PRESSURE_SYSTOLIC':
           latestSystolic = _latest(latestSystolic, record);
@@ -107,7 +115,9 @@ class HealthDashboardMetrics {
             distanceRecords.add(NativeActivityRecordItem(
               valueText: _formatNum(value),
               unit: 'm',
+              timeText: _formatTimeRange(record.startTime, record.endTime),
             ));
+            distanceTime += record.endTime.difference(record.startTime);
           }
         case 'STEPS':
           steps += value ?? 0;
@@ -115,7 +125,9 @@ class HealthDashboardMetrics {
             stepsRecords.add(NativeActivityRecordItem(
               valueText: _formatNum(value),
               unit: 'steps',
+              timeText: _formatTimeRange(record.startTime, record.endTime),
             ));
+            stepsTime += record.endTime.difference(record.startTime);
           }
         case 'TOTAL_CALORIES_BURNED':
           totalCalories += value ?? 0;
@@ -123,7 +135,9 @@ class HealthDashboardMetrics {
             calorieRecords.add(NativeActivityRecordItem(
               valueText: _formatNum(value),
               unit: 'kcal',
+              timeText: _formatTimeRange(record.startTime, record.endTime),
             ));
+            calorieTime += record.endTime.difference(record.startTime);
           }
         case 'ACTIVE_ENERGY_BURNED':
           activeCalories += value ?? 0;
@@ -131,7 +145,9 @@ class HealthDashboardMetrics {
             calorieRecords.add(NativeActivityRecordItem(
               valueText: _formatNum(value),
               unit: 'kcal',
+              timeText: _formatTimeRange(record.startTime, record.endTime),
             ));
+            calorieTime += record.endTime.difference(record.startTime);
           }
         case 'APPLE_MOVE_TIME':
         case 'APPLE_STAND_TIME':
@@ -142,6 +158,7 @@ class HealthDashboardMetrics {
           workoutRecords.add(NativeActivityRecordItem(
             valueText: _formatDuration(workoutDuration),
             unit: '',
+            timeText: _formatTimeRange(record.startTime, record.endTime),
           ));
           final workoutValue = record.value;
           if (workoutValue is WorkoutHealthValue) {
@@ -171,6 +188,7 @@ class HealthDashboardMetrics {
             sleepRecords.add(NativeActivityRecordItem(
               valueText: _formatDuration(sleepDuration),
               unit: '',
+              timeText: _formatTimeRange(record.startTime, record.endTime),
             ));
           }
       }
@@ -193,6 +211,7 @@ class HealthDashboardMetrics {
         title: 'Steps',
         valueText: _formatNum(steps),
         unit: 'steps',
+        durationText: _formatClockDuration(stepsTime),
         records: stepsRecords,
       ));
     }
@@ -202,6 +221,7 @@ class HealthDashboardMetrics {
         title: 'Heart Rate',
         valueText: _formatNum(heartRate),
         unit: 'bpm',
+        durationText: _formatClockDuration(heartTime),
         records: heartRecords,
       ));
     }
@@ -211,6 +231,7 @@ class HealthDashboardMetrics {
         title: 'Calories',
         valueText: _formatNum(kcalBurned),
         unit: 'kcal',
+        durationText: _formatClockDuration(calorieTime),
         records: calorieRecords,
       ));
     }
@@ -220,6 +241,7 @@ class HealthDashboardMetrics {
         title: 'Distance',
         valueText: distanceMiles.toStringAsFixed(2),
         unit: 'mi',
+        durationText: _formatClockDuration(distanceTime),
         records: distanceRecords,
       ));
     }
@@ -229,6 +251,7 @@ class HealthDashboardMetrics {
         title: 'Sleep',
         valueText: _formatDuration(sleepTime),
         unit: '',
+        durationText: _formatClockDuration(sleepTime),
         records: sleepRecords,
       ));
     }
@@ -238,6 +261,7 @@ class HealthDashboardMetrics {
         title: 'Workout',
         valueText: _formatDuration(totalWorkoutTime),
         unit: '',
+        durationText: _formatClockDuration(totalWorkoutTime),
         records: workoutRecords,
       ));
     }
@@ -277,6 +301,34 @@ class HealthDashboardMetrics {
   static String _formatNum(double value) {
     if (value % 1 == 0) return value.toStringAsFixed(0);
     return value.toStringAsFixed(1);
+  }
+
+  // Общее время группы в стиле backend-карточки: "1 h 15 min" при >= часа,
+  // иначе "15 min 30 sec".
+  static String _formatClockDuration(Duration duration) {
+    final total = duration.inSeconds;
+    if (total <= 0) return '';
+    final h = total ~/ 3600;
+    final m = (total % 3600) ~/ 60;
+    final s = total % 60;
+    if (h > 0) {
+      return m > 0 ? '$h h $m min' : '$h h';
+    }
+    if (m > 0) {
+      return s > 0 ? '$m min $s sec' : '$m min';
+    }
+    return '$s sec';
+  }
+
+  // Интервал замера для native-диалога: "09:00–10:00".
+  static String _formatTimeRange(DateTime start, DateTime end) {
+    String hm(DateTime dt) {
+      final h = dt.hour.toString().padLeft(2, '0');
+      final m = dt.minute.toString().padLeft(2, '0');
+      return '$h:$m';
+    }
+
+    return '${hm(start)}–${hm(end)}';
   }
 
   static String _formatDuration(Duration duration) {

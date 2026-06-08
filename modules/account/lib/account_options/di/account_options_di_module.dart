@@ -1,5 +1,6 @@
 import 'package:account/account.dart';
 import 'package:common_base/common_base.dart';
+import 'package:health_sports/health_sports.dart';
 import 'package:network/network.dart';
 import 'package:tokens/tokens.dart';
 
@@ -27,9 +28,21 @@ class AccountOptionsDiModule extends BaseDiModule {
       ),
     );
 
+    // Health module may not have been initialized yet (user could log out
+    // without ever opening Health), so register the storage here too — it
+    // only wraps the globally-available LocalStorage.
+    if (!getIt.isRegistered<HealthSyncSourceStorage>()) {
+      getIt.registerFactory<HealthSyncSourceStorage>(
+        () => HealthSyncSourceStorage(
+          localStorage: getIt<LocalStorage>(),
+        ),
+      );
+    }
+
     getIt.registerFactory<LogOutUseCase>(
       () => LogOutUseCase(
         repository: getIt<TokenRepository>(),
+        healthSyncStorage: getIt<HealthSyncSourceStorage>(),
       ),
     );
 
