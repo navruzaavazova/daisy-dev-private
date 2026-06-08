@@ -147,6 +147,60 @@ abstract class L10n {
   /// In en, this message translates to:
   /// **'Manage calendar'**
   String get calendar;
+
+  /// No description provided for @profile.
+  ///
+  /// In en, this message translates to:
+  /// **'Profile'**
+  String get profile;
+
+  /// No description provided for @settings.
+  ///
+  /// In en, this message translates to:
+  /// **'Settings'**
+  String get settings;
+
+  /// No description provided for @manageYourPreferences.
+  ///
+  /// In en, this message translates to:
+  /// **'Manage your preferences'**
+  String get manageYourPreferences;
+
+  /// No description provided for @password.
+  ///
+  /// In en, this message translates to:
+  /// **'Password'**
+  String get password;
+
+  /// No description provided for @changeYourPassword.
+  ///
+  /// In en, this message translates to:
+  /// **'Change your password'**
+  String get changeYourPassword;
+
+  /// No description provided for @selectLanguage.
+  ///
+  /// In en, this message translates to:
+  /// **'SelectLanguage'**
+  String get selectLanguage;
+
+  /// No description provided for @exportYourData.
+  ///
+  /// In en, this message translates to:
+  /// **'Export your data'**
+  String get exportYourData;
+
+  /// No description provided for @manageYourSubscription.
+  ///
+  /// In en, this message translates to:
+  /// **'Manage your subscription'**
+  String get manageYourSubscription;
+
+  /// No description provided for @goToSettings.
+  ///
+  /// In en, this message translates to:
+  /// **'Go to settings'**
+  String get goToSettings;
 }
 
 class _L10nDelegate extends LocalizationsDelegate<L10n> {

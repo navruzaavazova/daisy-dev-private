@@ -40,13 +40,14 @@ class PrimarySolidButton extends StatelessWidget {
     final styles = context.themes.textStyles;
 
     final effectiveTextColor = textColor ?? colors.textColors.textWhite;
-    final effectiveTextStyle = (textStyle ?? styles.body.pMBody20)
+    final effectiveTextStyle = (textStyle ?? styles.body.cDMBody24)
         .copyWith(color: effectiveTextColor);
 
     return CustomButton(
       onPressed: onPressed,
       borderRadius: borderRadius ?? 40.r,
-      buttonColor: backgroundColor ?? colors.button.bgDark200,
+      borderColor: colors.button.bgSecondary,
+      buttonColor: colors.button.bgDark200,
       height: height ?? 71.h,
       width: width ?? double.infinity,
       isLoading: isLoading,

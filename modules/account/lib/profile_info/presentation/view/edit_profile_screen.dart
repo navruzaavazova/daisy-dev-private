@@ -51,6 +51,7 @@ class _EditProfileScreenState extends State<EditProfileScreen> {
   }
 
   Future<void> _selectDate(BuildContext context) async {
+    final color = context.themes.colors;
     final DateTime? picked = await showDatePicker(
       context: context,
       initialDate: _selectedDate ?? DateTime.now(),
@@ -60,11 +61,11 @@ class _EditProfileScreenState extends State<EditProfileScreen> {
         return Theme(
           data: Theme.of(context).copyWith(
             colorScheme: ColorScheme.light(
-              primary: context.themes.colors.button.bgPrimary,
-              onPrimary: Colors.white,
-              onSurface: context.themes.colors.textColors.textWarmBlack,
+              primary: color.button.bgPrimary,
+              onPrimary: color.textColors.textWarmBlack,
+              onSurface: color.textColors.textWarmBlack,
             ),
-            dialogBackgroundColor: context.themes.colors.bgColors.bgWarmBlack,
+            dialogBackgroundColor: color.bgColors.bgWhite,
           ),
           child: child!,
         );
@@ -89,11 +90,37 @@ class _EditProfileScreenState extends State<EditProfileScreen> {
     return null;
   }
 
+  void _onSave() {
+    if (_currentProfile == null) return;
+
+    // Resolve timezone from selected country
+    final timezone = _selectedCountry != null
+        ? countryTimezones[_selectedCountry]
+        : _currentProfile!.timezone;
+
+    context.read<EditProfileBloc>().add(
+          SetEditProfileEvent(
+            profile: ProfileModelUseCaseParams(
+              firstName: _firstNameController.text,
+              lastName: _lastNameController.text,
+              email: _currentProfile!.email,
+              isAppleCalendarEnabled: _currentProfile!.isAppleCalendarEnabled,
+              isGoogleCalendarEnabled: _currentProfile!.isGoogleCalendarEnabled,
+              timezone: timezone ?? _currentProfile!.timezone, // Fallback
+              profilePicture: _imageFile?.path,
+              dateOfBirth: _dobController.text.isNotEmpty
+                  ? _dobController.text
+                  : _currentProfile!.dateOfBirth,
+            ),
+          ),
+        );
+  }
+
   @override
   Widget build(BuildContext context) {
     final color = context.themes.colors;
     final textStyle = context.themes.textStyles;
-    final asset = Assets.icons;
+    final image = Assets.images;
 
     return MultiBlocListener(
       listeners: [
@@ -136,251 +163,202 @@ class _EditProfileScreenState extends State<EditProfileScreen> {
       child: BlocBuilder<GetProfileInfoBloc, GetProfileInfoState>(
         builder: (context, state) {
           return Scaffold(
-            appBar: AppBar(
-              centerTitle: false,
-              elevation: 0,
-              automaticallyImplyLeading: false,
-              backgroundColor: color.bgColors.bgWarmBlack,
-              title: GestureDetector(
-                onTap: () => widget.router.back(context),
-                child: asset.backMain.svg(
-                  width: 17.w,
-                  height: 14.h,
-                ),
-              ),
-              actions: [
-                Builder(builder: (context) {
-                  return TextButton(
-                    onPressed: () {
-                      if (_currentProfile == null) return;
-
-                      // Resolve timezone from selected country
-                      final timezone = _selectedCountry != null
-                          ? countryTimezones[_selectedCountry]
-                          : _currentProfile!.timezone;
-
-                      context.read<EditProfileBloc>().add(
-                            SetEditProfileEvent(
-                              profile: ProfileModelUseCaseParams(
-                                firstName: _firstNameController.text,
-                                lastName: _lastNameController.text,
-                                email: _currentProfile!.email,
-                                isAppleCalendarEnabled:
-                                    _currentProfile!.isAppleCalendarEnabled,
-                                isGoogleCalendarEnabled:
-                                    _currentProfile!.isGoogleCalendarEnabled,
-                                timezone: timezone ??
-                                    _currentProfile!.timezone, // Fallback
-                                profilePicture: _imageFile?.path,
-                                dateOfBirth: _dobController.text.isNotEmpty
-                                    ? _dobController.text
-                                    : _currentProfile!.dateOfBirth,
-                              ),
-                            ),
-                          );
-                    },
-                    child: Text(
-                      'Save',
-                      style: textStyle.body.rBody16
-                          ?.copyWith(color: color.button.bgPrimary),
-                    ),
-                  );
-                }),
-              ],
+            appBar: MainTopBar(
+              title: 'Edit Profile',
+              onBackPressed: () => widget.router.back(context),
             ),
-            backgroundColor: color.bgColors.bgWarmBlack,
-            body: state.status == Statuses.loading && _currentProfile == null
-                ? const Center(child: CircularProgressIndicator())
-                : SingleChildScrollView(
-                    padding: EdgeInsets.all(20.w),
-                    child: Column(
-                      children: [
-                        GestureDetector(
-                          onTap: _pickImage,
-                          child: Stack(
-                            alignment: Alignment.bottomRight,
+            backgroundColor: color.bgColors.bgWhite,
+            body: Stack(
+              children: [
+                Positioned(
+                  top: 0,
+                  right: -5,
+                  left: 0,
+                  child: image.bgLeftEllipse.image(
+                    fit: BoxFit.cover,
+                  ),
+                ),
+                SafeArea(
+                  child: state.status == Statuses.loading &&
+                          _currentProfile == null
+                      ? const Center(child: CircularProgressIndicator())
+                      : SingleChildScrollView(
+                          padding: EdgeInsets.symmetric(
+                            horizontal: 20.w,
+                            vertical: 24.h,
+                          ),
+                          child: Column(
+                            crossAxisAlignment: CrossAxisAlignment.stretch,
                             children: [
-                              CircleAvatar(
-                                radius: 50.r,
-                                backgroundColor: color.button.bgPrimary
-                                    .withValues(alpha: 0.1),
-                                backgroundImage: _imageFile != null
-                                    ? FileImage(_imageFile!)
-                                    : (_currentProfile?.profilePicture != null
-                                        ? NetworkImage(_currentProfile!
-                                            .profilePicture!) as ImageProvider
-                                        : null),
-                                child: (_imageFile == null &&
-                                        _currentProfile?.profilePicture == null)
-                                    ? Icon(Icons.person,
-                                        size: 50.r, color: Colors.white)
-                                    : null,
+                              Center(child: _buildAvatar(color)),
+                              SizedBox(height: 30.h),
+                              _buildInput(
+                                color: color,
+                                textStyle: textStyle,
+                                label: 'First Name',
+                                controller: _firstNameController,
                               ),
-                              Container(
-                                padding: EdgeInsets.all(6.r),
-                                decoration: BoxDecoration(
-                                  color: color.button.bgPrimary,
-                                  shape: BoxShape.circle,
+                              _buildInput(
+                                color: color,
+                                textStyle: textStyle,
+                                label: 'Last Name',
+                                controller: _lastNameController,
+                              ),
+                              GestureDetector(
+                                onTap: () => _selectDate(context),
+                                child: AbsorbPointer(
+                                  child: _buildInput(
+                                    color: color,
+                                    textStyle: textStyle,
+                                    label: 'Date of Birth',
+                                    controller: _dobController,
+                                  ),
                                 ),
-                                child: Icon(Icons.edit,
-                                    size: 16.r, color: Colors.white),
+                              ),
+                              _buildCountryDropdown(
+                                color: color,
+                                textStyle: textStyle,
+                              ),
+                              SizedBox(height: 30.h),
+                              PrimarySolidButton(
+                                label: 'Save',
+                                backgroundColor: color.button.bgSub300,
+                                textColor: color.textColors.textWhite,
+                                onPressed: _onSave,
                               ),
                             ],
                           ),
                         ),
-                        SizedBox(height: 30.h),
-                        TextField(
-                          controller: _firstNameController,
-                          decoration: InputDecoration(
-                            labelText: 'First Name',
-                            labelStyle: textStyle.body.rBody14,
-                            focusColor: color.button.bgPrimary,
-                            focusedBorder: OutlineInputBorder(
-                              borderSide: BorderSide(
-                                color: color.button.bgPrimary,
-                              ),
-                              borderRadius: BorderRadius.circular(12),
-                            ),
-                            enabledBorder: OutlineInputBorder(
-                              borderSide: const BorderSide(
-                                color: Colors.transparent,
-                              ),
-                              borderRadius: BorderRadius.circular(12),
-                            ),
-                            filled: true,
-                            fillColor:
-                                color.button.bgPrimary.withValues(alpha: 0.1),
-                            border: OutlineInputBorder(
-                              borderSide: BorderSide(
-                                color: color.button.bgPrimary,
-                              ),
-                              borderRadius: BorderRadius.circular(12),
-                            ),
-                          ),
-                          style: textStyle.body.rBody16
-                              ?.copyWith(color: Colors.white),
-                        ),
-                        SizedBox(height: 16.h),
-                        TextField(
-                          controller: _lastNameController,
-                          decoration: InputDecoration(
-                            labelText: 'Last Name',
-                            labelStyle: textStyle.body.rBody14,
-                            focusColor: color.button.bgPrimary,
-                            focusedBorder: OutlineInputBorder(
-                              borderSide: BorderSide(
-                                color: color.button.bgPrimary,
-                              ),
-                              borderRadius: BorderRadius.circular(12),
-                            ),
-                            enabledBorder: OutlineInputBorder(
-                              borderSide: const BorderSide(
-                                color: Colors.transparent,
-                              ),
-                              borderRadius: BorderRadius.circular(12),
-                            ),
-                            filled: true,
-                            fillColor:
-                                color.button.bgPrimary.withValues(alpha: 0.1),
-                            border: OutlineInputBorder(
-                              borderSide:
-                                  BorderSide(color: color.button.bgPrimary),
-                              borderRadius: BorderRadius.circular(12),
-                            ),
-                          ),
-                          style: textStyle.body.rBody16
-                              ?.copyWith(color: Colors.white),
-                        ),
-                        SizedBox(height: 16.h),
-                        GestureDetector(
-                          onTap: () => _selectDate(context),
-                          child: AbsorbPointer(
-                            child: TextField(
-                              controller: _dobController,
-                              decoration: InputDecoration(
-                                labelText: 'Date of Birth',
-                                labelStyle: textStyle.body.rBody14,
-                                focusedBorder: OutlineInputBorder(
-                                  borderSide: BorderSide(
-                                    color: color.button.bgPrimary,
-                                  ),
-                                  borderRadius: BorderRadius.circular(12),
-                                ),
-                                enabledBorder: OutlineInputBorder(
-                                  borderSide: const BorderSide(
-                                    color: Colors.transparent,
-                                  ),
-                                  borderRadius: BorderRadius.circular(12),
-                                ),
-                                hoverColor: color.button.bgPrimary,
-                                filled: true,
-                                fillColor: color.button.bgPrimary
-                                    .withValues(alpha: 0.1),
-                                border: OutlineInputBorder(
-                                  borderSide:
-                                      BorderSide(color: color.button.bgPrimary),
-                                  borderRadius: BorderRadius.circular(12),
-                                ),
-                              ),
-                              style: textStyle.body.rBody16
-                                  ?.copyWith(color: Colors.white),
-                            ),
-                          ),
-                        ),
-                        SizedBox(height: 16.h),
-                        DropdownButtonFormField<String>(
-                          value: _selectedCountry,
-                          decoration: InputDecoration(
-                            labelText: 'Timezone (Country)',
-                            labelStyle: textStyle.body.rBody14,
-                            focusedBorder: OutlineInputBorder(
-                              borderSide: BorderSide(
-                                color: color.button.bgPrimary,
-                              ),
-                              borderRadius: BorderRadius.circular(12),
-                            ),
-                            enabledBorder: OutlineInputBorder(
-                              borderSide: const BorderSide(
-                                color: Colors.transparent,
-                              ),
-                              borderRadius: BorderRadius.circular(12),
-                            ),
-                            filled: true,
-                            fillColor: color.button.bgPrimary.withValues(
-                              alpha: 0.1,
-                            ),
-                            border: OutlineInputBorder(
-                              borderSide: BorderSide(
-                                color: color.button.bgPrimary,
-                              ),
-                              borderRadius: BorderRadius.circular(12),
-                            ),
-                          ),
-                          dropdownColor: color.bgColors.bgWarmBlack,
-                          style: textStyle.body.rBody16
-                              .copyWith(color: Colors.white),
-                          items: countryTimezones.keys.map((String country) {
-                            return DropdownMenuItem<String>(
-                              value: country,
-                              child: Text(
-                                country,
-                                style: textStyle.body.rBody16
-                                    .copyWith(color: Colors.white),
-                              ),
-                            );
-                          }).toList(),
-                          onChanged: (String? newValue) {
-                            setState(() {
-                              _selectedCountry = newValue;
-                            });
-                          },
-                        ),
-                      ],
-                    ),
-                  ),
+                ),
+              ],
+            ),
           );
         },
       ),
+    );
+  }
+
+  Widget _buildAvatar(AppThemeColors color) {
+    final avatar = _imageFile != null
+        ? ClipOval(
+            child: Image.file(
+              _imageFile!,
+              width: 100.w,
+              height: 100.h,
+              fit: BoxFit.cover,
+            ),
+          )
+        : ProfileAvatar(imageUrl: _currentProfile?.profilePicture);
+
+    return GestureDetector(
+      onTap: _pickImage,
+      child: Stack(
+        alignment: Alignment.bottomRight,
+        children: [
+          avatar,
+          Container(
+            padding: EdgeInsets.all(6.r),
+            decoration: BoxDecoration(
+              color: color.button.bgPrimary,
+              shape: BoxShape.circle,
+              border: Border.all(color: color.button.bgSecondary),
+            ),
+            child: Icon(
+              Icons.edit,
+              size: 16.r,
+              color: color.textColors.textWhite,
+            ),
+          ),
+        ],
+      ),
+    );
+  }
+
+  Widget _buildInput({
+    required AppThemeColors color,
+    required AppThemeTextStyles textStyle,
+    required String label,
+    required TextEditingController controller,
+  }) {
+    return CustomInputField(
+      label: label,
+      hintText: label,
+      controller: controller,
+      bgColor: color.button.bgSub300,
+      defaultBorderColor: color.button.bgSecondary,
+      cursorColor: color.button.bgPrimary,
+      borderRadius: 20.r,
+      textStyle: textStyle.body.cDMBody14.copyWith(
+        color: color.textColors.textWarmBlack,
+      ),
+      hintTextStyle: textStyle.body.sfMBody14.copyWith(
+        color: color.textColors.textGray600,
+      ),
+    );
+  }
+
+  Widget _buildCountryDropdown({
+    required AppThemeColors color,
+    required AppThemeTextStyles textStyle,
+  }) {
+    final border = OutlineInputBorder(
+      borderRadius: BorderRadius.circular(20.r),
+      borderSide: BorderSide(color: color.button.bgSecondary),
+    );
+
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        Text(
+          'Timezone (Country)',
+          style: textStyle.body.cDMBody16.copyWith(
+            color: color.textColors.textWarmBlack,
+          ),
+        ),
+        SizedBox(height: 8.h),
+        DropdownButtonFormField<String>(
+          value: _selectedCountry,
+          isExpanded: true,
+          icon: Icon(
+            Icons.keyboard_arrow_down,
+            color: color.textColors.textWarmBlack,
+          ),
+          decoration: InputDecoration(
+            filled: true,
+            fillColor: color.button.bgSub300,
+            contentPadding: EdgeInsets.symmetric(
+              horizontal: 16.w,
+              vertical: 14.h,
+            ),
+            border: border,
+            enabledBorder: border,
+            focusedBorder: OutlineInputBorder(
+              borderRadius: BorderRadius.circular(20.r),
+              borderSide: BorderSide(color: color.button.bgSecondary, width: 1.5),
+            ),
+          ),
+          dropdownColor: color.bgColors.bgWhite,
+          style: textStyle.body.cDMBody14.copyWith(
+            color: color.textColors.textWarmBlack,
+          ),
+          items: countryTimezones.keys.map((String country) {
+            return DropdownMenuItem<String>(
+              value: country,
+              child: Text(
+                country,
+                style: textStyle.body.cDMBody14.copyWith(
+                  color: color.textColors.textWarmBlack,
+                ),
+              ),
+            );
+          }).toList(),
+          onChanged: (String? newValue) {
+            setState(() {
+              _selectedCountry = newValue;
+            });
+          },
+        ),
+      ],
     );
   }
 }
