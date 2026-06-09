@@ -1,3 +1,4 @@
+import 'package:cached_network_image/cached_network_image.dart';
 import 'package:common_base/common_base.dart';
 import 'package:flutter/material.dart';
 
@@ -18,19 +19,23 @@ class ProfileAvatar extends StatelessWidget {
     final icon = Assets.icons;
     final hasImage = imageUrl != null && imageUrl!.isNotEmpty;
 
+    final fallback = icon.happyMainIcon.svg(
+      height: height ?? 100.h,
+      width: width ?? 100.w,
+    );
+
     if (!hasImage) {
-      return icon.happyMainIcon.svg(
-        height: height ?? 100.h,
-        width: width ?? 100.w,
-      );
+      return fallback;
     }
 
     return ClipOval(
-      child: Image.network(
-        imageUrl!,
+      child: CachedNetworkImage(
+        imageUrl: imageUrl!,
         width: width ?? 100.w,
         height: height ?? 100.h,
         fit: BoxFit.cover,
+        placeholder: (_, __) => fallback,
+        errorWidget: (_, __, ___) => fallback,
       ),
     );
   }

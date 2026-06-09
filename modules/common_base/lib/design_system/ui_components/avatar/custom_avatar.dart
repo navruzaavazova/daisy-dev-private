@@ -1,3 +1,4 @@
+import 'package:cached_network_image/cached_network_image.dart';
 import 'package:common_base/common_base.dart';
 import 'package:flutter/material.dart';
 
@@ -19,33 +20,30 @@ class CustomAvatar extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final color = context.themes.colors;
+    final icon = Assets.icons;
+    final fallback = icon.happyMainIcon.svg(
+      width: size ?? 24,
+      height: size ?? 24,
+    );
     return GestureDetector(
-      onTap: onTap ?? null,
+      onTap: onTap,
       child: SizedBox(
         width: size ?? 24,
         height: size ?? 24,
         child: DecoratedBox(
           decoration: BoxDecoration(
-            color: color.button.bgSecondary,
+            color: color.button.bgSub300,
             shape: BoxShape.circle,
-            border: Border.all(
-              width: borderWidth ?? 0,
-              color: borderColor ?? color.button.bgDark200,
-            ),
           ),
-          child: Padding(
-            padding: EdgeInsets.all(3),
-            child: ClipOval(
-              child: Image.network(
-                imageUrl,
-                fit: BoxFit.cover,
-                errorBuilder: (_, __, ___) => Icon(
-                  size: size ?? 24 - 12,
-                  Icons.person,
-                  color: Colors.black,
-                ),
-              ),
-            ),
+          child: ClipOval(
+            child: imageUrl.isEmpty
+                ? fallback
+                : CachedNetworkImage(
+                    imageUrl: imageUrl,
+                    fit: BoxFit.cover,
+                    placeholder: (_, __) => fallback,
+                    errorWidget: (_, __, ___) => fallback,
+                  ),
           ),
         ),
       ),

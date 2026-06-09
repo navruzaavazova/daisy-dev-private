@@ -24,6 +24,8 @@ class ProfileDto {
   factory ProfileDto.fromJson(Map<String, dynamic> json) =>
       _$ProfileDtoFromJson(json);
 
+  Map<String, dynamic> toJson() => _$ProfileDtoToJson(this);
+
   final int? user;
   final String firstName;
   final String lastName;

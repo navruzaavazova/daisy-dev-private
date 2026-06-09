@@ -80,7 +80,7 @@ class AIQuicker extends StatelessWidget {
               height: 64.h,
               width: 64.w,
               glassColor: const Color(0xffB1FFBC).withValues(
-                alpha: 0.06,
+                alpha: 0.3,
               ),
               child: Center(
                 child: icon.workClose.svg(

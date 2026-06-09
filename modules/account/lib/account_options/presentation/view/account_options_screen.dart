@@ -31,7 +31,7 @@ class _AccountOptionsScreenState extends State<AccountOptionsScreen> {
       appBar: MainTopBar(
         title: locale.profile,
       ),
-      backgroundColor: color.bgColors.bgWhite,
+      backgroundColor: color.bgColors.bgSub,
       body: Stack(
         children: [
           Positioned(
@@ -44,7 +44,12 @@ class _AccountOptionsScreenState extends State<AccountOptionsScreen> {
           ),
           SafeArea(
             child: Padding(
-              padding: EdgeInsets.symmetric(horizontal: 20.w, vertical: 24.h),
+              padding: EdgeInsets.only(
+                left: 20.w,
+                top: 24.h,
+                right: 20.w,
+                bottom: 10.h,
+              ),
               child:
                   BlocBuilder<GetProfileInfoBloc, GetProfileInfoState>(builder: (context, state) {
                 return SingleChildScrollView(

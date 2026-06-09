@@ -127,6 +127,11 @@ class _EditProfileScreenState extends State<EditProfileScreen> {
         BlocListener<EditProfileBloc, EditProfileState>(
           listener: (context, state) {
             if (state.status == Statuses.success) {
+              // Refetch the (global) profile so account options and home reflect
+              // the saved changes and the cache is updated.
+              context
+                  .read<GetProfileInfoBloc>()
+                  .add(SetGetProfileInfoEvent());
               widget.router.back(context);
             }
             if (state.status == Statuses.error) {

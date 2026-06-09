@@ -13,18 +13,31 @@ class GetProfileInfoBloc
     extends BaseBloc<GetProfileInfoEvent, GetProfileInfoState> {
   GetProfileInfoBloc({
     required GetProfileInfoUseCase getProfileInfoUseCase,
+    required GetCachedProfileUseCase getCachedProfileUseCase,
   })  : _getProfileInfoUseCase = getProfileInfoUseCase,
+        _getCachedProfileUseCase = getCachedProfileUseCase,
         super(GetProfileInfoState()) {
     on<SetGetProfileInfoEvent>(_getProfileInfo);
   }
 
   final GetProfileInfoUseCase _getProfileInfoUseCase;
+  final GetCachedProfileUseCase _getCachedProfileUseCase;
 
   Future<void> _getProfileInfo(
       SetGetProfileInfoEvent event, Emitter<GetProfileInfoState> emit) async {
+    // Cache-first: show the locally persisted profile (name + photo)
+    // immediately, then refresh from the network in the background.
+    final cachedResult = await _getCachedProfileUseCase(NoParams());
+    final cached = cachedResult.fold(
+      onFailure: (_) => null,
+      onSuccess: (s) => s,
+    );
+    final hasCache = cached != null;
+
     emit(
       state.copyWith(
-        status: Statuses.loading,
+        profile: cached ?? state.profile,
+        status: hasCache ? Statuses.success : Statuses.loading,
       ),
     );
 
@@ -32,10 +45,12 @@ class GetProfileInfoBloc
       NoParams(),
     );
     result.fold(
+      // Keep showing the cache on failure; only surface an error if we had
+      // nothing to show.
       onFailure: (f) => emit(
         state.copyWith(
           error: f,
-          status: Statuses.error,
+          status: hasCache ? Statuses.success : Statuses.error,
         ),
       ),
       onSuccess: (s) => emit(

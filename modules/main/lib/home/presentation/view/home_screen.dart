@@ -1,5 +1,6 @@
 import 'dart:ui';
 
+import 'package:account/account.dart';
 import 'package:actions/actions.dart';
 import 'package:auth/auth.dart';
 import 'package:calendars/calendars.dart';
@@ -43,6 +44,7 @@ class _HomeScreenState extends State<HomeScreen> {
     }
     WidgetsBinding.instance.addPostFrameCallback((_) {
       if (!mounted) return;
+      _loadProfile();
       _loadCategoryStats();
       _loadWorkTaskStats();
       _loadFamilyDashboard();
@@ -64,8 +66,15 @@ class _HomeScreenState extends State<HomeScreen> {
         .add(SetCategoryStatsEvent(startTime: week.start, endTime: week.end));
   }
 
+  /// Profile name + photo for the header avatars. Cache-first: the bloc emits
+  /// the locally persisted profile instantly, then refreshes from the network.
+  void _loadProfile() {
+    context.read<GetProfileInfoBloc>().add(SetGetProfileInfoEvent());
+  }
 
+  /// Refresh everything the dashboard shows. Wired to [Updater.onResume].
   void _refreshOnReturn() {
+    _loadProfile();
     _loadCategoryStats();
     _loadWorkTaskStats();
     _loadFamilyDashboard();
@@ -167,6 +176,16 @@ class _HomeScreenState extends State<HomeScreen> {
     final boldStyle = textStyle.body.cDSBBody24;
     final lightStyle = textStyle.body.cDRBody24;
 
+    // Name + photo for the header avatars, sourced from the cache-first
+    // GetProfileInfoBloc (local storage first, then network refresh).
+    final profile = context.watch<GetProfileInfoBloc>().state.profile;
+    final profilePhoto = profile?.profilePicture ?? '';
+    final profileName = profile?.firstName ?? '';
+
+    // Per-category pending counts + completion % (this week). Rebuilds when the
+    // stats land; empty until then.
+    final categoryStats = context.watch<CategoryStatsBloc>().state.categoryStats ??
+        const <CategoryStatsResponseModel>[];
 
     final categoryStats =
         context.watch<CategoryStatsBloc>().state.categoryStats ??
@@ -252,13 +271,13 @@ class _HomeScreenState extends State<HomeScreen> {
                       CustomAvatar(
                         size: 40.h,
                         onTap: () => widget.router.navigateToAccount(context),
-                        imageUrl: '',
+                        imageUrl: profilePhoto,
                       ),
                       IconButton(
                         onPressed: () {
                           showDialog(
                             fullscreenDialog: true,
-                            barrierColor: Colors.black.withValues(alpha: 0.7),
+                            barrierColor: Colors.black.withValues(alpha: 0.9),
                             context: context,
                             builder: (context) => AIQuicker(
                               goBack: () => widget.router.back(context),
@@ -420,13 +439,13 @@ class _HomeScreenState extends State<HomeScreen> {
                                     alignment: PlaceholderAlignment.middle,
                                     child: CustomAvatar(
                                       size: 24.h,
-                                      imageUrl: '',
+                                      imageUrl: profilePhoto,
                                       onTap: () => widget.router.navigateToAccount(context),
                                     ),
                                   ),
                                   TextSpan(text: ' '),
                                   TextSpan(
-                                    text: 'Alexa',
+                                    text: profileName,
                                   ),
                                   // TextSpan(
                                   //   text:
