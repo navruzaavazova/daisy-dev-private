@@ -140,6 +140,10 @@ class AppRouter extends RootStackRouter {
       path: RoutesPath.accountOptions,
     ),
     CustomRoute(
+      page: SettingsScreenRoute.page,
+      path: RoutesPath.settings,
+    ),
+    CustomRoute(
       page: MoneyScreenRoute.page,
       path: RoutesPath.money,
     ),

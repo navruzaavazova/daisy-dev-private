@@ -103,16 +103,19 @@ class _AccountOptionsScreenState extends State<AccountOptionsScreen> {
                         height: 20.h,
                       ),
                       AccountButton(
-                          onTap: () => widget.router.navigateToSubscriptionStatus(
-                                context: context,
-                                isPro: false,
-                              ),
-                          title: locale.subscription,
-                          subtitle: locale.subscription,
-                          icon: asset.subscriptionProfile.svg(width: 24.w, height: 24.h)),
+                        onTap: () => widget.router.navigateToSubscriptionStatus(
+                          context: context,
+                          isPro: false,
+                        ),
+                        title: locale.subscription,
+                        subtitle: locale.subscription,
+                        icon: asset.subscriptionProfile.svg(
+                          width: 24.w,
+                          height: 24.h,
+                        ),
+                      ),
                       AccountButton(
-                        // TODO: подставить навигацию на экран настроек, когда появится
-                        onTap: () {},
+                        onTap: () => widget.router.navigateToSettings(context),
                         title: locale.settings,
                         subtitle: locale.goToSettings,
                         icon: asset.iconSettings.svg(

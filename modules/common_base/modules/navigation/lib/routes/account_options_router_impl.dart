@@ -13,8 +13,7 @@ class AccountOptionsRouterImpl implements AccountOptionsRouter {
       );
 
   @override
-  void navigateToSubscriptionStatus(
-          {required BuildContext context, required bool isPro}) =>
+  void navigateToSubscriptionStatus({required BuildContext context, required bool isPro}) =>
       context.router.push(
         SubscriptionStatusScreenRoute(),
       );
@@ -34,4 +33,7 @@ class AccountOptionsRouterImpl implements AccountOptionsRouter {
       EditProfileScreenRoute(),
     );
   }
+
+  @override
+  void navigateToSettings(BuildContext context) => context.router.push(SettingsScreenRoute());
 }

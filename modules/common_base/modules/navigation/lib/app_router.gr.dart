@@ -1989,7 +1989,7 @@ class TermsPolicyScreenRouteArgs {
     this.module = const _i18.OnboardingDiModule(),
   });
 
-  final _i65.Key? key;
+  final _i66.Key? key;
 
   final _i18.OnboardingDiModule module;
 

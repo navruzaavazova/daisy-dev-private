@@ -3,8 +3,7 @@ import 'package:flutter/material.dart';
 abstract class AccountOptionsRouter {
   void navigateToStart(BuildContext context);
 
-  void navigateToSubscriptionStatus(
-      {required BuildContext context, required bool isPro});
+  void navigateToSubscriptionStatus({required BuildContext context, required bool isPro});
 
   void navigateToBack(BuildContext context);
 
@@ -13,4 +12,6 @@ abstract class AccountOptionsRouter {
   void navigateToHealthProvider(BuildContext context);
 
   void navigateToEditProfile(BuildContext context);
+
+  void navigateToSettings(BuildContext context);
 }
