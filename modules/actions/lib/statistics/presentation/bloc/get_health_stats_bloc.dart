@@ -32,6 +32,7 @@ class GetHealthStatsBloc
         startTime: event.startTime,
         endTime: event.endTime,
         categoryId: event.categoryId,
+        source: event.source
       ),
     );
 

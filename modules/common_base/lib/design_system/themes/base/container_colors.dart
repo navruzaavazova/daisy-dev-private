@@ -11,6 +11,21 @@ abstract class ContainerColors {
 
   List<Color> get bgGradient;
 
+  Color get pinkHealth;
+
+  Color get purpleHealth;
+
+  Color get greenHealth;
+
+  Color get yellowHealth;
+
+  Color get gray50;
+
+  Color get gray200;
+
+  Color get brown100;
+
+  Color get bgWeak50;
   Color get lavender;
 
   Color get sage;

@@ -4,10 +4,11 @@ part 'error_detail_dto.g.dart';
 
 @JsonSerializable()
 class ErrorDetailDto {
-  const ErrorDetailDto(
-      {this.code,
-      this.message,
-      });
+  const ErrorDetailDto({
+    this.code,
+    this.message,
+    this.details,
+  });
 
   factory ErrorDetailDto.fromJson(Map<String, dynamic> json) =>
       _$ErrorDetailDtoFromJson(json);
@@ -19,4 +20,7 @@ class ErrorDetailDto {
 
   @JsonKey(name: 'message')
   final String? message;
+
+  @JsonKey(name: 'details')
+  final Map<String, dynamic>? details;
 }

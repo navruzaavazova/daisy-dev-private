@@ -7,11 +7,11 @@ part 'verify_reset_otp_dto.g.dart';
 )
 class VerifyResetOtpDto {
   const VerifyResetOtpDto({
-    required this.detail,
     required this.otpValid,
+    this.detail,
   });
   factory VerifyResetOtpDto.fromJson(Map<String, dynamic> json) => _$VerifyResetOtpDtoFromJson(json);
 
-  final String detail;
+  final String? detail;
   final bool otpValid;
 }

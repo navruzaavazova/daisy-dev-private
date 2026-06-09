@@ -12,3 +12,7 @@ class SyncWhoopSyncEvent extends WhoopSyncEvent {
 class UnsyncWhoopSyncEvent extends WhoopSyncEvent {
   const UnsyncWhoopSyncEvent();
 }
+
+class DisconnectWhoopSyncEvent extends WhoopSyncEvent {
+  const DisconnectWhoopSyncEvent();
+}

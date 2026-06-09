@@ -574,11 +574,11 @@ abstract class L10n {
   /// **'Sign-up with Email'**
   String get signupWithEmail;
 
-  /// No description provided for @pleaseSayOrEnterEmail.
+  /// No description provided for @enterEmail.
   ///
   /// In en, this message translates to:
-  /// **'Please Say or Enter your Email Address'**
-  String get pleaseSayOrEnterEmail;
+  /// **'Enter your Email Address'**
+  String get enterEmail;
 
   /// No description provided for @writeHereOptional.
   ///
@@ -607,7 +607,7 @@ abstract class L10n {
   /// No description provided for @whatYourName.
   ///
   /// In en, this message translates to:
-  /// **'What’s your name?'**
+  /// **'What’s yourname?'**
   String get whatYourName;
 
   /// No description provided for @youCanSpeakYourAge.
@@ -649,7 +649,7 @@ abstract class L10n {
   /// No description provided for @mayIAskYou.
   ///
   /// In en, this message translates to:
-  /// **'May i ask you, whats your'**
+  /// **'May i ask you,whats your'**
   String get mayIAskYou;
 
   /// No description provided for @enterFullName.
@@ -766,11 +766,11 @@ abstract class L10n {
   /// **'Create Password'**
   String get createPassword;
 
-  /// No description provided for @verifyUsingOTP.
+  /// No description provided for @verifyOTP.
   ///
   /// In en, this message translates to:
-  /// **'Verify using OTP'**
-  String get verifyUsingOTP;
+  /// **'Verify OTP'**
+  String get verifyOTP;
 
   /// No description provided for @weveSentVerificationCode.
   ///

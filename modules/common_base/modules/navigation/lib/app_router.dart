@@ -140,6 +140,10 @@ class AppRouter extends RootStackRouter {
       path: RoutesPath.accountOptions,
     ),
     CustomRoute(
+      page: SettingsScreenRoute.page,
+      path: RoutesPath.settings,
+    ),
+    CustomRoute(
       page: MoneyScreenRoute.page,
       path: RoutesPath.money,
     ),
@@ -154,6 +158,26 @@ class AppRouter extends RootStackRouter {
     CustomRoute(
       page: HealthScreenRoute.page,
       path: RoutesPath.health,
+    ),
+    CustomRoute(
+      page: HealthConnectionScreenRoute.page,
+      path: RoutesPath.healthConnection,
+    ),
+    CustomRoute(
+      page: DeviceConnectionScreenRoute.page,
+      path: RoutesPath.deviceConnection,
+    ),
+    CustomRoute(
+      page: GarminWebViewScreenRoute.page,
+      path: RoutesPath.garminWebView,
+    ),
+    CustomRoute(
+      page: BluetoothSearchScreenRoute.page,
+      path: RoutesPath.bluetoothSearch,
+    ),
+    CustomRoute(
+      page: BluetoothPairingScreenRoute.page,
+      path: RoutesPath.bluetoothPairing,
     ),
     CustomRoute(
       page: LeisureScreenRoute.page,

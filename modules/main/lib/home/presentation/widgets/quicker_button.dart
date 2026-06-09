@@ -14,12 +14,12 @@ class QuickerButton extends StatelessWidget {
   Widget build(BuildContext context) {
     final color = context.themes.colors;
     final textStyle = context.themes.textStyles;
-    return GlowingButton(
+    return CustomButton(
       onPressed: onPressed,
       borderRadius: 40.r,
       height: 97.h,
       width: double.infinity,
-      glassColor: const Color(0xff00ff22).withValues(alpha: 0.02),
+      buttonColor: const Color.fromARGB(255, 15, 117, 28).withValues(alpha: 0.2),
       child: Row(
         mainAxisAlignment: MainAxisAlignment.start,
         crossAxisAlignment: CrossAxisAlignment.center,

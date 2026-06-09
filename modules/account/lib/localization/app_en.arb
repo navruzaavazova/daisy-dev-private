@@ -8,5 +8,15 @@
   "no": "No",
   "log_out_title": "Log out",
   "log_out_subtitle": "Are you sure you want to log out?",
-  "calendar": "Manage calendar"
+  "calendar": "Manage calendar",
+  "profile": "Profile",
+  "settings": "Settings",
+  "manageYourPreferences": "Manage your preferences",
+  "password": "Password",
+  "changeYourPassword": "Change your password",
+  "selectLanguage": "SelectLanguage",
+  "exportYourData": "Export your data",
+  "manageYourSubscription": "Manage your subscription",
+  "goToSettings": "Go to settings"
+
 }

@@ -11,6 +11,16 @@ class HealthStatsDto {
     required this.totalSeconds,
     required this.avgAvgBpm,
     required this.totalSteps,
+    this.totalMeters,
+    this.totalSleepSeconds,
+    this.avgRecoveryPct,
+    this.avgSleepEfficiencyPct,
+    this.avgSleepPerformancePct,
+    this.avgBodyBatteryPct,
+    this.avgRestingBpm,
+    this.avgSystolicMmhg,
+    this.avgDiastolicMmhg,
+    this.avgStrain,
   });
   factory HealthStatsDto.fromJson(Map<String, dynamic> json) => _$HealthStatsDtoFromJson(json);
 
@@ -18,12 +28,14 @@ class HealthStatsDto {
   final double avgAvgBpm;
   final double totalSteps;
   final double totalKcal;
+  final double? totalMeters;
+  final int? totalSleepSeconds;
+  final int? avgRecoveryPct;
+  final int? avgSleepEfficiencyPct;
+  final int? avgSleepPerformancePct;
+  final int? avgBodyBatteryPct;
+  final int? avgRestingBpm;
+  final int? avgSystolicMmhg;
+  final int? avgDiastolicMmhg;
+  final double? avgStrain;
 }
-
-/// Example JSON
-// /// {
-//   "total_seconds": 15300,
-//   "avg_avg_bpm": 128.5,
-//   "total_steps": 10432,
-//   "total_kcal": 825.4
-// }

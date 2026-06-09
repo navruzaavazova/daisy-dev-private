@@ -48,4 +48,8 @@ abstract class TextColors {
   Color get textBlack;
 
   Color get textPrimary600;
+
+  Color get textBrown800;
+
+  Color get textSub600;
 }

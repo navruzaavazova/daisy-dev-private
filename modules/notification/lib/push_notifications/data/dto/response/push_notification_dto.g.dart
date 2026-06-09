@@ -8,11 +8,17 @@ part of 'push_notification_dto.dart';
 
 PushNotificationDto _$PushNotificationDtoFromJson(Map<String, dynamic> json) =>
     PushNotificationDto(
-      detail: json['detail'] as String,
+      id: (json['id'] as num).toInt(),
+      user: (json['user'] as num).toInt(),
+      token: json['token'] as String,
+      platform: json['platform'] as String,
     );
 
 Map<String, dynamic> _$PushNotificationDtoToJson(
         PushNotificationDto instance) =>
     <String, dynamic>{
-      'detail': instance.detail,
+      'id': instance.id,
+      'user': instance.user,
+      'token': instance.token,
+      'platform': instance.platform,
     };

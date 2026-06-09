@@ -85,6 +85,7 @@ class ActivitiesRepositoryImpl implements ActivitiesRepository {
       page: query.page,
       pageSize: query.pageSize,
       q: query.q,
+      includeHealthRecords: query.includeHealthRecords,
     ));
     final data = result.data;
 

@@ -2,8 +2,7 @@ import 'package:common_base/common_base.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 class LocalStorageImpl implements LocalStorage {
-  const LocalStorageImpl({required SharedPreferences preferences})
-      : _preferences = preferences;
+  const LocalStorageImpl({required SharedPreferences preferences}) : _preferences = preferences;
   final SharedPreferences _preferences;
 
   @override
@@ -41,8 +40,7 @@ class LocalStorageImpl implements LocalStorage {
       );
 
   @override
-  Future<void> setDouble(LocalStorageKey key, double value) =>
-      _preferences.setDouble(
+  Future<void> setDouble(LocalStorageKey key, double value) => _preferences.setDouble(
         key.toString(),
         value,
       );
@@ -54,9 +52,13 @@ class LocalStorageImpl implements LocalStorage {
       );
 
   @override
-  Future<void> setString(LocalStorageKey key, String value) =>
-      _preferences.setString(
+  Future<void> setString(LocalStorageKey key, String value) => _preferences.setString(
         key.toString(),
         value,
+      );
+
+  @override
+  Future<void> remove(LocalStorageKey key) => _preferences.remove(
+        key.toString(),
       );
 }

@@ -8,7 +8,7 @@ part of 'reset_password_dto.dart';
 
 ResetPasswordDto _$ResetPasswordDtoFromJson(Map<String, dynamic> json) =>
     ResetPasswordDto(
-      detail: json['detail'] as String,
+      detail: json['detail'] as String?,
     );
 
 Map<String, dynamic> _$ResetPasswordDtoToJson(ResetPasswordDto instance) =>

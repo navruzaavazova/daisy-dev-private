@@ -16,4 +16,6 @@ abstract interface class LocalStorage {
   int? getInt(LocalStorageKey key);
 
   double? getDouble(LocalStorageKey key);
+
+  Future<void> remove(LocalStorageKey key);
 }

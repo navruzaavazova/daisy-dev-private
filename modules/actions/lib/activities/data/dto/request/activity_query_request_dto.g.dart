@@ -23,6 +23,7 @@ ActivityQueryRequestDto _$ActivityQueryRequestDtoFromJson(
       status: json['status'] as String?,
       subCategory: json['sub_category'] as String?,
       taskId: (json['task_id'] as num?)?.toInt(),
+      includeHealthRecords: json['include_health_records'] as bool?,
     );
 
 Map<String, dynamic> _$ActivityQueryRequestDtoToJson(
@@ -42,4 +43,6 @@ Map<String, dynamic> _$ActivityQueryRequestDtoToJson(
       if (instance.status case final value?) 'status': value,
       if (instance.subCategory case final value?) 'sub_category': value,
       if (instance.taskId case final value?) 'task_id': value,
+      if (instance.includeHealthRecords case final value?)
+        'include_health_records': value,
     };

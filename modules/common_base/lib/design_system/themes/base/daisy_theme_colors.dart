@@ -77,6 +77,8 @@ abstract class DaisyThemeColors {
 
   static const info500 = Color(0xff3B82F6);
 
+  static const info50 = Color(0xffEFF6FF);
+
   static const red400 = Color(0xffFF6875);
 
   static const weak50 = Color(0xffF5F4F9);
@@ -117,6 +119,8 @@ abstract class DaisyThemeColors {
 
   static const tertiary300 = Color(0xffA5B4FC);
 
+  static const secondary400 = Color(0xff2DD4BF);
+
   static const secondary500 = Color(0xff14B8A6);
 
   static const bgSub = Color(0xffFAF9FC);
@@ -151,6 +155,33 @@ abstract class DaisyThemeColors {
 
   static const primary50 = Color(0xffFEF2F2);
 
+  static const pinkHealth = Color(0xffDCA5C7);
+
+  static const purpleHealth = Color(0xffB1B9DE);
+
+  static const greenHealth = Color(0xff8FD1A7);
+
+  static const yellowHealth = Color(0xffDCC26F);
+
+  static const heartGreen = Color(0xff134E4A);
+
+  static const bloodWhite = Color(0x99F7F7F7);
+
+  static const brown100 = Color(0xffF2E6DF);
+
+  static const brown800 = Color(0xff492E1D);
+
+  static const blue100 = Color(0xffBEC8F9);
+
+  static const teal200 = Color(0xffC9E0DD);
+
+  static const textSub600 = Color(0xff525866);
+
+  static const bgSub300 = Color(0xffFAF9FC);
+
+  static const gray50 = Color(0xffF7F7F7);
+
+  static const gray200 = Color(0xffDFDFDF);
   static const lavender200 = Color(0xffBEC8F9);
 
   static const sage200 = Color(0xffC9E0DD);

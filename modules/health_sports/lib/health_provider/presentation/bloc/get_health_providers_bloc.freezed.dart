@@ -15,7 +15,9 @@ T _$identity<T>(T value) => value;
 /// @nodoc
 mixin _$GetHealthProvidersState {
   Statuses get status;
+  Statuses get patchStatus;
   List<HealthProviderModel>? get providers;
+  String? get patchedProvider;
   Failure? get error;
 
   /// Create a copy of GetHealthProvidersState
@@ -32,17 +34,21 @@ mixin _$GetHealthProvidersState {
         (other.runtimeType == runtimeType &&
             other is GetHealthProvidersState &&
             (identical(other.status, status) || other.status == status) &&
+            (identical(other.patchStatus, patchStatus) ||
+                other.patchStatus == patchStatus) &&
             const DeepCollectionEquality().equals(other.providers, providers) &&
+            (identical(other.patchedProvider, patchedProvider) ||
+                other.patchedProvider == patchedProvider) &&
             (identical(other.error, error) || other.error == error));
   }
 
   @override
-  int get hashCode => Object.hash(runtimeType, status,
-      const DeepCollectionEquality().hash(providers), error);
+  int get hashCode => Object.hash(runtimeType, status, patchStatus,
+      const DeepCollectionEquality().hash(providers), patchedProvider, error);
 
   @override
   String toString() {
-    return 'GetHealthProvidersState(status: $status, providers: $providers, error: $error)';
+    return 'GetHealthProvidersState(status: $status, patchStatus: $patchStatus, providers: $providers, patchedProvider: $patchedProvider, error: $error)';
   }
 }
 
@@ -53,7 +59,11 @@ abstract mixin class $GetHealthProvidersStateCopyWith<$Res> {
       _$GetHealthProvidersStateCopyWithImpl;
   @useResult
   $Res call(
-      {Statuses status, List<HealthProviderModel>? providers, Failure? error});
+      {Statuses status,
+      Statuses patchStatus,
+      List<HealthProviderModel>? providers,
+      String? patchedProvider,
+      Failure? error});
 }
 
 /// @nodoc
@@ -70,7 +80,9 @@ class _$GetHealthProvidersStateCopyWithImpl<$Res>
   @override
   $Res call({
     Object? status = null,
+    Object? patchStatus = null,
     Object? providers = freezed,
+    Object? patchedProvider = freezed,
     Object? error = freezed,
   }) {
     return _then(_self.copyWith(
@@ -78,10 +90,18 @@ class _$GetHealthProvidersStateCopyWithImpl<$Res>
           ? _self.status
           : status // ignore: cast_nullable_to_non_nullable
               as Statuses,
+      patchStatus: null == patchStatus
+          ? _self.patchStatus
+          : patchStatus // ignore: cast_nullable_to_non_nullable
+              as Statuses,
       providers: freezed == providers
           ? _self.providers
           : providers // ignore: cast_nullable_to_non_nullable
               as List<HealthProviderModel>?,
+      patchedProvider: freezed == patchedProvider
+          ? _self.patchedProvider
+          : patchedProvider // ignore: cast_nullable_to_non_nullable
+              as String?,
       error: freezed == error
           ? _self.error
           : error // ignore: cast_nullable_to_non_nullable
@@ -183,7 +203,11 @@ extension GetHealthProvidersStatePatterns on GetHealthProvidersState {
 
   @optionalTypeArgs
   TResult maybeWhen<TResult extends Object?>(
-    TResult Function(Statuses status, List<HealthProviderModel>? providers,
+    TResult Function(
+            Statuses status,
+            Statuses patchStatus,
+            List<HealthProviderModel>? providers,
+            String? patchedProvider,
             Failure? error)?
         $default, {
     required TResult orElse(),
@@ -191,7 +215,8 @@ extension GetHealthProvidersStatePatterns on GetHealthProvidersState {
     final _that = this;
     switch (_that) {
       case _GetHealthProvidersState() when $default != null:
-        return $default(_that.status, _that.providers, _that.error);
+        return $default(_that.status, _that.patchStatus, _that.providers,
+            _that.patchedProvider, _that.error);
       case _:
         return orElse();
     }
@@ -212,14 +237,19 @@ extension GetHealthProvidersStatePatterns on GetHealthProvidersState {
 
   @optionalTypeArgs
   TResult when<TResult extends Object?>(
-    TResult Function(Statuses status, List<HealthProviderModel>? providers,
+    TResult Function(
+            Statuses status,
+            Statuses patchStatus,
+            List<HealthProviderModel>? providers,
+            String? patchedProvider,
             Failure? error)
         $default,
   ) {
     final _that = this;
     switch (_that) {
       case _GetHealthProvidersState():
-        return $default(_that.status, _that.providers, _that.error);
+        return $default(_that.status, _that.patchStatus, _that.providers,
+            _that.patchedProvider, _that.error);
       case _:
         throw StateError('Unexpected subclass');
     }
@@ -239,14 +269,19 @@ extension GetHealthProvidersStatePatterns on GetHealthProvidersState {
 
   @optionalTypeArgs
   TResult? whenOrNull<TResult extends Object?>(
-    TResult? Function(Statuses status, List<HealthProviderModel>? providers,
+    TResult? Function(
+            Statuses status,
+            Statuses patchStatus,
+            List<HealthProviderModel>? providers,
+            String? patchedProvider,
             Failure? error)?
         $default,
   ) {
     final _that = this;
     switch (_that) {
       case _GetHealthProvidersState() when $default != null:
-        return $default(_that.status, _that.providers, _that.error);
+        return $default(_that.status, _that.patchStatus, _that.providers,
+            _that.patchedProvider, _that.error);
       case _:
         return null;
     }
@@ -258,7 +293,9 @@ extension GetHealthProvidersStatePatterns on GetHealthProvidersState {
 class _GetHealthProvidersState extends GetHealthProvidersState {
   const _GetHealthProvidersState(
       {this.status = Statuses.initial,
+      this.patchStatus = Statuses.initial,
       final List<HealthProviderModel>? providers,
+      this.patchedProvider,
       this.error})
       : _providers = providers,
         super._();
@@ -266,6 +303,9 @@ class _GetHealthProvidersState extends GetHealthProvidersState {
   @override
   @JsonKey()
   final Statuses status;
+  @override
+  @JsonKey()
+  final Statuses patchStatus;
   final List<HealthProviderModel>? _providers;
   @override
   List<HealthProviderModel>? get providers {
@@ -276,6 +316,8 @@ class _GetHealthProvidersState extends GetHealthProvidersState {
     return EqualUnmodifiableListView(value);
   }
 
+  @override
+  final String? patchedProvider;
   @override
   final Failure? error;
 
@@ -294,18 +336,22 @@ class _GetHealthProvidersState extends GetHealthProvidersState {
         (other.runtimeType == runtimeType &&
             other is _GetHealthProvidersState &&
             (identical(other.status, status) || other.status == status) &&
+            (identical(other.patchStatus, patchStatus) ||
+                other.patchStatus == patchStatus) &&
             const DeepCollectionEquality()
                 .equals(other._providers, _providers) &&
+            (identical(other.patchedProvider, patchedProvider) ||
+                other.patchedProvider == patchedProvider) &&
             (identical(other.error, error) || other.error == error));
   }
 
   @override
-  int get hashCode => Object.hash(runtimeType, status,
-      const DeepCollectionEquality().hash(_providers), error);
+  int get hashCode => Object.hash(runtimeType, status, patchStatus,
+      const DeepCollectionEquality().hash(_providers), patchedProvider, error);
 
   @override
   String toString() {
-    return 'GetHealthProvidersState(status: $status, providers: $providers, error: $error)';
+    return 'GetHealthProvidersState(status: $status, patchStatus: $patchStatus, providers: $providers, patchedProvider: $patchedProvider, error: $error)';
   }
 }
 
@@ -318,7 +364,11 @@ abstract mixin class _$GetHealthProvidersStateCopyWith<$Res>
   @override
   @useResult
   $Res call(
-      {Statuses status, List<HealthProviderModel>? providers, Failure? error});
+      {Statuses status,
+      Statuses patchStatus,
+      List<HealthProviderModel>? providers,
+      String? patchedProvider,
+      Failure? error});
 }
 
 /// @nodoc
@@ -335,7 +385,9 @@ class __$GetHealthProvidersStateCopyWithImpl<$Res>
   @pragma('vm:prefer-inline')
   $Res call({
     Object? status = null,
+    Object? patchStatus = null,
     Object? providers = freezed,
+    Object? patchedProvider = freezed,
     Object? error = freezed,
   }) {
     return _then(_GetHealthProvidersState(
@@ -343,10 +395,18 @@ class __$GetHealthProvidersStateCopyWithImpl<$Res>
           ? _self.status
           : status // ignore: cast_nullable_to_non_nullable
               as Statuses,
+      patchStatus: null == patchStatus
+          ? _self.patchStatus
+          : patchStatus // ignore: cast_nullable_to_non_nullable
+              as Statuses,
       providers: freezed == providers
           ? _self._providers
           : providers // ignore: cast_nullable_to_non_nullable
               as List<HealthProviderModel>?,
+      patchedProvider: freezed == patchedProvider
+          ? _self.patchedProvider
+          : patchedProvider // ignore: cast_nullable_to_non_nullable
+              as String?,
       error: freezed == error
           ? _self.error
           : error // ignore: cast_nullable_to_non_nullable

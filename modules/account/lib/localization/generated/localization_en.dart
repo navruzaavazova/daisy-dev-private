@@ -36,4 +36,31 @@ class L10nEn extends L10n {
 
   @override
   String get calendar => 'Manage calendar';
+
+  @override
+  String get profile => 'Profile';
+
+  @override
+  String get settings => 'Settings';
+
+  @override
+  String get manageYourPreferences => 'Manage your preferences';
+
+  @override
+  String get password => 'Password';
+
+  @override
+  String get changeYourPassword => 'Change your password';
+
+  @override
+  String get selectLanguage => 'SelectLanguage';
+
+  @override
+  String get exportYourData => 'Export your data';
+
+  @override
+  String get manageYourSubscription => 'Manage your subscription';
+
+  @override
+  String get goToSettings => 'Go to settings';
 }

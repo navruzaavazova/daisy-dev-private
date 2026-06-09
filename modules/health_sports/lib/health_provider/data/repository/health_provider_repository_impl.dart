@@ -13,6 +13,12 @@ class HealthProviderRepositoryImpl implements HealthProviderRepository {
     if (result == null) throw Exception('No data found');
 
     return result.map((e) => e.toEntity()).toList();
-    ;
   }
+
+  @override
+  Future<void> patchHealthProvider({required int id, required bool isMain}) =>
+      _remoteDataSource.patchHealthProvider(
+        id: id,
+        request: PatchHealthProviderRequestDto(isMain: isMain),
+      );
 }

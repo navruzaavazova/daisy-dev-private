@@ -12,14 +12,27 @@ class ProfileDiModule extends BaseDiModule {
       ),
     );
 
+    getIt.registerFactory<ProfileLocalDataSource>(
+      () => ProfileLocalDataSource(
+        localStorage: getIt<LocalStorage>(),
+      ),
+    );
+
     getIt.registerFactory<ProfileRepository>(
       () => ProfileRepositoryImpl(
         remoteDataSource: getIt<ProfileRemoteDataSource>(),
+        localDataSource: getIt<ProfileLocalDataSource>(),
       ),
     );
 
     getIt.registerFactory<GetProfileInfoUseCase>(
       () => GetProfileInfoUseCase(
+        repository: getIt<ProfileRepository>(),
+      ),
+    );
+
+    getIt.registerFactory<GetCachedProfileUseCase>(
+      () => GetCachedProfileUseCase(
         repository: getIt<ProfileRepository>(),
       ),
     );
@@ -39,6 +52,7 @@ class ProfileDiModule extends BaseDiModule {
     getIt.registerFactory<GetProfileInfoBloc>(
       () => GetProfileInfoBloc(
         getProfileInfoUseCase: getIt<GetProfileInfoUseCase>(),
+        getCachedProfileUseCase: getIt<GetCachedProfileUseCase>(),
       ),
     );
   }

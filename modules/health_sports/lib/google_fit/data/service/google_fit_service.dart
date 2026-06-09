@@ -5,8 +5,14 @@ import 'package:health_sports/health_sports.dart';
 class GoogleFitService {
   final Health _health = Health();
 
+  Future<bool> hasPermissions() async {
+    final types = _importTypes;
+    final permissions = types.map((e) => HealthDataAccess.READ).toList();
+    return await _health.hasPermissions(types, permissions: permissions) == true;
+  }
+
   Future<bool> requestPermissions() async {
-    final types = _commonTypes;
+    final types = _importTypes;
     final permissions = types.map((e) => HealthDataAccess.READ).toList();
 
     // Google Fit тоже через этот метод работает
@@ -14,14 +20,49 @@ class GoogleFitService {
   }
 
   Future<List<ActivityHealthRecord>> fetchHealthData() async {
-    final now = DateTime.now();
-    final start = now.subtract(const Duration(days: 1));
+    return _fetchHealthData(types: _importTypes);
+  }
 
-    final data = await _health.getHealthDataFromTypes(
-      startTime: start,
-      endTime: now,
-      types: _commonTypes,
+  Future<HealthDashboardMetrics> fetchDashboardMetrics() async {
+    final records = await _fetchHealthData(
+      types: _dashboardTypes,
+      startTime: _startOfToday(),
     );
+
+    return HealthDashboardMetrics.fromRecords(
+      sourceName: 'Google Fit',
+      records: records,
+    );
+  }
+
+  Future<List<ActivityHealthRecord>> _fetchHealthData({
+    required List<HealthDataType> types,
+    DateTime? startTime,
+    DateTime? endTime,
+  }) async {
+    final now = DateTime.now();
+    final start = startTime ?? now.subtract(const Duration(days: 1));
+
+    final data = <HealthDataPoint>[];
+    for (final type in types) {
+      try {
+        final items = await _health.getHealthDataFromTypes(
+          startTime: start,
+          endTime: endTime ?? now,
+          types: [type],
+        );
+        for (final item in items) {
+          print("TYPE: ${item.type}");
+          print("VALUE TYPE: ${item.value.runtimeType}");
+          print("VALUE: ${item.value}");
+        }
+
+        data.addAll(items);
+      } catch (_) {
+        print("⚠️ Failed to fetch $type: $_");
+        continue;
+      }
+    }
 
     return data
         .map(
@@ -37,10 +78,51 @@ class GoogleFitService {
         .toList();
   }
 
-  List<HealthDataType> get _commonTypes => [
+  DateTime _startOfToday() {
+    final now = DateTime.now();
+    return DateTime(now.year, now.month, now.day);
+  }
+
+  List<HealthDataType> get _importTypes => [
         HealthDataType.STEPS,
         HealthDataType.HEART_RATE,
         HealthDataType.WORKOUT,
+        HealthDataType.SLEEP_ASLEEP,
+        HealthDataType.SLEEP_AWAKE,
+        HealthDataType.SLEEP_DEEP,
+        HealthDataType.SLEEP_LIGHT,
+        HealthDataType.SLEEP_REM,
+        HealthDataType.SLEEP_SESSION,
+        HealthDataType.SLEEP_AWAKE_IN_BED,
+        HealthDataType.SLEEP_OUT_OF_BED,
+        HealthDataType.SLEEP_UNKNOWN,
+        HealthDataType.BLOOD_PRESSURE_DIASTOLIC,
+        HealthDataType.BLOOD_PRESSURE_SYSTOLIC,
+        HealthDataType.TOTAL_CALORIES_BURNED,
+        HealthDataType.ACTIVE_ENERGY_BURNED,
+        HealthDataType.SPEED,
+        HealthDataType.DISTANCE_DELTA,
+      ];
+
+  List<HealthDataType> get _dashboardTypes => [
+        HealthDataType.STEPS,
+        HealthDataType.HEART_RATE,
+        HealthDataType.WORKOUT,
+        HealthDataType.SLEEP_ASLEEP,
+        HealthDataType.SLEEP_AWAKE,
+        HealthDataType.SLEEP_DEEP,
+        HealthDataType.SLEEP_LIGHT,
+        HealthDataType.SLEEP_REM,
+        HealthDataType.SLEEP_SESSION,
+        HealthDataType.SLEEP_AWAKE_IN_BED,
+        HealthDataType.SLEEP_OUT_OF_BED,
+        HealthDataType.SLEEP_UNKNOWN,
+        HealthDataType.BLOOD_PRESSURE_DIASTOLIC,
+        HealthDataType.BLOOD_PRESSURE_SYSTOLIC,
+        HealthDataType.TOTAL_CALORIES_BURNED,
+        HealthDataType.ACTIVE_ENERGY_BURNED,
+        HealthDataType.SPEED,
+        HealthDataType.DISTANCE_DELTA,
       ];
 }
 
@@ -73,10 +155,9 @@ class ImportGoogleFitService {
     final savedPermission = _permissionStorage.getSyncEnabled();
     bool authorized;
 
-    if (savedPermission == null) {
-      authorized = await requestPermission();
-    } else if (savedPermission == false) {
+    if (savedPermission == false) {
       authorized = await _googleFitService.requestPermissions();
+      await _permissionStorage.saveSyncEnabled(authorized);
     } else {
       authorized = true;
     }
@@ -142,9 +223,11 @@ class ImportGoogleFitService {
           print("❌ Ошибка создания Activity");
         },
         onSuccess: (activity) async {
+          final userId = activity.user;
+          if (userId == null) return;
           await _createHealthRecordUseCase(
             CreateHealthRecordUseCaseParams(
-              user: activity.user,
+              user: userId,
               activity: activity.id,
               source: "google_fit",
               value: value,
@@ -172,17 +255,15 @@ class ImportGoogleFitService {
 
   double? toDoubleSafe(dynamic value) {
     if (value == null) return null;
-    if (value is double) return value;
-    if (value is int) return value.toDouble();
-    if (value is num) return value.toDouble();
 
-    if (value is HealthValue) {
-      final match =
-          RegExp(r'[-+]?[0-9]*\.?[0-9]+').firstMatch(value.toString());
-      if (match != null) {
-        return double.tryParse(match.group(0)!);
-      }
+    if (value is NumericHealthValue) {
+      return value.numericValue.toDouble();
     }
+
+    if (value is num) {
+      return value.toDouble();
+    }
+
     return null;
   }
 

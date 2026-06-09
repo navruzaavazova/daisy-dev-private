@@ -13,13 +13,25 @@ class AuthInterceptor extends QueuedInterceptor {
     RequestOptions options,
     RequestInterceptorHandler handler,
   ) async {
-    final accessToken = await _tokensRepository.getAccessToken();
+    var accessToken = await _tokensRepository.getAccessToken();
 
-    final isAccessTokenNotEmpty = accessToken?.isNotEmpty ?? false;
+    if (accessToken != null && accessToken.isNotEmpty) {
+      // isAccessTokenValid() returns JwtDecoder.isExpired() — true means token IS expired
+      final isExpired = await _tokensRepository.isAccessTokenValid();
+      if (isExpired) {
+        try {
+          await _tokensRepository.refreshToken();
+          accessToken = await _tokensRepository.getAccessToken();
+        } catch (_) {
+          // Refresh failed — proceed with stale token; NetworkErrorHandler will catch 401
+        }
+      }
 
-    if (accessToken != null && isAccessTokenNotEmpty) {
-      options.headers.addAll(_getHeaders(accessToken));
+      if (accessToken != null && accessToken.isNotEmpty) {
+        options.headers.addAll(_getHeaders(accessToken));
+      }
     }
+
     super.onRequest(options, handler);
   }
 

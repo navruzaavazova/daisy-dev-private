@@ -24,7 +24,7 @@ class HealthRouterImpl implements HealthRouter {
       );
 
   @override
-  Future<void> navigateToHealthRecords({
+  void navigateToHealthRecords({
     required BuildContext context,
     required int activityId,
     required int user,
@@ -34,7 +34,7 @@ class HealthRouterImpl implements HealthRouter {
       );
 
   @override
-  Future<void> navigateToEvents({
+  void navigateToEvents({
     required BuildContext context,
     required String categoryName,
     required int categoryId,
@@ -47,12 +47,23 @@ class HealthRouterImpl implements HealthRouter {
       );
 
   @override
-  Future<void> navigateToActivities(
-          {required BuildContext context,
-          required int categoryId,
-          required String categoryName}) =>
+  void navigateToActivities(
+          {required BuildContext context, required int categoryId, required String categoryName}) =>
       context.router.push(ActivitiesScreenRoute(
         categoryId: categoryId,
         categoryName: categoryName,
       ));
+
+  @override
+  void navigateToHealthConnection(BuildContext context) => context.router.push(
+        HealthConnectionScreenRoute(),
+      );
+
+  @override
+  void navigateToHome({required BuildContext context, required skipVerify}) =>
+      context.router.replace(
+        HomeScreenRoute(
+          skipVerify: skipVerify,
+        ),
+      );
 }

@@ -128,7 +128,7 @@ class PushNotificationService {
     );
 
     await _localNotifications.initialize(
-      settings,
+      settings: settings,
       onDidReceiveBackgroundNotificationResponse:
           onReceiveBackgroundNotification,
       onDidReceiveNotificationResponse: onReceiveBackgroundNotification,
@@ -173,10 +173,10 @@ class PushNotificationService {
     );
 
     await _localNotifications.show(
-      id,
-      title,
-      body,
-      details,
+      id: id,
+      title: title,
+      body: body,
+      notificationDetails: details,
       payload: json.encode(message.data),
     );
   }

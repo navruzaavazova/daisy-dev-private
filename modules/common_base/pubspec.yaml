@@ -33,6 +33,7 @@ dependencies:
   liquid_glass_renderer: 0.2.0-dev.4
   flutter_slidable: 4.0.3
   freezed_annotation: 3.1.0
+  cached_network_image: 3.4.1
 
   network:
     path: modules/network/

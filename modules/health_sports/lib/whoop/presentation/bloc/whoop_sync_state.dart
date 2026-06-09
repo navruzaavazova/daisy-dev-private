@@ -6,6 +6,7 @@ abstract class WhoopSyncState with _$WhoopSyncState {
     Failure? error,
     WhoopModel? whoopDetail,
     @Default(Statuses.initial) Statuses status,
+    @Default(Statuses.initial) Statuses disconnectStatus,
   }) = _WhoopSyncState;
   const WhoopSyncState._();
 }

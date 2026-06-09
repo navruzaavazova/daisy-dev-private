@@ -38,13 +38,33 @@ class SignUpBloc extends BaseBloc<SignUpEvent, SignUpState> {
     );
     result.fold(
       onFailure: (f) {
-        emit(
-          state.copyWith(
-            signUpStatus: Statuses.error,
-            error: f,
-            errorMessage: f.message,
-          ),
-        );
+        final isNotActivated = f is ServerFailure &&
+            f.statusCode == 403 &&
+            (f.errorDto?.code == 'ACCOUNT_NOT_ACTIVATED' ||
+                f.errorDto?.message
+                        ?.toLowerCase()
+                        .contains('account is not activated') ==
+                    true ||
+                f.message
+                    .toLowerCase()
+                    .contains('account is not activated'));
+
+        if (isNotActivated) {
+          emit(
+            state.copyWith(
+              signUpStatus: Statuses.error,
+              shouldNavigateToVerify: true,
+            ),
+          );
+        } else {
+          emit(
+            state.copyWith(
+              signUpStatus: Statuses.error,
+              error: f,
+              errorMessage: f.message,
+            ),
+          );
+        }
       },
       onSuccess: (s) => emit(
         state.copyWith(
@@ -57,6 +77,7 @@ class SignUpBloc extends BaseBloc<SignUpEvent, SignUpState> {
   void _signUpReset(SignUpResetEvent event, Emitter<SignUpState> emit) => emit(
         state.copyWith(
           signUpStatus: Statuses.initial,
+          shouldNavigateToVerify: false,
         ),
       );
 }

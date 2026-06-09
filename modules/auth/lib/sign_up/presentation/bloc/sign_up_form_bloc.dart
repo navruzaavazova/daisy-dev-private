@@ -12,6 +12,7 @@ class SignUpFormBloc extends BaseBloc<SignUpFormEvent, SignUpFormState> {
     on<AgeSignUpFormEvent>(_onAge);
     on<GenderSignUpFormEvent>(_onGender);
     on<EmailSignUpFormEvent>(_onEmail);
+    on<SetPasswordSignUpFormEvent>(_onPassword);
   }
 
   Future<void> _onEmail(
@@ -46,6 +47,15 @@ class SignUpFormBloc extends BaseBloc<SignUpFormEvent, SignUpFormState> {
     emit(
       state.copyWith(
         gender: event.gender,
+      ),
+    );
+  }
+
+  Future<void> _onPassword(
+      SetPasswordSignUpFormEvent event, Emitter<SignUpFormState> emit) async {
+    emit(
+      state.copyWith(
+        password: event.password,
       ),
     );
   }

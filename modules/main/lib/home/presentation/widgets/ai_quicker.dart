@@ -26,7 +26,7 @@ class AIQuicker extends StatelessWidget {
     final image = Assets.images;
 
     return Material(
-      color: Colors.transparent,
+      color: color.colorTransparent.transparent,
       child: Padding(
         padding: EdgeInsets.symmetric(horizontal: 54.w),
         child: Column(
@@ -80,7 +80,7 @@ class AIQuicker extends StatelessWidget {
               height: 64.h,
               width: 64.w,
               glassColor: const Color(0xffB1FFBC).withValues(
-                alpha: 0.06,
+                alpha: 0.3,
               ),
               child: Center(
                 child: icon.workClose.svg(

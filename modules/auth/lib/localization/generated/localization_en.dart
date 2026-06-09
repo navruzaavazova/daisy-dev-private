@@ -260,7 +260,7 @@ class L10nEn extends L10n {
   String get signupWithEmail => 'Sign-up with Email';
 
   @override
-  String get pleaseSayOrEnterEmail => 'Please Say or Enter your Email Address';
+  String get enterEmail => 'Enter your Email Address';
 
   @override
   String get writeHereOptional => 'Write here (Optional)';
@@ -275,7 +275,7 @@ class L10nEn extends L10n {
   String get signInOurApplication => 'Sign in to our application now';
 
   @override
-  String get whatYourName => 'What’s your name?';
+  String get whatYourName => 'What’s yourname?';
 
   @override
   String get youCanSpeakYourAge =>
@@ -297,7 +297,7 @@ class L10nEn extends L10n {
   String get interact => 'Interact';
 
   @override
-  String get mayIAskYou => 'May i ask you, whats your';
+  String get mayIAskYou => 'May i ask you,whats your';
 
   @override
   String get enterFullName => 'Enter your full name';
@@ -357,7 +357,7 @@ class L10nEn extends L10n {
   String get createPassword => 'Create Password';
 
   @override
-  String get verifyUsingOTP => 'Verify using OTP';
+  String get verifyOTP => 'Verify OTP';
 
   @override
   String get weveSentVerificationCode => 'We\'ve sent a verification code to';

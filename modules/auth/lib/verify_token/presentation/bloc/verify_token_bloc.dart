@@ -28,23 +28,32 @@ class VerifyTokenBloc extends BaseBloc<VerifyTokenEvent, VerifyTokenState> {
     emit(state.copyWith(status: Statuses.loading));
     final result = await _verifyTokenUseCase(NoParams());
 
+    Failure? failure;
+    dynamic success;
+
     result.fold(
-      onFailure: (f) {
-        if (f is ServerFailure &&
-            (f.statusCode == 400 || f.statusCode == 401)) {
-          _tokensStorage.clear();
-        }
-        emit(
-          state.copyWith(
-            status: Statuses.error,
-            details: f.message,
-            error: f,
-          ),
-        );
-      },
-      onSuccess: (s) => emit(
-        state.copyWith(status: Statuses.success, token: s),
-      ),
+      onFailure: (f) => failure = f,
+      onSuccess: (s) => success = s,
     );
+
+    if (failure != null) {
+      final f = failure!;
+      final requiresSignIn = f is InvalidRefreshTokenFailure ||
+          (f is ServerFailure && f.requiresReAuthentication);
+
+      if (requiresSignIn) {
+        await _tokensStorage.clear();
+      }
+
+      emit(
+        state.copyWith(
+          status: Statuses.error,
+          details: f.message,
+          error: requiresSignIn ? const InvalidRefreshTokenFailure() : f,
+        ),
+      );
+    } else {
+      emit(state.copyWith(status: Statuses.success, token: success));
+    }
   }
 }

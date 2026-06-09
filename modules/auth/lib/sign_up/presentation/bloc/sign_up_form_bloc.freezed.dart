@@ -20,6 +20,7 @@ mixin _$SignUpFormState {
   int? get age;
   String? get gender;
   String? get errorMessage;
+  String? get password;
 
   /// Create a copy of SignUpFormState
   /// with the given fields replaced by the non-null parameter values.
@@ -40,16 +41,18 @@ mixin _$SignUpFormState {
             (identical(other.age, age) || other.age == age) &&
             (identical(other.gender, gender) || other.gender == gender) &&
             (identical(other.errorMessage, errorMessage) ||
-                other.errorMessage == errorMessage));
+                other.errorMessage == errorMessage) &&
+            (identical(other.password, password) ||
+                other.password == password));
   }
 
   @override
-  int get hashCode =>
-      Object.hash(runtimeType, error, email, name, age, gender, errorMessage);
+  int get hashCode => Object.hash(
+      runtimeType, error, email, name, age, gender, errorMessage, password);
 
   @override
   String toString() {
-    return 'SignUpFormState(error: $error, email: $email, name: $name, age: $age, gender: $gender, errorMessage: $errorMessage)';
+    return 'SignUpFormState(error: $error, email: $email, name: $name, age: $age, gender: $gender, errorMessage: $errorMessage, password: $password)';
   }
 }
 
@@ -65,7 +68,8 @@ abstract mixin class $SignUpFormStateCopyWith<$Res> {
       String? name,
       int? age,
       String? gender,
-      String? errorMessage});
+      String? errorMessage,
+      String? password});
 }
 
 /// @nodoc
@@ -87,6 +91,7 @@ class _$SignUpFormStateCopyWithImpl<$Res>
     Object? age = freezed,
     Object? gender = freezed,
     Object? errorMessage = freezed,
+    Object? password = freezed,
   }) {
     return _then(_self.copyWith(
       error: freezed == error
@@ -112,6 +117,10 @@ class _$SignUpFormStateCopyWithImpl<$Res>
       errorMessage: freezed == errorMessage
           ? _self.errorMessage
           : errorMessage // ignore: cast_nullable_to_non_nullable
+              as String?,
+      password: freezed == password
+          ? _self.password
+          : password // ignore: cast_nullable_to_non_nullable
               as String?,
     ));
   }
@@ -211,7 +220,7 @@ extension SignUpFormStatePatterns on SignUpFormState {
   @optionalTypeArgs
   TResult maybeWhen<TResult extends Object?>(
     TResult Function(Failure? error, String? email, String? name, int? age,
-            String? gender, String? errorMessage)?
+            String? gender, String? errorMessage, String? password)?
         $default, {
     required TResult orElse(),
   }) {
@@ -219,7 +228,7 @@ extension SignUpFormStatePatterns on SignUpFormState {
     switch (_that) {
       case _SignUpFormState() when $default != null:
         return $default(_that.error, _that.email, _that.name, _that.age,
-            _that.gender, _that.errorMessage);
+            _that.gender, _that.errorMessage, _that.password);
       case _:
         return orElse();
     }
@@ -241,14 +250,14 @@ extension SignUpFormStatePatterns on SignUpFormState {
   @optionalTypeArgs
   TResult when<TResult extends Object?>(
     TResult Function(Failure? error, String? email, String? name, int? age,
-            String? gender, String? errorMessage)
+            String? gender, String? errorMessage, String? password)
         $default,
   ) {
     final _that = this;
     switch (_that) {
       case _SignUpFormState():
         return $default(_that.error, _that.email, _that.name, _that.age,
-            _that.gender, _that.errorMessage);
+            _that.gender, _that.errorMessage, _that.password);
       case _:
         throw StateError('Unexpected subclass');
     }
@@ -269,14 +278,14 @@ extension SignUpFormStatePatterns on SignUpFormState {
   @optionalTypeArgs
   TResult? whenOrNull<TResult extends Object?>(
     TResult? Function(Failure? error, String? email, String? name, int? age,
-            String? gender, String? errorMessage)?
+            String? gender, String? errorMessage, String? password)?
         $default,
   ) {
     final _that = this;
     switch (_that) {
       case _SignUpFormState() when $default != null:
         return $default(_that.error, _that.email, _that.name, _that.age,
-            _that.gender, _that.errorMessage);
+            _that.gender, _that.errorMessage, _that.password);
       case _:
         return null;
     }
@@ -292,7 +301,8 @@ class _SignUpFormState extends SignUpFormState {
       this.name,
       this.age,
       this.gender,
-      this.errorMessage})
+      this.errorMessage,
+      this.password})
       : super._();
 
   @override
@@ -307,6 +317,8 @@ class _SignUpFormState extends SignUpFormState {
   final String? gender;
   @override
   final String? errorMessage;
+  @override
+  final String? password;
 
   /// Create a copy of SignUpFormState
   /// with the given fields replaced by the non-null parameter values.
@@ -327,16 +339,18 @@ class _SignUpFormState extends SignUpFormState {
             (identical(other.age, age) || other.age == age) &&
             (identical(other.gender, gender) || other.gender == gender) &&
             (identical(other.errorMessage, errorMessage) ||
-                other.errorMessage == errorMessage));
+                other.errorMessage == errorMessage) &&
+            (identical(other.password, password) ||
+                other.password == password));
   }
 
   @override
-  int get hashCode =>
-      Object.hash(runtimeType, error, email, name, age, gender, errorMessage);
+  int get hashCode => Object.hash(
+      runtimeType, error, email, name, age, gender, errorMessage, password);
 
   @override
   String toString() {
-    return 'SignUpFormState(error: $error, email: $email, name: $name, age: $age, gender: $gender, errorMessage: $errorMessage)';
+    return 'SignUpFormState(error: $error, email: $email, name: $name, age: $age, gender: $gender, errorMessage: $errorMessage, password: $password)';
   }
 }
 
@@ -354,7 +368,8 @@ abstract mixin class _$SignUpFormStateCopyWith<$Res>
       String? name,
       int? age,
       String? gender,
-      String? errorMessage});
+      String? errorMessage,
+      String? password});
 }
 
 /// @nodoc
@@ -376,6 +391,7 @@ class __$SignUpFormStateCopyWithImpl<$Res>
     Object? age = freezed,
     Object? gender = freezed,
     Object? errorMessage = freezed,
+    Object? password = freezed,
   }) {
     return _then(_SignUpFormState(
       error: freezed == error
@@ -401,6 +417,10 @@ class __$SignUpFormStateCopyWithImpl<$Res>
       errorMessage: freezed == errorMessage
           ? _self.errorMessage
           : errorMessage // ignore: cast_nullable_to_non_nullable
+              as String?,
+      password: freezed == password
+          ? _self.password
+          : password // ignore: cast_nullable_to_non_nullable
               as String?,
     ));
   }

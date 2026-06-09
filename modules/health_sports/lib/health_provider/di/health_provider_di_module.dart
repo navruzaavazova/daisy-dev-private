@@ -23,9 +23,15 @@ class HealthProviderDiModule extends BaseDiModule {
         repository: getIt<HealthProviderRepository>(),
       ),
     );
+    getIt.registerFactory<PatchHealthProviderUseCase>(
+      () => PatchHealthProviderUseCase(
+        repository: getIt<HealthProviderRepository>(),
+      ),
+    );
     getIt.registerFactory<GetHealthProvidersBloc>(
       () => GetHealthProvidersBloc(
         providersUseCase: getIt<GetHealthProvidersUseCase>(),
+        patchUseCase: getIt<PatchHealthProviderUseCase>(),
       ),
     );
   }

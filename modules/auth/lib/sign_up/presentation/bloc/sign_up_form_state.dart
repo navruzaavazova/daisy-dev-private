@@ -9,6 +9,7 @@ abstract class SignUpFormState with _$SignUpFormState {
     int? age,
     String? gender,
     String? errorMessage,
+    String? password,
   }) = _SignUpFormState;
   const SignUpFormState._();
 }

@@ -1,4 +1,3 @@
-import 'package:flutter/gestures.dart';
 import 'package:flutter/material.dart';
 
 class UnderlineText extends StatelessWidget {
@@ -29,8 +28,6 @@ class UnderlineText extends StatelessWidget {
         decoration: TextDecoration.underline,
         decorationColor: underlineColor ?? baseStyle.color,
       ),
-      recognizer:
-          onTap != null ? (TapGestureRecognizer()..onTap = onTap) : null,
     );
 
     final plainText = TextSpan(
@@ -40,11 +37,15 @@ class UnderlineText extends StatelessWidget {
 
     const spacer = TextSpan(text: ' ');
 
-    return RichText(
-      text: TextSpan(
-        children: underlineOnLeft
-            ? [underlinedText, spacer, plainText]
-            : [plainText, spacer, underlinedText],
+    return GestureDetector(
+      onTap: onTap,
+      behavior: HitTestBehavior.opaque,
+      child: RichText(
+        text: TextSpan(
+          children: underlineOnLeft
+              ? [underlinedText, spacer, plainText]
+              : [plainText, spacer, underlinedText],
+        ),
       ),
     );
   }

@@ -133,6 +133,9 @@ class $AssetsIconsGen {
   SvgGenImage get dislikeIcon =>
       const SvgGenImage('assets/icons/dislike_icon.svg');
 
+  /// File path: assets/icons/export.svg
+  SvgGenImage get export => const SvgGenImage('assets/icons/export.svg');
+
   /// File path: assets/icons/eye.svg
   SvgGenImage get eye => const SvgGenImage('assets/icons/eye.svg');
 
@@ -183,12 +186,19 @@ class $AssetsIconsGen {
   /// File path: assets/icons/ic_bell.svg
   SvgGenImage get icBell => const SvgGenImage('assets/icons/ic_bell.svg');
 
+  /// File path: assets/icons/ic_blood.svg
+  SvgGenImage get icBlood => const SvgGenImage('assets/icons/ic_blood.svg');
+
   /// File path: assets/icons/ic_calendar.svg
   SvgGenImage get icCalendar =>
       const SvgGenImage('assets/icons/ic_calendar.svg');
 
   /// File path: assets/icons/ic_call.svg
   SvgGenImage get icCall => const SvgGenImage('assets/icons/ic_call.svg');
+
+  /// File path: assets/icons/ic_cardiogram.svg
+  SvgGenImage get icCardiogram =>
+      const SvgGenImage('assets/icons/ic_cardiogram.svg');
 
   /// File path: assets/icons/ic_checkmark.svg
   SvgGenImage get icCheckmark =>
@@ -216,12 +226,46 @@ class $AssetsIconsGen {
   SvgGenImage get icDoneNew =>
       const SvgGenImage('assets/icons/ic_done_new.svg');
 
+  /// File path: assets/icons/ic_dumbbell.svg
+  SvgGenImage get icDumbbell =>
+      const SvgGenImage('assets/icons/ic_dumbbell.svg');
+
+  /// File path: assets/icons/ic_energy.svg
+  SvgGenImage get icEnergy => const SvgGenImage('assets/icons/ic_energy.svg');
+
+  /// File path: assets/icons/ic_family.svg
+  SvgGenImage get icFamily => const SvgGenImage('assets/icons/ic_family.svg');
+
+  /// File path: assets/icons/ic_family_dash.svg
+  SvgGenImage get icFamilyDash =>
+      const SvgGenImage('assets/icons/ic_family_dash.svg');
+
   /// File path: assets/icons/ic_family_new.svg
   SvgGenImage get icFamilyNew =>
       const SvgGenImage('assets/icons/ic_family_new.svg');
 
   /// File path: assets/icons/ic_female.svg
   SvgGenImage get icFemale => const SvgGenImage('assets/icons/ic_female.svg');
+
+  /// File path: assets/icons/ic_fire.svg
+  SvgGenImage get icFire => const SvgGenImage('assets/icons/ic_fire.svg');
+
+  /// File path: assets/icons/ic_fire2.svg
+  SvgGenImage get icFire2 => const SvgGenImage('assets/icons/ic_fire2.svg');
+
+  /// File path: assets/icons/ic_firends.svg
+  SvgGenImage get icFirends => const SvgGenImage('assets/icons/ic_firends.svg');
+
+  /// File path: assets/icons/ic_headphone.svg
+  SvgGenImage get icHeadphone =>
+      const SvgGenImage('assets/icons/ic_headphone.svg');
+
+  /// File path: assets/icons/ic_health_smart_watch.svg
+  SvgGenImage get icHealthSmartWatch =>
+      const SvgGenImage('assets/icons/ic_health_smart_watch.svg');
+
+  /// File path: assets/icons/ic_heart.svg
+  SvgGenImage get icHeart => const SvgGenImage('assets/icons/ic_heart.svg');
 
   /// File path: assets/icons/ic_jhon.svg
   SvgGenImage get icJhon => const SvgGenImage('assets/icons/ic_jhon.svg');
@@ -233,6 +277,9 @@ class $AssetsIconsGen {
   SvgGenImage get icKeyboard =>
       const SvgGenImage('assets/icons/ic_keyboard.svg');
 
+  /// File path: assets/icons/ic_log_out.svg
+  SvgGenImage get icLogOut => const SvgGenImage('assets/icons/ic_log_out.svg');
+
   /// File path: assets/icons/ic_male.svg
   SvgGenImage get icMale => const SvgGenImage('assets/icons/ic_male.svg');
 
@@ -243,6 +290,9 @@ class $AssetsIconsGen {
   SvgGenImage get icMicrophone2 =>
       const SvgGenImage('assets/icons/ic_microphone_2.svg');
 
+  /// File path: assets/icons/ic_moon.svg
+  SvgGenImage get icMoon => const SvgGenImage('assets/icons/ic_moon.svg');
+
   /// File path: assets/icons/ic_new_mail.svg
   SvgGenImage get icNewMail =>
       const SvgGenImage('assets/icons/ic_new_mail.svg');
@@ -251,8 +301,29 @@ class $AssetsIconsGen {
   SvgGenImage get icOtpDone =>
       const SvgGenImage('assets/icons/ic_otp_done.svg');
 
+  /// File path: assets/icons/ic_parents.svg
+  SvgGenImage get icParents => const SvgGenImage('assets/icons/ic_parents.svg');
+
+  /// File path: assets/icons/ic_person+walk.svg
+  SvgGenImage get icPersonWalk =>
+      const SvgGenImage('assets/icons/ic_person+walk.svg');
+
   /// File path: assets/icons/ic_plus.svg
   SvgGenImage get icPlus => const SvgGenImage('assets/icons/ic_plus.svg');
+
+  /// File path: assets/icons/ic_plus_new.svg
+  SvgGenImage get icPlusNew =>
+      const SvgGenImage('assets/icons/ic_plus_new.svg');
+
+  /// File path: assets/icons/ic_privacy.svg
+  SvgGenImage get icPrivacy => const SvgGenImage('assets/icons/ic_privacy.svg');
+
+  /// File path: assets/icons/ic_relatives.svg
+  SvgGenImage get icRelatives =>
+      const SvgGenImage('assets/icons/ic_relatives.svg');
+
+  /// File path: assets/icons/ic_running.svg
+  SvgGenImage get icRunning => const SvgGenImage('assets/icons/ic_running.svg');
 
   /// File path: assets/icons/ic_small_daisy.svg
   SvgGenImage get icSmallDaisy =>
@@ -277,6 +348,9 @@ class $AssetsIconsGen {
 
   /// File path: assets/icons/ic_walk.svg
   SvgGenImage get icWalk => const SvgGenImage('assets/icons/ic_walk.svg');
+
+  /// File path: assets/icons/ic_yoga.svg
+  SvgGenImage get icYoga => const SvgGenImage('assets/icons/ic_yoga.svg');
 
   /// File path: assets/icons/ic_you_speak.svg
   SvgGenImage get icYouSpeak =>
@@ -314,6 +388,9 @@ class $AssetsIconsGen {
 
   /// File path: assets/icons/kcal_icon.svg
   SvgGenImage get kcalIcon => const SvgGenImage('assets/icons/kcal_icon.svg');
+
+  /// File path: assets/icons/language.svg
+  SvgGenImage get language => const SvgGenImage('assets/icons/language.svg');
 
   /// File path: assets/icons/left_icon.svg
   SvgGenImage get leftIcon => const SvgGenImage('assets/icons/left_icon.svg');
@@ -369,6 +446,10 @@ class $AssetsIconsGen {
 
   /// File path: assets/icons/sleep_icon.svg
   SvgGenImage get sleepIcon => const SvgGenImage('assets/icons/sleep_icon.svg');
+
+  /// File path: assets/icons/subscription_profile.svg
+  SvgGenImage get subscriptionProfile =>
+      const SvgGenImage('assets/icons/subscription_profile.svg');
 
   /// File path: assets/icons/task_complete.svg
   SvgGenImage get taskComplete =>
@@ -488,6 +569,7 @@ class $AssetsIconsGen {
     dashUsers,
     dataExport,
     dislikeIcon,
+    export,
     eye,
     female,
     flexibleGoals,
@@ -503,8 +585,10 @@ class $AssetsIconsGen {
     homeIcon,
     icApple3,
     icBell,
+    icBlood,
     icCalendar,
     icCall,
+    icCardiogram,
     icCheckmark,
     icComplete,
     icConfirm,
@@ -512,17 +596,35 @@ class $AssetsIconsGen {
     icDaisyHappy,
     icDaisyObserve,
     icDoneNew,
+    icDumbbell,
+    icEnergy,
+    icFamily,
+    icFamilyDash,
     icFamilyNew,
     icFemale,
+    icFire,
+    icFire2,
+    icFirends,
+    icHeadphone,
+    icHealthSmartWatch,
+    icHeart,
     icJhon,
     icKey,
     icKeyboard,
+    icLogOut,
     icMale,
     icMic01,
     icMicrophone2,
+    icMoon,
     icNewMail,
     icOtpDone,
+    icParents,
+    icPersonWalk,
     icPlus,
+    icPlusNew,
+    icPrivacy,
+    icRelatives,
+    icRunning,
     icSmallDaisy,
     icStop,
     icTasks,
@@ -530,6 +632,7 @@ class $AssetsIconsGen {
     icTrashBin,
     icVoice,
     icWalk,
+    icYoga,
     icYouSpeak,
     icYouUnderstand,
     iconDelete,
@@ -540,6 +643,7 @@ class $AssetsIconsGen {
     iconReview,
     iconSettings,
     kcalIcon,
+    language,
     leftIcon,
     likeIcon,
     lock,
@@ -557,6 +661,7 @@ class $AssetsIconsGen {
     runIcon,
     send,
     sleepIcon,
+    subscriptionProfile,
     taskComplete,
     taskTrash,
     unhappyMainIcon,
@@ -609,6 +714,14 @@ class $AssetsImagesGen {
   AssetGenImage get backgroundUp =>
       const AssetGenImage('assets/images/background_up.png');
 
+  /// File path: assets/images/bg_left_ellipse.png
+  AssetGenImage get bgLeftEllipse =>
+      const AssetGenImage('assets/images/bg_left_ellipse.png');
+
+  /// File path: assets/images/bg_right_ellipse.png
+  AssetGenImage get bgRightEllipse =>
+      const AssetGenImage('assets/images/bg_right_ellipse.png');
+
   /// File path: assets/images/bg_saved.png
   AssetGenImage get bgSaved =>
       const AssetGenImage('assets/images/bg_saved.png');
@@ -620,6 +733,14 @@ class $AssetsImagesGen {
   /// File path: assets/images/bg_sign_up.png
   AssetGenImage get bgSignUp =>
       const AssetGenImage('assets/images/bg_sign_up.png');
+
+  /// File path: assets/images/connection_logo.png
+  AssetGenImage get connectionLogo =>
+      const AssetGenImage('assets/images/connection_logo.png');
+
+  /// File path: assets/images/connection_watch.png
+  AssetGenImage get connectionWatch =>
+      const AssetGenImage('assets/images/connection_watch.png');
 
   /// File path: assets/images/divider_left.png
   AssetGenImage get dividerLeft =>
@@ -650,6 +771,13 @@ class $AssetsImagesGen {
   AssetGenImage get flowerFrame =>
       const AssetGenImage('assets/images/flower_frame.png');
 
+  /// File path: assets/images/garmin.png
+  AssetGenImage get garmin => const AssetGenImage('assets/images/garmin.png');
+
+  /// File path: assets/images/garmin_image.png
+  AssetGenImage get garminImage =>
+      const AssetGenImage('assets/images/garmin_image.png');
+
   /// File path: assets/images/grass_image.png
   AssetGenImage get grassImage =>
       const AssetGenImage('assets/images/grass_image.png');
@@ -676,9 +804,17 @@ class $AssetsImagesGen {
   AssetGenImage get lockImage =>
       const AssetGenImage('assets/images/lock_image.png');
 
+  /// File path: assets/images/metabolic_bg.png
+  AssetGenImage get metabolicBg =>
+      const AssetGenImage('assets/images/metabolic_bg.png');
+
   /// File path: assets/images/newAiPetal.png
   AssetGenImage get newAiPetal =>
       const AssetGenImage('assets/images/newAiPetal.png');
+
+  /// File path: assets/images/pair_key_logo.png
+  AssetGenImage get pairKeyLogo =>
+      const AssetGenImage('assets/images/pair_key_logo.png');
 
   /// File path: assets/images/relax.png
   AssetGenImage get relax => const AssetGenImage('assets/images/relax.png');
@@ -690,6 +826,10 @@ class $AssetsImagesGen {
   /// File path: assets/images/relaxation_frame.png
   AssetGenImage get relaxationFrame =>
       const AssetGenImage('assets/images/relaxation_frame.png');
+
+  /// File path: assets/images/setting_image.png
+  AssetGenImage get settingImage =>
+      const AssetGenImage('assets/images/setting_image.png');
 
   /// File path: assets/images/voice_access.png
   AssetGenImage get voiceAccess =>
@@ -715,6 +855,21 @@ class $AssetsImagesGen {
   SvgGenImage get volniFrame =>
       const SvgGenImage('assets/images/volni_frame.svg');
 
+  /// File path: assets/images/welcome_health.png
+  AssetGenImage get welcomeHealth =>
+      const AssetGenImage('assets/images/welcome_health.png');
+
+  /// File path: assets/images/whoop.png
+  AssetGenImage get whoop => const AssetGenImage('assets/images/whoop.png');
+
+  /// File path: assets/images/whoop_expandd.png
+  AssetGenImage get whoopExpandd =>
+      const AssetGenImage('assets/images/whoop_expandd.png');
+
+  /// File path: assets/images/whoop_image.png
+  AssetGenImage get whoopImage =>
+      const AssetGenImage('assets/images/whoop_image.png');
+
   /// File path: assets/images/work.png
   AssetGenImage get work => const AssetGenImage('assets/images/work.png');
 
@@ -736,9 +891,13 @@ class $AssetsImagesGen {
     backImage,
     background,
     backgroundUp,
+    bgLeftEllipse,
+    bgRightEllipse,
     bgSaved,
     bgSignIn,
     bgSignUp,
+    connectionLogo,
+    connectionWatch,
     dividerLeft,
     dividerRight,
     done,
@@ -747,6 +906,8 @@ class $AssetsImagesGen {
     finance,
     financeDark,
     flowerFrame,
+    garmin,
+    garminImage,
     grassImage,
     heart,
     heartDark,
@@ -754,16 +915,23 @@ class $AssetsImagesGen {
     icJhon,
     lifeBackground,
     lockImage,
+    metabolicBg,
     newAiPetal,
+    pairKeyLogo,
     relax,
     relaxDark,
     relaxationFrame,
+    settingImage,
     voiceAccess,
     voiceCustomCalendar,
     voiceEasiest,
     voiceTodayCalendar,
     voiceTomorrowCalendar,
     volniFrame,
+    welcomeHealth,
+    whoop,
+    whoopExpandd,
+    whoopImage,
     work,
     workDark,
     zigzag,

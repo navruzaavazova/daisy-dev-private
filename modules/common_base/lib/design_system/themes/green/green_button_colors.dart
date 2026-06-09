@@ -20,6 +20,9 @@ class GreenButtonColors extends ButtonColors {
   Color get bgDark200 => DaisyThemeColors.dark200;
 
   @override
+  Color get info50 => DaisyThemeColors.info50;
+
+  @override
   Color get brandMain => DaisyThemeColors.brandMain;
 
   @override
@@ -47,6 +50,9 @@ class GreenButtonColors extends ButtonColors {
   Color get tertiary300 => DaisyThemeColors.tertiary300;
 
   @override
+  Color get secondary400 => DaisyThemeColors.secondary400;
+
+  @override
   Color get secondary500 => DaisyThemeColors.secondary500;
 
   @override
@@ -69,4 +75,28 @@ class GreenButtonColors extends ButtonColors {
 
   @override
   Color get orangeDash => DaisyThemeColors.orangeDash;
+
+  @override
+  Color get primary500 => DaisyThemeColors.primary500;
+
+  @override
+  Color get heartGreen => DaisyThemeColors.heartGreen;
+
+  @override
+  Color get bloodWhite => DaisyThemeColors.bloodWhite;
+
+  @override
+  Color get strokeSoft200 => DaisyThemeColors.strokeSoft200;
+
+  @override
+  Color get bgSub300 => DaisyThemeColors.bgSub300;
+
+  @override
+  Color get brown100 => DaisyThemeColors.brown100;
+
+  @override
+  Color get blue100 => DaisyThemeColors.blue100;
+
+  @override
+  Color get teal200 => DaisyThemeColors.teal200;
 }

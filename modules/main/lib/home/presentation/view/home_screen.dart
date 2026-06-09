@@ -1,5 +1,6 @@
 import 'dart:ui';
 
+import 'package:account/account.dart';
 import 'package:actions/actions.dart';
 import 'package:auth/auth.dart';
 import 'package:calendars/calendars.dart';
@@ -26,8 +27,7 @@ class _HomeScreenState extends State<HomeScreen> {
   int _workPending = 0;
   int _workTotal = 0;
 
-  double get _workDonePercent =>
-      _workTotal > 0 ? (_workDone / _workTotal) * 100 : 0;
+  double get _workDonePercent => _workTotal > 0 ? (_workDone / _workTotal) * 100 : 0;
 
   // Family card data from the relationships dashboard (/relationships/dashboard/):
   // weekly interaction target vs actual. Progress = actual/target, pending = the
@@ -44,6 +44,7 @@ class _HomeScreenState extends State<HomeScreen> {
     }
     WidgetsBinding.instance.addPostFrameCallback((_) {
       if (!mounted) return;
+      _loadProfile();
       _loadCategoryStats();
       _loadWorkTaskStats();
       _loadFamilyDashboard();
@@ -54,8 +55,7 @@ class _HomeScreenState extends State<HomeScreen> {
     final now = DateTime.now();
     final today = DateTime(now.year, now.month, now.day);
     final monday = today.subtract(Duration(days: now.weekday - 1));
-    final sunday =
-        DateTime(monday.year, monday.month, monday.day + 6, 23, 59, 59);
+    final sunday = DateTime(monday.year, monday.month, monday.day + 6, 23, 59, 59);
     return (start: monday, end: sunday);
   }
 
@@ -66,8 +66,15 @@ class _HomeScreenState extends State<HomeScreen> {
         .add(SetCategoryStatsEvent(startTime: week.start, endTime: week.end));
   }
 
+  /// Profile name + photo for the header avatars. Cache-first: the bloc emits
+  /// the locally persisted profile instantly, then refreshes from the network.
+  void _loadProfile() {
+    context.read<GetProfileInfoBloc>().add(SetGetProfileInfoEvent());
+  }
 
+  /// Refresh everything the dashboard shows. Wired to [Updater.onResume].
   void _refreshOnReturn() {
+    _loadProfile();
     _loadCategoryStats();
     _loadWorkTaskStats();
     _loadFamilyDashboard();
@@ -101,14 +108,12 @@ class _HomeScreenState extends State<HomeScreen> {
         final remaining = target - actual;
         setState(() {
           _familyTarget = target;
-          _familyPercent =
-              target > 0 ? ((actual / target) * 100).clamp(0, 100).toDouble() : 0;
+          _familyPercent = target > 0 ? ((actual / target) * 100).clamp(0, 100).toDouble() : 0;
           _familyPending = remaining > 0 ? remaining.round() : 0;
         });
       },
     );
   }
-
 
   Future<void> _loadWorkTaskStats() async {
     final week = _thisWeek;
@@ -149,8 +154,7 @@ class _HomeScreenState extends State<HomeScreen> {
 
   String _pendingText(int n) => '$n Pending ${n == 1 ? 'Task' : 'Tasks'}';
 
-  String _pendingLabel(CategoryStatsResponseModel? stat) =>
-      _pendingText(stat?.notCompleted ?? 0);
+  String _pendingLabel(CategoryStatsResponseModel? stat) => _pendingText(stat?.notCompleted ?? 0);
 
   double _percentFor(CategoryStatsResponseModel? stat) {
     final total = stat?.total ?? 0;
@@ -170,14 +174,19 @@ class _HomeScreenState extends State<HomeScreen> {
     final boldStyle = textStyle.body.cDSBBody24;
     final lightStyle = textStyle.body.cDRBody24;
 
+    // Name + photo for the header avatars, sourced from the cache-first
+    // GetProfileInfoBloc (local storage first, then network refresh).
+    final profile = context.watch<GetProfileInfoBloc>().state.profile;
+    final profilePhoto = profile?.profilePicture ?? '';
+    final profileName = profile?.firstName ?? '';
 
-    final categoryStats =
-        context.watch<CategoryStatsBloc>().state.categoryStats ??
-            const <CategoryStatsResponseModel>[];
+    // Per-category pending counts + completion % (this week). Rebuilds when the
+    // stats land; empty until then.
+    final categoryStats = context.watch<CategoryStatsBloc>().state.categoryStats ??
+        const <CategoryStatsResponseModel>[];
     final healthStat = _statFor(categoryStats, ['health', 'sport']);
     final financeStat = _statFor(categoryStats, ['financ', 'money']);
     final relaxStat = _statFor(categoryStats, ['relax', 'leisure']);
-
 
     Widget trailing(int total, double percent, VoidCallback onTap) => total > 0
         ? PercentRow(
@@ -189,382 +198,325 @@ class _HomeScreenState extends State<HomeScreen> {
     return Updater(
       onResume: _refreshOnReturn,
       child: BlocListener<VerifyTokenBloc, VerifyTokenState>(
-      listenWhen: (prev, curr) =>
-          prev.error != curr.error || prev.status != curr.status,
-      listener: (context, state) {
-        if (widget.skipVerify == false) {
-          if (state.error is InvalidRefreshTokenFailure) {
-            widget.router.navigateToSignIn(context);
-          } else if (state.status.isSuccess) {
-            WidgetsBinding.instance.addPostFrameCallback((_) async {
-              final pushService = GetIt.instance<PushNotificationService>();
-              await pushService.init();
-              final syncService = AppleSyncService(
-                eventsBloc: context.read<GetEventsListBloc>(),
-                appleBloc: context.read<GetAppleEventsBloc>(),
-                createBloc: context.read<CreateEventBloc>(),
-              );
-              syncService.syncAppleEvents();
-            });
+        listenWhen: (prev, curr) => prev.error != curr.error || prev.status != curr.status,
+        listener: (context, state) {
+          if (widget.skipVerify == false) {
+            if (state.error is InvalidRefreshTokenFailure) {
+              widget.router.navigateToSignIn(context);
+            } else if (state.status.isSuccess) {
+              WidgetsBinding.instance.addPostFrameCallback((_) async {
+                final pushService = GetIt.instance<PushNotificationService>();
+                await pushService.init();
+                final syncService = AppleSyncService(
+                  eventsBloc: context.read<GetEventsListBloc>(),
+                  appleBloc: context.read<GetAppleEventsBloc>(),
+                  createBloc: context.read<CreateEventBloc>(),
+                );
+                syncService.syncAppleEvents();
+              });
+            }
           }
-        }
-      },
-      child: Scaffold(
-        backgroundColor: color.bgColors.bgWeak50,
-        body: Padding(
-          padding: EdgeInsets.symmetric(horizontal: 24.w),
-          child: SafeArea(
-            bottom: false,
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                Row(
-                  mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                  children: [
-                    CustomAvatar(
-                      size: 40.h,
-                      onTap: () => widget.router.navigateToAccount(context),
-                      imageUrl: '',
-                    ),
-                    IconButton(
-                      onPressed: () {
-                        showDialog(
-                          fullscreenDialog: true,
-                          barrierColor: Colors.black.withValues(alpha: 0.7),
-                          context: context,
-                          builder: (context) => AIQuicker(
-                            goBack: () => widget.router.back(context),
-                            goVoice: () => widget.router.navigateToAssistant(
-                              context,
-                            ),
-                            goCategory: (category) =>
-                                widget.router.navigateToInteractionCategory(
-                              context,
-                              category,
-                            ),
-                          ),
-                        );
-                      },
-                      icon: icon.dashMenu.svg(width: 24, height: 24),
-                    ),
-                  ],
-                ),
-                Expanded(
-                  child: Stack(
+        },
+        child: Scaffold(
+          backgroundColor: color.bgColors.bgWeak50,
+          body: Padding(
+            padding: EdgeInsets.symmetric(horizontal: 24.w),
+            child: SafeArea(
+              bottom: false,
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Row(
+                    mainAxisAlignment: MainAxisAlignment.spaceBetween,
                     children: [
-                      ListView(
-                        children: [
-                          Row(
-                            spacing: 10.w,
-                            children: [
-                              Text(
-                                DashboardFormatter.formatDayOfWeek(now),
-                                style: textStyle.heading.cDMHead64.copyWith(
-                                  color: color.textColors.textBrand900,
-                                ),
+                      CustomAvatar(
+                        size: 40.h,
+                        onTap: () => widget.router.navigateToAccount(context),
+                        imageUrl: profilePhoto,
+                      ),
+                      IconButton(
+                        onPressed: () {
+                          showDialog(
+                            fullscreenDialog: true,
+                            barrierColor: Colors.black.withValues(alpha: 0.7),
+                            context: context,
+                            builder: (context) => AIQuicker(
+                              goBack: () => widget.router.back(context),
+                              goVoice: () => widget.router.navigateToAssistant(context),
+                              goCategory: (category) => widget.router.navigateToInteractionCategory(
+                                context,
+                                category,
                               ),
-                              icon.happyMainIcon.svg(
-                                width: 45.w,
-                                height: 45.h,
-                              ),
-                            ],
-                          ),
-                          Text(
-                            DashboardFormatter.formatDayWithSuffix(now),
-                            style: textStyle.body.sfRBody16.copyWith(
-                              color: color.textColors.textBrand900,
                             ),
-                          ),
-                          SizedBox(height: 12.h),
-                          RichText(
-                            text: TextSpan(
-                              style: lightStyle,
+                          );
+                        },
+                        icon: icon.dashMenu.svg(width: 24, height: 24),
+                      ),
+                    ],
+                  ),
+                  Expanded(
+                    child: Stack(
+                      children: [
+                        ListView(
+                          children: [
+                            Row(
+                              spacing: 10.w,
                               children: [
-                                TextSpan(text: 'Good morning, '),
-                                WidgetSpan(
-                                  alignment: PlaceholderAlignment.middle,
-                                  child: CustomAvatar(
-                                    size: 24.h,
-                                    imageUrl: '',
-                                    onTap: () => widget.router
-                                        .navigateToAccount(context),
+                                Text(
+                                  DashboardFormatter.formatDayOfWeek(now),
+                                  style: textStyle.heading.cDMHead64.copyWith(
+                                    color: color.textColors.textBrand900,
                                   ),
                                 ),
-                                TextSpan(text: ' '),
-                                TextSpan(
-                                  text: 'Alexa',
-                                ),
-                                TextSpan(text: ' You have'),
-                                WidgetSpan(
-                                  alignment: PlaceholderAlignment.middle,
-                                  child: icon.dashTime
-                                      .svg(width: 24.w, height: 24.h),
-                                ),
-                                TextSpan(text: ' '),
-                                WidgetSpan(
-                                  child: GestureDetector(
-                                    onTap: () {
-                                      showGeneralDialog(
-                                        context: context,
-                                        barrierDismissible: true,
-                                        barrierLabel: "Close",
-                                        barrierColor: color.bgColors.bgBlack
-                                            .withValues(alpha: 0.7),
-                                        pageBuilder: (context, _, __) {
-                                          return GestureDetector(
-                                            onTap: () => Navigator.pop(context),
-                                            child: MeetingDialog(),
-                                          );
-                                        },
-                                      );
-                                    },
-                                    child: Text(
-                                      '3 meetings',
-                                      style: boldStyle,
-                                    ),
-                                  ),
-                                ),
-                                TextSpan(text: ', '),
-                                WidgetSpan(
-                                  alignment: PlaceholderAlignment.middle,
-                                  child: icon.dashTodo
-                                      .svg(width: 24.w, height: 24.h),
-                                ),
-                                TextSpan(text: ' '),
-
-                                WidgetSpan(
-                                  child: GestureDetector(
-                                    onTap: () {
-                                      showGeneralDialog(
-                                        context: context,
-                                        barrierDismissible: true,
-                                        barrierLabel: "Close",
-                                        barrierColor: color.bgColors.bgBlack
-                                            .withValues(alpha: 0.7),
-                                        pageBuilder: (context, _, __) {
-                                          return GestureDetector(
-                                            onTap: () => Navigator.pop(context),
-                                            child: TaskDialog(),
-                                          );
-                                        },
-                                      );
-                                    },
-                                    child: Text(
-                                      '3 tasks',
-                                      style: boldStyle,
-                                    ),
-                                  ),
-                                ),
-                                TextSpan(text: ' and '),
-                                WidgetSpan(
-                                  alignment: PlaceholderAlignment.middle,
-                                  child: icon.dashHeart
-                                      .svg(width: 24.w, height: 24.h),
-                                ),
-                                TextSpan(text: ' '),
-                                TextSpan(text: '10k steps', style: boldStyle),
-                                TextSpan(
-                                    text:
-                                        ' to complete. You\'re mostly free after '),
-                                WidgetSpan(
-                                  alignment: PlaceholderAlignment.middle,
-                                  child: icon.dashClock
-                                      .svg(width: 24.w, height: 24.h),
-                                ),
-                                TextSpan(text: '4 pm', style: boldStyle),
-                                TextSpan(text: ' and can call '),
-                                WidgetSpan(
-                                  alignment: PlaceholderAlignment.middle,
-                                  child: icon.dashUsers
-                                      .svg(width: 24.w, height: 24.h),
-                                ),
-                                TextSpan(text: ' '),
-                                WidgetSpan(
-                                  child: GestureDetector(
-                                    onTap: () {
-                                      showGeneralDialog(
-                                        context: context,
-                                        barrierDismissible: true,
-                                        barrierLabel: "Close",
-                                        barrierColor: color.bgColors.bgBlack
-                                            .withValues(alpha: 0.7),
-                                        pageBuilder: (context, _, __) {
-                                          return GestureDetector(
-                                            onTap: () => Navigator.pop(context),
-                                            child: ContactDialog(
-                                              name: 'Sophia Williams',
-                                              imageUrl: '',
-                                              toCall: () {},
-                                            ),
-                                          );
-                                        },
-                                      );
-                                    },
-                                    child: Text(
-                                      'Someone',
-                                      style: boldStyle,
-                                    ),
-                                  ),
+                                icon.happyMainIcon.svg(
+                                  width: 45.w,
+                                  height: 45.h,
                                 ),
                               ],
                             ),
-                          ),
-                          SizedBox(height: 30.h),
-                          DashboardIndicatorButton(
-                            onPressed: () =>
-                                widget.router.navigateToWork(context),
-                            //TODO: Поставить ограничение на процент, если 0<percent<10, то показывать 10%
-                            percent: _workDonePercent,
-                            color:
-                                color.button.orangeDash.withValues(alpha: 0.5),
-                            height: 98.h,
-                            borderRadius: 20.r,
-                            title: locale.work,
-                            subtitle: _pendingText(_workPending),
-                            icon: image.work.image(
-                              width: 36.w,
-                              height: 36.h,
+                            Text(
+                              DashboardFormatter.formatDayWithSuffix(now),
+                              style: textStyle.body.sfRBody16.copyWith(
+                                color: color.textColors.textBrand900,
+                              ),
                             ),
-                            child: trailing(
-                              _workTotal,
-                              _workDonePercent,
-                              () => widget.router.navigateToWork(context),
+                            SizedBox(height: 12.h),
+                            RichText(
+                              text: TextSpan(
+                                style: lightStyle,
+                                children: [
+                                  TextSpan(text: 'Good morning, '),
+                                  WidgetSpan(
+                                    alignment: PlaceholderAlignment.middle,
+                                    child: CustomAvatar(
+                                      size: 24.h,
+                                      imageUrl: profilePhoto,
+                                      onTap: () => widget.router.navigateToAccount(context),
+                                    ),
+                                  ),
+                                  TextSpan(text: ' '),
+                                  TextSpan(text: profileName),
+                                  TextSpan(text: ' You have'),
+                                  WidgetSpan(
+                                    alignment: PlaceholderAlignment.middle,
+                                    child: icon.dashTime.svg(width: 24.w, height: 24.h),
+                                  ),
+                                  TextSpan(text: ' '),
+                                  WidgetSpan(
+                                    child: GestureDetector(
+                                      onTap: () {
+                                        showGeneralDialog(
+                                          context: context,
+                                          barrierDismissible: true,
+                                          barrierLabel: "Close",
+                                          barrierColor:
+                                              color.bgColors.bgBlack.withValues(alpha: 0.7),
+                                          pageBuilder: (context, _, __) {
+                                            return GestureDetector(
+                                              onTap: () => Navigator.pop(context),
+                                              child: MeetingDialog(),
+                                            );
+                                          },
+                                        );
+                                      },
+                                      child: Text('3 meetings', style: boldStyle),
+                                    ),
+                                  ),
+                                  TextSpan(text: ', '),
+                                  WidgetSpan(
+                                    alignment: PlaceholderAlignment.middle,
+                                    child: icon.dashTodo.svg(width: 24.w, height: 24.h),
+                                  ),
+                                  TextSpan(text: ' '),
+                                  WidgetSpan(
+                                    child: GestureDetector(
+                                      onTap: () {
+                                        showGeneralDialog(
+                                          context: context,
+                                          barrierDismissible: true,
+                                          barrierLabel: "Close",
+                                          barrierColor:
+                                              color.bgColors.bgBlack.withValues(alpha: 0.7),
+                                          pageBuilder: (context, _, __) {
+                                            return GestureDetector(
+                                              onTap: () => Navigator.pop(context),
+                                              child: TaskDialog(),
+                                            );
+                                          },
+                                        );
+                                      },
+                                      child: Text('3 tasks', style: boldStyle),
+                                    ),
+                                  ),
+                                  TextSpan(text: ' and '),
+                                  WidgetSpan(
+                                    alignment: PlaceholderAlignment.middle,
+                                    child: icon.dashHeart.svg(width: 24.w, height: 24.h),
+                                  ),
+                                  TextSpan(text: ' '),
+                                  TextSpan(text: '10k steps', style: boldStyle),
+                                  TextSpan(text: ' to complete. You\'re mostly free after '),
+                                  WidgetSpan(
+                                    alignment: PlaceholderAlignment.middle,
+                                    child: icon.dashClock.svg(width: 24.w, height: 24.h),
+                                  ),
+                                  TextSpan(text: '4 pm', style: boldStyle),
+                                  TextSpan(text: ' and can call '),
+                                  WidgetSpan(
+                                    alignment: PlaceholderAlignment.middle,
+                                    child: icon.dashUsers.svg(width: 24.w, height: 24.h),
+                                  ),
+                                  TextSpan(text: ' '),
+                                  WidgetSpan(
+                                    child: GestureDetector(
+                                      onTap: () {
+                                        showGeneralDialog(
+                                          context: context,
+                                          barrierDismissible: true,
+                                          barrierLabel: "Close",
+                                          barrierColor:
+                                              color.bgColors.bgBlack.withValues(alpha: 0.7),
+                                          pageBuilder: (context, _, __) {
+                                            return GestureDetector(
+                                              onTap: () => Navigator.pop(context),
+                                              child: ContactDialog(
+                                                name: 'Sophia Williams',
+                                                imageUrl: '',
+                                                toCall: () {},
+                                              ),
+                                            );
+                                          },
+                                        );
+                                      },
+                                      child: Text('Someone', style: boldStyle),
+                                    ),
+                                  ),
+                                ],
+                              ),
                             ),
-                          ),
-                          SizedBox(height: 12.h),
-                          DashboardIndicatorButton(
-                            onPressed: () =>
-                                widget.router.navigateToHealth(context),
-                            percent: _percentFor(healthStat),
-                            color: color.button.redDash.withValues(alpha: 0.5),
-                            height: 98.h,
-                            borderRadius: 20.r,
-                            title: locale.health,
-                            subtitle: _pendingLabel(healthStat),
-                            icon: image.heart.image(
-                              width: 36.w,
-                              height: 36.h,
+                            SizedBox(height: 30.h),
+                            DashboardIndicatorButton(
+                              onPressed: () => widget.router.navigateToWork(context),
+                              //TODO: Поставить ограничение на процент, если 0<percent<10, то показывать 10%
+                              percent: _workDonePercent,
+                              color: color.button.orangeDash.withValues(alpha: 0.5),
+                              height: 98.h,
+                              borderRadius: 20.r,
+                              title: locale.work,
+                              subtitle: _pendingText(_workPending),
+                              icon: image.work.image(width: 36.w, height: 36.h),
+                              child: trailing(
+                                _workTotal,
+                                _workDonePercent,
+                                () => widget.router.navigateToWork(context),
+                              ),
                             ),
-                            child: trailing(
-                              healthStat?.total ?? 0,
-                              _percentFor(healthStat),
-                              () => widget.router.navigateToHealth(context),
+                            SizedBox(height: 12.h),
+                            DashboardIndicatorButton(
+                              onPressed: () => widget.router.navigateToHealth(
+                                context: context,
+                                isNewUser: false,
+                              ),
+                              percent: _percentFor(healthStat),
+                              color: color.button.redDash.withValues(alpha: 0.5),
+                              height: 98.h,
+                              borderRadius: 20.r,
+                              title: locale.health,
+                              subtitle: _pendingLabel(healthStat),
+                              icon: image.heart.image(width: 36.w, height: 36.h),
+                              child: trailing(
+                                healthStat?.total ?? 0,
+                                _percentFor(healthStat),
+                                () => widget.router.navigateToHealth(
+                                  context: context,
+                                  isNewUser: true,
+                                ),
+                              ),
                             ),
-                          ),
-                          SizedBox(height: 12.h),
-                          DashboardIndicatorButton(
-                            onPressed: () =>
-                                widget.router.navigateToFamily(context),
-                            percent: _familyPercent,
-                            color:
-                                color.button.greenDash.withValues(alpha: 0.5),
-                            height: 98.h,
-                            borderRadius: 20.r,
-                            title: locale.family,
-                            subtitle: _pendingText(_familyPending),
-                            icon: image.family.image(
-                              width: 36.w,
-                              height: 36.h,
+                            SizedBox(height: 12.h),
+                            DashboardIndicatorButton(
+                              onPressed: () => widget.router.navigateToFamily(context),
+                              percent: _familyPercent,
+                              color: color.button.greenDash.withValues(alpha: 0.5),
+                              height: 98.h,
+                              borderRadius: 20.r,
+                              title: locale.family,
+                              subtitle: _pendingText(_familyPending),
+                              icon: image.family.image(width: 36.w, height: 36.h),
+                              child: trailing(
+                                _familyTarget.round(),
+                                _familyPercent,
+                                () => widget.router.navigateToFamily(context),
+                              ),
                             ),
-                            child: trailing(
-                              _familyTarget.round(),
-                              _familyPercent,
-                              () => widget.router.navigateToFamily(context),
+                            SizedBox(height: 12.h),
+                            DashboardIndicatorButton(
+                              onPressed: () => widget.router.navigateToLeisure(context),
+                              percent: _percentFor(relaxStat),
+                              color: color.button.blueDash.withValues(alpha: 0.5),
+                              height: 98.h,
+                              borderRadius: 20.r,
+                              title: 'Relax',
+                              subtitle: _pendingLabel(relaxStat),
+                              icon: image.relax.image(width: 36.w, height: 36.h),
+                              child: trailing(
+                                relaxStat?.total ?? 0,
+                                _percentFor(relaxStat),
+                                () => widget.router.navigateToLeisure(context),
+                              ),
                             ),
-                          ),
-                          SizedBox(height: 12.h),
-                          DashboardIndicatorButton(
-                            onPressed: () =>
-                                widget.router.navigateToFinance(context),
-                            percent: _percentFor(financeStat),
-                            color:
-                                color.button.tertiary300.withValues(alpha: 0.5),
-                            height: 98.h,
-                            borderRadius: 20.r,
-                            title: 'Finance',
-                            subtitle: _pendingLabel(financeStat),
-                            icon: image.finance.image(
-                              width: 36.w,
-                              height: 36.h,
-                            ),
-                            child: trailing(
-                              financeStat?.total ?? 0,
-                              _percentFor(financeStat),
-                              () => widget.router.navigateToFinance(context),
-                            ),
-                          ),
-                          SizedBox(height: 12.h),
-                          DashboardIndicatorButton(
-                            onPressed: () =>
-                                widget.router.navigateToLeisure(context),
-                            percent: _percentFor(relaxStat),
-                            color: color.button.blueDash.withValues(alpha: 0.5),
-                            height: 98.h,
-                            borderRadius: 20.r,
-                            title: 'Relax',
-                            subtitle: _pendingLabel(relaxStat),
-                            icon: image.relax.image(
-                              width: 36.w,
-                              height: 36.h,
-                            ),
-                            child: trailing(
-                              relaxStat?.total ?? 0,
-                              _percentFor(relaxStat),
-                              () => widget.router.navigateToLeisure(context),
-                            ),
-                          ),
-                          SizedBox(height: 40.h),
-                        ],
-                      ),
-                      Positioned(
-                        left: 0,
-                        right: 0,
-                        bottom: 0,
-                        child: IgnorePointer(
-                          child: ClipRect(
-                            child: BackdropFilter(
-                              filter: ImageFilter.blur(sigmaX: 12, sigmaY: 12),
-                              child: Container(
-                                height: 70.h,
-                                decoration: BoxDecoration(
-                                  gradient: LinearGradient(
-                                    begin: Alignment.topCenter,
-                                    end: Alignment.bottomCenter,
-                                    colors: [
-                                      Colors.white.withValues(alpha: 0.0),
-                                      Colors.white.withValues(alpha: 0.75),
-                                    ],
+                            SizedBox(height: 40.h),
+                          ],
+                        ),
+                        Positioned(
+                          left: 0,
+                          right: 0,
+                          bottom: 0,
+                          child: IgnorePointer(
+                            child: ClipRect(
+                              child: BackdropFilter(
+                                filter: ImageFilter.blur(sigmaX: 12, sigmaY: 12),
+                                child: Container(
+                                  height: 70.h,
+                                  decoration: BoxDecoration(
+                                    gradient: LinearGradient(
+                                      begin: Alignment.topCenter,
+                                      end: Alignment.bottomCenter,
+                                      colors: [
+                                        Colors.white.withValues(alpha: 0.0),
+                                        Colors.white.withValues(alpha: 0.75),
+                                      ],
+                                    ),
                                   ),
                                 ),
                               ),
                             ),
                           ),
                         ),
-                      ),
-                    ],
+                      ],
+                    ),
                   ),
-                )
-              ],
+                ],
+              ),
             ),
           ),
-        ),
-        floatingActionButton: GlowingButton(
-          onPressed: () => widget.router.navigateToInteraction(context),
-          borderRadius: 32.5.r,
-          height: 64.h,
-          width: 64.w,
-          glassColor: color.button.bgSecondary.withValues(alpha: 0.05),
-          child: Padding(
-            padding: EdgeInsets.all(22.w),
-            child: icon.icMic01.svg(
-              width: 18.w,
-              height: 18.h,
-              color: color.button.brandMain,
+          floatingActionButton: GlowingButton(
+            onPressed: () => widget.router.navigateToInteraction(context),
+            borderRadius: 32.5.r,
+            height: 64.h,
+            width: 64.w,
+            glassColor: color.button.bgSecondary.withValues(alpha: 0.05),
+            child: Padding(
+              padding: EdgeInsets.all(22.w),
+              child: icon.icMic01.svg(
+                width: 18.w,
+                height: 18.h,
+                color: color.button.brandMain,
+              ),
             ),
           ),
+          floatingActionButtonLocation: FloatingActionButtonLocation.endDocked,
         ),
-        floatingActionButtonLocation: FloatingActionButtonLocation.endDocked,
-      ),
       ),
     );
   }

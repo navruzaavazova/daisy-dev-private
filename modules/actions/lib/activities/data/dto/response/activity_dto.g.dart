@@ -8,12 +8,6 @@ part of 'activity_dto.dart';
 
 ActivityDto _$ActivityDtoFromJson(Map<String, dynamic> json) => ActivityDto(
       id: (json['id'] as num).toInt(),
-      user: (json['user'] as num).toInt(),
-      source: json['source'] as String?,
-      sourceDisplay: json['source_display'] as String?,
-      durationSeconds: (json['duration_seconds'] as num).toInt(),
-      durationMinutes: (json['duration_minutes'] as num).toDouble(),
-      durationHours: (json['duration_hours'] as num).toDouble(),
       category: (json['category'] as num).toInt(),
       categoryDisplay: json['category_display'] as String,
       subCategory: (json['sub_category'] as num).toInt(),
@@ -22,7 +16,18 @@ ActivityDto _$ActivityDtoFromJson(Map<String, dynamic> json) => ActivityDto(
       statusDisplay: json['status_display'] as String,
       isVoiceAdded: json['is_voice_added'] as bool,
       createdAt: DateTime.parse(json['created_at'] as String),
-      updatedAt: DateTime.parse(json['updated_at'] as String),
+      user: (json['user'] as num?)?.toInt(),
+      source: json['source'] as String?,
+      sourceDisplay: json['source_display'] as String?,
+      durationSeconds: (json['duration_seconds'] as num?)?.toInt(),
+      durationMinutes: (json['duration_minutes'] as num?)?.toDouble(),
+      durationHours: (json['duration_hours'] as num?)?.toDouble(),
+      updatedAt: json['updated_at'] == null
+          ? null
+          : DateTime.parse(json['updated_at'] as String),
+      completedAt: json['completed_at'] == null
+          ? null
+          : DateTime.parse(json['completed_at'] as String),
       customActivityId: json['custom_activity_id'] as String?,
       event: (json['event'] as num?)?.toInt(),
       title: json['title'] as String?,
@@ -62,6 +67,7 @@ Map<String, dynamic> _$ActivityDtoToJson(ActivityDto instance) =>
       'status_display': instance.statusDisplay,
       'is_voice_added': instance.isVoiceAdded,
       'created_at': instance.createdAt.toIso8601String(),
-      'updated_at': instance.updatedAt.toIso8601String(),
+      'updated_at': instance.updatedAt?.toIso8601String(),
+      'completed_at': instance.completedAt?.toIso8601String(),
       'health_records': instance.healthRecords,
     };

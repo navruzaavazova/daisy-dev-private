@@ -12,7 +12,7 @@ class WhoopRepositoryImpl implements WhoopRepository {
 
     final data = result;
 
-    if (data == null) throw Exception('No data found');
+    if (data == null) return const WhoopModel(detail: '');
 
     return data.toEntity();
   }
@@ -23,10 +23,13 @@ class WhoopRepositoryImpl implements WhoopRepository {
 
     final data = result;
 
-    if (data == null) throw Exception('No data found');
+    if (data == null) return const WhoopModel(detail: '');
 
     return data.toEntity();
   }
+
+  @override
+  Future<void> whoopDisconnect() => _remoteDataSource.whoopDisconnect();
 
   @override
   Future<WhoopUrlModel> whoopUrl() async {

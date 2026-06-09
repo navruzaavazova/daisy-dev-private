@@ -15,18 +15,14 @@ class AccountOptionsScreenWrapper extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    // GetProfileInfoBloc is provided globally (app.dart), so account options,
+    // home and edit profile all share one instance and stay in sync. No scoped
+    // provider here.
     return DiScopeWidget(
       module: module,
-      child: BlocDisposer<GetProfileInfoBloc>(
-          create: (context) => module.get<GetProfileInfoBloc>(),
-          builder: (_, bloc) {
-            return BlocProvider<GetProfileInfoBloc>(
-              create: (_) => bloc,
-              child: AccountOptionsScreen(
-                router: AccountOptionsRouterImpl(),
-              ),
-            );
-          }),
+      child: AccountOptionsScreen(
+        router: AccountOptionsRouterImpl(),
+      ),
     );
   }
 }

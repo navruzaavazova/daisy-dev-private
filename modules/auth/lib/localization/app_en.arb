@@ -94,12 +94,12 @@
   "helpNoticePatterns": "I'm here to help you notice patterns in your life",
   "shallWeBegin": "Shall we begin?",
   "signupWithEmail": "Sign-up with Email",
-  "pleaseSayOrEnterEmail": "Please Say or Enter your Email Address",
+  "enterEmail": "Enter your Email Address",
   "writeHereOptional": "Write here (Optional)",
   "proceed": "Proceed",
   "hey": "Hey,",
   "signInOurApplication": "Sign in to our application now",
-  "whatYourName": "What’s your name?",
+  "whatYourName": "What’s yourname?",
   "youCanSpeakYourAge": "You can speak your age. While we capture it via voice!",
   "listening": "Listening...",
   "youCanTypeYourAge": "You can type your age.",
@@ -108,7 +108,7 @@
 
 
   "interact": "Interact",
-  "mayIAskYou": "May i ask you, whats your",
+  "mayIAskYou": "May i ask you,whats your",
   "enterFullName": "Enter your full name",
   "enterName": "Enter your name",
   "notNameAskName": "I know that you are not Jhon Doe",
@@ -131,7 +131,7 @@
   "enterPassword": "Enter password",
   "createPassword": "Create Password",
 
-  "verifyUsingOTP": "Verify using OTP",
+  "verifyOTP": "Verify OTP",
   "weveSentVerificationCode": "We've sent a verification code to",
   "pleaseCheck": "Please check and enter the 4 digit OTP for verification",
   "resendOTP": "Resend OTP after",

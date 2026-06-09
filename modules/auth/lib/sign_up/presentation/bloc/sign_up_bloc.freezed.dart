@@ -17,6 +17,7 @@ mixin _$SignUpState {
   Failure? get error;
   String? get errorMessage;
   Statuses get signUpStatus;
+  bool get shouldNavigateToVerify;
 
   /// Create a copy of SignUpState
   /// with the given fields replaced by the non-null parameter values.
@@ -34,16 +35,18 @@ mixin _$SignUpState {
             (identical(other.errorMessage, errorMessage) ||
                 other.errorMessage == errorMessage) &&
             (identical(other.signUpStatus, signUpStatus) ||
-                other.signUpStatus == signUpStatus));
+                other.signUpStatus == signUpStatus) &&
+            (identical(other.shouldNavigateToVerify, shouldNavigateToVerify) ||
+                other.shouldNavigateToVerify == shouldNavigateToVerify));
   }
 
   @override
-  int get hashCode =>
-      Object.hash(runtimeType, error, errorMessage, signUpStatus);
+  int get hashCode => Object.hash(
+      runtimeType, error, errorMessage, signUpStatus, shouldNavigateToVerify);
 
   @override
   String toString() {
-    return 'SignUpState(error: $error, errorMessage: $errorMessage, signUpStatus: $signUpStatus)';
+    return 'SignUpState(error: $error, errorMessage: $errorMessage, signUpStatus: $signUpStatus, shouldNavigateToVerify: $shouldNavigateToVerify)';
   }
 }
 
@@ -53,7 +56,11 @@ abstract mixin class $SignUpStateCopyWith<$Res> {
           SignUpState value, $Res Function(SignUpState) _then) =
       _$SignUpStateCopyWithImpl;
   @useResult
-  $Res call({Failure? error, String? errorMessage, Statuses signUpStatus});
+  $Res call(
+      {Failure? error,
+      String? errorMessage,
+      Statuses signUpStatus,
+      bool shouldNavigateToVerify});
 }
 
 /// @nodoc
@@ -71,6 +78,7 @@ class _$SignUpStateCopyWithImpl<$Res> implements $SignUpStateCopyWith<$Res> {
     Object? error = freezed,
     Object? errorMessage = freezed,
     Object? signUpStatus = null,
+    Object? shouldNavigateToVerify = null,
   }) {
     return _then(_self.copyWith(
       error: freezed == error
@@ -85,6 +93,10 @@ class _$SignUpStateCopyWithImpl<$Res> implements $SignUpStateCopyWith<$Res> {
           ? _self.signUpStatus
           : signUpStatus // ignore: cast_nullable_to_non_nullable
               as Statuses,
+      shouldNavigateToVerify: null == shouldNavigateToVerify
+          ? _self.shouldNavigateToVerify
+          : shouldNavigateToVerify // ignore: cast_nullable_to_non_nullable
+              as bool,
     ));
   }
 }
@@ -182,15 +194,16 @@ extension SignUpStatePatterns on SignUpState {
 
   @optionalTypeArgs
   TResult maybeWhen<TResult extends Object?>(
-    TResult Function(
-            Failure? error, String? errorMessage, Statuses signUpStatus)?
+    TResult Function(Failure? error, String? errorMessage,
+            Statuses signUpStatus, bool shouldNavigateToVerify)?
         $default, {
     required TResult orElse(),
   }) {
     final _that = this;
     switch (_that) {
       case _SignUpState() when $default != null:
-        return $default(_that.error, _that.errorMessage, _that.signUpStatus);
+        return $default(_that.error, _that.errorMessage, _that.signUpStatus,
+            _that.shouldNavigateToVerify);
       case _:
         return orElse();
     }
@@ -211,14 +224,15 @@ extension SignUpStatePatterns on SignUpState {
 
   @optionalTypeArgs
   TResult when<TResult extends Object?>(
-    TResult Function(
-            Failure? error, String? errorMessage, Statuses signUpStatus)
+    TResult Function(Failure? error, String? errorMessage,
+            Statuses signUpStatus, bool shouldNavigateToVerify)
         $default,
   ) {
     final _that = this;
     switch (_that) {
       case _SignUpState():
-        return $default(_that.error, _that.errorMessage, _that.signUpStatus);
+        return $default(_that.error, _that.errorMessage, _that.signUpStatus,
+            _that.shouldNavigateToVerify);
       case _:
         throw StateError('Unexpected subclass');
     }
@@ -238,14 +252,15 @@ extension SignUpStatePatterns on SignUpState {
 
   @optionalTypeArgs
   TResult? whenOrNull<TResult extends Object?>(
-    TResult? Function(
-            Failure? error, String? errorMessage, Statuses signUpStatus)?
+    TResult? Function(Failure? error, String? errorMessage,
+            Statuses signUpStatus, bool shouldNavigateToVerify)?
         $default,
   ) {
     final _that = this;
     switch (_that) {
       case _SignUpState() when $default != null:
-        return $default(_that.error, _that.errorMessage, _that.signUpStatus);
+        return $default(_that.error, _that.errorMessage, _that.signUpStatus,
+            _that.shouldNavigateToVerify);
       case _:
         return null;
     }
@@ -256,7 +271,10 @@ extension SignUpStatePatterns on SignUpState {
 
 class _SignUpState extends SignUpState {
   const _SignUpState(
-      {this.error, this.errorMessage, this.signUpStatus = Statuses.initial})
+      {this.error,
+      this.errorMessage,
+      this.signUpStatus = Statuses.initial,
+      this.shouldNavigateToVerify = false})
       : super._();
 
   @override
@@ -266,6 +284,9 @@ class _SignUpState extends SignUpState {
   @override
   @JsonKey()
   final Statuses signUpStatus;
+  @override
+  @JsonKey()
+  final bool shouldNavigateToVerify;
 
   /// Create a copy of SignUpState
   /// with the given fields replaced by the non-null parameter values.
@@ -284,16 +305,18 @@ class _SignUpState extends SignUpState {
             (identical(other.errorMessage, errorMessage) ||
                 other.errorMessage == errorMessage) &&
             (identical(other.signUpStatus, signUpStatus) ||
-                other.signUpStatus == signUpStatus));
+                other.signUpStatus == signUpStatus) &&
+            (identical(other.shouldNavigateToVerify, shouldNavigateToVerify) ||
+                other.shouldNavigateToVerify == shouldNavigateToVerify));
   }
 
   @override
-  int get hashCode =>
-      Object.hash(runtimeType, error, errorMessage, signUpStatus);
+  int get hashCode => Object.hash(
+      runtimeType, error, errorMessage, signUpStatus, shouldNavigateToVerify);
 
   @override
   String toString() {
-    return 'SignUpState(error: $error, errorMessage: $errorMessage, signUpStatus: $signUpStatus)';
+    return 'SignUpState(error: $error, errorMessage: $errorMessage, signUpStatus: $signUpStatus, shouldNavigateToVerify: $shouldNavigateToVerify)';
   }
 }
 
@@ -305,7 +328,11 @@ abstract mixin class _$SignUpStateCopyWith<$Res>
       __$SignUpStateCopyWithImpl;
   @override
   @useResult
-  $Res call({Failure? error, String? errorMessage, Statuses signUpStatus});
+  $Res call(
+      {Failure? error,
+      String? errorMessage,
+      Statuses signUpStatus,
+      bool shouldNavigateToVerify});
 }
 
 /// @nodoc
@@ -323,6 +350,7 @@ class __$SignUpStateCopyWithImpl<$Res> implements _$SignUpStateCopyWith<$Res> {
     Object? error = freezed,
     Object? errorMessage = freezed,
     Object? signUpStatus = null,
+    Object? shouldNavigateToVerify = null,
   }) {
     return _then(_SignUpState(
       error: freezed == error
@@ -337,6 +365,10 @@ class __$SignUpStateCopyWithImpl<$Res> implements _$SignUpStateCopyWith<$Res> {
           ? _self.signUpStatus
           : signUpStatus // ignore: cast_nullable_to_non_nullable
               as Statuses,
+      shouldNavigateToVerify: null == shouldNavigateToVerify
+          ? _self.shouldNavigateToVerify
+          : shouldNavigateToVerify // ignore: cast_nullable_to_non_nullable
+              as bool,
     ));
   }
 }

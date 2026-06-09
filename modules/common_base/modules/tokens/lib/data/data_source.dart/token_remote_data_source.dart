@@ -25,9 +25,16 @@ class TokenRemoteDataSourceImpl implements TokenRemoteDataSource {
         },
       );
 
-      return UserTokensDto.fromJson(
+      final result = UserTokensResponse.fromJson(
         response.data as Map<String, dynamic>,
       );
+
+      final tokens = result.data;
+      if (tokens == null) {
+        throw InvalidRefreshTokenFailure();
+      }
+
+      return tokens;
     } on DioException catch (e, s) {
       final statusCode = e.response?.statusCode ?? -1;
 

@@ -9,6 +9,7 @@ class CommonContainer extends StatelessWidget {
     required this.child,
     this.width,
     this.height,
+    this.hasShadow = false,
   });
   final double? width;
   final double? height;
@@ -16,6 +17,7 @@ class CommonContainer extends StatelessWidget {
   final Color borderColor;
   final Color bgColor;
   final Widget child;
+  final bool hasShadow;
 
   @override
   Widget build(BuildContext context) {
@@ -32,6 +34,16 @@ class CommonContainer extends StatelessWidget {
             color: borderColor,
             width: 1,
           ),
+          boxShadow: hasShadow
+              ? [
+                  BoxShadow(
+                    color: Colors.black.withValues(alpha: 0.16),
+                    blurRadius: 50,
+                    spreadRadius: 0,
+                    offset: const Offset(0, 2),
+                  ),
+                ]
+              : null,
         ),
         child: child,
       ),

@@ -22,6 +22,7 @@ class ActivityQueryRequestDto {
     this.status,
     this.subCategory,
     this.taskId,
+    this.includeHealthRecords,
   });
   final int? category;
   final String? endDateFrom;
@@ -37,6 +38,7 @@ class ActivityQueryRequestDto {
   final String? status;
   final String? subCategory;
   final int? taskId;
+  final bool? includeHealthRecords;
 
   Map<String, dynamic> toJson() => _$ActivityQueryRequestDtoToJson(this);
 }

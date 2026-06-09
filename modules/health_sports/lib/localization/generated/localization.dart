@@ -97,7 +97,7 @@ abstract class L10n {
   /// No description provided for @health.
   ///
   /// In en, this message translates to:
-  /// **'Health & Sports'**
+  /// **'Health'**
   String get health;
 
   /// No description provided for @activity.
@@ -303,6 +303,348 @@ abstract class L10n {
   /// In en, this message translates to:
   /// **'Health Record'**
   String get healthRecord;
+
+  /// No description provided for @welcomeToHealth.
+  ///
+  /// In en, this message translates to:
+  /// **'Welcome to Daisy Health'**
+  String get welcomeToHealth;
+
+  /// No description provided for @daisyHealthHelp.
+  ///
+  /// In en, this message translates to:
+  /// **'Daisy Health helps you monitor activity, sleep, nutrition, and more. Connect your devices and link to services to get started.'**
+  String get daisyHealthHelp;
+
+  /// No description provided for @getStarted.
+  ///
+  /// In en, this message translates to:
+  /// **'Get Started'**
+  String get getStarted;
+
+  /// No description provided for @connectFitnessPal.
+  ///
+  /// In en, this message translates to:
+  /// **'Connect your fitness pal'**
+  String get connectFitnessPal;
+
+  /// No description provided for @noDevicesFound.
+  ///
+  /// In en, this message translates to:
+  /// **'No devices found. Please Turn on Bluetooth and scan'**
+  String get noDevicesFound;
+
+  /// No description provided for @linkServices.
+  ///
+  /// In en, this message translates to:
+  /// **'Link to services'**
+  String get linkServices;
+
+  /// No description provided for @connectService.
+  ///
+  /// In en, this message translates to:
+  /// **'Connect with service'**
+  String get connectService;
+
+  /// No description provided for @addAccount.
+  ///
+  /// In en, this message translates to:
+  /// **'Add account'**
+  String get addAccount;
+
+  /// No description provided for @whoopFitness.
+  ///
+  /// In en, this message translates to:
+  /// **'Whoop Fitness'**
+  String get whoopFitness;
+
+  /// No description provided for @garminHealth.
+  ///
+  /// In en, this message translates to:
+  /// **'Garmin Health'**
+  String get garminHealth;
+
+  /// No description provided for @appleHealth.
+  ///
+  /// In en, this message translates to:
+  /// **'Apple Health'**
+  String get appleHealth;
+
+  /// No description provided for @healthPartnerDaisy.
+  ///
+  /// In en, this message translates to:
+  /// **'Health partner for Daisy'**
+  String get healthPartnerDaisy;
+
+  /// No description provided for @remove.
+  ///
+  /// In en, this message translates to:
+  /// **'Remove'**
+  String get remove;
+
+  /// No description provided for @lookingForDevices.
+  ///
+  /// In en, this message translates to:
+  /// **'Looking for devices...'**
+  String get lookingForDevices;
+
+  /// No description provided for @exploreNature.
+  ///
+  /// In en, this message translates to:
+  /// **'Explore nature\'s beauty on our guided tours. From serene forests to breathtaking mountains, we offer experiences that rejuvenate the spirit. Join us for an adventure that combines relaxation and excitement for all!'**
+  String get exploreNature;
+
+  /// No description provided for @availableDevices.
+  ///
+  /// In en, this message translates to:
+  /// **'Available devices will appear below.'**
+  String get availableDevices;
+
+  /// No description provided for @scanAgain.
+  ///
+  /// In en, this message translates to:
+  /// **'Scan again'**
+  String get scanAgain;
+
+  /// No description provided for @enterPairKey.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter Pair Key'**
+  String get enterPairKey;
+
+  /// No description provided for @pairKeyDescription.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter the pair key shown on your device to connect it to Daisy Health.'**
+  String get pairKeyDescription;
+
+  /// No description provided for @resendPairKeyAfter.
+  ///
+  /// In en, this message translates to:
+  /// **'Resend Pair key after'**
+  String get resendPairKeyAfter;
+
+  /// No description provided for @sec.
+  ///
+  /// In en, this message translates to:
+  /// **'sec'**
+  String get sec;
+
+  /// No description provided for @delete.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete'**
+  String get delete;
+
+  /// No description provided for @overallBodyPerformance.
+  ///
+  /// In en, this message translates to:
+  /// **'Overall Body Performance'**
+  String get overallBodyPerformance;
+
+  /// No description provided for @fit.
+  ///
+  /// In en, this message translates to:
+  /// **'Fit'**
+  String get fit;
+
+  /// No description provided for @yourDataFrom.
+  ///
+  /// In en, this message translates to:
+  /// **'Your data from'**
+  String get yourDataFrom;
+
+  /// No description provided for @heartPressure.
+  ///
+  /// In en, this message translates to:
+  /// **'Heart pressure'**
+  String get heartPressure;
+
+  /// No description provided for @bloodPressure.
+  ///
+  /// In en, this message translates to:
+  /// **'Blood pressure'**
+  String get bloodPressure;
+
+  /// No description provided for @tempo.
+  ///
+  /// In en, this message translates to:
+  /// **'Tempo'**
+  String get tempo;
+
+  /// No description provided for @metabolicVitals.
+  ///
+  /// In en, this message translates to:
+  /// **'Metabolic Vitals'**
+  String get metabolicVitals;
+
+  /// No description provided for @energy.
+  ///
+  /// In en, this message translates to:
+  /// **'Energy'**
+  String get energy;
+
+  /// No description provided for @dailyActivity.
+  ///
+  /// In en, this message translates to:
+  /// **'Daily Activity'**
+  String get dailyActivity;
+
+  /// No description provided for @totalTimeSpentToday.
+  ///
+  /// In en, this message translates to:
+  /// **'Total time spent today'**
+  String get totalTimeSpentToday;
+
+  /// No description provided for @mins.
+  ///
+  /// In en, this message translates to:
+  /// **'mins'**
+  String get mins;
+
+  /// No description provided for @kCal.
+  ///
+  /// In en, this message translates to:
+  /// **'Kcal'**
+  String get kCal;
+
+  /// No description provided for @kCalBurned.
+  ///
+  /// In en, this message translates to:
+  /// **'KCAL Burned'**
+  String get kCalBurned;
+
+  /// No description provided for @miles.
+  ///
+  /// In en, this message translates to:
+  /// **'Miles'**
+  String get miles;
+
+  /// No description provided for @kcalBurned.
+  ///
+  /// In en, this message translates to:
+  /// **'Kcal Burned'**
+  String get kcalBurned;
+
+  /// No description provided for @linkToService.
+  ///
+  /// In en, this message translates to:
+  /// **'Link to service'**
+  String get linkToService;
+
+  /// No description provided for @linkToGarminDescription.
+  ///
+  /// In en, this message translates to:
+  /// **'To connect, enter the email for the account you use with Garmin. If you don\'t know it, we can help!'**
+  String get linkToGarminDescription;
+
+  /// No description provided for @linkToWhoopDescription.
+  ///
+  /// In en, this message translates to:
+  /// **'To connect, enter the email for the account you use with Whoop. If you don\'t know it, we can help!'**
+  String get linkToWhoopDescription;
+
+  /// No description provided for @linkToAppleDescription.
+  ///
+  /// In en, this message translates to:
+  /// **'To connect, enter the email for the account you use with Apple. If you don\'t know it, we can help!'**
+  String get linkToAppleDescription;
+
+  /// No description provided for @email.
+  ///
+  /// In en, this message translates to:
+  /// **'Email'**
+  String get email;
+
+  /// No description provided for @connect.
+  ///
+  /// In en, this message translates to:
+  /// **'Connect'**
+  String get connect;
+
+  /// No description provided for @accountLinkedSuccessfully.
+  ///
+  /// In en, this message translates to:
+  /// **'Account has been linked successfully!'**
+  String get accountLinkedSuccessfully;
+
+  /// No description provided for @goToDashboard.
+  ///
+  /// In en, this message translates to:
+  /// **'Go to Dashbaord'**
+  String get goToDashboard;
+
+  /// No description provided for @allSet.
+  ///
+  /// In en, this message translates to:
+  /// **'All set 🎉'**
+  String get allSet;
+
+  /// No description provided for @accountDontLinked.
+  ///
+  /// In en, this message translates to:
+  /// **'Account doesn\'t linked 😔'**
+  String get accountDontLinked;
+
+  /// No description provided for @tryAgain.
+  ///
+  /// In en, this message translates to:
+  /// **'Try again later'**
+  String get tryAgain;
+
+  /// No description provided for @connectionPending.
+  ///
+  /// In en, this message translates to:
+  /// **'Under review. You can check the device status in the devices list.'**
+  String get connectionPending;
+
+  /// No description provided for @bluetoothDisabled.
+  ///
+  /// In en, this message translates to:
+  /// **'Bluetooth is disabled. Please enable Bluetooth to scan for devices.'**
+  String get bluetoothDisabled;
+
+  /// No description provided for @enableBluetoothInSettings.
+  ///
+  /// In en, this message translates to:
+  /// **'Please enable Bluetooth in your device settings to scan for devices.'**
+  String get enableBluetoothInSettings;
+
+  /// No description provided for @ok.
+  ///
+  /// In en, this message translates to:
+  /// **'OK'**
+  String get ok;
+
+  /// No description provided for @enableBluetooth.
+  ///
+  /// In en, this message translates to:
+  /// **'Enable Bluetooth'**
+  String get enableBluetooth;
+
+  /// No description provided for @accountLinked.
+  ///
+  /// In en, this message translates to:
+  /// **'Account linked'**
+  String get accountLinked;
+
+  /// No description provided for @googleFit.
+  ///
+  /// In en, this message translates to:
+  /// **'Google Fit'**
+  String get googleFit;
+
+  /// No description provided for @syncOn.
+  ///
+  /// In en, this message translates to:
+  /// **'Sync on'**
+  String get syncOn;
+
+  /// No description provided for @syncOff.
+  ///
+  /// In en, this message translates to:
+  /// **'Sync off'**
+  String get syncOff;
 }
 
 class _L10nDelegate extends LocalizationsDelegate<L10n> {

@@ -25,6 +25,7 @@ extension ActivityResponseMapper on ActivityDto {
         isVoiceAdded: isVoiceAdded,
         createdAt: createdAt,
         updatedAt: updatedAt,
+        completedAt: completedAt,
         healthRecords: healthRecords?.map((dto) => dto.toEntity()).toList());
   }
 }

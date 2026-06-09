@@ -16,6 +16,7 @@ T _$identity<T>(T value) => value;
 mixin _$VerifyCodeState {
   Statuses get verifyCodeStatus;
   Statuses get resendCodeStatus;
+  Statuses get autoSignInStatus;
   Failure? get error;
   String? get errorMessage;
   bool? get otpValid;
@@ -37,6 +38,8 @@ mixin _$VerifyCodeState {
                 other.verifyCodeStatus == verifyCodeStatus) &&
             (identical(other.resendCodeStatus, resendCodeStatus) ||
                 other.resendCodeStatus == resendCodeStatus) &&
+            (identical(other.autoSignInStatus, autoSignInStatus) ||
+                other.autoSignInStatus == autoSignInStatus) &&
             (identical(other.error, error) || other.error == error) &&
             (identical(other.errorMessage, errorMessage) ||
                 other.errorMessage == errorMessage) &&
@@ -46,11 +49,11 @@ mixin _$VerifyCodeState {
 
   @override
   int get hashCode => Object.hash(runtimeType, verifyCodeStatus,
-      resendCodeStatus, error, errorMessage, otpValid);
+      resendCodeStatus, autoSignInStatus, error, errorMessage, otpValid);
 
   @override
   String toString() {
-    return 'VerifyCodeState(verifyCodeStatus: $verifyCodeStatus, resendCodeStatus: $resendCodeStatus, error: $error, errorMessage: $errorMessage, otpValid: $otpValid)';
+    return 'VerifyCodeState(verifyCodeStatus: $verifyCodeStatus, resendCodeStatus: $resendCodeStatus, autoSignInStatus: $autoSignInStatus, error: $error, errorMessage: $errorMessage, otpValid: $otpValid)';
   }
 }
 
@@ -63,6 +66,7 @@ abstract mixin class $VerifyCodeStateCopyWith<$Res> {
   $Res call(
       {Statuses verifyCodeStatus,
       Statuses resendCodeStatus,
+      Statuses autoSignInStatus,
       Failure? error,
       String? errorMessage,
       bool? otpValid});
@@ -83,6 +87,7 @@ class _$VerifyCodeStateCopyWithImpl<$Res>
   $Res call({
     Object? verifyCodeStatus = null,
     Object? resendCodeStatus = null,
+    Object? autoSignInStatus = null,
     Object? error = freezed,
     Object? errorMessage = freezed,
     Object? otpValid = freezed,
@@ -95,6 +100,10 @@ class _$VerifyCodeStateCopyWithImpl<$Res>
       resendCodeStatus: null == resendCodeStatus
           ? _self.resendCodeStatus
           : resendCodeStatus // ignore: cast_nullable_to_non_nullable
+              as Statuses,
+      autoSignInStatus: null == autoSignInStatus
+          ? _self.autoSignInStatus
+          : autoSignInStatus // ignore: cast_nullable_to_non_nullable
               as Statuses,
       error: freezed == error
           ? _self.error
@@ -205,16 +214,26 @@ extension VerifyCodeStatePatterns on VerifyCodeState {
 
   @optionalTypeArgs
   TResult maybeWhen<TResult extends Object?>(
-    TResult Function(Statuses verifyCodeStatus, Statuses resendCodeStatus,
-            Failure? error, String? errorMessage, bool? otpValid)?
+    TResult Function(
+            Statuses verifyCodeStatus,
+            Statuses resendCodeStatus,
+            Statuses autoSignInStatus,
+            Failure? error,
+            String? errorMessage,
+            bool? otpValid)?
         $default, {
     required TResult orElse(),
   }) {
     final _that = this;
     switch (_that) {
       case _VerifyCodeState() when $default != null:
-        return $default(_that.verifyCodeStatus, _that.resendCodeStatus,
-            _that.error, _that.errorMessage, _that.otpValid);
+        return $default(
+            _that.verifyCodeStatus,
+            _that.resendCodeStatus,
+            _that.autoSignInStatus,
+            _that.error,
+            _that.errorMessage,
+            _that.otpValid);
       case _:
         return orElse();
     }
@@ -235,15 +254,25 @@ extension VerifyCodeStatePatterns on VerifyCodeState {
 
   @optionalTypeArgs
   TResult when<TResult extends Object?>(
-    TResult Function(Statuses verifyCodeStatus, Statuses resendCodeStatus,
-            Failure? error, String? errorMessage, bool? otpValid)
+    TResult Function(
+            Statuses verifyCodeStatus,
+            Statuses resendCodeStatus,
+            Statuses autoSignInStatus,
+            Failure? error,
+            String? errorMessage,
+            bool? otpValid)
         $default,
   ) {
     final _that = this;
     switch (_that) {
       case _VerifyCodeState():
-        return $default(_that.verifyCodeStatus, _that.resendCodeStatus,
-            _that.error, _that.errorMessage, _that.otpValid);
+        return $default(
+            _that.verifyCodeStatus,
+            _that.resendCodeStatus,
+            _that.autoSignInStatus,
+            _that.error,
+            _that.errorMessage,
+            _that.otpValid);
       case _:
         throw StateError('Unexpected subclass');
     }
@@ -263,15 +292,25 @@ extension VerifyCodeStatePatterns on VerifyCodeState {
 
   @optionalTypeArgs
   TResult? whenOrNull<TResult extends Object?>(
-    TResult? Function(Statuses verifyCodeStatus, Statuses resendCodeStatus,
-            Failure? error, String? errorMessage, bool? otpValid)?
+    TResult? Function(
+            Statuses verifyCodeStatus,
+            Statuses resendCodeStatus,
+            Statuses autoSignInStatus,
+            Failure? error,
+            String? errorMessage,
+            bool? otpValid)?
         $default,
   ) {
     final _that = this;
     switch (_that) {
       case _VerifyCodeState() when $default != null:
-        return $default(_that.verifyCodeStatus, _that.resendCodeStatus,
-            _that.error, _that.errorMessage, _that.otpValid);
+        return $default(
+            _that.verifyCodeStatus,
+            _that.resendCodeStatus,
+            _that.autoSignInStatus,
+            _that.error,
+            _that.errorMessage,
+            _that.otpValid);
       case _:
         return null;
     }
@@ -284,6 +323,7 @@ class _VerifyCodeState extends VerifyCodeState {
   const _VerifyCodeState(
       {this.verifyCodeStatus = Statuses.initial,
       this.resendCodeStatus = Statuses.initial,
+      this.autoSignInStatus = Statuses.initial,
       this.error,
       this.errorMessage,
       this.otpValid})
@@ -295,6 +335,9 @@ class _VerifyCodeState extends VerifyCodeState {
   @override
   @JsonKey()
   final Statuses resendCodeStatus;
+  @override
+  @JsonKey()
+  final Statuses autoSignInStatus;
   @override
   final Failure? error;
   @override
@@ -319,6 +362,8 @@ class _VerifyCodeState extends VerifyCodeState {
                 other.verifyCodeStatus == verifyCodeStatus) &&
             (identical(other.resendCodeStatus, resendCodeStatus) ||
                 other.resendCodeStatus == resendCodeStatus) &&
+            (identical(other.autoSignInStatus, autoSignInStatus) ||
+                other.autoSignInStatus == autoSignInStatus) &&
             (identical(other.error, error) || other.error == error) &&
             (identical(other.errorMessage, errorMessage) ||
                 other.errorMessage == errorMessage) &&
@@ -328,11 +373,11 @@ class _VerifyCodeState extends VerifyCodeState {
 
   @override
   int get hashCode => Object.hash(runtimeType, verifyCodeStatus,
-      resendCodeStatus, error, errorMessage, otpValid);
+      resendCodeStatus, autoSignInStatus, error, errorMessage, otpValid);
 
   @override
   String toString() {
-    return 'VerifyCodeState(verifyCodeStatus: $verifyCodeStatus, resendCodeStatus: $resendCodeStatus, error: $error, errorMessage: $errorMessage, otpValid: $otpValid)';
+    return 'VerifyCodeState(verifyCodeStatus: $verifyCodeStatus, resendCodeStatus: $resendCodeStatus, autoSignInStatus: $autoSignInStatus, error: $error, errorMessage: $errorMessage, otpValid: $otpValid)';
   }
 }
 
@@ -347,6 +392,7 @@ abstract mixin class _$VerifyCodeStateCopyWith<$Res>
   $Res call(
       {Statuses verifyCodeStatus,
       Statuses resendCodeStatus,
+      Statuses autoSignInStatus,
       Failure? error,
       String? errorMessage,
       bool? otpValid});
@@ -367,6 +413,7 @@ class __$VerifyCodeStateCopyWithImpl<$Res>
   $Res call({
     Object? verifyCodeStatus = null,
     Object? resendCodeStatus = null,
+    Object? autoSignInStatus = null,
     Object? error = freezed,
     Object? errorMessage = freezed,
     Object? otpValid = freezed,
@@ -379,6 +426,10 @@ class __$VerifyCodeStateCopyWithImpl<$Res>
       resendCodeStatus: null == resendCodeStatus
           ? _self.resendCodeStatus
           : resendCodeStatus // ignore: cast_nullable_to_non_nullable
+              as Statuses,
+      autoSignInStatus: null == autoSignInStatus
+          ? _self.autoSignInStatus
+          : autoSignInStatus // ignore: cast_nullable_to_non_nullable
               as Statuses,
       error: freezed == error
           ? _self.error

@@ -6,6 +6,7 @@ abstract class GarminSyncState with _$GarminSyncState {
     Failure? error,
     GarminModel? url,
     @Default(Statuses.initial) Statuses status,
+    @Default(Statuses.initial) Statuses disconnectStatus,
   }) = _GarminSyncState;
   const GarminSyncState._();
 }

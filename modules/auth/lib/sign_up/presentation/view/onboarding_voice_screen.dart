@@ -24,6 +24,11 @@ class _OnboardingVoiceScreenState extends State<OnboardingVoiceScreen> {
   void initState() {
     super.initState();
     _ageFocusNode.addListener(_handleFocusChange);
+    _ageController.addListener(_onAgeTextChanged);
+  }
+
+  void _onAgeTextChanged() {
+    setState(() {});
   }
 
   void _handleFocusChange() {
@@ -61,6 +66,7 @@ class _OnboardingVoiceScreenState extends State<OnboardingVoiceScreen> {
   @override
   void dispose() {
     _ageFocusNode.removeListener(_handleFocusChange);
+    _ageController.removeListener(_onAgeTextChanged);
     _ageController.dispose();
     _ageFocusNode.dispose();
     super.dispose();
@@ -76,10 +82,16 @@ class _OnboardingVoiceScreenState extends State<OnboardingVoiceScreen> {
     final keyboardHeight = MediaQuery.of(context).viewInsets.bottom;
     final hasKeyboard = keyboardHeight > 0;
 
+    final ageEntered = _ageController.text.trim().isNotEmpty;
+    final showNextButton = !hasKeyboard && ageEntered;
+
     return Scaffold(
       backgroundColor: color.bgColors.bgWhite,
       resizeToAvoidBottomInset: false,
-      body: Stack(
+      body: GestureDetector(
+        behavior: HitTestBehavior.opaque,
+        onTap: () => FocusScope.of(context).unfocus(),
+        child: Stack(
         children: [
           Positioned.fill(
             child: image.bgSignIn.image(fit: BoxFit.cover),
@@ -112,6 +124,8 @@ class _OnboardingVoiceScreenState extends State<OnboardingVoiceScreen> {
                   ),
                   Expanded(
                     child: ListView(
+                      keyboardDismissBehavior:
+                          ScrollViewKeyboardDismissBehavior.onDrag,
                       children: [
                         Padding(
                           padding: EdgeInsets.only(
@@ -210,15 +224,28 @@ class _OnboardingVoiceScreenState extends State<OnboardingVoiceScreen> {
                         style: textStyle.body.gRBody20,
                       ),
                       CustomButton(
-                        onPressed: _openKeyboardInput,
+                        onPressed: showNextButton
+                            ? () => _submitAge(_ageController.text)
+                            : _openKeyboardInput,
                         borderRadius: 32.5,
-                        buttonColor: color.button.bgSecondary,
+                        buttonColor: showNextButton
+                            ? color.button.brandMain
+                            : color.button.bgSecondary,
                         height: 64.h,
                         width: 63.w,
-                        child: icon.icKeyboard.svg(
-                          width: 24.w,
-                          height: 24.h,
-                        ),
+                        child: showNextButton
+                            ? icon.arrowRight.svg(
+                                width: 24.w,
+                                height: 24.h,
+                                colorFilter: ColorFilter.mode(
+                                  color.button.bgSecondary,
+                                  BlendMode.srcIn,
+                                ),
+                              )
+                            : icon.icKeyboard.svg(
+                                width: 24.w,
+                                height: 24.h,
+                              ),
                       ),
                     ],
                   ),
@@ -227,6 +254,7 @@ class _OnboardingVoiceScreenState extends State<OnboardingVoiceScreen> {
             ),
           ),
         ],
+        ),
       ),
     );
   }

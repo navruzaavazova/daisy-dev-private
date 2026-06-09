@@ -26,4 +26,7 @@ class GreenBgColors extends BgColors {
 
   @override
   Color get bgWeak50 => DaisyThemeColors.bgWeak50;
+
+  @override
+  Color get bgSub => DaisyThemeColors.bgSub;
 }

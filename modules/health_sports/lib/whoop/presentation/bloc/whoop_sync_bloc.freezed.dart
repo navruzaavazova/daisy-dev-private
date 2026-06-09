@@ -17,6 +17,7 @@ mixin _$WhoopSyncState {
   Failure? get error;
   WhoopModel? get whoopDetail;
   Statuses get status;
+  Statuses get disconnectStatus;
 
   /// Create a copy of WhoopSyncState
   /// with the given fields replaced by the non-null parameter values.
@@ -34,15 +35,18 @@ mixin _$WhoopSyncState {
             (identical(other.error, error) || other.error == error) &&
             (identical(other.whoopDetail, whoopDetail) ||
                 other.whoopDetail == whoopDetail) &&
-            (identical(other.status, status) || other.status == status));
+            (identical(other.status, status) || other.status == status) &&
+            (identical(other.disconnectStatus, disconnectStatus) ||
+                other.disconnectStatus == disconnectStatus));
   }
 
   @override
-  int get hashCode => Object.hash(runtimeType, error, whoopDetail, status);
+  int get hashCode =>
+      Object.hash(runtimeType, error, whoopDetail, status, disconnectStatus);
 
   @override
   String toString() {
-    return 'WhoopSyncState(error: $error, whoopDetail: $whoopDetail, status: $status)';
+    return 'WhoopSyncState(error: $error, whoopDetail: $whoopDetail, status: $status, disconnectStatus: $disconnectStatus)';
   }
 }
 
@@ -52,7 +56,11 @@ abstract mixin class $WhoopSyncStateCopyWith<$Res> {
           WhoopSyncState value, $Res Function(WhoopSyncState) _then) =
       _$WhoopSyncStateCopyWithImpl;
   @useResult
-  $Res call({Failure? error, WhoopModel? whoopDetail, Statuses status});
+  $Res call(
+      {Failure? error,
+      WhoopModel? whoopDetail,
+      Statuses status,
+      Statuses disconnectStatus});
 }
 
 /// @nodoc
@@ -71,6 +79,7 @@ class _$WhoopSyncStateCopyWithImpl<$Res>
     Object? error = freezed,
     Object? whoopDetail = freezed,
     Object? status = null,
+    Object? disconnectStatus = null,
   }) {
     return _then(_self.copyWith(
       error: freezed == error
@@ -84,6 +93,10 @@ class _$WhoopSyncStateCopyWithImpl<$Res>
       status: null == status
           ? _self.status
           : status // ignore: cast_nullable_to_non_nullable
+              as Statuses,
+      disconnectStatus: null == disconnectStatus
+          ? _self.disconnectStatus
+          : disconnectStatus // ignore: cast_nullable_to_non_nullable
               as Statuses,
     ));
   }
@@ -182,14 +195,16 @@ extension WhoopSyncStatePatterns on WhoopSyncState {
 
   @optionalTypeArgs
   TResult maybeWhen<TResult extends Object?>(
-    TResult Function(Failure? error, WhoopModel? whoopDetail, Statuses status)?
+    TResult Function(Failure? error, WhoopModel? whoopDetail, Statuses status,
+            Statuses disconnectStatus)?
         $default, {
     required TResult orElse(),
   }) {
     final _that = this;
     switch (_that) {
       case _WhoopSyncState() when $default != null:
-        return $default(_that.error, _that.whoopDetail, _that.status);
+        return $default(_that.error, _that.whoopDetail, _that.status,
+            _that.disconnectStatus);
       case _:
         return orElse();
     }
@@ -210,13 +225,15 @@ extension WhoopSyncStatePatterns on WhoopSyncState {
 
   @optionalTypeArgs
   TResult when<TResult extends Object?>(
-    TResult Function(Failure? error, WhoopModel? whoopDetail, Statuses status)
+    TResult Function(Failure? error, WhoopModel? whoopDetail, Statuses status,
+            Statuses disconnectStatus)
         $default,
   ) {
     final _that = this;
     switch (_that) {
       case _WhoopSyncState():
-        return $default(_that.error, _that.whoopDetail, _that.status);
+        return $default(_that.error, _that.whoopDetail, _that.status,
+            _that.disconnectStatus);
       case _:
         throw StateError('Unexpected subclass');
     }
@@ -236,13 +253,15 @@ extension WhoopSyncStatePatterns on WhoopSyncState {
 
   @optionalTypeArgs
   TResult? whenOrNull<TResult extends Object?>(
-    TResult? Function(Failure? error, WhoopModel? whoopDetail, Statuses status)?
+    TResult? Function(Failure? error, WhoopModel? whoopDetail, Statuses status,
+            Statuses disconnectStatus)?
         $default,
   ) {
     final _that = this;
     switch (_that) {
       case _WhoopSyncState() when $default != null:
-        return $default(_that.error, _that.whoopDetail, _that.status);
+        return $default(_that.error, _that.whoopDetail, _that.status,
+            _that.disconnectStatus);
       case _:
         return null;
     }
@@ -253,7 +272,10 @@ extension WhoopSyncStatePatterns on WhoopSyncState {
 
 class _WhoopSyncState extends WhoopSyncState {
   const _WhoopSyncState(
-      {this.error, this.whoopDetail, this.status = Statuses.initial})
+      {this.error,
+      this.whoopDetail,
+      this.status = Statuses.initial,
+      this.disconnectStatus = Statuses.initial})
       : super._();
 
   @override
@@ -263,6 +285,9 @@ class _WhoopSyncState extends WhoopSyncState {
   @override
   @JsonKey()
   final Statuses status;
+  @override
+  @JsonKey()
+  final Statuses disconnectStatus;
 
   /// Create a copy of WhoopSyncState
   /// with the given fields replaced by the non-null parameter values.
@@ -280,15 +305,18 @@ class _WhoopSyncState extends WhoopSyncState {
             (identical(other.error, error) || other.error == error) &&
             (identical(other.whoopDetail, whoopDetail) ||
                 other.whoopDetail == whoopDetail) &&
-            (identical(other.status, status) || other.status == status));
+            (identical(other.status, status) || other.status == status) &&
+            (identical(other.disconnectStatus, disconnectStatus) ||
+                other.disconnectStatus == disconnectStatus));
   }
 
   @override
-  int get hashCode => Object.hash(runtimeType, error, whoopDetail, status);
+  int get hashCode =>
+      Object.hash(runtimeType, error, whoopDetail, status, disconnectStatus);
 
   @override
   String toString() {
-    return 'WhoopSyncState(error: $error, whoopDetail: $whoopDetail, status: $status)';
+    return 'WhoopSyncState(error: $error, whoopDetail: $whoopDetail, status: $status, disconnectStatus: $disconnectStatus)';
   }
 }
 
@@ -300,7 +328,11 @@ abstract mixin class _$WhoopSyncStateCopyWith<$Res>
       __$WhoopSyncStateCopyWithImpl;
   @override
   @useResult
-  $Res call({Failure? error, WhoopModel? whoopDetail, Statuses status});
+  $Res call(
+      {Failure? error,
+      WhoopModel? whoopDetail,
+      Statuses status,
+      Statuses disconnectStatus});
 }
 
 /// @nodoc
@@ -319,6 +351,7 @@ class __$WhoopSyncStateCopyWithImpl<$Res>
     Object? error = freezed,
     Object? whoopDetail = freezed,
     Object? status = null,
+    Object? disconnectStatus = null,
   }) {
     return _then(_WhoopSyncState(
       error: freezed == error
@@ -332,6 +365,10 @@ class __$WhoopSyncStateCopyWithImpl<$Res>
       status: null == status
           ? _self.status
           : status // ignore: cast_nullable_to_non_nullable
+              as Statuses,
+      disconnectStatus: null == disconnectStatus
+          ? _self.disconnectStatus
+          : disconnectStatus // ignore: cast_nullable_to_non_nullable
               as Statuses,
     ));
   }

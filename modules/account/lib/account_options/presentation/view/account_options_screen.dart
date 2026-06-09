@@ -1,5 +1,3 @@
-import 'dart:io';
-
 import 'package:account/account.dart';
 import 'package:common_base/common_base.dart';
 import 'package:flutter/material.dart';
@@ -28,117 +26,154 @@ class _AccountOptionsScreenState extends State<AccountOptionsScreen> {
     final locale = context.appLocale;
     final textStyle = context.themes.textStyles;
     final asset = Assets.icons;
+    final image = Assets.images;
     return Scaffold(
-      appBar: AppBar(
-        centerTitle: false,
-        elevation: 0,
-        automaticallyImplyLeading: false,
-        backgroundColor: color.bgColors.bgWarmBlack,
-        title: GestureDetector(
-          onTap: () => widget.router.navigateToBack(context),
-          child: asset.backMain.svg(
-            width: 17.w,
-            height: 14.h,
-          ),
-        ),
+      appBar: MainTopBar(
+        title: locale.profile,
       ),
-      backgroundColor: color.bgColors.bgWarmBlack,
-      body: SafeArea(
-        child: Padding(
-          padding: EdgeInsets.symmetric(
-            horizontal: 20.h,
+      backgroundColor: color.bgColors.bgSub,
+      body: Stack(
+        children: [
+          Positioned(
+            top: 0,
+            right: -5,
+            left: 0,
+            child: image.bgLeftEllipse.image(
+              fit: BoxFit.cover,
+            ),
           ),
-          child: BlocBuilder<GetProfileInfoBloc, GetProfileInfoState>(
-              builder: (context, state) {
-            return Column(
-              spacing: 10.h,
-              mainAxisAlignment: MainAxisAlignment.center,
-              children: [
-                GestureDetector(
-                  onTap: () => widget.router.navigateToEditProfile(context),
-                  child: ProfileAvatar(
-                    imageUrl: state.profile?.profilePicture,
-                  ),
-                ),
-                Text(
-                  "${state.profile?.firstName} ${state.profile?.lastName}",
-                  style: textStyle.body.mBody32,
-                ),
-                SizedBox(
-                  height: 20.h,
-                ),
-                CustomButton(
-                  onPressed: () => showDialog(
-                    context: context,
-                    builder: (_) => LogOut(
-                      navigateToStart: () =>
-                          widget.router.navigateToStart(context),
-                      back: () => widget.router.navigateToBack(
-                        context,
+          SafeArea(
+            child: Padding(
+              padding: EdgeInsets.only(
+                left: 20.w,
+                top: 24.h,
+                right: 20.w,
+                bottom: 10.h,
+              ),
+              child:
+                  BlocBuilder<GetProfileInfoBloc, GetProfileInfoState>(builder: (context, state) {
+                return SingleChildScrollView(
+                  child: Column(
+                    spacing: 10.h,
+                    mainAxisAlignment: MainAxisAlignment.start,
+                    crossAxisAlignment: CrossAxisAlignment.center,
+                    children: [
+                      GestureDetector(
+                        onTap: () => widget.router.navigateToEditProfile(context),
+                        child: CommonContainer(
+                          bgColor: color.button.bgSub300.withValues(
+                            alpha: 0.5,
+                          ),
+                          borderRadius: 20.r,
+                          borderColor: color.button.bgSecondary,
+                          height: 250.h,
+                          width: double.infinity,
+                          child: Padding(
+                            padding: EdgeInsets.symmetric(
+                              horizontal: 20.w,
+                              vertical: 24.h,
+                            ),
+                            child: Column(
+                              mainAxisAlignment: MainAxisAlignment.center,
+                              children: [
+                                Padding(
+                                  padding: EdgeInsets.only(
+                                    bottom: 20.h,
+                                  ),
+                                  child: ProfileAvatar(
+                                    imageUrl: state.profile?.profilePicture,
+                                  ),
+                                ),
+                                Text(
+                                  "${state.profile?.firstName} ${state.profile?.lastName}",
+                                  style: textStyle.body.cDSBBody24,
+                                ),
+                                Text(
+                                  "${state.profile?.email}",
+                                  style: textStyle.body.sfRBody16.copyWith(
+                                    color: color.textColors.textGray600,
+                                  ),
+                                ),
+                              ],
+                            ),
+                          ),
+                        ),
                       ),
-                    ),
+                      SizedBox(
+                        height: 20.h,
+                      ),
+                      AccountButton(
+                        onTap: () => widget.router.navigateToSubscriptionStatus(
+                          context: context,
+                          isPro: false,
+                        ),
+                        title: locale.subscription,
+                        subtitle: locale.subscription,
+                        icon: asset.subscriptionProfile.svg(
+                          width: 24.w,
+                          height: 24.h,
+                        ),
+                      ),
+                      AccountButton(
+                        onTap: () => widget.router.navigateToSettings(context),
+                        title: locale.settings,
+                        subtitle: locale.goToSettings,
+                        icon: asset.iconSettings.svg(
+                          width: 24.w,
+                          height: 24.h,
+                          color: color.bgColors.bgBlack,
+                        ),
+                      ),
+                      AccountButton(
+                          // TODO: подставить навигацию на экран экспорта, когда появится
+                          onTap: () {},
+                          title: locale.export,
+                          subtitle: locale.exportYourData,
+                          icon: asset.export.svg(width: 24.w, height: 24.h)),
+                      // TODO: выяснить, нужна ли реализация календаря
+                      // if (Platform.isAndroid)
+                      //   AccountButton(
+                      //     onTap: () => widget.router.navigateToCalendar(context),
+                      //     title: 'Google Calendar',
+                      //     subtitle: 'Google Calendar',
+                      //     icon: ...,
+                      //   ),
+                      // TODO: healthProviders больше не нужен
+                      // AccountButton(
+                      //   onTap: () => widget.router.navigateToHealthProvider(context),
+                      //   title: 'Health Providers',
+                      //   subtitle: 'Health Providers',
+                      //   icon: ...,
+                      // ),
+                      AccountButton(
+                        onTap: () => showDialog(
+                          context: context,
+                          builder: (_) => LogOut(
+                            navigateToStart: () => widget.router.navigateToStart(context),
+                            back: () => widget.router.navigateToBack(
+                              context,
+                            ),
+                          ),
+                        ),
+                        isDestructive: true,
+                        title: locale.logOut,
+                        subtitle: locale.logOut,
+                        icon: asset.icLogOut.svg(
+                          width: 24.w,
+                          height: 24.h,
+                          colorFilter: ColorFilter.mode(
+                            color.textColors.textRed400,
+                            BlendMode.srcIn,
+                          ),
+                        ),
+                      ),
+                    ],
                   ),
-                  width: double.infinity,
-                  height: 40.h,
-                  borderRadius: 15.r,
-                  buttonColor: color.button.bgPrimary.withValues(
-                    alpha: 0.5,
-                  ),
-                  child: Text(
-                    locale.logOut,
-                    style: textStyle.body.rBody12,
-                  ),
-                ),
-                CustomButton(
-                  onPressed: () => widget.router.navigateToSubscriptionStatus(
-                    context: context,
-                    isPro: false,
-                  ),
-                  width: double.infinity,
-                  height: 40.h,
-                  borderRadius: 15.r,
-                  buttonColor: color.button.bgPrimary.withValues(
-                    alpha: 0.5,
-                  ),
-                  child: Text(
-                    locale.subscription,
-                    style: textStyle.body.rBody12,
-                  ),
-                ),
-                if (Platform.isAndroid)
-                  CustomButton(
-                    onPressed: () => widget.router.navigateToCalendar(context),
-                    width: double.infinity,
-                    height: 40.h,
-                    borderRadius: 15.r,
-                    buttonColor: color.button.bgPrimary.withValues(
-                      alpha: 0.5,
-                    ),
-                    child: Text(
-                      "Google Calendar",
-                      style: textStyle.body.rBody12,
-                    ),
-                  ),
-                CustomButton(
-                  onPressed: () =>
-                      widget.router.navigateToHealthProvider(context),
-                  width: double.infinity,
-                  height: 40.h,
-                  borderRadius: 15.r,
-                  buttonColor: color.button.bgPrimary.withValues(
-                    alpha: 0.5,
-                  ),
-
-                  //TODO: needs localization
-                  child: Text(
-                    "Health Providers",
-                    style: textStyle.body.rBody12,
-                  ),
-                ),
-              ],
-            );
-          }),
-        ),
+                );
+              }),
+            ),
+          ),
+        ],
       ),
     );
   }

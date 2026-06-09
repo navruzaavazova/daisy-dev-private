@@ -36,4 +36,8 @@ class GarminRemoteDataSource {
       ),
     );
   }
+
+  Future<void> garminDisconnect() async {
+    await _apiService.delete<void>(Endpoints.garminDisconnect);
+  }
 }

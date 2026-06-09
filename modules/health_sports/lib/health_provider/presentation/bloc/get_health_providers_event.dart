@@ -8,3 +8,11 @@ abstract class GetHealthProvidersEvent {
 class SetGetHealthProvidersEvent extends GetHealthProvidersEvent {
   const SetGetHealthProvidersEvent();
 }
+
+class PatchHealthProviderEvent extends GetHealthProvidersEvent {
+  const PatchHealthProviderEvent({required this.id, required this.isMain, required this.provider});
+
+  final int id;
+  final bool isMain;
+  final String provider;
+}

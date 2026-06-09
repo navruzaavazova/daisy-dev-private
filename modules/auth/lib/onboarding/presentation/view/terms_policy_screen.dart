@@ -30,6 +30,12 @@ class _TermsPolicyScreenState extends State<TermsPolicyScreen> {
     }
   }
 
+  @override
+  void initState() {
+    super.initState();
+    context.read<DocumentsBloc>().add(const LoadDocumentEvent());
+  }
+
   void _onProceed() {
     final email = _emailController.text.trim();
     if (email.isEmpty || !_isValidEmail(email)) {
@@ -40,6 +46,9 @@ class _TermsPolicyScreenState extends State<TermsPolicyScreen> {
           EmailSignUpFormEvent(
             email: email,
           ),
+        );
+    context.read<DocumentsBloc>().add(
+          SubmitDocumentEvent(email: email),
         );
   }
 
@@ -88,13 +97,40 @@ class _TermsPolicyScreenState extends State<TermsPolicyScreen> {
                       ),
                     ),
                     Expanded(
-                      child: SingleChildScrollView(
-                        child: Text(
-                          locale.terms_full_text,
-                          style: textStyle.body.sfRBody14.copyWith(
-                            color: colors.textColors.textGrey800,
-                          ),
-                        ),
+                      child: BlocBuilder<DocumentsBloc, DocumentsState>(
+                        buildWhen: (previous, current) =>
+                            previous.loadDocumentStatus !=
+                                current.loadDocumentStatus ||
+                            previous.document != current.document,
+                        builder: (context, state) {
+                          if (state.loadDocumentStatus.isLoading) {
+                            return const Center(
+                              child: CircularProgressIndicator.adaptive(),
+                            );
+                          }
+                          if (state.loadDocumentStatus.isError) {
+                            return Center(
+                              child: Text(
+                                state.errorMessage ?? '',
+                                style: textStyle.body.sfRBody14.copyWith(
+                                  color: colors.textColors.textGrey800,
+                                ),
+                              ),
+                            );
+                          }
+                          if (state.loadDocumentStatus.isSuccess &&
+                              state.document != null) {
+                            return SingleChildScrollView(
+                              child: Text(
+                                state.document!.content,
+                                style: textStyle.body.sfRBody14.copyWith(
+                                  color: colors.textColors.textGrey800,
+                                ),
+                              ),
+                            );
+                          }
+                          return const SizedBox.shrink();
+                        },
                       ),
                     ),
                   ],
@@ -206,16 +242,30 @@ class _TermsPolicyScreenState extends State<TermsPolicyScreen> {
                   ),
                   if (!keyboardOpen) ...[
                     SizedBox(height: 20.h),
-                    BlocListener<SignUpFormBloc, SignUpFormState>(
+                    BlocConsumer<DocumentsBloc, DocumentsState>(
                       listenWhen: (previous, current) =>
-                          previous.email != current.email,
+                          previous.submitDocumentStatus !=
+                          current.submitDocumentStatus,
                       listener: (context, state) {
-                        widget.router.navigateToSignUp(context);
+                        if (state.submitDocumentStatus.isSuccess) {
+                          context.read<SignUpFormBloc>().add(
+                                EmailSignUpFormEvent(
+                                  email: _emailController.text.trim(),
+                                ),
+                              );
+                          widget.router.navigateToSignUp(context);
+                        }
                       },
-                      child: _SwipeToConfirmButton(
-                        onConfirmed: _onProceed,
-                        label: locale.agreeProceed,
-                      ),
+                      buildWhen: (previous, current) =>
+                          previous.submitDocumentStatus !=
+                          current.submitDocumentStatus,
+                      builder: (context, state) {
+                        return _SwipeToConfirmButton(
+                          onConfirmed: _onProceed,
+                          label: locale.agreeProceed,
+                          isLoading: state.submitDocumentStatus.isLoading,
+                        );
+                      },
                     ),
                   ],
                 ],
@@ -232,10 +282,12 @@ class _SwipeToConfirmButton extends StatefulWidget {
   const _SwipeToConfirmButton({
     required this.onConfirmed,
     required this.label,
+    required this.isLoading,
   });
 
   final VoidCallback onConfirmed;
   final String label;
+  final bool isLoading;
 
   @override
   State<_SwipeToConfirmButton> createState() => _SwipeToConfirmButtonState();
@@ -287,24 +339,28 @@ class _SwipeToConfirmButtonState extends State<_SwipeToConfirmButton>
             maxDrag > 0 ? (1.0 - (_dragOffset / maxDrag)).clamp(0.0, 1.0) : 1.0;
 
         return GestureDetector(
-          onHorizontalDragUpdate: (details) {
-            _resetController.stop();
-            setState(() {
-              _dragOffset =
-                  (_dragOffset + details.delta.dx).clamp(0.0, maxDrag);
-            });
-          },
-          onHorizontalDragEnd: (_) {
-            if (_dragOffset >= maxDrag * 0.85) {
-              setState(() => _dragOffset = maxDrag);
-              widget.onConfirmed();
-              Future.delayed(const Duration(milliseconds: 400), () {
-                if (mounted) _animateReset();
-              });
-            } else {
-              _animateReset();
-            }
-          },
+          onHorizontalDragUpdate: widget.isLoading
+              ? null
+              : (details) {
+                  _resetController.stop();
+                  setState(() {
+                    _dragOffset =
+                        (_dragOffset + details.delta.dx).clamp(0.0, maxDrag);
+                  });
+                },
+          onHorizontalDragEnd: widget.isLoading
+              ? null
+              : (_) {
+                  if (_dragOffset >= maxDrag * 0.85) {
+                    setState(() => _dragOffset = maxDrag);
+                    widget.onConfirmed();
+                    Future.delayed(const Duration(milliseconds: 400), () {
+                      if (mounted) _animateReset();
+                    });
+                  } else {
+                    _animateReset();
+                  }
+                },
           child: Container(
             height: buttonHeight,
             width: buttonWidth,
@@ -344,14 +400,20 @@ class _SwipeToConfirmButtonState extends State<_SwipeToConfirmButton>
                       shape: BoxShape.circle,
                     ),
                     child: Center(
-                      child: icons.arrowRight.svg(
-                        colorFilter: const ColorFilter.mode(
-                          Colors.white,
-                          BlendMode.srcIn,
-                        ),
-                        width: 13.w,
-                        height: 13.h,
-                      ),
+                      child: widget.isLoading
+                          ? const CircularProgressIndicator.adaptive(
+                              valueColor: AlwaysStoppedAnimation<Color>(
+                                Colors.white,
+                              ),
+                            )
+                          : icons.arrowRight.svg(
+                              colorFilter: const ColorFilter.mode(
+                                Colors.white,
+                                BlendMode.srcIn,
+                              ),
+                              width: 13.w,
+                              height: 13.h,
+                            ),
                     ),
                   ),
                 ),
