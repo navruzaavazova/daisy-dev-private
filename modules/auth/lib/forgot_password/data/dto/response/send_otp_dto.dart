@@ -7,11 +7,11 @@ part 'send_otp_dto.g.dart';
 )
 class SendOtpDto {
   const SendOtpDto({
-    required this.detail,
     required this.email,
+    this.detail,
   });
   factory SendOtpDto.fromJson(Map<String, dynamic> json) => _$SendOtpDtoFromJson(json);
 
-  final String detail;
+  final String? detail;
   final String email;
 }

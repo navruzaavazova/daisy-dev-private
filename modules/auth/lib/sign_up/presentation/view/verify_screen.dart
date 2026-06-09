@@ -115,7 +115,7 @@ class _VerifyScreenState extends State<VerifyScreen> {
                         child: Align(
                           alignment: Alignment.centerLeft,
                           child: Text(
-                            locale.verifyUsingOTP,
+                            locale.verifyOTP,
                             style: textStyle.heading.cDSBHead36.copyWith(
                               color: color.textColors.textBrand700,
                             ),

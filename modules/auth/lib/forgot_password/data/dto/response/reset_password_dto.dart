@@ -7,9 +7,9 @@ part 'reset_password_dto.g.dart';
 )
 class ResetPasswordDto {
   const ResetPasswordDto({
-    required this.detail,
+    this.detail,
   });
   factory ResetPasswordDto.fromJson(Map<String, dynamic> json) => _$ResetPasswordDtoFromJson(json);
 
-  final String detail;
+  final String? detail;
 }

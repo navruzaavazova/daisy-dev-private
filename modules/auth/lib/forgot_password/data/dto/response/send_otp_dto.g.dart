@@ -7,8 +7,8 @@ part of 'send_otp_dto.dart';
 // **************************************************************************
 
 SendOtpDto _$SendOtpDtoFromJson(Map<String, dynamic> json) => SendOtpDto(
-      detail: json['detail'] as String,
       email: json['email'] as String,
+      detail: json['detail'] as String?,
     );
 
 Map<String, dynamic> _$SendOtpDtoToJson(SendOtpDto instance) =>
