@@ -11,4 +11,7 @@ enum LocalStorageKey {
   workCalendarSyncEnabled,
   workCalendarSyncTargetId,
   workTaskEventMap,
+  meetUpCalendarSyncEnabled,
+  meetUpCalendarSyncTargetId,
+  meetUpEventCalendarMap,
 }

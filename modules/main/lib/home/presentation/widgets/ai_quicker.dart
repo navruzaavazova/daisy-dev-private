@@ -1,6 +1,5 @@
-import 'dart:ui';
-
 import 'package:common_base/common_base.dart';
+import 'package:flow_engine/flow_engine.dart' show CategoryId;
 import 'package:flutter/material.dart';
 import 'package:main/main.dart';
 
@@ -9,9 +8,14 @@ class AIQuicker extends StatelessWidget {
     super.key,
     required this.goBack,
     required this.goVoice,
+    required this.goCategory,
   });
   final VoidCallback goBack;
   final VoidCallback goVoice;
+
+  /// Launches the interaction flow for the chosen [CategoryId] directly,
+  /// skipping the voice/text listening shell.
+  final void Function(CategoryId category) goCategory;
 
   @override
   Widget build(BuildContext context) {
@@ -51,7 +55,7 @@ class AIQuicker extends StatelessWidget {
               image: image.financeDark,
             ),
             QuickerButton(
-              onPressed: goVoice,
+              onPressed: () => goCategory(CategoryId.social),
               title: locale.family,
               image: image.familyDark,
             ),

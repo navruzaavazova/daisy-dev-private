@@ -415,14 +415,6 @@ class _InteractionViewState<D extends FlowData>
     final image = Assets.images;
     final locale = context.aiLocale;
 
-    // Hide entirely when the step opts out (or for confirm sheets), else
-    // stay at the natural size — slightly smaller while text-mode is open
-    // without a flow, since the input field needs the room. No automatic
-    // squeeze just because a step is active.
-    final petalMaxHeight = hidesPetal
-        ? 0.0
-        : (listeningState.isTextMode ? 200.h : 350.h);
-
     final keyboardInset = MediaQuery.viewInsetsOf(context).bottom;
     // Reserve a slot for the pinned _BottomBar at the screen bottom. The
     // center pane is padded by max(_kBottomBarHeight, keyboardInset): when the
@@ -431,6 +423,20 @@ class _InteractionViewState<D extends FlowData>
     // design.
     final centerPaneBottomPadding =
         keyboardInset > _kBottomBarHeight ? keyboardInset : _kBottomBarHeight;
+
+    final centerPane = AnimatedPadding(
+      duration: const Duration(milliseconds: 180),
+      curve: Curves.easeOut,
+      padding: EdgeInsets.only(bottom: centerPaneBottomPadding),
+      child: _CenterPane(
+        hasFlow: hasFlow,
+        isTextMode: listeningState.isTextMode,
+        contentBuilder: contentBuilder,
+        textController: _textController,
+        textFocus: _textFocus,
+        onSubmitText: _submitText,
+      ),
+    );
 
     return Scaffold(
       resizeToAvoidBottomInset: false,
@@ -460,29 +466,52 @@ class _InteractionViewState<D extends FlowData>
                         color: color.progressColors.lineGrey400,
                       ),
                     ),
-                    AnimatedContainer(
-                      duration: const Duration(milliseconds: 320),
-                      curve: Curves.easeOutCubic,
-                      constraints: BoxConstraints(maxHeight: petalMaxHeight),
-                      child: ClipRect(
-                        child: _Petal(controller: _petalController),
-                      ),
-                    ),
+                    // Bottom-up layout: the step pane claims its intrinsic
+                    // height first; the petal absorbs whatever vertical
+                    // space is left above. The pane is capped at the slot's
+                    // own height (via LayoutBuilder) so a very tall step
+                    // scrolls internally instead of overflowing the column.
+                    // When [hidesPetal] is true the petal is removed and
+                    // the pane gets the full surface.
+                    //
+                    // The pane is wrapped in [AnimatedSize] (bottom-anchored)
+                    // so that when one step's intrinsic height differs from
+                    // the previous, the height delta tweens instead of
+                    // snapping. The petal lives in [Expanded], so its own
+                    // height is dictated by the column — animating the petal
+                    // directly would be a no-op. Tweening the pane lets the
+                    // petal recompute smoothly each frame as the boundary
+                    // between them slides.
                     Expanded(
-                      child: AnimatedPadding(
-                        duration: const Duration(milliseconds: 180),
-                        curve: Curves.easeOut,
-                        padding:
-                            EdgeInsets.only(bottom: centerPaneBottomPadding),
-                        child: _CenterPane(
-                          hasFlow: hasFlow,
-                          isTextMode: listeningState.isTextMode,
-                          contentBuilder: contentBuilder,
-                          textController: _textController,
-                          textFocus: _textFocus,
-                          onSubmitText: _submitText,
-                        ),
-                      ),
+                      child: hidesPetal
+                          ? centerPane
+                          : LayoutBuilder(
+                              builder: (ctx, slot) => Column(
+                                crossAxisAlignment:
+                                    CrossAxisAlignment.stretch,
+                                children: [
+                                  Expanded(
+                                    child: ClipRect(
+                                      child: _Petal(
+                                        controller: _petalController,
+                                      ),
+                                    ),
+                                  ),
+                                  ConstrainedBox(
+                                    constraints: BoxConstraints(
+                                      maxHeight: slot.maxHeight,
+                                    ),
+                                    child: AnimatedSize(
+                                      duration:
+                                          const Duration(milliseconds: 280),
+                                      curve: Curves.easeOutCubic,
+                                      alignment: Alignment.bottomCenter,
+                                      child: centerPane,
+                                    ),
+                                  ),
+                                ],
+                              ),
+                            ),
                     ),
                   ],
                 ),
@@ -566,12 +595,10 @@ class _CenterPane extends StatelessWidget {
               )
             : const _IdlePrompt(key: ValueKey('prompt')));
 
-    // [reverse: true] anchors the child to the bottom of the viewport when it
-    // fits, and lets the user scroll *up* to see overflow when a step is
-    // taller than the available pane. Steps that need the whole pane should
-    // also set [StepConfig.fillsViewport] so the petal collapses out.
+    // The shell positions this pane at the bottom of the column via
+    // Flexible(loose); the scroll view here only handles overflow when a
+    // step is taller than the space left after the petal collapses.
     return SingleChildScrollView(
-      reverse: true,
       child: AnimatedSwitcher(
         duration: const Duration(milliseconds: 280),
         switchInCurve: Curves.easeOutCubic,

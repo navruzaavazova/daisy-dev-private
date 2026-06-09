@@ -108,6 +108,34 @@ class AppRouter extends RootStackRouter {
       path: RoutesPath.family,
     ),
     CustomRoute(
+      page: PlanMeetUpScreenRoute.page,
+      path: RoutesPath.planMeetUp,
+    ),
+    CustomRoute(
+      page: RecentInteractionsScreenRoute.page,
+      path: RoutesPath.recentInteractions,
+    ),
+    CustomRoute(
+      page: CategoryDetailScreenRoute.page,
+      path: RoutesPath.categoryDetail,
+    ),
+    CustomRoute(
+      page: AddPersonScreenRoute.page,
+      path: RoutesPath.addPerson,
+    ),
+    CustomRoute(
+      page: PersonDetailScreenRoute.page,
+      path: RoutesPath.personDetail,
+    ),
+    CustomRoute(
+      page: EventDetailScreenRoute.page,
+      path: RoutesPath.eventDetail,
+    ),
+    CustomRoute(
+      page: EventsListScreenRoute.page,
+      path: RoutesPath.eventsList,
+    ),
+    CustomRoute(
       page: AccountOptionsScreenRoute.page,
       path: RoutesPath.accountOptions,
     ),

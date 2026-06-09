@@ -19,4 +19,23 @@ abstract class FamilyRouter {
     required BuildContext context,
     required int categoryId,
   });
+
+  Future<void> navigateToPlanMeetUp(BuildContext context);
+
+  /// Opens the detail screen for a relationship group, carrying its [groupId]
+  /// (used to load members) and [title] for the app bar.
+  Future<void> navigateToCategoryDetail({
+    required BuildContext context,
+    required int groupId,
+    required String title,
+  });
+
+  /// Opens the event detail screen for the event with [eventId].
+  Future<void> navigateToEventDetail({
+    required BuildContext context,
+    required int eventId,
+  });
+
+  /// Opens the full ("See All") events list.
+  Future<void> navigateToEventsList(BuildContext context);
 }

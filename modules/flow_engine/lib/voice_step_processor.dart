@@ -1,6 +1,5 @@
 import 'package:flow_engine/features/finance/finance_flow_definition.dart';
 import 'package:flow_engine/features/relax/relax_flow_definition.dart';
-import 'package:flow_engine/features/social/contacts_stub.dart';
 import 'package:flow_engine/features/social/meeting_flow_definition.dart';
 import 'package:flow_engine/features/tasks/task_flow_data.dart';
 import 'package:flow_engine/features/tasks/task_flow_definition.dart';
@@ -16,15 +15,23 @@ class VoiceStepProcessor {
   }) =>
       switch (step) {
         // Social
-        SubcategoryStep() => GptExtractors.subcategory(transcript),
-        // Voice gives a free-text name; resolve it locally against the
-        // (stub) contact list. No match → return null so the engine stays
-        // on this step and the user can pick from the list manually.
-        ContactStep() => Future<Object?>.value(findContactMatch(transcript)),
+        // Groups are dynamic (backend) and need their id, so a bare category
+        // name can't complete this step. SubcategoryStepWidget matches the
+        // spoken word against the loaded groups and selects the real one.
+        SubcategoryStep() => Future<Object?>.value(null),
+        // Attendees are multi-select and come from the chosen group's members
+        // (backend), so there's nothing to resolve from a transcript — return
+        // null and let the user tap to pick one or more from the list.
+        ContactStep() => Future<Object?>.value(null),
         DateStep() => GptExtractors.date(transcript),
-        TimeStep() => GptExtractors.time(transcript),
+        // Filled live in TimeStepWidget — return null so the engine doesn't
+        // auto-advance; the widget parses the transcript, prefills the picker
+        // field, and submits when the user confirms via Continue.
+        TimeStep() => Future<Object?>.value(null),
         LocationStep() => GptExtractors.location(transcript),
-        NotesStep() => Future<Object?>.value(transcript),
+        // Filled live in the (reused) title widget — return null so the engine
+        // doesn't auto-advance; the widget prefills and the user confirms.
+        NotesStep() => Future<Object?>.value(null),
 
         // Finance
         GoalStep() => Future<Object?>.value(transcript),

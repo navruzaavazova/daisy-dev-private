@@ -10,4 +10,23 @@ abstract class ContainerColors {
   Color get pantoneBgColor;
 
   List<Color> get bgGradient;
+
+  Color get lavender;
+
+  Color get sage;
+
+  Color get sky;
+
+  Color get olive;
+
+  /// Hairline border for cards / input fields on light surfaces.
+  Color get strokeSoftBorder;
+
+  /// Tinted fill + border for a selected secondary chip (e.g. the chosen
+  /// quick-suggestion on the Plan Meet-up screen).
+  Color get secondarySoftBg;
+
+  Color get secondaryBorder;
+
+  List<Color> get subcategoryPalette => [lavender, sage, sky, olive];
 }

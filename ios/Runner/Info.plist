@@ -45,6 +45,8 @@
 	<string>Add and update your tasks as events in your calendar.</string>
 	<key>NSCameraUsageDescription</key>
 	<string>This app needs access to the camera to take and analyze photos</string>
+	<key>NSPhotoLibraryUsageDescription</key>
+	<string>Access your photos to set a contact's avatar.</string>
 	<key>NSContactsUsageDescription</key>
 	<string>Access contacts for event attendee editing.</string>
 	<key>NSHealthShareUsageDescription</key>

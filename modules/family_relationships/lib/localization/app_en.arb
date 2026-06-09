@@ -9,6 +9,15 @@
   "family": "Family",
   "friends": "Friends",
   "parents": "Parents",
+  "planMeetUp": "Plan Meet-up",
+  "date": "Date",
+  "time": "Time",
+  "location": "Location",
+  "notes": "Notes",
+  "quickSuggestion": "Quick Suggestion",
+  "update": "Update",
+  "addLocation": "Add location",
+  "addNotes": "Add notes",
   "sun": "Sun",
   "mon": "Mon",
   "tue": "Tue",
@@ -49,5 +58,26 @@
   "interactions": "Interactions",
   "allInteraction": "All interaction",
   "failed": "Failed to load interactions",
-  "loadMore": "Load more"
+  "loadMore": "Load more",
+  "addMember": "Add Member",
+  "fullName": "Full Name",
+  "fullNameHint": "Enter full name",
+  "emailAddress": "Email Address",
+  "emailHint": "name@example.com",
+  "phoneNumber": "Phone Number",
+  "phoneHint": "Enter phone number",
+  "avatarUrl": "Avatar URL",
+  "avatarHint": "Paste image link (optional)",
+  "save": "Save",
+  "addMemberSuccess": "You successfully added the member",
+  "addConnectionSuccess": "You have successfully added the connection to the \"{category}\"",
+  "@addConnectionSuccess": {
+    "placeholders": {
+      "category": {
+        "type": "String"
+      }
+    }
+  },
+  "done": "Done",
+  "nameRequired": "Name is required"
 }

@@ -11,21 +11,13 @@ class MainTopBar extends StatelessWidget implements PreferredSizeWidget {
   });
 
   final String title;
-
-  /// Override for the back button tap. If null and the route can pop,
-  /// the back button calls [Navigator.maybePop] automatically.
   final VoidCallback? onBackPressed;
-
-  /// Optional widget rendered inside the trailing circular slot. When null,
-  /// an empty slot of the same size is reserved to keep [title] centered.
   final Widget? icon;
-
-  /// Mirrors [AppBar.automaticallyImplyLeading]: when false the back button
-  /// is hidden even if the route can pop.
   final bool automaticallyImplyLeading;
 
-  static const double _itemSize = 53;
+  static const double _itemSize = 65;
   static const double _horizontalPadding = 26;
+  static const double _verticalPadding = 8;
 
   @override
   Size get preferredSize => Size.fromHeight(_itemSize.h);
@@ -35,7 +27,6 @@ class MainTopBar extends StatelessWidget implements PreferredSizeWidget {
     final color = context.themes.colors;
     final textStyle = context.themes.textStyles;
     final asset = Assets.icons;
-
     final canPop = ModalRoute.of(context)?.canPop ?? false;
     final showBack =
         automaticallyImplyLeading && (onBackPressed != null || canPop);
@@ -43,7 +34,7 @@ class MainTopBar extends StatelessWidget implements PreferredSizeWidget {
     return SafeArea(
       bottom: false,
       child: Padding(
-        padding: EdgeInsets.symmetric(horizontal: _horizontalPadding.w),
+        padding: EdgeInsets.symmetric(horizontal: _horizontalPadding.w, vertical: _verticalPadding),
         child: Row(
           mainAxisAlignment: MainAxisAlignment.spaceBetween,
           children: [
@@ -67,9 +58,16 @@ class MainTopBar extends StatelessWidget implements PreferredSizeWidget {
               )
             else
               SizedBox(width: _itemSize.w),
-            Text(
-              title,
-              style: textStyle.body.cDMBody24,
+            Expanded(
+              child: Padding(
+                padding: const EdgeInsets.all(11.5),
+                child: Text(
+                  title,
+                  textAlign: TextAlign.center,
+                  maxLines: 2,
+                  style: textStyle.body.cDMBody24,
+                ),
+              ),
             ),
             if (icon != null)
               CommonContainer(

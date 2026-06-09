@@ -4,6 +4,9 @@ import 'package:actions/actions.dart';
 import 'package:auth/auth.dart';
 import 'package:calendars/calendars.dart';
 import 'package:common_base/common_base.dart';
+import 'package:family_relationships/family/data/data_source/dashboard_remote_data_source.dart';
+import 'package:family_relationships/family/data/repository/dashboard_repository_impl.dart';
+import 'package:family_relationships/family/domain/use_case/get_dashboard_use_case.dart';
 import 'package:flutter/material.dart';
 import 'package:main/main.dart';
 import 'package:network/network.dart';
@@ -19,15 +22,19 @@ class HomeScreen extends StatefulWidget {
 }
 
 class _HomeScreenState extends State<HomeScreen> {
-  // This-week task totals (all categories) from /stats/tasks/ — drives the
-  // Work card. Tasks have their own stats endpoint, separate from the
-  // per-category (events) stats used by the other cards.
   int _workDone = 0;
   int _workPending = 0;
   int _workTotal = 0;
 
   double get _workDonePercent =>
       _workTotal > 0 ? (_workDone / _workTotal) * 100 : 0;
+
+  // Family card data from the relationships dashboard (/relationships/dashboard/):
+  // weekly interaction target vs actual. Progress = actual/target, pending = the
+  // remaining interactions to hit the week's target.
+  int _familyPending = 0;
+  double _familyPercent = 0;
+  double _familyTarget = 0;
 
   @override
   void initState() {
@@ -39,6 +46,7 @@ class _HomeScreenState extends State<HomeScreen> {
       if (!mounted) return;
       _loadCategoryStats();
       _loadWorkTaskStats();
+      _loadFamilyDashboard();
     });
   }
 
@@ -51,8 +59,6 @@ class _HomeScreenState extends State<HomeScreen> {
     return (start: monday, end: sunday);
   }
 
-  /// (Re)fetch this-week per-category stats. Called on first load and whenever
-  /// the user returns to home (so newly created/completed tasks show up).
   void _loadCategoryStats() {
     final week = _thisWeek;
     context
@@ -60,15 +66,50 @@ class _HomeScreenState extends State<HomeScreen> {
         .add(SetCategoryStatsEvent(startTime: week.start, endTime: week.end));
   }
 
-  /// Refresh everything the dashboard shows. Wired to [Updater.onResume].
+
   void _refreshOnReturn() {
     _loadCategoryStats();
     _loadWorkTaskStats();
+    _loadFamilyDashboard();
   }
 
-  /// Work card data: this-week task completion from /stats/tasks/ (no category
-  /// filter), summed across days. Tasks aren't reflected in the per-category
-  /// stats, so we read them from the task stats endpoint directly.
+  // Family card: weekly relationship activity from /relationships/dashboard/.
+  // Built directly off the global ApiService (the dashboard DI is scoped to the
+  // family screens, so it isn't in GetIt here) to reuse the existing parsing.
+  Future<void> _loadFamilyDashboard() async {
+    final week = _thisWeek;
+    final useCase = GetDashboardUseCase(
+      repository: DashboardRepositoryImpl(
+        remoteDataSource: DashboardRemoteDataSource(
+          apiService: GetIt.I<ApiService>(),
+        ),
+      ),
+    );
+    final result = await useCase(
+      DashboardParams(startTime: week.start, endTime: week.end),
+    );
+    if (!mounted) return;
+    result.fold(
+      onFailure: (_) {},
+      onSuccess: (data) {
+        var target = 0.0;
+        var actual = 0.0;
+        for (final d in data.activity) {
+          target += d.target;
+          actual += d.actual;
+        }
+        final remaining = target - actual;
+        setState(() {
+          _familyTarget = target;
+          _familyPercent =
+              target > 0 ? ((actual / target) * 100).clamp(0, 100).toDouble() : 0;
+          _familyPending = remaining > 0 ? remaining.round() : 0;
+        });
+      },
+    );
+  }
+
+
   Future<void> _loadWorkTaskStats() async {
     final week = _thisWeek;
     final result = await GetIt.I<TaskStatsUseCase>()(
@@ -95,7 +136,6 @@ class _HomeScreenState extends State<HomeScreen> {
     );
   }
 
-  /// First category whose name contains any of [keywords] (case-insensitive).
   CategoryStatsResponseModel? _statFor(
     List<CategoryStatsResponseModel> stats,
     List<String> keywords,
@@ -112,9 +152,6 @@ class _HomeScreenState extends State<HomeScreen> {
   String _pendingLabel(CategoryStatsResponseModel? stat) =>
       _pendingText(stat?.notCompleted ?? 0);
 
-  /// Completion progress for the bar fill: done out of total, as 0–100.
-  /// e.g. 2 of 2 tasks done → 100. Derived from counts so it's always
-  /// self-consistent with the pending count shown below.
   double _percentFor(CategoryStatsResponseModel? stat) {
     final total = stat?.total ?? 0;
     if (total <= 0) return 0;
@@ -133,18 +170,15 @@ class _HomeScreenState extends State<HomeScreen> {
     final boldStyle = textStyle.body.cDSBBody24;
     final lightStyle = textStyle.body.cDRBody24;
 
-    // Per-category pending counts + completion % (this week). Rebuilds when the
-    // stats land; empty until then.
+
     final categoryStats =
         context.watch<CategoryStatsBloc>().state.categoryStats ??
             const <CategoryStatsResponseModel>[];
     final healthStat = _statFor(categoryStats, ['health', 'sport']);
-    final familyStat = _statFor(categoryStats, ['family', 'relationship']);
     final financeStat = _statFor(categoryStats, ['financ', 'money']);
     final relaxStat = _statFor(categoryStats, ['relax', 'leisure']);
 
-    // Show the done-% (PercentRow) when there are tasks this week, otherwise
-    // the "Start" CTA. Tapping either navigates to the category.
+
     Widget trailing(int total, double percent, VoidCallback onTap) => total > 0
         ? PercentRow(
             icon: icon.dashPolygon,
@@ -203,6 +237,11 @@ class _HomeScreenState extends State<HomeScreen> {
                             goVoice: () => widget.router.navigateToAssistant(
                               context,
                             ),
+                            goCategory: (category) =>
+                                widget.router.navigateToInteractionCategory(
+                              context,
+                              category,
+                            ),
                           ),
                         );
                       },
@@ -255,11 +294,6 @@ class _HomeScreenState extends State<HomeScreen> {
                                 TextSpan(
                                   text: 'Alexa',
                                 ),
-                                // TextSpan(
-                                //   text:
-                                //       ' \nYou’re all set to begin.  Add tasks, schedule meetings, and track your activity to see your daily overview here.',
-                                // ),
-
                                 TextSpan(text: ' You have'),
                                 WidgetSpan(
                                   alignment: PlaceholderAlignment.middle,
@@ -421,20 +455,20 @@ class _HomeScreenState extends State<HomeScreen> {
                           DashboardIndicatorButton(
                             onPressed: () =>
                                 widget.router.navigateToFamily(context),
-                            percent: _percentFor(familyStat),
+                            percent: _familyPercent,
                             color:
                                 color.button.greenDash.withValues(alpha: 0.5),
                             height: 98.h,
                             borderRadius: 20.r,
                             title: locale.family,
-                            subtitle: _pendingLabel(familyStat),
+                            subtitle: _pendingText(_familyPending),
                             icon: image.family.image(
                               width: 36.w,
                               height: 36.h,
                             ),
                             child: trailing(
-                              familyStat?.total ?? 0,
-                              _percentFor(familyStat),
+                              _familyTarget.round(),
+                              _familyPercent,
                               () => widget.router.navigateToFamily(context),
                             ),
                           ),

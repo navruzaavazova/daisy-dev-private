@@ -39,6 +39,8 @@ dependencies:
     path: ../account
   flow_engine:
     path: ../flow_engine
+  family_relationships:
+    path: ../family_relationships
 
 dev_dependencies:
   build_runner: 2.5.4

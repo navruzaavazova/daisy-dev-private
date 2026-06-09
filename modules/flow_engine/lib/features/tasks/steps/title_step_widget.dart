@@ -38,7 +38,10 @@ class _TitleStepWidgetState extends State<TitleStepWidget> {
     _focus = FocusNode()..addListener(_handleFocusChange);
 
     final data = widget.ctx.data;
-    final seeded = data is TaskData ? data.title : null;
+    // Seed from the flow's own data (tasks) or, for reused flows, from a
+    // `currentTitle` extra supplied by the definition.
+    final seeded = (data is TaskData ? data.title : null) ??
+        widget.ctx.config.extras['currentTitle'] as String?;
     _controller = TextEditingController(text: seeded ?? '');
 
     _transcriptSub = widget.ctx.voiceTranscripts?.listen(_handleTranscript);
@@ -84,10 +87,12 @@ class _TitleStepWidgetState extends State<TitleStepWidget> {
 
   // A title is considered "real" only once it has the minimum word count.
   // Gates both the CTA and IME-submit so the same rule applies regardless of
-  // how the user tries to submit.
-  static const int _minWordCount = 3;
+  // how the user tries to submit. Defaults to 3 (tasks); reusing flows can relax
+  // it via the `minWords` extra (e.g. 1 for short meet-up titles).
+  int get _minWordCount =>
+      (widget.ctx.config.extras['minWords'] as int?) ?? 3;
 
-  static bool _meetsWordCount(String text) =>
+  bool _meetsWordCount(String text) =>
       text.trim().split(RegExp(r'\s+')).where((w) => w.isNotEmpty).length >=
       _minWordCount;
 
@@ -103,7 +108,10 @@ class _TitleStepWidgetState extends State<TitleStepWidget> {
     final color = context.themes.colors;
     final textStyle = context.themes.textStyles;
     final data = widget.ctx.data;
-    final dueDate = data is TaskData ? data.dueDate : null;
+    // The previously-picked date, shown as a chip. Tasks read it off TaskData;
+    // reused flows pass it via the `selectedDate` extra.
+    final selectedDate = (widget.ctx.config.extras['selectedDate'] as DateTime?) ??
+        (data is TaskData ? data.dueDate : null);
     final ctaLabel = widget.ctx.config.ctaLabel;
 
     return Column(
@@ -141,10 +149,10 @@ class _TitleStepWidgetState extends State<TitleStepWidget> {
           ),
         ),
         SizedBox(height: 24.h),
-        if (dueDate != null)
+        if (selectedDate != null)
           Center(
             child: _DueDateChip(
-              date: dueDate,
+              date: selectedDate,
               onClear: widget.ctx.onBack,
             ),
           ),
