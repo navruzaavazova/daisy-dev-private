@@ -190,6 +190,37 @@ class L10nEn extends L10n {
   String get loadMore => 'Load more';
 
   @override
+  String get activityLevel => 'Activity Level';
+
+  @override
+  String get meetup => 'Meetup';
+
+  @override
+  String get planMeetup => 'Plan Meet-up';
+
+  @override
+  String get relationships => 'Relationships';
+
+  @override
+  String get add => 'Add';
+
+  @override
+  String get relatives => 'Relatives';
+
+  @override
+  String get upcomingEvents => 'Upcoming Events';
+
+  @override
+  String get meetupDescription =>
+      'You haven\'t connected with Family in 2 weeks.';
+
+  @override
+  String get recentInteraction => 'Recent Interaction';
+
+  @override
+  String get weekly => 'Weekly';
+
+  @override
   String get addMember => 'Add Member';
 
   @override

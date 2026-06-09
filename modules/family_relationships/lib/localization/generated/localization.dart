@@ -448,6 +448,66 @@ abstract class L10n {
   /// **'Load more'**
   String get loadMore;
 
+  /// No description provided for @activityLevel.
+  ///
+  /// In en, this message translates to:
+  /// **'Activity Level'**
+  String get activityLevel;
+
+  /// No description provided for @meetup.
+  ///
+  /// In en, this message translates to:
+  /// **'Meetup'**
+  String get meetup;
+
+  /// No description provided for @planMeetup.
+  ///
+  /// In en, this message translates to:
+  /// **'Plan Meet-up'**
+  String get planMeetup;
+
+  /// No description provided for @relationships.
+  ///
+  /// In en, this message translates to:
+  /// **'Relationships'**
+  String get relationships;
+
+  /// No description provided for @add.
+  ///
+  /// In en, this message translates to:
+  /// **'Add'**
+  String get add;
+
+  /// No description provided for @relatives.
+  ///
+  /// In en, this message translates to:
+  /// **'Relatives'**
+  String get relatives;
+
+  /// No description provided for @upcomingEvents.
+  ///
+  /// In en, this message translates to:
+  /// **'Upcoming Events'**
+  String get upcomingEvents;
+
+  /// No description provided for @meetupDescription.
+  ///
+  /// In en, this message translates to:
+  /// **'You haven\'t connected with Family in 2 weeks.'**
+  String get meetupDescription;
+
+  /// No description provided for @recentInteraction.
+  ///
+  /// In en, this message translates to:
+  /// **'Recent Interaction'**
+  String get recentInteraction;
+
+  /// No description provided for @weekly.
+  ///
+  /// In en, this message translates to:
+  /// **'Weekly'**
+  String get weekly;
+
   /// No description provided for @addMember.
   ///
   /// In en, this message translates to:

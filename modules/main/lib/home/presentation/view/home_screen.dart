@@ -108,14 +108,12 @@ class _HomeScreenState extends State<HomeScreen> {
         final remaining = target - actual;
         setState(() {
           _familyTarget = target;
-          _familyPercent =
-              target > 0 ? ((actual / target) * 100).clamp(0, 100).toDouble() : 0;
+          _familyPercent = target > 0 ? ((actual / target) * 100).clamp(0, 100).toDouble() : 0;
           _familyPending = remaining > 0 ? remaining.round() : 0;
         });
       },
     );
   }
-
 
   Future<void> _loadWorkTaskStats() async {
     final week = _thisWeek;
@@ -186,14 +184,9 @@ class _HomeScreenState extends State<HomeScreen> {
     // stats land; empty until then.
     final categoryStats = context.watch<CategoryStatsBloc>().state.categoryStats ??
         const <CategoryStatsResponseModel>[];
-
-    final categoryStats =
-        context.watch<CategoryStatsBloc>().state.categoryStats ??
-            const <CategoryStatsResponseModel>[];
     final healthStat = _statFor(categoryStats, ['health', 'sport']);
     final financeStat = _statFor(categoryStats, ['financ', 'money']);
     final relaxStat = _statFor(categoryStats, ['relax', 'leisure']);
-
 
     Widget trailing(int total, double percent, VoidCallback onTap) => total > 0
         ? PercentRow(
@@ -223,50 +216,18 @@ class _HomeScreenState extends State<HomeScreen> {
               });
             }
           }
-        }
-      },
-      child: Scaffold(
-        backgroundColor: color.bgColors.bgWeak50,
-        body: Padding(
-          padding: EdgeInsets.symmetric(horizontal: 24.w),
-          child: SafeArea(
-            bottom: false,
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                Row(
-                  mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                  children: [
-                    CustomAvatar(
-                      size: 40.h,
-                      onTap: () => widget.router.navigateToAccount(context),
-                      imageUrl: '',
-                    ),
-                    IconButton(
-                      onPressed: () {
-                        showDialog(
-                          fullscreenDialog: true,
-                          barrierColor: Colors.black.withValues(alpha: 0.7),
-                          context: context,
-                          builder: (context) => AIQuicker(
-                            goBack: () => widget.router.back(context),
-                            goVoice: () => widget.router.navigateToAssistant(
-                              context,
-                            ),
-                            goCategory: (category) =>
-                                widget.router.navigateToInteractionCategory(
-                              context,
-                              category,
-                            ),
-                          ),
-                        );
-                      },
-                      icon: icon.dashMenu.svg(width: 24, height: 24),
-                    ),
-                  ],
-                ),
-                Expanded(
-                  child: Stack(
+        },
+        child: Scaffold(
+          backgroundColor: color.bgColors.bgWeak50,
+          body: Padding(
+            padding: EdgeInsets.symmetric(horizontal: 24.w),
+            child: SafeArea(
+              bottom: false,
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Row(
+                    mainAxisAlignment: MainAxisAlignment.spaceBetween,
                     children: [
                       CustomAvatar(
                         size: 40.h,
@@ -277,12 +238,14 @@ class _HomeScreenState extends State<HomeScreen> {
                         onPressed: () {
                           showDialog(
                             fullscreenDialog: true,
-                            barrierColor: Colors.black.withValues(alpha: 0.9),
+                            barrierColor: Colors.black.withValues(alpha: 0.7),
                             context: context,
                             builder: (context) => AIQuicker(
                               goBack: () => widget.router.back(context),
-                              goVoice: () => widget.router.navigateToAssistant(
+                              goVoice: () => widget.router.navigateToAssistant(context),
+                              goCategory: (category) => widget.router.navigateToInteractionCategory(
                                 context,
+                                category,
                               ),
                             ),
                           );
@@ -305,121 +268,9 @@ class _HomeScreenState extends State<HomeScreen> {
                                     color: color.textColors.textBrand900,
                                   ),
                                 ),
-                                TextSpan(text: ' '),
-                                TextSpan(
-                                  text: 'Alexa',
-                                ),
-                                TextSpan(text: ' You have'),
-                                WidgetSpan(
-                                  alignment: PlaceholderAlignment.middle,
-                                  child: icon.dashTime
-                                      .svg(width: 24.w, height: 24.h),
-                                ),
-                                TextSpan(text: ' '),
-                                WidgetSpan(
-                                  child: GestureDetector(
-                                    onTap: () {
-                                      showGeneralDialog(
-                                        context: context,
-                                        barrierDismissible: true,
-                                        barrierLabel: "Close",
-                                        barrierColor: color.bgColors.bgBlack
-                                            .withValues(alpha: 0.7),
-                                        pageBuilder: (context, _, __) {
-                                          return GestureDetector(
-                                            onTap: () => Navigator.pop(context),
-                                            child: MeetingDialog(),
-                                          );
-                                        },
-                                      );
-                                    },
-                                    child: Text(
-                                      '3 meetings',
-                                      style: boldStyle,
-                                    ),
-                                  ),
-                                ),
-                                TextSpan(text: ', '),
-                                WidgetSpan(
-                                  alignment: PlaceholderAlignment.middle,
-                                  child: icon.dashTodo
-                                      .svg(width: 24.w, height: 24.h),
-                                ),
-                                TextSpan(text: ' '),
-
-                                WidgetSpan(
-                                  child: GestureDetector(
-                                    onTap: () {
-                                      showGeneralDialog(
-                                        context: context,
-                                        barrierDismissible: true,
-                                        barrierLabel: "Close",
-                                        barrierColor: color.bgColors.bgBlack
-                                            .withValues(alpha: 0.7),
-                                        pageBuilder: (context, _, __) {
-                                          return GestureDetector(
-                                            onTap: () => Navigator.pop(context),
-                                            child: TaskDialog(),
-                                          );
-                                        },
-                                      );
-                                    },
-                                    child: Text(
-                                      '3 tasks',
-                                      style: boldStyle,
-                                    ),
-                                  ),
-                                ),
-                                TextSpan(text: ' and '),
-                                WidgetSpan(
-                                  alignment: PlaceholderAlignment.middle,
-                                  child: icon.dashHeart
-                                      .svg(width: 24.w, height: 24.h),
-                                ),
-                                TextSpan(text: ' '),
-                                TextSpan(text: '10k steps', style: boldStyle),
-                                TextSpan(
-                                    text:
-                                        ' to complete. You\'re mostly free after '),
-                                WidgetSpan(
-                                  alignment: PlaceholderAlignment.middle,
-                                  child: icon.dashClock
-                                      .svg(width: 24.w, height: 24.h),
-                                ),
-                                TextSpan(text: '4 pm', style: boldStyle),
-                                TextSpan(text: ' and can call '),
-                                WidgetSpan(
-                                  alignment: PlaceholderAlignment.middle,
-                                  child: icon.dashUsers
-                                      .svg(width: 24.w, height: 24.h),
-                                ),
-                                TextSpan(text: ' '),
-                                WidgetSpan(
-                                  child: GestureDetector(
-                                    onTap: () {
-                                      showGeneralDialog(
-                                        context: context,
-                                        barrierDismissible: true,
-                                        barrierLabel: "Close",
-                                        barrierColor: color.bgColors.bgBlack
-                                            .withValues(alpha: 0.7),
-                                        pageBuilder: (context, _, __) {
-                                          return GestureDetector(
-                                            onTap: () => Navigator.pop(context),
-                                            child: ContactDialog(
-                                              name: 'Sophia Williams',
-                                              imageUrl: '',
-                                              toCall: () {},
-                                            ),
-                                          );
-                                        },
-                                      );
-                                    },
-                                    child: Text(
-                                      'Someone',
-                                      style: boldStyle,
-                                    ),
-                                  ),
+                                icon.happyMainIcon.svg(
+                                  width: 45.w,
+                                  height: 45.h,
                                 ),
                               ],
                             ),
@@ -444,14 +295,7 @@ class _HomeScreenState extends State<HomeScreen> {
                                     ),
                                   ),
                                   TextSpan(text: ' '),
-                                  TextSpan(
-                                    text: profileName,
-                                  ),
-                                  // TextSpan(
-                                  //   text:
-                                  //       ' \nYou’re all set to begin.  Add tasks, schedule meetings, and track your activity to see your daily overview here.',
-                                  // ),
-
+                                  TextSpan(text: profileName),
                                   TextSpan(text: ' You have'),
                                   WidgetSpan(
                                     alignment: PlaceholderAlignment.middle,
@@ -475,10 +319,7 @@ class _HomeScreenState extends State<HomeScreen> {
                                           },
                                         );
                                       },
-                                      child: Text(
-                                        '3 meetings',
-                                        style: boldStyle,
-                                      ),
+                                      child: Text('3 meetings', style: boldStyle),
                                     ),
                                   ),
                                   TextSpan(text: ', '),
@@ -487,7 +328,6 @@ class _HomeScreenState extends State<HomeScreen> {
                                     child: icon.dashTodo.svg(width: 24.w, height: 24.h),
                                   ),
                                   TextSpan(text: ' '),
-
                                   WidgetSpan(
                                     child: GestureDetector(
                                       onTap: () {
@@ -505,10 +345,7 @@ class _HomeScreenState extends State<HomeScreen> {
                                           },
                                         );
                                       },
-                                      child: Text(
-                                        '3 tasks',
-                                        style: boldStyle,
-                                      ),
+                                      child: Text('3 tasks', style: boldStyle),
                                     ),
                                   ),
                                   TextSpan(text: ' and '),
@@ -551,10 +388,7 @@ class _HomeScreenState extends State<HomeScreen> {
                                           },
                                         );
                                       },
-                                      child: Text(
-                                        'Someone',
-                                        style: boldStyle,
-                                      ),
+                                      child: Text('Someone', style: boldStyle),
                                     ),
                                   ),
                                 ],
@@ -570,10 +404,7 @@ class _HomeScreenState extends State<HomeScreen> {
                               borderRadius: 20.r,
                               title: locale.work,
                               subtitle: _pendingText(_workPending),
-                              icon: image.work.image(
-                                width: 36.w,
-                                height: 36.h,
-                              ),
+                              icon: image.work.image(width: 36.w, height: 36.h),
                               child: trailing(
                                 _workTotal,
                                 _workDonePercent,
@@ -592,10 +423,7 @@ class _HomeScreenState extends State<HomeScreen> {
                               borderRadius: 20.r,
                               title: locale.health,
                               subtitle: _pendingLabel(healthStat),
-                              icon: image.heart.image(
-                                width: 36.w,
-                                height: 36.h,
-                              ),
+                              icon: image.heart.image(width: 36.w, height: 36.h),
                               child: trailing(
                                 healthStat?.total ?? 0,
                                 _percentFor(healthStat),
@@ -605,26 +433,21 @@ class _HomeScreenState extends State<HomeScreen> {
                                 ),
                               ),
                             ),
-                          ),
-                          SizedBox(height: 12.h),
-                          DashboardIndicatorButton(
-                            onPressed: () =>
-                                widget.router.navigateToFamily(context),
-                            percent: _familyPercent,
-                            color:
-                                color.button.greenDash.withValues(alpha: 0.5),
-                            height: 98.h,
-                            borderRadius: 20.r,
-                            title: locale.family,
-                            subtitle: _pendingText(_familyPending),
-                            icon: image.family.image(
-                              width: 36.w,
-                              height: 36.h,
-                            ),
-                            child: trailing(
-                              _familyTarget.round(),
-                              _familyPercent,
-                              () => widget.router.navigateToFamily(context),
+                            SizedBox(height: 12.h),
+                            DashboardIndicatorButton(
+                              onPressed: () => widget.router.navigateToFamily(context),
+                              percent: _familyPercent,
+                              color: color.button.greenDash.withValues(alpha: 0.5),
+                              height: 98.h,
+                              borderRadius: 20.r,
+                              title: locale.family,
+                              subtitle: _pendingText(_familyPending),
+                              icon: image.family.image(width: 36.w, height: 36.h),
+                              child: trailing(
+                                _familyTarget.round(),
+                                _familyPercent,
+                                () => widget.router.navigateToFamily(context),
+                              ),
                             ),
                             SizedBox(height: 12.h),
                             DashboardIndicatorButton(
@@ -635,10 +458,7 @@ class _HomeScreenState extends State<HomeScreen> {
                               borderRadius: 20.r,
                               title: 'Relax',
                               subtitle: _pendingLabel(relaxStat),
-                              icon: image.relax.image(
-                                width: 36.w,
-                                height: 36.h,
-                              ),
+                              icon: image.relax.image(width: 36.w, height: 36.h),
                               child: trailing(
                                 relaxStat?.total ?? 0,
                                 _percentFor(relaxStat),
@@ -675,7 +495,7 @@ class _HomeScreenState extends State<HomeScreen> {
                         ),
                       ],
                     ),
-                  )
+                  ),
                 ],
               ),
             ),
