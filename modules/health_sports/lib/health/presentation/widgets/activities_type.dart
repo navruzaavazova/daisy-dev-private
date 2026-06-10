@@ -289,6 +289,7 @@ class _ActivitiesTypeState extends State<ActivitiesType> {
         lower.contains('stretch') ||
         lower.contains('recovery') ||
         lower.contains('battery') ||
+        lower.contains('respiratory') ||
         lower.contains('blood')) {
       return icons.icYoga;
     }
@@ -314,6 +315,7 @@ class _ActivitiesTypeState extends State<ActivitiesType> {
         lower.contains('stretch') ||
         lower.contains('recovery') ||
         lower.contains('battery') ||
+        lower.contains('respiratory') ||
         lower.contains('blood') ||
         lower.contains('heart')) {
       return color.button.brown100;

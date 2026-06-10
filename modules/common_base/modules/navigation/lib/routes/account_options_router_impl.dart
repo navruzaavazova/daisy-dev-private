@@ -9,7 +9,7 @@ class AccountOptionsRouterImpl implements AccountOptionsRouter {
 
   @override
   void navigateToStart(BuildContext context) => context.router.replaceAll(
-        [StartScreenRoute()],
+        [CreateAccountScreenRoute()],
       );
 
   @override

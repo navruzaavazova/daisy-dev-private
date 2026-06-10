@@ -164,6 +164,7 @@ class _DashboardHealthScreenState extends State<DashboardHealthScreen> {
   Widget build(BuildContext context) {
     final locale = context.healthLocale;
     final icon = Assets.icons;
+    final image = Assets.images;
     final textStyle = context.themes.textStyles;
     final color = context.themes.colors;
 
@@ -212,8 +213,10 @@ class _DashboardHealthScreenState extends State<DashboardHealthScreen> {
 
               final metrics = _metricsForState(state);
 
-              final hasNativeData = !isExternal && state.status == Statuses.success && metrics.hasData;
-              final hasExternalData = isExternal && healthStatsState.status == Statuses.success && healthStats != null;
+              final hasNativeData =
+                  !isExternal && state.status == Statuses.success && metrics.hasData;
+              final hasExternalData =
+                  isExternal && healthStatsState.status == Statuses.success && healthStats != null;
 
               final sourceLabel = _sourceLabel;
 
@@ -276,7 +279,8 @@ class _DashboardHealthScreenState extends State<DashboardHealthScreen> {
                                         ),
                                       )
                                     : Padding(
-                                        padding: EdgeInsets.only(right: 13.w, top: 10.h, bottom: 10.h, left: 24.w),
+                                        padding: EdgeInsets.only(
+                                            right: 13.w, top: 10.h, bottom: 10.h, left: 24.w),
                                         child: Row(
                                           mainAxisAlignment: MainAxisAlignment.spaceBetween,
                                           children: [
@@ -285,13 +289,9 @@ class _DashboardHealthScreenState extends State<DashboardHealthScreen> {
                                               width: 13.w,
                                               child: icon.icPlusNew.svg(width: 13.w, height: 24.h),
                                             ),
-                                            icon.icHealthSmartWatch.svg(
+                                            image.smartWatch.image(
                                               width: 32.w,
                                               height: 32.h,
-                                              colorFilter: ColorFilter.mode(
-                                                color.bgColors.bgBlack,
-                                                BlendMode.srcIn,
-                                              ),
                                             ),
                                           ],
                                         ),
@@ -305,7 +305,9 @@ class _DashboardHealthScreenState extends State<DashboardHealthScreen> {
                         padding: EdgeInsets.only(left: 18.w, right: 18.w, bottom: 28.h),
                         child: isExternal
                             ? FitActivities(
-                                sleep: hasExternalData ? Duration(seconds: healthStats.totalSleepSeconds ?? 0) : null,
+                                sleep: hasExternalData
+                                    ? Duration(seconds: healthStats.totalSleepSeconds ?? 0)
+                                    : null,
                                 kcal: hasExternalData ? healthStats.totalKcal : null,
                                 steps: hasExternalData ? healthStats.totalSteps : null,
                                 distance: hasExternalData ? healthStats.totalMeters : null,
@@ -319,7 +321,11 @@ class _DashboardHealthScreenState extends State<DashboardHealthScreen> {
                                 steps: hasNativeData ? metrics.steps : null,
                                 distance: hasNativeData ? metrics.distance : null,
                                 bm: hasNativeData ? metrics.bm : null,
-                                tempo: hasNativeData ? metrics.tempo : null,
+                                // metrics.tempo — скорость в м/с, переводим в км/ч.
+                                tempo: hasNativeData && metrics.tempo != null
+                                    ? metrics.tempo! * 3.6
+                                    : null,
+                                tempoUnit: ' km/h',
                               ),
                       ),
                       Stack(
@@ -337,26 +343,34 @@ class _DashboardHealthScreenState extends State<DashboardHealthScreen> {
                               children: [
                                 HeartBlood(
                                   heartRate: isExternal
-                                      ? _formatMetric(hasExternalData ? healthStats.avgAvgBpm : null)
+                                      ? _formatMetric(
+                                          hasExternalData ? healthStats.avgAvgBpm : null)
                                       : _formatMetric(metrics.heartRate),
                                   bloodPressureSystolic: isExternal
-                                      ? _formatMetric(hasExternalData ? healthStats.avgSystolicMmhg?.toDouble() : null)
+                                      ? _formatMetric(hasExternalData
+                                          ? healthStats.avgSystolicMmhg?.toDouble()
+                                          : null)
                                       : _formatMetric(metrics.bloodPressureSystolic),
                                   bloodPressureDiastolic: isExternal
-                                      ? _formatMetric(hasExternalData ? healthStats.avgDiastolicMmhg?.toDouble() : null)
+                                      ? _formatMetric(hasExternalData
+                                          ? healthStats.avgDiastolicMmhg?.toDouble()
+                                          : null)
                                       : _formatMetric(metrics.bloodPressureDiastolic),
                                 ),
                                 if (isExternal)
                                   EnergyIndicator(
-                                    value: hasExternalData ? (healthStats.avgBodyBatteryPct ?? 0) / 100.0 : 0.0,
+                                    value: hasExternalData
+                                        ? (healthStats.avgBodyBatteryPct ?? 0) / 100.0
+                                        : 0.0,
                                   ),
                                 DailyActivity(
                                   hours: isExternal
-                                      ? _formatDuration(
-                                          Duration(seconds: hasExternalData ? healthStats.totalSeconds : 0))
+                                      ? _formatDuration(Duration(
+                                          seconds: hasExternalData ? healthStats.totalSeconds : 0))
                                       : _formatDuration(metrics.totalActiveDuration),
                                   kcal: isExternal
-                                      ? _formatMetric(hasExternalData ? healthStats.totalKcal : null)
+                                      ? _formatMetric(
+                                          hasExternalData ? healthStats.totalKcal : null)
                                       : _formatMetric(metrics.kcalBurned),
                                 ),
                                 ActivitiesType(

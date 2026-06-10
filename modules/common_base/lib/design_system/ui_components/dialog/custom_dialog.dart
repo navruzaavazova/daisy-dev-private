@@ -67,7 +67,7 @@ class CustomDialog extends StatelessWidget {
                     style: ElevatedButton.styleFrom(
                       shape: RoundedRectangleBorder(
                         borderRadius: BorderRadius.circular(
-                          8.r,
+                          20.r,
                         ),
                       ),
                       backgroundColor: buttonBgColor,

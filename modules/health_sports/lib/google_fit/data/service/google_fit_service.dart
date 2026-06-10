@@ -11,6 +11,16 @@ class GoogleFitService {
     return await _health.hasPermissions(types, permissions: permissions) == true;
   }
 
+  /// Проверка «подключён ли Google Fit» по ключевому типу (STEPS), который
+  /// всегда входит в запрос разрешений. Полный список _importTypes для этого не
+  /// годится: один невыданный необязательный тип (например, добавленный позже)
+  /// заставит hasPermissions вернуть false, хотя аккаунт реально подключён.
+  Future<bool> hasCorePermissions() async {
+    const core = [HealthDataType.STEPS];
+    final permissions = core.map((e) => HealthDataAccess.READ).toList();
+    return await _health.hasPermissions(core, permissions: permissions) == true;
+  }
+
   Future<bool> requestPermissions() async {
     final types = _importTypes;
     final permissions = types.map((e) => HealthDataAccess.READ).toList();
@@ -98,6 +108,7 @@ class GoogleFitService {
         HealthDataType.SLEEP_UNKNOWN,
         HealthDataType.BLOOD_PRESSURE_DIASTOLIC,
         HealthDataType.BLOOD_PRESSURE_SYSTOLIC,
+        HealthDataType.RESPIRATORY_RATE,
         HealthDataType.TOTAL_CALORIES_BURNED,
         HealthDataType.ACTIVE_ENERGY_BURNED,
         HealthDataType.SPEED,
@@ -119,6 +130,7 @@ class GoogleFitService {
         HealthDataType.SLEEP_UNKNOWN,
         HealthDataType.BLOOD_PRESSURE_DIASTOLIC,
         HealthDataType.BLOOD_PRESSURE_SYSTOLIC,
+        HealthDataType.RESPIRATORY_RATE,
         HealthDataType.TOTAL_CALORIES_BURNED,
         HealthDataType.ACTIVE_ENERGY_BURNED,
         HealthDataType.SPEED,

@@ -35,7 +35,7 @@ class LogOut extends StatelessWidget {
                     builder: (context) => ErrorDialog(
                       bgColor: color.dialogColors.bgColor,
                       title: 'Error',
-                      titleStyle: textStyle.body.sbBody14,
+                      titleStyle: textStyle.body.cDMBody16,
                       subtitle: 'Something went wrong',
                       subStyle: textStyle.body.rBody14,
                       buttonText: locale.yes,
@@ -49,14 +49,14 @@ class LogOut extends StatelessWidget {
                 return CustomDialog(
                   bgColor: color.dialogColors.bgColor,
                   title: locale.log_out_title,
-                  titleStyle: textStyle.body.sbBody14
-                      .copyWith(color: color.textColors.textWarmBlack),
+                  titleStyle: textStyle.body.cDSBBody18
+                      .copyWith(color: color.textColors.textBrand700),
                   subtitle: locale.log_out_subtitle,
-                  subStyle: textStyle.body.rBody12
-                      .copyWith(color: color.textColors.textWarmBlack),
+                  subStyle: textStyle.body.cDMBody16
+                      .copyWith(color: color.textColors.textBrand700),
                   rightText: locale.yes,
                   leftText: locale.no,
-                  buttonBgColor: color.dialogColors.buttonBgColor,
+                  buttonBgColor: color.textColors.textBrand700,
                   leftButton: back,
                   rightButton: () => context.read<LogOutBloc>().add(
                         SetLogOutEvent(),
