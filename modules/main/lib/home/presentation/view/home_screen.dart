@@ -238,7 +238,7 @@ class _HomeScreenState extends State<HomeScreen> {
                         onPressed: () {
                           showDialog(
                             fullscreenDialog: true,
-                            barrierColor: Colors.black.withValues(alpha: 0.6),
+                            barrierColor: Colors.black.withValues(alpha: 0.4),
                             context: context,
                             builder: (context) => AIQuicker(
                               goBack: () => widget.router.back(context),

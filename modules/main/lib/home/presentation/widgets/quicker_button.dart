@@ -40,8 +40,8 @@ class QuickerButton extends StatelessWidget {
         child: ClipRRect(
           borderRadius: radius,
           child: BackdropFilter(
-            // Размываем то, что под кнопкой — суть frosted glass.
-            filter: ImageFilter.blur(sigmaX: 18, sigmaY: 18),
+         
+            filter: ImageFilter.blur(sigmaX: 6, sigmaY: 6),
             child: DecoratedBox(
               decoration: BoxDecoration(
                 borderRadius: radius,

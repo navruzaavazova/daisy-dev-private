@@ -831,6 +831,10 @@ class $AssetsImagesGen {
   AssetGenImage get settingImage =>
       const AssetGenImage('assets/images/setting_image.png');
 
+  /// File path: assets/images/smart_watch.png
+  AssetGenImage get smartWatch =>
+      const AssetGenImage('assets/images/smart_watch.png');
+
   /// File path: assets/images/voice_access.png
   AssetGenImage get voiceAccess =>
       const AssetGenImage('assets/images/voice_access.png');
@@ -922,6 +926,7 @@ class $AssetsImagesGen {
     relaxDark,
     relaxationFrame,
     settingImage,
+    smartWatch,
     voiceAccess,
     voiceCustomCalendar,
     voiceEasiest,

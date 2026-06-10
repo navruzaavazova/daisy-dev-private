@@ -14,6 +14,18 @@ class AccountOptionsScreen extends StatefulWidget {
 }
 
 class _AccountOptionsScreenState extends State<AccountOptionsScreen> {
+  static const _helpSupportFormUrl =
+      'https://docs.google.com/spreadsheets/d/1lbVy5L-o5V1Jg4d8UOAGQ3pOi8W-Hia8AOzoFdLubwo/edit?usp=sharing';
+
+  Future<void> _openHelpSupport() async {
+    final opened = await AppUrlLauncher.open(_helpSupportFormUrl);
+    if (!opened && mounted) {
+      ScaffoldMessenger.of(context).showSnackBar(
+        const SnackBar(content: Text('Could not open the support form')),
+      );
+    }
+  }
+
   @override
   void initState() {
     super.initState();
@@ -165,6 +177,16 @@ class _AccountOptionsScreenState extends State<AccountOptionsScreen> {
                             color.textColors.textRed400,
                             BlendMode.srcIn,
                           ),
+                        ),
+                      ),
+                      AccountButton(
+                        onTap: _openHelpSupport,
+                        title: 'Help and Support',
+                        subtitle: 'Help and Support',
+                        icon: asset.icHeadphone.svg(
+                          width: 24.w,
+                          height: 24.h,
+                          color: color.bgColors.bgBlack,
                         ),
                       ),
                     ],

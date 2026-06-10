@@ -14,6 +14,8 @@ class SettingsScreen extends StatefulWidget {
 }
 
 class _SettingsScreenState extends State<SettingsScreen> {
+
+
   @override
   Widget build(BuildContext context) {
     final color = context.themes.colors;
@@ -102,8 +104,8 @@ class _SettingsScreenState extends State<SettingsScreen> {
                       ),
                     ),
                     AccountButton(
-                      // TODO: подставить навигацию на экран Help & Support, когда появится
-                      onTap: () => widget.router.navigateToHelpSupport(context),
+                      // TODO: реализовать ссылку для поддержки
+                      onTap: (){},
                       title: 'Help and Support',
                       subtitle: 'Help and Support',
                       icon: asset.icHeadphone.svg(
