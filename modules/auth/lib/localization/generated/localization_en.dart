@@ -275,7 +275,7 @@ class L10nEn extends L10n {
   String get signInOurApplication => 'Sign in to our application now';
 
   @override
-  String get whatYourName => 'What’s yourname?';
+  String get whatYourName => 'What’s your name?';
 
   @override
   String get youCanSpeakYourAge =>

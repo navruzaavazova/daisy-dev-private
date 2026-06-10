@@ -607,7 +607,7 @@ abstract class L10n {
   /// No description provided for @whatYourName.
   ///
   /// In en, this message translates to:
-  /// **'What’s yourname?'**
+  /// **'What’s your name?'**
   String get whatYourName;
 
   /// No description provided for @youCanSpeakYourAge.
