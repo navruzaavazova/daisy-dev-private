@@ -79,6 +79,7 @@ class AIQuicker extends StatelessWidget {
               borderRadius: 40.r,
               height: 64.h,
               width: 64.w,
+              borderColor: color.button.bgSecondary.withValues(alpha: 0.3),
               glassColor: const Color(0xffB1FFBC).withValues(
                 alpha: 0.3,
               ),

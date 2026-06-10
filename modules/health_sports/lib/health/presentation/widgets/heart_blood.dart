@@ -1,3 +1,5 @@
+import 'dart:ui';
+
 import 'package:common_base/common_base.dart';
 import 'package:flutter/material.dart';
 import 'package:health_sports/health_sports.dart';
@@ -24,52 +26,60 @@ class HeartBlood extends StatelessWidget {
       spacing: 12.w,
       children: [
         Expanded(
-          child: GlowingButton(
-            onPressed: null,
-            borderRadius: 39.r,
-            height: 159.h,
-            width: double.infinity,
-            glassColor: color.button.heartGreen.withValues(
-              alpha: 0.1,
-            ),
-            child: Padding(
-              padding: EdgeInsets.symmetric(
-                horizontal: 18.w,
-                vertical: 10.h,
-              ),
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: [
-                  FitIcon(
-                    icon: icon.icCardiogram,
-                    size: 24.w,
-                    padding: 19.w,
-                    borderRadius: 31.r,
+          child: ClipRRect(
+            borderRadius: BorderRadius.circular(4),
+            child: RepaintBoundary(
+              child: BackdropFilter(
+                filter: ImageFilter.blur(sigmaX: 4, sigmaY: 4), // меньше
+                child: GlowingButton(
+                  onPressed: null,
+                  borderRadius: 39.r,
+                  height: 159.h,
+                  width: double.infinity,
+                  glassColor: color.button.heartGreen.withValues(
+                    alpha: 0.1,
                   ),
-                  Spacer(),
-                  Text(
-                    locale.heartPressure,
-                    style: textStyle.body.sfRBody16,
+                  child: Padding(
+                    padding: EdgeInsets.symmetric(
+                      horizontal: 18.w,
+                      vertical: 10.h,
+                    ),
+                    child: Column(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
+                        FitIcon(
+                          icon: icon.icCardiogram,
+                          size: 24.w,
+                          padding: 19.w,
+                          borderRadius: 31.r,
+                        ),
+                        Spacer(),
+                        Text(
+                          locale.heartPressure,
+                          style: textStyle.body.sfRBody16,
+                        ),
+                        MetricRichText(
+                          spacing: 1.w,
+                          parts: [
+                            MetricTextPart(
+                              text: heartRate,
+                              style: textStyle.body.oRBody12.copyWith(
+                                fontSize: 32.sp,
+                              ),
+                            ),
+                            MetricTextPart(
+                              text: ' bpm',
+                              style: textStyle.body.oRBody12.copyWith(
+                                fontSize: 20.sp,
+                                color: color.textColors.textSoft400,
+                              ),
+                            ),
+                          ],
+                        )
+                      ],
+                    ),
                   ),
-                  MetricRichText(
-                    spacing: 1.w,
-                    parts: [
-                      MetricTextPart(
-                        text: heartRate,
-                        style: textStyle.body.oRBody12.copyWith(
-                          fontSize: 32.sp,
-                        ),
-                      ),
-                      MetricTextPart(
-                        text: ' bpm',
-                        style: textStyle.body.oRBody12.copyWith(
-                          fontSize: 20.sp,
-                          color: color.textColors.textSoft400,
-                        ),
-                      ),
-                    ],
-                  )
-                ],
+                ),
               ),
             ),
           ),
@@ -80,7 +90,7 @@ class HeartBlood extends StatelessWidget {
             borderRadius: 39.r,
             height: 159.h,
             width: double.infinity,
-            glassColor: color.button.bloodWhite.withValues(
+            glassColor: color.button.bgSub300.withValues(
               alpha: 0.8,
             ),
             child: Padding(

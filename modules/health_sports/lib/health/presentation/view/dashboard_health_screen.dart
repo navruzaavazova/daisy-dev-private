@@ -319,7 +319,9 @@ class _DashboardHealthScreenState extends State<DashboardHealthScreen> {
                                 steps: hasNativeData ? metrics.steps : null,
                                 distance: hasNativeData ? metrics.distance : null,
                                 bm: hasNativeData ? metrics.bm : null,
-                                tempo: hasNativeData ? metrics.tempo : null,
+                                // metrics.tempo — скорость в м/с, переводим в км/ч.
+                                tempo: hasNativeData && metrics.tempo != null ? metrics.tempo! * 3.6 : null,
+                                tempoUnit: ' km/h',
                               ),
                       ),
                       Stack(

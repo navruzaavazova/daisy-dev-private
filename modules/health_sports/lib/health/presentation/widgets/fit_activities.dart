@@ -11,7 +11,8 @@ class FitActivities extends StatelessWidget {
     this.kcal,
     this.steps,
     this.distance,
-    this.isMeters
+    this.isMeters,
+    this.tempoUnit = '/50',
   });
 
   final double? bm;
@@ -21,6 +22,10 @@ class FitActivities extends StatelessWidget {
   final double? steps;
   final double? distance;
   final bool? isMeters;
+
+  /// Подпись к значению tempo. Native передаёт ' km/h' (скорость), external —
+  /// оставляет дефолт '/50' (whoop strain).
+  final String tempoUnit;
 
   static const _defaultBm = 0.0;
   static const _defaultTempo = 0.0;
@@ -80,7 +85,7 @@ class FitActivities extends StatelessWidget {
                           text: _formatNumber(tempo ?? _defaultTempo),
                           style: valueStyle,
                         ),
-                        MetricTextPart(text: '/50', style: unitStyle),
+                        MetricTextPart(text: tempoUnit, style: unitStyle),
                       ],
                       label: locale.tempo,
                       labelStyle: unitStyle,
