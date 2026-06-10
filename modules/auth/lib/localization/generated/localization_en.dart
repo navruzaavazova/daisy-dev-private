@@ -288,6 +288,21 @@ class L10nEn extends L10n {
   String get youCanTypeYourAge => 'You can type your age.';
 
   @override
+  String get voiceRecognizing => 'Recognizing...';
+
+  @override
+  String get voiceErrorMicPermission =>
+      'Microphone access is needed to capture your age by voice.';
+
+  @override
+  String get voiceErrorNotRecognized =>
+      'Couldn\'t catch your age, please try again.';
+
+  @override
+  String get voiceErrorTranscription =>
+      'Something went wrong, please try again.';
+
+  @override
   String get voice => 'Voice';
 
   @override

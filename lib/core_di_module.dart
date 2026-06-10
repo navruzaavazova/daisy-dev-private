@@ -151,5 +151,6 @@ class CoreDiModule extends BaseDiModule {
     const PushNotificationDiModule().initModule(getIt);
     const ProfileDiModule().initModule(getIt);
     const SignUpFormDiModule().initModule(getIt);
+    const VoiceAgeDiModule().initModule(getIt);
   }
 }

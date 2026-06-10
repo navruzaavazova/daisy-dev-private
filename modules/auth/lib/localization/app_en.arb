@@ -103,6 +103,10 @@
   "youCanSpeakYourAge": "You can speak your age. While we capture it via voice!",
   "listening": "Listening...",
   "youCanTypeYourAge": "You can type your age.",
+  "voiceRecognizing": "Recognizing...",
+  "voiceErrorMicPermission": "Microphone access is needed to capture your age by voice.",
+  "voiceErrorNotRecognized": "Couldn't catch your age, please try again.",
+  "voiceErrorTranscription": "Something went wrong, please try again.",
   "voice": "Voice",
   "youCanType": "You can type if you want.",
 
