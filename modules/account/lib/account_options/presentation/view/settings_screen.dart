@@ -102,6 +102,16 @@ class _SettingsScreenState extends State<SettingsScreen> {
                       ),
                     ),
                     AccountButton(
+                      onTap: () => widget.router.navigateToCalendarSync(context),
+                      title: 'Calendar Sync',
+                      subtitle: 'Sync work tasks & family meet-ups',
+                      icon: Icon(
+                        Icons.event_available_outlined,
+                        size: 24.w,
+                        color: color.bgColors.bgBlack,
+                      ),
+                    ),
+                    AccountButton(
                       // TODO: подставить навигацию на экран Help & Support, когда появится
                       onTap: () => widget.router.navigateToHelpSupport(context),
                       title: 'Help and Support',

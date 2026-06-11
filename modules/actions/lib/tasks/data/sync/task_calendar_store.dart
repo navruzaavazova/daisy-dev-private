@@ -2,36 +2,30 @@ import 'dart:convert';
 
 import 'package:common_base/common_base.dart';
 
-/// Persists the work-task ↔ calendar sync state locally:
-///  • whether mirroring is enabled,
-///  • the chosen target calendar id,
+/// Persists the work-task ↔ calendar link map locally:
 ///  • a map of task id → "calendarId|eventId" so we can later edit/delete the
 ///    mirrored event.
 ///
-/// Local-only by design — the backend task schema has no external-event-id
-/// field yet, so links live on the device.
+/// The sync *preference* (whether work mirroring is on + which calendar to
+/// write into) lives in the shared [CalendarSyncStore], managed from the
+/// Calendar Sync settings screen — [isEnabled]/[targetCalendarId] just forward
+/// to it. Local-only by design — the backend task schema has no
+/// external-event-id field yet, so links live on the device.
 class TaskCalendarStore {
-  TaskCalendarStore({required LocalStorage localStorage})
-      : _localStorage = localStorage;
+  TaskCalendarStore({
+    required LocalStorage localStorage,
+    required CalendarSyncStore syncStore,
+  })  : _localStorage = localStorage,
+        _syncStore = syncStore;
 
   final LocalStorage _localStorage;
+  final CalendarSyncStore _syncStore;
 
   static const _sep = '|';
 
-  bool get isEnabled =>
-      _localStorage.getBool(LocalStorageKey.workCalendarSyncEnabled) ?? false;
+  bool get isEnabled => _syncStore.workEnabled;
 
-  String? get targetCalendarId =>
-      _localStorage.getString(LocalStorageKey.workCalendarSyncTargetId);
-
-  Future<void> setEnabled(bool value) =>
-      _localStorage.setBool(LocalStorageKey.workCalendarSyncEnabled, value);
-
-  Future<void> setTarget(String calendarId) =>
-      _localStorage.setString(
-        LocalStorageKey.workCalendarSyncTargetId,
-        calendarId,
-      );
+  String? get targetCalendarId => _syncStore.targetCalendarId;
 
   /// The (calendarId, eventId) the task was mirrored into, or null.
   ({String calendarId, String eventId})? linkFor(int taskId) {

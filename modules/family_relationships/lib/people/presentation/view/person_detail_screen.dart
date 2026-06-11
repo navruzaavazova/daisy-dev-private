@@ -7,8 +7,7 @@ import 'package:family_relationships/people/presentation/bloc/person_interaction
 import 'package:family_relationships/people/presentation/router/person_detail_router.dart';
 import 'package:flutter/material.dart';
 
-/// Person (member) detail — profile, contact details, interaction history and
-/// notes, loaded from `GET /relationships/people/{id}/`.
+
 class PersonDetailScreen extends StatelessWidget {
   const PersonDetailScreen({
     required this.personId,
@@ -20,11 +19,7 @@ class PersonDetailScreen extends StatelessWidget {
   });
 
   final int personId;
-
-  /// Top-bar title (the group the member was opened from, e.g. "Parents").
   final String title;
-
-  /// Optional relation label shown under the name (e.g. "Mother").
   final String? relation;
 
   final PersonDetailRouter router;
@@ -682,6 +677,7 @@ class _NotesField extends StatelessWidget {
           TextField(
             controller: controller,
             focusNode: focusNode,
+            readOnly: true,
             maxLines: 4,
             minLines: 3,
             style: textStyles.body.rBody16
@@ -693,18 +689,6 @@ class _NotesField extends StatelessWidget {
               hintStyle: textStyles.body.rBody16
                   .copyWith(color: colors.textColors.textGrey700),
             ),
-          ),
-          SizedBox(height: 8.h),
-          // TODO(wire): persist notes (PATCH) + voice input.
-          Container(
-            width: 44.r,
-            height: 44.r,
-            alignment: Alignment.center,
-            decoration: BoxDecoration(
-              color: colors.containerColors.pastelBgColor,
-              shape: BoxShape.circle,
-            ),
-            child: Icon(Icons.mic, size: 22.sp, color: colors.bgColors.bgWhite),
           ),
         ],
       ),

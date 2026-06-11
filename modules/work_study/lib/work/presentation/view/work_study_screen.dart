@@ -242,7 +242,6 @@ class _WorkStudyScreenState extends State<WorkStudyScreen> {
                       tapPlus: () =>
                           widget.router.navigateToTasksInteraction(context),
                       tapCalendar: _openCalendar,
-                      tapSync: () => showWorkCalendarSyncSheet(context),
                       weekController: _weekController,
                       basePage: _basePage,
                       baseMonday: _baseMonday,
@@ -324,7 +323,6 @@ class _BarsCard extends StatelessWidget {
     required this.title,
     required this.tapPlus,
     required this.tapCalendar,
-    required this.tapSync,
     required this.weekController,
     required this.basePage,
     required this.baseMonday,
@@ -336,7 +334,6 @@ class _BarsCard extends StatelessWidget {
   final String title;
   final VoidCallback tapPlus;
   final VoidCallback tapCalendar;
-  final VoidCallback tapSync;
   final PageController weekController;
   final int basePage;
   final DateTime baseMonday;
@@ -365,7 +362,6 @@ class _BarsCard extends StatelessWidget {
                 title: title,
                 tapPlus: tapPlus,
                 tapCalendar: tapCalendar,
-                tapSync: tapSync,
               ),
             ),
             SingleLine(

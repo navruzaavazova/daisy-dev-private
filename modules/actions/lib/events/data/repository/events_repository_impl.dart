@@ -48,6 +48,7 @@ class EventsRepositoryImpl implements EventsRepository {
   }) async {
     final result =
         await _eventsRemoteDataSource.getEventsList(EventsQueryRequestDto(
+      q: query?.q,
       startDateTo: query?.startDateTo,
       ordering: query?.ordering,
       startDateFrom: query?.startDateFrom,

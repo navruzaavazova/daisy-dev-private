@@ -2,41 +2,29 @@ import 'dart:convert';
 
 import 'package:common_base/common_base.dart';
 
-/// Persists meet-up ↔ device-calendar state locally:
-///  • the sync preference (whether to mirror + which calendar), so the Plan
-///    Meet-up screen doesn't ask every time;
+/// Persists the meet-up ↔ device-calendar link map locally:
 ///  • a map of backend event id → "calendarId|deviceEventId" so a mirrored
 ///    event can later be removed from the device calendar (on complete/delete).
 ///
-/// Local-only by design — the backend event has no device-event-id field.
+/// The sync *preference* (whether family mirroring is on + which calendar to
+/// write into) lives in the shared [CalendarSyncStore], managed from the
+/// Calendar Sync settings screen — [isEnabled]/[targetCalendarId] just forward
+/// to it. Local-only by design — the backend event has no device-event-id field.
 class MeetUpCalendarStore {
-  const MeetUpCalendarStore({required LocalStorage localStorage})
-      : _localStorage = localStorage;
+  const MeetUpCalendarStore({
+    required LocalStorage localStorage,
+    required CalendarSyncStore syncStore,
+  })  : _localStorage = localStorage,
+        _syncStore = syncStore;
 
   final LocalStorage _localStorage;
+  final CalendarSyncStore _syncStore;
 
   static const _sep = '|';
 
-  bool get isEnabled =>
-      _localStorage.getBool(LocalStorageKey.meetUpCalendarSyncEnabled) ?? false;
+  bool get isEnabled => _syncStore.familyEnabled;
 
-  String? get targetCalendarId =>
-      _localStorage.getString(LocalStorageKey.meetUpCalendarSyncTargetId);
-
-  Future<void> save({required bool enabled, String? calendarId}) async {
-    await _localStorage.setBool(
-      LocalStorageKey.meetUpCalendarSyncEnabled,
-      enabled,
-    );
-    // Keep the last chosen calendar even when disabled, so re-enabling restores
-    // the prior target.
-    if (calendarId != null && calendarId.isNotEmpty) {
-      await _localStorage.setString(
-        LocalStorageKey.meetUpCalendarSyncTargetId,
-        calendarId,
-      );
-    }
-  }
+  String? get targetCalendarId => _syncStore.targetCalendarId;
 
   /// The (calendarId, deviceEventId) a meet-up was mirrored into, or null.
   ({String calendarId, String deviceEventId})? linkFor(int eventId) {

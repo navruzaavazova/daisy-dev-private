@@ -32,5 +32,6 @@
   "language": "Language",
   "subscription": "Subscription",
   "exports": "Exports",
-  "logout": "Logout"
+  "logout": "Logout",
+  "comingSoon": "Coming soon"
 }

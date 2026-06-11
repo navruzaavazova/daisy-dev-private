@@ -1,12 +1,6 @@
 import 'package:flutter/material.dart';
 
-/// Quick-suggestion chips shown on the Plan Meet-up screen. Each carries its
-/// own label + glyph; [apiValue] is the token sent to the backend later.
-///
-/// Picking a suggestion is optional — it just pre-fills the meet-up
-/// description with [description] (the API has no dedicated field for it).
 enum MeetUpSuggestion {
-  // TODO(l10n): move labels/descriptions into the family locale.
   coffeeShop('Coffee Shop', 'coffee_shop', Icons.local_cafe_outlined,
       'Meeting at a coffee shop'),
   restaurant('Restaurant', 'restaurant', Icons.restaurant_outlined,
@@ -30,7 +24,5 @@ enum MeetUpSuggestion {
   final String label;
   final String apiValue;
   final IconData icon;
-
-  /// Natural-language description used to pre-fill the notes/description field.
   final String description;
 }

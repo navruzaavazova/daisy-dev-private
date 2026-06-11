@@ -1,5 +1,4 @@
 import 'dart:ui';
-
 import 'package:account/account.dart';
 import 'package:actions/actions.dart';
 import 'package:auth/auth.dart';
@@ -12,6 +11,9 @@ import 'package:flutter/material.dart';
 import 'package:main/main.dart';
 import 'package:network/network.dart';
 import 'package:notification/notification.dart';
+
+
+const _hiddenMeetupStatuses = {'completed', 'deleted', 'cancelled'};
 
 class HomeScreen extends StatefulWidget {
   const HomeScreen({super.key, required this.router, required this.skipVerify});
@@ -29,12 +31,10 @@ class _HomeScreenState extends State<HomeScreen> {
 
   double get _workDonePercent => _workTotal > 0 ? (_workDone / _workTotal) * 100 : 0;
 
-  // Family card data from the relationships dashboard (/relationships/dashboard/):
-  // weekly interaction target vs actual. Progress = actual/target, pending = the
-  // remaining interactions to hit the week's target.
-  int _familyPending = 0;
   double _familyPercent = 0;
   double _familyTarget = 0;
+
+  int _familyMeetups = 0;
 
   @override
   void initState() {
@@ -48,6 +48,7 @@ class _HomeScreenState extends State<HomeScreen> {
       _loadCategoryStats();
       _loadWorkTaskStats();
       _loadFamilyDashboard();
+      _loadFamilyMeetups();
     });
   }
 
@@ -66,23 +67,20 @@ class _HomeScreenState extends State<HomeScreen> {
         .add(SetCategoryStatsEvent(startTime: week.start, endTime: week.end));
   }
 
-  /// Profile name + photo for the header avatars. Cache-first: the bloc emits
-  /// the locally persisted profile instantly, then refreshes from the network.
+
   void _loadProfile() {
     context.read<GetProfileInfoBloc>().add(SetGetProfileInfoEvent());
   }
 
-  /// Refresh everything the dashboard shows. Wired to [Updater.onResume].
+
   void _refreshOnReturn() {
     _loadProfile();
     _loadCategoryStats();
     _loadWorkTaskStats();
     _loadFamilyDashboard();
+    _loadFamilyMeetups();
   }
 
-  // Family card: weekly relationship activity from /relationships/dashboard/.
-  // Built directly off the global ApiService (the dashboard DI is scoped to the
-  // family screens, so it isn't in GetIt here) to reuse the existing parsing.
   Future<void> _loadFamilyDashboard() async {
     final week = _thisWeek;
     final useCase = GetDashboardUseCase(
@@ -105,12 +103,34 @@ class _HomeScreenState extends State<HomeScreen> {
           target += d.target;
           actual += d.actual;
         }
-        final remaining = target - actual;
         setState(() {
           _familyTarget = target;
           _familyPercent = target > 0 ? ((actual / target) * 100).clamp(0, 100).toDouble() : 0;
-          _familyPending = remaining > 0 ? remaining.round() : 0;
         });
+      },
+    );
+  }
+
+  Future<void> _loadFamilyMeetups() async {
+    final result = await GetIt.I<GetEventsListUseCase>()(
+      EventQueryUseCaseParams(
+        category: '3',
+        ordering: '-start_time',
+        pageSize: 50,
+        page: 1,
+      ),
+    );
+    if (!mounted) return;
+    result.fold(
+      onFailure: (_) {},
+      onSuccess: (data) {
+        final now = DateTime.now();
+        final count = data.results.where((e) {
+          final start = e.startTime;
+          if (start == null || start.isBefore(now)) return false;
+          return !_hiddenMeetupStatuses.contains(e.status?.toLowerCase());
+        }).length;
+        setState(() => _familyMeetups = count);
       },
     );
   }
@@ -154,6 +174,8 @@ class _HomeScreenState extends State<HomeScreen> {
 
   String _pendingText(int n) => '$n Pending ${n == 1 ? 'Task' : 'Tasks'}';
 
+  String _meetupsText(int n) => '$n Upcoming ${n == 1 ? 'Meetup' : 'Meetups'}';
+
   String _pendingLabel(CategoryStatsResponseModel? stat) => _pendingText(stat?.notCompleted ?? 0);
 
   double _percentFor(CategoryStatsResponseModel? stat) {
@@ -174,14 +196,11 @@ class _HomeScreenState extends State<HomeScreen> {
     final boldStyle = textStyle.body.cDSBBody24;
     final lightStyle = textStyle.body.cDRBody24;
 
-    // Name + photo for the header avatars, sourced from the cache-first
-    // GetProfileInfoBloc (local storage first, then network refresh).
+
     final profile = context.watch<GetProfileInfoBloc>().state.profile;
     final profilePhoto = profile?.profilePicture ?? '';
     final profileName = profile?.firstName ?? '';
 
-    // Per-category pending counts + completion % (this week). Rebuilds when the
-    // stats land; empty until then.
     final categoryStats = context.watch<CategoryStatsBloc>().state.categoryStats ??
         const <CategoryStatsResponseModel>[];
     final healthStat = _statFor(categoryStats, ['health', 'sport']);
@@ -397,7 +416,6 @@ class _HomeScreenState extends State<HomeScreen> {
                             SizedBox(height: 30.h),
                             DashboardIndicatorButton(
                               onPressed: () => widget.router.navigateToWork(context),
-                              //TODO: Поставить ограничение на процент, если 0<percent<10, то показывать 10%
                               percent: _workDonePercent,
                               color: color.button.orangeDash.withValues(alpha: 0.5),
                               height: 98.h,
@@ -441,7 +459,7 @@ class _HomeScreenState extends State<HomeScreen> {
                               height: 98.h,
                               borderRadius: 20.r,
                               title: locale.family,
-                              subtitle: _pendingText(_familyPending),
+                              subtitle: _meetupsText(_familyMeetups),
                               icon: image.family.image(width: 36.w, height: 36.h),
                               child: trailing(
                                 _familyTarget.round(),
@@ -451,7 +469,9 @@ class _HomeScreenState extends State<HomeScreen> {
                             ),
                             SizedBox(height: 12.h),
                             DashboardIndicatorButton(
-                              onPressed: () => widget.router.navigateToLeisure(context),
+                              comingSoon: true,
+                              comingSoonLabel: locale.comingSoon,
+                              onPressed: () {},
                               percent: _percentFor(relaxStat),
                               color: color.button.blueDash.withValues(alpha: 0.5),
                               height: 98.h,

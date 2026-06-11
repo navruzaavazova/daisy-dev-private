@@ -35,10 +35,11 @@ class _PlanMeetUpScreenState extends State<PlanMeetUpScreen> {
   MeetUpSuggestion? _suggestion;
   List<Person> _attendees = const [];
 
-  /// Optional device-calendar mirroring (Apple / a synced Google calendar).
-  /// When [_syncToCalendar] is on, the meet-up is also written to
-  /// [_calendarId] after it's created on the backend. Both are seeded from (and
-  /// saved back to) [_calendarStore] so the choice persists across meet-ups.
+  /// Optional device-calendar mirroring. Both are seeded once (in [initState])
+  /// from the app-wide preference in [_calendarStore] — managed from the
+  /// Calendar Sync settings screen, no longer per meet-up. When [_syncToCalendar]
+  /// is on, the meet-up is also written to [_calendarId] after the backend
+  /// creates it.
   final _calendarStore = GetIt.I<MeetUpCalendarStore>();
   bool _syncToCalendar = false;
   String? _calendarId;
@@ -147,27 +148,6 @@ class _PlanMeetUpScreenState extends State<PlanMeetUpScreen> {
     setState(() => _attendees = result);
   }
 
-  Future<void> _openCalendarSync() async {
-    final result = await showCalendarSyncSheet(
-      context,
-      enabled: _syncToCalendar,
-      calendarId: _calendarId,
-      title: 'Add to calendar',
-      subtitle: 'Save this meet-up to a calendar on your phone.',
-      toggleLabel: 'Save to calendar',
-    );
-    if (!mounted || result == null) return;
-    setState(() {
-      _syncToCalendar = result.enabled;
-      _calendarId = result.calendarId;
-    });
-    // Remember the choice so the next meet-up defaults to it.
-    await _calendarStore.save(
-      enabled: result.enabled,
-      calendarId: result.calendarId,
-    );
-  }
-
   /// Best-effort mirror of the just-created meet-up into the chosen device
   /// calendar. Permission was already granted when the user picked a calendar,
   /// so a failure here shouldn't block the (already-saved) meet-up. The created
@@ -254,24 +234,6 @@ class _PlanMeetUpScreenState extends State<PlanMeetUpScreen> {
       appBar: MainTopBar(
         title: _isEdit ? 'Edit Meet-up' : locale.planMeetUp,
         onBackPressed: () => widget.router.back(context),
-        // Calendar mirroring only applies when creating a meet-up.
-        icon: _isEdit
-            ? null
-            : GestureDetector(
-                behavior: HitTestBehavior.opaque,
-                onTap: _openCalendarSync,
-                child: Center(
-                  child: Icon(
-                    _syncToCalendar
-                        ? Icons.event_available_rounded
-                        : Icons.calendar_month_outlined,
-                    size: 20.sp,
-                    color: _syncToCalendar
-                        ? colors.textColors.textBrand700
-                        : colors.textColors.textGrey800,
-                  ),
-                ),
-              ),
       ),
       body: BlocListener<PlanMeetUpBloc, PlanMeetUpState>(
         listenWhen: (prev, curr) => prev.status != curr.status,
@@ -653,7 +615,7 @@ class _SuggestionChip extends StatelessWidget {
   Widget build(BuildContext context) {
     final colors = context.themes.colors;
     final accent = colors.textColors.textTertiary600;
-    final radius = BorderRadius.circular(40.r);
+    final radius = BorderRadius.circular(100.r);
 
     return Material(
       color: isSelected

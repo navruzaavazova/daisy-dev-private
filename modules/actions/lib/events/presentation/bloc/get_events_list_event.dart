@@ -22,6 +22,22 @@ class FetchEventsListEvent extends GetEventsListEvent {
   final int? page;
 }
 
+/// Resets the list to page 1 for a new search [q]. Handled with a
+/// debounce+restartable transformer so rapid typing issues at most one request
+/// after the user pauses (see [GetEventsListBloc]).
+class SearchEventsListEvent extends GetEventsListEvent {
+  const SearchEventsListEvent({
+    this.q,
+    this.category,
+    this.ordering,
+    this.pageSize,
+  });
+  final String? q;
+  final String? category;
+  final String? ordering;
+  final int? pageSize;
+}
+
 class FetchEventsListWithUpdateEvent extends GetEventsListEvent {
   const FetchEventsListWithUpdateEvent({
     this.category,

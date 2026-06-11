@@ -93,7 +93,10 @@ class FamilyDiModule extends BaseDiModule {
     );
 
     getIt.registerFactory<MeetUpCalendarStore>(
-      () => MeetUpCalendarStore(localStorage: getIt<LocalStorage>()),
+      () => MeetUpCalendarStore(
+        localStorage: getIt<LocalStorage>(),
+        syncStore: getIt<CalendarSyncStore>(),
+      ),
     );
 
     getIt.registerFactory<DashboardRemoteDataSource>(
