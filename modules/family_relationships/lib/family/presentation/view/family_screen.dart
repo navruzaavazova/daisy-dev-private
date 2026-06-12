@@ -12,11 +12,12 @@ class FamilyScreen extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final colors = context.themes.colors;
+    final locale = context.familyLocale;
 
     return Scaffold(
       backgroundColor: colors.bgColors.bgWeak50,
       appBar: MainTopBar(
-        title: 'Family',
+        title: locale.family,
         onBackPressed: () => router.navigateToBack(context),
         icon: GestureDetector(
           behavior: HitTestBehavior.opaque,
@@ -41,7 +42,7 @@ class FamilyScreen extends StatelessWidget {
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                _SectionTitle('Activity Level'),
+                _SectionTitle(locale.activityLevel),
                 SizedBox(height: 16.h),
                 const _ActivityCard(),
                 SizedBox(height: 16.h),
@@ -50,7 +51,7 @@ class FamilyScreen extends StatelessWidget {
                 ),
                 SizedBox(height: 26.h),
                 _SectionHeader(
-                  title: 'Relationships',
+                  title: locale.relationships,
                 ),
                 SizedBox(height: 16.h),
                 _RelationshipsSection(
@@ -62,8 +63,8 @@ class FamilyScreen extends StatelessWidget {
                 ),
                 SizedBox(height: 26.h),
                 _SectionHeader(
-                  title: 'Upcoming Events',
-                  action: 'See All',
+                  title: locale.upcomingEvents,
+                  action: locale.seeAll,
                   onActionTap: () => router.navigateToEventsList(context),
                 ),
                 SizedBox(height: 16.h),
@@ -173,6 +174,7 @@ class _ActivityCard extends StatelessWidget {
   Widget build(BuildContext context) {
     final colors = context.themes.colors;
     final textStyles = context.themes.textStyles;
+    final locale = context.familyLocale;
     return BlocBuilder<DashboardBloc, DashboardState>(
       builder: (context, state) {
         final bloc = context.read<DashboardBloc>();
@@ -189,14 +191,14 @@ class _ActivityCard extends StatelessWidget {
                       crossAxisAlignment: CrossAxisAlignment.start,
                       children: [
                         Text(
-                          'Activity',
+                          locale.activity,
                           style: textStyles.body.sbBody16.copyWith(
                             color: colors.textColors.textStaticBlack,
                           ),
                         ),
                         SizedBox(height: 2.h),
                         Text(
-                          'Weekly',
+                          locale.weekly,
                           style: textStyles.body.rBody12.copyWith(
                             color: colors.textColors.textGrey700,
                           ),
@@ -228,7 +230,7 @@ class _ActivityCard extends StatelessWidget {
                   height: 180.h,
                   child: Center(
                     child: Text(
-                      'No activity this week.',
+                      locale.noActivityThisWeek,
                       style: textStyles.body.rBody14.copyWith(
                         color: colors.textColors.textGrey700,
                       ),
@@ -245,7 +247,7 @@ class _ActivityCard extends StatelessWidget {
   }
 }
 
-/// "MMM d - d" within a month, "MMM d - MMM d" across months.
+
 String _weekLabel(DateTime weekStart) {
   final end = weekStart.add(const Duration(days: 6));
   final start = DateFormat('MMM d').format(weekStart);
@@ -264,7 +266,6 @@ class _WeekNavigator extends StatelessWidget {
   final String label;
   final VoidCallback onPrev;
 
-  /// Null disables the arrow (e.g. can't navigate to a future week).
   final VoidCallback? onNext;
 
   @override
@@ -374,8 +375,7 @@ class _ActivityChart extends StatelessWidget {
   }
 }
 
-/// A single two-tone bar: a light "target" column with a saturated "actual"
-/// segment anchored to the bottom. Factors are 0..1 of the chart height.
+
 class _ActivityBar extends StatelessWidget {
   const _ActivityBar({required this.targetFactor, required this.actualFactor});
 
@@ -424,40 +424,40 @@ class _MeetupCard extends StatelessWidget {
   Widget build(BuildContext context) {
     final colors = context.themes.colors;
     final textStyles = context.themes.textStyles;
-    return _Card(
-      padding: EdgeInsets.symmetric(horizontal: 18.w, vertical: 16.h),
-      child: Row(
-        children: [
-          Expanded(
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                Text(
-                  'Meetup',
-                  style: textStyles.body.sbBody16.copyWith(
-                    color: colors.textColors.textStaticBlack,
+    final locale = context.familyLocale;
+    return GestureDetector(
+      onTap: onPlanTap,
+      child: _Card(
+        padding: EdgeInsets.symmetric(horizontal: 18.w, vertical: 16.h),
+        child: Row(
+          children: [
+            Expanded(
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Text(
+                    locale.meetup,
+                    style: textStyles.body.sbBody16.copyWith(
+                      color: colors.textColors.textStaticBlack,
+                    ),
                   ),
-                ),
-                SizedBox(height: 6.h),
-                Text(
-                  "You haven't connected with\nFamily in 2 weeks.",
-                  style: textStyles.body.rBody12.copyWith(
-                    color: colors.textColors.textGrey700,
-                    height: 1.35,
+                  SizedBox(height: 6.h),
+                  Text(
+                    locale.meetupDescription,
+                    style: textStyles.body.rBody12.copyWith(
+                      color: colors.textColors.textGrey700,
+                      height: 1.35,
+                    ),
                   ),
-                ),
-              ],
+                ],
+              ),
             ),
-          ),
-          SizedBox(width: 12.w),
-          GestureDetector(
-            behavior: HitTestBehavior.opaque,
-            onTap: onPlanTap,
-            child: Row(
+            SizedBox(width: 12.w),
+            Row(
               mainAxisSize: MainAxisSize.min,
               children: [
                 Text(
-                  'Plan Meet-up',
+                  locale.planMeetup,
                   style: textStyles.body.mBody14.copyWith(
                     color: colors.textColors.textStaticBlack,
                   ),
@@ -470,21 +470,16 @@ class _MeetupCard extends StatelessWidget {
                 ),
               ],
             ),
-          ),
-        ],
+          ],
+        ),
       ),
     );
   }
 }
 
-/// Relationships grid, driven by the shared [DashboardBloc]
-/// (`GET /relationships/dashboard/`). The API's `icon`/`color` are intentionally
-/// ignored — each card's icon and colour come from the design system (see
-/// [_styleFor]); `name` and `interaction_score` are surfaced.
+
 class _RelationshipsSection extends StatelessWidget {
   const _RelationshipsSection({required this.onGroupTap});
-
-  /// Called with the tapped relationship's group id + name.
   final void Function(int id, String name) onGroupTap;
 
   @override
@@ -495,23 +490,20 @@ class _RelationshipsSection extends StatelessWidget {
           return SizedBox(
             height: 344.h,
             child: const Center(
-              // Kept out of the semantics tree: an indeterminate spinner
-              // re-dirties semantics every frame, which trips the new
-              // semantics engine's parent-data check during transitions.
               child: ExcludeSemantics(child: CircularProgressIndicator()),
             ),
           );
         }
         if (state.hasError) {
           return _GridMessage(
-            text: 'Could not load relationships.',
+            text: context.familyLocale.couldNotLoadRelationships,
             onRetry: () =>
                 context.read<DashboardBloc>().add(const LoadDashboardEvent()),
           );
         }
         final relationships = state.data?.relationships ?? const [];
         if (relationships.isEmpty) {
-          return const _GridMessage(text: 'No relationship groups yet.');
+          return _GridMessage(text: context.familyLocale.noRelationshipGroups);
         }
         return _RelationshipsGrid(
           relationships: relationships,
@@ -522,13 +514,14 @@ class _RelationshipsSection extends StatelessWidget {
   }
 }
 
-/// Design-system icon + card colour for a group. Maps by name where we
-/// recognise it, otherwise cycles the palette so cards stay visually distinct.
+/// Design-system SVG icon + card colour for a group. Maps by name where we
+/// recognise it, otherwise cycles both the palette and the icon set so cards
+/// stay visually distinct.
 class _GroupStyle {
   const _GroupStyle(this.color, this.icon);
 
   final Color color;
-  final IconData icon;
+  final SvgGenImage icon;
 }
 
 _GroupStyle _styleFor(BuildContext context, String name, int index) {
@@ -541,22 +534,24 @@ _GroupStyle _styleFor(BuildContext context, String name, int index) {
   ];
   final color = palette[index % palette.length];
 
+  final icons = Assets.icons;
   final n = name.toLowerCase();
-  IconData icon;
+  SvgGenImage icon;
   if (n.contains('family')) {
-    icon = Icons.diversity_1;
+    icon = icons.icFamily;
   } else if (n.contains('parent')) {
-    icon = Icons.diversity_3;
+    icon = icons.icParents;
   } else if (n.contains('friend')) {
-    icon = Icons.groups;
+    // Asset filename is misspelled `ic_firends.svg`, so the getter is icFirends.
+    icon = icons.icFirends;
   } else if (n.contains('relativ')) {
-    icon = Icons.handshake;
+    icon = icons.icRelatives;
   } else {
-    icon = const [
-      Icons.diversity_1,
-      Icons.diversity_3,
-      Icons.groups,
-      Icons.handshake,
+    icon = [
+      icons.icFamily,
+      icons.icParents,
+      icons.icFirends,
+      icons.icRelatives,
     ][index % 4];
   }
   return _GroupStyle(color, icon);
@@ -625,12 +620,13 @@ class _RelationshipCard extends StatelessWidget {
   Widget build(BuildContext context) {
     final colors = context.themes.colors;
     final textStyles = context.themes.textStyles;
+
     return GestureDetector(
       behavior: HitTestBehavior.opaque,
       onTap: onTap,
       child: Container(
         height: 165.h,
-        padding: EdgeInsets.all(16.r),
+        padding: EdgeInsets.all(13.r),
         decoration: BoxDecoration(
           color: style.color,
           borderRadius: BorderRadius.circular(22.r),
@@ -640,20 +636,17 @@ class _RelationshipCard extends StatelessWidget {
         children: [
           Row(
             mainAxisAlignment: MainAxisAlignment.spaceBetween,
+            crossAxisAlignment: CrossAxisAlignment.start,
             children: [
               Container(
-                width: 44.r,
-                height: 44.r,
+                width: 62.r,
+                height: 62.r,
                 alignment: Alignment.center,
                 decoration: BoxDecoration(
                   color: colors.bgColors.bgWhite.withValues(alpha: 0.45),
                   shape: BoxShape.circle,
                 ),
-                child: Icon(
-                  style.icon,
-                  size: 22.sp,
-                  color: colors.textColors.textStaticBlack,
-                ),
+                child: style.icon.svg(),
               ),
               Icon(
                 Icons.more_horiz,
@@ -662,23 +655,23 @@ class _RelationshipCard extends StatelessWidget {
               ),
             ],
           ),
-          const Spacer(),
+          SizedBox(height: 5.5.h),
           Text(
             relationship.name,
             maxLines: 1,
             overflow: TextOverflow.ellipsis,
-            style: textStyles.body.mBody14.copyWith(
+            style: textStyles.body.sfMBody14.copyWith(
               color: colors.textColors.textStaticBlack,
             ),
           ),
-          SizedBox(height: 2.h),
+          SizedBox(height: 4.h),
           Row(
             crossAxisAlignment: CrossAxisAlignment.baseline,
             textBaseline: TextBaseline.alphabetic,
             children: [
               Text(
                 _formatScore(relationship.interactionScore),
-                style: textStyles.heading.sfBHead48.copyWith(
+                style: textStyles.heading.cDSBHead30.copyWith(
                   fontSize: 34.sp,
                   color: colors.textColors.textStaticBlack,
                 ),
@@ -687,7 +680,7 @@ class _RelationshipCard extends StatelessWidget {
               Padding(
                 padding: EdgeInsets.only(bottom: 6.h),
                 child: Text(
-                  'Score',
+                  context.familyLocale.score,
                   style: textStyles.body.rBody12.copyWith(
                     color: colors.textColors.textStaticBlack
                         .withValues(alpha: 0.7),
@@ -735,7 +728,7 @@ class _GridMessage extends StatelessWidget {
               behavior: HitTestBehavior.opaque,
               onTap: onRetry,
               child: Text(
-                'Retry',
+                context.familyLocale.retry,
                 style: textStyles.body.sbBody14
                     .copyWith(color: colors.textColors.textTertiary600),
               ),
@@ -747,10 +740,6 @@ class _GridMessage extends StatelessWidget {
   }
 }
 
-/// Upcoming events on the dashboard, driven by the shared `GetEventsListBloc`
-/// (`GET /events/`). Family events are category 3; we fetch newest-first then
-/// keep the next few that haven't happened yet, soonest at the top. Wrapped in
-/// [Updater] so returning from Plan Meet-up refetches and shows the new event.
 class _UpcomingEventsSection extends StatelessWidget {
   const _UpcomingEventsSection({required this.onEventTap});
 
@@ -765,9 +754,7 @@ class _UpcomingEventsSection extends StatelessWidget {
   }
 }
 
-/// Family events live under category 3 (matches the "Add event" entry point).
-/// Ordered newest-first so all future events sit ahead of past ones in the
-/// first page; the actual "soonest upcoming" trim happens client-side.
+
 const _kEventsQuery = FetchEventsListEvent(
   category: '3',
   ordering: '-start_time',
@@ -799,13 +786,13 @@ class _UpcomingEventsView extends StatelessWidget {
           }
           if (state.status.isError) {
             return _GridMessage(
-              text: 'Could not load events.',
+              text: context.familyLocale.couldNotLoadEvents,
               onRetry: () => _refetch(context),
             );
           }
           final events = _upcomingEvents(state.eventsList?.results);
           if (events.isEmpty) {
-            return const _GridMessage(text: 'No upcoming events yet.');
+            return _GridMessage(text: context.familyLocale.noUpcomingEventsYet);
           }
           return Column(
             children: [
@@ -815,8 +802,8 @@ class _UpcomingEventsView extends StatelessWidget {
                   child: FamilyEventCard(
                     event: e,
                     onTap: (e.id ?? 0) > 0 ? () => onEventTap(e.id!) : null,
-                  ),
                 ),
+              ),
             ],
           );
         },
@@ -825,10 +812,10 @@ class _UpcomingEventsView extends StatelessWidget {
   }
 }
 
-/// Statuses that should never appear under "Upcoming".
+
 const _hiddenEventStatuses = {'completed', 'deleted', 'cancelled'};
 
-/// Future, still-open events only (soonest first), capped for the dashboard.
+
 List<EventResponseModel> _upcomingEvents(List<EventResponseModel>? results) {
   if (results == null) return const [];
   final now = DateTime.now();

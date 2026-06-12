@@ -193,11 +193,10 @@ class _PlanMeetUpScreenState extends State<PlanMeetUpScreen> {
       _time.hour,
       _time.minute,
     );
-    // No duration field on the form: keep the existing length when editing,
-    // else default a new meet-up to one hour.
+ 
     final end = start.add(_meetUpDuration);
 
-    // Remember for the device-calendar mirror replayed on backend success.
+
     _lastSubmittedStart = start;
     _lastSubmittedEnd = end;
 
@@ -319,13 +318,26 @@ class _PlanMeetUpScreenState extends State<PlanMeetUpScreen> {
             ),
             BlocBuilder<PlanMeetUpBloc, PlanMeetUpState>(
               builder: (context, state) => Padding(
-                  padding: const EdgeInsets.all(16),
-                  child: PrimarySolidButton(
-                    label: locale.update,
-                    isLoading: state.isSubmitting,
-                    onPressed: _submit,
-                  ),
+                padding: const EdgeInsets.all(16),
+                // Rebuild on title edits so the button enables/disables live.
+                child: ValueListenableBuilder<TextEditingValue>(
+                  valueListenable: _titleController,
+                  builder: (context, title, _) {
+                    // Nothing to submit when both the title and attendees are
+                    // empty — block the tap entirely.
+                    final canSubmit = title.text.trim().isNotEmpty ||
+                        _attendees.isNotEmpty;
+                    return PrimarySolidButton(
+                      label: locale.update,
+                      isLoading: state.isSubmitting,
+                      state: canSubmit
+                          ? ButtonState.enabled
+                          : ButtonState.disabled,
+                      onPressed: _submit,
+                    );
+                  },
                 ),
+              ),
             ),
           ],
         ),

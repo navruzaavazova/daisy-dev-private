@@ -149,7 +149,7 @@ class _GroupsGrid extends StatelessWidget {
         return CategoryTile(
           option: SocialCategoryOption(
             label: group.name,
-            icon: Icon(_iconFor(group.name)),
+            icon: _iconFor(group.name, index).svg(),
           ),
           color: palette[index % palette.length],
           onTap: () => onSelect(group),
@@ -158,15 +158,23 @@ class _GroupsGrid extends StatelessWidget {
     );
   }
 
-  /// Design-system glyph for a group, derived from its name (the API's icon is
-  /// ignored). Falls back to a generic group icon.
-  IconData _iconFor(String name) {
+  /// Design-system SVG for a group, derived from its name (the API's icon is
+  /// ignored) — mirrors the family screen's relationship mapping. Unrecognised
+  /// names cycle through the icon set so tiles stay distinct.
+  SvgGenImage _iconFor(String name, int index) {
+    final icons = Assets.icons;
     final n = name.toLowerCase();
-    if (n.contains('parent')) return Icons.family_restroom;
-    if (n.contains('friend')) return Icons.group_outlined;
-    if (n.contains('relativ')) return Icons.handshake_outlined;
-    if (n.contains('family')) return Icons.favorite_border;
-    return Icons.groups_2_outlined;
+    if (n.contains('family')) return icons.icFamily;
+    if (n.contains('parent')) return icons.icParents;
+    // Asset filename is misspelled `ic_firends.svg`, so the getter is icFirends.
+    if (n.contains('friend')) return icons.icFirends;
+    if (n.contains('relativ')) return icons.icRelatives;
+    return [
+      icons.icFamily,
+      icons.icParents,
+      icons.icFirends,
+      icons.icRelatives,
+    ][index % 4];
   }
 }
 

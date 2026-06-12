@@ -61,11 +61,20 @@ class _InteractionViewState<D extends FlowData>
   final TextEditingController _textController = TextEditingController();
   final FocusNode _textFocus = FocusNode();
 
+  // Shared confirm button for the active flow step: steps bind their submit
+  // state here instead of drawing their own CTA, and the bottom bar's centre
+  // confirm drives it.
+  final StepSubmitController _submitController = StepSubmitController();
+
   StreamSubscription<String>? _transcriptSub;
 
   // Guards against the FlowComplete listener firing twice and showing two
   // success sheets on top of each other.
   bool _completionHandled = false;
+
+  // Where a horizontal drag began, so a left-edge → rightward fling can stand
+  // in for the platform swipe-back (unavailable on this CustomRoute).
+  double _backSwipeStartX = 0;
 
   @override
   void initState() {
@@ -101,6 +110,7 @@ class _InteractionViewState<D extends FlowData>
     _petalController.dispose();
     _textController.dispose();
     _textFocus.dispose();
+    _submitController.dispose();
     _bloc?.close();
     super.dispose();
   }
@@ -109,9 +119,6 @@ class _InteractionViewState<D extends FlowData>
 
   Future<void> _handleTranscript(String transcript) async {
     if (!mounted) return;
-    ScaffoldMessenger.of(context).showSnackBar(
-      SnackBar(content: Text('Heard: "$transcript"')),
-    );
     final bloc = _bloc;
     if (bloc == null) {
       await _resolveCategoryAndStartFlow(transcript);
@@ -179,6 +186,18 @@ class _InteractionViewState<D extends FlowData>
   }
 
   // ── Keyboard / text-mode handlers (listening shell only) ────────────────
+
+  // Screen-level back, shared by the back button and the swipe gesture. While a
+  // flow is active it steps backwards (and the FlowIdle listener pops the screen
+  // once we're back past the first step); otherwise it just leaves the screen.
+  void _handleBack() {
+    final bloc = _bloc;
+    if (bloc != null && bloc.state is FlowActive<D>) {
+      bloc.add(const BackRequested());
+    } else {
+      Navigator.of(context).maybePop();
+    }
+  }
 
   void _onKeyboardTap() {
     if (_bloc != null) return; // No-op once a flow is running.
@@ -275,6 +294,7 @@ class _InteractionViewState<D extends FlowData>
               step: state.currentStep,
               data: state.collectedData,
               config: state.config,
+              submitController: _submitController,
               onSubmit: (payload, {source = InputSource.keyboard}) =>
                   _bloc?.add(StepCompleted(payload, source: source)),
               onBack: () => _bloc?.add(const BackRequested()),
@@ -387,16 +407,23 @@ class _InteractionViewState<D extends FlowData>
                 );
               }
             },
-            builder: (fctx, state) => _shell(
-              context: fctx,
-              listeningState: listeningState,
-              hasFlow: _hasFlow(state),
-              hidesPetal: _hidesPetal(state),
-              contentBuilder: () => KeyedSubtree(
-                key: ValueKey(_contentKey(state)),
-                child: _flowContent(fctx, state),
-              ),
-            ),
+            builder: (fctx, state) {
+              // Stamp the on-screen step so the shared confirm only reflects it
+              // (and not a binding lingering from the step we just left).
+              _submitController.setActiveStep(
+                state is FlowActive<D> ? state.currentStep.id : null,
+              );
+              return _shell(
+                context: fctx,
+                listeningState: listeningState,
+                hasFlow: _hasFlow(state),
+                hidesPetal: _hidesPetal(state),
+                contentBuilder: () => KeyedSubtree(
+                  key: ValueKey(_contentKey(state)),
+                  child: _flowContent(fctx, state),
+                ),
+              );
+            },
           );
         },
       ),
@@ -416,13 +443,15 @@ class _InteractionViewState<D extends FlowData>
     final locale = context.aiLocale;
 
     final keyboardInset = MediaQuery.viewInsetsOf(context).bottom;
-    // Reserve a slot for the pinned _BottomBar at the screen bottom. The
-    // center pane is padded by max(_kBottomBarHeight, keyboardInset): when the
-    // keyboard is down it leaves room for the bar; when it's up it shrinks the
-    // pane above the keyboard, leaving the bar behind it (unraised) per
-    // design.
+    // The keyboard lifts the _BottomBar above itself so its centre confirm
+    // button stays reachable while typing — in the listening shell and inside a
+    // flow step alike (steps no longer draw their own CTA, so there's nothing
+    // to steal space from).
+    final raiseBottomBar = keyboardInset > 0;
+    // Reserve room so the pane never sits under the bar: above keyboard + bar
+    // when raised, else just the bar.
     final centerPaneBottomPadding =
-        keyboardInset > _kBottomBarHeight ? keyboardInset : _kBottomBarHeight;
+        raiseBottomBar ? keyboardInset + _kBottomBarHeight : _kBottomBarHeight;
 
     final centerPane = AnimatedPadding(
       duration: const Duration(milliseconds: 180),
@@ -444,6 +473,13 @@ class _InteractionViewState<D extends FlowData>
         behavior: HitTestBehavior.translucent,
         // Tap anywhere outside an interactive widget dismisses the keyboard.
         onTap: () => FocusManager.instance.primaryFocus?.unfocus(),
+        // Left-edge → rightward fling stands in for the platform swipe-back.
+        onHorizontalDragStart: (d) => _backSwipeStartX = d.globalPosition.dx,
+        onHorizontalDragEnd: (d) {
+          if (_backSwipeStartX <= 36.w && (d.primaryVelocity ?? 0) > 250) {
+            _handleBack();
+          }
+        },
         child: Stack(
           children: [
             Positioned.fill(child: image.bgSignIn.image(fit: BoxFit.cover)),
@@ -453,10 +489,23 @@ class _InteractionViewState<D extends FlowData>
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
-                    Text(
-                      locale.daisyAI,
-                      style: textStyle.heading.cDSBHead36.copyWith(
-                        color: color.textColors.textBrand700,
+                    Padding(
+                      padding: EdgeInsets.only(top: 8.h),
+                      child: Row(
+                        children: [
+                          _TopBackButton(onTap: _handleBack),
+                          SizedBox(width: 14.w),
+                          Flexible(
+                            child: Text(
+                              locale.daisyAI,
+                              maxLines: 1,
+                              overflow: TextOverflow.ellipsis,
+                              style: textStyle.heading.cDSBHead36.copyWith(
+                                color: color.textColors.textBrand700,
+                              ),
+                            ),
+                          ),
+                        ],
                       ),
                     ),
                     Padding(
@@ -523,12 +572,18 @@ class _InteractionViewState<D extends FlowData>
             Positioned(
               left: 30.w,
               right: 30.w,
-              bottom: MediaQuery.paddingOf(context).bottom,
+              bottom: raiseBottomBar
+                  ? keyboardInset
+                  : MediaQuery.paddingOf(context).bottom,
               child: SizedBox(
                 height: _kBottomBarHeight,
                 child: _BottomBar(
                   listeningState: listeningState,
                   onKeyboardTap: _onKeyboardTap,
+                  textController: _textController,
+                  onSubmit: _submitText,
+                  hasFlow: hasFlow,
+                  submitController: _submitController,
                 ),
               ),
             ),
@@ -544,6 +599,34 @@ class _InteractionViewState<D extends FlowData>
 const double _kBottomBarHeight = 64;
 
 // ── Subwidgets ───────────────────────────────────────────────────────────
+
+/// Circular back affordance at the top-left of the assistant shell — matches the
+/// app's [MainTopBar] back button. Pairs with the swipe-back gesture.
+class _TopBackButton extends StatelessWidget {
+  const _TopBackButton({required this.onTap});
+
+  final VoidCallback onTap;
+
+  @override
+  Widget build(BuildContext context) {
+    final color = context.themes.colors;
+    return GestureDetector(
+      behavior: HitTestBehavior.opaque,
+      onTap: onTap,
+      child: Container(
+        width: 44.w,
+        height: 44.w,
+        decoration: BoxDecoration(
+          shape: BoxShape.circle,
+          color: color.button.bgSub,
+          border: Border.all(color: color.button.bgSecondary),
+        ),
+        alignment: Alignment.center,
+        child: Assets.icons.arrowLeft.svg(width: 16.w, height: 16.h),
+      ),
+    );
+  }
+}
 
 class _Petal extends StatelessWidget {
   const _Petal({required this.controller});
@@ -587,7 +670,7 @@ class _CenterPane extends StatelessWidget {
     final child = hasFlow && cb != null
         ? cb()
         : (isTextMode
-            ? _TextInputArea(
+            ? _PromptWithInput(
                 key: const ValueKey('text-input'),
                 controller: textController,
                 focus: textFocus,
@@ -637,8 +720,11 @@ class _IdlePrompt extends StatelessWidget {
   }
 }
 
-class _TextInputArea extends StatelessWidget {
-  const _TextInputArea({
+/// Text-entry variant of the idle state: the prompt stays visible (raised) over
+/// a clean, borderless field. Submitting (the bottom bar's confirm button, or
+/// the keyboard's send key) routes the text the same as a spoken intent.
+class _PromptWithInput extends StatelessWidget {
+  const _PromptWithInput({
     required this.controller,
     required this.focus,
     required this.onSubmit,
@@ -654,27 +740,45 @@ class _TextInputArea extends StatelessWidget {
     final textStyle = context.themes.textStyles;
     final color = context.themes.colors;
     return Padding(
-      padding: EdgeInsets.symmetric(vertical: 40.h),
-      child: TextField(
-        controller: controller,
-        focusNode: focus,
-        autofocus: true,
-        minLines: 1,
-        maxLines: 4,
-        textInputAction: TextInputAction.send,
-        onSubmitted: (_) => onSubmit(),
-        style: textStyle.body.sfRBody26.copyWith(
-          fontSize: 18.sp,
-          color: color.textColors.textBrand900,
-        ),
-        decoration: InputDecoration(
-          hintText: 'Type your intent…',
-          border: const OutlineInputBorder(),
-          suffixIcon: IconButton(
-            icon: const Icon(Icons.send),
-            onPressed: onSubmit,
+      padding: EdgeInsets.only(top: 40.h, bottom: 24.h),
+      child: Column(
+        mainAxisSize: MainAxisSize.min,
+        children: [
+          Text(
+            context.aiLocale.whatsTheTaskYouWantDaisyAddTask,
+            textAlign: TextAlign.center,
+            style: textStyle.body.sfRBody26.copyWith(
+              fontSize: 24.sp,
+              color: color.textColors.textBrand900,
+            ),
           ),
-        ),
+          SizedBox(height: 20.h),
+          TextField(
+            controller: controller,
+            focusNode: focus,
+            autofocus: true,
+            textAlign: TextAlign.center,
+            minLines: 1,
+            maxLines: 4,
+            cursorColor: color.textColors.textBrand700,
+            textInputAction: TextInputAction.send,
+            onSubmitted: (_) => onSubmit(),
+            // Same entered-text style as the work-task title step
+            // (TitleStepWidget) so typed input looks consistent across flows.
+            style: textStyle.heading.cDSBHead36.copyWith(
+              color: color.textColors.textBrand900,
+            ),
+            decoration: InputDecoration(
+              isCollapsed: true,
+              contentPadding: EdgeInsets.symmetric(vertical: 10.h),
+              border: InputBorder.none,
+              hintText: context.aiLocale.typeHere,
+              hintStyle: textStyle.heading.cDSBHead36.copyWith(
+                color: color.textColors.textBlack.withValues(alpha: 0.2),
+              ),
+            ),
+          ),
+        ],
       ),
     );
   }
@@ -684,10 +788,21 @@ class _BottomBar extends StatelessWidget {
   const _BottomBar({
     required this.listeningState,
     required this.onKeyboardTap,
+    required this.textController,
+    required this.onSubmit,
+    required this.hasFlow,
+    required this.submitController,
   });
 
   final ListeningState listeningState;
   final VoidCallback onKeyboardTap;
+  final TextEditingController textController;
+  final Future<void> Function() onSubmit;
+
+  /// Whether a flow step is on screen. When true the centre confirm is driven
+  /// by [submitController] (the step's submit); otherwise by the text field.
+  final bool hasFlow;
+  final StepSubmitController submitController;
 
   @override
   Widget build(BuildContext context) {
@@ -696,9 +811,9 @@ class _BottomBar extends StatelessWidget {
     final cubit = context.read<ListeningCubit>();
 
     return Row(
-      mainAxisAlignment: MainAxisAlignment.spaceBetween,
       children: [
-        _RoundButton(
+        // Hold-to-talk mic (left).
+        RoundButton(
           held: listeningState.isHeld,
           onPressDown: cubit.pressDown,
           onPressUp: cubit.pressUp,
@@ -711,7 +826,11 @@ class _BottomBar extends StatelessWidget {
                 : color.button.iconSub600,
           ),
         ),
-        _RoundButton(
+        // Centre slot: a confirm button once there's something to submit (the
+        // active step's value, or typed text), otherwise the status label.
+        Expanded(child: Center(child: _buildCentre(context))),
+        // Keyboard toggle (right).
+        RoundButton(
           held: listeningState.isTextMode,
           onTap: onKeyboardTap,
           child: icon.icKeyboard.svg(
@@ -725,50 +844,46 @@ class _BottomBar extends StatelessWidget {
       ],
     );
   }
-}
 
-class _RoundButton extends StatelessWidget {
-  const _RoundButton({
-    required this.child,
-    this.held = false,
-    this.onTap,
-    this.onPressDown,
-    this.onPressUp,
-    this.onPressCancel,
-  });
+  Widget _buildCentre(BuildContext context) {
+    if (hasFlow) {
+      return ListenableBuilder(
+        listenable: submitController,
+        builder: (context, _) => submitController.canSubmit
+            ? _confirmButton(context, submitController.submit)
+            : _statusLabel(context),
+      );
+    }
+    return ValueListenableBuilder<TextEditingValue>(
+      valueListenable: textController,
+      builder: (context, value, _) {
+        final canSubmit =
+            listeningState.isTextMode && value.text.trim().isNotEmpty;
+        return canSubmit
+            ? _confirmButton(context, () => onSubmit())
+            : _statusLabel(context);
+      },
+    );
+  }
 
-  final Widget child;
-  final bool held;
-  final VoidCallback? onTap;
-  final Future<void> Function()? onPressDown;
-  final Future<void> Function()? onPressUp;
-  final Future<void> Function()? onPressCancel;
-
-  static const Color _heldColor = Color(0xFF22C55E);
-  static const Color _idleColor = Colors.white;
-
-  @override
-  Widget build(BuildContext context) {
-    final isHoldButton = onPressDown != null;
-    return GestureDetector(
-      behavior: HitTestBehavior.opaque,
-      onTap: isHoldButton ? null : onTap,
-      onTapDown: isHoldButton ? (_) => onPressDown?.call() : null,
-      onTapUp: isHoldButton ? (_) => onPressUp?.call() : null,
-      onTapCancel: isHoldButton ? () => onPressCancel?.call() : null,
-      child: AnimatedContainer(
-        duration: const Duration(milliseconds: 120),
-        width: 64.w,
-        height: 64.w,
-        decoration: BoxDecoration(
-          shape: BoxShape.circle,
-          color: held ? _heldColor : _idleColor,
+  Widget _confirmButton(BuildContext context, VoidCallback onTap) => RoundButton(
+        held: false,
+        onTap: onTap,
+        child: Assets.icons.workCheckDouble.svg(
+          width: 22.w,
+          height: 22.h,
         ),
-        alignment: Alignment.center,
-        child: Padding(
-          padding: EdgeInsets.all(22.w),
-          child: child,
-        ),
+      );
+
+  Widget _statusLabel(BuildContext context) {
+    final label = listeningState.statusLabel;
+    if (label.isEmpty) return const SizedBox.shrink();
+    final colors = context.themes.colors;
+    return Text(
+      label,
+      style: context.themes.textStyles.body.sfRBody26.copyWith(
+        fontSize: 16.sp,
+        color: colors.textColors.textStaticBlack,
       ),
     );
   }

@@ -28,6 +28,9 @@ sealed class ListeningState {
 
   // Keyboard button visual + TextField visibility on the listening shell.
   bool get isTextMode => false;
+
+  // Centre label shown in the bottom bar (e.g. "Listening…"). Empty = no label.
+  String get statusLabel => '';
 }
 
 class ListeningIdle extends ListeningState {
@@ -44,6 +47,9 @@ class ListeningRecording extends ListeningState {
 
   @override
   bool get isHeld => true;
+
+  @override
+  String get statusLabel => 'Listening…';
 }
 
 class ListeningTranscribing extends ListeningState {
@@ -51,6 +57,9 @@ class ListeningTranscribing extends ListeningState {
 
   @override
   bool get petalShouldSpin => true;
+
+  @override
+  String get statusLabel => 'Transcribing…';
 }
 
 class ListeningTextIdle extends ListeningState {
@@ -65,6 +74,9 @@ class ListeningTextSubmitting extends ListeningState {
 
   @override
   bool get petalShouldSpin => true;
+
+  @override
+  String get statusLabel => 'Sending…';
 }
 
 class ListeningError extends ListeningState {

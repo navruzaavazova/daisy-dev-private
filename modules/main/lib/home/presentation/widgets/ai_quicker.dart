@@ -9,12 +9,12 @@ class AIQuicker extends StatelessWidget {
     required this.goBack,
     required this.goVoice,
     required this.goCategory,
+    required this.goHealth,
   });
   final VoidCallback goBack;
   final VoidCallback goVoice;
+  final VoidCallback goHealth;
 
-  /// Launches the interaction flow for the chosen [CategoryId] directly,
-  /// skipping the voice/text listening shell.
   final void Function(CategoryId category) goCategory;
 
   @override
@@ -49,31 +49,31 @@ class AIQuicker extends StatelessWidget {
                 ),
               ),
             ),
-            QuickerButton(
-              onPressed: goVoice,
-              title: locale.finance,
-              image: image.financeDark,
-            ),
+            // QuickerButton(
+            //   onPressed: goVoice,
+            //   title: locale.finance,
+            //   image: image.financeDark,
+            // ),
             QuickerButton(
               onPressed: () => goCategory(CategoryId.social),
               title: locale.family,
               image: image.familyDark,
             ),
             QuickerButton(
-              onPressed: goVoice,
+              onPressed: goHealth,
               title: locale.health,
               image: image.heartDark,
             ),
             QuickerButton(
-              onPressed: goVoice,
+              onPressed: () => goCategory(CategoryId.tasks),
               title: locale.work,
               image: image.workDark,
             ),
-            QuickerButton(
-              onPressed: goVoice,
-              title: locale.relax,
-              image: image.relaxDark,
-            ),
+            // QuickerButton(
+            //   onPressed: goVoice,
+            //   title: locale.relax,
+            //   image: image.relaxDark,
+            // ),
             GlowingButton(
               onPressed: goBack,
               borderRadius: 40.r,

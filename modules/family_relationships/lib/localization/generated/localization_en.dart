@@ -263,4 +263,28 @@ class L10nEn extends L10n {
 
   @override
   String get nameRequired => 'Name is required';
+
+  @override
+  String get seeAll => 'See All';
+
+  @override
+  String get noActivityThisWeek => 'No activity this week.';
+
+  @override
+  String get couldNotLoadRelationships => 'Could not load relationships.';
+
+  @override
+  String get noRelationshipGroups => 'No relationship groups yet.';
+
+  @override
+  String get score => 'Score';
+
+  @override
+  String get retry => 'Retry';
+
+  @override
+  String get couldNotLoadEvents => 'Could not load events.';
+
+  @override
+  String get noUpcomingEventsYet => 'No upcoming events yet.';
 }

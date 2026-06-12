@@ -11,30 +11,43 @@ class GoalStepWidget extends StatefulWidget {
   State<GoalStepWidget> createState() => _GoalStepWidgetState();
 }
 
-class _GoalStepWidgetState extends State<GoalStepWidget> {
+class _GoalStepWidgetState extends State<GoalStepWidget>
+    with StepSubmitBinding<GoalStepWidget> {
   final _controller = TextEditingController();
 
   @override
+  FlowStepContext get stepContext => widget.ctx;
+
+  @override
+  bool get canStepSubmit => _controller.text.trim().isNotEmpty;
+
+  @override
+  void submitStep() =>
+      widget.ctx.onSubmit(_controller.text, source: InputSource.keyboard);
+
+  @override
+  void initState() {
+    super.initState();
+    _controller.addListener(syncStepSubmit);
+    initStepSubmit();
+  }
+
+  @override
   void dispose() {
+    disposeStepSubmit();
     _controller.dispose();
     super.dispose();
   }
 
   @override
   Widget build(BuildContext context) {
+    // Confirm is the host's shared bottom-bar button (via StepSubmitBinding).
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       mainAxisSize: MainAxisSize.min,
       children: [
         Text(widget.ctx.config.question),
         TextField(controller: _controller),
-        TextButton(
-          onPressed: () => widget.ctx.onSubmit(
-            _controller.text,
-            source: InputSource.keyboard,
-          ),
-          child: Text(widget.ctx.config.ctaLabel),
-        ),
       ],
     );
   }

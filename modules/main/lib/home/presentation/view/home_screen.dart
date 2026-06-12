@@ -262,6 +262,10 @@ class _HomeScreenState extends State<HomeScreen> {
                             builder: (context) => AIQuicker(
                               goBack: () => widget.router.back(context),
                               goVoice: () => widget.router.navigateToAssistant(context),
+                              goHealth: () => widget.router.navigateToHealth(
+                                context: context,
+                                isNewUser: false,
+                              ),
                               goCategory: (category) => widget.router.navigateToInteractionCategory(
                                 context,
                                 category,
@@ -451,8 +455,8 @@ class _HomeScreenState extends State<HomeScreen> {
                                 ),
                               ),
                             ),
-                            SizedBox(height: 12.h),
-                            DashboardIndicatorButton(
+                          
+                            SizedBox(height: 12.h,),                            DashboardIndicatorButton(
                               onPressed: () => widget.router.navigateToFamily(context),
                               percent: _familyPercent,
                               color: color.button.greenDash.withValues(alpha: 0.5),
@@ -467,6 +471,20 @@ class _HomeScreenState extends State<HomeScreen> {
                                 () => widget.router.navigateToFamily(context),
                               ),
                             ),
+                              SizedBox(height: 12.h),
+                             DashboardIndicatorButton(
+                              onPressed: () => widget.router.navigateToFamily(context),
+                              color: color.button.blueDash.withValues(alpha: 0.5),
+                              height: 98.h,
+                              borderRadius: 20.r,
+                              comingSoon: true,
+                              comingSoonLabel: locale.comingSoon,
+                              title: locale.finance,
+                              subtitle: '150 left for the goal',//TODO propose better locale and localize
+                              icon: image.finance.image(width: 36.w, height: 36.h),
+                              child: SizedBox(),
+                            ),
+                            
                             SizedBox(height: 12.h),
                             DashboardIndicatorButton(
                               comingSoon: true,
@@ -520,19 +538,12 @@ class _HomeScreenState extends State<HomeScreen> {
               ),
             ),
           ),
-          floatingActionButton: GlowingButton(
-            onPressed: () => widget.router.navigateToInteraction(context),
-            borderRadius: 32.5.r,
-            height: 64.h,
-            width: 64.w,
-            glassColor: color.button.bgSecondary.withValues(alpha: 0.05),
-            child: Padding(
-              padding: EdgeInsets.all(22.w),
-              child: icon.icMic01.svg(
-                width: 18.w,
-                height: 18.h,
-                color: color.button.brandMain,
-              ),
+          floatingActionButton: RoundButton(
+            onTap: () => widget.router.navigateToInteraction(context),
+            child: icon.icMic01.svg(
+              width: 18.w,
+              height: 18.h,
+              color: color.button.brandMain,
             ),
           ),
           floatingActionButtonLocation: FloatingActionButtonLocation.endDocked,

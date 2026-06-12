@@ -157,8 +157,14 @@ abstract class L10n {
   /// No description provided for @whatsTheTaskYouWantDaisyAddTask.
   ///
   /// In en, this message translates to:
-  /// **'Whats The Task you want Daisy Add Task?'**
+  /// **'What would you like Daisy to help with?'**
   String get whatsTheTaskYouWantDaisyAddTask;
+
+  /// No description provided for @typeHere.
+  ///
+  /// In en, this message translates to:
+  /// **'Type here…'**
+  String get typeHere;
 
   /// No description provided for @daisyAI.
   ///

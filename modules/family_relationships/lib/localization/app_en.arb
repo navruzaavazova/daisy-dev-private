@@ -90,5 +90,13 @@
     }
   },
   "done": "Done",
-  "nameRequired": "Name is required"
+  "nameRequired": "Name is required",
+  "seeAll": "See All",
+  "noActivityThisWeek": "No activity this week.",
+  "couldNotLoadRelationships": "Could not load relationships.",
+  "noRelationshipGroups": "No relationship groups yet.",
+  "score": "Score",
+  "retry": "Retry",
+  "couldNotLoadEvents": "Could not load events.",
+  "noUpcomingEventsYet": "No upcoming events yet."
 }
