@@ -124,9 +124,10 @@ class FlowEngineBootstrap {
     StepRegistry.register('social.date', (c) => TaskDateStepWidget(ctx: c));
     StepRegistry.register('social.title', (c) => TitleStepWidget(ctx: c));
     StepRegistry.register('social.time', (c) => TimeStepWidget(ctx: c));
-    // Notes reuse the generic title widget (free-text + voice prefill), tuned
-    // via the NotesStep config (hint, minWords).
-    StepRegistry.register('social.notes', (c) => TitleStepWidget(ctx: c));
+    // Notes combines a free-text field (+ voice prefill) with the quick
+    // suggestion grid — picking a suggestion pre-fills the notes.
+    StepRegistry.register(
+        'social.notes', (c) => NotesSuggestionStepWidget(ctx: c));
 
     // Finance
     StepRegistry.register('finance.goal', (c) => GoalStepWidget(ctx: c));

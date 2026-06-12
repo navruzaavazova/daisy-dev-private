@@ -44,6 +44,12 @@ class MeetingFlowDefinition extends FlowDefinition<MeetingData> {
   @override
   bool get requiresConfirmation => false;
 
+  // The notes step is optional and trails the last required step (time). Opt in
+  // so the engine still presents it after time instead of submitting straight
+  // away — that's where the user adds notes / picks a quick suggestion.
+  @override
+  bool get collectsTrailingOptionalSteps => true;
+
   @override
   List<FlowStep> get steps => const [
         SubcategoryStep(),
@@ -169,16 +175,14 @@ class MeetingFlowDefinition extends FlowDefinition<MeetingData> {
             ctaLabel: 'Add location',
             showSkip: true,
           ),
-        // Reuses the title widget (generic free-text + voice). Relaxed word
-        // count and a notes-flavoured hint; seeds the field on re-entry.
-        NotesStep() => StepConfig(
-            question: 'Any notes to add?',
+        // Dedicated notes + quick-suggestion step. Hides the petal so the
+        // notes field and the suggestion grid get the full pane (and can
+        // scroll). The widget seeds itself from `data.notes` directly.
+        NotesStep() => const StepConfig(
+            question: 'Do you want to add any note for this meetup?',
             ctaLabel: 'Add note',
             hint: 'Add a note',
-            extras: {
-              'minWords': 1,
-              if (data.notes != null) 'currentTitle': data.notes!,
-            },
+            hidesPetal: true,
           ),
         _ => const StepConfig(question: ''),
       };

@@ -30,4 +30,10 @@ abstract class FlowDefinition<D extends FlowData> {
   /// flows whose final step is itself the user's commit action (e.g. the
   /// tasks flow, where pressing "Add Task" *is* the confirmation).
   bool get requiresConfirmation => true;
+
+  /// When true, the engine keeps visiting a trailing *optional* step (e.g. the
+  /// social notes step) after the last required field is filled, instead of
+  /// terminating the moment [FlowData.isComplete] flips. Off by default so
+  /// flows that intentionally skip their trailing optional step keep doing so.
+  bool get collectsTrailingOptionalSteps => false;
 }

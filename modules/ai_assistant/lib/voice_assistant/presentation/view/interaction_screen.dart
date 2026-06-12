@@ -757,7 +757,10 @@ class _PromptWithInput extends StatelessWidget {
             controller: controller,
             focusNode: focus,
             autofocus: true,
-            textAlign: TextAlign.center,
+            // Left-aligned so the cursor sits at the start of the field (a
+            // centred empty field parks the caret in the middle). Matches the
+            // title step's text entry.
+            textAlign: TextAlign.start,
             minLines: 1,
             maxLines: 4,
             cursorColor: color.textColors.textBrand700,
