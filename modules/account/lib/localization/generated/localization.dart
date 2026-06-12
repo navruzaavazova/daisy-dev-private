@@ -181,7 +181,7 @@ abstract class L10n {
   /// No description provided for @selectLanguage.
   ///
   /// In en, this message translates to:
-  /// **'SelectLanguage'**
+  /// **'Select Language'**
   String get selectLanguage;
 
   /// No description provided for @exportYourData.
@@ -201,6 +201,12 @@ abstract class L10n {
   /// In en, this message translates to:
   /// **'Go to settings'**
   String get goToSettings;
+
+  /// No description provided for @healthSupport.
+  ///
+  /// In en, this message translates to:
+  /// **'Help and Support'**
+  String get healthSupport;
 }
 
 class _L10nDelegate extends LocalizationsDelegate<L10n> {

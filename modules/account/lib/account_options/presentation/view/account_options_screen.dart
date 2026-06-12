@@ -157,6 +157,16 @@ class _AccountOptionsScreenState extends State<AccountOptionsScreen> {
                       //   subtitle: 'Health Providers',
                       //   icon: ...,
                       // ),
+                       AccountButton(
+                        onTap: _openHelpSupport,
+                        title: locale.healthSupport,
+                        subtitle: locale.healthSupport,
+                        icon: asset.icHeadphone.svg(
+                          width: 24.w,
+                          height: 24.h,
+                          color: color.bgColors.bgBlack,
+                        ),
+                      ),
                       AccountButton(
                         onTap: () => showDialog(
                           context: context,
@@ -179,16 +189,7 @@ class _AccountOptionsScreenState extends State<AccountOptionsScreen> {
                           ),
                         ),
                       ),
-                      AccountButton(
-                        onTap: _openHelpSupport,
-                        title: 'Help and Support',
-                        subtitle: 'Help and Support',
-                        icon: asset.icHeadphone.svg(
-                          width: 24.w,
-                          height: 24.h,
-                          color: color.bgColors.bgBlack,
-                        ),
-                      ),
+
                     ],
                   ),
                 );
