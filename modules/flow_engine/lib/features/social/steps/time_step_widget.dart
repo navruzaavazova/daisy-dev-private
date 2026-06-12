@@ -23,9 +23,19 @@ class TimeStepWidget extends StatefulWidget {
   State<TimeStepWidget> createState() => _TimeStepWidgetState();
 }
 
-class _TimeStepWidgetState extends State<TimeStepWidget> {
+class _TimeStepWidgetState extends State<TimeStepWidget>
+    with StepSubmitBinding<TimeStepWidget> {
   TimeOfDay? _time;
   StreamSubscription<String>? _transcriptSub;
+
+  @override
+  FlowStepContext get stepContext => widget.ctx;
+
+  @override
+  bool get canStepSubmit => _time != null;
+
+  @override
+  void submitStep() => _submit();
 
   @override
   void initState() {
@@ -33,17 +43,22 @@ class _TimeStepWidgetState extends State<TimeStepWidget> {
     final data = widget.ctx.data;
     _time = data is MeetingData ? data.scheduledTime : null;
     _transcriptSub = widget.ctx.voiceTranscripts?.listen(_handleTranscript);
+    initStepSubmit();
   }
 
   @override
   void dispose() {
+    disposeStepSubmit();
     _transcriptSub?.cancel();
     super.dispose();
   }
 
   Future<void> _handleTranscript(String transcript) async {
     final parsed = await GptExtractors.time(transcript);
-    if (parsed != null && mounted) setState(() => _time = parsed);
+    if (parsed != null && mounted) {
+      setState(() => _time = parsed);
+      syncStepSubmit();
+    }
   }
 
   Future<void> _pick() async {
@@ -52,7 +67,10 @@ class _TimeStepWidgetState extends State<TimeStepWidget> {
       initialTime: _time,
       title: 'Time',
     );
-    if (picked != null) setState(() => _time = picked);
+    if (picked != null) {
+      setState(() => _time = picked);
+      syncStepSubmit();
+    }
   }
 
   void _submit() {
@@ -93,20 +111,8 @@ class _TimeStepWidgetState extends State<TimeStepWidget> {
           hint: 'Select time',
           onTap: _pick,
         ),
-        SizedBox(height: 24.h),
-        AnimatedSwitcher(
-          duration: const Duration(milliseconds: 200),
-          child: time != null
-              ? Padding(
-                  key: const ValueKey('time-cta'),
-                  padding: const EdgeInsets.only(bottom: 16),
-                  child: PrimarySolidButton(
-                    onPressed: _submit,
-                    label: widget.ctx.config.ctaLabel,
-                  ),
-                )
-              : const SizedBox(key: ValueKey('time-cta-empty')),
-        ),
+        // Submit is the host's shared confirm button (bottom bar), enabled once
+        // a time is set — see [StepSubmitBinding].
       ],
     );
   }
@@ -131,45 +137,48 @@ class _PickerField extends StatelessWidget {
     final textStyle = context.themes.textStyles;
     final hasValue = value != null;
 
-    return Material(
-      color: colors.bgColors.bgWhite,
-      borderRadius: BorderRadius.circular(16.r),
-      child: InkWell(
-        onTap: onTap,
+    return Padding(
+      padding: const EdgeInsets.only(bottom:13.0),
+      child: Material(
+        color: colors.bgColors.bgWhite,
         borderRadius: BorderRadius.circular(16.r),
-        child: Container(
-          height: 58.h,
-          padding: EdgeInsets.symmetric(horizontal: 16.w),
-          decoration: BoxDecoration(
-            borderRadius: BorderRadius.circular(16.r),
-            border: Border.all(color: colors.containerColors.strokeSoftBorder),
-          ),
-          child: Row(
-            children: [
-              Container(
-                width: 28.r,
-                height: 28.r,
-                alignment: Alignment.center,
-                decoration: BoxDecoration(
-                  color: colors.textColors.textBrand700.withValues(alpha: 0.12),
-                  borderRadius: BorderRadius.circular(8.r),
+        child: InkWell(
+          onTap: onTap,
+          borderRadius: BorderRadius.circular(16.r),
+          child: Container(
+            height: 58.h,
+            padding: EdgeInsets.symmetric(horizontal: 16.w),
+            decoration: BoxDecoration(
+              borderRadius: BorderRadius.circular(16.r),
+              border: Border.all(color: colors.containerColors.strokeSoftBorder),
+            ),
+            child: Row(
+              children: [
+                Container(
+                  width: 28.r,
+                  height: 28.r,
+                  alignment: Alignment.center,
+                  decoration: BoxDecoration(
+                    color: colors.textColors.textBrand700.withValues(alpha: 0.12),
+                    borderRadius: BorderRadius.circular(8.r),
+                  ),
+                  child: Icon(
+                    icon,
+                    size: 16.r,
+                    color: colors.textColors.textBrand700,
+                  ),
                 ),
-                child: Icon(
-                  icon,
-                  size: 16.r,
-                  color: colors.textColors.textBrand700,
+                SizedBox(width: 12.w),
+                Text(
+                  value ?? hint,
+                  style: textStyle.body.rBody14.copyWith(
+                    color: hasValue
+                        ? colors.textColors.textStaticBlack
+                        : colors.textColors.textStaticBlack.withValues(alpha: 0.4),
+                  ),
                 ),
-              ),
-              SizedBox(width: 12.w),
-              Text(
-                value ?? hint,
-                style: textStyle.body.rBody14.copyWith(
-                  color: hasValue
-                      ? colors.textColors.textStaticBlack
-                      : colors.textColors.textStaticBlack.withValues(alpha: 0.4),
-                ),
-              ),
-            ],
+              ],
+            ),
           ),
         ),
       ),

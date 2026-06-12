@@ -14,12 +14,22 @@ class ContactStepWidget extends StatefulWidget {
   State<ContactStepWidget> createState() => _ContactStepWidgetState();
 }
 
-class _ContactStepWidgetState extends State<ContactStepWidget> {
+class _ContactStepWidgetState extends State<ContactStepWidget>
+    with StepSubmitBinding<ContactStepWidget> {
   late final ConnectionsCubit _cubit;
   final ScrollController _scrollController = ScrollController();
 
   /// Attendees picked so far — the step is multi-select.
   final List<Contact> _selected = [];
+
+  @override
+  FlowStepContext get stepContext => widget.ctx;
+
+  @override
+  bool get canStepSubmit => _selected.isNotEmpty;
+
+  @override
+  void submitStep() => _submit();
 
   String? get _subcategory =>
       widget.ctx.config.extras['subcategory'] as String?;
@@ -43,10 +53,12 @@ class _ContactStepWidgetState extends State<ContactStepWidget> {
       type: RelationshipType.queryParamForLabel(_subcategory),
     )..load();
     _scrollController.addListener(_onScroll);
+    initStepSubmit();
   }
 
   @override
   void dispose() {
+    disposeStepSubmit();
     _scrollController
       ..removeListener(_onScroll)
       ..dispose();
@@ -81,6 +93,7 @@ class _ContactStepWidgetState extends State<ContactStepWidget> {
         );
       }
     });
+    syncStepSubmit();
   }
 
   void _submit() {
@@ -140,15 +153,9 @@ class _ContactStepWidgetState extends State<ContactStepWidget> {
               ),
             ),
           ),
+          // Submit is the host's shared confirm button (bottom bar), driven by
+          // [StepSubmitBinding]; no in-step CTA.
           SizedBox(height: 16.h),
-          PrimarySolidButton(
-            onPressed: _selected.isEmpty ? null : _submit,
-            label: _selected.isEmpty
-                ? widget.ctx.config.ctaLabel
-                : '${widget.ctx.config.ctaLabel} (${_selected.length})',
-          ),
-          // Lift the CTA off the bottom edge.
-          SizedBox(height: 24.h),
         ],
       ),
     );

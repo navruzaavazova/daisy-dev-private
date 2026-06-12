@@ -13,6 +13,8 @@ class DashboardIndicatorButton extends StatelessWidget {
     required this.borderRadius,
     required this.icon,
     this.percent,
+    this.comingSoon = false,
+    this.comingSoonLabel,
   });
 
   final Widget child;
@@ -24,6 +26,12 @@ class DashboardIndicatorButton extends StatelessWidget {
   final Color color;
   final double height;
   final double borderRadius;
+
+  /// When true the button is a not-yet-available placeholder: tapping is
+  /// disabled and the trailing slot shows a [comingSoonLabel] pill instead of
+  /// [child].
+  final bool comingSoon;
+  final String? comingSoonLabel;
 
   double get _safePercent {
     final p = percent ?? 0;
@@ -38,8 +46,11 @@ class DashboardIndicatorButton extends StatelessWidget {
     final textColor = context.themes.colors.textColors;
     final textStyle = context.themes.textStyles;
     return GestureDetector(
-      onTap: onPressed,
-      child: LayoutBuilder(
+      // Block taps while the feature is still on the way.
+      onTap: comingSoon ? null : onPressed,
+      child: Opacity(
+        opacity: comingSoon ? 0.55 : 1,
+        child: LayoutBuilder(
         builder: (context, constraints) {
           final progressWidth = constraints.maxWidth * (_safePercent / 100);
 
@@ -97,7 +108,10 @@ class DashboardIndicatorButton extends StatelessWidget {
                           ],
                         ),
                         Spacer(),
-                        child,
+                        if (comingSoon)
+                          _ComingSoonPill(label: comingSoonLabel ?? 'Coming soon')
+                        else
+                          child,
                       ],
                     ),
                   ),
@@ -106,6 +120,36 @@ class DashboardIndicatorButton extends StatelessWidget {
             ),
           );
         },
+        ),
+      ),
+    );
+  }
+}
+
+/// Small rounded "Coming soon" badge shown in a dashboard button's trailing slot
+/// when its feature isn't available yet.
+class _ComingSoonPill extends StatelessWidget {
+  const _ComingSoonPill({required this.label});
+
+  final String label;
+
+  @override
+  Widget build(BuildContext context) {
+    final colors = context.themes.colors;
+    final textStyle = context.themes.textStyles;
+    return Container(
+      padding: EdgeInsets.symmetric(horizontal: 12.w, vertical: 6.h),
+      decoration: BoxDecoration(
+        color: colors.bgColors.bgWhite.withValues(alpha: 0.7),
+        borderRadius: BorderRadius.circular(20.r),
+        border: Border.all(color: colors.containerColors.strokeSoftBorder),
+      ),
+      child: Text(
+        label,
+        style: textStyle.body.sfMBody14.copyWith(
+          fontSize: 11.sp,
+          color: colors.textColors.textGrey700,
+        ),
       ),
     );
   }

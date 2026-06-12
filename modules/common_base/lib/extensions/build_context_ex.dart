@@ -6,8 +6,7 @@ extension BuildContextEx on BuildContext {
   DaisyThemeExtension get themes =>
       Theme.of(this).extension<DaisyThemeExtension>() ?? greenThemeExtension;
 
-  /// Surface a [Failure] with a themed snackbar — consistent across screens.
-  /// Returns the controller so callers can `dispose()` early if needed.
+
   ScaffoldFeatureController<SnackBar, SnackBarClosedReason>
       showFailureSnackBar(
     Failure failure, {

@@ -45,7 +45,10 @@ class L10nEn extends L10n {
 
   @override
   String get whatsTheTaskYouWantDaisyAddTask =>
-      'Whats The Task you want Daisy Add Task?';
+      'What would you like Daisy to help with?';
+
+  @override
+  String get typeHere => 'Type here…';
 
   @override
   String get daisyAI => 'Daisy AI';

@@ -135,8 +135,17 @@ class CoreDiModule extends BaseDiModule {
     const StatisticsDiModule().initModule(getIt);
     const CategoriesDiModule().initModule(getIt);
     const CalendarDiModule().initModule(getIt);
+    // Shared device-calendar sync preference (one target calendar + per-domain
+    // enable flags), managed from the Calendar Sync settings screen and read by
+    // both the work-task and family-meet-up stores below.
+    getIt.registerLazySingleton<CalendarSyncStore>(
+      () => CalendarSyncStore(localStorage: getIt<LocalStorage>()),
+    );
     getIt.registerLazySingleton<TaskCalendarStore>(
-      () => TaskCalendarStore(localStorage: getIt<LocalStorage>()),
+      () => TaskCalendarStore(
+        localStorage: getIt<LocalStorage>(),
+        syncStore: getIt<CalendarSyncStore>(),
+      ),
     );
     getIt.registerLazySingleton<TaskCalendarSyncService>(
       () => TaskCalendarSyncService(

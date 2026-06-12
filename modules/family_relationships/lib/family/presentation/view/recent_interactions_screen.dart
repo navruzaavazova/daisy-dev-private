@@ -406,6 +406,8 @@ class _BottomBar extends StatelessWidget {
       ),
       child: PrimarySolidButton(
         label: count == 0 ? 'Add' : 'Add ($count)',
+        // Nothing selected → nothing to add, so block the tap.
+        state: count == 0 ? ButtonState.disabled : ButtonState.enabled,
         onPressed: onAdd,
       ),
     );

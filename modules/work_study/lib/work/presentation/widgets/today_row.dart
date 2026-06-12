@@ -7,7 +7,6 @@ class TodayRow extends StatelessWidget {
     required this.title,
     required this.tapPlus,
     required this.tapCalendar,
-    required this.tapSync,
   });
 
   /// Header label — "Today" when the selected day is today, otherwise the
@@ -15,7 +14,6 @@ class TodayRow extends StatelessWidget {
   final String title;
   final VoidCallback tapPlus;
   final VoidCallback tapCalendar;
-  final VoidCallback tapSync;
 
   @override
   Widget build(BuildContext context) {
@@ -32,22 +30,6 @@ class TodayRow extends StatelessWidget {
             style: textStyle.body.cDSBBody21,
           ),
         ),
-        GestureDetector(
-          onTap: tapSync,
-          child: CommonContainer(
-            width: 35.w,
-            height: 35.h,
-            borderRadius: 23,
-            borderColor: color.button.bgSecondary,
-            bgColor: color.button.bgSub,
-            child: Icon(
-              Icons.event_available_outlined,
-              size: 17.w,
-              color: color.textColors.textGrey800,
-            ),
-          ),
-        ),
-        SizedBox(width: 11.w),
         GestureDetector(
           onTap: tapPlus,
           child: CommonContainer(

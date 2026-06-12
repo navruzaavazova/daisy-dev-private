@@ -239,6 +239,225 @@ class _CalendarSyncSheetState extends State<_CalendarSyncSheet> {
   }
 }
 
+/// The consolidated "Calendar Sync" settings sheet (opened from profile
+/// Settings). Unlike [showCalendarSyncSheet] — a one-shot picker for a single
+/// flow — this owns the app-wide preference in [CalendarSyncStore]: one shared
+/// destination calendar plus independent Work / Family toggles. Returns `true`
+/// if the user saved a change, `false`/`null` otherwise.
+Future<bool?> showCalendarSyncSettingsSheet(BuildContext context) {
+  final colors = context.themes.colors;
+  return showModalBottomSheet<bool>(
+    context: context,
+    isScrollControlled: true,
+    backgroundColor: colors.bgColors.bgWhite,
+    shape: RoundedRectangleBorder(
+      borderRadius: BorderRadius.vertical(top: Radius.circular(28.r)),
+    ),
+    builder: (_) => const _CalendarSyncSettingsSheet(),
+  );
+}
+
+class _CalendarSyncSettingsSheet extends StatefulWidget {
+  const _CalendarSyncSettingsSheet();
+
+  @override
+  State<_CalendarSyncSettingsSheet> createState() =>
+      _CalendarSyncSettingsSheetState();
+}
+
+class _CalendarSyncSettingsSheetState
+    extends State<_CalendarSyncSettingsSheet> {
+  final _service = GetIt.I<AppleCalendarService>();
+  final _store = GetIt.I<CalendarSyncStore>();
+
+  bool _loading = true;
+  List<AppleCalendarModel> _calendars = const [];
+  late bool _workEnabled = _store.workEnabled;
+  late bool _familyEnabled = _store.familyEnabled;
+  String? _selectedId;
+
+  bool get _anyEnabled => _workEnabled || _familyEnabled;
+
+  @override
+  void initState() {
+    super.initState();
+    _selectedId = _store.targetCalendarId;
+    _load();
+  }
+
+  Future<void> _load() async {
+    // getCalendars() requests OS calendar permission on first call.
+    final all = await _service.getCalendars();
+    final writable = all.where((c) => !c.isReadOnly).toList();
+    if (!mounted) return;
+    setState(() {
+      _calendars = writable;
+      final hasPrior = writable.any((c) => c.id == _selectedId);
+      if (!hasPrior) _selectedId = _defaultTargetId(writable);
+      _loading = false;
+    });
+  }
+
+  String? _defaultTargetId(List<AppleCalendarModel> writable) {
+    if (writable.isEmpty) return null;
+    final def = writable.where((c) => c.isDefault);
+    return def.isNotEmpty ? def.first.id : writable.first.id;
+  }
+
+  void _setWorkEnabled(bool value) => setState(() {
+        _workEnabled = value;
+        if (value) _selectedId ??= _defaultTargetId(_calendars);
+      });
+
+  void _setFamilyEnabled(bool value) => setState(() {
+        _familyEnabled = value;
+        if (value) _selectedId ??= _defaultTargetId(_calendars);
+      });
+
+  void _selectCalendar(String id) => setState(() => _selectedId = id);
+
+  Future<void> _save() async {
+    // A target is only meaningful when something is being synced.
+    final target = _anyEnabled ? _selectedId : null;
+    await _store.save(
+      workEnabled: _workEnabled,
+      familyEnabled: _familyEnabled,
+      targetCalendarId: target,
+    );
+    if (!mounted) return;
+    Navigator.of(context).pop(true);
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final colors = context.themes.colors;
+    final textStyles = context.themes.textStyles;
+
+    return SafeArea(
+      top: false,
+      child: Padding(
+        padding: EdgeInsets.fromLTRB(24.w, 24.h, 24.w, 8.h),
+        child: Column(
+          mainAxisSize: MainAxisSize.min,
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            Row(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Expanded(
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      Text(
+                        'Calendar Sync',
+                        style: textStyles.heading.sbHead20.copyWith(
+                          color: colors.textColors.textStaticBlack,
+                        ),
+                      ),
+                      SizedBox(height: 2.h),
+                      Text(
+                        'Mirror your tasks and meet-ups into a calendar on '
+                        'this device.',
+                        style: textStyles.body.rBody14.copyWith(
+                          color: colors.textColors.textGrey700,
+                        ),
+                      ),
+                    ],
+                  ),
+                ),
+                GestureDetector(
+                  behavior: HitTestBehavior.opaque,
+                  onTap: () => Navigator.of(context).pop(),
+                  child: Container(
+                    width: 36.r,
+                    height: 36.r,
+                    alignment: Alignment.center,
+                    decoration: BoxDecoration(
+                      color: colors.bgColors.bgWeak50,
+                      shape: BoxShape.circle,
+                    ),
+                    child: Icon(
+                      Icons.close,
+                      size: 18.sp,
+                      color: colors.textColors.textGrey700,
+                    ),
+                  ),
+                ),
+              ],
+            ),
+            SizedBox(height: 20.h),
+            if (_loading)
+              Padding(
+                padding: EdgeInsets.symmetric(vertical: 32.h),
+                child: const Center(
+                  child: ExcludeSemantics(child: CircularProgressIndicator()),
+                ),
+              )
+            else if (_calendars.isEmpty)
+              Padding(
+                padding: EdgeInsets.symmetric(vertical: 16.h),
+                child: Text(
+                  'No writable calendars found. Grant calendar access in '
+                  'Settings, then reopen this sheet.',
+                  style: textStyles.body.rBody14.copyWith(
+                    color: colors.textColors.textGrey700,
+                  ),
+                ),
+              )
+            else ...[
+              _SyncToggle(
+                label: 'Sync work tasks',
+                enabled: _workEnabled,
+                onChanged: _setWorkEnabled,
+              ),
+              SizedBox(height: 8.h),
+              _SyncToggle(
+                label: 'Sync family meet-ups',
+                enabled: _familyEnabled,
+                onChanged: _setFamilyEnabled,
+              ),
+              SizedBox(height: 16.h),
+              Text(
+                'Calendar',
+                style: textStyles.body.rBody14.copyWith(
+                  color: colors.textColors.textGrey700,
+                ),
+              ),
+              SizedBox(height: 8.h),
+              // Dimmed when nothing is being synced — the destination is shared
+              // by both toggles, so it's only relevant once one is on.
+              Flexible(
+                child: Opacity(
+                  opacity: _anyEnabled ? 1 : 0.4,
+                  child: IgnorePointer(
+                    ignoring: !_anyEnabled,
+                    child: ListView.separated(
+                      shrinkWrap: true,
+                      padding: EdgeInsets.zero,
+                      itemCount: _calendars.length,
+                      separatorBuilder: (_, __) => SizedBox(height: 8.h),
+                      itemBuilder: (_, i) {
+                        final cal = _calendars[i];
+                        return _CalendarTile(
+                          calendar: cal,
+                          selected: _anyEnabled && cal.id == _selectedId,
+                          onTap: () => _selectCalendar(cal.id),
+                        );
+                      },
+                    ),
+                  ),
+                ),
+              ),
+              SizedBox(height: 20.h),
+              PrimarySolidButton(label: 'Save', onPressed: _save),
+            ],
+          ],
+        ),
+      ),
+    );
+  }
+}
+
 class _SyncToggle extends StatelessWidget {
   const _SyncToggle({
     required this.label,

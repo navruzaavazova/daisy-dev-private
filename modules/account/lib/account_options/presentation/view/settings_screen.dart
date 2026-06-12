@@ -104,8 +104,18 @@ class _SettingsScreenState extends State<SettingsScreen> {
                       ),
                     ),
                     AccountButton(
-                      // TODO: реализовать ссылку для поддержки
-                      onTap: (){},
+                      onTap: () => widget.router.navigateToCalendarSync(context),
+                      title: 'Calendar Sync',
+                      subtitle: 'Sync work tasks & family meet-ups',
+                      icon: Icon(
+                        Icons.event_available_outlined,
+                        size: 24.w,
+                        color: color.bgColors.bgBlack,
+                      ),
+                    ),
+                    AccountButton(
+                      // TODO: подставить навигацию на экран Help & Support, когда появится
+                      onTap: () => widget.router.navigateToHelpSupport(context),
                       title: 'Help and Support',
                       subtitle: 'Help and Support',
                       icon: asset.icHeadphone.svg(

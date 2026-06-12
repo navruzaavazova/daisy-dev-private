@@ -26,11 +26,21 @@ class TitleStepWidget extends StatefulWidget {
   State<TitleStepWidget> createState() => _TitleStepWidgetState();
 }
 
-class _TitleStepWidgetState extends State<TitleStepWidget> {
+class _TitleStepWidgetState extends State<TitleStepWidget>
+    with StepSubmitBinding<TitleStepWidget> {
   late final TextEditingController _controller;
   late final FocusNode _focus;
   StreamSubscription<String>? _transcriptSub;
   Timer? _typewriter;
+
+  @override
+  FlowStepContext get stepContext => widget.ctx;
+
+  @override
+  bool get canStepSubmit => _meetsWordCount(_controller.text);
+
+  @override
+  void submitStep() => _submit();
 
   @override
   void initState() {
@@ -42,13 +52,16 @@ class _TitleStepWidgetState extends State<TitleStepWidget> {
     // `currentTitle` extra supplied by the definition.
     final seeded = (data is TaskData ? data.title : null) ??
         widget.ctx.config.extras['currentTitle'] as String?;
-    _controller = TextEditingController(text: seeded ?? '');
+    _controller = TextEditingController(text: seeded ?? '')
+      ..addListener(syncStepSubmit);
 
     _transcriptSub = widget.ctx.voiceTranscripts?.listen(_handleTranscript);
+    initStepSubmit();
   }
 
   @override
   void dispose() {
+    disposeStepSubmit();
     _transcriptSub?.cancel();
     _typewriter?.cancel();
     _focus
@@ -112,7 +125,6 @@ class _TitleStepWidgetState extends State<TitleStepWidget> {
     // reused flows pass it via the `selectedDate` extra.
     final selectedDate = (widget.ctx.config.extras['selectedDate'] as DateTime?) ??
         (data is TaskData ? data.dueDate : null);
-    final ctaLabel = widget.ctx.config.ctaLabel;
 
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
@@ -153,39 +165,24 @@ class _TitleStepWidgetState extends State<TitleStepWidget> {
           Center(
             child: _DueDateChip(
               date: selectedDate,
-              onClear: widget.ctx.onBack,
+              // Tap the chip to step back to the date selection.
+              onEdit: widget.ctx.onBack,
             ),
           ),
-        SizedBox(height: 16.h),
-        ValueListenableBuilder<TextEditingValue>(
-          valueListenable: _controller,
-          builder: (_, value, __) {
-            final canSubmit = _meetsWordCount(value.text);
-            return AnimatedSwitcher(
-              duration: const Duration(milliseconds: 200),
-              child: canSubmit
-                  ? Padding(
-                    padding: const EdgeInsets.only(bottom: 16),
-                    child: PrimarySolidButton(
-                        key: const ValueKey('title-cta'),
-                        onPressed: _submit,
-                        label: ctaLabel,
-                      ),
-                  )
-                  : const SizedBox(key: ValueKey('title-cta-empty')),
-            );
-          },
-        ),
+        // Submit is the host's shared confirm button (bottom bar), gated by the
+        // same word count via [StepSubmitBinding] — no in-step CTA.
       ],
     );
   }
 }
 
 class _DueDateChip extends StatelessWidget {
-  const _DueDateChip({required this.date, required this.onClear});
+  const _DueDateChip({required this.date, required this.onEdit});
 
   final DateTime date;
-  final VoidCallback onClear;
+
+  /// Tapping the chip steps back to the date selection to re-pick it.
+  final VoidCallback onEdit;
 
   String _formatted() {
     final now = DateTime.now();
@@ -206,51 +203,55 @@ class _DueDateChip extends StatelessWidget {
     final color = context.themes.colors;
     final textStyle = context.themes.textStyles;
 
-    return Container(
-      padding: EdgeInsets.symmetric(horizontal: 8.w, vertical: 6.h),
-      decoration: BoxDecoration(
-        color: color.bgColors.bgWhite,
-        borderRadius: BorderRadius.circular(999),
-        border: Border.all(color: color.button.bgGrey200),
-      ),
-      child: Row(
-        mainAxisSize: MainAxisSize.min,
-        children: [
-          Container(
-            width: 28.w,
-            height: 28.w,
-            alignment: Alignment.center,
-            decoration: BoxDecoration(
-              color: color.textColors.textBrand700.withValues(alpha: 0.12),
-              borderRadius: BorderRadius.circular(8.r),
-            ),
-            child: Icon(
-              Icons.calendar_today_outlined,
-              size: 14.r,
-              color: color.textColors.textBrand700,
-            ),
+    return Padding(
+      padding: const EdgeInsets.only(bottom: 13),
+      child: GestureDetector(
+        behavior: HitTestBehavior.opaque,
+        onTap: onEdit,
+        child: Container(
+          padding: EdgeInsets.symmetric(horizontal: 8.w, vertical: 6.h),
+          decoration: BoxDecoration(
+            color: color.bgColors.bgWhite,
+            borderRadius: BorderRadius.circular(999),
+            border: Border.all(color: color.button.bgGrey200),
           ),
-          SizedBox(width: 10.w),
-          Text(
-            _formatted(),
-            style: textStyle.body.cDMBody14.copyWith(
-              color: color.textColors.textBlack,
-            ),
-          ),
-          SizedBox(width: 8.w),
-          GestureDetector(
-            onTap: onClear,
-            behavior: HitTestBehavior.opaque,
-            child: Padding(
-              padding: EdgeInsets.all(4.r),
-              child: Icon(
-                Icons.close,
-                size: 16.r,
-                color: color.textColors.textBlack,
+          child: Row(
+            mainAxisSize: MainAxisSize.min,
+            children: [
+              Container(
+                width: 28.w,
+                height: 28.w,
+                alignment: Alignment.center,
+                decoration: BoxDecoration(
+                  color: color.textColors.textBrand700.withValues(alpha: 0.12),
+                  borderRadius: BorderRadius.circular(8.r),
+                ),
+                child: Icon(
+                  Icons.calendar_today_outlined,
+                  size: 14.r,
+                  color: color.textColors.textBrand700,
+                ),
               ),
-            ),
+              SizedBox(width: 10.w),
+              Text(
+                _formatted(),
+                style: textStyle.body.cDMBody14.copyWith(
+                  color: color.textColors.textBlack,
+                ),
+              ),
+              SizedBox(width: 8.w),
+              // Hints the chip is editable — tapping it re-opens date selection.
+              Padding(
+                padding: EdgeInsets.all(4.r),
+                child: Icon(
+                  Icons.edit_outlined,
+                  size: 16.r,
+                  color: color.textColors.textBlack,
+                ),
+              ),
+            ],
           ),
-        ],
+        ),
       ),
     );
   }

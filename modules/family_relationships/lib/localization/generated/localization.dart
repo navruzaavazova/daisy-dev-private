@@ -591,6 +591,54 @@ abstract class L10n {
   /// In en, this message translates to:
   /// **'Name is required'**
   String get nameRequired;
+
+  /// No description provided for @seeAll.
+  ///
+  /// In en, this message translates to:
+  /// **'See All'**
+  String get seeAll;
+
+  /// No description provided for @noActivityThisWeek.
+  ///
+  /// In en, this message translates to:
+  /// **'No activity this week.'**
+  String get noActivityThisWeek;
+
+  /// No description provided for @couldNotLoadRelationships.
+  ///
+  /// In en, this message translates to:
+  /// **'Could not load relationships.'**
+  String get couldNotLoadRelationships;
+
+  /// No description provided for @noRelationshipGroups.
+  ///
+  /// In en, this message translates to:
+  /// **'No relationship groups yet.'**
+  String get noRelationshipGroups;
+
+  /// No description provided for @score.
+  ///
+  /// In en, this message translates to:
+  /// **'Score'**
+  String get score;
+
+  /// No description provided for @retry.
+  ///
+  /// In en, this message translates to:
+  /// **'Retry'**
+  String get retry;
+
+  /// No description provided for @couldNotLoadEvents.
+  ///
+  /// In en, this message translates to:
+  /// **'Could not load events.'**
+  String get couldNotLoadEvents;
+
+  /// No description provided for @noUpcomingEventsYet.
+  ///
+  /// In en, this message translates to:
+  /// **'No upcoming events yet.'**
+  String get noUpcomingEventsYet;
 }
 
 class _L10nDelegate extends LocalizationsDelegate<L10n> {

@@ -291,6 +291,12 @@ abstract class L10n {
   /// In en, this message translates to:
   /// **'Logout'**
   String get logout;
+
+  /// No description provided for @comingSoon.
+  ///
+  /// In en, this message translates to:
+  /// **'Coming soon'**
+  String get comingSoon;
 }
 
 class _L10nDelegate extends LocalizationsDelegate<L10n> {
