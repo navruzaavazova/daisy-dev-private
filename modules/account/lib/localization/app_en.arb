@@ -14,9 +14,10 @@
   "manageYourPreferences": "Manage your preferences",
   "password": "Password",
   "changeYourPassword": "Change your password",
-  "selectLanguage": "SelectLanguage",
+  "selectLanguage": "Select Language",
   "exportYourData": "Export your data",
   "manageYourSubscription": "Manage your subscription",
-  "goToSettings": "Go to settings"
+  "goToSettings": "Go to settings",
+  "healthSupport": "Help and Support"
 
 }

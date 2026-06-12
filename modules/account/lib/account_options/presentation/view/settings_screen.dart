@@ -92,7 +92,6 @@ class _SettingsScreenState extends State<SettingsScreen> {
                       height: 20.h,
                     ),
                     AccountButton(
-                      // TODO: подставить навигацию на экран Privacy & Security, когда появится
                       onTap: () => widget.router.navigateToPrivacySecurity(context),
                       title: 'Privacy & Security',
                       subtitle: 'Privacy & Security',

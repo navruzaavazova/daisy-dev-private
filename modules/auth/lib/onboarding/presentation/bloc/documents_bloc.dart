@@ -30,9 +30,9 @@ class DocumentsBloc extends BaseBloc<DocumentsEvent, DocumentsState> {
     emit(state.copyWith(loadDocumentStatus: Statuses.loading));
 
     final result = await _getDocumentCurrentUseCase(
-      const GetDocumentCurrentParams(
-        slug: 'terms-of-service',
-        language: 'en',
+      GetDocumentCurrentParams(
+        slug: event.slug,
+        language: event.language,
       ),
     );
 

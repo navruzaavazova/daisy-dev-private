@@ -36,4 +36,8 @@ class AccountOptionsRouterImpl implements AccountOptionsRouter {
 
   @override
   void navigateToSettings(BuildContext context) => context.router.push(SettingsScreenRoute());
+
+  @override
+  void navigateToHelloDaisy(BuildContext context) =>
+      context.router.push(HelloDaisyProScreenRoute());
 }

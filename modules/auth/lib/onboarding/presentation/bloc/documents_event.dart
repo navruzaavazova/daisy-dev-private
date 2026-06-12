@@ -6,7 +6,13 @@ sealed class DocumentsEvent {
 }
 
 class LoadDocumentEvent extends DocumentsEvent {
-  const LoadDocumentEvent();
+  const LoadDocumentEvent({
+  required this.slug,
+    required this.language
+
+  });
+  final String slug;
+  final String language;
 }
 
 class SubmitDocumentEvent extends DocumentsEvent {

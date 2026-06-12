@@ -1,6 +1,7 @@
 export 'account_options_router_impl.dart';
 export 'add_person_router_impl.dart';
 export 'settings_router_impl.dart';
+export 'privacy_policy_router_impl.dart';
 export 'onboarding_routes/onboarding_routes.dart';
 export 'activities_router_impl.dart';
 export 'add_event_router_impl.dart';
@@ -15,6 +16,7 @@ export 'edit_profile_router_impl.dart';
 export 'event_detail_router_impl.dart';
 export 'events_router_impl.dart';
 export 'family_router_impl.dart';
+export 'hello_daisy_pro_router_impl.dart';
 export 'google_calendar_router_impl.dart';
 export 'health_connection_router_impl.dart';
 export 'health_provider_router_impl.dart';

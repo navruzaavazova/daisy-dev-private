@@ -1,4 +1,5 @@
 export 'account_options_screen_wrapper.dart';
+export 'privacy_policy_screen_wrapper.dart';
 export 'add_person_screen_wrapper.dart';
 export 'onboarding_wrappers/onboarding_wrappers.dart';
 export 'activities_screen_wrapper.dart';
@@ -13,6 +14,7 @@ export 'event_detail_screen_wrapper.dart';
 export 'events_list_screen_wrapper.dart';
 export 'events_screen_wrapper.dart';
 export 'family_screen_wrapper.dart';
+export 'hello_daisy_pro_screen_wrapper.dart';
 export 'health_records_screen_wrapper.dart';
 export 'health_connection_screen_wrapper.dart';
 export 'health_screen_wrapper.dart';

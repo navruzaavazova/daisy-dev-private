@@ -53,7 +53,7 @@ class L10nEn extends L10n {
   String get changeYourPassword => 'Change your password';
 
   @override
-  String get selectLanguage => 'SelectLanguage';
+  String get selectLanguage => 'Select Language';
 
   @override
   String get exportYourData => 'Export your data';
@@ -63,4 +63,7 @@ class L10nEn extends L10n {
 
   @override
   String get goToSettings => 'Go to settings';
+
+  @override
+  String get healthSupport => 'Help and Support';
 }

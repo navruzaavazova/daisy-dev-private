@@ -39,6 +39,7 @@ abstract class RoutesPath {
   static const String accountOptions = '/accountOptions';
   static const String editProfile = '/editProfile';
   static const String settings = '/settings';
+  static const String privacyPolicy = '/privacyPolicy';
 
   static const String money = '/money';
   static const String moneyTransaction = '/moneyTransaction';
@@ -57,6 +58,7 @@ abstract class RoutesPath {
   static const String subscriptionStatus = '/subscriptionStatus';
   static const String upgradePlan = '/upgradePlan';
   static const String paymentResult = '/paymentResult';
+  static const String helloDaisyPro = '/helloDaisyPro';
 
   static const String events = '/events';
   static const String addEvent = '/addEvent';

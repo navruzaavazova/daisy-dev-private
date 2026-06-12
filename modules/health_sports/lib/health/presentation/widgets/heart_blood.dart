@@ -27,11 +27,14 @@ class HeartBlood extends StatelessWidget {
       children: [
         Expanded(
           child: ClipRRect(
-            borderRadius: BorderRadius.circular(4),
-            child: RepaintBoundary(
-              child: BackdropFilter(
-                filter: ImageFilter.blur(sigmaX: 4, sigmaY: 4), // меньше
-                child: GlowingButton(
+            borderRadius: BorderRadius.circular(39.r),
+            child: BackdropFilter(
+              filter: ImageFilter.blur(
+                sigmaX: 4,
+                sigmaY: 4,
+                tileMode: TileMode.decal,
+              ),
+              child: GlowingButton(
                   onPressed: null,
                   borderRadius: 39.r,
                   height: 159.h,
@@ -83,7 +86,6 @@ class HeartBlood extends StatelessWidget {
               ),
             ),
           ),
-        ),
         Expanded(
           child: GlowingButton(
             onPressed: null,
