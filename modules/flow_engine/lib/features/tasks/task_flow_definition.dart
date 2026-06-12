@@ -93,7 +93,6 @@ class TaskFlowDefinition extends FlowDefinition<TaskData> {
         TitleStep() => const StepConfig(
             question: 'What needs doing?',
             ctaLabel: 'Add Task',
-            hidesPetal: true,
           ),
         PriorityStep() => const StepConfig(
             question: 'How urgent is it?',

@@ -632,26 +632,47 @@ class _DashedVLine extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return LayoutBuilder(
-      builder: (context, constraints) {
-        const dashH = 4.0;
-        const gapH = 4.0;
-        final count = (constraints.maxHeight / (dashH + gapH)).floor();
-        return Column(
-          mainAxisAlignment: MainAxisAlignment.center,
-          children: List.generate(
-            count < 0 ? 0 : count,
-            (_) => Container(
-              width: 1.4.w,
-              height: dashH,
-              margin: const EdgeInsets.symmetric(vertical: gapH / 2),
-              color: color,
-            ),
-          ),
-        );
-      },
+    // Painted instead of built from a LayoutBuilder + Column: this widget sits
+    // inside an Expanded under an IntrinsicHeight (the timeline row), and
+    // LayoutBuilder can't report intrinsic dimensions, which crashes the
+    // intrinsic-height pass. CustomPaint measures fine and fills whatever
+    // height the Expanded hands it.
+    return SizedBox(
+      width: 1.4.w,
+      child: CustomPaint(
+        painter: _DashedVLinePainter(color: color),
+        size: Size.infinite,
+      ),
     );
   }
+}
+
+class _DashedVLinePainter extends CustomPainter {
+  const _DashedVLinePainter({required this.color});
+
+  final Color color;
+
+  @override
+  void paint(Canvas canvas, Size size) {
+    const dashH = 4.0;
+    const gapH = 4.0;
+    final paint = Paint()
+      ..color = color
+      ..strokeWidth = size.width
+      ..strokeCap = StrokeCap.round;
+    final x = size.width / 2;
+    for (var y = 0.0; y < size.height; y += dashH + gapH) {
+      canvas.drawLine(
+        Offset(x, y),
+        Offset(x, (y + dashH).clamp(0.0, size.height)),
+        paint,
+      );
+    }
+  }
+
+  @override
+  bool shouldRepaint(_DashedVLinePainter oldDelegate) =>
+      oldDelegate.color != color;
 }
 
 class _NotesField extends StatelessWidget {

@@ -151,12 +151,21 @@ class FlowBloc<D extends FlowData> extends Bloc<FlowEvent, FlowState<D>> {
       event.payload,
     );
 
-    if (newData.isComplete) {
+    final next = _nextEnterable(current.currentStep, newData);
+
+    // All required fields are in. Normally we finish here, but a flow can opt
+    // to still visit a trailing *optional* step (e.g. the social notes step)
+    // so the user can enrich the entry before it's submitted. We only do this
+    // for an optional `next` — an already-filled required step must never be
+    // re-shown.
+    final visitTrailingOptional = definition.collectsTrailingOptionalSteps &&
+        next != null &&
+        next.isOptional;
+    if (newData.isComplete && !visitTrailingOptional) {
       await _emitTerminal(newData, emit);
       return;
     }
 
-    final next = _nextEnterable(current.currentStep, newData);
     if (next == null) {
       await _emitTerminal(newData, emit);
       return;

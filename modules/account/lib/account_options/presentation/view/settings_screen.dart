@@ -108,7 +108,7 @@ class _SettingsScreenState extends State<SettingsScreen> {
                       subtitle: 'Sync work tasks & family meet-ups',
                       icon: Icon(
                         Icons.event_available_outlined,
-                        size: 24.w,
+                        size: 24,
                         color: color.bgColors.bgBlack,
                       ),
                     ),
