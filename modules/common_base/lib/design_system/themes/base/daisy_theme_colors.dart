@@ -189,4 +189,6 @@ abstract class DaisyThemeColors {
   static const sky200 = Color(0xffBFDBFE);
 
   static const olive200 = Color(0xffD9E2B1);
+
+  static const grey500 = Color(0xffA1A1A1);
 }

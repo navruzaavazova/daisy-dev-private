@@ -17,12 +17,12 @@ class FamilyEventCard extends StatelessWidget {
   Widget build(BuildContext context) {
     final colors = context.themes.colors;
     final textStyles = context.themes.textStyles;
+    final icon = Assets.icons;
 
-    final synced = (event.isSyncedWithGoogleCalendar ?? false) ||
-        (event.isSyncedWithAppleCalendar ?? false);
-    final title = (event.title?.trim().isNotEmpty ?? false)
-        ? event.title!.trim()
-        : 'Untitled event';
+    final synced =
+        (event.isSyncedWithGoogleCalendar ?? false) || (event.isSyncedWithAppleCalendar ?? false);
+    final title =
+        (event.title?.trim().isNotEmpty ?? false) ? event.title!.trim() : 'Untitled event';
     final dateLabel = event.startTime != null
         ? DateFormat('d MMM, h:mm a').format(event.startTime!.toLocal())
         : '—';
@@ -47,17 +47,15 @@ class FamilyEventCard extends StatelessWidget {
                 Expanded(
                   child: Text(
                     dateLabel,
-                    style: textStyles.body.rBody14.copyWith(
-                      color: colors.textColors.textGrey700,
-                    ),
+                    style:
+                        textStyles.body.sfLBody14.copyWith(color: colors.textColors.textStrong950),
                   ),
                 ),
                 if (synced)
-                  Icon(
-                    Icons.calendar_today_outlined,
-                    size: 20.sp,
-                    color: colors.textColors.textStaticBlack,
-                  ),
+                  icon.calendarContent.svg(
+                    width: 16.w,
+                    height: 16.h,
+                  )
               ],
             ),
             SizedBox(height: 16.h),
@@ -67,8 +65,11 @@ class FamilyEventCard extends StatelessWidget {
                 Expanded(
                   child: Text(
                     title,
-                    style: textStyles.body.sbBody20.copyWith(
-                      color: colors.textColors.textStaticBlack,
+                    style: textStyles.body.oLBody16.copyWith(
+                      fontWeight: FontWeight.w600,
+                      height: 1.5,
+                      fontSize: 18.sp,
+                      color: colors.textColors.textGrey900,
                     ),
                   ),
                 ),
