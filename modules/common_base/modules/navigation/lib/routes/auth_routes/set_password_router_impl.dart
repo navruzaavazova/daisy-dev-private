@@ -16,4 +16,9 @@ class SetPasswordRouterImpl implements SetPasswordRouter {
 
   @override
   void navigateToBack(BuildContext context) => context.router.pop();
+
+  @override
+  void navigateToSignIn(BuildContext context) => context.router.push(
+        SignInScreenRoute(),
+      );
 }

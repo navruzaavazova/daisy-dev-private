@@ -204,7 +204,7 @@ class _HomeScreenState extends State<HomeScreen> {
     final categoryStats = context.watch<CategoryStatsBloc>().state.categoryStats ??
         const <CategoryStatsResponseModel>[];
     final healthStat = _statFor(categoryStats, ['health', 'sport']);
-    final financeStat = _statFor(categoryStats, ['financ', 'money']);
+    final financeStat = _statFor(categoryStats, ['finance', 'money']);
     final relaxStat = _statFor(categoryStats, ['relax', 'leisure']);
 
     Widget trailing(int total, double percent, VoidCallback onTap) => total > 0
@@ -257,7 +257,7 @@ class _HomeScreenState extends State<HomeScreen> {
                         onPressed: () {
                           showDialog(
                             fullscreenDialog: true,
-                            barrierColor: Colors.black.withValues(alpha: 0.7),
+                            barrierColor: Colors.black.withValues(alpha: 0.4),
                             context: context,
                             builder: (context) => AIQuicker(
                               goBack: () => widget.router.back(context),
@@ -326,6 +326,7 @@ class _HomeScreenState extends State<HomeScreen> {
                                   ),
                                   TextSpan(text: ' '),
                                   WidgetSpan(
+                                    alignment: PlaceholderAlignment.middle,
                                     child: GestureDetector(
                                       onTap: () {
                                         showGeneralDialog(
@@ -342,7 +343,7 @@ class _HomeScreenState extends State<HomeScreen> {
                                           },
                                         );
                                       },
-                                      child: Text('3 meetings', style: boldStyle),
+                                      child: Text('3 meetings', style: boldStyle,),
                                     ),
                                   ),
                                   TextSpan(text: ', '),
@@ -352,6 +353,7 @@ class _HomeScreenState extends State<HomeScreen> {
                                   ),
                                   TextSpan(text: ' '),
                                   WidgetSpan(
+                                     alignment: PlaceholderAlignment.middle,
                                     child: GestureDetector(
                                       onTap: () {
                                         showGeneralDialog(

@@ -189,7 +189,7 @@ class _SetPasswordScreenState extends State<SetPasswordScreen> {
                               cursorColor: color.inputField.cursorColor,
                               showShadow: true,
                             ),
-                            SizedBox(height: 20.h),
+                            // SizedBox(height: 20.h),
                             CustomInputField(
                               label: locale.confirmPassword,
                               hintText: locale.enterPassword,
@@ -224,6 +224,9 @@ class _SetPasswordScreenState extends State<SetPasswordScreen> {
                             ),
                           ],
                         ),
+                      ),
+                      SizedBox(
+                        height: 10.h,
                       ),
                       CustomButton(
                         onPressed: _canSubmit && !isLoading
@@ -269,6 +272,28 @@ class _SetPasswordScreenState extends State<SetPasswordScreen> {
                                 : color.textColors.textSoft400,
                           ),
                         ),
+                      ),
+                      SizedBox(height: 16.h),
+                      Row(
+                        mainAxisAlignment: MainAxisAlignment.center,
+                        children: [
+                          Text(
+                            '${locale.alreadyHaveAccount} ',
+                            style: textStyle.body.sfMBody14.copyWith(
+                              color: color.textColors.textSoft400,
+                            ),
+                          ),
+                          GestureDetector(
+                            onTap: () =>
+                                widget.router.navigateToSignIn(context),
+                            child: Text(
+                              locale.signIn,
+                              style: textStyle.body.gSBBody14.copyWith(
+                                color: color.textColors.textBrand900,
+                              ),
+                            ),
+                          ),
+                        ],
                       ),
                     ],
                   );

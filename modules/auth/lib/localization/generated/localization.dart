@@ -607,7 +607,7 @@ abstract class L10n {
   /// No description provided for @whatYourName.
   ///
   /// In en, this message translates to:
-  /// **'What’s yourname?'**
+  /// **'What’s your name?'**
   String get whatYourName;
 
   /// No description provided for @youCanSpeakYourAge.
@@ -627,6 +627,30 @@ abstract class L10n {
   /// In en, this message translates to:
   /// **'You can type your age.'**
   String get youCanTypeYourAge;
+
+  /// No description provided for @voiceRecognizing.
+  ///
+  /// In en, this message translates to:
+  /// **'Recognizing...'**
+  String get voiceRecognizing;
+
+  /// No description provided for @voiceErrorMicPermission.
+  ///
+  /// In en, this message translates to:
+  /// **'Microphone access is needed to capture your age by voice.'**
+  String get voiceErrorMicPermission;
+
+  /// No description provided for @voiceErrorNotRecognized.
+  ///
+  /// In en, this message translates to:
+  /// **'Couldn\'t catch your age, please try again.'**
+  String get voiceErrorNotRecognized;
+
+  /// No description provided for @voiceErrorTranscription.
+  ///
+  /// In en, this message translates to:
+  /// **'Something went wrong, please try again.'**
+  String get voiceErrorTranscription;
 
   /// No description provided for @voice.
   ///

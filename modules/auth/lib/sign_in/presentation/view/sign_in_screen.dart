@@ -151,10 +151,14 @@ class _SignInScreenState extends State<SignInScreen> {
                                   .navigateToForgotPassword(context),
                             ),
                           ),
+                          SizedBox(
+                            height: 5.h,
+                          ),
                           GlowingButton(
                             onPressed: () =>
                                 widget.router.navigateToSignUp(context),
                             borderRadius: 40.r,
+                            borderColor: color.button.bgSecondary,
                             glassColor: Colors.white.withValues(alpha: 0.08),
                             height: 71.h,
                             width: double.infinity,

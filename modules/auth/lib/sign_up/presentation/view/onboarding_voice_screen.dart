@@ -1,3 +1,5 @@
+import 'dart:async';
+
 import 'package:auth/auth.dart';
 import 'package:common_base/common_base.dart';
 import 'package:flutter/material.dart';
@@ -19,12 +21,20 @@ class _OnboardingVoiceScreenState extends State<OnboardingVoiceScreen> {
   final _ageController = TextEditingController();
   final _ageFocusNode = FocusNode();
   bool _showKeyboardInput = false;
+  StreamSubscription<int>? _ageSub;
 
   @override
   void initState() {
     super.initState();
     _ageFocusNode.addListener(_handleFocusChange);
     _ageController.addListener(_onAgeTextChanged);
+    _ageSub = context.read<VoiceAgeCubit>().ages.listen(_onAgeRecognized);
+  }
+
+  void _onAgeRecognized(int age) {
+    _ageController
+      ..text = age.toString()
+      ..selection = TextSelection.collapsed(offset: age.toString().length);
   }
 
   void _onAgeTextChanged() {
@@ -65,6 +75,7 @@ class _OnboardingVoiceScreenState extends State<OnboardingVoiceScreen> {
 
   @override
   void dispose() {
+    _ageSub?.cancel();
     _ageFocusNode.removeListener(_handleFocusChange);
     _ageController.removeListener(_onAgeTextChanged);
     _ageController.dispose();
@@ -91,7 +102,23 @@ class _OnboardingVoiceScreenState extends State<OnboardingVoiceScreen> {
       body: GestureDetector(
         behavior: HitTestBehavior.opaque,
         onTap: () => FocusScope.of(context).unfocus(),
-        child: Stack(
+        child: BlocListener<VoiceAgeCubit, VoiceAgeState>(
+          listenWhen: (_, current) => current is VoiceAgeErrorState,
+          listener: (context, state) {
+            if (state is VoiceAgeErrorState) {
+              final message = switch (state.failure) {
+                VoiceAgeFailure.permissionDenied =>
+                  locale.voiceErrorMicPermission,
+                VoiceAgeFailure.notRecognized => locale.voiceErrorNotRecognized,
+                VoiceAgeFailure.transcriptionFailed =>
+                  locale.voiceErrorTranscription,
+              };
+              ScaffoldMessenger.of(context)
+                ..hideCurrentSnackBar()
+                ..showSnackBar(SnackBar(content: Text(message)));
+            }
+          },
+          child: Stack(
         children: [
           Positioned.fill(
             child: image.bgSignIn.image(fit: BoxFit.cover),
@@ -206,22 +233,49 @@ class _OnboardingVoiceScreenState extends State<OnboardingVoiceScreen> {
                   Row(
                     mainAxisAlignment: MainAxisAlignment.spaceBetween,
                     children: [
-                      CustomButton(
-                        onPressed: () {},
-                        borderRadius: 32.5,
-                        buttonColor: color.button.brandMain,
-                        height: 64.h,
-                        width: 63.w,
-                        child: icon.icMic01.svg(
-                          width: 20.w,
-                          height: 20.h,
-                          color: color.button.bgSecondary,
-                        ),
+                      BlocBuilder<VoiceAgeCubit, VoiceAgeState>(
+                        builder: (context, voiceState) {
+                          final isProcessing = voiceState is VoiceAgeProcessing;
+                          return CustomButton(
+                            onPressed: () =>
+                                context.read<VoiceAgeCubit>().tapMic(),
+                            borderRadius: 32.5,
+                            buttonColor: voiceState is VoiceAgeRecording
+                                ? color.button.bgSecondary
+                                : color.button.brandMain,
+                            height: 64.h,
+                            width: 63.w,
+                            child: isProcessing
+                                ? SizedBox(
+                                    width: 20.w,
+                                    height: 20.h,
+                                    child: CircularProgressIndicator(
+                                      strokeWidth: 2,
+                                      color: color.button.bgSecondary,
+                                    ),
+                                  )
+                                : icon.icMic01.svg(
+                                    width: 20.w,
+                                    height: 20.h,
+                                    color: voiceState is VoiceAgeRecording
+                                        ? color.button.brandMain
+                                        : color.button.bgSecondary,
+                                  ),
+                          );
+                        },
                       ),
-                      // TODO: Realize voice chat
-                      Text(
-                        locale.listening,
-                        style: textStyle.body.gRBody20,
+                      BlocBuilder<VoiceAgeCubit, VoiceAgeState>(
+                        builder: (context, voiceState) {
+                          final text = switch (voiceState) {
+                            VoiceAgeRecording() => locale.listening,
+                            VoiceAgeProcessing() => locale.voiceRecognizing,
+                            _ => '',
+                          };
+                          return Text(
+                            text,
+                            style: textStyle.body.gRBody20,
+                          );
+                        },
                       ),
                       CustomButton(
                         onPressed: showNextButton
@@ -254,6 +308,7 @@ class _OnboardingVoiceScreenState extends State<OnboardingVoiceScreen> {
             ),
           ),
         ],
+        ),
         ),
       ),
     );

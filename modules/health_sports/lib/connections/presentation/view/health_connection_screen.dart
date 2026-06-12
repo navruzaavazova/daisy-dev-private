@@ -30,15 +30,19 @@ class _HealthConnectionState extends State<HealthConnection> {
   }
 
   Future<void> _refreshNativePermission() async {
-    // On iOS, HealthKit.hasPermissions() always returns null due to Apple's
-    // privacy restrictions — apps cannot detect the actual auth status.
-    // We rely on HealthPermissionStorage which is set to true after the user
-    // completes the authorization flow via ImportAppleHealthService.
     final bool result;
     if (Platform.isIOS) {
+      // iOS: HealthKit.hasPermissions() always returns null due to Apple's
+      // privacy restrictions — the real auth status can't be detected. The only
+      // signal we have is the flag set during the in-app authorization flow.
       result = GetIt.instance<HealthPermissionStorage>().getSyncEnabled();
     } else {
-      result = await GoogleFitService().hasPermissions();
+      // Android (Health Connect): проверяем реальный грант по ключевому типу
+      // (steps), а не по всему списку типов — иначе один невыданный
+      // необязательный тип ломает детект. Флаг — как запасной сигнал.
+      final hasCore = await GoogleFitService().hasCorePermissions();
+      final stored = GetIt.instance<GoogleFitPermissionStorage>().getSyncEnabled();
+      result = hasCore || stored;
     }
     if (mounted) setState(() => _nativeHealthLinked = result);
   }

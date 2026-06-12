@@ -68,6 +68,7 @@ class HealthDashboardMetrics {
     ActivityHealthRecord? latestSystolic;
     ActivityHealthRecord? latestDiastolic;
     ActivityHealthRecord? latestTempo;
+    ActivityHealthRecord? latestRespiratory;
     var distanceMeters = 0.0;
     var steps = 0.0;
     var totalCalories = 0.0;
@@ -85,6 +86,7 @@ class HealthDashboardMetrics {
     var heartTime = Duration.zero;
     var distanceTime = Duration.zero;
     var calorieTime = Duration.zero;
+    var respiratoryTime = Duration.zero;
 
     final stepsRecords = <NativeActivityRecordItem>[];
     final heartRecords = <NativeActivityRecordItem>[];
@@ -92,6 +94,7 @@ class HealthDashboardMetrics {
     final distanceRecords = <NativeActivityRecordItem>[];
     final sleepRecords = <NativeActivityRecordItem>[];
     final workoutRecords = <NativeActivityRecordItem>[];
+    final respiratoryRecords = <NativeActivityRecordItem>[];
 
     for (final record in records) {
       final type = record.type.toUpperCase();
@@ -112,6 +115,16 @@ class HealthDashboardMetrics {
           latestSystolic = _latest(latestSystolic, record);
         case 'BLOOD_PRESSURE_DIASTOLIC':
           latestDiastolic = _latest(latestDiastolic, record);
+        case 'RESPIRATORY_RATE':
+          latestRespiratory = _latest(latestRespiratory, record);
+          if (value != null) {
+            respiratoryRecords.add(NativeActivityRecordItem(
+              valueText: _formatNum(value),
+              unit: 'br/min',
+              timeText: _formatTimeRange(record.startTime, record.endTime),
+            ));
+            respiratoryTime += record.endTime.difference(record.startTime);
+          }
         case 'WALKING_SPEED':
         case 'SPEED':
           latestTempo = _latest(latestTempo, record);
@@ -274,18 +287,15 @@ class HealthDashboardMetrics {
         records: workoutRecords,
       ));
     }
-    if (systolic != null && diastolic != null) {
+    final respiratory = _numericValue(latestRespiratory?.value);
+    if (respiratory != null && respiratory > 0) {
       activities.add(NativeActivityGroup(
-        key: 'blood_pressure',
-        title: 'Blood Pressure',
-        valueText: '${_formatNum(systolic)}/${_formatNum(diastolic)}',
-        unit: '',
-        records: [
-          NativeActivityRecordItem(
-            valueText: '${_formatNum(systolic)}/${_formatNum(diastolic)}',
-            unit: 'mmHg',
-          ),
-        ],
+        key: 'respiratory_rate',
+        title: 'Respiratory Rate',
+        valueText: _formatNum(respiratory),
+        unit: 'br/min',
+        durationText: _formatClockDuration(respiratoryTime),
+        records: respiratoryRecords,
       ));
     }
 
@@ -312,12 +322,13 @@ class HealthDashboardMetrics {
   // калорий и тренировок. Перекрытия (один период замерен сразу несколькими
   // типами) считаются один раз. Пассивные метрики (пульс, давление, сон,
   // скорость) не учитываются.
+  // Калорийные типы НЕ входят: Google Fit / Health Connect отдаёт калории
+  // одной суточной записью (00:00 → сейчас), из-за чего union давал ~24 ч.
+  // Активное время считаем по сегментам шагов / дистанции / тренировок.
   static const _activeTypes = <String>{
     'STEPS',
     'DISTANCE_WALKING_RUNNING',
     'DISTANCE_DELTA',
-    'TOTAL_CALORIES_BURNED',
-    'ACTIVE_ENERGY_BURNED',
     'WORKOUT',
   };
 

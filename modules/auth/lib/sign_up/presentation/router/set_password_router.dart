@@ -6,4 +6,6 @@ abstract interface class SetPasswordRouter {
     required String email,
   });
   void navigateToBack(BuildContext context);
+
+  void navigateToSignIn(BuildContext context);
 }
