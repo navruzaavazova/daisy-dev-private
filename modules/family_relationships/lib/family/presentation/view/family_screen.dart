@@ -35,8 +35,7 @@ class FamilyScreen extends StatelessWidget {
       body: DiScopeWidget<FamilyDiModule>(
         module: const FamilyDiModule(),
         builder: (context, module) => BlocProvider<DashboardBloc>(
-          create: (_) =>
-              module.get<DashboardBloc>()..add(const LoadDashboardEvent()),
+          create: (_) => module.get<DashboardBloc>()..add(const LoadDashboardEvent()),
           child: SingleChildScrollView(
             padding: EdgeInsets.fromLTRB(20.w, 8.h, 20.w, 0.h),
             child: Column(
@@ -94,7 +93,7 @@ class _SectionTitle extends StatelessWidget {
     final colors = context.themes.colors;
     return Text(
       text,
-      style: context.themes.textStyles.heading.sfBHead48.copyWith(
+      style: context.themes.textStyles.body.cDSBBody30.copyWith(
         fontSize: 30.sp,
         color: colors.textColors.textStaticBlack,
       ),
@@ -102,12 +101,11 @@ class _SectionTitle extends StatelessWidget {
   }
 }
 
-
 class _SectionHeader extends StatelessWidget {
   const _SectionHeader({
     required this.title,
-     this.action,
-     this.onActionTap,
+    this.action,
+    this.onActionTap,
   });
 
   final String title;
@@ -122,20 +120,20 @@ class _SectionHeader extends StatelessWidget {
       crossAxisAlignment: CrossAxisAlignment.end,
       children: [
         Expanded(child: _SectionTitle(title)),
-        if(action != null)
+        if (action != null)
           GestureDetector(
-          behavior: HitTestBehavior.opaque,
-          onTap: onActionTap,
-          child: Padding(
-            padding: EdgeInsets.only(bottom: 4.h),
-            child: Text(
-              action ?? '',
-              style: textStyles.body.rBody16.copyWith(
-                color: colors.textColors.textGrey700,
+            behavior: HitTestBehavior.opaque,
+            onTap: onActionTap,
+            child: Padding(
+              padding: EdgeInsets.only(bottom: 8.h),
+              child: Text(
+                action ?? '',
+                style: textStyles.body.rBody14.copyWith(
+                  color: colors.textColors.textGrey700,
+                ),
               ),
             ),
           ),
-        ),
       ],
     );
   }
@@ -192,15 +190,15 @@ class _ActivityCard extends StatelessWidget {
                       children: [
                         Text(
                           locale.activity,
-                          style: textStyles.body.sbBody16.copyWith(
-                            color: colors.textColors.textStaticBlack,
+                          style: textStyles.body.sfMBody16.copyWith(
+                            color: colors.textColors.textStrong950,
                           ),
                         ),
                         SizedBox(height: 2.h),
                         Text(
                           locale.weekly,
-                          style: textStyles.body.rBody12.copyWith(
-                            color: colors.textColors.textGrey700,
+                          style: textStyles.body.sfRBody14.copyWith(
+                            color: colors.textColors.textSoft400,
                           ),
                         ),
                       ],
@@ -208,11 +206,9 @@ class _ActivityCard extends StatelessWidget {
                   ),
                   _WeekNavigator(
                     label: _weekLabel(state.weekStart),
-                    onPrev: () =>
-                        bloc.add(const ShiftDashboardWeekEvent(-1)),
-                    onNext: state.canGoNext
-                        ? () => bloc.add(const ShiftDashboardWeekEvent(1))
-                        : null,
+                    onPrev: () => bloc.add(const ShiftDashboardWeekEvent(-1)),
+                    onNext:
+                        state.canGoNext ? () => bloc.add(const ShiftDashboardWeekEvent(1)) : null,
                   ),
                 ],
               ),
@@ -221,8 +217,7 @@ class _ActivityCard extends StatelessWidget {
                 SizedBox(
                   height: 180.h,
                   child: const Center(
-                    child:
-                        ExcludeSemantics(child: CircularProgressIndicator()),
+                    child: ExcludeSemantics(child: CircularProgressIndicator()),
                   ),
                 )
               else if (activity.isEmpty)
@@ -246,7 +241,6 @@ class _ActivityCard extends StatelessWidget {
     );
   }
 }
-
 
 String _weekLabel(DateTime weekStart) {
   final end = weekStart.add(const Duration(days: 6));
@@ -280,8 +274,9 @@ class _WeekNavigator extends StatelessWidget {
           padding: EdgeInsets.symmetric(horizontal: 6.w),
           child: Text(
             label,
-            style: textStyles.body.rBody14.copyWith(
-              color: colors.textColors.textGrey700,
+            style: textStyles.body.sfMBody10.copyWith(
+              color: colors.textColors.textGrey500,
+              fontSize: 12.sp
             ),
           ),
         ),
@@ -353,15 +348,17 @@ class _ActivityChart extends StatelessWidget {
                       Text(
                         day.weekdayCompact,
                         textAlign: TextAlign.center,
-                        style: textStyles.body.rBody12.copyWith(
-                          color: colors.textColors.textGrey700,
+                        style: textStyles.body.sfRBody11.copyWith(
+                          color: colors.textColors.textSub600,
+                          fontSize: 10.sp
                         ),
                       ),
                       Text(
                         '${day.dateCompact}',
                         textAlign: TextAlign.center,
-                        style: textStyles.body.rBody12.copyWith(
-                          color: colors.textColors.textGrey700,
+                        style: textStyles.body.sfSBBody12.copyWith(
+                          color: colors.textColors.textGrey500,
+                           fontSize: 10.sp
                         ),
                       ),
                     ],
@@ -374,7 +371,6 @@ class _ActivityChart extends StatelessWidget {
     );
   }
 }
-
 
 class _ActivityBar extends StatelessWidget {
   const _ActivityBar({required this.targetFactor, required this.actualFactor});
@@ -437,8 +433,8 @@ class _MeetupCard extends StatelessWidget {
                 children: [
                   Text(
                     locale.meetup,
-                    style: textStyles.body.sbBody16.copyWith(
-                      color: colors.textColors.textStaticBlack,
+                    style: textStyles.body.sfSBBody16.copyWith(
+                      color: colors.textColors.textStrong950,
                     ),
                   ),
                   SizedBox(height: 6.h),
@@ -458,15 +454,15 @@ class _MeetupCard extends StatelessWidget {
               children: [
                 Text(
                   locale.planMeetup,
-                  style: textStyles.body.mBody14.copyWith(
-                    color: colors.textColors.textStaticBlack,
+                  style: textStyles.body.sfLBody14.copyWith(
+                    color: colors.textColors.textSub600,
                   ),
                 ),
                 SizedBox(width: 4.w),
                 Icon(
                   Icons.chevron_right,
-                  size: 20.sp,
-                  color: colors.textColors.textStaticBlack,
+                  size: 16.sp,
+                  color: colors.textColors.textSub600,
                 ),
               ],
             ),
@@ -476,7 +472,6 @@ class _MeetupCard extends StatelessWidget {
     );
   }
 }
-
 
 class _RelationshipsSection extends StatelessWidget {
   const _RelationshipsSection({required this.onGroupTap});
@@ -497,8 +492,7 @@ class _RelationshipsSection extends StatelessWidget {
         if (state.hasError) {
           return _GridMessage(
             text: context.familyLocale.couldNotLoadRelationships,
-            onRetry: () =>
-                context.read<DashboardBloc>().add(const LoadDashboardEvent()),
+            onRetry: () => context.read<DashboardBloc>().add(const LoadDashboardEvent()),
           );
         }
         final relationships = state.data?.relationships ?? const [];
@@ -629,66 +623,64 @@ class _RelationshipCard extends StatelessWidget {
         padding: EdgeInsets.all(13.r),
         decoration: BoxDecoration(
           color: style.color,
-          borderRadius: BorderRadius.circular(22.r),
+          borderRadius: BorderRadius.circular(30.r),
         ),
         child: Column(
-        crossAxisAlignment: CrossAxisAlignment.start,
-        children: [
-          Row(
-            mainAxisAlignment: MainAxisAlignment.spaceBetween,
-            crossAxisAlignment: CrossAxisAlignment.start,
-            children: [
-              Container(
-                width: 62.r,
-                height: 62.r,
-                alignment: Alignment.center,
-                decoration: BoxDecoration(
-                  color: colors.bgColors.bgWhite.withValues(alpha: 0.45),
-                  shape: BoxShape.circle,
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            Row(
+              mainAxisAlignment: MainAxisAlignment.spaceBetween,
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Container(
+                  width: 62.r,
+                  height: 62.r,
+                  alignment: Alignment.center,
+                  decoration: BoxDecoration(
+                    color: colors.bgColors.bgWhite.withValues(alpha: 0.45),
+                    shape: BoxShape.circle,
+                  ),
+                  child: style.icon.svg(),
                 ),
-                child: style.icon.svg(),
-              ),
-              Icon(
-                Icons.more_horiz,
-                size: 22.sp,
-                color: colors.textColors.textStaticBlack,
-              ),
-            ],
-          ),
-          SizedBox(height: 5.5.h),
-          Text(
-            relationship.name,
-            maxLines: 1,
-            overflow: TextOverflow.ellipsis,
-            style: textStyles.body.sfMBody14.copyWith(
-              color: colors.textColors.textStaticBlack,
-            ),
-          ),
-          SizedBox(height: 4.h),
-          Row(
-            crossAxisAlignment: CrossAxisAlignment.baseline,
-            textBaseline: TextBaseline.alphabetic,
-            children: [
-              Text(
-                _formatScore(relationship.interactionScore),
-                style: textStyles.heading.cDSBHead30.copyWith(
-                  fontSize: 34.sp,
+                Icon(
+                  Icons.more_horiz,
+                  size: 22.sp,
                   color: colors.textColors.textStaticBlack,
                 ),
+              ],
+            ),
+            SizedBox(height: 5.5.h),
+            Text(
+              relationship.name,
+              maxLines: 1,
+              overflow: TextOverflow.ellipsis,
+              style: textStyles.body.sfMBody14.copyWith(
+                color: colors.textColors.textStaticBlack,
               ),
-              SizedBox(width: 6.w),
-              Padding(
-                padding: EdgeInsets.only(bottom: 6.h),
-                child: Text(
-                  context.familyLocale.score,
-                  style: textStyles.body.rBody12.copyWith(
-                    color: colors.textColors.textStaticBlack
-                        .withValues(alpha: 0.7),
+            ),
+            SizedBox(height: 4.h),
+            Row(
+              crossAxisAlignment: CrossAxisAlignment.baseline,
+              textBaseline: TextBaseline.alphabetic,
+              children: [
+                Text(
+                  _formatScore(relationship.interactionScore),
+                  style: textStyles.body.cDMBody30.copyWith(
+                    color: colors.textColors.textStaticBlack,
                   ),
                 ),
-              ),
-            ],
-          ),
+                SizedBox(width: 6.w),
+                Padding(
+                  padding: EdgeInsets.only(bottom: 6.h),
+                  child: Text(
+                    context.familyLocale.score,
+                    style: textStyles.body.sfRBody12.copyWith(
+                      color: colors.textColors.textStaticBlack.withValues(alpha: 0.7),
+                    ),
+                  ),
+                ),
+              ],
+            ),
           ],
         ),
       ),
@@ -719,8 +711,7 @@ class _GridMessage extends StatelessWidget {
           Text(
             text,
             textAlign: TextAlign.center,
-            style: textStyles.body.rBody14
-                .copyWith(color: colors.textColors.textGrey700),
+            style: textStyles.body.rBody14.copyWith(color: colors.textColors.textGrey700),
           ),
           if (onRetry != null) ...[
             SizedBox(height: 10.h),
@@ -729,8 +720,7 @@ class _GridMessage extends StatelessWidget {
               onTap: onRetry,
               child: Text(
                 context.familyLocale.retry,
-                style: textStyles.body.sbBody14
-                    .copyWith(color: colors.textColors.textTertiary600),
+                style: textStyles.body.sbBody14.copyWith(color: colors.textColors.textTertiary600),
               ),
             ),
           ],
@@ -754,7 +744,6 @@ class _UpcomingEventsSection extends StatelessWidget {
   }
 }
 
-
 const _kEventsQuery = FetchEventsListEvent(
   category: '3',
   ordering: '-start_time',
@@ -767,8 +756,7 @@ class _UpcomingEventsView extends StatelessWidget {
 
   final ValueChanged<int> onEventTap;
 
-  void _refetch(BuildContext context) =>
-      context.read<GetEventsListBloc>().add(_kEventsQuery);
+  void _refetch(BuildContext context) => context.read<GetEventsListBloc>().add(_kEventsQuery);
 
   @override
   Widget build(BuildContext context) {
@@ -802,8 +790,8 @@ class _UpcomingEventsView extends StatelessWidget {
                   child: FamilyEventCard(
                     event: e,
                     onTap: (e.id ?? 0) > 0 ? () => onEventTap(e.id!) : null,
+                  ),
                 ),
-              ),
             ],
           );
         },
@@ -812,9 +800,7 @@ class _UpcomingEventsView extends StatelessWidget {
   }
 }
 
-
 const _hiddenEventStatuses = {'completed', 'deleted', 'cancelled'};
-
 
 List<EventResponseModel> _upcomingEvents(List<EventResponseModel>? results) {
   if (results == null) return const [];

@@ -74,6 +74,10 @@ class $AssetsIconsGen {
   SvgGenImage get backWelcomeImage =>
       const SvgGenImage('assets/icons/back_welcome_image.svg');
 
+  /// File path: assets/icons/calendar_content.svg
+  SvgGenImage get calendarContent =>
+      const SvgGenImage('assets/icons/calendar_content.svg');
+
   /// File path: assets/icons/chevron_left.svg
   SvgGenImage get chevronLeft =>
       const SvgGenImage('assets/icons/chevron_left.svg');
@@ -552,6 +556,7 @@ class $AssetsIconsGen {
     arrowRight,
     backMain,
     backWelcomeImage,
+    calendarContent,
     chevronLeft,
     chevronRight,
     clear,
