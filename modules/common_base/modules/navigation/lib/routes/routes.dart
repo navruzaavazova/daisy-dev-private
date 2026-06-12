@@ -1,6 +1,7 @@
 export 'account_options_router_impl.dart';
 export 'add_person_router_impl.dart';
 export 'settings_router_impl.dart';
+export 'privacy_policy_router_impl.dart';
 export 'onboarding_routes/onboarding_routes.dart';
 export 'activities_router_impl.dart';
 export 'add_event_router_impl.dart';

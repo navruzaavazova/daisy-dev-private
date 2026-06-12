@@ -33,7 +33,10 @@ class _TermsPolicyScreenState extends State<TermsPolicyScreen> {
   @override
   void initState() {
     super.initState();
-    context.read<DocumentsBloc>().add(const LoadDocumentEvent());
+    context.read<DocumentsBloc>().add(const LoadDocumentEvent(
+          slug: terms0fService,
+          language: 'en',
+        ));
   }
 
   void _onProceed() {
@@ -99,8 +102,7 @@ class _TermsPolicyScreenState extends State<TermsPolicyScreen> {
                     Expanded(
                       child: BlocBuilder<DocumentsBloc, DocumentsState>(
                         buildWhen: (previous, current) =>
-                            previous.loadDocumentStatus !=
-                                current.loadDocumentStatus ||
+                            previous.loadDocumentStatus != current.loadDocumentStatus ||
                             previous.document != current.document,
                         builder: (context, state) {
                           if (state.loadDocumentStatus.isLoading) {
@@ -118,8 +120,7 @@ class _TermsPolicyScreenState extends State<TermsPolicyScreen> {
                               ),
                             );
                           }
-                          if (state.loadDocumentStatus.isSuccess &&
-                              state.document != null) {
+                          if (state.loadDocumentStatus.isSuccess && state.document != null) {
                             return SingleChildScrollView(
                               child: Text(
                                 state.document!.content,
@@ -170,8 +171,7 @@ class _TermsPolicyScreenState extends State<TermsPolicyScreen> {
                           width: 45.w,
                           height: 45.h,
                           decoration: BoxDecoration(
-                            color: colors.daisyWareframeColors.lightGrey
-                                .withValues(alpha: 0.4),
+                            color: colors.daisyWareframeColors.lightGrey.withValues(alpha: 0.4),
                             shape: BoxShape.circle,
                           ),
                           child: Center(
@@ -244,8 +244,7 @@ class _TermsPolicyScreenState extends State<TermsPolicyScreen> {
                     SizedBox(height: 20.h),
                     BlocConsumer<DocumentsBloc, DocumentsState>(
                       listenWhen: (previous, current) =>
-                          previous.submitDocumentStatus !=
-                          current.submitDocumentStatus,
+                          previous.submitDocumentStatus != current.submitDocumentStatus,
                       listener: (context, state) {
                         if (state.submitDocumentStatus.isSuccess) {
                           context.read<SignUpFormBloc>().add(
@@ -257,8 +256,7 @@ class _TermsPolicyScreenState extends State<TermsPolicyScreen> {
                         }
                       },
                       buildWhen: (previous, current) =>
-                          previous.submitDocumentStatus !=
-                          current.submitDocumentStatus,
+                          previous.submitDocumentStatus != current.submitDocumentStatus,
                       builder: (context, state) {
                         return _SwipeToConfirmButton(
                           onConfirmed: _onProceed,
@@ -335,8 +333,7 @@ class _SwipeToConfirmButtonState extends State<_SwipeToConfirmButton>
         final buttonWidth = constraints.maxWidth;
         final circleSize = buttonHeight;
         final maxDrag = buttonWidth - circleSize;
-        final labelOpacity =
-            maxDrag > 0 ? (1.0 - (_dragOffset / maxDrag)).clamp(0.0, 1.0) : 1.0;
+        final labelOpacity = maxDrag > 0 ? (1.0 - (_dragOffset / maxDrag)).clamp(0.0, 1.0) : 1.0;
 
         return GestureDetector(
           onHorizontalDragUpdate: widget.isLoading
@@ -344,8 +341,7 @@ class _SwipeToConfirmButtonState extends State<_SwipeToConfirmButton>
               : (details) {
                   _resetController.stop();
                   setState(() {
-                    _dragOffset =
-                        (_dragOffset + details.delta.dx).clamp(0.0, maxDrag);
+                    _dragOffset = (_dragOffset + details.delta.dx).clamp(0.0, maxDrag);
                   });
                 },
           onHorizontalDragEnd: widget.isLoading
