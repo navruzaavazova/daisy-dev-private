@@ -13,6 +13,7 @@ export 'event_detail_screen_wrapper.dart';
 export 'events_list_screen_wrapper.dart';
 export 'events_screen_wrapper.dart';
 export 'family_screen_wrapper.dart';
+export 'hello_daisy_pro_screen_wrapper.dart';
 export 'health_records_screen_wrapper.dart';
 export 'health_connection_screen_wrapper.dart';
 export 'health_screen_wrapper.dart';

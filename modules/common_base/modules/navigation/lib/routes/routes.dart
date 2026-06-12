@@ -15,6 +15,7 @@ export 'edit_profile_router_impl.dart';
 export 'event_detail_router_impl.dart';
 export 'events_router_impl.dart';
 export 'family_router_impl.dart';
+export 'hello_daisy_pro_router_impl.dart';
 export 'google_calendar_router_impl.dart';
 export 'health_connection_router_impl.dart';
 export 'health_provider_router_impl.dart';

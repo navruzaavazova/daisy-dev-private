@@ -5,6 +5,8 @@ abstract class AccountOptionsRouter {
 
   void navigateToSubscriptionStatus({required BuildContext context, required bool isPro});
 
+  void navigateToHelloDaisy(BuildContext context);
+
   void navigateToBack(BuildContext context);
 
   void navigateToCalendar(BuildContext context);

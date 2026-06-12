@@ -200,6 +200,10 @@ class AppRouter extends RootStackRouter {
       path: RoutesPath.paymentResult,
     ),
     CustomRoute(
+      page: HelloDaisyProScreenRoute.page,
+      path: RoutesPath.helloDaisyPro,
+    ),
+    CustomRoute(
       page: EventsScreenRoute.page,
       path: RoutesPath.events,
     ),
