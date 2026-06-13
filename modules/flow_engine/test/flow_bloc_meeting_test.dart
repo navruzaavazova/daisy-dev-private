@@ -34,7 +34,7 @@ void main() {
       build: build,
       act: (bloc) => bloc.startWithData(MeetingData(
         subcategory: 'family',
-        contact: const Contact(id: '1', name: 'A'),
+        contacts: [const Contact(id: '1', name: 'A')],
         scheduledDate: DateTime(2026, 5, 1),
         scheduledTime: const TimeOfDay(hour: 18, minute: 0),
       )),
@@ -48,7 +48,7 @@ void main() {
       build: build,
       act: (bloc) => bloc.startWithData(const MeetingData(
         subcategory: 'family',
-        contact: Contact(id: '1', name: 'A'),
+        contacts: [Contact(id: '1', name: 'A')],
       )),
       verify: (bloc) {
         final s = bloc.state as FlowActive<MeetingData>;
@@ -91,7 +91,7 @@ void main() {
         expect(s, isA<FlowReadyToConfirm<MeetingData>>());
         final data = (s as FlowReadyToConfirm<MeetingData>).finalData;
         expect(data.subcategory, 'family');
-        expect(data.contact?.name, 'A');
+        expect(data.contacts.first.name, 'A');
         expect(data.scheduledDate, DateTime(2026, 5, 1));
       },
     );
@@ -102,7 +102,7 @@ void main() {
       act: (bloc) async {
         bloc.startWithData(MeetingData(
           subcategory: 'family',
-          contact: const Contact(id: '1', name: 'A'),
+          contacts: [const Contact(id: '1', name: 'A')],
           scheduledDate: DateTime(2026, 5, 1),
           scheduledTime: const TimeOfDay(hour: 18, minute: 0),
         ));
@@ -183,7 +183,7 @@ void main() {
       act: (bloc) async {
         bloc.startWithData(MeetingData(
           subcategory: 'family',
-          contact: const Contact(id: '1', name: 'A'),
+          contacts: [const Contact(id: '1', name: 'A')],
           scheduledDate: DateTime(2026, 5, 1),
           scheduledTime: const TimeOfDay(hour: 18, minute: 0),
         ));
@@ -224,7 +224,7 @@ void main() {
     test('toJson() output identical for voice and keyboard sources except `source`', () {
       final base = MeetingData(
         subcategory: 'family',
-        contact: const Contact(id: '1', name: 'Amanda'),
+        contacts: [const Contact(id: '1', name: 'A')],
         scheduledDate: DateTime(2026, 5, 1),
         scheduledTime: const TimeOfDay(hour: 18, minute: 0),
         location: 'Coffeeshop',

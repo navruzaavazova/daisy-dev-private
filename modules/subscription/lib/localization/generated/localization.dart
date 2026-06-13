@@ -333,6 +333,138 @@ abstract class L10n {
   /// In en, this message translates to:
   /// **'Something went wrong. Please check your connection or try again'**
   String get somethingWentWrong;
+
+  /// No description provided for @sayHelloDaisyPro.
+  ///
+  /// In en, this message translates to:
+  /// **'Say hello to Daisy Pro'**
+  String get sayHelloDaisyPro;
+
+  /// No description provided for @notificationAllow.
+  ///
+  /// In en, this message translates to:
+  /// **'Allow notifications about new coming styles and special offer from Artify.'**
+  String get notificationAllow;
+
+  /// No description provided for @notNow.
+  ///
+  /// In en, this message translates to:
+  /// **'Not Now'**
+  String get notNow;
+
+  /// No description provided for @explorePlans.
+  ///
+  /// In en, this message translates to:
+  /// **'Explore Plans'**
+  String get explorePlans;
+
+  /// No description provided for @plans.
+  ///
+  /// In en, this message translates to:
+  /// **'Plans'**
+  String get plans;
+
+  /// No description provided for @fitnessReports.
+  ///
+  /// In en, this message translates to:
+  /// **'Fitness Reports'**
+  String get fitnessReports;
+
+  /// No description provided for @download.
+  ///
+  /// In en, this message translates to:
+  /// **'Download'**
+  String get download;
+
+  /// No description provided for @membership.
+  ///
+  /// In en, this message translates to:
+  /// **'Membership'**
+  String get membership;
+
+  /// No description provided for @getDaisyPro.
+  ///
+  /// In en, this message translates to:
+  /// **'Get Daisy Pro'**
+  String get getDaisyPro;
+
+  /// No description provided for @unlimitedAIAccess.
+  ///
+  /// In en, this message translates to:
+  /// **'Unlimited AI Access'**
+  String get unlimitedAIAccess;
+
+  /// No description provided for @detailedSolution.
+  ///
+  /// In en, this message translates to:
+  /// **'Detailed Step-by-Step Solutions'**
+  String get detailedSolution;
+
+  /// No description provided for @moreFeatures.
+  ///
+  /// In en, this message translates to:
+  /// **'More Features'**
+  String get moreFeatures;
+
+  /// No description provided for @personalizedLearningPlans.
+  ///
+  /// In en, this message translates to:
+  /// **'Personalized Learning Plans'**
+  String get personalizedLearningPlans;
+
+  /// No description provided for @customerSupport.
+  ///
+  /// In en, this message translates to:
+  /// **'24/7 Customer Support'**
+  String get customerSupport;
+
+  /// No description provided for @monthly.
+  ///
+  /// In en, this message translates to:
+  /// **'Monthly'**
+  String get monthly;
+
+  /// No description provided for @month.
+  ///
+  /// In en, this message translates to:
+  /// **'month'**
+  String get month;
+
+  /// No description provided for @trial.
+  ///
+  /// In en, this message translates to:
+  /// **'7-day free trial'**
+  String get trial;
+
+  /// No description provided for @yearly.
+  ///
+  /// In en, this message translates to:
+  /// **'Yearly'**
+  String get yearly;
+
+  /// No description provided for @year.
+  ///
+  /// In en, this message translates to:
+  /// **'year'**
+  String get year;
+
+  /// No description provided for @save.
+  ///
+  /// In en, this message translates to:
+  /// **'Save'**
+  String get save;
+
+  /// No description provided for @status.
+  ///
+  /// In en, this message translates to:
+  /// **'Status'**
+  String get status;
+
+  /// No description provided for @active.
+  ///
+  /// In en, this message translates to:
+  /// **'Active!'**
+  String get active;
 }
 
 class _L10nDelegate extends LocalizationsDelegate<L10n> {

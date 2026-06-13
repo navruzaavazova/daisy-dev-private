@@ -164,14 +164,11 @@ class ImportAppleHealthService {
     }
 
     if (!authorized) {
-      print("❌ Нет разрешения — импорт отменён.");
       return;
     }
 
     // ---------- 2. Получаем данные Apple Health ----------
-    final healthData = await _appleHealthService.fetchHealthData();
 
-    print("📥 Найдено Health записей: ${healthData.length}");
 
     // ---------------------------------------------------------------------------
     // ВРЕМЕННО ОТКЛЮЧЕНО: отправка/получение данных с бэкенда (GET/POST).
@@ -260,16 +257,6 @@ class ImportAppleHealthService {
   // Helpers
   // ---------------------------------------------------------------------------
 
-  String _normalizeTitle(String raw) {
-    switch (raw) {
-      case "HEART_RATE":
-        return "Heart Rate";
-      case "STEPS":
-        return "Steps";
-      default:
-        return raw.replaceAll("_", " ").toLowerCase();
-    }
-  }
 
   double? toDoubleSafe(dynamic value) {
     if (value == null) return null;
