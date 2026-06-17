@@ -457,7 +457,7 @@ class _HomeScreenState extends State<HomeScreen> {
                                 ),
                               ),
                             ),
-                          
+
                             SizedBox(height: 12.h,),                            DashboardIndicatorButton(
                               onPressed: () => widget.router.navigateToFamily(context),
                               percent: _familyPercent,
@@ -486,7 +486,7 @@ class _HomeScreenState extends State<HomeScreen> {
                               icon: image.finance.image(width: 36.w, height: 36.h),
                               child: SizedBox(),
                             ),
-                            
+
                             SizedBox(height: 12.h),
                             DashboardIndicatorButton(
                               comingSoon: true,

@@ -92,11 +92,11 @@ class Endpoints {
 
   static const tasksStats = '/api/v1/stats/tasks/';
 
-  static const commonStats = '/api/v1/stats/summary/';
+  static const commonStats = '/api/v1/stats/events/summary/';
 
   static const balanceStats = '/api/v1/stats/time-balance/';
 
-  static const categoryStats = '/api/v1/stats/category/';
+  static const categoryStats = '/api/v1/stats/events/categories/';
 
   //Interaction Logs
   static const interactionLogs = '/api/v1/interaction-logs/';
