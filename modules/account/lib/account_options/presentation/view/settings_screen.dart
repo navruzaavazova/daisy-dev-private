@@ -95,7 +95,6 @@ class _SettingsScreenState extends State<SettingsScreen> {
                       onTap: () => widget.router.navigateToPrivacySecurity(context),
                       title: 'Privacy & Security',
                       subtitle: 'Privacy & Security',
-
                       icon: asset.icPrivacy.svg(
                         width: 24.w,
                         height: 24.h,

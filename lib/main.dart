@@ -4,5 +4,5 @@ import 'package:daisy_ai/bootstrap.dart';
 void main() {
   initializeApp(
     flavor: Flavor.prod,
-  );
+  ); 
 }
