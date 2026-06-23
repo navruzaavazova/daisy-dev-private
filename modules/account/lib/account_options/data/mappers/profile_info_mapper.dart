@@ -12,6 +12,8 @@ extension ProfileInfoMapper on ProfileInfoDto {
       authProviders: authProviders,
       healthDataProviders: healthDataProviders,
       profilePicture: profilePicture,
+      dateOfBirth: dateOfBirth,
+      timezone: timezone,
     );
   }
 }

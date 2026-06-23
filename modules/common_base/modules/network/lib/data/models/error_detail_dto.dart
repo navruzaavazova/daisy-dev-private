@@ -1,4 +1,5 @@
 import 'package:json_annotation/json_annotation.dart';
+import 'package:network/network.dart';
 
 part 'error_detail_dto.g.dart';
 
@@ -22,5 +23,7 @@ class ErrorDetailDto {
   final String? message;
 
   @JsonKey(name: 'details')
-  final Map<String, dynamic>? details;
+  final DetailsDto? details;
+
+
 }

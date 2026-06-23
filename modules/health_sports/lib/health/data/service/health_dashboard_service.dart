@@ -17,8 +17,17 @@ class HealthDashboardService {
 
   Future<HealthDashboardMetrics> fetchMetrics() async {
     if (Platform.isIOS) {
-      final authorized = await _appleHealthService.requestPermissions();
-      await _permissionStorage.saveSyncEnabled(authorized);
+      // Разрешение запрашиваем только если его ещё нет. Иначе системный лист
+      // HealthKit всплывает повторно (пустым) поверх дашборда при каждом заходе.
+      // iOS не отдаёт реальный read-статус, поэтому ориентируемся на флаг,
+      // выставленный в явном connect-флоу.
+      if (!_permissionStorage.getSyncEnabled()) {
+        final authorized = await _appleHealthService.requestPermissions();
+        await _permissionStorage.saveSyncEnabled(authorized);
+        if (!authorized) {
+          return HealthDashboardMetrics.empty(sourceName: 'Apple Health');
+        }
+      }
       try {
         return await _appleHealthService.fetchDashboardMetrics();
       } catch (_) {
@@ -27,7 +36,14 @@ class HealthDashboardService {
     }
 
     if (Platform.isAndroid) {
-      await _googleFitService.requestPermissions();
+      // Android (Health Connect) отдаёт реальный статус — проверяем его и
+      // дёргаем системный запрос только при отсутствии гранта.
+      if (!await _googleFitService.hasCorePermissions()) {
+        final authorized = await _googleFitService.requestPermissions();
+        if (!authorized) {
+          return HealthDashboardMetrics.empty(sourceName: 'Google Fit');
+        }
+      }
       try {
         return await _googleFitService.fetchDashboardMetrics();
       } catch (_) {

@@ -137,7 +137,7 @@
 
   "verifyOTP": "Verify OTP",
   "weveSentVerificationCode": "We've sent a verification code to",
-  "pleaseCheck": "Please check and enter the 4 digit OTP for verification",
+  "pleaseCheck": "Please check and enter the 6 digit OTP for verification",
   "resendOTP": "Resend OTP after",
   "sec": "sec",
   "yourInformationSavedSuccess": "Your information has been saved successfully. You’re all set to continue using the app.",

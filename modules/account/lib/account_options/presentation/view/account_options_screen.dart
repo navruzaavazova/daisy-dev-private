@@ -96,10 +96,25 @@ class _AccountOptionsScreenState extends State<AccountOptionsScreen> {
                                     imageUrl: state.profile?.profilePicture,
                                   ),
                                 ),
-                                Text(
-                                  "${state.profile?.firstName} ${state.profile?.lastName}",
-                                  style: textStyle.body.cDSBBody24,
+                                Row(
+                                  mainAxisSize: MainAxisSize.min,
+                                  children: [
+                                    Flexible(
+                                      child: Text(
+                                        "${state.profile?.firstName} ${state.profile?.lastName}",
+                                        style: textStyle.body.cDSBBody24,
+                                        overflow: TextOverflow.ellipsis,
+                                      ),
+                                    ),
+                                    SizedBox(width: 6.w),
+                                    Icon(
+                                      Icons.edit_outlined,
+                                      size: 18.w,
+                                      color: color.textColors.textGray600,
+                                    ),
+                                  ],
                                 ),
+                                SizedBox(height: 6.h),
                                 Text(
                                   "${state.profile?.email}",
                                   style: textStyle.body.sfRBody16.copyWith(
@@ -114,18 +129,7 @@ class _AccountOptionsScreenState extends State<AccountOptionsScreen> {
                       SizedBox(
                         height: 20.h,
                       ),
-                      AccountButton(
-                        onTap: () => widget.router.navigateToSubscriptionStatus(
-                          context: context,
-                          isPro: false,
-                        ),
-                        title: locale.subscription,
-                        subtitle: locale.subscription,
-                        icon: asset.subscriptionProfile.svg(
-                          width: 24.w,
-                          height: 24.h,
-                        ),
-                      ),
+
                       AccountButton(
                         onTap: () => widget.router.navigateToSettings(context),
                         title: locale.settings,
@@ -136,12 +140,7 @@ class _AccountOptionsScreenState extends State<AccountOptionsScreen> {
                           color: color.bgColors.bgBlack,
                         ),
                       ),
-                      AccountButton(
-                          // TODO: подставить навигацию на экран экспорта, когда появится
-                          onTap: () {},
-                          title: locale.export,
-                          subtitle: locale.exportYourData,
-                          icon: asset.export.svg(width: 24.w, height: 24.h)),
+
                       // TODO: выяснить, нужна ли реализация календаря
                       // if (Platform.isAndroid)
                       //   AccountButton(
@@ -157,7 +156,7 @@ class _AccountOptionsScreenState extends State<AccountOptionsScreen> {
                       //   subtitle: 'Health Providers',
                       //   icon: ...,
                       // ),
-                       AccountButton(
+                      AccountButton(
                         onTap: _openHelpSupport,
                         title: locale.healthSupport,
                         subtitle: locale.healthSupport,
@@ -165,6 +164,30 @@ class _AccountOptionsScreenState extends State<AccountOptionsScreen> {
                           width: 24.w,
                           height: 24.h,
                           color: color.bgColors.bgBlack,
+                        ),
+                      ),
+                      AccountButton(
+                        enabled: false,
+                        // TODO: подставить навигацию на экран экспорта, когда появится
+                        onTap: () {},
+                        title: locale.export,
+                        subtitle: locale.exportYourData,
+                        icon: asset.export.svg(
+                          width: 24.w,
+                          height: 24.h,
+                        ),
+                      ),
+                      AccountButton(
+                        enabled: false,
+                        onTap: () => widget.router.navigateToSubscriptionStatus(
+                          context: context,
+                          isPro: false,
+                        ),
+                        title: locale.subscription,
+                        subtitle: locale.subscription,
+                        icon: asset.subscriptionProfile.svg(
+                          width: 24.w,
+                          height: 24.h,
                         ),
                       ),
                       AccountButton(
@@ -189,7 +212,6 @@ class _AccountOptionsScreenState extends State<AccountOptionsScreen> {
                           ),
                         ),
                       ),
-
                     ],
                   ),
                 );

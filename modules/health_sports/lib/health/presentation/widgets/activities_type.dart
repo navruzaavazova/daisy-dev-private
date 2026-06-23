@@ -382,27 +382,33 @@ class _ActivitiesTypeState extends State<ActivitiesType> {
                   color: color.textColors.textSub600,
                 ),
               )
-            : Column(
-                mainAxisSize: MainAxisSize.min,
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: records.asMap().entries.map((entry) {
-                  final number = entry.key + 1;
-                  final r = entry.value;
-                  final unit = _formatRecordUnit(r.unit);
-                  final unitSuffix = unit.isNotEmpty ? ' $unit' : '';
-                  // Для native показываем интервал времени замера, для backend —
-                  // обычную подпись "Record" (времени там нет).
-                  final label = (r.timeText != null && r.timeText!.isNotEmpty) ? r.timeText! : 'Record';
-                  return Padding(
-                    padding: EdgeInsets.only(bottom: 4.h),
-                    child: Text(
-                      '$number. $label = ${r.valueText}$unitSuffix',
-                      style: textStyle.body.oRBody14.copyWith(
-                        color: color.textColors.textSub600,
-                      ),
-                    ),
-                  );
-                }).toList(),
+            : SizedBox(
+                width: double.maxFinite,
+                child: ConstrainedBox(
+                  constraints: BoxConstraints(maxHeight: 320.h),
+                  child: ListView.builder(
+                    shrinkWrap: true,
+                    itemCount: records.length,
+                    itemBuilder: (context, index) {
+                      final number = index + 1;
+                      final r = records[index];
+                      final unit = _formatRecordUnit(r.unit);
+                      final unitSuffix = unit.isNotEmpty ? ' $unit' : '';
+                      // Для native показываем интервал времени замера, для backend —
+                      // обычную подпись "Record" (времени там нет).
+                      final label = (r.timeText != null && r.timeText!.isNotEmpty) ? r.timeText! : 'Record';
+                      return Padding(
+                        padding: EdgeInsets.only(bottom: 4.h),
+                        child: Text(
+                          '$number. $label = ${r.valueText}$unitSuffix',
+                          style: textStyle.body.oRBody14.copyWith(
+                            color: color.textColors.textSub600,
+                          ),
+                        ),
+                      );
+                    },
+                  ),
+                ),
               ),
         actions: [
           TextButton(

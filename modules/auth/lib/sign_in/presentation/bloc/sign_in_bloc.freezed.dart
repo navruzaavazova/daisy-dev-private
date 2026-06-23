@@ -16,6 +16,7 @@ T _$identity<T>(T value) => value;
 mixin _$SignInState {
   Failure? get error;
   String? get message;
+  String? get nonFieldError;
   Statuses get signInStatus;
 
   /// Create a copy of SignInState
@@ -32,16 +33,19 @@ mixin _$SignInState {
             other is SignInState &&
             (identical(other.error, error) || other.error == error) &&
             (identical(other.message, message) || other.message == message) &&
+            (identical(other.nonFieldError, nonFieldError) ||
+                other.nonFieldError == nonFieldError) &&
             (identical(other.signInStatus, signInStatus) ||
                 other.signInStatus == signInStatus));
   }
 
   @override
-  int get hashCode => Object.hash(runtimeType, error, message, signInStatus);
+  int get hashCode =>
+      Object.hash(runtimeType, error, message, nonFieldError, signInStatus);
 
   @override
   String toString() {
-    return 'SignInState(error: $error, message: $message, signInStatus: $signInStatus)';
+    return 'SignInState(error: $error, message: $message, nonFieldError: $nonFieldError, signInStatus: $signInStatus)';
   }
 }
 
@@ -51,7 +55,11 @@ abstract mixin class $SignInStateCopyWith<$Res> {
           SignInState value, $Res Function(SignInState) _then) =
       _$SignInStateCopyWithImpl;
   @useResult
-  $Res call({Failure? error, String? message, Statuses signInStatus});
+  $Res call(
+      {Failure? error,
+      String? message,
+      String? nonFieldError,
+      Statuses signInStatus});
 }
 
 /// @nodoc
@@ -68,6 +76,7 @@ class _$SignInStateCopyWithImpl<$Res> implements $SignInStateCopyWith<$Res> {
   $Res call({
     Object? error = freezed,
     Object? message = freezed,
+    Object? nonFieldError = freezed,
     Object? signInStatus = null,
   }) {
     return _then(_self.copyWith(
@@ -78,6 +87,10 @@ class _$SignInStateCopyWithImpl<$Res> implements $SignInStateCopyWith<$Res> {
       message: freezed == message
           ? _self.message
           : message // ignore: cast_nullable_to_non_nullable
+              as String?,
+      nonFieldError: freezed == nonFieldError
+          ? _self.nonFieldError
+          : nonFieldError // ignore: cast_nullable_to_non_nullable
               as String?,
       signInStatus: null == signInStatus
           ? _self.signInStatus
@@ -180,14 +193,16 @@ extension SignInStatePatterns on SignInState {
 
   @optionalTypeArgs
   TResult maybeWhen<TResult extends Object?>(
-    TResult Function(Failure? error, String? message, Statuses signInStatus)?
+    TResult Function(Failure? error, String? message, String? nonFieldError,
+            Statuses signInStatus)?
         $default, {
     required TResult orElse(),
   }) {
     final _that = this;
     switch (_that) {
       case _SignInState() when $default != null:
-        return $default(_that.error, _that.message, _that.signInStatus);
+        return $default(_that.error, _that.message, _that.nonFieldError,
+            _that.signInStatus);
       case _:
         return orElse();
     }
@@ -208,13 +223,15 @@ extension SignInStatePatterns on SignInState {
 
   @optionalTypeArgs
   TResult when<TResult extends Object?>(
-    TResult Function(Failure? error, String? message, Statuses signInStatus)
+    TResult Function(Failure? error, String? message, String? nonFieldError,
+            Statuses signInStatus)
         $default,
   ) {
     final _that = this;
     switch (_that) {
       case _SignInState():
-        return $default(_that.error, _that.message, _that.signInStatus);
+        return $default(_that.error, _that.message, _that.nonFieldError,
+            _that.signInStatus);
       case _:
         throw StateError('Unexpected subclass');
     }
@@ -234,13 +251,15 @@ extension SignInStatePatterns on SignInState {
 
   @optionalTypeArgs
   TResult? whenOrNull<TResult extends Object?>(
-    TResult? Function(Failure? error, String? message, Statuses signInStatus)?
+    TResult? Function(Failure? error, String? message, String? nonFieldError,
+            Statuses signInStatus)?
         $default,
   ) {
     final _that = this;
     switch (_that) {
       case _SignInState() when $default != null:
-        return $default(_that.error, _that.message, _that.signInStatus);
+        return $default(_that.error, _that.message, _that.nonFieldError,
+            _that.signInStatus);
       case _:
         return null;
     }
@@ -251,13 +270,18 @@ extension SignInStatePatterns on SignInState {
 
 class _SignInState extends SignInState {
   const _SignInState(
-      {this.error, this.message, this.signInStatus = Statuses.initial})
+      {this.error,
+      this.message,
+      this.nonFieldError,
+      this.signInStatus = Statuses.initial})
       : super._();
 
   @override
   final Failure? error;
   @override
   final String? message;
+  @override
+  final String? nonFieldError;
   @override
   @JsonKey()
   final Statuses signInStatus;
@@ -277,16 +301,19 @@ class _SignInState extends SignInState {
             other is _SignInState &&
             (identical(other.error, error) || other.error == error) &&
             (identical(other.message, message) || other.message == message) &&
+            (identical(other.nonFieldError, nonFieldError) ||
+                other.nonFieldError == nonFieldError) &&
             (identical(other.signInStatus, signInStatus) ||
                 other.signInStatus == signInStatus));
   }
 
   @override
-  int get hashCode => Object.hash(runtimeType, error, message, signInStatus);
+  int get hashCode =>
+      Object.hash(runtimeType, error, message, nonFieldError, signInStatus);
 
   @override
   String toString() {
-    return 'SignInState(error: $error, message: $message, signInStatus: $signInStatus)';
+    return 'SignInState(error: $error, message: $message, nonFieldError: $nonFieldError, signInStatus: $signInStatus)';
   }
 }
 
@@ -298,7 +325,11 @@ abstract mixin class _$SignInStateCopyWith<$Res>
       __$SignInStateCopyWithImpl;
   @override
   @useResult
-  $Res call({Failure? error, String? message, Statuses signInStatus});
+  $Res call(
+      {Failure? error,
+      String? message,
+      String? nonFieldError,
+      Statuses signInStatus});
 }
 
 /// @nodoc
@@ -315,6 +346,7 @@ class __$SignInStateCopyWithImpl<$Res> implements _$SignInStateCopyWith<$Res> {
   $Res call({
     Object? error = freezed,
     Object? message = freezed,
+    Object? nonFieldError = freezed,
     Object? signInStatus = null,
   }) {
     return _then(_SignInState(
@@ -325,6 +357,10 @@ class __$SignInStateCopyWithImpl<$Res> implements _$SignInStateCopyWith<$Res> {
       message: freezed == message
           ? _self.message
           : message // ignore: cast_nullable_to_non_nullable
+              as String?,
+      nonFieldError: freezed == nonFieldError
+          ? _self.nonFieldError
+          : nonFieldError // ignore: cast_nullable_to_non_nullable
               as String?,
       signInStatus: null == signInStatus
           ? _self.signInStatus

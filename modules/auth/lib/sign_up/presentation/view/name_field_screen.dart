@@ -18,7 +18,7 @@ class NameFieldScreen extends StatefulWidget {
 
 class _NameFieldScreenState extends State<NameFieldScreen> {
   final _nameController = TextEditingController();
-  bool _hasName = false;
+  bool _isNameValid = false;
 
   @override
   void initState() {
@@ -26,9 +26,10 @@ class _NameFieldScreenState extends State<NameFieldScreen> {
     _nameController.addListener(_onNameChanged);
   }
 
+  // Имя считается валидным от 2 символов (после trim).
   void _onNameChanged() {
-    final hasText = _nameController.text.trim().isNotEmpty;
-    if (hasText != _hasName) setState(() => _hasName = hasText);
+    final isValid = _nameController.text.trim().length >= 3;
+    if (isValid != _isNameValid) setState(() => _isNameValid = isValid);
   }
 
   @override
@@ -142,7 +143,7 @@ class _NameFieldScreenState extends State<NameFieldScreen> {
                       );
                     },
                     child: CustomButton(
-                      onPressed: _hasName
+                      onPressed: _isNameValid
                           ? () {
                               context.read<SignUpFormBloc>().add(
                                     NameSignUpFormEvent(
@@ -152,7 +153,7 @@ class _NameFieldScreenState extends State<NameFieldScreen> {
                             }
                           : null,
                       borderRadius: 40.r,
-                      buttonColor: _hasName
+                      buttonColor: _isNameValid
                           ? color.button.bgDark200
                           : color.button.bgGrey200,
                       height: 65.h,
@@ -160,7 +161,7 @@ class _NameFieldScreenState extends State<NameFieldScreen> {
                       child: Text(
                         locale.tContinue,
                         style: textStyle.body.pMBody20.copyWith(
-                          color: _hasName
+                          color: _isNameValid
                               ? color.textColors.textWhite
                               : color.textColors.textSoft400,
                         ),

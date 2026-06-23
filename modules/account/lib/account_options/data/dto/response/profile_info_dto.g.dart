@@ -21,6 +21,8 @@ ProfileInfoDto _$ProfileInfoDtoFromJson(Map<String, dynamic> json) =>
           .map((e) => e as String?)
           .toList(),
       profilePicture: json['profile_picture'] as String?,
+      dateOfBirth: json['date_of_birth'] as String?,
+      timezone: json['timezone'] as String?,
     );
 
 Map<String, dynamic> _$ProfileInfoDtoToJson(ProfileInfoDto instance) =>
@@ -30,6 +32,8 @@ Map<String, dynamic> _$ProfileInfoDtoToJson(ProfileInfoDto instance) =>
       'first_name': instance.firstName,
       'last_name': instance.lastName,
       'profile_picture': instance.profilePicture,
+      'date_of_birth': instance.dateOfBirth,
+      'timezone': instance.timezone,
       'is_apple_calendar_enabled': instance.isAppleCalendarEnabled,
       'is_google_calendar_enabled': instance.isGoogleCalendarEnabled,
       'auth_providers': instance.authProviders,
