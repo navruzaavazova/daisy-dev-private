@@ -379,7 +379,7 @@ class L10nEn extends L10n {
 
   @override
   String get pleaseCheck =>
-      'Please check and enter the 4 digit OTP for verification';
+      'Please check and enter the 6 digit OTP for verification';
 
   @override
   String get resendOTP => 'Resend OTP after';

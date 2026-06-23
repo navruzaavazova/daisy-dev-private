@@ -33,13 +33,20 @@ class SignInBloc extends BaseBloc<SignInEvent, SignInState> {
     );
 
     result.fold(
-      onFailure: (f) => emit(
-        state.copyWith(
-          error: f,
-          message: f.message,
-          signInStatus: Statuses.error,
-        ),
-      ),
+      onFailure: (f) {
+        final nonFieldErrors =
+            f is ServerFailure ? f.errorDto?.details?.nonFieldErrors : null;
+        emit(
+          state.copyWith(
+            error: f,
+            message: f.message,
+            nonFieldError: (nonFieldErrors != null && nonFieldErrors.isNotEmpty)
+                ? nonFieldErrors.join('\n')
+                : null,
+            signInStatus: Statuses.error,
+          ),
+        );
+      },
       onSuccess: (s) => emit(
         state.copyWith(
           signInStatus: Statuses.success,

@@ -43,6 +43,7 @@ class AccountOptionsDiModule extends BaseDiModule {
       () => LogOutUseCase(
         repository: getIt<TokenRepository>(),
         healthSyncStorage: getIt<HealthSyncSourceStorage>(),
+        accountRepository: getIt<AccountOptionsRepository>(),
       ),
     );
 

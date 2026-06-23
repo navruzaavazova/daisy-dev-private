@@ -91,17 +91,7 @@ class _SettingsScreenState extends State<SettingsScreen> {
                     SizedBox(
                       height: 20.h,
                     ),
-                    AccountButton(
-                      onTap: () => widget.router.navigateToPrivacySecurity(context),
-                      title: 'Privacy & Security',
-                      subtitle: 'Privacy & Security',
 
-                      icon: asset.icPrivacy.svg(
-                        width: 24.w,
-                        height: 24.h,
-                        color: color.bgColors.bgBlack,
-                      ),
-                    ),
                     AccountButton(
                       onTap: () => widget.router.navigateToCalendarSync(context),
                       title: 'Calendar Sync',
@@ -112,7 +102,19 @@ class _SettingsScreenState extends State<SettingsScreen> {
                         color: color.bgColors.bgBlack,
                       ),
                     ),
+                     AccountButton(
+                      enabled: false,
+                      onTap: () => widget.router.navigateToPrivacySecurity(context),
+                      title: 'Privacy & Security',
+                      subtitle: 'Privacy & Security',
+                      icon: asset.icPrivacy.svg(
+                        width: 24.w,
+                        height: 24.h,
+                        color: color.bgColors.bgBlack,
+                      ),
+                    ),
                     AccountButton(
+                      enabled: false,
                       // TODO: подставить навигацию на экран Help & Support, когда появится
                       onTap: () => widget.router.navigateToHelpSupport(context),
                       title: 'Help and Support',

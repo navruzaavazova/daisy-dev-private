@@ -137,4 +137,71 @@ class L10nEn extends L10n {
   @override
   String get somethingWentWrong =>
       'Something went wrong. Please check your connection or try again';
+
+  @override
+  String get sayHelloDaisyPro => 'Say hello to Daisy Pro';
+
+  @override
+  String get notificationAllow =>
+      'Allow notifications about new coming styles and special offer from Artify.';
+
+  @override
+  String get notNow => 'Not Now';
+
+  @override
+  String get explorePlans => 'Explore Plans';
+
+  @override
+  String get plans => 'Plans';
+
+  @override
+  String get fitnessReports => 'Fitness Reports';
+
+  @override
+  String get download => 'Download';
+
+  @override
+  String get membership => 'Membership';
+
+  @override
+  String get getDaisyPro => 'Get Daisy Pro';
+
+  @override
+  String get unlimitedAIAccess => 'Unlimited AI Access';
+
+  @override
+  String get detailedSolution => 'Detailed Step-by-Step Solutions';
+
+  @override
+  String get moreFeatures => 'More Features';
+
+  @override
+  String get personalizedLearningPlans => 'Personalized Learning Plans';
+
+  @override
+  String get customerSupport => '24/7 Customer Support';
+
+  @override
+  String get monthly => 'Monthly';
+
+  @override
+  String get month => 'month';
+
+  @override
+  String get trial => '7-day free trial';
+
+  @override
+  String get yearly => 'Yearly';
+
+  @override
+  String get year => 'year';
+
+  @override
+  String get save => 'Save';
+
+  @override
+  String get status => 'Status';
+
+  @override
+  String get active => 'Active!';
 }

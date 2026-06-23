@@ -176,8 +176,11 @@ class _CustomInputFieldState extends State<CustomInputField> {
             ),
           ),
         ),
-        SizedBox(
-          height: 20.h,
+        ConstrainedBox(
+          // minHeight резервирует место как раньше (лэйаут не прыгает при
+          // отсутствии ошибки), но длинный текст растёт вниз и переносится,
+          // а не обрезается фиксированной высотой.
+          constraints: BoxConstraints(minHeight: 20.h),
           child: Padding(
             padding: EdgeInsets.only(left: 4.w, top: 6.h),
             child: Opacity(

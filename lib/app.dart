@@ -93,9 +93,6 @@ class _AppState extends State<App> with WidgetsBindingObserver {
                   create: (context) => module.get<GetEventsListBloc>(),
                 ),
                 BlocProvider(
-                  create: (context) => module.get<VerifyTokenBloc>(),
-                ),
-                BlocProvider(
                   create: (context) => module.get<AiInsightsBloc>(),
                 ),
                 BlocProvider(

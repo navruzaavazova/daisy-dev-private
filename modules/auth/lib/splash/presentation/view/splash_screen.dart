@@ -43,10 +43,14 @@ class _SplashScreenState extends State<SplashScreen> {
           BlocListener<SplashBloc, SplashState>(
             listener: (context, state) {
               if (state.status.isSuccess) {
-                if (state.readToken != null &&
-                    (state.readToken?.isNotEmpty ?? false)) {
+                final session = state.session;
+                final isLoggedIn =
+                    session == SplashSessionResult.authenticated ||
+                        session == SplashSessionResult.offline;
+                if (isLoggedIn) {
+                  // verify уже выполнен здесь → на Home повторять не нужно.
                   widget.router
-                      .navigateToMain(context: context, skipVerify: false);
+                      .navigateToMain(context: context, skipVerify: true);
                 } else {
                   widget.router.navigateToStart(context);
                 }

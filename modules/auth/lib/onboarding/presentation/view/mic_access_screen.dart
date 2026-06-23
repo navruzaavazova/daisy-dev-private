@@ -12,17 +12,11 @@ class MicAccessScreen extends StatelessWidget {
   final MicAccessRouter router;
 
   Future<void> requestMicrophone(BuildContext context) async {
-    final status = await Permission.microphone.request();
+    await Permission.microphone.request();
 
     if (!context.mounted) return;
 
-    if (status.isGranted || status.isLimited) {
-      router.navigateToTermsPolicy(context);
-    } else if (status.isPermanentlyDenied) {
-      await openAppSettings();
-    } else {
-      router.navigateToTermsPolicy(context);
-    }
+    router.navigateToTermsPolicy(context);
   }
 
   @override

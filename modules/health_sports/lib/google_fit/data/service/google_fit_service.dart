@@ -62,14 +62,11 @@ class GoogleFitService {
           types: [type],
         );
         for (final item in items) {
-          print("TYPE: ${item.type}");
-          print("VALUE TYPE: ${item.value.runtimeType}");
-          print("VALUE: ${item.value}");
+
         }
 
         data.addAll(items);
       } catch (_) {
-        print("⚠️ Failed to fetch $type: $_");
         continue;
       }
     }
@@ -175,7 +172,6 @@ class ImportGoogleFitService {
     }
 
     if (!authorized) {
-      print("❌ Нет разрешения Google Fit — импорт отменён.");
       return;
     }
 
@@ -200,18 +196,14 @@ class ImportGoogleFitService {
     // ---------- 2. Данные Google Fit ----------
     final healthData = await _googleFitService.fetchHealthData();
 
-    print("📥 Google Fit записей: ${healthData.length}");
 
     // ---------- 3. Фильтр ----------
     final newItems = healthData.where((item) {
       final exists = importedIds.contains(item.id);
       if (exists) {
-        print("⏭ Уже импортирован: ${item.id}");
       }
       return !exists;
     }).toList();
-
-    print("✨ Новых записей: ${newItems.length}");
 
     // ---------- 4. Импорт ----------
     for (final item in newItems) {
@@ -232,7 +224,7 @@ class ImportGoogleFitService {
 
       await activityResult.fold(
         onFailure: (_) async {
-          print("❌ Ошибка создания Activity");
+
         },
         onSuccess: (activity) async {
           final userId = activity.user;
@@ -250,7 +242,6 @@ class ImportGoogleFitService {
       );
     }
 
-    print("✅ Google Fit импорт завершён");
   }
 
   // Helpers

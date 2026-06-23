@@ -1837,18 +1837,58 @@ class PlanMeetUpScreenRouteArgs {
 
 /// generated route for
 /// [_i50.PrivacyPolicyScreenWrapper]
-class PrivacyPolicyScreenRoute extends _i74.PageRouteInfo<void> {
-  const PrivacyPolicyScreenRoute({List<_i74.PageRouteInfo>? children})
-      : super(PrivacyPolicyScreenRoute.name, initialChildren: children);
+class PrivacyPolicyScreenRoute
+    extends _i74.PageRouteInfo<PrivacyPolicyScreenRouteArgs> {
+  PrivacyPolicyScreenRoute({
+    _i75.Key? key,
+    _i2.PrivacyPolicyDiModule module = const _i2.PrivacyPolicyDiModule(),
+    List<_i74.PageRouteInfo>? children,
+  }) : super(
+          PrivacyPolicyScreenRoute.name,
+          args: PrivacyPolicyScreenRouteArgs(key: key, module: module),
+          initialChildren: children,
+        );
 
   static const String name = 'PrivacyPolicyScreenRoute';
 
   static _i74.PageInfo page = _i74.PageInfo(
     name,
     builder: (data) {
-      return const _i50.PrivacyPolicyScreenWrapper();
+      final args = data.argsAs<PrivacyPolicyScreenRouteArgs>(
+        orElse: () => const PrivacyPolicyScreenRouteArgs(),
+      );
+      return _i50.PrivacyPolicyScreenWrapper(
+        key: args.key,
+        module: args.module,
+      );
     },
   );
+}
+
+class PrivacyPolicyScreenRouteArgs {
+  const PrivacyPolicyScreenRouteArgs({
+    this.key,
+    this.module = const _i2.PrivacyPolicyDiModule(),
+  });
+
+  final _i75.Key? key;
+
+  final _i2.PrivacyPolicyDiModule module;
+
+  @override
+  String toString() {
+    return 'PrivacyPolicyScreenRouteArgs{key: $key, module: $module}';
+  }
+
+  @override
+  bool operator ==(Object other) {
+    if (identical(this, other)) return true;
+    if (other is! PrivacyPolicyScreenRouteArgs) return false;
+    return key == other.key && module == other.module;
+  }
+
+  @override
+  int get hashCode => key.hashCode ^ module.hashCode;
 }
 
 /// generated route for

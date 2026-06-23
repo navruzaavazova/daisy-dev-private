@@ -4,6 +4,8 @@ class ProfileInfo {
   final String firstName;
   final String lastName;
   final String? profilePicture;
+  final String? dateOfBirth;
+  final String? timezone;
   final bool isAppleCalendarEnabled;
   final bool isGoogleCalendarEnabled;
   final List<String> authProviders;
@@ -19,5 +21,7 @@ class ProfileInfo {
     required this.authProviders,
     required this.healthDataProviders,
     this.profilePicture,
+    this.dateOfBirth,
+    this.timezone,
   });
 }

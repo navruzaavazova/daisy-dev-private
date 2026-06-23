@@ -56,8 +56,10 @@ class _SignInScreenState extends State<SignInScreen> {
           LayoutBuilder(
             builder: (context, constraints) {
               return SingleChildScrollView(
-                padding: EdgeInsets.symmetric(
-                  horizontal: 20.h,
+                padding: EdgeInsets.only(
+                  left: 20.h,
+                  right: 20.h,
+                  bottom: 10.w,
                 ),
                 child: ConstrainedBox(
                   constraints: BoxConstraints(
@@ -67,13 +69,11 @@ class _SignInScreenState extends State<SignInScreen> {
                     listener: (context, state) {
                       if (state.signInStatus.isError) {
                         final serverError = state.error;
-                        if (serverError is ServerFailure &&
-                            serverError.statusCode == 502) {
+                        if (serverError is ServerFailure && serverError.statusCode == 502) {
                           showDialog(
                             context: context,
                             builder: (context) => ServerErrorDialog(
-                              navigateToBack: () =>
-                                  widget.router.navigateToBack(context),
+                              navigateToBack: () => widget.router.navigateToBack(context),
                             ),
                           );
                         }
@@ -135,10 +135,9 @@ class _SignInScreenState extends State<SignInScreen> {
                             emailController: emailController,
                             passwordController: passwordController,
                             state: state,
-                            onChanged: (value) => context
-                                .read<SignInBloc>()
-                                .add(SignInResetEvent()),
-                            message: state.message,
+                            onChanged: (value) =>
+                                context.read<SignInBloc>().add(SignInResetEvent()),
+                            message: state.nonFieldError ?? state.message,
                           ),
                           Align(
                             alignment: Alignment.centerRight,
@@ -147,16 +146,14 @@ class _SignInScreenState extends State<SignInScreen> {
                               plain: locale.forgotPassword,
                               textStyle: textStyle.body.rBody14,
                               underlineOnLeft: false,
-                              onTap: () => widget.router
-                                  .navigateToForgotPassword(context),
+                              onTap: () => widget.router.navigateToForgotPassword(context),
                             ),
                           ),
                           SizedBox(
                             height: 5.h,
                           ),
                           GlowingButton(
-                            onPressed: () =>
-                                widget.router.navigateToSignUp(context),
+                            onPressed: () => widget.router.navigateToSignUp(context),
                             borderRadius: 40.r,
                             borderColor: color.button.bgSecondary,
                             glassColor: Colors.white.withValues(alpha: 0.08),

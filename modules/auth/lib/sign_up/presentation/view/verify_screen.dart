@@ -52,8 +52,7 @@ class _VerifyScreenState extends State<VerifyScreen> {
   void initState() {
     super.initState();
     _startTimer();
-    final password =
-        context.read<SignUpFormBloc>().state.password ?? '';
+    final password = context.read<SignUpFormBloc>().state.password ?? '';
     context.read<VerifyCodeBloc>().add(
           SetAutoSignInCredentialsEvent(
             email: widget.email,
@@ -76,6 +75,7 @@ class _VerifyScreenState extends State<VerifyScreen> {
     final color = context.themes.colors;
     final locale = context.appLocale;
     final image = Assets.images;
+    final icon = Assets.icons;
 
     return BlocConsumer<VerifyCodeBloc, VerifyCodeState>(
       listenWhen: (previous, current) =>
@@ -95,8 +95,7 @@ class _VerifyScreenState extends State<VerifyScreen> {
         final isResending = state.resendCodeStatus == Statuses.loading;
         final isTimerFinished = _secondsLeft == 0;
         final hasOtpError = state.verifyCodeStatus == Statuses.error ||
-            (state.verifyCodeStatus == Statuses.success &&
-                state.otpValid == false);
+            (state.verifyCodeStatus == Statuses.success && state.otpValid == false);
 
         return Scaffold(
           resizeToAvoidBottomInset: false,
@@ -110,19 +109,33 @@ class _VerifyScreenState extends State<VerifyScreen> {
                   padding: EdgeInsets.symmetric(horizontal: 20.w),
                   child: Column(
                     children: [
-                      Padding(
-                        padding: EdgeInsets.symmetric(horizontal: 12.w),
-                        child: Align(
-                          alignment: Alignment.centerLeft,
-                          child: Text(
+                      SizedBox(height: 8.h),
+                      Row(
+                        spacing: 5.h,
+                        mainAxisAlignment: MainAxisAlignment.start,
+                        children: [
+                          IconButton(
+                            padding: EdgeInsets.zero,
+                            constraints: const BoxConstraints(),
+                            onPressed: () => widget.router.navigateToBack(context),
+                            icon: icon.chevronLeft.svg(
+                              width: 20.w,
+                              height: 20.h,
+                              colorFilter: ColorFilter.mode(
+                                color.textColors.textBrand900,
+                                BlendMode.srcIn,
+                              ),
+                            ),
+                          ),
+                          Text(
                             locale.verifyOTP,
                             style: textStyle.heading.cDSBHead36.copyWith(
                               color: color.textColors.textBrand700,
                             ),
                           ),
-                        ),
+                        ],
                       ),
-                      SizedBox(height: 14.h),
+                      SizedBox(height: 7.h),
                       Divider(
                         height: 1.h,
                         color: color.progressColors.lineGrey400,
@@ -164,9 +177,7 @@ class _VerifyScreenState extends State<VerifyScreen> {
                       Padding(
                         padding: EdgeInsets.only(top: 23.h, bottom: 10.h),
                         child: PinputField(
-                          errorText: hasOtpError
-                              ? state.errorMessage ?? 'Invalid OTP code'
-                              : null,
+                          errorText: hasOtpError ? state.errorMessage ?? 'Invalid OTP code' : null,
                           fillColor: color.button.secondary50,
                           length: 6,
                           width: 78.02.w,
@@ -227,8 +238,7 @@ class _VerifyScreenState extends State<VerifyScreen> {
                                   ? null
                                   : () {
                                       context.read<VerifyCodeBloc>().add(
-                                            ResendCodeEvent(
-                                                email: widget.email),
+                                            ResendCodeEvent(email: widget.email),
                                           );
                                     },
                               child: Text(

@@ -14,7 +14,12 @@ class AccountOptionsRepositoryImpl implements AccountOptionsRepository {
 
   @override
   Future<void> logOut() async {
-    await _localDataSource.deleteUserTokens();
+    final refreshToken = await _localDataSource.readUserTokens();
+    if (refreshToken == null) return;
+
+    await _remoteDataSource.logOut(
+      LogOutRequestDto(refresh: refreshToken),
+    );
   }
 
   @override

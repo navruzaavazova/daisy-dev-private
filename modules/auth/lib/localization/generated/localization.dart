@@ -805,7 +805,7 @@ abstract class L10n {
   /// No description provided for @pleaseCheck.
   ///
   /// In en, this message translates to:
-  /// **'Please check and enter the 4 digit OTP for verification'**
+  /// **'Please check and enter the 6 digit OTP for verification'**
   String get pleaseCheck;
 
   /// No description provided for @resendOTP.

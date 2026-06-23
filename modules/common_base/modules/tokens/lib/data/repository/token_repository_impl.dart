@@ -1,9 +1,10 @@
 import 'package:common_base/common_base.dart';
 import 'package:jwt_decoder/jwt_decoder.dart';
+import 'package:network/network.dart';
 import 'package:tokens/tokens.dart';
 
 class TokenRepositoryImpl implements TokenRepository {
-  const TokenRepositoryImpl({
+  TokenRepositoryImpl({
     required TokensStorage tokenStorage,
     required TokenRemoteDataSource tokenRemoteDataSource,
   })  : _tokensStorage = tokenStorage,
@@ -11,6 +12,10 @@ class TokenRepositoryImpl implements TokenRepository {
 
   final TokensStorage _tokensStorage;
   final TokenRemoteDataSource _tokenRemoteDataSource;
+
+  /// Текущий refresh «в полёте» (single-flight): параллельные вызовы ждут его
+  /// вместо запуска нового запроса.
+  Future<void>? _refreshFuture;
 
   @override
   Future<void> clear() => _tokensStorage.clear();
@@ -40,11 +45,30 @@ class TokenRepositoryImpl implements TokenRepository {
   }
 
   @override
-  Future<void> refreshToken() async {
+  Future<void> refreshToken() {
+    // single-flight: пока refresh выполняется, параллельные вызовы ждут один и
+    // тот же Future. Иначе при ротации refresh-токенов на бэке второй
+    // параллельный запрос отправит уже использованный токен, получит
+    // token_not_valid, и его обработчик очистит хранилище.
+    return _refreshFuture ??= _performRefresh().whenComplete(() {
+      _refreshFuture = null;
+    });
+  }
+
+  @override
+  Future<bool> verifyToken() async {
+    final refreshToken = await _tokensStorage.readRefreshToken();
+
+    if (refreshToken == null || refreshToken.isEmpty) return false;
+
+    return _tokenRemoteDataSource.verifyToken(refreshToken);
+  }
+
+  Future<void> _performRefresh() async {
     final refreshToken = await _tokensStorage.readRefreshToken();
 
     if (refreshToken == null) {
-      throw Exception('Refresh token not found');
+      throw const InvalidRefreshTokenFailure();
     }
 
     final userTokens = await _tokenRemoteDataSource.getNewTokens(refreshToken);
