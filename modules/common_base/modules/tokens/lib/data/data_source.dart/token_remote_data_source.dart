@@ -4,6 +4,8 @@ import 'package:tokens/tokens.dart';
 
 abstract class TokenRemoteDataSource {
   Future<UserTokensDto> getNewTokens(String refreshToken);
+
+  Future<bool> verifyToken(String token);
 }
 
 class TokenRemoteDataSourceImpl implements TokenRemoteDataSource {
@@ -41,6 +43,33 @@ class TokenRemoteDataSourceImpl implements TokenRemoteDataSource {
       if (statusCode == 401) {
         await _tokensStorage.clear();
         throw InvalidRefreshTokenFailure();
+      } else if (statusCode == -1) {
+        throw NoConnectionFailure();
+      } else {
+        throw UnhandledFailure(e, s);
+      }
+    }
+  }
+
+  @override
+  Future<bool> verifyToken(String token) async {
+    // Идёт через «чистый» _dioClient (factory Dio без AuthInterceptor): иначе
+    // интерцептор под капотом ротирует refresh, тело запроса рассинхронится со
+    // storage, а retry повторит замороженное тело → ложный 401/разлогин.
+    try {
+      await _dioClient.post(
+        Endpoints.verifyToken,
+        data: {
+          "token": token,
+        },
+      );
+      return true;
+    } on DioException catch (e, s) {
+      final statusCode = e.response?.statusCode ?? -1;
+
+      if (statusCode == 401) {
+        await _tokensStorage.clear();
+        return false;
       } else if (statusCode == -1) {
         throw NoConnectionFailure();
       } else {

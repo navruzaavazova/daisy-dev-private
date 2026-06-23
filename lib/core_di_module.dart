@@ -154,7 +154,6 @@ class CoreDiModule extends BaseDiModule {
       ),
     );
     const EventsDiModule().initModule(getIt);
-    const VerifyTokenDiModule().initModule(getIt);
     const AiInsightsDiModule().initModule(getIt);
     const ActivitiesDiModule().initModule(getIt);
     const PushNotificationDiModule().initModule(getIt);

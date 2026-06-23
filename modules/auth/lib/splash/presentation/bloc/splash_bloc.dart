@@ -11,17 +11,17 @@ part 'splash_state.dart';
 part 'splash_bloc.freezed.dart';
 
 class SplashBloc extends BaseBloc<SplashEvent, SplashState> {
-  SplashBloc({required ReadTokenUseCase readTokenUseCase})
-      : _readTokenUseCase = readTokenUseCase,
+  SplashBloc({required CheckSessionUseCase checkSessionUseCase})
+      : _checkSessionUseCase = checkSessionUseCase,
         super(SplashState()) {
-    on<SetSplashEvent>(_hasToken);
+    on<SetSplashEvent>(_onCheckSession);
   }
 
-  final ReadTokenUseCase _readTokenUseCase;
+  final CheckSessionUseCase _checkSessionUseCase;
 
-  static const _readTokenTimeout = Duration(seconds: 5);
+  static const _verifyTimeout = Duration(seconds: 5);
 
-  Future<void> _hasToken(
+  Future<void> _onCheckSession(
       SetSplashEvent event, Emitter<SplashState> emit) async {
     emit(
       state.copyWith(
@@ -36,17 +36,17 @@ class SplashBloc extends BaseBloc<SplashEvent, SplashState> {
 
     try {
       final result = await Future.value(
-        _readTokenUseCase(NoParams()),
-      ).timeout(_readTokenTimeout);
+        _checkSessionUseCase(NoParams()),
+      ).timeout(_verifyTimeout);
 
       result.fold(
         onFailure: (f) => emit(
           state.copyWith(error: f, status: Statuses.error),
         ),
-        onSuccess: (token) {
+        onSuccess: (session) {
           emit(state.copyWith(
             status: Statuses.success,
-            readToken: token,
+            session: session,
           ));
         },
       );
@@ -56,10 +56,10 @@ class SplashBloc extends BaseBloc<SplashEvent, SplashState> {
       // UseCase.convertError перебрасывает не-Failure исключение, emit не
       // происходит, и splash застревает в loading навсегда. Любой сбой/таймаут
       // трактуем как "не залогинен" → BlocListener уводит на start.
-      debugPrint('SplashBloc._hasToken readToken failed: $e\n$stackTrace');
+      debugPrint('SplashBloc._onCheckSession failed: $e\n$stackTrace');
       emit(
         state.copyWith(
-          error: const CustomFailure(title: 'Failed to read token'),
+          error: const CustomFailure(title: 'Failed to verify session'),
           status: Statuses.error,
         ),
       );

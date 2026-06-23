@@ -55,6 +55,15 @@ class TokenRepositoryImpl implements TokenRepository {
     });
   }
 
+  @override
+  Future<bool> verifyToken() async {
+    final refreshToken = await _tokensStorage.readRefreshToken();
+
+    if (refreshToken == null || refreshToken.isEmpty) return false;
+
+    return _tokenRemoteDataSource.verifyToken(refreshToken);
+  }
+
   Future<void> _performRefresh() async {
     final refreshToken = await _tokensStorage.readRefreshToken();
 

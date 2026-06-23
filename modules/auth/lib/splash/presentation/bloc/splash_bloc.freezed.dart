@@ -13,9 +13,9 @@ part of 'splash_bloc.dart';
 T _$identity<T>(T value) => value;
 
 /// @nodoc
-mixin _$SplashState {
+mixin _$SplashState implements DiagnosticableTreeMixin {
   Failure? get error;
-  String? get readToken;
+  SplashSessionResult? get session;
   Statuses get status;
 
   /// Create a copy of SplashState
@@ -26,22 +26,30 @@ mixin _$SplashState {
       _$SplashStateCopyWithImpl<SplashState>(this as SplashState, _$identity);
 
   @override
+  void debugFillProperties(DiagnosticPropertiesBuilder properties) {
+    properties
+      ..add(DiagnosticsProperty('type', 'SplashState'))
+      ..add(DiagnosticsProperty('error', error))
+      ..add(DiagnosticsProperty('session', session))
+      ..add(DiagnosticsProperty('status', status));
+  }
+
+  @override
   bool operator ==(Object other) {
     return identical(this, other) ||
         (other.runtimeType == runtimeType &&
             other is SplashState &&
             (identical(other.error, error) || other.error == error) &&
-            (identical(other.readToken, readToken) ||
-                other.readToken == readToken) &&
+            (identical(other.session, session) || other.session == session) &&
             (identical(other.status, status) || other.status == status));
   }
 
   @override
-  int get hashCode => Object.hash(runtimeType, error, readToken, status);
+  int get hashCode => Object.hash(runtimeType, error, session, status);
 
   @override
-  String toString() {
-    return 'SplashState(error: $error, readToken: $readToken, status: $status)';
+  String toString({DiagnosticLevel minLevel = DiagnosticLevel.info}) {
+    return 'SplashState(error: $error, session: $session, status: $status)';
   }
 }
 
@@ -51,7 +59,7 @@ abstract mixin class $SplashStateCopyWith<$Res> {
           SplashState value, $Res Function(SplashState) _then) =
       _$SplashStateCopyWithImpl;
   @useResult
-  $Res call({Failure? error, String? readToken, Statuses status});
+  $Res call({Failure? error, SplashSessionResult? session, Statuses status});
 }
 
 /// @nodoc
@@ -67,7 +75,7 @@ class _$SplashStateCopyWithImpl<$Res> implements $SplashStateCopyWith<$Res> {
   @override
   $Res call({
     Object? error = freezed,
-    Object? readToken = freezed,
+    Object? session = freezed,
     Object? status = null,
   }) {
     return _then(_self.copyWith(
@@ -75,10 +83,10 @@ class _$SplashStateCopyWithImpl<$Res> implements $SplashStateCopyWith<$Res> {
           ? _self.error
           : error // ignore: cast_nullable_to_non_nullable
               as Failure?,
-      readToken: freezed == readToken
-          ? _self.readToken
-          : readToken // ignore: cast_nullable_to_non_nullable
-              as String?,
+      session: freezed == session
+          ? _self.session
+          : session // ignore: cast_nullable_to_non_nullable
+              as SplashSessionResult?,
       status: null == status
           ? _self.status
           : status // ignore: cast_nullable_to_non_nullable
@@ -180,14 +188,15 @@ extension SplashStatePatterns on SplashState {
 
   @optionalTypeArgs
   TResult maybeWhen<TResult extends Object?>(
-    TResult Function(Failure? error, String? readToken, Statuses status)?
+    TResult Function(
+            Failure? error, SplashSessionResult? session, Statuses status)?
         $default, {
     required TResult orElse(),
   }) {
     final _that = this;
     switch (_that) {
       case _SplashState() when $default != null:
-        return $default(_that.error, _that.readToken, _that.status);
+        return $default(_that.error, _that.session, _that.status);
       case _:
         return orElse();
     }
@@ -208,13 +217,14 @@ extension SplashStatePatterns on SplashState {
 
   @optionalTypeArgs
   TResult when<TResult extends Object?>(
-    TResult Function(Failure? error, String? readToken, Statuses status)
+    TResult Function(
+            Failure? error, SplashSessionResult? session, Statuses status)
         $default,
   ) {
     final _that = this;
     switch (_that) {
       case _SplashState():
-        return $default(_that.error, _that.readToken, _that.status);
+        return $default(_that.error, _that.session, _that.status);
       case _:
         throw StateError('Unexpected subclass');
     }
@@ -234,13 +244,14 @@ extension SplashStatePatterns on SplashState {
 
   @optionalTypeArgs
   TResult? whenOrNull<TResult extends Object?>(
-    TResult? Function(Failure? error, String? readToken, Statuses status)?
+    TResult? Function(
+            Failure? error, SplashSessionResult? session, Statuses status)?
         $default,
   ) {
     final _that = this;
     switch (_that) {
       case _SplashState() when $default != null:
-        return $default(_that.error, _that.readToken, _that.status);
+        return $default(_that.error, _that.session, _that.status);
       case _:
         return null;
     }
@@ -249,15 +260,14 @@ extension SplashStatePatterns on SplashState {
 
 /// @nodoc
 
-class _SplashState extends SplashState {
-  const _SplashState(
-      {this.error, this.readToken, this.status = Statuses.initial})
+class _SplashState extends SplashState with DiagnosticableTreeMixin {
+  const _SplashState({this.error, this.session, this.status = Statuses.initial})
       : super._();
 
   @override
   final Failure? error;
   @override
-  final String? readToken;
+  final SplashSessionResult? session;
   @override
   @JsonKey()
   final Statuses status;
@@ -271,22 +281,30 @@ class _SplashState extends SplashState {
       __$SplashStateCopyWithImpl<_SplashState>(this, _$identity);
 
   @override
+  void debugFillProperties(DiagnosticPropertiesBuilder properties) {
+    properties
+      ..add(DiagnosticsProperty('type', 'SplashState'))
+      ..add(DiagnosticsProperty('error', error))
+      ..add(DiagnosticsProperty('session', session))
+      ..add(DiagnosticsProperty('status', status));
+  }
+
+  @override
   bool operator ==(Object other) {
     return identical(this, other) ||
         (other.runtimeType == runtimeType &&
             other is _SplashState &&
             (identical(other.error, error) || other.error == error) &&
-            (identical(other.readToken, readToken) ||
-                other.readToken == readToken) &&
+            (identical(other.session, session) || other.session == session) &&
             (identical(other.status, status) || other.status == status));
   }
 
   @override
-  int get hashCode => Object.hash(runtimeType, error, readToken, status);
+  int get hashCode => Object.hash(runtimeType, error, session, status);
 
   @override
-  String toString() {
-    return 'SplashState(error: $error, readToken: $readToken, status: $status)';
+  String toString({DiagnosticLevel minLevel = DiagnosticLevel.info}) {
+    return 'SplashState(error: $error, session: $session, status: $status)';
   }
 }
 
@@ -298,7 +316,7 @@ abstract mixin class _$SplashStateCopyWith<$Res>
       __$SplashStateCopyWithImpl;
   @override
   @useResult
-  $Res call({Failure? error, String? readToken, Statuses status});
+  $Res call({Failure? error, SplashSessionResult? session, Statuses status});
 }
 
 /// @nodoc
@@ -314,7 +332,7 @@ class __$SplashStateCopyWithImpl<$Res> implements _$SplashStateCopyWith<$Res> {
   @pragma('vm:prefer-inline')
   $Res call({
     Object? error = freezed,
-    Object? readToken = freezed,
+    Object? session = freezed,
     Object? status = null,
   }) {
     return _then(_SplashState(
@@ -322,10 +340,10 @@ class __$SplashStateCopyWithImpl<$Res> implements _$SplashStateCopyWith<$Res> {
           ? _self.error
           : error // ignore: cast_nullable_to_non_nullable
               as Failure?,
-      readToken: freezed == readToken
-          ? _self.readToken
-          : readToken // ignore: cast_nullable_to_non_nullable
-              as String?,
+      session: freezed == session
+          ? _self.session
+          : session // ignore: cast_nullable_to_non_nullable
+              as SplashSessionResult?,
       status: null == status
           ? _self.status
           : status // ignore: cast_nullable_to_non_nullable

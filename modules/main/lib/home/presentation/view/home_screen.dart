@@ -1,7 +1,6 @@
 import 'dart:ui';
 import 'package:account/account.dart';
 import 'package:actions/actions.dart';
-import 'package:auth/auth.dart';
 import 'package:calendars/calendars.dart';
 import 'package:common_base/common_base.dart';
 import 'package:family_relationships/family/data/data_source/dashboard_remote_data_source.dart';
@@ -39,9 +38,8 @@ class _HomeScreenState extends State<HomeScreen> {
   @override
   void initState() {
     super.initState();
-    if (widget.skipVerify == false) {
-      context.read<VerifyTokenBloc>().add(const SetVerifyToken());
-    }
+    // verify сессии теперь делается на splash до входа сюда; здесь только
+    // инициализация при заходе на Home.
     WidgetsBinding.instance.addPostFrameCallback((_) {
       if (!mounted) return;
       _loadProfile();
@@ -49,7 +47,20 @@ class _HomeScreenState extends State<HomeScreen> {
       _loadWorkTaskStats();
       _loadFamilyDashboard();
       _loadFamilyMeetups();
+      _initPushAndAppleSync();
     });
+  }
+
+  Future<void> _initPushAndAppleSync() async {
+    final pushService = GetIt.instance<PushNotificationService>();
+    await pushService.init();
+    if (!mounted) return;
+    final syncService = AppleSyncService(
+      eventsBloc: context.read<GetEventsListBloc>(),
+      appleBloc: context.read<GetAppleEventsBloc>(),
+      createBloc: context.read<CreateEventBloc>(),
+    );
+    syncService.syncAppleEvents();
   }
 
   ({DateTime start, DateTime end}) get _thisWeek {
@@ -216,27 +227,7 @@ class _HomeScreenState extends State<HomeScreen> {
 
     return Updater(
       onResume: _refreshOnReturn,
-      child: BlocListener<VerifyTokenBloc, VerifyTokenState>(
-        listenWhen: (prev, curr) => prev.error != curr.error || prev.status != curr.status,
-        listener: (context, state) {
-          if (widget.skipVerify == false) {
-            if (state.error is InvalidRefreshTokenFailure) {
-              widget.router.navigateToSignIn(context);
-            } else if (state.status.isSuccess) {
-              WidgetsBinding.instance.addPostFrameCallback((_) async {
-                final pushService = GetIt.instance<PushNotificationService>();
-                await pushService.init();
-                final syncService = AppleSyncService(
-                  eventsBloc: context.read<GetEventsListBloc>(),
-                  appleBloc: context.read<GetAppleEventsBloc>(),
-                  createBloc: context.read<CreateEventBloc>(),
-                );
-                syncService.syncAppleEvents();
-              });
-            }
-          }
-        },
-        child: Scaffold(
+      child: Scaffold(
           backgroundColor: color.bgColors.bgWeak50,
           body: Padding(
             padding: EdgeInsets.symmetric(horizontal: 24.w),
@@ -550,7 +541,6 @@ class _HomeScreenState extends State<HomeScreen> {
           ),
           floatingActionButtonLocation: FloatingActionButtonLocation.endDocked,
         ),
-      ),
     );
   }
 }
