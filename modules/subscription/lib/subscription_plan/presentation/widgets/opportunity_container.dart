@@ -7,63 +7,33 @@ class OpportunityContainer extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final asset = Assets.icons;
     final locale = context.appLocale;
+    final textStyle = context.themes.textStyles;
 
-    return Padding(
-      padding: EdgeInsets.symmetric(
-        vertical: 22.h,
-        horizontal: 20.w,
-      ),
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.center,
-        spacing: 12.h,
-        children: [
-          IconTextRow(
-            icon: asset.aiRequest.svg(
-              width: 21.w,
-              height: 22.h,
-            ),
-            text: locale.unlimitedAIRequest,
-          ),
-          IconTextRow(
-            icon: asset.aiReports.svg(
-              width: 20.w,
-              height: 22.h,
-            ),
-            text: locale.aiReportsRecommendations,
-          ),
-          IconTextRow(
-            icon: asset.dataExport.svg(
-              width: 22.w,
-              height: 20.h,
-            ),
-            text: locale.dataExport,
-          ),
-          IconTextRow(
-            icon: asset.activityHistory.svg(
-              width: 22.w,
-              height: 20.h,
-            ),
-            text: locale.extendedActivityHistory,
-          ),
-          IconTextRow(
-            icon: asset.flexibleGoals.svg(
-              width: 22.w,
-              height: 20.h,
-            ),
-            text: locale.flexibleGoalSetting,
-          ),
-          IconTextRow(
-            icon: asset.apiSource.svg(
-              width: 22.w,
-              height: 20.h,
-            ),
-            text: locale.multipleApiIntegration,
-          ),
-          UpgradeCost(price: 5, period: 'mo')
-        ],
-      ),
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      spacing: 16.h,
+      children: [
+        Text(
+          locale.getDaisyPro,
+          style: textStyle.heading.cDSBHead30,
+        ),
+        IconTextRow(
+          text: locale.unlimitedAIAccess,
+        ),
+        IconTextRow(
+          text: locale.detailedSolution,
+        ),
+        IconTextRow(
+          text: locale.moreFeatures,
+        ),
+        IconTextRow(
+          text: locale.personalizedLearningPlans,
+        ),
+        IconTextRow(
+          text: locale.customerSupport,
+        ),
+      ],
     );
   }
 }

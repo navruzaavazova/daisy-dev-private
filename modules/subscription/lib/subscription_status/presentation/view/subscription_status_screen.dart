@@ -2,7 +2,7 @@ import 'package:common_base/common_base.dart';
 import 'package:flutter/material.dart';
 import 'package:subscription/subscription.dart';
 
-class SubscriptionStatusScreen extends StatefulWidget {
+class SubscriptionStatusScreen extends StatelessWidget {
   const SubscriptionStatusScreen({
     super.key,
     required this.router,
@@ -10,72 +10,81 @@ class SubscriptionStatusScreen extends StatefulWidget {
   final SubscriptionStatusRouter router;
 
   @override
-  State<SubscriptionStatusScreen> createState() =>
-      _SubscriptionStatusScreenState();
-}
-
-class _SubscriptionStatusScreenState extends State<SubscriptionStatusScreen> {
-  @override
-  void initState() {
-    super.initState();
-    context.read<SubscriptionStatusBloc>().add(
-          SetSubscriptionStatusEvent(),
-        );
-  }
-
-  @override
   Widget build(BuildContext context) {
     final color = context.themes.colors;
     final locale = context.appLocale;
     final textStyle = context.themes.textStyles;
+    final image = Assets.images;
+    final icon = Assets.icons;
+
     return Scaffold(
-      backgroundColor: color.bgColors.bgWarmBlack,
-      appBar: AppBar(
-        foregroundColor: color.button.bgSecondary,
-        backgroundColor: color.bgColors.bgWarmBlack,
-        title: UnderlineText(
-          underlined: '',
-          plain: '${locale.subscription} ',
-          textStyle: textStyle.body.mBody32,
-          underlineOnLeft: false,
+      backgroundColor: color.bgColors.bgSub,
+      appBar: MainTopBar(
+        title: locale.plans,
+        icon: Padding(
+          padding: EdgeInsets.symmetric(
+            horizontal: 14.5,
+            vertical: 14.5,
+          ),
+          child: icon.icShare.svg(
+            height: 24.h,
+            width: 24.w,
+          ),
         ),
       ),
-      body: BlocBuilder<SubscriptionStatusBloc, SubscriptionStatusState>(
-          builder: (_, state) {
-        if (state.status.isLoading) {
-          return Center(
-            child: CircularProgressIndicator(
-              color: color.button.bgSecondary,
-            ),
-          );
-        } else if (state.status.isError) {
-          return Center(
-            child: Padding(
-              padding: EdgeInsets.all(20.0),
-              child: Text(
-                locale.somethingWentWrong,
-                style: textStyle.body.mBody24.copyWith(
-                  color: color.button.bgSecondary,
+      body: Padding(
+        padding: EdgeInsets.symmetric(
+          horizontal: 24.w,
+          vertical: 18.h,
+        ),
+        child: SingleChildScrollView(
+          child: Column(
+            mainAxisAlignment: MainAxisAlignment.start,
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              image.subscriptionPlansImage.image(
+                height: 412.h,
+                width: double.infinity,
+                fit: BoxFit.contain,
+              ),
+              Text(
+                locale.fitnessReports,
+                style: textStyle.heading.cDMHead24.copyWith(
+                  fontSize: 36.sp,
                 ),
               ),
-            ),
-          );
-        }
-        return (state.subscriptionStatus?.subStatus ==
-                    SubscriptionStatus.inactive ||
-                state.subscriptionStatus?.subStatus ==
-                    SubscriptionStatus.canceled)
-            ? SubscriptionFree(
-                upgradePlanFunc: () =>
-                    widget.router.navigateToUpgradePlan(context),
-              )
-            : SubscriptionPro(
-                navigateToHome: () => widget.router
-                    .navigateToHome(context: context, skipVerify: true),
-                back: () => widget.router.back(context),
-                expirationDate: state.subscriptionStatus?.currentPeriodEnd,
-              );
-      }),
+              Text(
+                locale.notificationAllow,
+                style: textStyle.body.sfRBody16.copyWith(
+                  color: color.textColors.textSub600,
+                ),
+              ),
+              Padding(
+                padding: EdgeInsets.only(
+                  top: 16.h,
+                  bottom: 30.h,
+                ),
+                child: CustomButton(
+                  onPressed: () => router.navigateToUpgradePlan(context),
+                  borderRadius: 100.r,
+                  buttonColor: color.bgColors.bgBlack.withValues(
+                    alpha: 0.05,
+                  ),
+                  height: 52.h,
+                  width: 144.h,
+                  child: Center(
+                    child: Text(
+                      locale.download,
+                      style: textStyle.body.sfMBody20,
+                    ),
+                  ),
+                ),
+              ),
+              DotsIndicator(),
+            ],
+          ),
+        ),
+      ),
     );
   }
 }

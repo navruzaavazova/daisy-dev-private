@@ -11,35 +11,38 @@ class PaymentFail extends StatelessWidget {
     final locale = context.appLocale;
     final textStyle = context.themes.textStyles;
     final color = context.themes.colors;
+    final image = Assets.images;
     return SafeArea(
       child: Padding(
         padding: EdgeInsets.only(
-          top: 40.h,
+          top: 32.h,
           left: 20.w,
           right: 20.w,
         ),
         child: Column(
           spacing: 27.h,
           children: [
-            FailStars(),
+            image.newAiPetal.image(
+              fit: BoxFit.contain,
+            ),
             Padding(
               padding: EdgeInsets.only(
                 top: 20.h,
               ),
               child: Text(
                 locale.subscriptionHasNotBeenActivated,
-                style: textStyle.body.mBody24,
+                style: textStyle.heading.cDMHead24,
                 textAlign: TextAlign.center,
               ),
             ),
             CustomButton(
               onPressed: resultFunc,
-              borderRadius: 15.r,
-              buttonColor: color.button.bgPrimary,
-              height: 48.h,
+              borderRadius: 40.r,
+              buttonColor: color.button.bgSecondary,
+              height: 71.h,
               width: double.infinity,
               child: Text(
-                locale.tReturn,
+                locale.home,
                 style: textStyle.body.mBody20.copyWith(
                   color: color.textColors.textWarmBlack,
                 ),

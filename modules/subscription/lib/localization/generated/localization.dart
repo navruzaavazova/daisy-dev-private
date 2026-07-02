@@ -465,6 +465,12 @@ abstract class L10n {
   /// In en, this message translates to:
   /// **'Active!'**
   String get active;
+
+  /// No description provided for @home.
+  ///
+  /// In en, this message translates to:
+  /// **'Home'**
+  String get home;
 }
 
 class _L10nDelegate extends LocalizationsDelegate<L10n> {

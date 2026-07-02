@@ -12,7 +12,7 @@ class PaymentResultScreen extends StatelessWidget {
   Widget build(BuildContext context) {
     final color = context.themes.colors;
     return Scaffold(
-      backgroundColor: color.bgColors.bgWarmBlack,
+      backgroundColor: color.bgColors.bgSub,
       body: isSuccess
           ? PaymentSuccess(
               resultFunc: () =>

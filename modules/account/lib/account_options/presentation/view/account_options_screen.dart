@@ -178,10 +178,9 @@ class _AccountOptionsScreenState extends State<AccountOptionsScreen> {
                         ),
                       ),
                       AccountButton(
-                        enabled: false,
+                     
                         onTap: () => widget.router.navigateToSubscriptionStatus(
-                          context: context,
-                          isPro: false,
+                          context,
                         ),
                         title: locale.subscription,
                         subtitle: locale.subscription,
