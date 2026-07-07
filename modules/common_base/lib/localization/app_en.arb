@@ -20,5 +20,19 @@
   "wed": "WED",
   "thu": "THU",
   "fri": "FRI",
-  "sat": "SAT"
+  "sat": "SAT",
+
+  "errorGenericTitle": "Something went wrong",
+  "errorOfflineTitle": "You're offline",
+  "errorSessionTitle": "Session expired",
+  "errorGenericMessage": "Something went wrong. Please try again.",
+  "errorOfflineMessage": "Check your internet connection and try again.",
+  "errorServerMessage": "Our servers are having a moment. Please try again shortly.",
+  "errorSessionMessage": "Please sign in again to continue.",
+  "errorTimeoutMessage": "This is taking longer than usual. Please try again.",
+  "errorNotFoundMessage": "This is no longer available.",
+  "errorForbiddenMessage": "You don't have access to this.",
+  "errorParseMessage": "We couldn't read the response. Please try again.",
+  "actionTryAgain": "Try again",
+  "actionStartOver": "Start over"
 }

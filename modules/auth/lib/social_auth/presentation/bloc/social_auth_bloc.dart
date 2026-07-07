@@ -83,7 +83,9 @@ class SocialAuthBloc extends BaseBloc<SocialAuthEvent, SocialAuthState> {
           emit(
             state.copyWith(
               googleIdTokenStatus: Statuses.error,
-              error: CustomFailure(title: 'ID Token не получен'),
+              error: const CustomFailure(
+                title: 'Sign-in failed. Please try again.',
+              ),
             ),
           );
           return;
@@ -155,7 +157,9 @@ class SocialAuthBloc extends BaseBloc<SocialAuthEvent, SocialAuthState> {
           emit(
             state.copyWith(
               appleDataStatus: Statuses.error,
-              error: CustomFailure(title: 'ID Token не получен'),
+              error: const CustomFailure(
+                title: 'Sign-in failed. Please try again.',
+              ),
             ),
           );
           return;

@@ -315,29 +315,17 @@ class _InteractionViewState<D extends FlowData>
             padding: EdgeInsets.symmetric(vertical: 32),
             child: Center(child: CircularProgressIndicator()),
           ),
-        FlowFailed<D>() => Column(
-            crossAxisAlignment: CrossAxisAlignment.stretch,
-            mainAxisSize: MainAxisSize.min,
-            children: [
-              Text('Error: ${state.reason}'),
-              // Submission failures get a one-tap resubmit. Step-level
-              // failures still get the "retry from scratch" affordance below.
-              if (state.recoveryStep == null)
-                TextButton(
-                  onPressed: () => _bloc
-                      ?.add(FlowResubmissionRequested(state.partialData)),
-                  child: const Text('Retry'),
-                )
-              else if (state.isRecoverable)
-                TextButton(
-                  onPressed: () => _bloc?.startWithData(state.partialData),
-                  child: const Text('Retry'),
-                ),
-              TextButton(
-                onPressed: () => _bloc?.add(const FlowReset()),
-                child: const Text('Reset'),
-              ),
-            ],
+        // Branded, localized error state. Retry maps to resubmit for submission
+        // failures, or restart-from-data for recoverable step failures.
+        FlowFailed<D>() => FailureView(
+            failure: state.failure ?? _failureFromReason(state.reason),
+            onRetry: state.recoveryStep == null
+                ? () =>
+                    _bloc?.add(FlowResubmissionRequested(state.partialData))
+                : state.isRecoverable
+                    ? () => _bloc?.startWithData(state.partialData)
+                    : null,
+            onReset: () => _bloc?.add(const FlowReset()),
           ),
         FlowComplete<D>() => const Padding(
             padding: EdgeInsets.symmetric(vertical: 24),
@@ -380,9 +368,7 @@ class _InteractionViewState<D extends FlowData>
           }
           return BlocConsumer<FlowBloc<D>, FlowState<D>>(
             bloc: bloc,
-            listenWhen: (prev, curr) =>
-                prev.runtimeType != curr.runtimeType ||
-                curr is FlowFailed<D>,
+            listenWhen: (prev, curr) => prev.runtimeType != curr.runtimeType,
             listener: (fctx, state) {
               if (state is FlowComplete<D>) {
                 if (_completionHandled) return;
@@ -390,22 +376,9 @@ class _InteractionViewState<D extends FlowData>
                 _onFlowComplete(fctx, state.finalData);
               } else if (state is FlowIdle<D>) {
                 Navigator.of(fctx).maybePop();
-              } else if (state is FlowFailed<D> &&
-                  state.recoveryStep == null) {
-                // recoveryStep == null is how FlowBloc._finalize marks
-                // submission failures (vs step-level validation). Surface
-                // them with a one-tap resubmit — the in-pane error view
-                // still hosts the canonical retry/reset buttons.
-                final failure = _failureFromReason(state.reason);
-                fctx.showFailureSnackBar(
-                  failure,
-                  action: SnackBarAction(
-                    label: 'Retry',
-                    onPressed: () => bloc
-                        .add(FlowResubmissionRequested(state.partialData)),
-                  ),
-                );
               }
+              // Submission failures are rendered inline by FailureView (with its
+              // own retry/reset) — no separate snackbar needed.
             },
             builder: (fctx, state) {
               // Stamp the on-screen step so the shared confirm only reflects it

@@ -55,6 +55,9 @@ class GoogleAuthBloc extends BaseBloc<GoogleAuthEvent, GoogleAuthState> {
       onFailure: (f) => emit(
         state.copyWith(
           error: f,
+          // Without this the status stays `loading` and the screen spins
+          // forever; error lets the screen show the retry state + a message.
+          status: Statuses.error,
         ),
       ),
       onSuccess: (s) => emit(

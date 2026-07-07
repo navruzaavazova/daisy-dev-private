@@ -8,6 +8,7 @@ export 'clock/clock.dart';
 export 'container/container.dart';
 export 'dashed_line/dashed_line.dart';
 export 'dialog/dialog.dart';
+export 'error/error.dart';
 export 'dropdown/dropdown.dart';
 export 'flower/flower.dart';
 export 'input_field/input_field.dart';

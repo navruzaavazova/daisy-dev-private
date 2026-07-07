@@ -219,6 +219,84 @@ abstract class L10n {
   /// In en, this message translates to:
   /// **'SAT'**
   String get sat;
+
+  /// No description provided for @errorGenericTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Something went wrong'**
+  String get errorGenericTitle;
+
+  /// No description provided for @errorOfflineTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'You\'re offline'**
+  String get errorOfflineTitle;
+
+  /// No description provided for @errorSessionTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Session expired'**
+  String get errorSessionTitle;
+
+  /// No description provided for @errorGenericMessage.
+  ///
+  /// In en, this message translates to:
+  /// **'Something went wrong. Please try again.'**
+  String get errorGenericMessage;
+
+  /// No description provided for @errorOfflineMessage.
+  ///
+  /// In en, this message translates to:
+  /// **'Check your internet connection and try again.'**
+  String get errorOfflineMessage;
+
+  /// No description provided for @errorServerMessage.
+  ///
+  /// In en, this message translates to:
+  /// **'Our servers are having a moment. Please try again shortly.'**
+  String get errorServerMessage;
+
+  /// No description provided for @errorSessionMessage.
+  ///
+  /// In en, this message translates to:
+  /// **'Please sign in again to continue.'**
+  String get errorSessionMessage;
+
+  /// No description provided for @errorTimeoutMessage.
+  ///
+  /// In en, this message translates to:
+  /// **'This is taking longer than usual. Please try again.'**
+  String get errorTimeoutMessage;
+
+  /// No description provided for @errorNotFoundMessage.
+  ///
+  /// In en, this message translates to:
+  /// **'This is no longer available.'**
+  String get errorNotFoundMessage;
+
+  /// No description provided for @errorForbiddenMessage.
+  ///
+  /// In en, this message translates to:
+  /// **'You don\'t have access to this.'**
+  String get errorForbiddenMessage;
+
+  /// No description provided for @errorParseMessage.
+  ///
+  /// In en, this message translates to:
+  /// **'We couldn\'t read the response. Please try again.'**
+  String get errorParseMessage;
+
+  /// No description provided for @actionTryAgain.
+  ///
+  /// In en, this message translates to:
+  /// **'Try again'**
+  String get actionTryAgain;
+
+  /// No description provided for @actionStartOver.
+  ///
+  /// In en, this message translates to:
+  /// **'Start over'**
+  String get actionStartOver;
 }
 
 class _L10nDelegate extends LocalizationsDelegate<L10n> {

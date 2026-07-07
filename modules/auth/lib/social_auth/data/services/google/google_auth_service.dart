@@ -52,9 +52,8 @@ class GoogleAuthService {
           scopeHint: const ['email'], // подсказка (не скоупы)
         );
       } else {
-        throw CustomFailure(
-          title:
-              'Для входа требуется пользовательское действие (authenticate недоступен на этой платформе).',
+        throw const CustomFailure(
+          title: 'Google sign-in is not available on this device.',
         );
       }
     }
@@ -83,9 +82,8 @@ class GoogleAuthService {
       ]);
       final serverAuthCode = serverAuth?.serverAuthCode;
       if (serverAuthCode == null) {
-        throw CustomFailure(
-          title:
-              'serverAuthCode = null. Выполните disconnect() и войдите заново, затем повторите.',
+        throw const CustomFailure(
+          title: 'Google sign-in failed. Please try again.',
         );
       }
 
@@ -93,7 +91,9 @@ class GoogleAuthService {
       final googleAuth = user.authentication;
       final idToken = googleAuth.idToken;
       if (idToken == null) {
-        throw CustomFailure(title: 'Google ID token не получен');
+        throw const CustomFailure(
+          title: 'Google sign-in failed. Please try again.',
+        );
       }
 
       // 4) Логин в Firebase (accessToken можно не передавать, но если есть — ок)
@@ -108,10 +108,14 @@ class GoogleAuthService {
         accessToken: accessToken,
         serverAuthCode: serverAuthCode,
       );
-    } on GoogleSignInException catch (e) {
-      throw CustomFailure(title: '${e.code.name}: ${e.description}');
-    } catch (e) {
-      throw CustomFailure(title: 'Ошибка авторизации: $e');
+    } on GoogleSignInException catch (_) {
+      throw const CustomFailure(
+        title: 'Google sign-in failed. Please try again.',
+      );
+    } catch (_) {
+      throw const CustomFailure(
+        title: 'Google sign-in failed. Please try again.',
+      );
     }
   }
 
@@ -135,18 +139,18 @@ class GoogleAuthService {
       );
       final idToken = auth.idToken;
       if (idToken == null) {
-        throw CustomFailure(
-          title: 'Didn\'t get Google ID token',
+        throw const CustomFailure(
+          title: 'Google sign-in failed. Please try again.',
         );
       }
       return idToken;
-    } on GoogleSignInException catch (e) {
-      throw CustomFailure(
-        title: '${e.code.name}: ${e.description}',
+    } on GoogleSignInException catch (_) {
+      throw const CustomFailure(
+        title: 'Google sign-in failed. Please try again.',
       );
-    } catch (e) {
-      throw CustomFailure(
-        title: 'Authorization error: $e',
+    } catch (_) {
+      throw const CustomFailure(
+        title: 'Google sign-in failed. Please try again.',
       );
     }
   }
