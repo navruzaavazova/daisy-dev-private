@@ -1,6 +1,7 @@
 import 'package:calendars/calendars.dart';
 import 'package:common_base/common_base.dart';
 import 'package:flutter/material.dart';
+import 'package:network/network.dart';
 
 class GoogleCalendarScreen extends StatefulWidget {
   const GoogleCalendarScreen({super.key, required this.router});
@@ -42,7 +43,15 @@ class _GoogleCalendarScreenState extends State<GoogleCalendarScreen> {
           padding: EdgeInsets.symmetric(
             horizontal: 20.h,
           ),
-          child: BlocBuilder<GoogleAuthBloc, GoogleAuthState>(
+          child: BlocConsumer<GoogleAuthBloc, GoogleAuthState>(
+            listenWhen: (previous, current) =>
+                previous.status != current.status ||
+                previous.error != current.error,
+            listener: (context, state) {
+              if (state.status.isError && state.error != null) {
+                context.showFailureSnackBar(state.error!);
+              }
+            },
             builder: (context, state) {
               if (state.status.isLoading) {
                 return Center(child: CircularProgressIndicator());
@@ -62,12 +71,25 @@ class _GoogleCalendarScreenState extends State<GoogleCalendarScreen> {
                       style: textStyle.body.rBody12,
                     ),
                     onPressed: () async {
-                      final code = await GoogleAuthService()
-                          .signInAndAuthorizeCalendar();
-                      if (code != null) {
-                        context
-                            .read<GoogleAuthBloc>()
-                            .add(CompleteGoogleAuth(code));
+                      try {
+                        final code = await GoogleAuthService()
+                            .signInAndAuthorizeCalendar();
+                        if (!context.mounted) return;
+                        if (code != null) {
+                          context
+                              .read<GoogleAuthBloc>()
+                              .add(CompleteGoogleAuth(code));
+                        }
+                      } on Failure catch (f) {
+                        // The service throws a Failure (e.g. cancelled/denied);
+                        // surface it instead of the button silently doing nothing.
+                        if (!context.mounted) return;
+                        context.showFailureSnackBar(f);
+                      } catch (_) {
+                        if (!context.mounted) return;
+                        context.showFailureSnackBar(
+                          const CustomFailure(title: 'Something went wrong.'),
+                        );
                       }
                     },
                   ),

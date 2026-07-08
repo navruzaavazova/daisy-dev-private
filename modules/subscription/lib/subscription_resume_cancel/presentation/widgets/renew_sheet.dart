@@ -29,7 +29,19 @@ class RenewSheet extends StatelessWidget {
                 right: 18.w,
               ),
               child:
-                  BlocBuilder<ResumeSubscriptionBloc, ResumeSubscriptionState>(
+                  BlocConsumer<ResumeSubscriptionBloc, ResumeSubscriptionState>(
+                listenWhen: (previous, current) =>
+                    previous.status != current.status,
+                listener: (context, state) {
+                  if (state.status.isError && state.error != null) {
+                    context.showFailureSnackBar(state.error!);
+                  }
+                  // Renewed — close the sheet so the user gets feedback instead
+                  // of a button that silently stops loading.
+                  if (state.status.isSuccess) {
+                    Navigator.of(context).maybePop();
+                  }
+                },
                 builder: (context, state) {
                   return Column(
                     spacing: 15.h,

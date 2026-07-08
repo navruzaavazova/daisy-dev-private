@@ -1,5 +1,6 @@
 import 'package:flow_engine/flow_data.dart';
 import 'package:flow_engine/flow_step.dart';
+import 'package:network/network.dart';
 
 sealed class FlowState<D extends FlowData> {
   const FlowState();
@@ -67,9 +68,18 @@ final class FlowFailed<D extends FlowData> extends FlowState<D> {
     required this.reason,
     required this.partialData,
     this.recoveryStep,
+    this.failure,
   });
 
+  /// Human-readable reason. For validation errors this is meaningful copy; for
+  /// caught exceptions it is `e.toString()`. Prefer [failure] for rendering.
   final String reason;
+
+  /// The typed failure when the error came from a [Failure] (e.g. a network
+  /// call), enabling localized, on-brand rendering via `FailureView`. Null for
+  /// step-level validation errors that only carry [reason].
+  final Failure? failure;
+
   final FlowStep? recoveryStep;
   final D partialData;
 

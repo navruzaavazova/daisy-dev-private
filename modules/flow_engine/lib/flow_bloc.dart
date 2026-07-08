@@ -6,6 +6,7 @@ import 'package:flow_engine/flow_state.dart';
 import 'package:flow_engine/flow_step.dart';
 import 'package:flow_engine/submission/flow_submitter.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:network/network.dart';
 
 class FlowBloc<D extends FlowData> extends Bloc<FlowEvent, FlowState<D>> {
   FlowBloc({
@@ -73,6 +74,9 @@ class FlowBloc<D extends FlowData> extends Bloc<FlowEvent, FlowState<D>> {
     } catch (e) {
       emit(FlowFailed<D>(
         reason: e.toString(),
+        // Preserve the typed failure so the UI can render localized, on-brand
+        // copy instead of a raw toString().
+        failure: e is Failure ? e : null,
         partialData: data,
         recoveryStep: null,
       ));

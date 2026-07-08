@@ -74,4 +74,47 @@ class L10nEn extends L10n {
 
   @override
   String get sat => 'SAT';
+
+  @override
+  String get errorGenericTitle => 'Something went wrong';
+
+  @override
+  String get errorOfflineTitle => 'You\'re offline';
+
+  @override
+  String get errorSessionTitle => 'Session expired';
+
+  @override
+  String get errorGenericMessage => 'Something went wrong. Please try again.';
+
+  @override
+  String get errorOfflineMessage =>
+      'Check your internet connection and try again.';
+
+  @override
+  String get errorServerMessage =>
+      'Our servers are having a moment. Please try again shortly.';
+
+  @override
+  String get errorSessionMessage => 'Please sign in again to continue.';
+
+  @override
+  String get errorTimeoutMessage =>
+      'This is taking longer than usual. Please try again.';
+
+  @override
+  String get errorNotFoundMessage => 'This is no longer available.';
+
+  @override
+  String get errorForbiddenMessage => 'You don\'t have access to this.';
+
+  @override
+  String get errorParseMessage =>
+      'We couldn\'t read the response. Please try again.';
+
+  @override
+  String get actionTryAgain => 'Try again';
+
+  @override
+  String get actionStartOver => 'Start over';
 }

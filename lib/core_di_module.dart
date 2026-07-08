@@ -5,6 +5,7 @@ import 'package:auth/auth.dart';
 import 'package:calendars/calendar/di/calendar_di_module.dart';
 import 'package:calendars/calendars.dart' show AppleCalendarService;
 import 'package:common_base/common_base.dart';
+import 'package:firebase_crashlytics/firebase_crashlytics.dart';
 import 'package:flutter/foundation.dart';
 import 'package:navigation/navigation.dart';
 import 'package:network/network.dart';
@@ -14,6 +15,8 @@ import 'package:talker/talker.dart';
 import 'package:talker_dio_logger/talker_dio_logger.dart';
 import 'package:tokens/tokens.dart';
 import 'package:connectivity_plus/connectivity_plus.dart';
+
+import 'crashlytics_crash_reporter.dart';
 
 class CoreDiModule extends BaseDiModule {
   @override
@@ -104,10 +107,15 @@ class CoreDiModule extends BaseDiModule {
       ),
     );
 
+    getIt.registerLazySingleton<CrashReporter>(
+      () => CrashlyticsCrashReporter(FirebaseCrashlytics.instance),
+    );
+
     getIt.registerLazySingleton<NetworkErrorHandler>(
       () => NetworkErrorHandlerImpl(
         getIt<TokenRepository>(),
         getIt<Talker>(),
+        getIt<CrashReporter>(),
       ),
     );
 

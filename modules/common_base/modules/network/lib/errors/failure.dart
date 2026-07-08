@@ -1,7 +1,13 @@
 import 'package:equatable/equatable.dart';
 import 'package:network/network.dart';
 
-abstract class Failure extends Equatable {
+/// Base type for every recoverable error surfaced to the app.
+///
+/// `sealed` so the set of failures is closed and known at compile time: an
+/// exhaustive `switch` over a [Failure] (e.g. `FailureMessageX.toUserMessage`)
+/// won't compile until every subtype is handled. Add a new subtype here and the
+/// compiler forces you to give it a user-facing message.
+sealed class Failure extends Equatable {
   const Failure({required this.message});
 
   final String message;
@@ -10,7 +16,7 @@ abstract class Failure extends Equatable {
   List<Object?> get props => [message];
 }
 
-abstract class NetworkFailure extends Failure {
+sealed class NetworkFailure extends Failure {
   const NetworkFailure({
     super.message = 'Network error',
     required this.statusCode,
@@ -77,8 +83,19 @@ class InvalidRefreshTokenFailure extends Failure {
       : super(message: 'InvalidRefreshTokenFailure');
 }
 
-class UnhandledFailure {
-  const UnhandledFailure(this.error, this.stackTrace);
+/// Fallback for anything not mapped to a more specific [Failure].
+///
+/// Extends [Failure] so it flows through the same pipeline as every other
+/// failure — `on Failure catch`, `toUserMessage()`, and Equatable — instead of
+/// being an untyped outlier. Carries the original [error]/[stackTrace] for
+/// crash reporting.
+class UnhandledFailure extends Failure {
+  const UnhandledFailure(this.error, this.stackTrace)
+      : super(message: 'Something went wrong.');
+
   final StackTrace stackTrace;
   final Object error;
+
+  @override
+  List<Object?> get props => [error, stackTrace, message];
 }
