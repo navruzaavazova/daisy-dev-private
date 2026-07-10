@@ -9,8 +9,7 @@ abstract class TokenRemoteDataSource {
 }
 
 class TokenRemoteDataSourceImpl implements TokenRemoteDataSource {
-  const TokenRemoteDataSourceImpl(
-      {required Dio dioClient, required TokensStorage tokensStorage})
+  const TokenRemoteDataSourceImpl({required Dio dioClient, required TokensStorage tokensStorage})
       : _dioClient = dioClient,
         _tokensStorage = tokensStorage;
 
@@ -41,7 +40,8 @@ class TokenRemoteDataSourceImpl implements TokenRemoteDataSource {
       final statusCode = e.response?.statusCode ?? -1;
 
       if (statusCode == 401) {
-        await _tokensStorage.clear();
+        // storage здесь НЕ чистим: финальный арбитр разлогина — verifyToken
+        // (NetworkErrorHandler дергает его при неудачном refresh).
         throw InvalidRefreshTokenFailure();
       } else if (statusCode == -1) {
         throw NoConnectionFailure();

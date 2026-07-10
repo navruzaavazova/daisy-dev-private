@@ -1,7 +1,9 @@
 import 'package:dio/dio.dart';
 import 'package:tokens/tokens.dart';
 
-class AuthInterceptor extends QueuedInterceptor {
+/// Только подставляет access token. Обновление токенов — реактивное:
+/// на 401 NetworkErrorHandler делает refresh и повторяет запрос.
+class AuthInterceptor extends Interceptor {
   AuthInterceptor({
     required TokenRepository tokensRepository,
   }) : _tokensRepository = tokensRepository;
@@ -13,23 +15,10 @@ class AuthInterceptor extends QueuedInterceptor {
     RequestOptions options,
     RequestInterceptorHandler handler,
   ) async {
-    var accessToken = await _tokensRepository.getAccessToken();
+    final accessToken = await _tokensRepository.getAccessToken();
 
     if (accessToken != null && accessToken.isNotEmpty) {
-      // isAccessTokenValid() returns JwtDecoder.isExpired() — true means token IS expired
-      final isExpired = await _tokensRepository.isAccessTokenValid();
-      if (isExpired) {
-        try {
-          await _tokensRepository.refreshToken();
-          accessToken = await _tokensRepository.getAccessToken();
-        } catch (_) {
-          // Refresh failed — proceed with stale token; NetworkErrorHandler will catch 401
-        }
-      }
-
-      if (accessToken != null && accessToken.isNotEmpty) {
-        options.headers.addAll(_getHeaders(accessToken));
-      }
+      options.headers.addAll(_getHeaders(accessToken));
     }
 
     super.onRequest(options, handler);

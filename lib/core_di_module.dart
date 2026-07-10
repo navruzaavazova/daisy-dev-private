@@ -99,6 +99,7 @@ class CoreDiModule extends BaseDiModule {
       () => TokenRepositoryImpl(
         tokenRemoteDataSource: getIt<TokenRemoteDataSource>(),
         tokenStorage: getIt<TokensStorage>(),
+        networkInfoService: getIt<NetworkInfoService>(),
       ),
     );
 

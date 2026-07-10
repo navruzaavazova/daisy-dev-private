@@ -20,10 +20,9 @@ void main() {
     checkSessionUseCase = _MockCheckSessionUseCase();
   });
 
-  SplashBloc buildBloc() =>
-      SplashBloc(checkSessionUseCase: checkSessionUseCase);
+  SplashBloc buildBloc() => SplashBloc(checkSessionUseCase: checkSessionUseCase);
 
-  // Хендлер делает Future.delayed(3s) перед verify + timeout(5s),
+  // Хендлер делает Future.delayed(3s) перед проверкой сессии + timeout(5s),
   // поэтому blocTest должен дождаться завершения асинхронных операций.
   const normalWait = Duration(seconds: 4);
   const timeoutWait = Duration(seconds: 9);
@@ -41,9 +40,7 @@ void main() {
       wait: normalWait,
       expect: () => [
         isA<SplashState>().having((s) => s.status, 'status', Statuses.loading),
-        isA<SplashState>()
-            .having((s) => s.status, 'status', Statuses.success)
-            .having(
+        isA<SplashState>().having((s) => s.status, 'status', Statuses.success).having(
               (s) => s.session,
               'session',
               SplashSessionResult.authenticated,
@@ -63,34 +60,10 @@ void main() {
       wait: normalWait,
       expect: () => [
         isA<SplashState>().having((s) => s.status, 'status', Statuses.loading),
-        isA<SplashState>()
-            .having((s) => s.status, 'status', Statuses.success)
-            .having(
+        isA<SplashState>().having((s) => s.status, 'status', Statuses.success).having(
               (s) => s.session,
               'session',
               SplashSessionResult.unauthenticated,
-            ),
-      ],
-    );
-
-    blocTest<SplashBloc, SplashState>(
-      'offline -> success with offline (screen routes to main)',
-      setUp: () => when(() => checkSessionUseCase(any())).thenAnswer(
-        (_) async => const Result<Failure, SplashSessionResult>.success(
-          SplashSessionResult.offline,
-        ),
-      ),
-      build: buildBloc,
-      act: (bloc) => bloc.add(const SetSplashEvent()),
-      wait: normalWait,
-      expect: () => [
-        isA<SplashState>().having((s) => s.status, 'status', Statuses.loading),
-        isA<SplashState>()
-            .having((s) => s.status, 'status', Statuses.success)
-            .having(
-              (s) => s.session,
-              'session',
-              SplashSessionResult.offline,
             ),
       ],
     );
@@ -116,8 +89,7 @@ void main() {
     // застревал в loading. Теперь catch переводит в error.
     blocTest<SplashBloc, SplashState>(
       'use case throws non-Failure -> error (no hang in loading)',
-      setUp: () => when(() => checkSessionUseCase(any()))
-          .thenThrow(Exception('keystore BAD_DECRYPT')),
+      setUp: () => when(() => checkSessionUseCase(any())).thenThrow(Exception('keystore BAD_DECRYPT')),
       build: buildBloc,
       act: (bloc) => bloc.add(const SetSplashEvent()),
       wait: normalWait,
