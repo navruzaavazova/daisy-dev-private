@@ -26,4 +26,21 @@ enum LocalStorageKey {
   // and family meet-ups). The two *enabled* flags above stay independent so a
   // user can sync just one; the target calendar is a single shared choice.
   calendarSyncTargetId,
+
+  // Cached projection of the user's current tasks/events, so the home summary
+  // paints real content on the first frame instead of waiting on the network.
+  homeSummarySnapshot,
+
+  // Last AI-generated greeting/highlights, kept so an app launch reuses it
+  // instead of paying for a regeneration on every cold start.
+  homeSummaryResult,
+
+  // Set when an account finishes sign-up, cleared the first time it has
+  // anything to summarise. Distinguishes "your day is clear" from "you haven't
+  // started yet" — which cannot be inferred from a cache, because an absent
+  // cache also describes an established user who simply upgraded.
+  //
+  // Absent means "not a fresh sign-up", so every unknown falls to the
+  // established-user copy. See HomeSummaryState.isFirstRun.
+  homeSummaryFirstRunPending,
 }

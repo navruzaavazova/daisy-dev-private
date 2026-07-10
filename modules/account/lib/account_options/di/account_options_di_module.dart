@@ -44,6 +44,7 @@ class AccountOptionsDiModule extends BaseDiModule {
         repository: getIt<TokenRepository>(),
         healthSyncStorage: getIt<HealthSyncSourceStorage>(),
         accountRepository: getIt<AccountOptionsRepository>(),
+        localStorage: getIt<LocalStorage>(),
       ),
     );
 
