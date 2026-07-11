@@ -8,6 +8,8 @@ class _MockTokenRepository extends Mock implements TokenRepository {}
 
 class _MockTalker extends Mock implements Talker {}
 
+class _MockCrashReporter extends Mock implements CrashReporter {}
+
 DioException _dio401() {
   final requestOptions = RequestOptions(path: '/test');
 
@@ -23,11 +25,13 @@ DioException _dio401() {
 
 void main() {
   late _MockTokenRepository tokenRepository;
+  late _MockCrashReporter crashReporter;
   late NetworkErrorHandlerImpl handler;
 
   setUp(() {
     tokenRepository = _MockTokenRepository();
-    handler = NetworkErrorHandlerImpl(tokenRepository, _MockTalker());
+    crashReporter = _MockCrashReporter();
+    handler = NetworkErrorHandlerImpl(tokenRepository, _MockTalker(), crashReporter);
   });
 
   group('NetworkErrorHandlerImpl 401 flow', () {
