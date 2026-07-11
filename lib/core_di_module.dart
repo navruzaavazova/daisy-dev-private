@@ -95,7 +95,11 @@ class CoreDiModule extends BaseDiModule {
       () => SecureStorageImpl(),
     );
 
-    getIt.registerFactory<TokenRepository>(
+    // Singleton обязателен: single-flight refresh (_refreshFuture) живёт внутри
+    // инстанса. При factory каждый резолв получал бы свой инстанс, и два
+    // параллельных refresh отправили бы один refresh-токен дважды — второй
+    // словил бы token_not_valid из-за ротации на бэке.
+    getIt.registerLazySingleton<TokenRepository>(
       () => TokenRepositoryImpl(
         tokenRemoteDataSource: getIt<TokenRemoteDataSource>(),
         tokenStorage: getIt<TokensStorage>(),

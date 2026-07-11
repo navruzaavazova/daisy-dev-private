@@ -19,7 +19,7 @@ class ProfileAvatar extends StatelessWidget {
     final icon = Assets.icons;
     final hasImage = imageUrl != null && imageUrl!.isNotEmpty;
 
-    final fallback = icon.happyMainIcon.svg(
+    final fallback = icon.userPlaceholder.svg(
       height: height ?? 100.h,
       width: width ?? 100.w,
     );

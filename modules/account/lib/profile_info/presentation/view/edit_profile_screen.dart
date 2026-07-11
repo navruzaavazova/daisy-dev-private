@@ -264,7 +264,7 @@ class _EditProfileScreenState extends State<EditProfileScreen> {
           Container(
             padding: EdgeInsets.all(6.r),
             decoration: BoxDecoration(
-              color: color.button.bgPrimary,
+              color: color.textColors.textBrand900,
               shape: BoxShape.circle,
               border: Border.all(color: color.button.bgSecondary),
             ),

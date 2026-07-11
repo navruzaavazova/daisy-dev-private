@@ -30,8 +30,8 @@ class HeartBlood extends StatelessWidget {
             borderRadius: BorderRadius.circular(39.r),
             child: BackdropFilter(
               filter: ImageFilter.blur(
-                sigmaX: 4,
-                sigmaY: 4,
+                sigmaX: 12,
+                sigmaY: 12,
                 tileMode: TileMode.decal,
               ),
               child: GlowingButton(
@@ -55,6 +55,7 @@ class HeartBlood extends StatelessWidget {
                           size: 24.w,
                           padding: 19.w,
                           borderRadius: 31.r,
+                          opacity: 0.48,
                         ),
                         Spacer(),
                         Text(
@@ -87,52 +88,63 @@ class HeartBlood extends StatelessWidget {
             ),
           ),
         Expanded(
-          child: GlowingButton(
-            onPressed: null,
-            borderRadius: 39.r,
-            height: 159.h,
-            width: double.infinity,
-            glassColor: color.button.bgSub300.withValues(
-              alpha: 0.8,
-            ),
-            child: Padding(
-              padding: EdgeInsets.symmetric(
-                horizontal: 18.w,
-                vertical: 10.h,
-              ),
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: [
-                  FitIcon(
-                    icon: icon.icBlood,
-                    size: 24.w,
-                    padding: 19.w,
-                    borderRadius: 31.r,
+          child: ClipRRect(
+            borderRadius: BorderRadius.circular(39.r),
+            child: BackdropFilter(
+                filter: ImageFilter.blur(
+                  sigmaX: 12,
+                  sigmaY: 12,
+                  tileMode: TileMode.decal,
+                ),
+              child: GlowingButton(
+                onPressed: null,
+                borderRadius: 39.r,
+                height: 159.h,
+                width: double.infinity,
+                glassColor: color.button.bgSub300.withValues(
+                  alpha: 0.7,
+                ),
+                child: Padding(
+                  padding: EdgeInsets.symmetric(
+                    horizontal: 18.w,
+                    vertical: 10.h,
                   ),
-                  Spacer(),
-                  Text(
-                    locale.bloodPressure,
-                    style: textStyle.body.sfRBody16,
-                  ),
-                  MetricRichText(
-                    spacing: 1.w,
-                    parts: [
-                      MetricTextPart(
-                        text: bloodPressureSystolic,
-                        style: textStyle.body.oRBody12.copyWith(
-                          fontSize: 32.sp,
-                        ),
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      FitIcon(
+                        icon: icon.icBlood,
+                        size: 24.w,
+                        padding: 19.w,
+                        opacity: 0.6,
+                        borderRadius: 31.r,
                       ),
-                      MetricTextPart(
-                        text: '/$bloodPressureDiastolic',
-                        style: textStyle.body.oRBody12.copyWith(
-                          fontSize: 20.sp,
-                          color: color.textColors.textSoft400,
-                        ),
+                      Spacer(),
+                      Text(
+                        locale.bloodPressure,
+                        style: textStyle.body.sfRBody16,
                       ),
+                      MetricRichText(
+                        spacing: 1.w,
+                        parts: [
+                          MetricTextPart(
+                            text: bloodPressureSystolic,
+                            style: textStyle.body.oRBody12.copyWith(
+                              fontSize: 32.sp,
+                            ),
+                          ),
+                          MetricTextPart(
+                            text: '/$bloodPressureDiastolic',
+                            style: textStyle.body.oRBody12.copyWith(
+                              fontSize: 20.sp,
+                              color: color.textColors.textSoft400,
+                            ),
+                          ),
+                        ],
+                      )
                     ],
-                  )
-                ],
+                  ),
+                ),
               ),
             ),
           ),

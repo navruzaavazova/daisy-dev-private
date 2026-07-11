@@ -67,7 +67,10 @@ class TokenRemoteDataSourceImpl implements TokenRemoteDataSource {
     } on DioException catch (e, s) {
       final statusCode = e.response?.statusCode ?? -1;
 
-      if (statusCode == 401) {
+      // 401 — битый/чужой токен. 400 — уже ротированный (blacklisted) refresh:
+      // бэк на SIMPLE_JWT отвечает на него 400 token_not_valid, а не 401.
+      // Оба случая — сессия мертва, чистим storage.
+      if (statusCode == 400 || statusCode == 401) {
         await _tokensStorage.clear();
         return false;
       } else if (statusCode == -1) {

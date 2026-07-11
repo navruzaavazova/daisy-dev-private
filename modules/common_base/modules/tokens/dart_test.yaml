@@ -1,0 +1,5 @@
+# Регистрация тега `integration` — живые тесты, ходящие на реальный бэк.
+# Их можно исключить из общего прогона: fvm flutter test --exclude-tags integration
+tags:
+  integration:
+    description: Живые интеграционные тесты (реальная сеть, боевой бэк).

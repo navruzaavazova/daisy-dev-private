@@ -478,6 +478,10 @@ class $AssetsIconsGen {
   /// File path: assets/icons/user_new.svg
   SvgGenImage get userNew => const SvgGenImage('assets/icons/user_new.svg');
 
+  /// File path: assets/icons/user_placeholder.svg
+  SvgGenImage get userPlaceholder =>
+      const SvgGenImage('assets/icons/user_placeholder.svg');
+
   /// File path: assets/icons/vector_down.png
   AssetGenImage get vectorDown =>
       const AssetGenImage('assets/icons/vector_down.png');
@@ -680,6 +684,7 @@ class $AssetsIconsGen {
     unhappyMainIcon,
     user,
     userNew,
+    userPlaceholder,
     vectorDown,
     voiceIcon,
     walkIcon,
