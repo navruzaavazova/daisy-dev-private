@@ -24,7 +24,7 @@ class PaymentSuccess extends StatelessWidget {
         child: Column(
           spacing: 27.h,
           children: [
-            SuccessStars(),
+       
             Padding(
               padding: EdgeInsets.only(
                 top: 20.h,

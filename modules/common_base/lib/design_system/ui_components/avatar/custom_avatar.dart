@@ -21,7 +21,7 @@ class CustomAvatar extends StatelessWidget {
   Widget build(BuildContext context) {
     final color = context.themes.colors;
     final icon = Assets.icons;
-    final fallback = icon.happyMainIcon.svg(
+    final fallback = icon.userPlaceholder.svg(
       width: size ?? 24,
       height: size ?? 24,
     );

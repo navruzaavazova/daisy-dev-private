@@ -6,11 +6,14 @@ import 'package:tokens/tokens.dart';
 class TokenRepositoryImpl implements TokenRepository {
   TokenRepositoryImpl({
     required TokensStorage tokenStorage,
+    required NetworkInfoService networkInfoService,
     required TokenRemoteDataSource tokenRemoteDataSource,
   })  : _tokensStorage = tokenStorage,
+        _networkInfoService = networkInfoService,
         _tokenRemoteDataSource = tokenRemoteDataSource;
 
   final TokensStorage _tokensStorage;
+  final NetworkInfoService _networkInfoService;
   final TokenRemoteDataSource _tokenRemoteDataSource;
 
   /// Текущий refresh «в полёте» (single-flight): параллельные вызовы ждут его
@@ -30,22 +33,36 @@ class TokenRepositoryImpl implements TokenRepository {
   Future<bool> isAccessTokenValid() async {
     final accessToken = await getAccessToken();
 
-    if (accessToken == null) return false;
-
-    return JwtDecoder.isExpired(accessToken);
+    return _isTokenValid(accessToken);
   }
 
   @override
   Future<bool> isRefreshTokenValid() async {
     final refreshToken = await getRefreshToken();
 
-    if (refreshToken == null) return false;
+    return _isTokenValid(refreshToken);
+  }
 
-    return JwtDecoder.isExpired(refreshToken);
+  /// true — токен есть и не истёк; битый/отсутствующий токен считаем невалидным.
+  bool _isTokenValid(String? token) {
+    if (token == null || token.isEmpty) return false;
+
+    try {
+      return !JwtDecoder.isExpired(token);
+    } on FormatException {
+      return false;
+    }
   }
 
   @override
-  Future<void> refreshToken() {
+  Future<void> refreshToken() async {
+    final isConnected = await _networkInfoService.isConnected;
+    if (!isConnected) {
+      // Не тихий no-op: иначе NetworkErrorHandler посчитает refresh успешным
+      // и сделает бессмысленный retry.
+      throw const NoConnectionFailure();
+    }
+
     // single-flight: пока refresh выполняется, параллельные вызовы ждут один и
     // тот же Future. Иначе при ротации refresh-токенов на бэке второй
     // параллельный запрос отправит уже использованный токен, получит
@@ -83,10 +100,8 @@ class TokenRepositoryImpl implements TokenRepository {
   }
 
   @override
-  Future<void> saveAccessToken(String value) =>
-      _tokensStorage.writeAccessToken(value);
+  Future<void> saveAccessToken(String value) => _tokensStorage.writeAccessToken(value);
 
   @override
-  Future<void> saveRefreshToken(String value) =>
-      _tokensStorage.writeRefreshToken(value);
+  Future<void> saveRefreshToken(String value) => _tokensStorage.writeRefreshToken(value);
 }

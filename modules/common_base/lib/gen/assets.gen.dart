@@ -204,6 +204,9 @@ class $AssetsIconsGen {
   SvgGenImage get icCardiogram =>
       const SvgGenImage('assets/icons/ic_cardiogram.svg');
 
+  /// File path: assets/icons/ic_check.svg
+  SvgGenImage get icCheck => const SvgGenImage('assets/icons/ic_check.svg');
+
   /// File path: assets/icons/ic_checkmark.svg
   SvgGenImage get icCheckmark =>
       const SvgGenImage('assets/icons/ic_checkmark.svg');
@@ -328,6 +331,9 @@ class $AssetsIconsGen {
 
   /// File path: assets/icons/ic_running.svg
   SvgGenImage get icRunning => const SvgGenImage('assets/icons/ic_running.svg');
+
+  /// File path: assets/icons/ic_share.svg
+  SvgGenImage get icShare => const SvgGenImage('assets/icons/ic_share.svg');
 
   /// File path: assets/icons/ic_small_daisy.svg
   SvgGenImage get icSmallDaisy =>
@@ -472,6 +478,10 @@ class $AssetsIconsGen {
   /// File path: assets/icons/user_new.svg
   SvgGenImage get userNew => const SvgGenImage('assets/icons/user_new.svg');
 
+  /// File path: assets/icons/user_placeholder.svg
+  SvgGenImage get userPlaceholder =>
+      const SvgGenImage('assets/icons/user_placeholder.svg');
+
   /// File path: assets/icons/vector_down.png
   AssetGenImage get vectorDown =>
       const AssetGenImage('assets/icons/vector_down.png');
@@ -594,6 +604,7 @@ class $AssetsIconsGen {
     icCalendar,
     icCall,
     icCardiogram,
+    icCheck,
     icCheckmark,
     icComplete,
     icConfirm,
@@ -630,6 +641,7 @@ class $AssetsIconsGen {
     icPrivacy,
     icRelatives,
     icRunning,
+    icShare,
     icSmallDaisy,
     icStop,
     icTasks,
@@ -672,6 +684,7 @@ class $AssetsIconsGen {
     unhappyMainIcon,
     user,
     userNew,
+    userPlaceholder,
     vectorDown,
     voiceIcon,
     walkIcon,

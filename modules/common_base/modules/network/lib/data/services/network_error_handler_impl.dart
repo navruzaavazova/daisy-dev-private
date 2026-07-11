@@ -50,7 +50,26 @@ class NetworkErrorHandlerImpl implements NetworkErrorHandler {
       if (statusCode == null) throw NoConnectionFailure();
 
       if (statusCode == 401 && isTryToRefreshToken) {
-        await _tokenRepository.refreshToken();
+        try {
+          await _tokenRepository.refreshToken();
+        } on InvalidRefreshTokenFailure {
+          // refresh отвергнут — второе мнение: жив ли refresh-токен вообще.
+          final isSessionAlive = await _tokenRepository.verifyToken();
+
+          // verify тоже 401: сессия точно мертва, storage уже очищен —
+          // наверх уходит «Session expired».
+          if (!isSessionAlive) rethrow;
+
+          // verify OK — транзиентный сбой refresh, юзера не разлогиниваем,
+          // отдаём обычную ошибку исходного запроса.
+          throw ServerFailure(
+            message: errorMessage?.error?.message ?? '',
+            statusCode: statusCode,
+            errorDto: errorMessage?.error,
+          );
+        }
+
+        // refresh успешен — повторяем исходный запрос с новым access.
         return await _tryCall(call, false);
       }
 

@@ -1,7 +1,12 @@
 import 'package:dio/dio.dart';
 import 'package:tokens/tokens.dart';
 
-class AuthInterceptor extends QueuedInterceptor {
+/// Подставляет access token и проактивно обновляет его, если он истёк:
+/// юзер не видит 401 — access тихо ротируется перед запросом.
+/// Реактивная ветка (401 → refresh → retry в NetworkErrorHandler) остаётся
+/// как fallback на случай неудачного проактивного refresh или отзыва токена
+/// на бэке раньше exp.
+class AuthInterceptor extends Interceptor {
   AuthInterceptor({
     required TokenRepository tokensRepository,
   }) : _tokensRepository = tokensRepository;
@@ -13,26 +18,30 @@ class AuthInterceptor extends QueuedInterceptor {
     RequestOptions options,
     RequestInterceptorHandler handler,
   ) async {
-    var accessToken = await _tokensRepository.getAccessToken();
+    await _refreshIfAccessExpired();
+
+    final accessToken = await _tokensRepository.getAccessToken();
 
     if (accessToken != null && accessToken.isNotEmpty) {
-      // isAccessTokenValid() returns JwtDecoder.isExpired() — true means token IS expired
-      final isExpired = await _tokensRepository.isAccessTokenValid();
-      if (isExpired) {
-        try {
-          await _tokensRepository.refreshToken();
-          accessToken = await _tokensRepository.getAccessToken();
-        } catch (_) {
-          // Refresh failed — proceed with stale token; NetworkErrorHandler will catch 401
-        }
-      }
-
-      if (accessToken != null && accessToken.isNotEmpty) {
-        options.headers.addAll(_getHeaders(accessToken));
-      }
+      options.headers.addAll(_getHeaders(accessToken));
     }
 
     super.onRequest(options, handler);
+  }
+
+  /// Best-effort: access истёк, refresh ещё жив → обновляем пару до запроса.
+  /// Refresh идёт через чистый Dio (без этого интерцептора) — цикла нет, а
+  /// single-flight в TokenRepository схлопывает параллельные вызовы в один.
+  Future<void> _refreshIfAccessExpired() async {
+    try {
+      if (await _tokensRepository.isAccessTokenValid()) return;
+      if (!await _tokensRepository.isRefreshTokenValid()) return;
+
+      await _tokensRepository.refreshToken();
+    } catch (_) {
+      // Запрос не блокируем: уйдёт со старым access, 401 подхватит
+      // реактивная ветка NetworkErrorHandler.
+    }
   }
 
   Map<String, dynamic> _getHeaders(String accessToken) {

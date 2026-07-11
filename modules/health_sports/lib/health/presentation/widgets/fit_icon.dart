@@ -32,6 +32,7 @@ class FitIcon extends StatelessWidget {
         child: icon.svg(
           width: size ?? 14.w,
           height: size ?? 14.h,
+          
         ),
       ),
     );

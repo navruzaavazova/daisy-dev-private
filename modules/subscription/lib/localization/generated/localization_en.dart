@@ -204,4 +204,7 @@ class L10nEn extends L10n {
 
   @override
   String get active => 'Active!';
+
+  @override
+  String get home => 'Home';
 }

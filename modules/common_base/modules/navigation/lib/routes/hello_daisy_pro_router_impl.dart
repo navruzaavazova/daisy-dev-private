@@ -13,9 +13,12 @@ class HelloDaisyProRouterImpl implements HelloDaisyProRouter {
       );
 
   @override
-  void navigateToHome(
-          {required BuildContext context, required bool skipVerify}) =>
+  void navigateToHome({required BuildContext context, required bool skipVerify}) =>
       context.router.replace(
         HomeScreenRoute(skipVerify: skipVerify),
       );
+
+  @override
+  void navigateToSubscriptionStatus(BuildContext context) =>
+      context.router.replace(SubscriptionStatusScreenRoute());
 }
