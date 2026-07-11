@@ -21,6 +21,19 @@ abstract interface class HomeRouter {
     CategoryId categoryId,
   );
   void navigateToAccount(BuildContext context);
+
+  /// Opens a single event/meet-up by its backend id. Used by the home summary
+  /// to make a highlighted item tappable.
+  void navigateToEventDetail(BuildContext context, int eventId);
+
+  /// Opens a person from the relationships directory. [title] is the person's
+  /// display name, which the generated route requires alongside [personId].
+  void navigateToPersonDetail(
+    BuildContext context, {
+    required int personId,
+    required String title,
+  });
+
   void navigateToSignIn(BuildContext context);
   void navigateToHistoryAndReports(BuildContext context);
   void navigateToSubscription(BuildContext context);

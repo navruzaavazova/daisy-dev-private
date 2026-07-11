@@ -58,6 +58,22 @@ class HomeRouterImpl implements HomeRouter {
       );
 
   @override
+  void navigateToEventDetail(BuildContext context, int eventId) =>
+      context.router.push(
+        EventDetailScreenRoute(eventId: eventId),
+      );
+
+  @override
+  void navigateToPersonDetail(
+    BuildContext context, {
+    required int personId,
+    required String title,
+  }) =>
+      context.router.push(
+        PersonDetailScreenRoute(personId: personId, title: title),
+      );
+
+  @override
   void navigateToSignIn(BuildContext context) => context.router.replaceAll(
         [
           SignInScreenRoute(),

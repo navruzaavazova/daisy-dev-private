@@ -7,6 +7,7 @@ import 'package:calendars/calendars.dart';
 import 'package:common_base/common_base.dart';
 import 'package:daisy_ai/app_localizations.dart';
 import 'package:flutter/material.dart';
+import 'package:main/main.dart';
 import 'package:navigation/navigation.dart';
 
 import 'core_di_module.dart';
@@ -112,6 +113,9 @@ class _AppState extends State<App> with WidgetsBindingObserver {
                 ),
                 BlocProvider(
                   create: (context) => module.get<SignUpFormBloc>(),
+                ),
+                BlocProvider(
+                  create: (context) => module.get<HomeSummaryBloc>(),
                 ),
               ],
               child: MaterialApp.router(

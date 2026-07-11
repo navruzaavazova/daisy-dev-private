@@ -11,6 +11,11 @@ import FirebaseMessaging
   ) -> Bool {
     FirebaseApp.configure()
     GeneratedPluginRegistrant.register(with: self)
+
+    if let registrar = registrar(forPlugin: "ActivityRingsChannel") {
+      ActivityRingsChannel.register(with: registrar)
+    }
+
     return super.application(application, didFinishLaunchingWithOptions: launchOptions)
   }
 }

@@ -47,8 +47,32 @@ class _HomeScreenState extends State<HomeScreen> {
       _loadWorkTaskStats();
       _loadFamilyDashboard();
       _loadFamilyMeetups();
+      _loadHomeSummary();
       _initPushAndAppleSync();
     });
+  }
+
+  void _loadHomeSummary({bool force = false}) {
+    // The name only tunes the model's tone — the greeting itself renders the
+    // name from the profile bloc, so an unresolved profile is harmless here.
+    final firstName = context.read<GetProfileInfoBloc>().state.profile?.firstName;
+    context
+        .read<HomeSummaryBloc>()
+        .add(LoadHomeSummary(firstName: firstName, force: force));
+  }
+
+  /// Pull-to-refresh. `force` lets the user ask for freshly worded copy even
+  /// when nothing changed; the spinner tracks the awaitable loads.
+  Future<void> _onPullToRefresh() async {
+    _loadProfile();
+    _loadCategoryStats();
+    _loadHomeSummary(force: true);
+
+    await Future.wait([
+      _loadWorkTaskStats(),
+      _loadFamilyDashboard(),
+      _loadFamilyMeetups(),
+    ]);
   }
 
   Future<void> _initPushAndAppleSync() async {
@@ -90,6 +114,9 @@ class _HomeScreenState extends State<HomeScreen> {
     _loadWorkTaskStats();
     _loadFamilyDashboard();
     _loadFamilyMeetups();
+    // Returning from a create/edit flow is the most common way the summary goes
+    // stale. Stage 2 adds the CRUD-driven signal; this covers the common path.
+    _loadHomeSummary();
   }
 
   Future<void> _loadFamilyDashboard() async {
@@ -204,10 +231,6 @@ class _HomeScreenState extends State<HomeScreen> {
     final textStyle = context.themes.textStyles;
     final now = DateTime.now();
 
-    final boldStyle = textStyle.body.cDSBBody24;
-    final lightStyle = textStyle.body.cDRBody24;
-
-
     final profile = context.watch<GetProfileInfoBloc>().state.profile;
     final profilePhoto = profile?.profilePicture ?? '';
     final profileName = profile?.firstName ?? '';
@@ -271,8 +294,11 @@ class _HomeScreenState extends State<HomeScreen> {
                   Expanded(
                     child: Stack(
                       children: [
-                        ListView(
-                          children: [
+                        RefreshIndicator(
+                          onRefresh: _onPullToRefresh,
+                          child: ListView(
+                            physics: const AlwaysScrollableScrollPhysics(),
+                            children: [
                             Row(
                               spacing: 10.w,
                               children: [
@@ -295,120 +321,10 @@ class _HomeScreenState extends State<HomeScreen> {
                               ),
                             ),
                             SizedBox(height: 12.h),
-                            RichText(
-                              text: TextSpan(
-                                style: lightStyle,
-                                children: [
-                                  TextSpan(text: 'Good morning, '),
-                                  WidgetSpan(
-                                    alignment: PlaceholderAlignment.middle,
-                                    child: CustomAvatar(
-                                      size: 24.h,
-                                      imageUrl: profilePhoto,
-                                      onTap: () => widget.router.navigateToAccount(context),
-                                    ),
-                                  ),
-                                  TextSpan(text: ' '),
-                                  TextSpan(text: profileName),
-                                  TextSpan(text: ' You have'),
-                                  WidgetSpan(
-                                    alignment: PlaceholderAlignment.middle,
-                                    child: icon.dashTime.svg(width: 24.w, height: 24.h),
-                                  ),
-                                  TextSpan(text: ' '),
-                                  WidgetSpan(
-                                    alignment: PlaceholderAlignment.middle,
-                                    child: GestureDetector(
-                                      onTap: () {
-                                        showGeneralDialog(
-                                          context: context,
-                                          barrierDismissible: true,
-                                          barrierLabel: "Close",
-                                          barrierColor:
-                                              color.bgColors.bgBlack.withValues(alpha: 0.7),
-                                          pageBuilder: (context, _, __) {
-                                            return GestureDetector(
-                                              onTap: () => Navigator.pop(context),
-                                              child: MeetingDialog(),
-                                            );
-                                          },
-                                        );
-                                      },
-                                      child: Text('3 meetings', style: boldStyle,),
-                                    ),
-                                  ),
-                                  TextSpan(text: ', '),
-                                  WidgetSpan(
-                                    alignment: PlaceholderAlignment.middle,
-                                    child: icon.dashTodo.svg(width: 24.w, height: 24.h),
-                                  ),
-                                  TextSpan(text: ' '),
-                                  WidgetSpan(
-                                     alignment: PlaceholderAlignment.middle,
-                                    child: GestureDetector(
-                                      onTap: () {
-                                        showGeneralDialog(
-                                          context: context,
-                                          barrierDismissible: true,
-                                          barrierLabel: "Close",
-                                          barrierColor:
-                                              color.bgColors.bgBlack.withValues(alpha: 0.7),
-                                          pageBuilder: (context, _, __) {
-                                            return GestureDetector(
-                                              onTap: () => Navigator.pop(context),
-                                              child: TaskDialog(),
-                                            );
-                                          },
-                                        );
-                                      },
-                                      child: Text('3 tasks', style: boldStyle),
-                                    ),
-                                  ),
-                                  TextSpan(text: ' and '),
-                                  WidgetSpan(
-                                    alignment: PlaceholderAlignment.middle,
-                                    child: icon.dashHeart.svg(width: 24.w, height: 24.h),
-                                  ),
-                                  TextSpan(text: ' '),
-                                  TextSpan(text: '10k steps', style: boldStyle),
-                                  TextSpan(text: ' to complete. You\'re mostly free after '),
-                                  WidgetSpan(
-                                    alignment: PlaceholderAlignment.middle,
-                                    child: icon.dashClock.svg(width: 24.w, height: 24.h),
-                                  ),
-                                  TextSpan(text: '4 pm', style: boldStyle),
-                                  TextSpan(text: ' and can call '),
-                                  WidgetSpan(
-                                    alignment: PlaceholderAlignment.middle,
-                                    child: icon.dashUsers.svg(width: 24.w, height: 24.h),
-                                  ),
-                                  TextSpan(text: ' '),
-                                  WidgetSpan(
-                                    child: GestureDetector(
-                                      onTap: () {
-                                        showGeneralDialog(
-                                          context: context,
-                                          barrierDismissible: true,
-                                          barrierLabel: "Close",
-                                          barrierColor:
-                                              color.bgColors.bgBlack.withValues(alpha: 0.7),
-                                          pageBuilder: (context, _, __) {
-                                            return GestureDetector(
-                                              onTap: () => Navigator.pop(context),
-                                              child: ContactDialog(
-                                                name: 'Sophia Williams',
-                                                imageUrl: '',
-                                                toCall: () {},
-                                              ),
-                                            );
-                                          },
-                                        );
-                                      },
-                                      child: Text('Someone', style: boldStyle),
-                                    ),
-                                  ),
-                                ],
-                              ),
+                            HomeSummaryWidget(
+                              router: widget.router,
+                              profileName: profileName,
+                              profilePhoto: profilePhoto,
                             ),
                             SizedBox(height: 30.h),
                             DashboardIndicatorButton(
@@ -497,7 +413,8 @@ class _HomeScreenState extends State<HomeScreen> {
                               ),
                             ),
                             SizedBox(height: 40.h),
-                          ],
+                            ],
+                          ),
                         ),
                         Positioned(
                           left: 0,

@@ -7,6 +7,7 @@ import 'package:calendars/calendars.dart' show AppleCalendarService;
 import 'package:common_base/common_base.dart';
 import 'package:firebase_crashlytics/firebase_crashlytics.dart';
 import 'package:flutter/foundation.dart';
+import 'package:main/main.dart';
 import 'package:navigation/navigation.dart';
 import 'package:network/network.dart';
 import 'package:notification/notification.dart';
@@ -107,6 +108,18 @@ class CoreDiModule extends BaseDiModule {
       ),
     );
 
+    // Announces every successful backend write. Registered before ApiService so
+    // the interceptor below can depend on it without construction-order games.
+    getIt.registerLazySingleton<MutationSignal>(
+      () => MutationSignal(),
+    );
+
+    getIt.registerLazySingleton<MutationInterceptor>(
+      () => MutationInterceptor(
+        signal: getIt<MutationSignal>(),
+      ),
+    );
+
     getIt.registerLazySingleton<CrashReporter>(
       () => CrashlyticsCrashReporter(FirebaseCrashlytics.instance),
     );
@@ -125,6 +138,7 @@ class CoreDiModule extends BaseDiModule {
         errorHandler: getIt<NetworkErrorHandler>(),
         interceptors: [
           getIt<AuthInterceptor>(),
+          getIt<MutationInterceptor>(),
         ],
       ),
     );
@@ -161,7 +175,12 @@ class CoreDiModule extends BaseDiModule {
         store: getIt<TaskCalendarStore>(),
       ),
     );
+    // Tasks were previously only registered inside route scopes. The home
+    // summary needs GetTasksUseCase at the root, alongside EventsDiModule.
+    // Route scopes still push their own TasksDiModule, which shadows this one.
+    const TasksDiModule().initModule(getIt);
     const EventsDiModule().initModule(getIt);
+    const HomeSummaryDiModule().initModule(getIt);
     const AiInsightsDiModule().initModule(getIt);
     const ActivitiesDiModule().initModule(getIt);
     const PushNotificationDiModule().initModule(getIt);

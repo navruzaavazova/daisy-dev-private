@@ -87,6 +87,14 @@ class VerifyCodeBloc extends BaseBloc<VerifyCodeEvent, VerifyCodeState> {
             LocalStorageKey.isHealthNewUser,
             true,
           );
+          // The only moment the app knows an account is genuinely new. The home
+          // summary greets them differently until they have something to
+          // summarise, and it cannot infer this later without mislabelling
+          // every established user who simply upgraded.
+          await _localStorage.setBool(
+            LocalStorageKey.homeSummaryFirstRunPending,
+            true,
+          );
           emit(state.copyWith(autoSignInStatus: Statuses.success));
         }
       }
