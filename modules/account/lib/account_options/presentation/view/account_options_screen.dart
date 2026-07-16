@@ -90,7 +90,7 @@ class _AccountOptionsScreenState extends State<AccountOptionsScreen> {
                               children: [
                                 Padding(
                                   padding: EdgeInsets.only(
-                                    bottom: 20.h,
+                                    bottom: 10.h,
                                   ),
                                   child: ProfileAvatar(
                                     imageUrl: state.profile?.profilePicture,
@@ -178,7 +178,8 @@ class _AccountOptionsScreenState extends State<AccountOptionsScreen> {
                         ),
                       ),
                       AccountButton(
-                     
+                        
+
                         onTap: () => widget.router.navigateToSubscriptionStatus(
                           context,
                         ),

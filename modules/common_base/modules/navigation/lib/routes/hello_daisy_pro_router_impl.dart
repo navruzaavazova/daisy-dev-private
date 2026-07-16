@@ -8,9 +8,9 @@ class HelloDaisyProRouterImpl implements HelloDaisyProRouter {
   void back(BuildContext context) => context.router.pop();
 
   @override
-  void navigateToUpgradePlan(BuildContext context) => context.router.push(
-        UpgradePlanScreenRoute(),
-      );
+  void navigateToUpgradePlan(BuildContext context) {
+    showDaisyPaywall(context);
+  }
 
   @override
   void navigateToHome({required BuildContext context, required bool skipVerify}) =>

@@ -39,18 +39,14 @@
 	<string>58946162108-89e9aom8nqv541v245agedk1mqoo6s28.apps.googleusercontent.com</string>
 	<key>LSRequiresIPhoneOS</key>
 	<true/>
-	<key>NSCalendarsUsageDescription</key>
-	<string>Access most functions for calendar viewing and editing.</string>
-	<key>NSBluetoothAlwaysUsageDescription</key>
-	<string>Daisy AI uses Bluetooth to connect to fitness devices like WHOOP and Garmin</string>
 	<key>NSBluetoothPeripheralUsageDescription</key>
 	<string>Daisy AI uses Bluetooth to connect to fitness devices like WHOOP and Garmin</string>
+	<key>NSCalendarsUsageDescription</key>
+	<string>Access most functions for calendar viewing and editing.</string>
 	<key>NSCalendarsWriteOnlyAccessUsageDescription</key>
 	<string>Add and update your tasks as events in your calendar.</string>
 	<key>NSCameraUsageDescription</key>
 	<string>This app needs access to the camera to take and analyze photos</string>
-	<key>NSPhotoLibraryUsageDescription</key>
-	<string>Access your photos to set a contact's avatar.</string>
 	<key>NSContactsUsageDescription</key>
 	<string>Access contacts for event attendee editing.</string>
 	<key>NSHealthShareUsageDescription</key>
@@ -59,6 +55,8 @@
 	<string>We will sync your data with the Apple Health app to give you better insights</string>
 	<key>NSMicrophoneUsageDescription</key>
 	<string>Daisy AI requires access to your microphone to record your voice commands</string>
+	<key>NSPhotoLibraryUsageDescription</key>
+	<string>Access your photos to set a contact's avatar.</string>
 	<key>UIApplicationSupportsIndirectInputEvents</key>
 	<true/>
 	<key>UIBackgroundModes</key>
