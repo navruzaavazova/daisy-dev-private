@@ -18,44 +18,36 @@ class ContactDialog extends StatelessWidget {
     final textStyle = context.themes.textStyles;
     final locale = context.commonLocale;
 
-    return Material(
-      color: color.colorTransparent.transparent,
-      child: Stack(
-        alignment: Alignment.bottomCenter,
+    return DaddyDialog(
+      edgeInsetsGeometry: EdgeInsets.only(
+        left: 24.w,
+        right: 24.w,
+        bottom: 34.h,
+      ),
+      mainWidget: Column(
+        mainAxisSize: MainAxisSize.min,
+        crossAxisAlignment: CrossAxisAlignment.start,
         children: [
+          Text(
+            locale.family,
+            style: textStyle.body.cDSBBody24.copyWith(
+              color: color.textColors.textWhite,
+            ),
+          ),
+          Text(
+            locale.swipeFromLeftToMarkAsComplete,
+            style: textStyle.body.sfLBody14.copyWith(
+              color: color.textColors.textWhite,
+            ),
+          ),
           Padding(
             padding: EdgeInsets.only(
-              left: 24.w,
-              right: 24.w,
-              bottom: 34.h,
+              top: 13.h,
             ),
-            child: Column(
-              mainAxisSize: MainAxisSize.min,
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                Text(
-                  locale.family,
-                  style: textStyle.body.cDSBBody24.copyWith(
-                    color: color.textColors.textWhite,
-                  ),
-                ),
-                Text(
-                  locale.swipeFromLeftToMarkAsComplete,
-                  style: textStyle.body.sfLBody14.copyWith(
-                    color: color.textColors.textWhite,
-                  ),
-                ),
-                Padding(
-                  padding: EdgeInsets.only(
-                    top: 13.h,
-                  ),
-                  child: ContactCard(
-                    imageUrl: imageUrl,
-                    name: name,
-                    toCall: toCall,
-                  ),
-                ),
-              ],
+            child: ContactCard(
+              imageUrl: imageUrl,
+              name: name,
+              toCall: toCall,
             ),
           ),
         ],

@@ -117,6 +117,14 @@ class Endpoints {
 
   //Push Notifications
   static const pushNotification = '/api/v1/push-notifications/devices/';
+
+  //Notifications
+  static const notifications = '/api/v1/notifications/';
+
+  static const notificationsReadAll = '/api/v1/notifications/read-all';
+
+  static const notificationsUnreadCount = '/api/v1/notifications/unread-count';
+  
   //Reports
   static const reports = '/api/v1/reports/';
 

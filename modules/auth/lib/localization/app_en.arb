@@ -166,5 +166,8 @@
   "hereHelpNotice": "I’m here to help you notice patterns in your life",
   "letsBegin": "Let’s begin",
   "createAccount": "Create an account",
-  "signUpNow": "Sign Up to our application now"
+  "signUpNow": "Sign Up to our application now",
+  "passwordChanged": "Your password has been successfully changed!",
+  "loginAgain": "Log in again😊",
+  "goToSignIn": "Go to Sign In"
 }

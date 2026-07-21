@@ -680,4 +680,20 @@ class GreenThemeBodyTextStyles extends DaisyThemeBodyTextStyles {
         fontWeight: FontWeight.w500,
         color: DaisyThemeColors.black,
       );
+
+        @override
+        TextStyle get cDRBody20 => TextStyle(
+        fontFamily: clashDisplay,
+        fontSize: 20.sp,
+        fontWeight: FontWeight.w400,
+        color: DaisyThemeColors.black,
+      );
+
+        @override
+        TextStyle get cDSBBody20 => TextStyle(
+        fontFamily: clashDisplay,
+        fontSize: 20.sp,
+        fontWeight: FontWeight.w600,
+        color: DaisyThemeColors.black,
+      );
 }

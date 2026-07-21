@@ -461,4 +461,13 @@ class L10nEn extends L10n {
 
   @override
   String get signUpNow => 'Sign Up to our application now';
+
+  @override
+  String get passwordChanged => 'Your password has been successfully changed!';
+
+  @override
+  String get loginAgain => 'Log in again😊';
+
+  @override
+  String get goToSignIn => 'Go to Sign In';
 }

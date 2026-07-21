@@ -19,3 +19,4 @@ export 'success_check/success_check.dart';
 export 'text/text.dart';
 export 'cards/cards.dart';
 export 'calendar/calendar.dart';
+export 'alert/alert.dart';

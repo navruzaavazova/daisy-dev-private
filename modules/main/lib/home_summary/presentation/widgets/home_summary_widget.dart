@@ -117,7 +117,7 @@ class _Greeting extends StatelessWidget {
 
     return RichText(
       text: TextSpan(
-        style: textStyle.body.cDRBody24,
+        style: textStyle.body.cDRBody20,
         children: [
           // The model is instructed never to include the name — home renders it
           // alongside the avatar, and duplicating it would read badly.
@@ -131,7 +131,7 @@ class _Greeting extends StatelessWidget {
             ),
           ),
           const TextSpan(text: ' '),
-          TextSpan(text: profileName, style: textStyle.body.cDSBBody24),
+          TextSpan(text: profileName, style: textStyle.body.cDSBBody20),
         ],
       ),
     );
@@ -160,9 +160,7 @@ class _Sentence extends StatelessWidget {
     final colors = context.themes.colors;
     final textStyle = context.themes.textStyles;
 
-    final body = textStyle.body.sfRBody16.copyWith(
-      color: colors.textColors.textGrey700,
-    );
+    final body = textStyle.body.cDRBody20;
 
     return RichText(
       text: TextSpan(
@@ -187,10 +185,9 @@ class _Sentence extends StatelessWidget {
                     // Titles are user-authored and can run long; a sentence
                     // cannot carry a paragraph in bold.
                     shortLabel(segment.text),
-                    style: textStyle.body.sfRBody16.copyWith(
-                      fontWeight: FontWeight.w600,
+                    style: textStyle.body.cDSBBody20.copyWith(
                       color: segment.urgency == SnapUrgency.overdue
-                          ? colors.textColors.textRed400
+                          ? colors.textColors.textBlack
                           : colors.textColors.textWarmBlack,
                     ),
                   ),
@@ -214,8 +211,7 @@ class _Sentence extends StatelessWidget {
       case NavTargetKind.personDetail:
         final id = segment.recordId;
         if (id == null) return false;
-        if (segment.nav == NavTargetKind.personDetail &&
-            segment.subtitle == null) {
+        if (segment.nav == NavTargetKind.personDetail && segment.subtitle == null) {
           return false;
         }
         return snapshot?.items.any((item) => item.recordId == id) ?? false;
