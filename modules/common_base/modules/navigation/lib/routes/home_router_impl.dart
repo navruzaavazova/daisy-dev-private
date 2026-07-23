@@ -3,6 +3,7 @@ import 'package:flow_engine/flow_engine.dart' show CategoryId;
 import 'package:flutter/material.dart';
 import 'package:main/main.dart';
 import 'package:navigation/navigation.dart';
+import 'package:subscription/subscription.dart';
 
 class HomeRouterImpl implements HomeRouter {
   @override
@@ -91,9 +92,8 @@ class HomeRouterImpl implements HomeRouter {
       ]);
 
   @override
-  void navigateToSubscription(BuildContext context) => context.router.push(
-        SubscriptionStatusScreenRoute(),
-      );
+  void navigateToSubscription(BuildContext context) =>
+      openDaisySubscription(context);
 
   void back(BuildContext context) => context.router.pop();
 }

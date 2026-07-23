@@ -20,5 +20,5 @@ class HelloDaisyProRouterImpl implements HelloDaisyProRouter {
 
   @override
   void navigateToSubscriptionStatus(BuildContext context) =>
-      context.router.replace(SubscriptionStatusScreenRoute());
+      openDaisySubscription(context);
 }

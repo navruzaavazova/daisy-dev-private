@@ -29,6 +29,10 @@ abstract interface class RevenueCatService {
   /// Восстановление покупок (обязательная кнопка для ревью Apple).
   Future<CustomerInfo> restorePurchases();
 
+  /// Нативный RevenueCat Customer Center: управление подпиской, отмена,
+  /// восстановление. Показывается уже-подписчику (Pro).
+  Future<void> presentCustomerCenter();
+
   /// Показать пейвол RevenueCat из дашборда.
   /// [mode.ifNeeded] — не показывать, если entitlement уже активен.
   Future<PaywallFlowResult> presentPaywall({
@@ -98,6 +102,12 @@ class RevenueCatServiceImpl implements RevenueCatService {
 
   @override
   Future<CustomerInfo> restorePurchases() => Purchases.restorePurchases();
+
+  @override
+  Future<void> presentCustomerCenter() async {
+    if (!_configured) return;
+    await RevenueCatUI.presentCustomerCenter();
+  }
 
   @override
   Future<PaywallFlowResult> presentPaywall({

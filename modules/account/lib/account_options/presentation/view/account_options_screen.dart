@@ -1,6 +1,9 @@
 import 'package:account/account.dart';
 import 'package:common_base/common_base.dart';
 import 'package:flutter/material.dart';
+// Узкий импорт revenue_cat (без subscription-локали, чтобы не конфликтовать
+// с account-овым extension appLocale).
+import 'package:subscription/revenue_cat/revenue_cat.dart';
 
 class AccountOptionsScreen extends StatefulWidget {
   const AccountOptionsScreen({
@@ -177,17 +180,19 @@ class _AccountOptionsScreenState extends State<AccountOptionsScreen> {
                           height: 24.h,
                         ),
                       ),
-                      AccountButton(
-                        
-
-                        onTap: () => widget.router.navigateToSubscriptionStatus(
-                          context,
-                        ),
-                        title: locale.subscription,
-                        subtitle: locale.subscription,
-                        icon: asset.subscriptionProfile.svg(
-                          width: 24.w,
-                          height: 24.h,
+                      BlocBuilder<RevenueCatBloc, RevenueCatState>(
+                        builder: (context, state) => AccountButton(
+                          onTap: () =>
+                              widget.router.navigateToSubscriptionStatus(
+                            context,
+                          ),
+                          title: locale.subscription,
+                          // Статус из RevenueCat (источник правды): Pro/Free.
+                          subtitle: state.isPro ? 'Pro' : 'Free',
+                          icon: asset.subscriptionProfile.svg(
+                            width: 24.w,
+                            height: 24.h,
+                          ),
                         ),
                       ),
                       AccountButton(
