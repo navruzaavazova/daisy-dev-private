@@ -22,12 +22,12 @@ class NotificationTile extends StatelessWidget {
     return GestureDetector(
       onTap: onTap,
       child: CommonContainer(
-        borderRadius: 15.r,
+        borderRadius: 12.8.r,
         width: double.infinity,
         borderColor: notification.isRead
-            ? colors.containerColors.bgColor
-            : colors.containerColors.greenBorderColor,
-        bgColor: colors.containerColors.bgColor,
+            ? colors.button.bgSecondary
+            : colors.button.bgPrimary,
+        bgColor: colors.button.bgSub,
         child: Padding(
           padding: EdgeInsets.symmetric(
             horizontal: 15.w,
@@ -77,7 +77,7 @@ class NotificationTile extends StatelessWidget {
                   height: 8.w,
                   decoration: BoxDecoration(
                     shape: BoxShape.circle,
-                    color: colors.containerColors.greenBorderColor,
+                    color: colors.button.bgPrimary,
                   ),
                 ),
             ],

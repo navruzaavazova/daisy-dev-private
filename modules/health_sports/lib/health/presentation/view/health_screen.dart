@@ -1,4 +1,3 @@
-import 'package:common_base/common_base.dart';
 import 'package:flutter/material.dart';
 import 'package:health_sports/health_sports.dart';
 
@@ -45,6 +44,8 @@ class _HealthScreenState extends State<HealthScreen> {
               context: context,
               skipVerify: true,
             ),
+            openNotifications: () =>
+                widget.router.navigateToNotifications(context),
           );
   }
 }

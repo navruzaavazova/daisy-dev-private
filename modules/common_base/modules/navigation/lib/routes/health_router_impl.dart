@@ -8,6 +8,10 @@ class HealthRouterImpl implements HealthRouter {
   void navigateToBack(BuildContext context) => context.router.pop();
 
   @override
+  void navigateToNotifications(BuildContext context) =>
+      context.router.push(NotificationsScreenRoute());
+
+  @override
   void navigateToProfile(BuildContext context) => context.router.push(
         AccountOptionsScreenRoute(),
       );

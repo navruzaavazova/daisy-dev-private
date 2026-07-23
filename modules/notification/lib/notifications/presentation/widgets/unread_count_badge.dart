@@ -15,17 +15,24 @@ import 'package:notification/notification.dart';
 /// ```
 ///
 /// Если нужна своя отрисовка — передайте [builder], он получит текущий счётчик.
+///
+/// [refreshSignal] — любой [Listenable] (например `ValueNotifier`), по тику
+/// которого бейдж перезапрашивает счётчик, не пересоздавая свой скоуп. Экран
+/// дёргает его в своём resume-хуке (`Updater.onResume`), чтобы после возврата
+/// со списка уведомлений цифра обновилась.
 class UnreadCountBadge extends StatelessWidget {
   const UnreadCountBadge({
     super.key,
     this.module = const UnreadCountDiModule(),
     this.onTap,
     this.builder,
+    this.refreshSignal,
   });
 
   final UnreadCountDiModule module;
   final VoidCallback? onTap;
   final Widget Function(BuildContext context, int count)? builder;
+  final Listenable? refreshSignal;
 
   @override
   Widget build(BuildContext context) {
@@ -37,18 +44,70 @@ class UnreadCountBadge extends StatelessWidget {
         builder: (_, bloc) {
           return BlocProvider<UnreadCountBloc>(
             create: (_) => bloc,
-            child: BlocBuilder<UnreadCountBloc, UnreadCountState>(
-              builder: (context, state) {
-                return builder?.call(context, state.count) ??
-                    _UnreadCountBell(
-                      count: state.count,
-                      onTap: onTap,
-                    );
-              },
+            child: _UnreadCountView(
+              onTap: onTap,
+              builder: builder,
+              refreshSignal: refreshSignal,
             ),
           );
         },
       ),
+    );
+  }
+}
+
+/// Внутренний слой: живёт уже под [BlocProvider], поэтому может подписаться на
+/// [refreshSignal] и адресно перезапросить счётчик у своего блока.
+class _UnreadCountView extends StatefulWidget {
+  const _UnreadCountView({
+    required this.onTap,
+    required this.builder,
+    required this.refreshSignal,
+  });
+
+  final VoidCallback? onTap;
+  final Widget Function(BuildContext context, int count)? builder;
+  final Listenable? refreshSignal;
+
+  @override
+  State<_UnreadCountView> createState() => _UnreadCountViewState();
+}
+
+class _UnreadCountViewState extends State<_UnreadCountView> {
+  @override
+  void initState() {
+    super.initState();
+    widget.refreshSignal?.addListener(_refetch);
+  }
+
+  @override
+  void didUpdateWidget(_UnreadCountView oldWidget) {
+    super.didUpdateWidget(oldWidget);
+    if (oldWidget.refreshSignal != widget.refreshSignal) {
+      oldWidget.refreshSignal?.removeListener(_refetch);
+      widget.refreshSignal?.addListener(_refetch);
+    }
+  }
+
+  @override
+  void dispose() {
+    widget.refreshSignal?.removeListener(_refetch);
+    super.dispose();
+  }
+
+  void _refetch() =>
+      context.read<UnreadCountBloc>().add(const FetchUnreadCountEvent());
+
+  @override
+  Widget build(BuildContext context) {
+    return BlocBuilder<UnreadCountBloc, UnreadCountState>(
+      builder: (context, state) {
+        return widget.builder?.call(context, state.count) ??
+            _UnreadCountBell(
+              count: state.count,
+              onTap: widget.onTap,
+            );
+      },
     );
   }
 }

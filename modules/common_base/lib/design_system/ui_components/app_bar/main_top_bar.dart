@@ -1,5 +1,6 @@
 import 'package:common_base/common_base.dart';
 import 'package:flutter/material.dart';
+import 'package:notification/notification.dart';
 
 class MainTopBar extends StatelessWidget implements PreferredSizeWidget {
   const MainTopBar({
@@ -7,12 +8,28 @@ class MainTopBar extends StatelessWidget implements PreferredSizeWidget {
     required this.title,
     this.onBackPressed,
     this.icon,
+    this.isNotificationEnabled = false,
+    this.onNotificationTap,
+    this.notificationRefresh,
     this.automaticallyImplyLeading = true,
   });
 
   final String title;
   final VoidCallback? onBackPressed;
   final Widget? icon;
+
+  /// Показывает [UnreadCountBadge] в правом слоте вместо [icon].
+  ///
+  /// Зависимость от `notification` заперта здесь, в дизайн-системе (которая
+  /// и так зависит от него) — фича-экраны включают бейдж одним флагом, не
+  /// импортируя пакет уведомлений. Навигацию отдаём наружу через
+  /// [onNotificationTap], чтобы не вшивать роут в базовый компонент.
+  final bool isNotificationEnabled;
+  final VoidCallback? onNotificationTap;
+
+  /// Прокидывается в [UnreadCountBadge]: по тику этого [Listenable] бейдж
+  /// перезапрашивает счётчик. Экран бьёт по нему в своём resume-хуке.
+  final Listenable? notificationRefresh;
   final bool automaticallyImplyLeading;
 
   // Chrome dimensions are intentionally FIXED (no `.w`/`.h`): the back button,
@@ -132,7 +149,21 @@ class MainTopBar extends StatelessWidget implements PreferredSizeWidget {
                 ),
               ),
             ),
-            if (icon != null)
+            if (isNotificationEnabled)
+              CommonContainer(
+                width: _itemSize,
+                height: _itemSize,
+                borderRadius: _itemSize / 2,
+                borderColor: color.button.bgSecondary,
+                bgColor: color.button.bgSub,
+                child: Center(
+                  child: UnreadCountBadge(
+                    onTap: onNotificationTap,
+                    refreshSignal: notificationRefresh,
+                  ),
+                ),
+              )
+            else if (icon != null)
               CommonContainer(
                 width: _itemSize,
                 height: _itemSize,

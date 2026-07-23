@@ -24,19 +24,15 @@ class NotificationsScreen extends StatefulWidget {
 }
 
 class _NotificationsScreenState extends State<NotificationsScreen> {
-  final _scrollController = ScrollController();
+  static const int _pageSize = 20;
+
+  final ScrollController _scrollController = ScrollController();
 
   @override
   void initState() {
     super.initState();
     _scrollController.addListener(_onScroll);
-    context.read<NotificationsBloc>().add(
-          FetchNotificationsEvent(
-            category: widget.category,
-            limit: _pageSize,
-            tz: widget.tz,
-          ),
-        );
+    _fetch();
   }
 
   @override
@@ -47,164 +43,25 @@ class _NotificationsScreenState extends State<NotificationsScreen> {
     super.dispose();
   }
 
-  static const _pageSize = 20;
-
-  void _onScroll() {
-    final position = _scrollController.position;
-
-    if (position.pixels >= position.maxScrollExtent - 200) {
-      context.read<NotificationsBloc>().add(const LoadMoreNotificationsEvent());
-    }
-  }
-
-  Future<void> _refresh() async {
+  void _fetch({bool isRefresh = false}) {
     context.read<NotificationsBloc>().add(
           FetchNotificationsEvent(
             category: widget.category,
             limit: _pageSize,
             tz: widget.tz,
-            isRefresh: true,
+            isRefresh: isRefresh,
           ),
         );
   }
 
-  @override
-  Widget build(BuildContext context) {
-    final colors = context.themes.colors;
-    final textStyles = context.themes.textStyles;
-    final asset = Assets.icons;
-
-    return Scaffold(
-      backgroundColor: colors.bgColors.bgDeepJungleGreen,
-      appBar: AppBar(
-        automaticallyImplyLeading: false,
-        backgroundColor: colors.bgColors.bgWarmBlack,
-        title: Row(
-          children: [
-            GestureDetector(
-              onTap: () => widget.router.back(context),
-              child: asset.chevronLeft.svg(
-                width: 17.w,
-                height: 16.h,
-              ),
-            ),
-            Padding(
-              padding: EdgeInsets.only(left: 12.w),
-              child: Text(
-                'Notifications',
-                style: textStyles.heading.sbHead20,
-              ),
-            ),
-            const Spacer(),
-            BlocBuilder<NotificationsBloc, NotificationsState>(
-              buildWhen: (previous, current) =>
-                  previous.unreadCount != current.unreadCount,
-              builder: (context, state) {
-                if (state.unreadCount == 0) return const SizedBox.shrink();
-
-                return GestureDetector(
-                  onTap: () => context.read<NotificationsBloc>().add(
-                        MarkAllNotificationsReadEvent(
-                          category: widget.category,
-                        ),
-                      ),
-                  child: Text(
-                    'Mark all read',
-                    style: textStyles.body.rBody14.copyWith(
-                      color: colors.containerColors.greenBorderColor,
-                    ),
-                  ),
-                );
-              },
-            ),
-          ],
-        ),
-      ),
-      body: BlocBuilder<NotificationsBloc, NotificationsState>(
-        builder: (context, state) {
-          if (state.status.isLoading) {
-            return Center(
-              child: CircularProgressIndicator(
-                color: colors.button.bgSecondary,
-              ),
-            );
-          }
-
-          if (state.status.isError) {
-            return _NotificationsMessage(
-              icon: asset.unhappyMainIcon.svg(height: 118.h, width: 115.w),
-              message: state.error?.message ?? 'Something went wrong.',
-            );
-          }
-
-          if (state.status.isSuccess && state.isEmpty) {
-            return RefreshIndicator(
-              onRefresh: _refresh,
-              child: ListView(
-                children: [
-                  SizedBox(height: 80.h),
-                  _NotificationsMessage(
-                    icon: asset.mainIcon.svg(height: 118.h, width: 115.w),
-                    message: 'No notifications yet',
-                  ),
-                ],
-              ),
-            );
-          }
-
-          if (!state.status.isSuccess) return const SizedBox.shrink();
-
-          return RefreshIndicator(
-            onRefresh: _refresh,
-            child: ListView(
-              controller: _scrollController,
-              padding: EdgeInsets.only(
-                top: 22.h,
-                left: 10.w,
-                right: 10.w,
-                bottom: 20.h,
-              ),
-              children: [
-                ...state.groups.map(
-                  (group) => Column(
-                    crossAxisAlignment: CrossAxisAlignment.start,
-                    spacing: 10.h,
-                    children: [
-                      Padding(
-                        padding: EdgeInsets.only(left: 15.w, top: 10.h),
-                        child: Text(
-                          _groupTitle(group),
-                          style: textStyles.body.sbBody16,
-                        ),
-                      ),
-                      ...group.items.map(
-                        (notification) => Padding(
-                          padding: EdgeInsets.only(bottom: 10.h),
-                          child: NotificationTile(
-                            notification: notification,
-                            onTap: () => _onNotificationTap(notification),
-                          ),
-                        ),
-                      ),
-                    ],
-                  ),
-                ),
-                if (state.isLoadingMore)
-                  Padding(
-                    padding: EdgeInsets.symmetric(vertical: 16.h),
-                    child: Center(
-                      child: CircularProgressIndicator(
-                        color: colors.button.bgSecondary,
-                      ),
-                    ),
-                  ),
-              ],
-            ),
-          );
-        },
-      ),
-    );
+  void _onScroll() {
+    final position = _scrollController.position;
+    if (position.pixels >= position.maxScrollExtent - 200) {
+      context.read<NotificationsBloc>().add(const LoadMoreNotificationsEvent());
+    }
   }
+
+  Future<void> _refresh() async => _fetch(isRefresh: true);
 
   void _onNotificationTap(NotificationModel notification) {
     if (!notification.isRead) {
@@ -212,7 +69,6 @@ class _NotificationsScreenState extends State<NotificationsScreen> {
             MarkNotificationReadEvent(id: notification.id),
           );
     }
-
     if (notification.deepLink case final deepLink?) {
       widget.router.openDeepLink(context, deepLink);
     }
@@ -226,36 +82,215 @@ class _NotificationsScreenState extends State<NotificationsScreen> {
       _ => group.date ?? group.key,
     };
   }
-}
-
-class _NotificationsMessage extends StatelessWidget {
-  const _NotificationsMessage({
-    required this.icon,
-    required this.message,
-  });
-
-  final Widget icon;
-  final String message;
 
   @override
   Widget build(BuildContext context) {
-    final textStyles = context.themes.textStyles;
+    final textStyle = context.themes.textStyles;
+
+    return Scaffold(
+      resizeToAvoidBottomInset: true,
+      appBar: MainTopBar(
+        title: 'Notifications',
+        onBackPressed: () => widget.router.back(context),
+      ),
+      body: SafeArea(
+        top: false,
+        child: BlocConsumer<NotificationsBloc, NotificationsState>(
+          listenWhen: (prev, next) =>
+              prev.error != next.error && !next.isEmpty,
+          listener: (context, state) {
+            // Ошибка догрузки следующей страницы — контент уже на экране,
+            // показываем снек с ретраем (как в work_study).
+            final failure = state.error;
+            if (failure != null && !state.isEmpty) {
+              context.showFailureSnackBar(
+                failure,
+                action: SnackBarAction(
+                  label: 'Retry',
+                  onPressed: () => context
+                      .read<NotificationsBloc>()
+                      .add(const LoadMoreNotificationsEvent()),
+                ),
+              );
+            }
+          },
+          builder: (context, state) {
+            final showInitialSpinner = state.status.isLoading;
+            final showFullError = state.status.isError && state.isEmpty;
+
+            return RefreshIndicator(
+              onRefresh: _refresh,
+              child: CustomScrollView(
+                controller: _scrollController,
+                physics: const AlwaysScrollableScrollPhysics(),
+                slivers: [
+                  if (state.unreadCount > 0)
+                    SliverPadding(
+                      padding: EdgeInsets.only(
+                        top: 20.h,
+                        left: 26.w,
+                        right: 26.w,
+                      ),
+                      sliver: SliverToBoxAdapter(
+                        child: _MarkAllReadRow(
+                          onTap: () => context.read<NotificationsBloc>().add(
+                                MarkAllNotificationsReadEvent(
+                                  category: widget.category,
+                                ),
+                              ),
+                        ),
+                      ),
+                    ),
+                  if (showInitialSpinner)
+                    const SliverFillRemaining(
+                      hasScrollBody: false,
+                      child: Center(child: CircularProgressIndicator()),
+                    )
+                  else if (showFullError)
+                    SliverFillRemaining(
+                      hasScrollBody: false,
+                      child: _NotificationsMessage(
+                        message: state.error?.toUserMessage() ??
+                            "Couldn't load notifications.",
+                        onRetry: () => _fetch(),
+                      ),
+                    )
+                  else if (state.isEmpty)
+                    const SliverFillRemaining(
+                      hasScrollBody: false,
+                      child: _NotificationsMessage(
+                        message: 'No notifications yet.',
+                      ),
+                    )
+                  else ...[
+                    for (final group in state.groups) ...[
+                      SliverPadding(
+                        padding: EdgeInsets.only(
+                          top: 20.h,
+                          bottom: 10.h,
+                          left: 26.w,
+                          right: 26.w,
+                        ),
+                        sliver: SliverToBoxAdapter(
+                          child: Text(
+                            _groupTitle(group),
+                            style: textStyle.heading.sbHead20,
+                          ),
+                        ),
+                      ),
+                      SliverPadding(
+                        padding: EdgeInsets.symmetric(horizontal: 26.w),
+                        sliver: SliverList.builder(
+                          itemCount: group.items.length,
+                          itemBuilder: (_, i) {
+                            final notification = group.items[i];
+                            return Padding(
+                              padding: EdgeInsets.only(bottom: 10.h),
+                              child: NotificationTile(
+                                notification: notification,
+                                onTap: () => _onNotificationTap(notification),
+                              ),
+                            );
+                          },
+                        ),
+                      ),
+                    ],
+                    if (state.isLoadingMore)
+                      const SliverToBoxAdapter(child: _TrailingLoader()),
+                    SliverPadding(padding: EdgeInsets.only(bottom: 24.h)),
+                  ],
+                ],
+              ),
+            );
+          },
+        ),
+      ),
+    );
+  }
+}
+
+/// Right-aligned «пометить всё прочитанным». Держим в теле списка, а не в
+/// топбаре — [MainTopBar] остаётся чистым, как на work-экране.
+class _MarkAllReadRow extends StatelessWidget {
+  const _MarkAllReadRow({required this.onTap});
+
+  final VoidCallback onTap;
+
+  @override
+  Widget build(BuildContext context) {
+    final textStyle = context.themes.textStyles;
+    final color = context.themes.colors;
+
+    return Align(
+      alignment: Alignment.centerRight,
+      child: GestureDetector(
+        onTap: onTap,
+        behavior: HitTestBehavior.opaque,
+        child: Text(
+          'Mark all read',
+          style: textStyle.body.sfRBody14.copyWith(
+            color: color.button.bgPrimary,
+          ),
+        ),
+      ),
+    );
+  }
+}
+
+/// Bottom-of-list spinner while the next cursor page loads.
+class _TrailingLoader extends StatelessWidget {
+  const _TrailingLoader();
+
+  @override
+  Widget build(BuildContext context) {
+    return Padding(
+      padding: EdgeInsets.symmetric(vertical: 16.h),
+      child: const Center(
+        child: SizedBox(
+          width: 24,
+          height: 24,
+          child: CircularProgressIndicator(strokeWidth: 2),
+        ),
+      ),
+    );
+  }
+}
+
+/// Centered empty/error copy. With [onRetry] renders a Retry button —
+/// mirrors work_study's `TaskEmptyView`/`TaskErrorView`.
+class _NotificationsMessage extends StatelessWidget {
+  const _NotificationsMessage({
+    required this.message,
+    this.onRetry,
+  });
+
+  final String message;
+  final VoidCallback? onRetry;
+
+  @override
+  Widget build(BuildContext context) {
+    final textStyle = context.themes.textStyles;
+    final color = context.themes.colors;
 
     return Center(
-      child: Column(
-        mainAxisAlignment: MainAxisAlignment.center,
-        spacing: 25.h,
-        children: [
-          icon,
-          Padding(
-            padding: EdgeInsets.symmetric(horizontal: 20.w),
-            child: Text(
+      child: Padding(
+        padding: EdgeInsets.symmetric(horizontal: 32.w),
+        child: Column(
+          mainAxisSize: MainAxisSize.min,
+          children: [
+            Text(
               message,
               textAlign: TextAlign.center,
-              style: textStyles.body.mBody24,
+              style: textStyle.body.sfRBody14.copyWith(
+                color: color.textColors.textGrey900,
+              ),
             ),
-          ),
-        ],
+            if (onRetry != null) ...[
+              SizedBox(height: 12.h),
+              TextButton(onPressed: onRetry, child: const Text('Retry')),
+            ],
+          ],
+        ),
       ),
     );
   }

@@ -9,6 +9,10 @@ class WorkStudyRouterImpl implements WorkStudyRouter {
   void navigateToBack(BuildContext context) => context.router.pop();
 
   @override
+  void navigateToNotifications(BuildContext context) =>
+      context.router.push(NotificationsScreenRoute());
+
+  @override
   Future<void> navigateToActivities({
     required BuildContext context,
     required int categoryId,
