@@ -121,6 +121,9 @@ class Endpoints {
   //Notifications
   static const notifications = '/api/v1/notifications/';
 
+  static String notificationRead(String notificationId) =>
+      '/api/v1/notifications/$notificationId/read';
+
   static const notificationsReadAll = '/api/v1/notifications/read-all';
 
   static const notificationsUnreadCount = '/api/v1/notifications/unread-count';

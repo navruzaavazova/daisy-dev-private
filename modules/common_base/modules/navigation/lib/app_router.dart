@@ -275,5 +275,9 @@ class AppRouter extends RootStackRouter {
       page: VoiceScreenRoute.page,
       path: RoutesPath.voice,
     ),
+    CustomRoute(
+      page: NotificationsScreenRoute.page,
+      path: RoutesPath.notifications,
+    ),
   ];
 }

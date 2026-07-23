@@ -43,3 +43,4 @@ export 'voice_router_impl.dart';
 export 'garmin_web_view_router_impl.dart';
 export 'garmin_sync_router_impl.dart';
 export 'whoop_sync_router_impl.dart';
+export 'notifications_router_impl.dart';

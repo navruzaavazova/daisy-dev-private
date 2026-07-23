@@ -41,6 +41,8 @@ dependencies:
     path: ../../../ai_assistant/
   flow_engine:
     path: ../../../flow_engine/
+  notification:
+    path: ../../../notification/
 
 dev_dependencies:
   flutter_test:

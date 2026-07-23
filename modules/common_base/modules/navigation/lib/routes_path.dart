@@ -80,4 +80,6 @@ abstract class RoutesPath {
   static const String onboardingMicAccess = '/onboardingMicAccess';
   static const String onboardingTermsPolicy = '/onboardingTermsPolicy';
   static const String voice = '/voice';
+
+  static const String notifications = '/notifications';
 }

@@ -1,0 +1,17 @@
+// GENERATED CODE - DO NOT MODIFY BY HAND
+
+part of 'unread_count_dto.dart';
+
+// **************************************************************************
+// JsonSerializableGenerator
+// **************************************************************************
+
+UnreadCountDto _$UnreadCountDtoFromJson(Map<String, dynamic> json) =>
+    UnreadCountDto(
+      unreadCount: (json['unread_count'] as num).toInt(),
+    );
+
+Map<String, dynamic> _$UnreadCountDtoToJson(UnreadCountDto instance) =>
+    <String, dynamic>{
+      'unread_count': instance.unreadCount,
+    };
