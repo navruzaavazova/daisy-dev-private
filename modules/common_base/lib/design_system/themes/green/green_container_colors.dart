@@ -60,4 +60,16 @@ class GreenContainerColors extends ContainerColors {
 
   @override
   Color get secondaryBorder => DaisyThemeColors.secondary500;
+
+  @override
+  Color get purple50 => DaisyThemeColors.purple50;
+
+  @override
+  Color get staticPurple => DaisyThemeColors.staticPurple;
+
+  @override
+  Color get purple30 => DaisyThemeColors.purple30;
+
+  @override
+  Color get green100 => DaisyThemeColors.green100;
 }

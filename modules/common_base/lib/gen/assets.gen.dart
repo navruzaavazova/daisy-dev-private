@@ -841,6 +841,10 @@ class $AssetsImagesGen {
   AssetGenImage get relaxDark =>
       const AssetGenImage('assets/images/relax_dark.png');
 
+  /// File path: assets/images/relax_stats.png
+  AssetGenImage get relaxStats =>
+      const AssetGenImage('assets/images/relax_stats.png');
+
   /// File path: assets/images/relaxation_frame.png
   AssetGenImage get relaxationFrame =>
       const AssetGenImage('assets/images/relaxation_frame.png');
@@ -946,6 +950,7 @@ class $AssetsImagesGen {
     pairKeyLogo,
     relax,
     relaxDark,
+    relaxStats,
     relaxationFrame,
     settingImage,
     smartWatch,

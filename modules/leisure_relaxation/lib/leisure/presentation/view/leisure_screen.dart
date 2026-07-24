@@ -1,5 +1,4 @@
 import 'package:actions/actions.dart';
-import 'package:ai_assistant/ai_assistant.dart';
 import 'package:common_base/common_base.dart';
 import 'package:flutter/material.dart';
 import 'package:leisure_relaxation/leisure_relaxation.dart';
@@ -16,92 +15,38 @@ class LeisureScreen extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final color = context.themes.colors;
-    final asset = Assets.icons;
     final locale = context.appLocale;
     return Scaffold(
-      backgroundColor: color.bgColors.bgCadmiumGreen,
-      body: Padding(
-        padding: EdgeInsets.symmetric(
-          vertical: 10.h,
-          horizontal: 10.w,
-        ),
-        child: Column(
-          spacing: 10.h,
-          children: [
-            CommonContainer(
-              borderRadius: 15.r,
-              borderColor: color.containerColors.greenBorderColor.withValues(
-                alpha: 0.7,
-              ),
-              bgColor: color.containerColors.bgColor,
-              child: LeisureDashboard(),
-            ),
-            CommonContainer(
-              borderRadius: 15.r,
-              borderColor: color.containerColors.greenBorderColor.withValues(
-                alpha: 0.7,
-              ),
-              bgColor: color.containerColors.bgColor,
-              child: LeisureBalance(),
-            ),
-            DiScopeWidget(
-              module: module,
-              child: BlocDisposer<GetActivitiesBloc>(
-                create: (context) => module.get<GetActivitiesBloc>(),
-                builder: (_, bloc) {
-                  return BlocProvider<GetActivitiesBloc>(
-                    create: (_) => bloc,
-                    child: LeisureLatestActivities(
-                      router: router,
-                      onTap: () => router
-                          .navigateToLeisureActivity(
-                        context: context,
-                        categoryId: 4,
-                        categoryName: locale.leisure,
-                      )
-                          .then((_) {
-                        LeisureRefreshController(context).reloadAll();
-                      }),
-                    ),
-                  );
-                },
-              ),
-            ),
-          ],
-        ),
+      backgroundColor: color.bgColors.bgWhite,
+      appBar: MainTopBar(
+        title: locale.relaxation,
+        isNotificationEnabled: true,
       ),
-      floatingActionButton: Padding(
-        padding: EdgeInsetsGeometry.only(
-          bottom: 55.h,
-        ),
-        child: FloatingActionButton(
-          onPressed: () => router
-              .navigateToEvents(
-            categoryName: locale.leisure,
-            context: context,
-            categoryId: 1,
-          )
-              .then((_) {
-            LeisureRefreshController(context).reloadAll();
-          }),
-          backgroundColor: color.button.bgSecondary,
-          shape: CircleBorder(),
-          child: asset.plus.svg(
-            width: 24.w,
-            height: 24.h,
-            color: color.button.bgPrimary,
+      body: SafeArea(
+        child: Padding(
+          padding: EdgeInsets.symmetric(
+            vertical: 22.h,
+            horizontal: 20.w,
+          ),
+          child: SingleChildScrollView(
+            child: Column(
+              spacing: 30.h,
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                const RelaxedHours(
+                  hours: 2,
+                  minutes: 12,
+                ),
+                const TimesWidget(
+                  time: TimesModel(
+                    activeTimeMinutes: 12,
+                    leisureTimeMinutes: 12,
+                  ),
+                )
+              ],
+            ),
           ),
         ),
-      ),
-      bottomSheet: Container(
-        color: color.bgColors.bgCadmiumGreen,
-        padding: EdgeInsets.only(
-          left: 10.w,
-          right: 10.w,
-          top: 5.h,
-          bottom: 20.h,
-        ),
-        child: const AssistantTextField(),
       ),
     );
   }

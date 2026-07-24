@@ -216,4 +216,15 @@ class Formatter {
     final nowUtc = DateTime.now().toUtc();
     return DateTime.utc(nowUtc.year, nowUtc.month, nowUtc.day);
   }
+
+  static String formatNumber(double value) {
+    if (value % 1 == 0) {
+      return value.toStringAsFixed(0);
+    }
+    return value.toStringAsFixed(1);
+  }
+
+  static String formatDistance(double value) {
+    return value.toStringAsFixed(2);
+  }
 }

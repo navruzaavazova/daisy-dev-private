@@ -11,10 +11,28 @@ class L10nEn extends L10n {
   L10nEn([String locale = 'en']) : super(locale);
 
   @override
-  String get leisure => 'Leisure & Relaxation';
+  String get relaxation => 'relaxation';
 
   @override
-  String get restTime => 'Rest time';
+  String get relaxedHours => 'Relaxed Hours';
+
+  @override
+  String get productiveTime => 'Productive time';
+
+  @override
+  String get leisureTime => 'Leisure Time of day';
+
+  @override
+  String get hr => 'hr';
+
+  @override
+  String get min => 'min';
+
+  @override
+  String get hR => 'Hr';
+
+  @override
+  String get mIN => 'Min';
 
   @override
   String get week => 'Week';
@@ -53,6 +71,9 @@ class L10nEn extends L10n {
   String get hour => 'hour';
 
   @override
+  String get hours => 'hours';
+
+  @override
   String get ago => 'ago..';
 
   @override
@@ -62,14 +83,47 @@ class L10nEn extends L10n {
   String get day => 'day';
 
   @override
-  String get addActivity => 'Add activity';
+  String get to => 'To';
 
   @override
-  String get allActivity => 'All activity';
+  String get am => 'Am';
+
+  @override
+  String get pm => 'Pm';
+
+  @override
+  String get more => 'More';
+
+  @override
+  String get lifeBalance => 'Life Balance';
+
+  @override
+  String get improvements => 'Improvements';
+
+  @override
+  String get daily => 'Daily';
+
+  @override
+  String get addPastActivity => 'Add Past Activity';
+
+  @override
+  String get all => 'All';
+
+  @override
+  String get asOf => 'as of';
 
   @override
   String get edit => 'Edit';
 
   @override
   String get remove => 'Remove';
+
+  @override
+  String get howToImprove => 'How to improve?';
+
+  @override
+  String get monthlyRelaxedHours => 'Monthly Relaxed hours';
+
+  @override
+  String get saved => 'saved';
 }

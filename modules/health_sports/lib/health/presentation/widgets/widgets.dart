@@ -1,7 +1,6 @@
 export 'fit_container.dart';
 export 'fit_icon.dart';
 export 'fit_activities.dart';
-export 'metric_rich_text.dart';
 export 'health_bg.dart';
 export 'heart_blood.dart';
 export 'energy_indicator.dart';

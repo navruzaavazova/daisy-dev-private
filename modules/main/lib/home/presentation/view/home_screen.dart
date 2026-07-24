@@ -396,9 +396,8 @@ class _HomeScreenState extends State<HomeScreen> {
 
                             SizedBox(height: 12.h),
                             DashboardIndicatorButton(
-                              comingSoon: true,
-                              comingSoonLabel: locale.comingSoon,
-                              onPressed: () {},
+
+                              onPressed: () => widget.router.navigateToLeisure(context),
                               percent: _percentFor(relaxStat),
                               color: color.button.blueDash.withValues(alpha: 0.5),
                               height: 98.h,

@@ -94,17 +94,53 @@ abstract class L10n {
   /// A list of this localizations delegate's supported locales.
   static const List<Locale> supportedLocales = <Locale>[Locale('en')];
 
-  /// No description provided for @leisure.
+  /// No description provided for @relaxation.
   ///
   /// In en, this message translates to:
-  /// **'Leisure & Relaxation'**
-  String get leisure;
+  /// **'relaxation'**
+  String get relaxation;
 
-  /// No description provided for @restTime.
+  /// No description provided for @relaxedHours.
   ///
   /// In en, this message translates to:
-  /// **'Rest time'**
-  String get restTime;
+  /// **'Relaxed Hours'**
+  String get relaxedHours;
+
+  /// No description provided for @productiveTime.
+  ///
+  /// In en, this message translates to:
+  /// **'Productive time'**
+  String get productiveTime;
+
+  /// No description provided for @leisureTime.
+  ///
+  /// In en, this message translates to:
+  /// **'Leisure Time of day'**
+  String get leisureTime;
+
+  /// No description provided for @hr.
+  ///
+  /// In en, this message translates to:
+  /// **'hr'**
+  String get hr;
+
+  /// No description provided for @min.
+  ///
+  /// In en, this message translates to:
+  /// **'min'**
+  String get min;
+
+  /// No description provided for @hR.
+  ///
+  /// In en, this message translates to:
+  /// **'Hr'**
+  String get hR;
+
+  /// No description provided for @mIN.
+  ///
+  /// In en, this message translates to:
+  /// **'Min'**
+  String get mIN;
 
   /// No description provided for @week.
   ///
@@ -178,6 +214,12 @@ abstract class L10n {
   /// **'hour'**
   String get hour;
 
+  /// No description provided for @hours.
+  ///
+  /// In en, this message translates to:
+  /// **'hours'**
+  String get hours;
+
   /// No description provided for @ago.
   ///
   /// In en, this message translates to:
@@ -196,17 +238,65 @@ abstract class L10n {
   /// **'day'**
   String get day;
 
-  /// No description provided for @addActivity.
+  /// No description provided for @to.
   ///
   /// In en, this message translates to:
-  /// **'Add activity'**
-  String get addActivity;
+  /// **'To'**
+  String get to;
 
-  /// No description provided for @allActivity.
+  /// No description provided for @am.
   ///
   /// In en, this message translates to:
-  /// **'All activity'**
-  String get allActivity;
+  /// **'Am'**
+  String get am;
+
+  /// No description provided for @pm.
+  ///
+  /// In en, this message translates to:
+  /// **'Pm'**
+  String get pm;
+
+  /// No description provided for @more.
+  ///
+  /// In en, this message translates to:
+  /// **'More'**
+  String get more;
+
+  /// No description provided for @lifeBalance.
+  ///
+  /// In en, this message translates to:
+  /// **'Life Balance'**
+  String get lifeBalance;
+
+  /// No description provided for @improvements.
+  ///
+  /// In en, this message translates to:
+  /// **'Improvements'**
+  String get improvements;
+
+  /// No description provided for @daily.
+  ///
+  /// In en, this message translates to:
+  /// **'Daily'**
+  String get daily;
+
+  /// No description provided for @addPastActivity.
+  ///
+  /// In en, this message translates to:
+  /// **'Add Past Activity'**
+  String get addPastActivity;
+
+  /// No description provided for @all.
+  ///
+  /// In en, this message translates to:
+  /// **'All'**
+  String get all;
+
+  /// No description provided for @asOf.
+  ///
+  /// In en, this message translates to:
+  /// **'as of'**
+  String get asOf;
 
   /// No description provided for @edit.
   ///
@@ -219,6 +309,24 @@ abstract class L10n {
   /// In en, this message translates to:
   /// **'Remove'**
   String get remove;
+
+  /// No description provided for @howToImprove.
+  ///
+  /// In en, this message translates to:
+  /// **'How to improve?'**
+  String get howToImprove;
+
+  /// No description provided for @monthlyRelaxedHours.
+  ///
+  /// In en, this message translates to:
+  /// **'Monthly Relaxed hours'**
+  String get monthlyRelaxedHours;
+
+  /// No description provided for @saved.
+  ///
+  /// In en, this message translates to:
+  /// **'saved'**
+  String get saved;
 }
 
 class _L10nDelegate extends LocalizationsDelegate<L10n> {

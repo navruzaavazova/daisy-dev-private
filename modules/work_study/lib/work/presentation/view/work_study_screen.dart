@@ -3,11 +3,8 @@ import 'package:common_base/common_base.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_slidable/flutter_slidable.dart';
 import 'package:intl/intl.dart';
-import 'package:work_study/work/presentation/bloc/bloc.dart';
-import 'package:work_study/work/presentation/widgets/widgets.dart';
+import 'package:work_study/work_study.dart';
 
-import '../../../localization/locale.dart';
-import '../router/work_study_router.dart';
 
 class WorkStudyScreen extends StatefulWidget {
   const WorkStudyScreen({
@@ -390,4 +387,3 @@ class _BarsCard extends StatelessWidget {
     );
   }
 }
-

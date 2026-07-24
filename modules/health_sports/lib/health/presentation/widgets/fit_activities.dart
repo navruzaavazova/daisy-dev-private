@@ -72,7 +72,7 @@ class FitActivities extends StatelessWidget {
                     MetricRichText(
                       parts: [
                         MetricTextPart(
-                          text: _formatNumber(bm ?? _defaultBm),
+                          text: Formatter.formatNumber(bm ?? _defaultBm),
                           style: valueStyle,
                         ),
                         MetricTextPart(text: locale.bm, style: unitStyle),
@@ -82,7 +82,7 @@ class FitActivities extends StatelessWidget {
                     MetricRichText(
                       parts: [
                         MetricTextPart(
-                          text: _formatNumber(tempo ?? _defaultTempo),
+                          text: Formatter.formatNumber(tempo ?? _defaultTempo),
                           style: valueStyle,
                         ),
                         MetricTextPart(text: tempoUnit, style: unitStyle),
@@ -152,7 +152,7 @@ class FitActivities extends StatelessWidget {
                           mainAxisAlignment: MainAxisAlignment.start,
                           children: [
                             Text(
-                              _formatNumber(kcal ?? _defaultKcal),
+                              Formatter.formatNumber(kcal ?? _defaultKcal),
                               style: valueStyle.copyWith(
                                 fontSize: 16.sp,
                               ),
@@ -193,7 +193,7 @@ class FitActivities extends StatelessWidget {
                             MetricRichText(
                               parts: [
                                 MetricTextPart(
-                                  text: _formatDistance(
+                                  text: Formatter.formatDistance(
                                     isMeters == true
                                         ? (distance ?? _defaultDistance) * 0.000621371
                                         : (distance ?? _defaultDistance),
@@ -207,7 +207,7 @@ class FitActivities extends StatelessWidget {
                             Column(
                               children: [
                                 Text(
-                                  _formatNumber(kcal ?? _defaultKcal),
+                                  Formatter.formatNumber(kcal ?? _defaultKcal),
                                   style: valueStyle.copyWith(
                                     fontSize: 12.sp,
                                   ),
@@ -233,7 +233,7 @@ class FitActivities extends StatelessWidget {
                               crossAxisAlignment: CrossAxisAlignment.start,
                               children: [
                                 Text(
-                                  _formatNumber(steps ?? _defaultSteps),
+                                  Formatter.formatNumber(steps ?? _defaultSteps),
                                   style: valueStyle.copyWith(
                                     fontSize: 24.sp,
                                   ),
@@ -263,14 +263,5 @@ class FitActivities extends StatelessWidget {
     );
   }
 
-  String _formatNumber(double value) {
-    if (value % 1 == 0) {
-      return value.toStringAsFixed(0);
-    }
-    return value.toStringAsFixed(1);
-  }
 
-  String _formatDistance(double value) {
-    return value.toStringAsFixed(2);
-  }
 }

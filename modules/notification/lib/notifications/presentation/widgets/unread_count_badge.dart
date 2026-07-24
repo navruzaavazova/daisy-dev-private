@@ -132,7 +132,7 @@ class _UnreadCountBell extends StatelessWidget {
       child: Stack(
         clipBehavior: Clip.none,
         children: [
-          Assets.icons.icBell.svg(
+          Assets.icons.workNotificationRed.svg(
             width: 22.w,
             height: 22.h,
           ),
