@@ -3,58 +3,63 @@ import 'package:flutter/material.dart' show TimeOfDay;
 
 class RelaxData extends FlowData {
   const RelaxData({
-    this.habitName,
+    this.title,
     this.date,
     this.timeFrom,
     this.timeTo,
+    this.subCategory,
     this.notes,
     this.source = InputSource.keyboard,
   });
 
-  final String? habitName;
+  final String? title;
   final DateTime? date;
   final TimeOfDay? timeFrom;
   final TimeOfDay? timeTo;
+  final String? subCategory;
   final String? notes;
 
   @override
   final InputSource source;
 
   RelaxData copyWith({
-    String? habitName,
+    String? title,
     DateTime? date,
     TimeOfDay? timeFrom,
     TimeOfDay? timeTo,
+    final String? subCategory,
     String? notes,
     InputSource? source,
   }) =>
       RelaxData(
-        habitName: habitName ?? this.habitName,
+        title: title ?? this.title,
         date: date ?? this.date,
         timeFrom: timeFrom ?? this.timeFrom,
         timeTo: timeTo ?? this.timeTo,
         notes: notes ?? this.notes,
+        subCategory: subCategory ?? this.subCategory,
         source: source ?? this.source,
       );
 
   @override
-  bool get isComplete =>
-      habitName != null && date != null && timeFrom != null && timeTo != null;
+  bool get isComplete => title != null && date != null && timeFrom != null && timeTo != null;
 
   @override
   List<String> get missingRequiredStepIds => [
-        if (habitName == null) 'relax.habit_name',
+        if (title == null) 'relax.title',
         if (date == null) 'relax.date',
+        if(subCategory == null) 'relax.subCategory',
         if (timeFrom == null || timeTo == null) 'relax.time_range',
       ];
 
   @override
   Map<String, dynamic> toJson() => {
         'category': 'relax',
-        'habit_name': habitName,
+        'title': title,
         'date': date?.toIso8601String().split('T').first,
         'time_from': _formatTime(timeFrom),
         'time_to': _formatTime(timeTo),
+        'subCategory': subCategory,
         'notes': notes,
         'source': source.name,
       };

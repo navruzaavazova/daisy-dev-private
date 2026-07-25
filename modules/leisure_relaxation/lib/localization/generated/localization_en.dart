@@ -126,4 +126,25 @@ class L10nEn extends L10n {
 
   @override
   String get saved => 'saved';
+
+  @override
+  String get dailyHealth => 'Daily Health';
+
+  @override
+  String get reading => 'Reading';
+
+  @override
+  String get entertainment => 'Entertainment';
+
+  @override
+  String get gaming => 'Gaming';
+
+  @override
+  String get travel => 'Travel';
+
+  @override
+  String get noActivitiesTitle => 'No activities yet';
+
+  @override
+  String get noActivitiesMessage => 'Your leisure activities will show up here';
 }

@@ -42,7 +42,10 @@ class LeisureScreen extends StatelessWidget {
                     activeTimeMinutes: 12,
                     leisureTimeMinutes: 12,
                   ),
-                )
+                ),
+                DailyHealth(
+                  onMore: () => router.navigateToLeisureActivities(context),
+                ),
               ],
             ),
           ),

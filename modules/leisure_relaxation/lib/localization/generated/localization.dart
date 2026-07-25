@@ -327,6 +327,48 @@ abstract class L10n {
   /// In en, this message translates to:
   /// **'saved'**
   String get saved;
+
+  /// No description provided for @dailyHealth.
+  ///
+  /// In en, this message translates to:
+  /// **'Daily Health'**
+  String get dailyHealth;
+
+  /// No description provided for @reading.
+  ///
+  /// In en, this message translates to:
+  /// **'Reading'**
+  String get reading;
+
+  /// No description provided for @entertainment.
+  ///
+  /// In en, this message translates to:
+  /// **'Entertainment'**
+  String get entertainment;
+
+  /// No description provided for @gaming.
+  ///
+  /// In en, this message translates to:
+  /// **'Gaming'**
+  String get gaming;
+
+  /// No description provided for @travel.
+  ///
+  /// In en, this message translates to:
+  /// **'Travel'**
+  String get travel;
+
+  /// No description provided for @noActivitiesTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'No activities yet'**
+  String get noActivitiesTitle;
+
+  /// No description provided for @noActivitiesMessage.
+  ///
+  /// In en, this message translates to:
+  /// **'Your leisure activities will show up here'**
+  String get noActivitiesMessage;
 }
 
 class _L10nDelegate extends LocalizationsDelegate<L10n> {

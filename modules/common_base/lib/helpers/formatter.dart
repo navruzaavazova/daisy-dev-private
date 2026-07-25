@@ -142,6 +142,9 @@ class Formatter {
 
   static DateFormat get hM => DateFormat.Hm();
 
+  /// 12-hour clock, e.g. "2:30 PM".
+  static DateFormat get hMmA => DateFormat('h:mm a', 'en');
+
   static DateFormat llll(String locale) => DateFormat('LLLL', locale);
 
   static DateFormat dMMMMyyyy(String locale) =>

@@ -38,6 +38,13 @@
   "remove": "Remove",
   "howToImprove": "How to improve?",
   "monthlyRelaxedHours": "Monthly Relaxed hours",
-  "saved": "saved"
+  "saved": "saved",
+  "dailyHealth": "Daily Health",
+  "reading": "Reading",
+  "entertainment": "Entertainment",
+  "gaming": "Gaming",
+  "travel": "Travel",
+  "noActivitiesTitle": "No activities yet",
+  "noActivitiesMessage": "Your leisure activities will show up here"
 
 }
