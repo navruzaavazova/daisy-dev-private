@@ -1,5 +1,5 @@
 {
-  "dart.flutterSdkPath": ".fvm/flutter_sdk",
+  "dart.flutterSdkPath": ".fvm/versions/3.35.0",
   "dart.lineLength": 100,
   "dart.flutterRunAdditionalArgs": [
     "--dart-define-from-file=secrets.json"

@@ -44,7 +44,7 @@ class RelaxFlowDefinition extends FlowDefinition<RelaxData> {
     Object payload,
   ) =>
       switch (step) {
-        HabitNameStep() => current.copyWith(habitName: payload as String),
+        HabitNameStep() => current.copyWith(title: payload as String),
         RelaxDateStep() => current.copyWith(date: payload as DateTime),
         TimeRangeStep() => () {
             final r = payload as TimeRange;
@@ -70,7 +70,7 @@ class RelaxFlowDefinition extends FlowDefinition<RelaxData> {
 
   @override
   bool canEnter(FlowStep step, RelaxData data) => switch (step) {
-        HabitNameStep() => data.habitName == null,
+        HabitNameStep() => data.title == null,
         RelaxDateStep() => data.date == null,
         TimeRangeStep() => data.timeFrom == null || data.timeTo == null,
         RelaxNotesStep() => true,
@@ -105,7 +105,7 @@ class RelaxFlowDefinition extends FlowDefinition<RelaxData> {
           ),
         RelaxDateStep() => StepConfig(
             question: 'When do you want to do it?',
-            hint: data.habitName,
+            hint: data.title,
           ),
         TimeRangeStep() => const StepConfig(
             question: 'From when to when?',

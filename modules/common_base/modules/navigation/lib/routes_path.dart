@@ -3,7 +3,6 @@ abstract class RoutesPath {
   static const String signIn = '/signIn';
   static const String signUp = '/signUp';
   static const String start = '/start';
-  static const String welcomeSign = '/welcomeSign';
   static const String createAccount = '/createAccount';
   static const String backAgain = '/backAgain';
 
