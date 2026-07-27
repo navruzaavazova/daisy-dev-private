@@ -16,8 +16,21 @@ class LeisureScreen extends StatelessWidget {
   Widget build(BuildContext context) {
     final color = context.themes.colors;
     final locale = context.appLocale;
+    final icon = Assets.icons;
     return Scaffold(
       backgroundColor: color.bgColors.bgWhite,
+      // Mic straight into the relax flow — the same affordance the home screen
+      // uses, tinted dark so it reads on this screen's white background.
+      floatingActionButton: RoundButton(
+        idleColor: color.button.bgDark200,
+        onTap: () => router.navigateToRelaxInteraction(context),
+        child: icon.icMic01.svg(
+          width: 18.w,
+          height: 18.h,
+          color: color.textColors.textWhite,
+        ),
+      ),
+      floatingActionButtonLocation: FloatingActionButtonLocation.endFloat,
       appBar: MainTopBar(
         title: locale.relaxation,
         isNotificationEnabled: true,

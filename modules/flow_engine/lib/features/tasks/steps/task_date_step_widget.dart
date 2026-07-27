@@ -50,15 +50,13 @@ class TaskDateStepWidget extends StatelessWidget {
                         children: [
                           Text(
                             'Select Task Date', //TODO (rahim): localize this string
-                            style: ctx.themes.textStyles.heading.sbHead16
-                                .copyWith(
+                            style: ctx.themes.textStyles.heading.sbHead16.copyWith(
                               color: ctx.themes.colors.textColors.textGrey900,
                             ),
                           ),
                           Text(
                             'You can Select Date', //TODO(rahim): localize this string
-                            style: ctx.themes.textStyles.body.sfRBody14
-                                .copyWith(
+                            style: ctx.themes.textStyles.body.sfRBody14.copyWith(
                               color: ctx.themes.colors.textColors.textGrey900,
                             ),
                           ),
@@ -77,8 +75,7 @@ class TaskDateStepWidget extends StatelessWidget {
                         padding: EdgeInsets.symmetric(vertical: 10.h),
                         child: CustomCalendar(
                           initialDate: selected,
-                          onDateSelected: (date) =>
-                              setState(() => selected = date),
+                          onDateSelected: (date) => setState(() => selected = date),
                         ),
                       ),
                     ),
@@ -108,9 +105,13 @@ class TaskDateStepWidget extends StatelessWidget {
       crossAxisAlignment: CrossAxisAlignment.stretch,
       mainAxisSize: MainAxisSize.min,
       children: [
-        Text(ctx.config.question, style: context.themes.textStyles.body.sfRBody26.copyWith(
-          color: context.themes.colors.petalColors.petal20,
-        ), textAlign: TextAlign.center,),
+        Text(
+          ctx.config.question,
+          style: context.themes.textStyles.body.sfRBody26.copyWith(
+            color: context.themes.colors.petalColors.petal20,
+          ),
+          textAlign: TextAlign.center,
+        ),
         SizedBox(height: 32.h),
         Wrap(
           alignment: WrapAlignment.center,

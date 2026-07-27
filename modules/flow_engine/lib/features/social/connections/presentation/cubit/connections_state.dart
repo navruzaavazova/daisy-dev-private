@@ -23,8 +23,7 @@ class ConnectionsState {
   /// visible and shows a trailing spinner instead of a full-screen loader.
   final bool isLoadingMore;
 
-  bool get isInitialLoading =>
-      status == Statuses.loading && connections.isEmpty;
+  bool get isInitialLoading => status == Statuses.loading && connections.isEmpty;
   bool get isEmpty => status == Statuses.success && connections.isEmpty;
   bool get hasError => status == Statuses.error;
 

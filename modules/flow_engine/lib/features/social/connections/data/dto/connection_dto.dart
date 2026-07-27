@@ -18,9 +18,8 @@ class ConnectionDto {
         type: json['type'] as String?,
         typeDisplay: json['type_display'] as String?,
         interactionScore: (json['interaction_score'] as num?)?.toInt(),
-        lastContactedAt: json['last_contacted_at'] == null
-            ? null
-            : DateTime.tryParse(json['last_contacted_at'] as String),
+        lastContactedAt:
+            json['last_contacted_at'] == null ? null : DateTime.tryParse(json['last_contacted_at'] as String),
         notes: json['notes'] as String?,
       );
 

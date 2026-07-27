@@ -5,8 +5,7 @@ import 'package:flow_engine/features/social/groups/domain/repository/groups_repo
 /// Wraps the repo call in the shared [UseCase] so errors surface as
 /// `Result.failure(Failure)` — same contract as [GetConnectionsUseCase].
 class GetGroupsUseCase extends UseCase<List<SocialGroup>, NoParams> {
-  const GetGroupsUseCase({required GroupsRepository repository})
-      : _repository = repository;
+  const GetGroupsUseCase({required GroupsRepository repository}) : _repository = repository;
 
   final GroupsRepository _repository;
 

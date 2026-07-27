@@ -70,7 +70,7 @@ class AIQuicker extends StatelessWidget {
               image: image.workDark,
             ),
             QuickerButton(
-              onPressed: goVoice,
+              onPressed: () => goCategory(CategoryId.relax),
               title: locale.relax,
               image: image.relaxDark,
             ),

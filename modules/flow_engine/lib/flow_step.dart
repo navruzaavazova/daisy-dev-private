@@ -19,6 +19,7 @@ class StepConfig {
     this.showSkip = false,
     this.showBack = true,
     this.hidesPetal = false,
+    this.hidesKeyboardToggle = false,
     this.extras = const {},
   });
 
@@ -33,6 +34,11 @@ class StepConfig {
   /// panes, focused text-entry steps). Default behavior keeps the petal
   /// visible at its natural size.
   final bool hidesPetal;
+
+  /// When true, the bottom bar drops its keyboard toggle and leaves the mic as
+  /// the only input affordance. For steps that already own their text field or
+  /// pickers, the toggle's separate text mode is redundant.
+  final bool hidesKeyboardToggle;
 
   final Map<String, Object> extras;
 }

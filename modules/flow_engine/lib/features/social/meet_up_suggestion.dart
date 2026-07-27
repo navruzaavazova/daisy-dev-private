@@ -8,18 +8,12 @@ import 'package:flutter/material.dart';
 /// depend on `family_relationships`. Each entry carries its own accent [color]
 /// so the chips render in the designer's per-category colours.
 enum MeetUpSuggestion {
-  coffeeShop('Coffee Shop', 'coffee_shop', Icons.local_cafe_outlined,
-      'Meeting at a coffee shop', Color(0xFF6E6E73)),
-  restaurant('Restaurant', 'restaurant', Icons.restaurant_outlined,
-      'Dine at a restaurant', Color(0xFF5B5BD6)),
-  videoCall('Video Call', 'video_call', Icons.videocam_outlined,
-      'Catch up over a video call', Color(0xFF2F6BFF)),
-  park('Park', 'park', Icons.park_outlined, 'Meet up at the park',
-      Color(0xFF1F9D55)),
-  game('Game', 'game', Icons.sports_esports_outlined, 'Play a game together',
-      Color(0xFF1C1C1E)),
-  travel('Travel', 'travel', Icons.flight_outlined, 'Plan a trip together',
-      Color(0xFF1C1C1E));
+  coffeeShop('Coffee Shop', 'coffee_shop', Icons.local_cafe_outlined, 'Meeting at a coffee shop', Color(0xFF6E6E73)),
+  restaurant('Restaurant', 'restaurant', Icons.restaurant_outlined, 'Dine at a restaurant', Color(0xFF5B5BD6)),
+  videoCall('Video Call', 'video_call', Icons.videocam_outlined, 'Catch up over a video call', Color(0xFF2F6BFF)),
+  park('Park', 'park', Icons.park_outlined, 'Meet up at the park', Color(0xFF1F9D55)),
+  game('Game', 'game', Icons.sports_esports_outlined, 'Play a game together', Color(0xFF1C1C1E)),
+  travel('Travel', 'travel', Icons.flight_outlined, 'Plan a trip together', Color(0xFF1C1C1E));
 
   const MeetUpSuggestion(
     this.label,

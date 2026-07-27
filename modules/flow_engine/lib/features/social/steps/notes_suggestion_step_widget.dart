@@ -25,8 +25,7 @@ class NotesSuggestionStepWidget extends StatefulWidget {
   final FlowStepContext ctx;
 
   @override
-  State<NotesSuggestionStepWidget> createState() =>
-      _NotesSuggestionStepWidgetState();
+  State<NotesSuggestionStepWidget> createState() => _NotesSuggestionStepWidgetState();
 }
 
 class _NotesSuggestionStepWidgetState extends State<NotesSuggestionStepWidget>
@@ -99,8 +98,7 @@ class _NotesSuggestionStepWidgetState extends State<NotesSuggestionStepWidget>
         _selected = suggestion;
         _controller
           ..text = suggestion.description
-          ..selection =
-              TextSelection.collapsed(offset: suggestion.description.length);
+          ..selection = TextSelection.collapsed(offset: suggestion.description.length);
       }
     });
   }
@@ -185,15 +183,13 @@ class _NotesField extends StatelessWidget {
               minLines: 1,
               maxLines: 4,
               textCapitalization: TextCapitalization.sentences,
-              style: context.themes.textStyles.body.rBody16
-                  .copyWith(color: colors.textColors.textStaticBlack),
+              style: context.themes.textStyles.body.rBody16.copyWith(color: colors.textColors.textStaticBlack),
               decoration: InputDecoration(
                 isCollapsed: true,
                 contentPadding: EdgeInsets.symmetric(vertical: 18.h),
                 border: InputBorder.none,
                 hintText: hintText,
-                hintStyle: context.themes.textStyles.body.rBody16
-                    .copyWith(color: colors.textColors.textGrey700),
+                hintStyle: context.themes.textStyles.body.rBody16.copyWith(color: colors.textColors.textGrey700),
               ),
             ),
           ),

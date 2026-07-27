@@ -11,8 +11,7 @@ class LocationStepWidget extends StatefulWidget {
   State<LocationStepWidget> createState() => _LocationStepWidgetState();
 }
 
-class _LocationStepWidgetState extends State<LocationStepWidget>
-    with StepSubmitBinding<LocationStepWidget> {
+class _LocationStepWidgetState extends State<LocationStepWidget> with StepSubmitBinding<LocationStepWidget> {
   final _controller = TextEditingController();
 
   @override
@@ -22,8 +21,7 @@ class _LocationStepWidgetState extends State<LocationStepWidget>
   bool get canStepSubmit => _controller.text.trim().isNotEmpty;
 
   @override
-  void submitStep() =>
-      widget.ctx.onSubmit(_controller.text, source: InputSource.keyboard);
+  void submitStep() => widget.ctx.onSubmit(_controller.text, source: InputSource.keyboard);
 
   @override
   void initState() {

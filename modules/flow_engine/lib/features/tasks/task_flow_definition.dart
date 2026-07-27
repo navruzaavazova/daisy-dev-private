@@ -43,8 +43,7 @@ class TaskFlowDefinition extends FlowDefinition<TaskData> {
   TaskData get initialData => const TaskData();
 
   @override
-  TaskData onStepCompleted(FlowStep step, TaskData current, Object payload) =>
-      switch (step) {
+  TaskData onStepCompleted(FlowStep step, TaskData current, Object payload) => switch (step) {
         TitleStep() => current.copyWith(title: payload as String),
         DueDateStep() => current.copyWith(dueDate: payload as DateTime),
         TaskTimeStep() => current.copyWith(

@@ -3,8 +3,7 @@ import 'package:flow_engine/features/social/groups/domain/models/social_group.da
 import 'package:flow_engine/features/social/groups/domain/repository/groups_repository.dart';
 
 class GroupsRepositoryImpl implements GroupsRepository {
-  const GroupsRepositoryImpl({required GroupsRemoteDataSource remoteDataSource})
-      : _remoteDataSource = remoteDataSource;
+  const GroupsRepositoryImpl({required GroupsRemoteDataSource remoteDataSource}) : _remoteDataSource = remoteDataSource;
 
   final GroupsRemoteDataSource _remoteDataSource;
 

@@ -14,8 +14,7 @@ class ContactStepWidget extends StatefulWidget {
   State<ContactStepWidget> createState() => _ContactStepWidgetState();
 }
 
-class _ContactStepWidgetState extends State<ContactStepWidget>
-    with StepSubmitBinding<ContactStepWidget> {
+class _ContactStepWidgetState extends State<ContactStepWidget> with StepSubmitBinding<ContactStepWidget> {
   late final ConnectionsCubit _cubit;
   final ScrollController _scrollController = ScrollController();
 
@@ -31,8 +30,7 @@ class _ContactStepWidgetState extends State<ContactStepWidget>
   @override
   void submitStep() => _submit();
 
-  String? get _subcategory =>
-      widget.ctx.config.extras['subcategory'] as String?;
+  String? get _subcategory => widget.ctx.config.extras['subcategory'] as String?;
 
   /// Group chosen in the subcategory step — its members are the contacts.
   int? get _groupId {
@@ -73,8 +71,7 @@ class _ContactStepWidgetState extends State<ContactStepWidget>
     }
   }
 
-  bool _isSelected(ConnectionModel c) =>
-      _selected.any((x) => x.id == c.personId.toString());
+  bool _isSelected(ConnectionModel c) => _selected.any((x) => x.id == c.personId.toString());
 
   void _toggle(ConnectionModel c) {
     final id = c.personId.toString();
@@ -237,9 +234,7 @@ class _ConnectionTile extends StatelessWidget {
     final radius = BorderRadius.circular(18.r);
 
     return Material(
-      color: selected
-          ? colors.textColors.textBrand700.withValues(alpha: 0.08)
-          : colors.bgColors.bgWeak50,
+      color: selected ? colors.textColors.textBrand700.withValues(alpha: 0.08) : colors.bgColors.bgWeak50,
       borderRadius: radius,
       child: InkWell(
         onTap: onTap,
@@ -282,13 +277,9 @@ class _ConnectionTile extends StatelessWidget {
               ),
               SizedBox(width: 8.w),
               Icon(
-                selected
-                    ? Icons.check_circle_rounded
-                    : Icons.radio_button_unchecked,
+                selected ? Icons.check_circle_rounded : Icons.radio_button_unchecked,
                 size: 24.sp,
-                color: selected
-                    ? colors.textColors.textBrand700
-                    : colors.textColors.textGrey700,
+                color: selected ? colors.textColors.textBrand700 : colors.textColors.textGrey700,
               ),
             ],
           ),
@@ -304,16 +295,11 @@ class _Avatar extends StatelessWidget {
   final ConnectionModel connection;
 
   String get _initials {
-    if(connection.name.isEmpty) return '?';
-    final parts = connection.name
-        .trim()
-        .split(' ')
-        .where((p) => p.isNotEmpty)
-        .toList();
+    if (connection.name.isEmpty) return '?';
+    final parts = connection.name.trim().split(' ').where((p) => p.isNotEmpty).toList();
     if (parts.isEmpty) return '?';
     if (parts.length == 1) return parts.first.characters.first.toUpperCase();
-    return (parts.first.characters.first + parts.last.characters.first)
-        .toUpperCase();
+    return (parts.first.characters.first + parts.last.characters.first).toUpperCase();
   }
 
   @override
@@ -345,8 +331,7 @@ class _Avatar extends StatelessWidget {
                 height: size,
                 fit: BoxFit.cover,
                 errorBuilder: (_, __, ___) => fallback,
-                loadingBuilder: (context, child, progress) =>
-                    progress == null ? child : fallback,
+                loadingBuilder: (context, child, progress) => progress == null ? child : fallback,
               )
             : fallback,
       ),

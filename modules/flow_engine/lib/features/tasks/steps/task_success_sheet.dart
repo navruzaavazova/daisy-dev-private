@@ -30,7 +30,8 @@ class TaskSuccessSheet extends StatelessWidget {
         children: [
           const SuccessCheck(size: 75),
           RichText(
-            textAlign: TextAlign.center, text: TextSpan(
+            textAlign: TextAlign.center,
+            text: TextSpan(
               text: 'Your task has Successfully been added!\n\n', //TODO (rahim): localize this string
               style: textStyle.heading.cDRHead24.copyWith(
                 color: colors.textColors.textGrey900,
@@ -45,8 +46,9 @@ class TaskSuccessSheet extends StatelessWidget {
               ],
             ),
           ),
-          PrimarySolidButton(onPressed: () => Navigator.of(context).pop(), label:'Go to Work'//TODO (rahim): localize this string
-          ),
+          PrimarySolidButton(
+              onPressed: () => Navigator.of(context).pop(), label: 'Go to Work' //TODO (rahim): localize this string
+              ),
         ],
       ),
     );

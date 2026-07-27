@@ -49,8 +49,7 @@ class _InteractionView<D extends FlowData> extends StatefulWidget {
   State<_InteractionView<D>> createState() => _InteractionViewState<D>();
 }
 
-class _InteractionViewState<D extends FlowData>
-    extends State<_InteractionView<D>> with SingleTickerProviderStateMixin {
+class _InteractionViewState<D extends FlowData> extends State<_InteractionView<D>> with SingleTickerProviderStateMixin {
   FlowBloc<D>? _bloc;
   CategoryId? _categoryId;
   late final AnimationController _petalController;
@@ -267,7 +266,13 @@ class _InteractionViewState<D extends FlowData>
 
   // ── Flow → body wiring ──────────────────────────────────────────────────
 
+  // FlowIdle counts as "in a flow" too: once a bloc exists, idle is only ever
+  // transient — before `start()` lands, and for the frames between the back
+  // that emptied the stack and the pop that follows. Falling back to the
+  // listening shell there flashed "What would you like Daisy to help with?"
+  // on the way out.
   bool _hasFlow(FlowState<D> state) =>
+      state is FlowIdle<D> ||
       state is FlowActive<D> ||
       state is FlowReadyToConfirm<D> ||
       state is FlowSubmitting<D> ||
@@ -282,6 +287,14 @@ class _InteractionViewState<D extends FlowData>
         FlowActive<D>() => state.config.hidesPetal,
         FlowReadyToConfirm<D>() => true,
         FlowSubmitting<D>() => true,
+        _ => false,
+      };
+
+  /// Steps that own their text field or pickers can drop the bottom bar's
+  /// keyboard toggle via [StepConfig.hidesKeyboardToggle], leaving the mic as
+  /// the only bar affordance.
+  bool _hidesKeyboardToggle(FlowState<D> state) => switch (state) {
+        FlowActive<D>() => state.config.hidesKeyboardToggle,
         _ => false,
       };
 
@@ -305,9 +318,7 @@ class _InteractionViewState<D extends FlowData>
               onSubmit: (payload, {source = InputSource.keyboard}) =>
                   _bloc?.add(StepCompleted(payload, source: source)),
               onBack: () => _bloc?.add(const BackRequested()),
-              onSkip: state.currentStep.isOptional
-                  ? () => _bloc?.add(const StepSkipped())
-                  : null,
+              onSkip: state.currentStep.isOptional ? () => _bloc?.add(const StepSkipped()) : null,
               voiceTranscripts: ctx.read<ListeningCubit>().transcripts,
             ),
           ),
@@ -371,6 +382,7 @@ class _InteractionViewState<D extends FlowData>
               listeningState: listeningState,
               hasFlow: false,
               hidesPetal: false,
+              hidesKeyboardToggle: false,
               contentBuilder: null,
               onConfirmFlow: null,
             );
@@ -400,6 +412,7 @@ class _InteractionViewState<D extends FlowData>
                 listeningState: listeningState,
                 hasFlow: _hasFlow(state),
                 hidesPetal: _hidesPetal(state),
+                hidesKeyboardToggle: _hidesKeyboardToggle(state),
                 contentBuilder: () => KeyedSubtree(
                   key: ValueKey(_contentKey(state)),
                   child: _flowContent(fctx, state),
@@ -422,6 +435,7 @@ class _InteractionViewState<D extends FlowData>
     required ListeningState listeningState,
     required bool hasFlow,
     required bool hidesPetal,
+    required bool hidesKeyboardToggle,
     required Widget Function()? contentBuilder,
     required VoidCallback? onConfirmFlow,
   }) {
@@ -438,8 +452,7 @@ class _InteractionViewState<D extends FlowData>
     final raiseBottomBar = keyboardInset > 0;
     // Reserve room so the pane never sits under the bar: above keyboard + bar
     // when raised, else just the bar.
-    final centerPaneBottomPadding =
-        raiseBottomBar ? keyboardInset + _kBottomBarHeight : _kBottomBarHeight;
+    final centerPaneBottomPadding = raiseBottomBar ? keyboardInset + _kBottomBarHeight : _kBottomBarHeight;
 
     final centerPane = AnimatedPadding(
       duration: const Duration(milliseconds: 180),
@@ -547,8 +560,7 @@ class _InteractionViewState<D extends FlowData>
                                       maxHeight: slot.maxHeight,
                                     ),
                                     child: AnimatedSize(
-                                      duration:
-                                          const Duration(milliseconds: 280),
+                                      duration: const Duration(milliseconds: 280),
                                       curve: Curves.easeOutCubic,
                                       alignment: Alignment.bottomCenter,
                                       child: centerPane,
@@ -568,9 +580,7 @@ class _InteractionViewState<D extends FlowData>
             Positioned(
               left: 30.w,
               right: 30.w,
-              bottom: raiseBottomBar
-                  ? keyboardInset
-                  : MediaQuery.paddingOf(context).bottom,
+              bottom: raiseBottomBar ? keyboardInset : MediaQuery.paddingOf(context).bottom,
               child: SizedBox(
                 height: _kBottomBarHeight,
                 child: _BottomBar(
@@ -578,6 +588,7 @@ class _InteractionViewState<D extends FlowData>
                   textController: _textController,
                   onSubmit: _submitText,
                   hasFlow: hasFlow,
+                  showKeyboardToggle: !hidesKeyboardToggle,
                   submitController: _submitController,
                   onConfirmFlow: onConfirmFlow,
                 ),
@@ -799,6 +810,7 @@ class _BottomBar extends StatelessWidget {
     required this.textController,
     required this.onSubmit,
     required this.hasFlow,
+    required this.showKeyboardToggle,
     required this.submitController,
     required this.onConfirmFlow,
   });
@@ -814,6 +826,12 @@ class _BottomBar extends StatelessWidget {
   /// Whether a flow step is on screen. When true the centre confirm is driven
   /// by [submitController] (the step's submit); otherwise by the text field.
   final bool hasFlow;
+
+  /// Steps owning their own text field or pickers hide the toggle (see
+  /// [StepConfig.hidesKeyboardToggle]), leaving the mic as the bar's only
+  /// input affordance.
+  final bool showKeyboardToggle;
+
   final StepSubmitController submitController;
 
   @override
@@ -821,6 +839,21 @@ class _BottomBar extends StatelessWidget {
     final color = context.themes.colors;
     final icon = Assets.icons;
     final cubit = context.read<ListeningCubit>();
+
+    // Hold-to-talk mic. It sits left while the keyboard toggle occupies the
+    // right slot; on steps that hide the toggle it takes the right slot itself
+    // (thumb-side), and an empty slot on the left keeps the centre centred.
+    final mic = RoundButton(
+      held: listeningState.isHeld,
+      onPressDown: cubit.pressDown,
+      onPressUp: cubit.pressUp,
+      onPressCancel: cubit.pressCancel,
+      child: icon.icMic01.svg(
+        width: 18.w,
+        height: 18.h,
+        color: listeningState.isHeld ? Colors.white : color.button.iconSub600,
+      ),
+    );
 
     return Row(
       children: [
@@ -857,19 +890,15 @@ class _BottomBar extends StatelessWidget {
     if (hasFlow) {
       return ListenableBuilder(
         listenable: submitController,
-        builder: (context, _) => submitController.canSubmit
-            ? _confirmButton(context, submitController.submit)
-            : _statusLabel(context),
+        builder: (context, _) =>
+            submitController.canSubmit ? _confirmButton(context, submitController.submit) : _statusLabel(context),
       );
     }
     return ValueListenableBuilder<TextEditingValue>(
       valueListenable: textController,
       builder: (context, value, _) {
-        final canSubmit =
-            listeningState.isTextMode && value.text.trim().isNotEmpty;
-        return canSubmit
-            ? _confirmButton(context, () => onSubmit())
-            : _statusLabel(context);
+        final canSubmit = listeningState.isTextMode && value.text.trim().isNotEmpty;
+        return canSubmit ? _confirmButton(context, () => onSubmit()) : _statusLabel(context);
       },
     );
   }

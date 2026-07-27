@@ -10,8 +10,7 @@ import 'package:network/network.dart';
 /// same place as ones planned from the family screen. Lives in the social
 /// feature folder; wired via `CategoryRegistry` in `flow_engine_bootstrap.dart`.
 class MeetingFlowSubmitter implements FlowSubmitter<MeetingData> {
-  const MeetingFlowSubmitter({required ApiService apiService})
-      : _apiService = apiService;
+  const MeetingFlowSubmitter({required ApiService apiService}) : _apiService = apiService;
 
   final ApiService _apiService;
 
@@ -36,10 +35,7 @@ class MeetingFlowSubmitter implements FlowSubmitter<MeetingData> {
     final end = start.add(_defaultDuration);
 
     // Attendees — each contact id is the selected group member's person id.
-    final relatedPeople = data.contacts
-        .map((c) => int.tryParse(c.id))
-        .whereType<int>()
-        .toList();
+    final relatedPeople = data.contacts.map((c) => int.tryParse(c.id)).whereType<int>().toList();
 
     await _apiService.post<Map<String, dynamic>>(
       Endpoints.events,
