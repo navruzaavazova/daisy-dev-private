@@ -17,6 +17,7 @@ final class FlowActive<D extends FlowData> extends FlowState<D> {
     required this.backStack,
     required this.config,
     this.isProcessing = false,
+    this.returnToConfirm = false,
   });
 
   final FlowStep currentStep;
@@ -25,12 +26,18 @@ final class FlowActive<D extends FlowData> extends FlowState<D> {
   final StepConfig config;
   final bool isProcessing;
 
+  /// True when this step was entered by tapping a field on the confirm screen.
+  /// Completing (or backing out of) the step returns straight to
+  /// [FlowReadyToConfirm] instead of advancing through the remaining steps.
+  final bool returnToConfirm;
+
   FlowActive<D> copyWith({
     FlowStep? currentStep,
     D? collectedData,
     List<FlowStep>? backStack,
     StepConfig? config,
     bool? isProcessing,
+    bool? returnToConfirm,
   }) =>
       FlowActive<D>(
         currentStep: currentStep ?? this.currentStep,
@@ -38,6 +45,7 @@ final class FlowActive<D extends FlowData> extends FlowState<D> {
         backStack: backStack ?? this.backStack,
         config: config ?? this.config,
         isProcessing: isProcessing ?? this.isProcessing,
+        returnToConfirm: returnToConfirm ?? this.returnToConfirm,
       );
 }
 

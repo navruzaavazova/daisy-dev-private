@@ -32,6 +32,8 @@ class WorkTaskWidget extends StatelessWidget {
             color: color.textColors.textGrey900,
           );
 
+    final timeLabel = _timeLabel(context);
+
     return RepaintBoundary(
       child: GestureDetector(
         onTap: onTap,
@@ -45,19 +47,57 @@ class WorkTaskWidget extends StatelessWidget {
               horizontal: 16.w,
               vertical: 18.h,
             ),
-            child: AnimatedDefaultTextStyle(
-              duration: const Duration(milliseconds: 250),
-              curve: Curves.easeOut,
-              style: style,
-              child: Text(
-                task.title,
-                maxLines: 2,
-                overflow: TextOverflow.ellipsis,
-              ),
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              mainAxisSize: MainAxisSize.min,
+              children: [
+                AnimatedDefaultTextStyle(
+                  duration: const Duration(milliseconds: 250),
+                  curve: Curves.easeOut,
+                  style: style,
+                  child: Text(
+                    task.title,
+                    maxLines: 2,
+                    overflow: TextOverflow.ellipsis,
+                  ),
+                ),
+                if (timeLabel != null) ...[
+                  SizedBox(height: 6.h),
+                  Row(
+                    mainAxisSize: MainAxisSize.min,
+                    children: [
+                      Icon(
+                        Icons.access_time_rounded,
+                        size: 14.r,
+                        color: color.textColors.textGrey500,
+                      ),
+                      SizedBox(width: 4.w),
+                      Text(
+                        timeLabel,
+                        style: textStyle.body.sfRBody12.copyWith(
+                          color: color.textColors.textGrey500,
+                        ),
+                      ),
+                    ],
+                  ),
+                ],
+              ],
             ),
           ),
         ),
       ),
     );
+  }
+
+  /// A local-time "HH:mm – HH:mm" label, or null when the task has no times or
+  /// is a whole-day block (legacy/fallback tasks span ~24h — don't show those).
+  String? _timeLabel(BuildContext context) {
+    final start = task.startTime;
+    final end = task.endTime;
+    if (start == null || end == null) return null;
+    if (end.difference(start).inHours >= 23) return null;
+    final localStart = TimeOfDay.fromDateTime(start.toLocal());
+    final localEnd = TimeOfDay.fromDateTime(end.toLocal());
+    return '${localStart.format(context)} – ${localEnd.format(context)}';
   }
 }

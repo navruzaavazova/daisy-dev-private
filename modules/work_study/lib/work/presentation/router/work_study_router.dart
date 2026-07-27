@@ -19,6 +19,11 @@ abstract interface class WorkStudyRouter {
   Future<DateTime?> navigateToWorkCalendar(BuildContext context);
 
   // Opens the interaction screen pre-selected to the tasks category — the "+"
-  // shortcut on the Today row. Skips the listening shell.
-  Future<void> navigateToTasksInteraction(BuildContext context);
+  // shortcut on the Today row. Skips the listening shell. [initialDate] seeds
+  // the new task's due date (the day the user is currently viewing) so it lands
+  // on that day rather than requiring the date to be picked again.
+  Future<void> navigateToTasksInteraction(
+    BuildContext context, {
+    DateTime? initialDate,
+  });
 }

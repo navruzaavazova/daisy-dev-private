@@ -18,21 +18,21 @@ packages:
     source: hosted
     version: "1.3.63"
   account:
-    dependency: transitive
+    dependency: "direct overridden"
     description:
       path: "../../../account"
       relative: true
     source: path
     version: "0.0.1"
   actions:
-    dependency: transitive
+    dependency: "direct overridden"
     description:
       path: "../../../actions"
       relative: true
     source: path
     version: "0.0.1"
   ai_assistant:
-    dependency: transitive
+    dependency: "direct overridden"
     description:
       path: "../../../ai_assistant"
       relative: true
@@ -87,7 +87,7 @@ packages:
     source: hosted
     version: "2.13.1"
   auth:
-    dependency: transitive
+    dependency: "direct overridden"
     description:
       path: "../../../auth"
       relative: true
@@ -230,7 +230,7 @@ packages:
     source: hosted
     version: "1.3.1"
   calendars:
-    dependency: transitive
+    dependency: "direct overridden"
     description:
       path: "../../../calendars"
       relative: true
@@ -285,7 +285,7 @@ packages:
     source: hosted
     version: "1.19.1"
   common_base:
-    dependency: transitive
+    dependency: "direct overridden"
     description:
       path: "../.."
       relative: true
@@ -420,7 +420,7 @@ packages:
     source: hosted
     version: "1.3.3"
   family_relationships:
-    dependency: transitive
+    dependency: "direct overridden"
     description:
       path: "../../../family_relationships"
       relative: true
@@ -475,7 +475,7 @@ packages:
     source: hosted
     version: "0.9.3+5"
   finance:
-    dependency: transitive
+    dependency: "direct overridden"
     description:
       path: "../../../finance"
       relative: true
@@ -570,7 +570,7 @@ packages:
     source: hosted
     version: "1.2.0"
   flow_engine:
-    dependency: transitive
+    dependency: "direct overridden"
     description:
       path: "../../../flow_engine"
       relative: true
@@ -909,7 +909,7 @@ packages:
     source: hosted
     version: "13.2.1"
   health_sports:
-    dependency: transitive
+    dependency: "direct overridden"
     description:
       path: "../../../health_sports"
       relative: true
@@ -1084,7 +1084,7 @@ packages:
     source: hosted
     version: "3.0.2"
   leisure_relaxation:
-    dependency: transitive
+    dependency: "direct overridden"
     description:
       path: "../../../leisure_relaxation"
       relative: true
@@ -1123,7 +1123,7 @@ packages:
     source: hosted
     version: "3.3.1"
   main:
-    dependency: transitive
+    dependency: "direct overridden"
     description:
       path: "../../../main"
       relative: true
@@ -1194,7 +1194,7 @@ packages:
     source: hosted
     version: "1.1.0"
   navigation:
-    dependency: transitive
+    dependency: "direct overridden"
     description:
       path: "../navigation"
       relative: true
@@ -1217,7 +1217,7 @@ packages:
     source: hosted
     version: "0.5.0"
   notification:
-    dependency: transitive
+    dependency: "direct overridden"
     description:
       path: "../../../notification"
       relative: true
@@ -1544,7 +1544,7 @@ packages:
     source: hosted
     version: "1.0.7"
   reports:
-    dependency: transitive
+    dependency: "direct overridden"
     description:
       path: "../../../reports"
       relative: true
@@ -1828,7 +1828,7 @@ packages:
     source: hosted
     version: "12.6.0"
   subscription:
-    dependency: transitive
+    dependency: "direct overridden"
     description:
       path: "../../../subscription"
       relative: true
@@ -1883,7 +1883,7 @@ packages:
     source: hosted
     version: "0.7.6"
   timezone:
-    dependency: transitive
+    dependency: "direct overridden"
     description:
       name: timezone
       sha256: dd14a3b83cfd7cb19e7888f1cbc20f258b8d71b54c06f79ac585f14093a287d1
@@ -2122,7 +2122,7 @@ packages:
     source: hosted
     version: "2.1.0"
   work_study:
-    dependency: transitive
+    dependency: "direct overridden"
     description:
       path: "../../../work_study"
       relative: true

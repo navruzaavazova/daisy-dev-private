@@ -5,7 +5,6 @@ import 'package:work_study/work/presentation/widgets/task_date_format.dart';
 
 import '../../../localization/locale.dart';
 
-
 enum TaskSheetOutcome { updated, deleted }
 
 Future<TaskSheetOutcome?> showTaskDetailSheet(
@@ -95,10 +94,16 @@ class _TaskDetailSheetState extends State<_TaskDetailSheet> {
     switch (state.view) {
       case TaskDetailView.edit:
         return _EditView(
+          task: state.task,
           controller: _titleController,
           submitting: state.submitting,
           onBack: cubit.showDetail,
-          onSubmit: () => cubit.submitUpdate(_titleController.text),
+          onSubmit: (title, start, end, status) => cubit.submitUpdate(
+            title,
+            startTime: start,
+            endTime: end,
+            status: status,
+          ),
         );
       case TaskDetailView.confirmDelete:
         return _ConfirmDeleteView(
@@ -109,8 +114,7 @@ class _TaskDetailSheetState extends State<_TaskDetailSheet> {
       case TaskDetailView.updated:
         return _UpdatedView(
           task: state.task,
-          onDone: () =>
-              Navigator.of(context).pop(TaskSheetOutcome.updated),
+          onDone: () => Navigator.of(context).pop(TaskSheetOutcome.updated),
         );
       case TaskDetailView.detail:
       case TaskDetailView.deleted:
@@ -167,17 +171,25 @@ class _SheetHeader extends StatelessWidget {
           ),
         ),
         SizedBox(width: 12.w),
-        _CircleIconButton(icon: Padding(
-          padding: const EdgeInsets.all(10.0),
-          child: icons.workClose.svg(height: 44, width: 44),
-        ), onTap: onClose,  color: colors.bgColors.bgWhite),
+        _CircleIconButton(
+            icon: Padding(
+              padding: const EdgeInsets.all(10.0),
+              child: icons.workClose.svg(height: 44, width: 44),
+            ),
+            onTap: onClose,
+            color: colors.bgColors.bgWhite),
       ],
     );
   }
 }
 
 class _CircleIconButton extends StatelessWidget {
-   const _CircleIconButton({required this.icon, required this.onTap, this.buttonSize = const Size(44, 44), this.color, this.iconColor});
+  const _CircleIconButton(
+      {required this.icon,
+      required this.onTap,
+      this.buttonSize = const Size(44, 44),
+      this.color,
+      this.iconColor});
 
   final Widget icon;
   final VoidCallback onTap;
@@ -211,6 +223,18 @@ EdgeInsets _sheetPadding(BuildContext context) => EdgeInsets.only(
       bottom: 24.h,
     );
 
+/// Local-time "HH:mm – HH:mm" for a task, or null when it has no times or is a
+/// whole-day block (legacy/fallback tasks span ~24h).
+String? _taskTimeLabel(BuildContext context, TaskModel task) {
+  final start = task.startTime;
+  final end = task.endTime;
+  if (start == null || end == null) return null;
+  if (end.difference(start).inHours >= 23) return null;
+  final localStart = TimeOfDay.fromDateTime(start.toLocal());
+  final localEnd = TimeOfDay.fromDateTime(end.toLocal());
+  return '${localStart.format(context)} – ${localEnd.format(context)}';
+}
+
 class _DetailView extends StatelessWidget {
   const _DetailView({
     required this.task,
@@ -240,11 +264,30 @@ class _DetailView extends StatelessWidget {
         children: [
           _SheetHeader(onClose: onClose),
           SizedBox(height: 24.h),
-          Text(
-            dayHeaderLabel(day),
-            style: textStyle.body.sfRBody13.copyWith(
-              color: colors.textColors.textGrey700,
-            ),
+          Row(
+            children: [
+              Text(
+                dayHeaderLabel(day),
+                style: textStyle.body.sfRBody13.copyWith(
+                  color: colors.textColors.textGrey700,
+                ),
+              ),
+              if (_taskTimeLabel(context, task) case final label?) ...[
+                SizedBox(width: 8.w),
+                Icon(
+                  Icons.access_time_rounded,
+                  size: 14.r,
+                  color: colors.textColors.textGrey700,
+                ),
+                SizedBox(width: 4.w),
+                Text(
+                  label,
+                  style: textStyle.body.sfRBody13.copyWith(
+                    color: colors.textColors.textGrey700,
+                  ),
+                ),
+              ],
+            ],
           ),
           SizedBox(height: 10.h),
           CommonContainer(
@@ -350,18 +393,83 @@ class _ConfirmDeleteView extends StatelessWidget {
   }
 }
 
-class _EditView extends StatelessWidget {
+class _EditView extends StatefulWidget {
   const _EditView({
+    required this.task,
     required this.controller,
     required this.submitting,
     required this.onBack,
     required this.onSubmit,
   });
 
+  final TaskModel task;
   final TextEditingController controller;
   final bool submitting;
   final VoidCallback onBack;
-  final VoidCallback onSubmit;
+  final void Function(
+    String title,
+    DateTime? start,
+    DateTime? end,
+    String status,
+  ) onSubmit;
+
+  @override
+  State<_EditView> createState() => _EditViewState();
+}
+
+// Backend task status values.
+const _statusCompleted = 'completed';
+const _statusInProgress = 'not_completed';
+
+class _EditViewState extends State<_EditView> {
+  TimeOfDay? _start;
+  TimeOfDay? _end;
+  late String _status;
+
+  @override
+  void initState() {
+    super.initState();
+    _status = widget.task.status;
+    final s = widget.task.startTime;
+    final e = widget.task.endTime;
+    // Prefill only for real timed tasks — a whole-day block (~24h) stays empty.
+    final wholeDay = s != null && e != null && e.difference(s).inHours >= 23;
+    if (s != null && !wholeDay) _start = TimeOfDay.fromDateTime(s.toLocal());
+    if (e != null && !wholeDay) _end = TimeOfDay.fromDateTime(e.toLocal());
+  }
+
+  int _min(TimeOfDay t) => t.hour * 60 + t.minute;
+
+  /// Combines a picked wall-clock time with the task's existing calendar day
+  /// (local), so only the time changes. Null when unset.
+  DateTime? _combine(TimeOfDay? t) {
+    if (t == null) return null;
+    final base = (widget.task.startTime ?? widget.task.createdAt).toLocal();
+    return DateTime(base.year, base.month, base.day, t.hour, t.minute);
+  }
+
+  Future<void> _pickStart() async {
+    final picked = await showTimeSheet(context,
+        initialTime: _start ?? TimeOfDay.now(), title: 'Start time');
+    if (picked != null && mounted) {
+      setState(() {
+        _start = picked;
+        if (_end != null && _min(_end!) <= _min(picked)) {
+          _end = TimeOfDay(hour: (picked.hour + 1) % 24, minute: picked.minute);
+        }
+      });
+    }
+  }
+
+  Future<void> _pickEnd() async {
+    final picked = await showTimeSheet(context,
+        initialTime: _end ?? TimeOfDay.now(), title: 'End time');
+    if (picked != null && mounted) setState(() => _end = picked);
+  }
+
+  bool get _timeValid =>
+      _start == null && _end == null ||
+      (_start != null && _end != null && _min(_end!) > _min(_start!));
 
   @override
   Widget build(BuildContext context) {
@@ -375,10 +483,10 @@ class _EditView extends StatelessWidget {
         mainAxisSize: MainAxisSize.min,
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
-          _SheetHeader(onBack: onBack, onClose: onBack),
+          _SheetHeader(onBack: widget.onBack, onClose: widget.onBack),
           SizedBox(height: 24.h),
           TextField(
-            controller: controller,
+            controller: widget.controller,
             minLines: 2,
             maxLines: 5,
             textCapitalization: TextCapitalization.sentences,
@@ -407,14 +515,126 @@ class _EditView extends StatelessWidget {
               ),
             ),
           ),
+          SizedBox(height: 16.h),
+          Row(
+            children: [
+              Expanded(
+                child: _EditTimeField(
+                  label: 'Start',
+                  value: _start?.format(context),
+                  onTap: _pickStart,
+                ),
+              ),
+              SizedBox(width: 12.w),
+              Expanded(
+                child: _EditTimeField(
+                  label: 'End',
+                  value: _end?.format(context),
+                  onTap: _pickEnd,
+                ),
+              ),
+            ],
+          ),
+          if (!_timeValid) ...[
+            SizedBox(height: 8.h),
+            Text(
+              'End time must be after the start time.',
+              style: textStyle.body.sfRBody13.copyWith(
+                color: colors.textColors.textRed400,
+              ),
+            ),
+          ],
+          SizedBox(height: 20.h),
+          Text(
+            'Status',
+            style: textStyle.body.sfRBody13.copyWith(
+              color: colors.textColors.textGrey700,
+            ),
+          ),
+          SizedBox(height: 8.h),
+          // Lets the user revert an accidentally-completed task (e.g. a stray
+          // swipe) back to in-progress, or mark it done from here.
+          _StatusToggle(
+            status: _status,
+            onChanged: (value) => setState(() => _status = value),
+          ),
           SizedBox(height: 24.h),
           PrimarySolidButton(
-            onPressed: onSubmit,
-            isLoading: submitting,
+            onPressed: _timeValid
+                ? () => widget.onSubmit(
+                      widget.controller.text,
+                      _combine(_start),
+                      _combine(_end),
+                      _status,
+                    )
+                : null,
+            isLoading: widget.submitting,
             label: locale.updateTask,
           ),
         ],
       ),
+    );
+  }
+}
+
+class _EditTimeField extends StatelessWidget {
+  const _EditTimeField({
+    required this.label,
+    required this.value,
+    required this.onTap,
+  });
+
+  final String label;
+  final String? value;
+  final VoidCallback onTap;
+
+  @override
+  Widget build(BuildContext context) {
+    final colors = context.themes.colors;
+    final textStyle = context.themes.textStyles;
+
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        Text(
+          label,
+          style: textStyle.body.sfRBody13.copyWith(
+            color: colors.textColors.textGrey700,
+          ),
+        ),
+        SizedBox(height: 6.h),
+        GestureDetector(
+          onTap: onTap,
+          behavior: HitTestBehavior.opaque,
+          child: Container(
+            height: 52.h,
+            padding: EdgeInsets.symmetric(horizontal: 14.w),
+            decoration: BoxDecoration(
+              color: colors.button.bgSub,
+              borderRadius: BorderRadius.circular(16.r),
+              border: Border.all(color: colors.button.bgGrey200),
+            ),
+            child: Row(
+              children: [
+                Icon(
+                  Icons.access_time_rounded,
+                  size: 16.r,
+                  color: colors.textColors.textBrand700,
+                ),
+                SizedBox(width: 8.w),
+                Text(
+                  value ?? 'Select',
+                  style: textStyle.body.sfRBody14.copyWith(
+                    color: value != null
+                        ? colors.textColors.textGrey900
+                        : colors.textColors.textGrey700,
+                  ),
+                ),
+              ],
+            ),
+          ),
+        ),
+      ],
     );
   }
 }
@@ -465,6 +685,103 @@ class _UpdatedView extends StatelessWidget {
           SizedBox(height: 24.h),
           PrimarySolidButton(onPressed: onDone, label: locale.goToWork),
         ],
+      ),
+    );
+  }
+}
+
+/// Two-segment status control for the edit view. Lets the user flip a task
+/// between in-progress and completed — the "undo an accidental swipe-complete"
+/// affordance the detail sheet was missing.
+class _StatusToggle extends StatelessWidget {
+  const _StatusToggle({required this.status, required this.onChanged});
+
+  final String status;
+  final ValueChanged<String> onChanged;
+
+  @override
+  Widget build(BuildContext context) {
+    return Row(
+      children: [
+        Expanded(
+          child: _StatusSegment(
+            label: 'In progress',
+            icon: Icons.timelapse_rounded,
+            selected: status == _statusInProgress,
+            onTap: () => onChanged(_statusInProgress),
+          ),
+        ),
+        SizedBox(width: 12.w),
+        Expanded(
+          child: _StatusSegment(
+            label: 'Completed',
+            icon: Icons.check_circle_rounded,
+            selected: status == _statusCompleted,
+            onTap: () => onChanged(_statusCompleted),
+          ),
+        ),
+      ],
+    );
+  }
+}
+
+class _StatusSegment extends StatelessWidget {
+  const _StatusSegment({
+    required this.label,
+    required this.icon,
+    required this.selected,
+    required this.onTap,
+  });
+
+  final String label;
+  final IconData icon;
+  final bool selected;
+  final VoidCallback onTap;
+
+  @override
+  Widget build(BuildContext context) {
+    final colors = context.themes.colors;
+    final textStyle = context.themes.textStyles;
+    final radius = BorderRadius.circular(14.r);
+    final accent = colors.textColors.textBrand700;
+
+    return Material(
+      color: selected ? accent.withValues(alpha: 0.10) : colors.button.bgSub,
+      borderRadius: radius,
+      child: InkWell(
+        onTap: onTap,
+        borderRadius: radius,
+        child: Container(
+          height: 48.h,
+          alignment: Alignment.center,
+          decoration: BoxDecoration(
+            borderRadius: radius,
+            border: Border.all(
+              color: selected ? accent : colors.button.bgGrey200,
+              width: selected ? 1.5 : 1,
+            ),
+          ),
+          child: Row(
+            mainAxisSize: MainAxisSize.min,
+            children: [
+              Icon(
+                icon,
+                size: 16.r,
+                color: selected ? accent : colors.textColors.textGrey700,
+              ),
+              SizedBox(width: 6.w),
+              Flexible(
+                child: Text(
+                  label,
+                  overflow: TextOverflow.ellipsis,
+                  style: textStyle.body.mBody14.copyWith(
+                    color: selected ? accent : colors.textColors.textGrey900,
+                  ),
+                ),
+              ),
+            ],
+          ),
+        ),
       ),
     );
   }

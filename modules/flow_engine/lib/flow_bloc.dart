@@ -24,6 +24,7 @@ class FlowBloc<D extends FlowData> extends Bloc<FlowEvent, FlowState<D>> {
     on<FlowConfirmed>(_onFlowConfirmed);
     on<FlowResubmissionRequested>(_onResubmissionRequested);
     on<FlowReset>(_onFlowReset);
+    on<EditRequested>(_onEditRequested);
   }
 
   final FlowDefinition<D> definition;
@@ -155,6 +156,13 @@ class FlowBloc<D extends FlowData> extends Bloc<FlowEvent, FlowState<D>> {
       event.payload,
     );
 
+    // A single-field edit launched from the confirm screen returns straight
+    // back to it with the updated value — no advancing through later steps.
+    if (current.returnToConfirm) {
+      emit(FlowReadyToConfirm<D>(newData));
+      return;
+    }
+
     final next = _nextEnterable(current.currentStep, newData);
 
     // All required fields are in. Normally we finish here, but a flow can opt
@@ -188,6 +196,20 @@ class FlowBloc<D extends FlowData> extends Bloc<FlowEvent, FlowState<D>> {
 
   void _onBackRequested(BackRequested event, Emitter<FlowState<D>> emit) {
     final current = state;
+
+    // Backing out of a field edit launched from the confirm screen returns to
+    // the confirm screen (keeping the collected data), not the previous step.
+    if (current is FlowActive<D> && current.returnToConfirm) {
+      emit(FlowReadyToConfirm<D>(current.collectedData));
+      return;
+    }
+
+    // Back from the confirm screen itself leaves the flow.
+    if (current is FlowReadyToConfirm<D>) {
+      emit(FlowIdle<D>());
+      return;
+    }
+
     if (current is! FlowActive<D>) return;
 
     if (current.backStack.isEmpty) {
@@ -217,6 +239,13 @@ class FlowBloc<D extends FlowData> extends Bloc<FlowEvent, FlowState<D>> {
       current.currentStep,
       current.collectedData,
     );
+
+    // Skipping an optional field while editing from the confirm screen also
+    // returns straight back to it.
+    if (current.returnToConfirm) {
+      emit(FlowReadyToConfirm<D>(newData));
+      return;
+    }
 
     final next = _nextEnterable(current.currentStep, newData);
     if (next == null || newData.isComplete) {
@@ -273,6 +302,24 @@ class FlowBloc<D extends FlowData> extends Bloc<FlowEvent, FlowState<D>> {
 
   void _onFlowReset(FlowReset event, Emitter<FlowState<D>> emit) {
     emit(FlowIdle<D>());
+  }
+
+  /// Re-enter [step] to edit its value from the confirm screen. Marks the step
+  /// with `returnToConfirm` so completing it hops straight back to the confirm
+  /// screen instead of continuing through the remaining steps.
+  void _onEditRequested(EditRequested event, Emitter<FlowState<D>> emit) {
+    final current = state;
+    if (current is! FlowReadyToConfirm<D>) return;
+    final step = event.step;
+    emit(
+      FlowActive<D>(
+        currentStep: step,
+        collectedData: current.finalData,
+        backStack: const [],
+        config: definition.configFor(step, current.finalData),
+        returnToConfirm: true,
+      ),
+    );
   }
 
   FlowStep? _nextEnterable(FlowStep current, D data) {

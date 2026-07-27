@@ -124,7 +124,7 @@ class TaskDateStepWidget extends StatelessWidget {
               onTap: () => _submit(today),
             ),
             _DateChip(
-              label: 'Tommorow', //TODO(rahim): localize this string
+              label: 'Tomorrow', //TODO(rahim): localize this string
               icon: Assets.images.voiceTomorrowCalendar,
               iconTint: const Color(0xFF7D9895),
               onTap: () => _submit(tomorrow),

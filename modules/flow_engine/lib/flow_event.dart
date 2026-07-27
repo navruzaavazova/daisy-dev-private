@@ -1,5 +1,16 @@
+import 'package:flow_engine/flow_step.dart';
+
 sealed class FlowEvent {
   const FlowEvent();
+}
+
+/// Jump back to a specific [step] to edit its value from the confirm screen.
+/// The flow re-enters that step and returns to the confirm screen once the
+/// user re-submits it (see `FlowActive.returnToConfirm`).
+final class EditRequested extends FlowEvent {
+  const EditRequested(this.step);
+
+  final FlowStep step;
 }
 
 final class StepCompleted extends FlowEvent {

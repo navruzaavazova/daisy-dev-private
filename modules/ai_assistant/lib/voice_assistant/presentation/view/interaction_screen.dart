@@ -125,15 +125,30 @@ class _InteractionViewState<D extends FlowData>
     } else {
       final state = bloc.state;
       if (state is FlowActive<D>) {
+        final step = state.currentStep;
         final payload = await VoiceStepProcessor.process(
-          step: state.currentStep,
+          step: step,
           transcript: transcript,
         );
-        if (payload != null && mounted) {
+        if (payload == null || !mounted) return;
+        // Transcription is async: a quick-pick tap (e.g. Today) may have
+        // advanced the flow while it was in flight. Only apply the voice result
+        // if we're still on the same step, so a late transcript never
+        // overwrites a value the user already chose by hand.
+        final now = bloc.state;
+        if (now is FlowActive<D> && now.currentStep.id == step.id) {
           bloc.add(StepCompleted(payload, source: InputSource.voice));
         }
       }
     }
+  }
+
+  // A single, consistent voice nudge — no raw exceptions, no stacked bars.
+  void _showVoiceHint(String message) {
+    if (!mounted) return;
+    ScaffoldMessenger.of(context)
+      ..hideCurrentSnackBar()
+      ..showSnackBar(SnackBar(content: Text(message)));
   }
 
   Future<void> _resolveCategoryAndStartFlow(String transcript) async {
@@ -141,11 +156,10 @@ class _InteractionViewState<D extends FlowData>
     try {
       intent = await _intentExtractor.extract(transcript);
     } on Exception catch (e) {
-      if (mounted) {
-        ScaffoldMessenger.of(context).showSnackBar(
-          SnackBar(content: Text('Intent extraction failed: $e')),
-        );
-      }
+      // Classifier failure (network, bad response) is not the user's problem —
+      // nudge them to retry and keep the detail in the logs.
+      debugPrint('[voice] intent extraction failed: $e');
+      _showVoiceHint(unheardMessage);
       return;
     }
     if (!mounted) return;
@@ -163,15 +177,10 @@ class _InteractionViewState<D extends FlowData>
         newBloc = outcome.startBloc();
         newCategoryId = outcome.categoryId;
       case RetryVoice():
-        ScaffoldMessenger.of(context).showSnackBar(
-          const SnackBar(content: Text("Didn't catch that — try again")),
-        );
+        // Nothing usable was heard (noise, a pet, an off-topic mumble).
+        _showVoiceHint(unheardMessage);
       case Unrecognized():
-        ScaffoldMessenger.of(context).showSnackBar(
-          const SnackBar(
-            content: Text("Couldn't categorize what you said"),
-          ),
-        );
+        _showVoiceHint(unheardMessage);
     }
 
     if (newBloc != null) {
@@ -199,18 +208,16 @@ class _InteractionViewState<D extends FlowData>
     }
   }
 
-  void _onKeyboardTap() {
+  // Tapping the idle prompt opens text entry — this replaces the old keyboard
+  // toggle button. Switch to text mode (so the field renders) and focus it so
+  // the keyboard comes up in a single tap.
+  void _focusTextInput() {
     if (_bloc != null) return; // No-op once a flow is running.
     final cubit = context.read<ListeningCubit>();
-    if (cubit.state is ListeningTextIdle) {
-      cubit.exitTextMode();
-      _textFocus.unfocus();
-    } else if (cubit.state is ListeningIdle) {
-      cubit.enterTextMode();
-      WidgetsBinding.instance.addPostFrameCallback((_) {
-        if (mounted) _textFocus.requestFocus();
-      });
-    }
+    if (cubit.state is ListeningIdle) cubit.enterTextMode();
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      if (mounted) _textFocus.requestFocus();
+    });
   }
 
   Future<void> _submitText() async {
@@ -304,12 +311,16 @@ class _InteractionViewState<D extends FlowData>
               voiceTranscripts: ctx.read<ListeningCubit>().transcripts,
             ),
           ),
+        // Review content only — the commit action is the shell's shared confirm
+        // button in the bottom bar (see `_shell` → onConfirmFlow), matching how
+        // steps confirm, so the sheet never draws its own CTA.
         FlowReadyToConfirm<D>() => CategoryRegistry.buildConfirmSheet(
             ctx,
             _categoryId!,
             state.finalData,
-            () => _bloc?.add(const FlowConfirmed()),
-            () {},
+            // Tapping a field → jump back to just that step to fix it, then
+            // return to the confirm screen.
+            (step) => _bloc?.add(EditRequested(step)),
           ),
         FlowSubmitting<D>() => const Padding(
             padding: EdgeInsets.symmetric(vertical: 32),
@@ -320,8 +331,7 @@ class _InteractionViewState<D extends FlowData>
         FlowFailed<D>() => FailureView(
             failure: state.failure ?? _failureFromReason(state.reason),
             onRetry: state.recoveryStep == null
-                ? () =>
-                    _bloc?.add(FlowResubmissionRequested(state.partialData))
+                ? () => _bloc?.add(FlowResubmissionRequested(state.partialData))
                 : state.isRecoverable
                     ? () => _bloc?.startWithData(state.partialData)
                     : null,
@@ -349,9 +359,7 @@ class _InteractionViewState<D extends FlowData>
             ..value = 0;
         }
         if (state is ListeningError) {
-          ScaffoldMessenger.of(ctx).showSnackBar(
-            SnackBar(content: Text(state.message)),
-          );
+          _showVoiceHint(state.message);
         }
       },
       child: BlocBuilder<ListeningCubit, ListeningState>(
@@ -364,6 +372,7 @@ class _InteractionViewState<D extends FlowData>
               hasFlow: false,
               hidesPetal: false,
               contentBuilder: null,
+              onConfirmFlow: null,
             );
           }
           return BlocConsumer<FlowBloc<D>, FlowState<D>>(
@@ -395,6 +404,11 @@ class _InteractionViewState<D extends FlowData>
                   key: ValueKey(_contentKey(state)),
                   child: _flowContent(fctx, state),
                 ),
+                // At the confirm screen the shared bottom-bar check commits the
+                // flow — the confirm sheet no longer draws its own button.
+                onConfirmFlow: state is FlowReadyToConfirm<D>
+                    ? () => _bloc?.add(const FlowConfirmed())
+                    : null,
               );
             },
           );
@@ -409,6 +423,7 @@ class _InteractionViewState<D extends FlowData>
     required bool hasFlow,
     required bool hidesPetal,
     required Widget Function()? contentBuilder,
+    required VoidCallback? onConfirmFlow,
   }) {
     final textStyle = context.themes.textStyles;
     final color = context.themes.colors;
@@ -437,6 +452,7 @@ class _InteractionViewState<D extends FlowData>
         textController: _textController,
         textFocus: _textFocus,
         onSubmitText: _submitText,
+        onPromptTap: _focusTextInput,
       ),
     );
 
@@ -444,8 +460,16 @@ class _InteractionViewState<D extends FlowData>
       resizeToAvoidBottomInset: false,
       body: GestureDetector(
         behavior: HitTestBehavior.translucent,
-        // Tap anywhere outside an interactive widget dismisses the keyboard.
-        onTap: () => FocusManager.instance.primaryFocus?.unfocus(),
+        // Tap anywhere outside an interactive widget dismisses the keyboard, and
+        // abandoning an empty field returns to the idle prompt.
+        onTap: () {
+          FocusManager.instance.primaryFocus?.unfocus();
+          final cubit = context.read<ListeningCubit>();
+          if (cubit.state is ListeningTextIdle &&
+              _textController.text.trim().isEmpty) {
+            cubit.exitTextMode();
+          }
+        },
         // Left-edge → rightward fling stands in for the platform swipe-back.
         onHorizontalDragStart: (d) => _backSwipeStartX = d.globalPosition.dx,
         onHorizontalDragEnd: (d) {
@@ -509,8 +533,7 @@ class _InteractionViewState<D extends FlowData>
                           ? centerPane
                           : LayoutBuilder(
                               builder: (ctx, slot) => Column(
-                                crossAxisAlignment:
-                                    CrossAxisAlignment.stretch,
+                                crossAxisAlignment: CrossAxisAlignment.stretch,
                                 children: [
                                   Expanded(
                                     child: ClipRect(
@@ -552,11 +575,11 @@ class _InteractionViewState<D extends FlowData>
                 height: _kBottomBarHeight,
                 child: _BottomBar(
                   listeningState: listeningState,
-                  onKeyboardTap: _onKeyboardTap,
                   textController: _textController,
                   onSubmit: _submitText,
                   hasFlow: hasFlow,
                   submitController: _submitController,
+                  onConfirmFlow: onConfirmFlow,
                 ),
               ),
             ),
@@ -628,6 +651,7 @@ class _CenterPane extends StatelessWidget {
     required this.textController,
     required this.textFocus,
     required this.onSubmitText,
+    required this.onPromptTap,
   });
 
   final bool hasFlow;
@@ -636,6 +660,7 @@ class _CenterPane extends StatelessWidget {
   final TextEditingController textController;
   final FocusNode textFocus;
   final Future<void> Function() onSubmitText;
+  final VoidCallback onPromptTap;
 
   @override
   Widget build(BuildContext context) {
@@ -649,7 +674,7 @@ class _CenterPane extends StatelessWidget {
                 focus: textFocus,
                 onSubmit: onSubmitText,
               )
-            : const _IdlePrompt(key: ValueKey('prompt')));
+            : _IdlePrompt(key: const ValueKey('prompt'), onTap: onPromptTap));
 
     // The shell positions this pane at the bottom of the column via
     // Flexible(loose); the scroll view here only handles overflow when a
@@ -672,21 +697,29 @@ class _CenterPane extends StatelessWidget {
   }
 }
 
+/// Idle prompt. Tapping anywhere on it opens text entry — the field and
+/// keyboard come up in one tap, replacing the old keyboard toggle button.
 class _IdlePrompt extends StatelessWidget {
-  const _IdlePrompt({super.key});
+  const _IdlePrompt({required this.onTap, super.key});
+
+  final VoidCallback onTap;
 
   @override
   Widget build(BuildContext context) {
     final textStyle = context.themes.textStyles;
     final color = context.themes.colors;
-    return Padding(
-      padding: EdgeInsets.symmetric(vertical: 40.h),
-      child: Text(
-        context.aiLocale.whatsTheTaskYouWantDaisyAddTask,
-        textAlign: TextAlign.center,
-        style: textStyle.body.sfRBody26.copyWith(
-          fontSize: 24.sp,
-          color: color.textColors.textBrand900,
+    return GestureDetector(
+      onTap: onTap,
+      behavior: HitTestBehavior.opaque,
+      child: Padding(
+        padding: EdgeInsets.symmetric(vertical: 40.h),
+        child: Text(
+          context.aiLocale.whatsTheTaskYouWantDaisyAddTask,
+          textAlign: TextAlign.center,
+          style: textStyle.body.sfRBody26.copyWith(
+            fontSize: 24.sp,
+            color: color.textColors.textBrand900,
+          ),
         ),
       ),
     );
@@ -763,16 +796,19 @@ class _PromptWithInput extends StatelessWidget {
 class _BottomBar extends StatelessWidget {
   const _BottomBar({
     required this.listeningState,
-    required this.onKeyboardTap,
     required this.textController,
     required this.onSubmit,
     required this.hasFlow,
     required this.submitController,
+    required this.onConfirmFlow,
   });
 
   final ListeningState listeningState;
-  final VoidCallback onKeyboardTap;
   final TextEditingController textController;
+
+  /// Non-null only on the confirm screen: the shared centre check commits the
+  /// flow (dispatches FlowConfirmed) instead of a per-sheet button.
+  final VoidCallback? onConfirmFlow;
   final Future<void> Function() onSubmit;
 
   /// Whether a flow step is on screen. When true the centre confirm is driven
@@ -797,31 +833,27 @@ class _BottomBar extends StatelessWidget {
           child: icon.icMic01.svg(
             width: 18.w,
             height: 18.h,
-            color: listeningState.isHeld
-                ? Colors.white
-                : color.button.iconSub600,
+            color:
+                listeningState.isHeld ? Colors.white : color.button.iconSub600,
           ),
         ),
         // Centre slot: a confirm button once there's something to submit (the
         // active step's value, or typed text), otherwise the status label.
         Expanded(child: Center(child: _buildCentre(context))),
-        // Keyboard toggle (right).
-        RoundButton(
-          held: listeningState.isTextMode,
-          onTap: onKeyboardTap,
-          child: icon.icKeyboard.svg(
-            width: 24.w,
-            height: 24.h,
-            color: listeningState.isTextMode
-                ? Colors.white
-                : color.button.iconSub600,
-          ),
-        ),
+        // Balances the mic on the left so the centre stays centred. (The
+        // keyboard toggle used to live here — text entry is now opened by
+        // tapping the prompt.)
+        SizedBox(width: 64.w),
       ],
     );
   }
 
   Widget _buildCentre(BuildContext context) {
+    // Confirm screen: the check always commits the reviewed flow.
+    final confirmFlow = onConfirmFlow;
+    if (confirmFlow != null) {
+      return _confirmButton(context, confirmFlow);
+    }
     if (hasFlow) {
       return ListenableBuilder(
         listenable: submitController,
@@ -842,7 +874,8 @@ class _BottomBar extends StatelessWidget {
     );
   }
 
-  Widget _confirmButton(BuildContext context, VoidCallback onTap) => RoundButton(
+  Widget _confirmButton(BuildContext context, VoidCallback onTap) =>
+      RoundButton(
         held: false,
         onTap: onTap,
         child: Assets.icons.workCheckDouble.svg(
@@ -864,4 +897,3 @@ class _BottomBar extends StatelessWidget {
     );
   }
 }
-

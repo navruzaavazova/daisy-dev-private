@@ -45,12 +45,23 @@ class TaskDetailCubit extends Cubit<TaskDetailState> {
     );
   }
 
-  Future<void> submitUpdate(String title) async {
+  Future<void> submitUpdate(
+    String title, {
+    DateTime? startTime,
+    DateTime? endTime,
+    String? status,
+  }) async {
     final trimmed = title.trim();
     if (state.submitting || trimmed.isEmpty) return;
     emit(state.copyWith(submitting: true, error: null));
     final result = await _updateTask(
-      PatchTaskParams(id: state.task.id, title: trimmed),
+      PatchTaskParams(
+        id: state.task.id,
+        title: trimmed,
+        startTime: startTime,
+        endTime: endTime,
+        status: status,
+      ),
     );
     result.fold(
       onFailure: (f) => emit(state.copyWith(submitting: false, error: f)),

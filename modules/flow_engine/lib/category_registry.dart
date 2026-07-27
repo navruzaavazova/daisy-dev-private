@@ -1,14 +1,17 @@
 import 'package:flow_engine/category_id.dart';
 import 'package:flow_engine/flow_data.dart';
 import 'package:flow_engine/flow_definition.dart';
+import 'package:flow_engine/flow_step.dart';
 import 'package:flow_engine/submission/flow_submitter.dart';
 import 'package:flutter/widgets.dart';
+
+/// Requests editing a single [step] from the confirm screen.
+typedef OnEditStep = void Function(FlowStep step);
 
 typedef ConfirmSheetBuilder<D extends FlowData> = Widget Function(
   BuildContext context,
   D data,
-  VoidCallback onConfirm,
-  VoidCallback onEdit,
+  OnEditStep onEditStep,
 );
 
 typedef SuccessSheetBuilder<D extends FlowData> = Widget Function(
@@ -19,8 +22,7 @@ typedef SuccessSheetBuilder<D extends FlowData> = Widget Function(
 typedef _ErasedConfirmSheetBuilder = Widget Function(
   BuildContext context,
   FlowData data,
-  VoidCallback onConfirm,
-  VoidCallback onEdit,
+  OnEditStep onEditStep,
 );
 
 typedef _ErasedSuccessSheetBuilder = Widget Function(
@@ -71,13 +73,12 @@ class CategoryRegistry {
     CategoryRegistration<D> registration,
   ) {
     final id = registration.definition.categoryId;
-    _confirmSheets[id] = (ctx, data, onConfirm, onEdit) =>
-        registration.confirmSheetBuilder(
-          ctx,
-          data as D,
-          onConfirm,
-          onEdit,
-        );
+    _confirmSheets[id] =
+        (ctx, data, onEditStep) => registration.confirmSheetBuilder(
+              ctx,
+              data as D,
+              onEditStep,
+            );
     final success = registration.successSheetBuilder;
     if (success != null) {
       _successSheets[id] = (ctx, data) => success(ctx, data as D);
@@ -92,8 +93,7 @@ class CategoryRegistry {
     BuildContext context,
     CategoryId categoryId,
     FlowData data,
-    VoidCallback onConfirm,
-    VoidCallback onEdit,
+    OnEditStep onEditStep,
   ) {
     final builder = _confirmSheets[categoryId];
     assert(
@@ -101,7 +101,7 @@ class CategoryRegistry {
       '[CategoryRegistry] No category registered for "${categoryId.id}". '
       'Call CategoryRegistry.register(...) in main().',
     );
-    return builder!(context, data, onConfirm, onEdit);
+    return builder!(context, data, onEditStep);
   }
 
   /// Returns null when the category hasn't registered a success sheet — the

@@ -2,7 +2,13 @@ import 'dart:async';
 
 import 'package:ai_assistant/voice_assistant/data/services/audio_record_service.dart';
 import 'package:flow_engine/flow_engine.dart';
+import 'package:flutter/foundation.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+
+/// Single, friendly copy for every "we couldn't understand the voice" outcome —
+/// non-speech (a pet, noise), an empty/too-short recording, a transcription or
+/// intent-classification failure. Shown as a gentle nudge, never a raw error.
+const unheardMessage = "Didn't catch that — try again.";
 
 // Owns the listening shell's input lifecycle (recording, transcribing, text
 // mode) so the screen no longer juggles four booleans (`_isHeld`,
@@ -110,7 +116,9 @@ class ListeningCubit extends Cubit<ListeningState> {
     if (state is! ListeningIdle && state is! ListeningTextIdle) return;
     final path = await _audio.startRecording();
     if (path == null) {
-      emit(const ListeningError('Microphone permission denied'));
+      emit(const ListeningError(
+        'Microphone access is off. Enable it in Settings to talk to Daisy.',
+      ));
       emit(const ListeningIdle());
       return;
     }
@@ -126,12 +134,24 @@ class ListeningCubit extends Cubit<ListeningState> {
     try {
       transcript = await _whisper.transcribe(s.recordingPath);
     } on Exception catch (e) {
-      emit(ListeningError('Transcription failed: $e'));
+      // Non-speech (a pet, background noise), audio too short, or a network
+      // hiccup all land here. To the user that's "we didn't get usable
+      // speech" — a gentle nudge, never a raw exception. Keep the detail in
+      // the logs for debugging.
+      debugPrint('[voice] transcription failed: $e');
+      emit(const ListeningError(unheardMessage));
       emit(const ListeningIdle());
       return;
     }
     final cleaned = transcript.trim();
-    if (cleaned.isNotEmpty) _transcripts.add(cleaned);
+    if (cleaned.isEmpty) {
+      // Whisper heard no words (e.g. a meow, a cough) — same gentle nudge
+      // instead of silently doing nothing.
+      emit(const ListeningError(unheardMessage));
+      emit(const ListeningIdle());
+      return;
+    }
+    _transcripts.add(cleaned);
     emit(const ListeningIdle());
   }
 

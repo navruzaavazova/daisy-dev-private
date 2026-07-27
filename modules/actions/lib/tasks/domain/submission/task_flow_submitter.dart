@@ -6,10 +6,6 @@ import 'package:flow_engine/submission/flow_submitter.dart';
 
 /// Bridges the engine's collected [TaskData] to `POST /api/v1/tasks/` and
 /// returns the same data enriched with the server-assigned id.
-///
-/// One-way mapping right now: the flow only collects a date, so a "whole-day
-/// task" is sent. When time pickers ship in the flow, refine [_buildParams]
-/// — nothing else here needs to change.
 class TaskFlowSubmitter implements FlowSubmitter<TaskData> {
   const TaskFlowSubmitter({required TasksRepository repository})
       : _repository = repository;
@@ -33,21 +29,37 @@ class TaskFlowSubmitter implements FlowSubmitter<TaskData> {
       );
     }
 
-    // TODO(rahim): refine when the flow adds time pickers. Today is a
-    // whole-day task spanning 00:00:00 → 23:59:59 on the picked calendar date.
-    // Build the boundary in UTC so the date survives the repository's
-    // `.toUtc()` serialization unchanged. Using local time here shifts the
-    // calendar date by a day in any non-UTC zone (e.g. UTC+4 midnight maps to
-    // the previous day in UTC) — that was the "tomorrow becomes today" bug.
-    final start = DateTime.utc(dueDate.year, dueDate.month, dueDate.day);
-    final end = DateTime.utc(
-      dueDate.year,
-      dueDate.month,
-      dueDate.day,
-      23,
-      59,
-      59,
-    );
+    final startTime = data.startTime;
+    final endTime = data.endTime;
+
+    final DateTime start;
+    final DateTime end;
+    if (startTime != null && endTime != null) {
+      // Timed task: combine the picked wall-clock times with the calendar day
+      // as LOCAL instants. The repository serializes with `.toUtc()`, so the
+      // user's local time is what lands on the backend/calendar.
+      start = DateTime(
+        dueDate.year,
+        dueDate.month,
+        dueDate.day,
+        startTime.hour,
+        startTime.minute,
+      );
+      end = DateTime(
+        dueDate.year,
+        dueDate.month,
+        dueDate.day,
+        endTime.hour,
+        endTime.minute,
+      );
+    } else {
+      // Fallback (e.g. preseeded data that never went through the time step):
+      // a whole-day block. Built in UTC so the calendar date survives the
+      // repository's `.toUtc()` unchanged (local midnight would shift the day
+      // in non-UTC zones — the old "tomorrow becomes today" bug).
+      start = DateTime.utc(dueDate.year, dueDate.month, dueDate.day);
+      end = DateTime.utc(dueDate.year, dueDate.month, dueDate.day, 23, 59, 59);
+    }
 
     return CreateTaskParams(
       title: title,

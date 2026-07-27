@@ -44,8 +44,8 @@ class _NotesSuggestionStepWidgetState extends State<NotesSuggestionStepWidget>
   bool get canStepSubmit => true;
 
   @override
-  void submitStep() =>
-      widget.ctx.onSubmit(_controller.text.trim(), source: InputSource.keyboard);
+  void submitStep() => widget.ctx
+      .onSubmit(_controller.text.trim(), source: InputSource.keyboard);
 
   @override
   void initState() {
@@ -217,9 +217,9 @@ class _SuggestionGrid extends StatelessWidget {
       itemCount: MeetUpSuggestion.values.length,
       gridDelegate: SliverGridDelegateWithFixedCrossAxisCount(
         crossAxisCount: 2,
-        crossAxisSpacing: 12.w,
-        mainAxisSpacing: 16.h,
-        mainAxisExtent: 56.h,
+        crossAxisSpacing: 14.w,
+        mainAxisSpacing: 14.h,
+        mainAxisExtent: 64.h,
       ),
       itemBuilder: (context, index) {
         final suggestion = MeetUpSuggestion.values[index];
@@ -249,18 +249,29 @@ class _SuggestionChip extends StatelessWidget {
     final colors = context.themes.colors;
     final radius = BorderRadius.circular(100.r);
 
-    // Selected → soft lavender pill; unselected → no fill, no border. Icon and
-    // label always render in the suggestion's own accent colour.
+    // Designer's pill button: white fill + soft border (lavender fill + accent
+    // border when selected). Icon and label keep the suggestion's own accent
+    // colour so the palette stays as-is.
     return Material(
       color: isSelected
           ? colors.containerColors.secondarySoftBg
-          : Colors.transparent,
+          : colors.bgColors.bgWhite,
       borderRadius: radius,
       child: InkWell(
         onTap: onTap,
         borderRadius: radius,
-        child: Padding(
+        child: Container(
+          alignment: Alignment.centerLeft,
           padding: EdgeInsets.symmetric(horizontal: 16.w),
+          decoration: BoxDecoration(
+            borderRadius: radius,
+            border: Border.all(
+              color: isSelected
+                  ? colors.containerColors.secondaryBorder
+                  : colors.containerColors.strokeSoftBorder,
+              width: isSelected ? 1.5 : 1,
+            ),
+          ),
           child: Row(
             mainAxisAlignment: MainAxisAlignment.start,
             children: [

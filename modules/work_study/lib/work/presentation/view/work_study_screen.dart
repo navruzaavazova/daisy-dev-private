@@ -239,8 +239,10 @@ class _WorkStudyScreenState extends State<WorkStudyScreen> {
                   sliver: SliverToBoxAdapter(
                     child: _BarsCard(
                       title: _headerTitle(locale.today),
-                      tapPlus: () =>
-                          widget.router.navigateToTasksInteraction(context),
+                      tapPlus: () => widget.router.navigateToTasksInteraction(
+                        context,
+                        initialDate: _selectedDay,
+                      ),
                       tapCalendar: _openCalendar,
                       weekController: _weekController,
                       basePage: _basePage,

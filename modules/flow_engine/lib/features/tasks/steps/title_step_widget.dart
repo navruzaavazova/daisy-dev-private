@@ -92,8 +92,7 @@ class _TitleStepWidgetState extends State<TitleStepWidget>
       }
       _controller
         ..text = _controller.text + chars[i]
-        ..selection =
-            TextSelection.collapsed(offset: _controller.text.length);
+        ..selection = TextSelection.collapsed(offset: _controller.text.length);
       i++;
     });
   }
@@ -102,12 +101,23 @@ class _TitleStepWidgetState extends State<TitleStepWidget>
   // Gates both the CTA and IME-submit so the same rule applies regardless of
   // how the user tries to submit. Defaults to 3 (tasks); reusing flows can relax
   // it via the `minWords` extra (e.g. 1 for short meet-up titles).
-  int get _minWordCount =>
-      (widget.ctx.config.extras['minWords'] as int?) ?? 3;
+  int get _minWordCount => (widget.ctx.config.extras['minWords'] as int?) ?? 3;
 
   bool _meetsWordCount(String text) =>
       text.trim().split(RegExp(r'\s+')).where((w) => w.isNotEmpty).length >=
       _minWordCount;
+
+  // Shrinks the title font as it grows so a long (often voice-dictated) title
+  // stays fully visible instead of overflowing a fixed line cap and scrolling
+  // out of sight. Short titles keep the big, punchy heading size.
+  double _titleFontSize(String text) {
+    final length = text.trim().characters.length;
+    if (length <= 28) return 32.sp;
+    if (length <= 55) return 26.sp;
+    if (length <= 90) return 22.sp;
+    if (length <= 140) return 19.sp;
+    return 17.sp;
+  }
 
   void _submit() {
     final text = _controller.text.trim();
@@ -123,8 +133,9 @@ class _TitleStepWidgetState extends State<TitleStepWidget>
     final data = widget.ctx.data;
     // The previously-picked date, shown as a chip. Tasks read it off TaskData;
     // reused flows pass it via the `selectedDate` extra.
-    final selectedDate = (widget.ctx.config.extras['selectedDate'] as DateTime?) ??
-        (data is TaskData ? data.dueDate : null);
+    final selectedDate =
+        (widget.ctx.config.extras['selectedDate'] as DateTime?) ??
+            (data is TaskData ? data.dueDate : null);
 
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
@@ -138,27 +149,40 @@ class _TitleStepWidgetState extends State<TitleStepWidget>
           ),
         ),
         SizedBox(height: 24.h),
-        TextField(
-          controller: _controller,
-          focusNode: _focus,
-          minLines: 1,
-          maxLines: 4,
-          textCapitalization: TextCapitalization.sentences,
-          textInputAction: TextInputAction.done,
-          onSubmitted: (_) => _submit(),
-          style: textStyle.heading.cDSBHead36.copyWith(
-            color: color.textColors.textBrand900,
-          ),
-          decoration: InputDecoration(
-            hintText: 'Add your Task',
-            hintStyle: textStyle.heading.cDSBHead36.copyWith(
-              color: color.textColors.textBlack.withValues(alpha: 0.2),
-            ),
-            isCollapsed: true,
-            border: InputBorder.none,
-            enabledBorder: InputBorder.none,
-            focusedBorder: InputBorder.none,
-          ),
+        // Rebuilds on every edit so the font size tracks the current length —
+        // the title shrinks to stay fully visible rather than clipping.
+        ValueListenableBuilder<TextEditingValue>(
+          valueListenable: _controller,
+          builder: (context, value, _) {
+            return TextField(
+              controller: _controller,
+              focusNode: _focus,
+              minLines: 1,
+              // Grow to fit all content — no fixed line cap, so a long title is
+              // never clipped/hidden behind an internal scroll. The shell's
+              // pane scrolls if it still exceeds the available height.
+              maxLines: null,
+              keyboardType: TextInputType.multiline,
+              textCapitalization: TextCapitalization.sentences,
+              textInputAction: TextInputAction.done,
+              onSubmitted: (_) => _submit(),
+              style: textStyle.heading.cDSBHead36.copyWith(
+                fontSize: _titleFontSize(value.text),
+                color: color.textColors.textBrand900,
+              ),
+              decoration: InputDecoration(
+                hintText: 'Add your Task',
+                hintStyle: textStyle.heading.cDSBHead36.copyWith(
+                  fontSize: _titleFontSize(''),
+                  color: color.textColors.textBlack.withValues(alpha: 0.2),
+                ),
+                isCollapsed: true,
+                border: InputBorder.none,
+                enabledBorder: InputBorder.none,
+                focusedBorder: InputBorder.none,
+              ),
+            );
+          },
         ),
         SizedBox(height: 24.h),
         if (selectedDate != null)

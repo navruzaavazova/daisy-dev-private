@@ -18,6 +18,10 @@ abstract class GptExtractorService {
 class GptExtractors {
   GptExtractors._();
 
+  // Defaults to a null stub: there is no real per-step voice parser yet, so
+  // structured steps (date/time/amount/…) return null and the user picks them.
+  // A future real implementation is installed via [use]; a fabricating mock is
+  // deliberately NOT provided — canned values silently mis-set spoken fields.
   static GptExtractorService _instance = const _StubGptExtractorService();
 
   static void use(GptExtractorService service) => _instance = service;
@@ -54,65 +58,4 @@ class _StubGptExtractorService implements GptExtractorService {
   Future<String?> priority(String t) async => null;
   @override
   Future<String?> habitName(String t) async => null;
-}
-
-class MockGptExtractorService implements GptExtractorService {
-  const MockGptExtractorService();
-
-  @override
-  Future<String?> subcategory(String t) async {
-    await Future<void>.delayed(const Duration(milliseconds: 400));
-    return 'family';
-  }
-
-  @override
-  Future<String?> contact(String t) async {
-    await Future<void>.delayed(const Duration(milliseconds: 600));
-    return 'Amanda';
-  }
-
-  @override
-  Future<DateTime?> date(String t) async {
-    await Future<void>.delayed(const Duration(milliseconds: 400));
-    return DateTime.now().add(const Duration(days: 1));
-  }
-
-  @override
-  Future<TimeOfDay?> time(String t) async {
-    await Future<void>.delayed(const Duration(milliseconds: 400));
-    return const TimeOfDay(hour: 18, minute: 0);
-  }
-
-  @override
-  Future<TimeRange?> timeRange(String t) async {
-    await Future<void>.delayed(const Duration(milliseconds: 400));
-    return const TimeRange(
-      from: TimeOfDay(hour: 18, minute: 0),
-      to: TimeOfDay(hour: 19, minute: 0),
-    );
-  }
-
-  @override
-  Future<String?> location(String t) async {
-    await Future<void>.delayed(const Duration(milliseconds: 400));
-    return 'coffeeshop Dubai';
-  }
-
-  @override
-  Future<double?> amount(String t) async {
-    await Future<void>.delayed(const Duration(milliseconds: 400));
-    return 100.0;
-  }
-
-  @override
-  Future<String?> priority(String t) async {
-    await Future<void>.delayed(const Duration(milliseconds: 400));
-    return 'medium';
-  }
-
-  @override
-  Future<String?> habitName(String t) async {
-    await Future<void>.delayed(const Duration(milliseconds: 400));
-    return 'Yoga';
-  }
 }

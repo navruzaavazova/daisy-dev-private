@@ -2,6 +2,7 @@ import 'package:flow_engine/category_id.dart';
 import 'package:flow_engine/features/tasks/task_flow_data.dart';
 import 'package:flow_engine/flow_definition.dart';
 import 'package:flow_engine/flow_step.dart';
+import 'package:flow_engine/time_range.dart';
 
 class TitleStep extends FlowStep {
   const TitleStep() : super(id: 'tasks.title');
@@ -9,6 +10,10 @@ class TitleStep extends FlowStep {
 
 class DueDateStep extends FlowStep {
   const DueDateStep() : super(id: 'tasks.due_date');
+}
+
+class TaskTimeStep extends FlowStep {
+  const TaskTimeStep() : super(id: 'tasks.time');
 }
 
 class PriorityStep extends FlowStep {
@@ -21,14 +26,15 @@ class TaskFlowDefinition extends FlowDefinition<TaskData> {
   @override
   CategoryId get categoryId => CategoryId.tasks;
 
-  // The title step's "Add Task" button is the user's commit; no separate
-  // confirmation screen — the host shows a success modal on FlowComplete.
+  // Show a review/confirm step before committing: the user reviews the task and
+  // taps Confirm, then the host shows the success modal on FlowComplete.
   @override
-  bool get requiresConfirmation => false;
+  bool get requiresConfirmation => true;
 
   @override
   List<FlowStep> get steps => const [
         DueDateStep(),
+        TaskTimeStep(),
         TitleStep(),
         PriorityStep(),
       ];
@@ -41,6 +47,10 @@ class TaskFlowDefinition extends FlowDefinition<TaskData> {
       switch (step) {
         TitleStep() => current.copyWith(title: payload as String),
         DueDateStep() => current.copyWith(dueDate: payload as DateTime),
+        TaskTimeStep() => current.copyWith(
+            startTime: (payload as TimeRange).from,
+            endTime: payload.to,
+          ),
         PriorityStep() => current.copyWith(priority: payload as TaskPriority),
         _ => current,
       };
@@ -63,6 +73,7 @@ class TaskFlowDefinition extends FlowDefinition<TaskData> {
   bool canEnter(FlowStep step, TaskData data) => switch (step) {
         TitleStep() => data.title == null,
         DueDateStep() => data.dueDate == null,
+        TaskTimeStep() => data.startTime == null || data.endTime == null,
         PriorityStep() => true,
         _ => true,
       };
@@ -70,7 +81,8 @@ class TaskFlowDefinition extends FlowDefinition<TaskData> {
   @override
   FlowStep? recoveryFor(FlowStep failedStep, TaskData data) =>
       switch (failedStep) {
-        TitleStep() => const DueDateStep(),
+        TitleStep() => const TaskTimeStep(),
+        TaskTimeStep() => const DueDateStep(),
         PriorityStep() => const TitleStep(),
         _ => const DueDateStep(),
       };
@@ -80,8 +92,16 @@ class TaskFlowDefinition extends FlowDefinition<TaskData> {
     return switch (step) {
       TitleStep() when payload is String && payload.trim().isEmpty =>
         'Title cannot be empty',
+      TaskTimeStep() when payload is TimeRange && !_endAfterStart(payload) =>
+        'End time must be after the start time',
       _ => null,
     };
+  }
+
+  bool _endAfterStart(TimeRange range) {
+    final start = range.from.hour * 60 + range.from.minute;
+    final end = range.to.hour * 60 + range.to.minute;
+    return end > start;
   }
 
   @override
@@ -89,6 +109,10 @@ class TaskFlowDefinition extends FlowDefinition<TaskData> {
         DueDateStep() => const StepConfig(
             question: 'When is it due?',
             showBack: false,
+          ),
+        TaskTimeStep() => const StepConfig(
+            question: 'What time?',
+            ctaLabel: 'Continue',
           ),
         TitleStep() => const StepConfig(
             question: 'What needs doing?',

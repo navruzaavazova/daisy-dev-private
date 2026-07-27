@@ -44,6 +44,14 @@ class WorkStudyRouterImpl implements WorkStudyRouter {
       context.router.push<DateTime>(WorkCalendarScreenRoute());
 
   @override
-  Future<void> navigateToTasksInteraction(BuildContext context) =>
-      context.router.push(InteractionScreenRoute(categoryId: CategoryId.tasks));
+  Future<void> navigateToTasksInteraction(
+    BuildContext context, {
+    DateTime? initialDate,
+  }) =>
+      context.router.push(
+        InteractionScreenRoute(
+          categoryId: CategoryId.tasks,
+          initialDate: initialDate,
+        ),
+      );
 }

@@ -29,6 +29,7 @@ export 'features/tasks/steps/priority_step_widget.dart';
 export 'features/tasks/steps/task_confirm_sheet.dart';
 export 'features/tasks/steps/task_date_step_widget.dart';
 export 'features/tasks/steps/task_success_sheet.dart';
+export 'features/tasks/steps/task_time_step_widget.dart';
 export 'features/tasks/steps/title_step_widget.dart';
 export 'features/tasks/task_flow_data.dart';
 export 'features/tasks/task_flow_definition.dart';

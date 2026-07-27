@@ -44,6 +44,9 @@ class VoiceStepProcessor {
         // confirms via Continue / IME action.
         TitleStep() => Future<Object?>.value(null),
         DueDateStep() => GptExtractors.date(transcript),
+        // Filled live in TaskTimeStepWidget (prefilled + voice-adjustable) —
+        // return null so the engine doesn't auto-advance; the widget submits.
+        TaskTimeStep() => Future<Object?>.value(null),
         PriorityStep() => _priorityFromTranscript(transcript),
 
         // Relax
@@ -51,7 +54,6 @@ class VoiceStepProcessor {
         RelaxDateStep() => GptExtractors.date(transcript),
         TimeRangeStep() => GptExtractors.timeRange(transcript),
         RelaxNotesStep() => Future<Object?>.value(transcript),
-
         _ => Future<Object?>.value(null),
       };
 

@@ -1401,11 +1401,16 @@ class InteractionScreenRoute
     extends _i74.PageRouteInfo<InteractionScreenRouteArgs> {
   InteractionScreenRoute({
     _i76.CategoryId? categoryId,
+    DateTime? initialDate,
     _i75.Key? key,
     List<_i74.PageRouteInfo>? children,
   }) : super(
           InteractionScreenRoute.name,
-          args: InteractionScreenRouteArgs(categoryId: categoryId, key: key),
+          args: InteractionScreenRouteArgs(
+            categoryId: categoryId,
+            initialDate: initialDate,
+            key: key,
+          ),
           initialChildren: children,
         );
 
@@ -1419,6 +1424,7 @@ class InteractionScreenRoute
       );
       return _i34.InteractionScreenWrapper(
         categoryId: args.categoryId,
+        initialDate: args.initialDate,
         key: args.key,
       );
     },
@@ -1426,26 +1432,35 @@ class InteractionScreenRoute
 }
 
 class InteractionScreenRouteArgs {
-  const InteractionScreenRouteArgs({this.categoryId, this.key});
+  const InteractionScreenRouteArgs({
+    this.categoryId,
+    this.initialDate,
+    this.key,
+  });
 
   final _i76.CategoryId? categoryId;
+
+  final DateTime? initialDate;
 
   final _i75.Key? key;
 
   @override
   String toString() {
-    return 'InteractionScreenRouteArgs{categoryId: $categoryId, key: $key}';
+    return 'InteractionScreenRouteArgs{categoryId: $categoryId, initialDate: $initialDate, key: $key}';
   }
 
   @override
   bool operator ==(Object other) {
     if (identical(this, other)) return true;
     if (other is! InteractionScreenRouteArgs) return false;
-    return categoryId == other.categoryId && key == other.key;
+    return categoryId == other.categoryId &&
+        initialDate == other.initialDate &&
+        key == other.key;
   }
 
   @override
-  int get hashCode => categoryId.hashCode ^ key.hashCode;
+  int get hashCode =>
+      categoryId.hashCode ^ initialDate.hashCode ^ key.hashCode;
 }
 
 /// generated route for

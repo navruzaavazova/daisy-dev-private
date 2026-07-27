@@ -6,13 +6,8 @@ import 'package:network/network.dart';
 
 class FlowEngineBootstrap {
   const FlowEngineBootstrap({
-    this.useMockGptExtractors = true,
     this.useMockIntentExtractor = false,
   });
-
-  // Per-step field extractors fired during an active flow (one mic press →
-  // one field). Mocked by default until the per-step prompts are written.
-  final bool useMockGptExtractors;
 
   // Whole-transcript classifier fired in the listening shell (one mic press →
   // category + structured fields). Real OpenAI by default — that's the path
@@ -23,7 +18,6 @@ class FlowEngineBootstrap {
 
   static void initialize(
     GetIt getIt, {
-    bool useMockGptExtractors = true,
     bool useMockIntentExtractor = false,
   }) {
     if (_initialized) return;
@@ -31,9 +25,14 @@ class FlowEngineBootstrap {
 
     Bloc.observer = const FlowBlocObserver();
 
-    if (useMockGptExtractors) {
-      GptExtractors.use(const MockGptExtractorService());
-    }
+    // Real per-step voice extraction (date/time/amount/…) via gpt-4o. The
+    // OpenAiSpeechService is resolved lazily so a missing API key doesn't crash
+    // boot — it just no-ops the extraction (returns null), and the user picks
+    // the value by hand. No fabricated fallbacks: a canned value would silently
+    // mis-set whatever the user said (the old "always tomorrow" bug).
+    GptExtractors.use(
+      OpenAiGptExtractorService(() => getIt<OpenAiSpeechService>()),
+    );
 
     if (!getIt.isRegistered<WhisperService>()) {
       getIt.registerFactory<WhisperService>(
@@ -136,6 +135,7 @@ class FlowEngineBootstrap {
 
     // Tasks
     StepRegistry.register('tasks.due_date', (c) => TaskDateStepWidget(ctx: c));
+    StepRegistry.register('tasks.time', (c) => TaskTimeStepWidget(ctx: c));
     StepRegistry.register('tasks.title', (c) => TitleStepWidget(ctx: c));
     StepRegistry.register('tasks.priority', (c) => PriorityStepWidget(ctx: c));
 
@@ -152,13 +152,9 @@ class FlowEngineBootstrap {
     CategoryRegistry.register<MeetingData>(
       CategoryRegistration<MeetingData>(
         definition: const MeetingFlowDefinition(),
-        // Kept for the registration contract but never shown — the social flow
-        // sets requiresConfirmation=false, so it submits directly and shows the
-        // success sheet instead of a confirm/edit review.
-        confirmSheetBuilder: (_, data, onConfirm, onEdit) => ConfirmationSheet(
+        confirmSheetBuilder: (_, data, onEditStep) => ConfirmationSheet(
           data: data,
-          onConfirm: onConfirm,
-          onEdit: onEdit,
+          onEditStep: onEditStep,
         ),
         successSheetBuilder: (_, data) => MeetingSuccessSheet(data: data),
         submitterFactory: () => getIt<MeetingFlowSubmitter>(),
@@ -167,21 +163,18 @@ class FlowEngineBootstrap {
     CategoryRegistry.register<FinanceData>(
       CategoryRegistration<FinanceData>(
         definition: const FinanceFlowDefinition(),
-        confirmSheetBuilder: (_, data, onConfirm, onEdit) =>
-            FinanceConfirmSheet(
+        confirmSheetBuilder: (_, data, onEditStep) => FinanceConfirmSheet(
           data: data,
-          onConfirm: onConfirm,
-          onEdit: onEdit,
+          onEditStep: onEditStep,
         ),
       ),
     );
     CategoryRegistry.register<TaskData>(
       CategoryRegistration<TaskData>(
         definition: const TaskFlowDefinition(),
-        confirmSheetBuilder: (_, data, onConfirm, onEdit) => TaskConfirmSheet(
+        confirmSheetBuilder: (_, data, onEditStep) => TaskConfirmSheet(
           data: data,
-          onConfirm: onConfirm,
-          onEdit: onEdit,
+          onEditStep: onEditStep,
         ),
         successSheetBuilder: (_, data) => TaskSuccessSheet(data: data),
         submitterFactory: () => getIt<TaskFlowSubmitter>(),
@@ -190,10 +183,9 @@ class FlowEngineBootstrap {
     CategoryRegistry.register<RelaxData>(
       CategoryRegistration<RelaxData>(
         definition: const RelaxFlowDefinition(),
-        confirmSheetBuilder: (_, data, onConfirm, onEdit) => RelaxConfirmSheet(
+        confirmSheetBuilder: (_, data, onEditStep) => RelaxConfirmSheet(
           data: data,
-          onConfirm: onConfirm,
-          onEdit: onEdit,
+          onEditStep: onEditStep,
         ),
       ),
     );

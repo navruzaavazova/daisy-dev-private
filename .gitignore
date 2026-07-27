@@ -50,3 +50,5 @@ app.*.map.json
 
 # FVM Version Cache
 .fvm/
+# melos-generated per-package dependency overrides (see tool/melos_pre_bootstrap.sh)
+pubspec_overrides.yaml

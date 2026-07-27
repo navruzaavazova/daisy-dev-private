@@ -39,10 +39,10 @@ class MeetingFlowDefinition extends FlowDefinition<MeetingData> {
   @override
   CategoryId get categoryId => CategoryId.social;
 
-  // No review screen — completing the last step commits the meet-up directly,
-  // then a confirmation bottom sheet is shown.
+  // Review/confirm the meet-up before committing: the user reviews the details
+  // and taps Confirm, then the success sheet is shown on FlowComplete.
   @override
-  bool get requiresConfirmation => false;
+  bool get requiresConfirmation => true;
 
   // The notes step is optional and trails the last required step (time). Opt in
   // so the engine still presents it after time instead of submitting straight
