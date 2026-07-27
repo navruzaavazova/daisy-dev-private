@@ -9,8 +9,7 @@ import 'package:flutter_test/flutter_test.dart';
 
 void main() {
   group('FlowBloc<MeetingData>', () {
-    FlowBloc<MeetingData> build() =>
-        FlowBloc<MeetingData>(definition: const MeetingFlowDefinition());
+    FlowBloc<MeetingData> build() => FlowBloc<MeetingData>(definition: const MeetingFlowDefinition());
 
     test('initial state is FlowIdle', () {
       expect(build().state, isA<FlowIdle<MeetingData>>());
@@ -23,8 +22,7 @@ void main() {
       verify: (bloc) {
         final s = bloc.state;
         expect(s, isA<FlowActive<MeetingData>>());
-        expect((s as FlowActive<MeetingData>).currentStep,
-            const SubcategoryStep());
+        expect((s as FlowActive<MeetingData>).currentStep, const SubcategoryStep());
         expect(s.backStack, isEmpty);
       },
     );
@@ -229,10 +227,8 @@ void main() {
         scheduledTime: const TimeOfDay(hour: 18, minute: 0),
         location: 'Coffeeshop',
       );
-      final voice =
-          base.copyWith(source: InputSource.voice).toJson();
-      final keyboard =
-          base.copyWith(source: InputSource.keyboard).toJson();
+      final voice = base.copyWith(source: InputSource.voice).toJson();
+      final keyboard = base.copyWith(source: InputSource.keyboard).toJson();
 
       expect(voice['source'], 'voice');
       expect(keyboard['source'], 'keyboard');

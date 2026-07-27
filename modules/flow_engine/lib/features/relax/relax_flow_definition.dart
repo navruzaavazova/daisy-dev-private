@@ -55,9 +55,10 @@ class RelaxFlowDefinition extends FlowDefinition<RelaxData> {
             _ => current,
           },
         RelaxSubcategoryStep() => switch (payload) {
-            // The summary submits the picked chip together with the times as
-            // they stand on that screen.
+            // The summary submits the picked chip together with the title and
+            // times as they stand on that screen.
             final RelaxActivitySubmission s => current.copyWith(
+                title: s.title,
                 subCategory: s.subcategory.name,
                 subCategoryId: s.subcategory.id,
                 timeFrom: s.timeFrom,
@@ -147,6 +148,10 @@ class RelaxFlowDefinition extends FlowDefinition<RelaxData> {
             // The step owns a text field, so the bar's keyboard toggle would
             // just duplicate it — mic only.
             hidesKeyboardToggle: true,
+            // "I read a book from 2 to 3pm" should land on the summary rather
+            // than dumping the whole sentence into the title and then asking
+            // for the time it already contained.
+            seedsFromVoiceIntent: true,
             extras: {
               'minWords': 1,
               'hintText': 'e.g. read book',

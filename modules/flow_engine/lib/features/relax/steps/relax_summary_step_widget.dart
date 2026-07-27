@@ -29,6 +29,7 @@ class RelaxSummaryStepWidget extends StatefulWidget {
 
 class _RelaxSummaryStepWidgetState extends State<RelaxSummaryStepWidget> {
   late final RelaxSubcategoriesCubit _cubit;
+  late final TextEditingController _titleController;
   StreamSubscription<String>? _transcriptSub;
 
   RelaxSubcategory? _selected;
@@ -43,6 +44,11 @@ class _RelaxSummaryStepWidgetState extends State<RelaxSummaryStepWidget> {
       _from = data.timeFrom;
       _to = data.timeTo;
     }
+    // Editable here: what voice heard on the first step is often close but not
+    // exact, and this is the last screen before the activity is created.
+    _titleController = TextEditingController(
+      text: (data is RelaxData ? data.title : null) ?? widget.ctx.config.question,
+    )..addListener(_onTitleChanged);
     _cubit = RelaxSubcategoriesCubit(
       getSubcategories: GetIt.I<GetRelaxSubcategoriesUseCase>(),
     )..load();
@@ -52,17 +58,27 @@ class _RelaxSummaryStepWidgetState extends State<RelaxSummaryStepWidget> {
   @override
   void dispose() {
     _transcriptSub?.cancel();
+    _titleController
+      ..removeListener(_onTitleChanged)
+      ..dispose();
     _cubit.close();
     super.dispose();
   }
 
-  // Voice path: match the spoken word against the loaded chips and preselect
-  // one. Exact name first, then a loose contains-match. It never submits —
-  // "Add Activity" stays the user's commit.
+  // Keeps the CTA's enabled state in sync with the name field.
+  void _onTitleChanged() {
+    if (mounted) setState(() {});
+  }
+
+  // Voice path. A sentence naming one of the chips selects it (exact name
+  // first, then a loose contains-match); anything else is taken as a correction
+  // of the activity name. Either way it never submits — "Add Activity" stays
+  // the user's commit.
   void _handleTranscript(String transcript) {
     if (!mounted) return;
-    final q = transcript.trim().toLowerCase();
-    if (q.isEmpty) return;
+    final spoken = transcript.trim();
+    if (spoken.isEmpty) return;
+    final q = spoken.toLowerCase();
     final options = _cubit.state.subcategories;
 
     RelaxSubcategory? match;
@@ -81,7 +97,11 @@ class _RelaxSummaryStepWidgetState extends State<RelaxSummaryStepWidget> {
         }
       }
     }
-    if (match != null) setState(() => _selected = match);
+    if (match != null) {
+      setState(() => _selected = match);
+      return;
+    }
+    _titleController.text = spoken;
   }
 
   Future<void> _pick({required bool isFrom}) async {
@@ -103,16 +123,22 @@ class _RelaxSummaryStepWidgetState extends State<RelaxSummaryStepWidget> {
   bool get _canSubmit {
     final from = _from;
     final to = _to;
-    return _selected != null && from != null && to != null && _minutes(from) < _minutes(to);
+    return _selected != null &&
+        _titleController.text.trim().isNotEmpty &&
+        from != null &&
+        to != null &&
+        _minutes(from) < _minutes(to);
   }
 
   int _minutes(TimeOfDay t) => t.hour * 60 + t.minute;
 
   void _submit() {
     if (!_canSubmit) return;
+    FocusScope.of(context).unfocus();
     widget.ctx.onSubmit(
       RelaxActivitySubmission(
         subcategory: _selected!,
+        title: _titleController.text.trim(),
         timeFrom: _from!,
         timeTo: _to!,
       ),
@@ -139,12 +165,27 @@ class _RelaxSummaryStepWidgetState extends State<RelaxSummaryStepWidget> {
             ),
           ),
           SizedBox(height: 8.h),
-          Text(
-            widget.ctx.config.question,
+          TextField(
+            controller: _titleController,
             textAlign: TextAlign.center,
+            minLines: 1,
+            maxLines: 3,
+            textCapitalization: TextCapitalization.sentences,
+            textInputAction: TextInputAction.done,
             style: textStyle.heading.cDSBHead36.copyWith(
               color: colors.textColors.textBrand900,
               fontSize: 30.sp,
+            ),
+            decoration: InputDecoration(
+              hintText: 'Name the activity',
+              hintStyle: textStyle.heading.cDSBHead36.copyWith(
+                color: colors.textColors.textBlack.withValues(alpha: 0.2),
+                fontSize: 30.sp,
+              ),
+              isCollapsed: true,
+              border: InputBorder.none,
+              enabledBorder: InputBorder.none,
+              focusedBorder: InputBorder.none,
             ),
           ),
           SizedBox(height: 24.h),

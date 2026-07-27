@@ -140,6 +140,55 @@ class _InteractionViewState<D extends FlowData> extends State<_InteractionView<D
         }
       }
     }
+
+    final payload = await VoiceStepProcessor.process(
+      step: state.currentStep,
+      transcript: transcript,
+    );
+    if (payload != null && mounted) {
+      bloc.add(StepCompleted(payload, source: InputSource.voice));
+    }
+  }
+
+  /// Runs the transcript through the whole-sentence intent extractor and
+  /// returns it as this flow's data — but only when the sentence is worth
+  /// jumping for. Returns null (so the step handles the transcript itself) if
+  /// the extractor failed, classified the sentence into a different category,
+  /// or only covered the step the user is already on.
+  Future<D?> _seedFromIntent(String transcript, D current) async {
+    IntentResult intent;
+    try {
+      intent = await _intentExtractor.extract(transcript);
+    } on Exception catch (e) {
+      debugPrint('[FLOW] seed: extractor failed — $e');
+      return null;
+    }
+
+    final FlowData? parsed = switch (intent) {
+      SocialIntent i => i.toFlowData(),
+      FinanceIntent i => i.toFlowData(),
+      TaskIntent i => i.toFlowData(),
+      RelaxIntent i => i.toFlowData(),
+      UnrecognizedIntent() => null,
+    };
+
+    // A sentence classified into another category can't seed this flow.
+    if (parsed is! D) {
+      debugPrint(
+        '[FLOW] seed: ${intent.runtimeType} does not fit $D — stepping instead',
+      );
+      return null;
+    }
+
+    // Worth a jump only when it clears the current step AND at least one more;
+    // otherwise the step's own live prefill (typewriter, picker) is the better
+    // experience — it leaves the value editable before it's committed.
+    final covered = current.missingRequiredStepIds.length - parsed.missingRequiredStepIds.length;
+    debugPrint(
+      '[FLOW] seed: ${intent.runtimeType} covered $covered step(s), '
+      'still missing ${parsed.missingRequiredStepIds}',
+    );
+    return covered >= 2 ? parsed : null;
   }
 
   // A single, consistent voice nudge — no raw exceptions, no stacked bars.

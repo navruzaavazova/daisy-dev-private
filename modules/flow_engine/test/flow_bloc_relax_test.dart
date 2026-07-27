@@ -16,6 +16,7 @@ void main() {
 
   const submission = RelaxActivitySubmission(
     subcategory: reading,
+    title: 'Reading',
     timeFrom: from,
     timeTo: to,
   );
@@ -133,7 +134,7 @@ void main() {
     );
 
     blocTest<FlowBloc<RelaxData>, FlowState<RelaxData>>(
-      'the summary can override the times picked earlier',
+      'the summary can override the title and times picked earlier',
       build: build,
       act: (bloc) async {
         bloc.startWithData(const RelaxData(
@@ -144,6 +145,7 @@ void main() {
         await Future<void>.delayed(Duration.zero);
         bloc.add(const StepCompleted(RelaxActivitySubmission(
           subcategory: reading,
+          title: 'Reading a book',
           timeFrom: TimeOfDay(hour: 18, minute: 0),
           timeTo: TimeOfDay(hour: 19, minute: 30),
         )));
@@ -151,6 +153,7 @@ void main() {
       skip: 1,
       verify: (bloc) {
         final data = (bloc.state as FlowComplete<RelaxData>).finalData;
+        expect(data.title, 'Reading a book');
         expect(data.timeFrom, const TimeOfDay(hour: 18, minute: 0));
         expect(data.timeTo, const TimeOfDay(hour: 19, minute: 30));
       },

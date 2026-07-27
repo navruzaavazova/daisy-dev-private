@@ -97,16 +97,18 @@ class RelaxData extends FlowData {
   }
 }
 
-/// Payload of the final summary step: the chosen sub-category plus the times
-/// as they stand there (the user can still edit them on that screen).
+/// Payload of the final summary step: everything as it stands on that screen —
+/// the chosen sub-category plus the title and times, all editable there.
 class RelaxActivitySubmission {
   const RelaxActivitySubmission({
     required this.subcategory,
+    required this.title,
     required this.timeFrom,
     required this.timeTo,
   });
 
   final RelaxSubcategory subcategory;
+  final String title;
   final TimeOfDay timeFrom;
   final TimeOfDay timeTo;
 }

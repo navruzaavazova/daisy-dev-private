@@ -1,7 +1,6 @@
 import 'package:actions/activities/domain/models/activity_use_case_params.dart';
 import 'package:actions/activities/domain/use_case/create_activity_use_case.dart';
 import 'package:flow_engine/features/relax/relax_flow_data.dart';
-import 'package:flow_engine/flow_data.dart' show InputSource;
 import 'package:flow_engine/submission/flow_submitter.dart';
 import 'package:flutter/material.dart' show TimeOfDay;
 
@@ -57,9 +56,10 @@ class RelaxFlowSubmitter implements FlowSubmitter<RelaxData> {
       startTime: start,
       endTime: end,
       status: 'not_completed',
-      // TODO(navruza): ActivityRequestDto.isVoiceAdded is a hardcoded `false`
-      // and isn't settable, so voice provenance can only ride on `source`.
-      source: data.source == InputSource.voice ? 'voice' : 'manual',
+      // Always 'manual': the backend rejects "voice" as a choice for this
+      // field, and ActivityRequestDto.isVoiceAdded is a hardcoded `false` with
+      // no setter — so voice provenance simply isn't representable today.
+      source: 'manual',
     );
   }
 
