@@ -36,3 +36,4 @@ dependency_overrides:
     path: ../../../subscription
   work_study:
     path: ../../../work_study
+  timezone: ^0.10.1

@@ -36,3 +36,4 @@ dependency_overrides:
     path: ../subscription
   tokens:
     path: ../common_base/modules/tokens
+  timezone: ^0.10.1

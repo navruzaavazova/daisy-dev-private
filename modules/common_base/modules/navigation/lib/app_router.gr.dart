@@ -1400,10 +1400,10 @@ class InteractScreenRoute extends _i75.PageRouteInfo<void> {
 class InteractionScreenRoute
     extends _i75.PageRouteInfo<InteractionScreenRouteArgs> {
   InteractionScreenRoute({
-    _i76.CategoryId? categoryId,
+    _i77.CategoryId? categoryId,
     DateTime? initialDate,
-    _i75.Key? key,
-    List<_i74.PageRouteInfo>? children,
+    _i76.Key? key,
+    List<_i75.PageRouteInfo>? children,
   }) : super(
           InteractionScreenRoute.name,
           args: InteractionScreenRouteArgs(
@@ -1442,7 +1442,7 @@ class InteractionScreenRouteArgs {
 
   final DateTime? initialDate;
 
-  final _i75.Key? key;
+  final _i76.Key? key;
 
   @override
   String toString() {
@@ -1459,8 +1459,7 @@ class InteractionScreenRouteArgs {
   }
 
   @override
-  int get hashCode =>
-      categoryId.hashCode ^ initialDate.hashCode ^ key.hashCode;
+  int get hashCode => categoryId.hashCode ^ initialDate.hashCode ^ key.hashCode;
 }
 
 /// generated route for

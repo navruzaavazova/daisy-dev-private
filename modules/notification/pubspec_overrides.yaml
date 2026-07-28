@@ -36,3 +36,4 @@ dependency_overrides:
     path: ../common_base/modules/tokens
   work_study:
     path: ../work_study
+  timezone: ^0.10.1

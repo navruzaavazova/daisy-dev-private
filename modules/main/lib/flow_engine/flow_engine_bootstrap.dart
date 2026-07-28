@@ -2,7 +2,6 @@ import 'package:actions/actions.dart';
 import 'package:ai_assistant/ai_assistant.dart';
 import 'package:common_base/common_base.dart';
 import 'package:flow_engine/flow_engine.dart';
-import 'package:flutter/widgets.dart';
 import 'package:network/network.dart';
 
 class FlowEngineBootstrap {
@@ -65,7 +64,8 @@ class FlowEngineBootstrap {
     // Groups data → domain stack, consumed by the social subcategory step.
     const GroupsDiModule().initModule(getIt);
 
-    // Sub-categories data → domain stack, consumed by the relax summary step.
+    // Sub-categories data → domain stack. The relax flow doesn't ask for one,
+    // so RelaxFlowSubmitter resolves it here before posting the activity.
     const RelaxSubcategoriesDiModule().initModule(getIt);
   }
 
@@ -106,6 +106,9 @@ class FlowEngineBootstrap {
               ),
             ),
           ),
+          // Resolved lazily inside the factory, so RelaxSubcategoriesDiModule
+          // (registered further down in initialize) is already in place.
+          getSubcategories: getIt<GetRelaxSubcategoriesUseCase>(),
         ),
       );
     }
@@ -158,11 +161,12 @@ class FlowEngineBootstrap {
     StepRegistry.register('tasks.title', (c) => TitleStepWidget(ctx: c));
     StepRegistry.register('tasks.priority', (c) => PriorityStepWidget(ctx: c));
 
-    // Relax — the title reuses the tasks widget (its 3-word gate is relaxed to
-    // 1 via config extras); the subcategory step doubles as the summary.
-    StepRegistry.register('relax.title', (c) => TitleStepWidget(ctx: c));
+    // Relax — date and notes reuse the social/finance widgets; the habit name
+    // and the From/To range have their own.
+    StepRegistry.register('relax.habit_name', (c) => HabitNameStepWidget(ctx: c));
+    StepRegistry.register('relax.date', (c) => DateStepWidget(ctx: c));
     StepRegistry.register('relax.time_range', (c) => TimeRangeStepWidget(ctx: c));
-    StepRegistry.register('relax.subcategory', (c) => RelaxSummaryStepWidget(ctx: c));
+    StepRegistry.register('relax.notes', (c) => NotesStepWidget(ctx: c));
   }
 
   static void _registerCategories(GetIt getIt) {
@@ -204,6 +208,7 @@ class FlowEngineBootstrap {
           data: data,
           onEditStep: onEditStep,
         ),
+        submitterFactory: () => getIt<RelaxFlowSubmitter>(),
       ),
     );
   }
