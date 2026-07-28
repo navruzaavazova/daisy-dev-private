@@ -10,14 +10,20 @@ import 'package:flutter/material.dart' show TimeOfDay;
 import 'package:flutter_test/flutter_test.dart';
 
 void main() {
+  const reading = RelaxSubcategory(id: 2, category: 9, name: 'Reading');
   const from = TimeOfDay(hour: 9, minute: 0);
   const to = TimeOfDay(hour: 10, minute: 0);
-  final day = DateTime(2026, 5, 1);
+
+  const submission = RelaxActivitySubmission(
+    subcategory: reading,
+    title: 'Reading',
+    timeFrom: from,
+    timeTo: to,
+  );
 
   group('RelaxData', () {
     test('missingRequiredStepIds only names steps the definition declares', () {
-      final declared =
-          const RelaxFlowDefinition().steps.map((s) => s.id).toSet();
+      final declared = const RelaxFlowDefinition().steps.map((s) => s.id).toSet();
       expect(const RelaxData().missingRequiredStepIds, isNotEmpty);
       expect(
         const RelaxData().missingRequiredStepIds.toSet().difference(declared),
@@ -25,49 +31,50 @@ void main() {
       );
     });
 
-    test('every required field has to be filled before the flow completes', () {
-      final partial = RelaxData(habitName: 'Reading', date: day);
-      expect(partial.isComplete, isFalse);
-      expect(
-        partial.copyWith(timeFrom: from, timeTo: to).isComplete,
-        isTrue,
-      );
-    });
-
-    test('notes stay optional', () {
-      final data = RelaxData(
-        habitName: 'Reading',
-        date: day,
+    test('a label without a backend id does not complete the flow', () {
+      const data = RelaxData(
+        title: 'Reading a book',
         timeFrom: from,
         timeTo: to,
+        subCategory: 'Reading',
       );
-      expect(data.notes, isNull);
+      expect(data.isComplete, isFalse);
+      expect(data.copyWith(subCategoryId: 2).isComplete, isTrue);
+    });
+
+    test('a missing date does not block completion', () {
+      const data = RelaxData(
+        title: 'Reading a book',
+        timeFrom: from,
+        timeTo: to,
+        subCategoryId: 2,
+      );
+      expect(data.date, isNull);
       expect(data.isComplete, isTrue);
     });
   });
 
   group('FlowBloc<RelaxData>', () {
-    FlowBloc<RelaxData> build() =>
-        FlowBloc<RelaxData>(definition: const RelaxFlowDefinition());
+    FlowBloc<RelaxData> build() => FlowBloc<RelaxData>(definition: const RelaxFlowDefinition());
 
     test('initial state is FlowIdle', () {
       expect(build().state, isA<FlowIdle<RelaxData>>());
     });
 
     blocTest<FlowBloc<RelaxData>, FlowState<RelaxData>>(
-      'start() emits FlowActive at the habit name step',
+      'start() emits FlowActive at the title step',
       build: build,
       act: (bloc) => bloc.start(),
       verify: (bloc) {
         final s = bloc.state;
         expect(s, isA<FlowActive<RelaxData>>());
-        expect((s as FlowActive<RelaxData>).currentStep, const HabitNameStep());
+        expect((s as FlowActive<RelaxData>).currentStep, const RelaxTitleStep());
         expect(s.backStack, isEmpty);
       },
     );
 
     blocTest<FlowBloc<RelaxData>, FlowState<RelaxData>>(
-      'the habit name advances to the date step',
+      'title advances to the time range step',
       build: build,
       act: (bloc) async {
         bloc.start();
@@ -77,87 +84,118 @@ void main() {
       skip: 1,
       verify: (bloc) {
         final s = bloc.state as FlowActive<RelaxData>;
-        expect(s.currentStep, const RelaxDateStep());
-        expect(s.collectedData.habitName, 'Reading');
-        expect(s.backStack, [const HabitNameStep()]);
+        expect(s.currentStep, const TimeRangeStep());
+        expect(s.collectedData.title, 'Reading');
+        expect(s.backStack, [const RelaxTitleStep()]);
       },
     );
 
     blocTest<FlowBloc<RelaxData>, FlowState<RelaxData>>(
-      'the date advances to the time range step',
+      'the time range advances to the subcategory summary, not a terminal',
       build: build,
       act: (bloc) async {
         bloc.start();
         await Future<void>.delayed(Duration.zero);
         bloc.add(const StepCompleted('Reading'));
         await Future<void>.delayed(Duration.zero);
-        bloc.add(StepCompleted(day));
+        bloc.add(const StepCompleted(TimeRange(from: from, to: to)));
       },
       skip: 2,
       verify: (bloc) {
         final s = bloc.state as FlowActive<RelaxData>;
-        expect(s.currentStep, const TimeRangeStep());
-        expect(s.collectedData.date, day);
+        expect(s.currentStep, const RelaxSubcategoryStep());
+        expect(s.collectedData.timeFrom, from);
+        expect(s.collectedData.timeTo, to);
       },
     );
 
     blocTest<FlowBloc<RelaxData>, FlowState<RelaxData>>(
-      'the time range fills the last required field and asks to confirm',
+      'the summary submission completes the flow without a confirm step',
       build: build,
       act: (bloc) async {
         bloc.start();
         await Future<void>.delayed(Duration.zero);
         bloc.add(const StepCompleted('Reading'));
         await Future<void>.delayed(Duration.zero);
-        bloc.add(StepCompleted(day));
-        await Future<void>.delayed(Duration.zero);
         bloc.add(const StepCompleted(TimeRange(from: from, to: to)));
+        await Future<void>.delayed(Duration.zero);
+        bloc.add(const StepCompleted(submission));
       },
       skip: 3,
-      verify: (bloc) {
-        // The optional notes step is skipped: the flow doesn't opt into
-        // collectsTrailingOptionalSteps, so isComplete terminates it.
-        final s = bloc.state;
-        expect(s, isA<FlowReadyToConfirm<RelaxData>>());
-        final data = (s as FlowReadyToConfirm<RelaxData>).finalData;
-        expect(data.timeFrom, from);
-        expect(data.timeTo, to);
-      },
-    );
-
-    blocTest<FlowBloc<RelaxData>, FlowState<RelaxData>>(
-      'confirming completes the flow',
-      build: build,
-      act: (bloc) async {
-        bloc.startWithData(RelaxData(
-          habitName: 'Reading',
-          date: day,
-          timeFrom: from,
-          timeTo: to,
-        ));
-        await Future<void>.delayed(Duration.zero);
-        bloc.add(const FlowConfirmed());
-      },
-      skip: 1,
       verify: (bloc) {
         // No submitter is registered in tests, so FlowBloc completes locally.
         final s = bloc.state;
         expect(s, isA<FlowComplete<RelaxData>>());
-        expect((s as FlowComplete<RelaxData>).finalData.habitName, 'Reading');
+        final data = (s as FlowComplete<RelaxData>).finalData;
+        expect(data.subCategory, 'Reading');
+        expect(data.subCategoryId, 2);
+        expect(data.timeFrom, from);
       },
     );
 
     blocTest<FlowBloc<RelaxData>, FlowState<RelaxData>>(
-      'a voice preseed skips ahead to the first missing field',
+      'the summary can override the title and times picked earlier',
+      build: build,
+      act: (bloc) async {
+        bloc.startWithData(const RelaxData(
+          title: 'Reading',
+          timeFrom: from,
+          timeTo: to,
+        ));
+        await Future<void>.delayed(Duration.zero);
+        bloc.add(const StepCompleted(RelaxActivitySubmission(
+          subcategory: reading,
+          title: 'Reading a book',
+          timeFrom: TimeOfDay(hour: 18, minute: 0),
+          timeTo: TimeOfDay(hour: 19, minute: 30),
+        )));
+      },
+      skip: 1,
+      verify: (bloc) {
+        final data = (bloc.state as FlowComplete<RelaxData>).finalData;
+        expect(data.title, 'Reading a book');
+        expect(data.timeFrom, const TimeOfDay(hour: 18, minute: 0));
+        expect(data.timeTo, const TimeOfDay(hour: 19, minute: 30));
+      },
+    );
+
+    blocTest<FlowBloc<RelaxData>, FlowState<RelaxData>>(
+      'a voice preseed lands straight on the subcategory summary',
       build: build,
       act: (bloc) => bloc.startWithData(RelaxData(
-        habitName: 'Reading',
-        date: day,
+        title: 'Reading',
+        date: DateTime(2026, 5, 1),
+        timeFrom: from,
+        timeTo: to,
       )),
       verify: (bloc) {
         final s = bloc.state as FlowActive<RelaxData>;
-        expect(s.currentStep, const TimeRangeStep());
-        expect(s.collectedData.habitName, 'Reading');
+        expect(s.currentStep, const RelaxSubcategoryStep());
+        expect(s.collectedData.title, 'Reading');
+      },
+    );
+
+    blocTest<FlowBloc<RelaxData>, FlowState<RelaxData>>(
+      'a spoken subcategory label alone does not complete the flow',
+      build: build,
+      act: (bloc) async {
+        bloc.startWithData(const RelaxData(
+          title: 'Reading',
+          timeFrom: from,
+          timeTo: to,
+        ));
+        await Future<void>.delayed(Duration.zero);
+        bloc.add(const StepCompleted('Reading', source: InputSource.voice));
+      },
+      skip: 1,
+      verify: (bloc) {
+        // The summary step is last, so FlowBloc would terminate on any accepted
+        // payload — validation is what stops a label with no backend id from
+        // finalizing the flow.
+        final s = bloc.state as FlowFailed<RelaxData>;
+        expect(s.reason, 'Pick a category to continue');
+        expect(s.recoveryStep, const RelaxSubcategoryStep());
+        expect(s.partialData.subCategoryId, isNull);
       },
     );
 
@@ -165,18 +203,19 @@ void main() {
       'an inverted range fails validation on the step that produced it',
       build: build,
       act: (bloc) async {
-        bloc.startWithData(RelaxData(habitName: 'Reading', date: day));
+        bloc.start();
+        await Future<void>.delayed(Duration.zero);
+        bloc.add(const StepCompleted('Reading'));
         await Future<void>.delayed(Duration.zero);
         bloc.add(const StepCompleted(TimeRange(from: to, to: from)));
       },
-      skip: 1,
+      skip: 2,
       verify: (bloc) {
         final s = bloc.state as FlowFailed<RelaxData>;
         expect(s.reason, 'End time must be after start time');
         // FlowBloc pins recovery to the current step for validation failures;
         // `recoveryFor` only applies to ErrorOccurred.
         expect(s.recoveryStep, const TimeRangeStep());
-        expect(s.partialData.timeFrom, isNull);
       },
     );
   });
@@ -215,8 +254,7 @@ void main() {
         isEmpty,
       );
       expect(
-        RelaxSubcategoriesResponse.fromJson(const {'data': 'nope'})
-            .subcategories,
+        RelaxSubcategoriesResponse.fromJson(const {'data': 'nope'}).subcategories,
         isEmpty,
       );
     });
