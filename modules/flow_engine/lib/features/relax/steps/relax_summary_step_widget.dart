@@ -278,24 +278,31 @@ class _SubcategoryChips extends StatelessWidget {
             onTap: () => onSelect(option),
             behavior: HitTestBehavior.opaque,
             child: AnimatedContainer(
+              width: 150.w,
+              height: 71.h,
               duration: _duration,
               curve: Curves.easeOut,
-              padding: EdgeInsets.symmetric(horizontal: 20.w, vertical: 10.h),
               decoration: BoxDecoration(
-                color: option.id == selected?.id ? colors.button.bgDark200 : colors.bgColors.bgWhite,
+                color:
+                    option.id == selected?.id ? colors.button.secondary50 : colors.bgColors.bgWhite,
                 borderRadius: BorderRadius.circular(100.r),
                 border: Border.all(
                   color: option.id == selected?.id
-                      ? colors.colorTransparent.transparent
-                      : colors.containerColors.additionalColorLine,
+                      ? colors.button.secondary600
+                      : colors.colorTransparent.transparent,
                 ),
               ),
-              child: AnimatedDefaultTextStyle(
-                duration: _duration,
-                style: textStyle.sfMBody16.copyWith(
-                  color: option.id == selected?.id ? colors.textColors.textWhite : colors.textColors.textStrong950,
+              child: Center(
+                child: AnimatedDefaultTextStyle(
+                  textAlign: TextAlign.center,
+                  duration: _duration,
+                  style: textStyle.sfMBody16.copyWith(
+                    color: option.id == selected?.id
+                        ? colors.button.secondary600
+                        : colors.textColors.textBrand900,
+                  ),
+                  child: Text(option.name),
                 ),
-                child: Text(option.name),
               ),
             ),
           ),

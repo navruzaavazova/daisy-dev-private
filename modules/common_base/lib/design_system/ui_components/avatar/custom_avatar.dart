@@ -17,35 +17,41 @@ class CustomAvatar extends StatelessWidget {
   final double? borderWidth;
   final VoidCallback? onTap;
 
+  static const double _defaultSize = 24;
+
   @override
   Widget build(BuildContext context) {
     final color = context.themes.colors;
-    final icon = Assets.icons;
-    final fallback = icon.userPlaceholder.svg(
-      width: size ?? 24,
-      height: size ?? 24,
+    final diameter = size ?? _defaultSize;
+    // Здесь плейсхолдер — только эмодзи: круг и обводку рисовать не нужно,
+    // аватарка и так маленькая.
+    final fallback = DaisyAvatarPlaceholder(
+      size: diameter,
+      showBackground: true,
     );
+
     return GestureDetector(
       onTap: onTap,
-      child: SizedBox(
-        width: size ?? 24,
-        height: size ?? 24,
-        child: DecoratedBox(
-          decoration: BoxDecoration(
-            color: color.button.bgSub300,
-            shape: BoxShape.circle,
-          ),
-          child: ClipOval(
-            child: imageUrl.isEmpty
-                ? fallback
-                : CachedNetworkImage(
+      child: SizedBox.square(
+        dimension: diameter,
+        child: imageUrl.isEmpty
+            ? fallback
+            : DecoratedBox(
+                decoration: BoxDecoration(
+                  color: color.button.bgSub300,
+                  shape: BoxShape.circle,
+                ),
+                child: ClipOval(
+                  child: CachedNetworkImage(
                     imageUrl: imageUrl,
+                    width: diameter,
+                    height: diameter,
                     fit: BoxFit.cover,
                     placeholder: (_, __) => fallback,
                     errorWidget: (_, __, ___) => fallback,
                   ),
-          ),
-        ),
+                ),
+              ),
       ),
     );
   }

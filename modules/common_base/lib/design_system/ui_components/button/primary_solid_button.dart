@@ -16,8 +16,7 @@ class PrimarySolidButton extends StatelessWidget {
     this.state = ButtonState.enabled,
     this.enableShadow = false,
     super.key,
-  }) : assert(label != null || child != null,
-            'PrimarySolidButton requires either label or child');
+  }) : assert(label != null || child != null, 'PrimarySolidButton requires either label or child');
 
   final VoidCallback? onPressed;
   final String? label;
@@ -40,7 +39,11 @@ class PrimarySolidButton extends StatelessWidget {
     final styles = context.themes.textStyles;
 
     final effectiveTextColor = textColor ?? colors.textColors.textWhite;
-    final effectiveTextStyle = (textStyle ?? styles.body.cDMBody24)
+    final effectiveTextStyle = (textStyle ??
+            styles.body.oRBody14.copyWith(
+              fontWeight: FontWeight.w500,
+              fontSize: 18.sp,
+            ))
         .copyWith(color: effectiveTextColor);
 
     return CustomButton(

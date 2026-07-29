@@ -468,6 +468,9 @@ class $AssetsIconsGen {
   /// File path: assets/icons/task_trash.svg
   SvgGenImage get taskTrash => const SvgGenImage('assets/icons/task_trash.svg');
 
+  /// File path: assets/icons/time_ai.svg
+  SvgGenImage get timeAi => const SvgGenImage('assets/icons/time_ai.svg');
+
   /// File path: assets/icons/unhappy_main_icon.svg
   SvgGenImage get unhappyMainIcon =>
       const SvgGenImage('assets/icons/unhappy_main_icon.svg');
@@ -681,6 +684,7 @@ class $AssetsIconsGen {
     subscriptionProfile,
     taskComplete,
     taskTrash,
+    timeAi,
     unhappyMainIcon,
     user,
     userNew,

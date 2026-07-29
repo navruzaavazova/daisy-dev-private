@@ -70,8 +70,6 @@ class _DailyHealthState extends State<DailyHealth> {
           filter: _filter,
           limit: DailyHealth.previewLimit,
         ),
-        // «More» скрываем на ошибке и на пустом списке: вести на экран,
-        // где нечего показать, смысла нет.
         if (widget.onMore != null)
           BlocBuilder<GetActivitiesBloc, GetActivitiesState>(
             builder: (context, state) {
@@ -86,7 +84,7 @@ class _DailyHealthState extends State<DailyHealth> {
                 buttonColor: colors.bgColors.bgWeak50,
                 child: Text(
                   locale.more,
-                  style: textStyle.body.sfMBody16.copyWith(
+                  style: textStyle.body.sfRBody18.copyWith(
                     color: colors.textColors.textDark200,
                   ),
                 ),

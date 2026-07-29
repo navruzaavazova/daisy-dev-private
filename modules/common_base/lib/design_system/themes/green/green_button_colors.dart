@@ -99,4 +99,8 @@ class GreenButtonColors extends ButtonColors {
 
   @override
   Color get teal200 => DaisyThemeColors.teal200;
+
+  @override
+  // TODO: implement secondary600
+  Color get secondary600 => DaisyThemeColors.secondary600;
 }

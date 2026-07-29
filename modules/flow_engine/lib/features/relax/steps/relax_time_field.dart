@@ -27,6 +27,7 @@ class RelaxTimeField extends StatelessWidget {
     final textStyle = context.themes.textStyles;
     final hasValue = value != null;
     final radius = BorderRadius.circular(16.r);
+    final icon = Assets.icons;
 
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
@@ -34,49 +35,36 @@ class RelaxTimeField extends StatelessWidget {
       children: [
         Text(
           label,
-          style: textStyle.heading.sbHead16.copyWith(
-            color: colors.textColors.textStaticBlack,
+          style: textStyle.body.sfRBody14.copyWith(
+            color: colors.textColors.textStrong950,
           ),
         ),
         SizedBox(height: 8.h),
-        Material(
-          color: colors.bgColors.bgWhite,
-          borderRadius: radius,
-          child: InkWell(
-            onTap: onTap,
-            borderRadius: radius,
-            child: Container(
-              height: 58.h,
-              padding: EdgeInsets.symmetric(horizontal: 16.w),
-              decoration: BoxDecoration(
-                borderRadius: radius,
-                border: Border.all(
-                  color: colors.containerColors.strokeSoftBorder,
-                ),
+        GestureDetector(
+          onTap: onTap,
+          child: CommonContainer(
+            borderRadius: 10.sp,
+            height: 50.h,
+            borderColor: colors.button.strokeSoft200,
+            bgColor: colors.inputField.bgActive,
+            child: Padding(
+              padding: EdgeInsets.symmetric(
+                horizontal: 12.0,
+                vertical: 15.0,
               ),
               child: Row(
                 children: [
-                  Container(
-                    width: 28.r,
-                    height: 28.r,
-                    alignment: Alignment.center,
-                    decoration: BoxDecoration(
-                      color: colors.textColors.textBrand700.withValues(alpha: 0.12),
-                      borderRadius: BorderRadius.circular(8.r),
-                    ),
-                    child: Icon(
-                      Icons.access_time_rounded,
-                      size: 16.r,
-                      color: colors.textColors.textBrand700,
-                    ),
+                  icon.timeAi.svg(
+                    width: 17.r,
+                    height: 17.r,
+                    color: colors.textColors.textGray600,
                   ),
-                  SizedBox(width: 12.w),
+                  SizedBox(width: 14.w),
                   Text(
                     value ?? hint,
-                    style: textStyle.body.rBody14.copyWith(
-                      color: hasValue
-                          ? colors.textColors.textStaticBlack
-                          : colors.textColors.textStaticBlack.withValues(alpha: 0.4),
+                    style: textStyle.body.sfRBody14.copyWith(
+                      color:
+                          hasValue ? colors.textColors.textGrey900 : colors.textColors.textSoft400,
                     ),
                   ),
                 ],

@@ -52,6 +52,7 @@ abstract class ContainerColors {
 
   Color get additionalColorWhite;
 
+  Color get info300;
 
   List<Color> get subcategoryPalette => [lavender, sage, sky, olive];
 }

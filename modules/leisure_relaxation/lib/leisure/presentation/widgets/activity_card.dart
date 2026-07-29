@@ -48,8 +48,8 @@ class ActivityCard extends StatelessWidget {
         bgColor: colors.bgColors.bgWhite,
         child: Padding(
           padding: EdgeInsets.symmetric(
-            horizontal: 16.w,
-            vertical: 14.h,
+            horizontal: 15.w,
+            vertical: 17.h,
           ),
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
@@ -58,9 +58,9 @@ class ActivityCard extends StatelessWidget {
               Row(
                 children: [
                   if (timeRange.isNotEmpty) ...[
-                    icon.clocky.svg(
-                      width: 16.w,
-                      height: 16.w,
+                    icon.timeAi.svg(
+                      width: 17.w,
+                      height: 17.w,
                     ),
                     SizedBox(width: 6.w),
                     Expanded(
@@ -68,8 +68,8 @@ class ActivityCard extends StatelessWidget {
                         timeRange,
                         maxLines: 1,
                         overflow: TextOverflow.ellipsis,
-                        style: textStyle.sfRBody14.copyWith(
-                          color: colors.textColors.textGray600,
+                        style: textStyle.sfLBody14.copyWith(
+                          color: colors.textColors.textStrong950,
                         ),
                       ),
                     ),
@@ -79,8 +79,8 @@ class ActivityCard extends StatelessWidget {
                     activity.subCategoryDisplay,
                     maxLines: 1,
                     overflow: TextOverflow.ellipsis,
-                    style: textStyle.sfMBody14.copyWith(
-                      color: colors.textColors.textDarkPastelGreen,
+                    style: textStyle.cDMBody14.copyWith(
+                      color: colors.textColors.textBrand700,
                     ),
                   ),
                 ],
@@ -88,7 +88,7 @@ class ActivityCard extends StatelessWidget {
               if (title.isNotEmpty)
                 Text(
                   title,
-                  style: textStyle.sfMBody16.copyWith(
+                  style: textStyle.cDMBody16.copyWith(
                     color: colors.textColors.textDark200,
                   ),
                 ),

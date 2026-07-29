@@ -97,7 +97,7 @@ abstract class L10n {
   /// No description provided for @relaxation.
   ///
   /// In en, this message translates to:
-  /// **'relaxation'**
+  /// **'Relaxation'**
   String get relaxation;
 
   /// No description provided for @relaxedHours.

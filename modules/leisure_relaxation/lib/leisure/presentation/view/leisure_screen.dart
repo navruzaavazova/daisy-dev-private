@@ -12,6 +12,8 @@ class LeisureScreen extends StatelessWidget {
   final LeisureRouter router;
   final ActivitiesDiModule module;
 
+  static const double _horizontalPadding = 20;
+
   @override
   Widget build(BuildContext context) {
     final color = context.themes.colors;
@@ -45,7 +47,7 @@ class LeisureScreen extends StatelessWidget {
           child: Padding(
             padding: EdgeInsets.symmetric(
               vertical: 22.h,
-              horizontal: 20.w,
+              horizontal: _horizontalPadding.w,
             ),
             child: SingleChildScrollView(
               child: Column(
@@ -65,6 +67,8 @@ class LeisureScreen extends StatelessWidget {
                   DailyHealth(
                     onMore: () => router.navigateToLeisureActivities(context),
                   ),
+                  const LifeBalance(),
+                  const MonthlyRelaxedHours(),
                 ],
               ),
             ),

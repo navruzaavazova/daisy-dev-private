@@ -27,7 +27,7 @@ class _LeisureActivityScreenState extends State<LeisureActivityScreen> {
     final locale = context.appLocale;
 
     return Scaffold(
-      backgroundColor: color.bgColors.bgWhite,
+      backgroundColor: color.bgColors.bgWeak50,
       appBar: MainTopBar(
         title: locale.relaxation,
         isNotificationEnabled: true,
