@@ -32,9 +32,15 @@ class LeisureRouterImpl implements LeisureRouter {
       );
 
   @override
-  Future<void> navigateToRelaxInteraction(BuildContext context) => context.router.push(
+  Future<void> navigateToRelaxInteraction(BuildContext context) async {
+    // Вход в ИИ — через гейт лимита: исчерпан → paywall.
+    if (!await ensureAiAccess(context)) return;
+    if (context.mounted) {
+      await context.router.push(
         InteractionScreenRoute(categoryId: CategoryId.relax),
       );
+    }
+  }
 
   @override
   Future<void> navigateToEvents({

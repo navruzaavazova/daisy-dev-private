@@ -201,5 +201,6 @@ class CoreDiModule extends BaseDiModule {
     const SignUpFormDiModule().initModule(getIt);
     const VoiceAgeDiModule().initModule(getIt);
     const RevenueCatDiModule().initModule(getIt);
+    const AiUsageDiModule().initModule(getIt);
   }
 }

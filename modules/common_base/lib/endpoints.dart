@@ -53,6 +53,10 @@ class Endpoints {
   static const invoiceUpcoming = '/api/v1/billing/stripe/invoice/upcoming/';
   static const stripeWebhook = '/api/v1/billing/stripe/subscription/webhook/';
 
+  ///AI usage limits (ИИ зовётся с фронта — бэк считает сессии по этим ручкам)
+  static const aiUsage = '/api/v1/ai/usage/';
+  static const aiUsageEvents = '/api/v1/ai/usage/events/';
+
   //Google calendar
   static const calendarAuthCode = '/api/v1/accounts/auth/google/authorization-token/';
   static const calendarList = '/api/v1/calendars/google/';

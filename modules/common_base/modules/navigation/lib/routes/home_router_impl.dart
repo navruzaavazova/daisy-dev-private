@@ -6,24 +6,30 @@ import 'package:navigation/navigation.dart';
 import 'package:subscription/subscription.dart';
 
 class HomeRouterImpl implements HomeRouter {
+  // Все входы в ИИ (интеракция + legacy voice-CRUD) проходят через гейт
+  // лимита: исчерпан — paywall, покупка пускает дальше.
   @override
-  void navigateToAssistant(BuildContext context) => context.router.push(
-        VoiceScreenRoute(),
-      );
+  void navigateToAssistant(BuildContext context) async {
+    if (!await ensureAiAccess(context)) return;
+    if (context.mounted) context.router.push(VoiceScreenRoute());
+  }
 
   @override
-  void navigateToInteraction(BuildContext context) => context.router.push(
-        InteractionScreenRoute(),
-      );
+  void navigateToInteraction(BuildContext context) async {
+    if (!await ensureAiAccess(context)) return;
+    if (context.mounted) context.router.push(InteractionScreenRoute());
+  }
 
   @override
   void navigateToInteractionCategory(
     BuildContext context,
     CategoryId categoryId,
-  ) =>
-      context.router.push(
-        InteractionScreenRoute(categoryId: categoryId),
-      );
+  ) async {
+    if (!await ensureAiAccess(context)) return;
+    if (context.mounted) {
+      context.router.push(InteractionScreenRoute(categoryId: categoryId));
+    }
+  }
 
   @override
   void navigateToFinance(BuildContext context) => context.router.push(

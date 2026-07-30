@@ -712,6 +712,10 @@ class $AssetsIconsGen {
 class $AssetsImagesGen {
   const $AssetsImagesGen();
 
+  /// File path: assets/images/active_rest.png
+  AssetGenImage get activeRest =>
+      const AssetGenImage('assets/images/active_rest.png');
+
   /// File path: assets/images/ai_petal.png
   AssetGenImage get aiPetal =>
       const AssetGenImage('assets/images/ai_petal.png');
@@ -811,6 +815,9 @@ class $AssetsImagesGen {
   AssetGenImage get heartDark =>
       const AssetGenImage('assets/images/heart_dark.png');
 
+  /// File path: assets/images/hobbies.png
+  AssetGenImage get hobbies => const AssetGenImage('assets/images/hobbies.png');
+
   /// File path: assets/images/how_daisy.png
   AssetGenImage get howDaisy =>
       const AssetGenImage('assets/images/how_daisy.png');
@@ -837,6 +844,14 @@ class $AssetsImagesGen {
   /// File path: assets/images/pair_key_logo.png
   AssetGenImage get pairKeyLogo =>
       const AssetGenImage('assets/images/pair_key_logo.png');
+
+  /// File path: assets/images/passive_rest.png
+  AssetGenImage get passiveRest =>
+      const AssetGenImage('assets/images/passive_rest.png');
+
+  /// File path: assets/images/passive_resting.png
+  AssetGenImage get passiveResting =>
+      const AssetGenImage('assets/images/passive_resting.png');
 
   /// File path: assets/images/relax.png
   AssetGenImage get relax => const AssetGenImage('assets/images/relax.png');
@@ -919,6 +934,7 @@ class $AssetsImagesGen {
 
   /// List of all assets
   List<dynamic> get values => [
+    activeRest,
     aiPetal,
     aiPetalDark,
     aiPetalVelvet,
@@ -945,6 +961,7 @@ class $AssetsImagesGen {
     grassImage,
     heart,
     heartDark,
+    hobbies,
     howDaisy,
     icJhon,
     lifeBackground,
@@ -952,6 +969,8 @@ class $AssetsImagesGen {
     metabolicBg,
     newAiPetal,
     pairKeyLogo,
+    passiveRest,
+    passiveResting,
     relax,
     relaxDark,
     relaxStats,

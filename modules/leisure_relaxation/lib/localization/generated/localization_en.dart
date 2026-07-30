@@ -147,4 +147,8 @@ class L10nEn extends L10n {
 
   @override
   String get noActivitiesMessage => 'Your leisure activities will show up here';
+
+  @override
+  String get relaxationIs =>
+      'Relaxation is vital for well-being, reducing stress and boosting mental clarity. Prioritizing leisure enhances focus and overall quality of life.';
 }

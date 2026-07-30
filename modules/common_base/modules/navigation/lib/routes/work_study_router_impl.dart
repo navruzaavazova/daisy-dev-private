@@ -51,11 +51,16 @@ class WorkStudyRouterImpl implements WorkStudyRouter {
   Future<void> navigateToTasksInteraction(
     BuildContext context, {
     DateTime? initialDate,
-  }) =>
-      context.router.push(
+  }) async {
+    // Вход в ИИ — через гейт лимита: исчерпан → paywall.
+    if (!await ensureAiAccess(context)) return;
+    if (context.mounted) {
+      await context.router.push(
         InteractionScreenRoute(
           categoryId: CategoryId.tasks,
           initialDate: initialDate,
         ),
       );
+    }
+  }
 }

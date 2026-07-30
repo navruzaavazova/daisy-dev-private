@@ -369,6 +369,12 @@ abstract class L10n {
   /// In en, this message translates to:
   /// **'Your leisure activities will show up here'**
   String get noActivitiesMessage;
+
+  /// No description provided for @relaxationIs.
+  ///
+  /// In en, this message translates to:
+  /// **'Relaxation is vital for well-being, reducing stress and boosting mental clarity. Prioritizing leisure enhances focus and overall quality of life.'**
+  String get relaxationIs;
 }
 
 class _L10nDelegate extends LocalizationsDelegate<L10n> {

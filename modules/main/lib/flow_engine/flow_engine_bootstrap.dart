@@ -165,6 +165,21 @@ class FlowEngineBootstrap {
     StepRegistry.register('relax.subcategory', (c) => RelaxSummaryStepWidget(ctx: c));
   }
 
+  // Успешный сабмит = израсходованная ИИ-сессия: оборачиваем каждый
+  // submitter репортом лимита на бэк. Упавший сабмит ничего не репортит.
+  // Finance не оборачиваем — у него нет submitter'а вовсе (ничего не
+  // создаёт), сессии этой категории лимит не тратят.
+  static FlowSubmitter<D> _withUsageReporting<D extends FlowData>(
+    GetIt getIt,
+    FlowSubmitter<D> inner,
+    CategoryId category,
+  ) =>
+      UsageReportingSubmitter<D>(
+        inner: inner,
+        report: getIt<ReportAiUsageUseCase>(),
+        category: category.id,
+      );
+
   static void _registerCategories(GetIt getIt) {
     CategoryRegistry.register<MeetingData>(
       CategoryRegistration<MeetingData>(
@@ -174,7 +189,11 @@ class FlowEngineBootstrap {
           onEditStep: onEditStep,
         ),
         successSheetBuilder: (_, data) => MeetingSuccessSheet(data: data),
-        submitterFactory: () => getIt<MeetingFlowSubmitter>(),
+        submitterFactory: () => _withUsageReporting(
+          getIt,
+          getIt<MeetingFlowSubmitter>(),
+          CategoryId.social,
+        ),
       ),
     );
     CategoryRegistry.register<FinanceData>(
@@ -194,7 +213,11 @@ class FlowEngineBootstrap {
           onEditStep: onEditStep,
         ),
         successSheetBuilder: (_, data) => TaskSuccessSheet(data: data),
-        submitterFactory: () => getIt<TaskFlowSubmitter>(),
+        submitterFactory: () => _withUsageReporting(
+          getIt,
+          getIt<TaskFlowSubmitter>(),
+          CategoryId.tasks,
+        ),
       ),
     );
     CategoryRegistry.register<RelaxData>(
@@ -205,7 +228,11 @@ class FlowEngineBootstrap {
         // follows. The field is still required by the registration contract.
         confirmSheetBuilder: (_, __, ___) => const SizedBox.shrink(),
         successSheetBuilder: (_, data) => RelaxSuccessSheet(data: data),
-        submitterFactory: () => getIt<RelaxFlowSubmitter>(),
+        submitterFactory: () => _withUsageReporting(
+          getIt,
+          getIt<RelaxFlowSubmitter>(),
+          CategoryId.relax,
+        ),
       ),
     );
   }
