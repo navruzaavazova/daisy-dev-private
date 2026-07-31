@@ -3,8 +3,7 @@ import 'package:flow_engine/features/social/groups/data/groups_list_response.dar
 import 'package:network/network.dart';
 
 class GroupsRemoteDataSource {
-  const GroupsRemoteDataSource({required ApiService apiService})
-      : _apiService = apiService;
+  const GroupsRemoteDataSource({required ApiService apiService}) : _apiService = apiService;
 
   final ApiService _apiService;
 

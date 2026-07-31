@@ -5,10 +5,8 @@ import 'package:flow_engine/features/social/connections/domain/repository/connec
 
 /// Fetches a group's members as contact-picker rows. Same return shape as
 /// [GetConnectionsUseCase] so the contact list renders them unchanged.
-class GetGroupMembersUseCase
-    extends UseCase<ConnectionsListModel, GroupMembersQueryModel> {
-  const GetGroupMembersUseCase({required ConnectionsRepository repository})
-      : _repository = repository;
+class GetGroupMembersUseCase extends UseCase<ConnectionsListModel, GroupMembersQueryModel> {
+  const GetGroupMembersUseCase({required ConnectionsRepository repository}) : _repository = repository;
 
   final ConnectionsRepository _repository;
 

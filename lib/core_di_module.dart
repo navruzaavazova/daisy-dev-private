@@ -12,6 +12,7 @@ import 'package:navigation/navigation.dart';
 import 'package:network/network.dart';
 import 'package:notification/notification.dart';
 import 'package:shared_preferences/shared_preferences.dart';
+import 'package:subscription/subscription.dart';
 import 'package:talker/talker.dart';
 import 'package:talker_dio_logger/talker_dio_logger.dart';
 import 'package:tokens/tokens.dart';
@@ -119,6 +120,13 @@ class CoreDiModule extends BaseDiModule {
       () => MutationSignal(),
     );
 
+    // Источник правды о текущем пользователе: account пушит id после загрузки
+    // профиля / null при логауте, subscription (RevenueCat) на него реагирует.
+    // Модули друг о друге не знают — оба зависят только от network.
+    getIt.registerLazySingleton<UserSessionSignal>(
+      () => UserSessionSignal(),
+    );
+
     getIt.registerLazySingleton<MutationInterceptor>(
       () => MutationInterceptor(
         signal: getIt<MutationSignal>(),
@@ -192,5 +200,7 @@ class CoreDiModule extends BaseDiModule {
     const ProfileDiModule().initModule(getIt);
     const SignUpFormDiModule().initModule(getIt);
     const VoiceAgeDiModule().initModule(getIt);
+    const RevenueCatDiModule().initModule(getIt);
+    const AiUsageDiModule().initModule(getIt);
   }
 }

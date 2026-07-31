@@ -23,6 +23,8 @@ dependencies:
   talker_dio_logger: 4.9.2
   shared_preferences: 2.5.3
   connectivity_plus: 6.1.4
+  purchases_flutter: 10.4.1
+  purchases_ui_flutter: 10.4.1
 
   timezone: ^0.10.1
   common_base:
@@ -61,6 +63,7 @@ dependencies:
     path: modules/common_base/modules/network/
   tokens:
     path: modules/common_base/modules/tokens/
+
 
 dependency_overrides:
   pub_updater: ^0.4.0

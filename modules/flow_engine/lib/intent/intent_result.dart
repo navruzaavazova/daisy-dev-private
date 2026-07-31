@@ -89,14 +89,10 @@ class RelaxIntent extends IntentResult {
   final TimeOfDay? timeTo;
   final String? notes;
 
-  bool get isComplete =>
-      habitName != null &&
-      date != null &&
-      timeFrom != null &&
-      timeTo != null;
+  bool get isComplete => habitName != null && date != null && timeFrom != null && timeTo != null;
 
   RelaxData toFlowData() => RelaxData(
-        habitName: habitName,
+        title: habitName,
         date: date,
         timeFrom: timeFrom,
         timeTo: timeTo,

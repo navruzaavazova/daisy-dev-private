@@ -68,11 +68,7 @@ class MeetingData extends FlowData {
 
   @override
   bool get isComplete =>
-      subcategoryId != null &&
-      contacts.isNotEmpty &&
-      title != null &&
-      scheduledDate != null &&
-      scheduledTime != null;
+      subcategoryId != null && contacts.isNotEmpty && title != null && scheduledDate != null && scheduledTime != null;
 
   @override
   List<String> get missingRequiredStepIds => [
@@ -93,8 +89,7 @@ class MeetingData extends FlowData {
         'title': title,
         'related_people': contacts.map((c) => c.id).toList(),
         'contact_names': contacts.map((c) => c.name).toList(),
-        'scheduled_date':
-            scheduledDate?.toIso8601String().split('T').first,
+        'scheduled_date': scheduledDate?.toIso8601String().split('T').first,
         'scheduled_time': scheduledTime == null
             ? null
             : '${scheduledTime!.hour.toString().padLeft(2, '0')}:'

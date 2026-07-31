@@ -66,6 +66,8 @@ abstract class ButtonColors {
   Color get blue100;
 
   Color get teal200;
+
+  Color get secondary600;
 }
 
 ///create getter upper

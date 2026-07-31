@@ -9,8 +9,7 @@ class ConnectionsListDto {
     this.previous,
   });
 
-  factory ConnectionsListDto.fromJson(Map<String, dynamic> json) =>
-      ConnectionsListDto(
+  factory ConnectionsListDto.fromJson(Map<String, dynamic> json) => ConnectionsListDto(
         count: (json['count'] as num?)?.toInt() ?? 0,
         next: json['next'] as String?,
         previous: json['previous'] as String?,

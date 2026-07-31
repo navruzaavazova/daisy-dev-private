@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 
 abstract class HealthRouter {
   void navigateToBack(BuildContext context);
+  void navigateToNotifications(BuildContext context);
   void navigateToProfile(BuildContext context);
   void navigateToCreateHealthRecord({
     required BuildContext context,

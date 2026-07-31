@@ -53,11 +53,6 @@ class AppRouter extends RootStackRouter {
       path: RoutesPath.resetPassword,
     ),
     CustomRoute(
-      page: WelcomeSignScreenRoute.page,
-      transitionsBuilder: TransitionsBuilders.fadeIn,
-      path: RoutesPath.welcomeSign,
-    ),
-    CustomRoute(
       page: CreateAccountScreenRoute.page,
       transitionsBuilder: TransitionsBuilders.fadeIn,
       path: RoutesPath.createAccount,
@@ -274,6 +269,10 @@ class AppRouter extends RootStackRouter {
     CustomRoute(
       page: VoiceScreenRoute.page,
       path: RoutesPath.voice,
+    ),
+    CustomRoute(
+      page: NotificationsScreenRoute.page,
+      path: RoutesPath.notifications,
     ),
   ];
 }

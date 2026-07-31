@@ -17,9 +17,7 @@ class ConnectionsListResponse extends BaseResponse<ConnectionsListDto> {
     return ConnectionsListResponse(
       success: json['success'] as bool?,
       message: json['message'] as String?,
-      data: rawData == null
-          ? null
-          : ConnectionsListDto.fromJson(rawData as Map<String, dynamic>),
+      data: rawData == null ? null : ConnectionsListDto.fromJson(rawData as Map<String, dynamic>),
     );
   }
 }

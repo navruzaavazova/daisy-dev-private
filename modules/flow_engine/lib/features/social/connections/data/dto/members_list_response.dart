@@ -36,11 +36,7 @@ ConnectionModel _member(Map<String, dynamic> json) {
   final display = (json['display_name'] as String?)?.trim();
   final name = (display != null && display.isNotEmpty)
       ? display
-      : [json['first_name'], json['last_name']]
-          .whereType<String>()
-          .where((s) => s.trim().isNotEmpty)
-          .join(' ')
-          .trim();
+      : [json['first_name'], json['last_name']].whereType<String>().where((s) => s.trim().isNotEmpty).join(' ').trim();
 
   return ConnectionModel(
     id: id,

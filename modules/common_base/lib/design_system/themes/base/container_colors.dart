@@ -34,11 +34,25 @@ abstract class ContainerColors {
 
   Color get olive;
 
+  Color get staticPurple;
+
+  Color get purple50;
+
   Color get strokeSoftBorder;
 
   Color get secondarySoftBg;
 
   Color get secondaryBorder;
+
+  Color get purple30;
+
+  Color get green100;
+
+  Color get additionalColorLine;
+
+  Color get additionalColorWhite;
+
+  Color get info300;
 
   List<Color> get subcategoryPalette => [lavender, sage, sky, olive];
 }

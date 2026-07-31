@@ -441,6 +441,9 @@ class $AssetsIconsGen {
   /// File path: assets/icons/plus.svg
   SvgGenImage get plus => const SvgGenImage('assets/icons/plus.svg');
 
+  /// File path: assets/icons/relax_note.svg
+  SvgGenImage get relaxNote => const SvgGenImage('assets/icons/relax_note.svg');
+
   /// File path: assets/icons/rest_icon.svg
   SvgGenImage get restIcon => const SvgGenImage('assets/icons/rest_icon.svg');
 
@@ -467,6 +470,9 @@ class $AssetsIconsGen {
 
   /// File path: assets/icons/task_trash.svg
   SvgGenImage get taskTrash => const SvgGenImage('assets/icons/task_trash.svg');
+
+  /// File path: assets/icons/time_ai.svg
+  SvgGenImage get timeAi => const SvgGenImage('assets/icons/time_ai.svg');
 
   /// File path: assets/icons/unhappy_main_icon.svg
   SvgGenImage get unhappyMainIcon =>
@@ -673,6 +679,7 @@ class $AssetsIconsGen {
     pause,
     play,
     plus,
+    relaxNote,
     restIcon,
     rightUpArrowIcon,
     runIcon,
@@ -681,6 +688,7 @@ class $AssetsIconsGen {
     subscriptionProfile,
     taskComplete,
     taskTrash,
+    timeAi,
     unhappyMainIcon,
     user,
     userNew,
@@ -707,6 +715,10 @@ class $AssetsIconsGen {
 
 class $AssetsImagesGen {
   const $AssetsImagesGen();
+
+  /// File path: assets/images/active_rest.png
+  AssetGenImage get activeRest =>
+      const AssetGenImage('assets/images/active_rest.png');
 
   /// File path: assets/images/ai_petal.png
   AssetGenImage get aiPetal =>
@@ -807,6 +819,9 @@ class $AssetsImagesGen {
   AssetGenImage get heartDark =>
       const AssetGenImage('assets/images/heart_dark.png');
 
+  /// File path: assets/images/hobbies.png
+  AssetGenImage get hobbies => const AssetGenImage('assets/images/hobbies.png');
+
   /// File path: assets/images/how_daisy.png
   AssetGenImage get howDaisy =>
       const AssetGenImage('assets/images/how_daisy.png');
@@ -834,12 +849,20 @@ class $AssetsImagesGen {
   AssetGenImage get pairKeyLogo =>
       const AssetGenImage('assets/images/pair_key_logo.png');
 
+  /// File path: assets/images/passive_rest.png
+  AssetGenImage get passiveRest =>
+      const AssetGenImage('assets/images/passive_rest.png');
+
   /// File path: assets/images/relax.png
   AssetGenImage get relax => const AssetGenImage('assets/images/relax.png');
 
   /// File path: assets/images/relax_dark.png
   AssetGenImage get relaxDark =>
       const AssetGenImage('assets/images/relax_dark.png');
+
+  /// File path: assets/images/relax_stats.png
+  AssetGenImage get relaxStats =>
+      const AssetGenImage('assets/images/relax_stats.png');
 
   /// File path: assets/images/relaxation_frame.png
   AssetGenImage get relaxationFrame =>
@@ -911,6 +934,7 @@ class $AssetsImagesGen {
 
   /// List of all assets
   List<dynamic> get values => [
+    activeRest,
     aiPetal,
     aiPetalDark,
     aiPetalVelvet,
@@ -937,6 +961,7 @@ class $AssetsImagesGen {
     grassImage,
     heart,
     heartDark,
+    hobbies,
     howDaisy,
     icJhon,
     lifeBackground,
@@ -944,8 +969,10 @@ class $AssetsImagesGen {
     metabolicBg,
     newAiPetal,
     pairKeyLogo,
+    passiveRest,
     relax,
     relaxDark,
+    relaxStats,
     relaxationFrame,
     settingImage,
     smartWatch,

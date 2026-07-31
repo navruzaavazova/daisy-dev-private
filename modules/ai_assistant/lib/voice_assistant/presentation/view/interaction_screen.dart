@@ -49,8 +49,7 @@ class _InteractionView<D extends FlowData> extends StatefulWidget {
   State<_InteractionView<D>> createState() => _InteractionViewState<D>();
 }
 
-class _InteractionViewState<D extends FlowData>
-    extends State<_InteractionView<D>> with SingleTickerProviderStateMixin {
+class _InteractionViewState<D extends FlowData> extends State<_InteractionView<D>> with SingleTickerProviderStateMixin {
   FlowBloc<D>? _bloc;
   CategoryId? _categoryId;
   late final AnimationController _petalController;
@@ -126,6 +125,16 @@ class _InteractionViewState<D extends FlowData>
       final state = bloc.state;
       if (state is FlowActive<D>) {
         final step = state.currentStep;
+        // Opening steps can opt into whole-sentence parsing: one utterance
+        // fills several fields and the flow restarts at the first one it
+        // didn't cover.
+        if (state.config.seedsFromVoiceIntent) {
+          final seed = await _seedFromIntent(transcript, state.collectedData);
+          if (seed != null && mounted) {
+            bloc.startWithData(seed);
+            return;
+          }
+        }
         final payload = await VoiceStepProcessor.process(
           step: step,
           transcript: transcript,
@@ -141,6 +150,47 @@ class _InteractionViewState<D extends FlowData>
         }
       }
     }
+  }
+
+  /// Runs the transcript through the whole-sentence intent extractor and
+  /// returns it as this flow's data — but only when the sentence is worth
+  /// jumping for. Returns null (so the step handles the transcript itself) if
+  /// the extractor failed, classified the sentence into a different category,
+  /// or only covered the step the user is already on.
+  Future<D?> _seedFromIntent(String transcript, D current) async {
+    IntentResult intent;
+    try {
+      intent = await _intentExtractor.extract(transcript);
+    } on Exception catch (e) {
+      debugPrint('[FLOW] seed: extractor failed — $e');
+      return null;
+    }
+
+    final FlowData? parsed = switch (intent) {
+      SocialIntent i => i.toFlowData(),
+      FinanceIntent i => i.toFlowData(),
+      TaskIntent i => i.toFlowData(),
+      RelaxIntent i => i.toFlowData(),
+      UnrecognizedIntent() => null,
+    };
+
+    // A sentence classified into another category can't seed this flow.
+    if (parsed is! D) {
+      debugPrint(
+        '[FLOW] seed: ${intent.runtimeType} does not fit $D — stepping instead',
+      );
+      return null;
+    }
+
+    // Worth a jump only when it clears the current step AND at least one more;
+    // otherwise the step's own live prefill (typewriter, picker) is the better
+    // experience — it leaves the value editable before it's committed.
+    final covered = current.missingRequiredStepIds.length - parsed.missingRequiredStepIds.length;
+    debugPrint(
+      '[FLOW] seed: ${intent.runtimeType} covered $covered step(s), '
+      'still missing ${parsed.missingRequiredStepIds}',
+    );
+    return covered >= 2 ? parsed : null;
   }
 
   // A single, consistent voice nudge — no raw exceptions, no stacked bars.
@@ -267,7 +317,13 @@ class _InteractionViewState<D extends FlowData>
 
   // ── Flow → body wiring ──────────────────────────────────────────────────
 
+  // FlowIdle counts as "in a flow" too: once a bloc exists, idle is only ever
+  // transient — before `start()` lands, and for the frames between the back
+  // that emptied the stack and the pop that follows. Falling back to the
+  // listening shell there flashed "What would you like Daisy to help with?"
+  // on the way out.
   bool _hasFlow(FlowState<D> state) =>
+      state is FlowIdle<D> ||
       state is FlowActive<D> ||
       state is FlowReadyToConfirm<D> ||
       state is FlowSubmitting<D> ||
@@ -305,9 +361,7 @@ class _InteractionViewState<D extends FlowData>
               onSubmit: (payload, {source = InputSource.keyboard}) =>
                   _bloc?.add(StepCompleted(payload, source: source)),
               onBack: () => _bloc?.add(const BackRequested()),
-              onSkip: state.currentStep.isOptional
-                  ? () => _bloc?.add(const StepSkipped())
-                  : null,
+              onSkip: state.currentStep.isOptional ? () => _bloc?.add(const StepSkipped()) : null,
               voiceTranscripts: ctx.read<ListeningCubit>().transcripts,
             ),
           ),
@@ -406,9 +460,7 @@ class _InteractionViewState<D extends FlowData>
                 ),
                 // At the confirm screen the shared bottom-bar check commits the
                 // flow — the confirm sheet no longer draws its own button.
-                onConfirmFlow: state is FlowReadyToConfirm<D>
-                    ? () => _bloc?.add(const FlowConfirmed())
-                    : null,
+                onConfirmFlow: state is FlowReadyToConfirm<D> ? () => _bloc?.add(const FlowConfirmed()) : null,
               );
             },
           );
@@ -438,8 +490,7 @@ class _InteractionViewState<D extends FlowData>
     final raiseBottomBar = keyboardInset > 0;
     // Reserve room so the pane never sits under the bar: above keyboard + bar
     // when raised, else just the bar.
-    final centerPaneBottomPadding =
-        raiseBottomBar ? keyboardInset + _kBottomBarHeight : _kBottomBarHeight;
+    final centerPaneBottomPadding = raiseBottomBar ? keyboardInset + _kBottomBarHeight : _kBottomBarHeight;
 
     final centerPane = AnimatedPadding(
       duration: const Duration(milliseconds: 180),
@@ -465,8 +516,7 @@ class _InteractionViewState<D extends FlowData>
         onTap: () {
           FocusManager.instance.primaryFocus?.unfocus();
           final cubit = context.read<ListeningCubit>();
-          if (cubit.state is ListeningTextIdle &&
-              _textController.text.trim().isEmpty) {
+          if (cubit.state is ListeningTextIdle && _textController.text.trim().isEmpty) {
             cubit.exitTextMode();
           }
         },
@@ -547,8 +597,7 @@ class _InteractionViewState<D extends FlowData>
                                       maxHeight: slot.maxHeight,
                                     ),
                                     child: AnimatedSize(
-                                      duration:
-                                          const Duration(milliseconds: 280),
+                                      duration: const Duration(milliseconds: 280),
                                       curve: Curves.easeOutCubic,
                                       alignment: Alignment.bottomCenter,
                                       child: centerPane,
@@ -568,9 +617,7 @@ class _InteractionViewState<D extends FlowData>
             Positioned(
               left: 30.w,
               right: 30.w,
-              bottom: raiseBottomBar
-                  ? keyboardInset
-                  : MediaQuery.paddingOf(context).bottom,
+              bottom: raiseBottomBar ? keyboardInset : MediaQuery.paddingOf(context).bottom,
               child: SizedBox(
                 height: _kBottomBarHeight,
                 child: _BottomBar(
@@ -824,7 +871,14 @@ class _BottomBar extends StatelessWidget {
 
     return Row(
       children: [
-        // Hold-to-talk mic (left).
+        // Balances the mic so the centre stays centred. (The keyboard toggle
+        // used to live on the right — text entry is now opened by tapping the
+        // prompt, and the mic took that thumb-side slot.)
+        SizedBox(width: 64.w),
+        // Centre slot: a confirm button once there's something to submit (the
+        // active step's value, or typed text), otherwise the status label.
+        Expanded(child: Center(child: _buildCentre(context))),
+        // Hold-to-talk mic (right).
         RoundButton(
           held: listeningState.isHeld,
           onPressDown: cubit.pressDown,
@@ -833,17 +887,9 @@ class _BottomBar extends StatelessWidget {
           child: icon.icMic01.svg(
             width: 18.w,
             height: 18.h,
-            color:
-                listeningState.isHeld ? Colors.white : color.button.iconSub600,
+            color: listeningState.isHeld ? Colors.white : color.button.iconSub600,
           ),
         ),
-        // Centre slot: a confirm button once there's something to submit (the
-        // active step's value, or typed text), otherwise the status label.
-        Expanded(child: Center(child: _buildCentre(context))),
-        // Balances the mic on the left so the centre stays centred. (The
-        // keyboard toggle used to live here — text entry is now opened by
-        // tapping the prompt.)
-        SizedBox(width: 64.w),
       ],
     );
   }
@@ -857,25 +903,20 @@ class _BottomBar extends StatelessWidget {
     if (hasFlow) {
       return ListenableBuilder(
         listenable: submitController,
-        builder: (context, _) => submitController.canSubmit
-            ? _confirmButton(context, submitController.submit)
-            : _statusLabel(context),
+        builder: (context, _) =>
+            submitController.canSubmit ? _confirmButton(context, submitController.submit) : _statusLabel(context),
       );
     }
     return ValueListenableBuilder<TextEditingValue>(
       valueListenable: textController,
       builder: (context, value, _) {
-        final canSubmit =
-            listeningState.isTextMode && value.text.trim().isNotEmpty;
-        return canSubmit
-            ? _confirmButton(context, () => onSubmit())
-            : _statusLabel(context);
+        final canSubmit = listeningState.isTextMode && value.text.trim().isNotEmpty;
+        return canSubmit ? _confirmButton(context, () => onSubmit()) : _statusLabel(context);
       },
     );
   }
 
-  Widget _confirmButton(BuildContext context, VoidCallback onTap) =>
-      RoundButton(
+  Widget _confirmButton(BuildContext context, VoidCallback onTap) => RoundButton(
         held: false,
         onTap: onTap,
         child: Assets.icons.workCheckDouble.svg(

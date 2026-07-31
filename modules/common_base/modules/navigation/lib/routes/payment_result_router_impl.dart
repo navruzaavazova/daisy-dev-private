@@ -12,7 +12,10 @@ class PaymentResultRouterImpl implements PaymentResultRouter {
       );
 
   @override
-  void navigateToUpgradePlan(BuildContext context) => context.router.push(
-        UpgradePlanScreenRoute(),
-      );
+  void navigateToUpgradePlan(BuildContext context) {
+    showDaisyPaywall(
+      context,
+      mode: PaywallPresentationMode.always,
+    );
+  }
 }

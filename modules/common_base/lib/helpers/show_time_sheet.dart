@@ -90,7 +90,7 @@ class _TimeSheetState extends State<_TimeSheet> {
               children: [
                 Text(
                   widget.title,
-                  style: textStyles.heading.sbHead20.copyWith(
+                  style: textStyles.body.cDSBBody24.copyWith(
                     color: colors.textColors.textStaticBlack,
                   ),
                 ),
@@ -196,7 +196,6 @@ class _Wheel extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final colors = context.themes.colors;
     final textStyles = context.themes.textStyles;
 
     return CupertinoPicker(
@@ -214,14 +213,8 @@ class _Wheel extends StatelessWidget {
           child: Text(
             label(i),
             style: isSelected
-                ? textStyles.heading.sbHead20.copyWith(
-                    fontSize: 22.sp,
-                    fontWeight: FontWeight.w700,
-                    color: colors.textColors.textStaticBlack,
-                  )
-                : textStyles.body.mBody20.copyWith(
-                    color: colors.textColors.textGrey700,
-                  ),
+                ? textStyles.body.cDSBBody24
+                : textStyles.body.cDMBody24
           ),
         );
       }),

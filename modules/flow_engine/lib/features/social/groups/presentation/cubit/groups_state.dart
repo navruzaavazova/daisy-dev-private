@@ -13,8 +13,7 @@ class GroupsState {
   final List<SocialGroup> groups;
   final Failure? error;
 
-  bool get isLoading =>
-      status == Statuses.loading || status == Statuses.initial;
+  bool get isLoading => status == Statuses.loading || status == Statuses.initial;
   bool get isEmpty => status == Statuses.success && groups.isEmpty;
   bool get hasError => status == Statuses.error;
 

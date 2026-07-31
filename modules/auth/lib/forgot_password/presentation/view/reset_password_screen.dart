@@ -99,7 +99,13 @@ class _ResetPasswordScreenState extends State<ResetPasswordScreen> {
               child: BlocConsumer<ResetPasswordBloc, ResetPasswordState>(
                 listener: (context, state) {
                   if (state.status.isSuccess) {
-                    widget.router.navigateToSignIn(context);
+                    showDialog(
+                        context: context,
+                        builder: (context) {
+                          return ResetPassResultAlert(
+                            goSignIn: () => widget.router.navigateToSignIn(context),
+                          );
+                        });
                   } else if (state.status.isError) {
                     message = state.message;
                     if (state.error?.message == locale.serverError) {

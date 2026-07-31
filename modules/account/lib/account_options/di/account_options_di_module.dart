@@ -45,6 +45,7 @@ class AccountOptionsDiModule extends BaseDiModule {
         healthSyncStorage: getIt<HealthSyncSourceStorage>(),
         accountRepository: getIt<AccountOptionsRepository>(),
         localStorage: getIt<LocalStorage>(),
+        userSessionSignal: getIt<UserSessionSignal>(),
       ),
     );
 

@@ -72,8 +72,7 @@ class MeetingFlowDefinition extends FlowDefinition<MeetingData> {
       switch (step) {
         SubcategoryStep() => switch (payload) {
             // Tapping a group tile carries both the display name and its id.
-            final SocialGroup g =>
-              current.copyWith(subcategory: g.name, subcategoryId: g.id),
+            final SocialGroup g => current.copyWith(subcategory: g.name, subcategoryId: g.id),
             // Voice/preseeded paths may still supply just the label.
             final String s => current.copyWith(subcategory: s),
             _ => current,
@@ -121,8 +120,7 @@ class MeetingFlowDefinition extends FlowDefinition<MeetingData> {
       };
 
   @override
-  FlowStep? recoveryFor(FlowStep failedStep, MeetingData data) =>
-      switch (failedStep) {
+  FlowStep? recoveryFor(FlowStep failedStep, MeetingData data) => switch (failedStep) {
         ContactStep() => const SubcategoryStep(),
         DateStep() => const ContactStep(),
         MeetingTitleStep() => const DateStep(),
@@ -144,8 +142,7 @@ class MeetingFlowDefinition extends FlowDefinition<MeetingData> {
             hidesPetal: true,
             extras: {
               if (data.subcategory != null) 'subcategory': data.subcategory!,
-              if (data.rawContactName != null)
-                'prefillQuery': data.rawContactName!,
+              if (data.rawContactName != null) 'prefillQuery': data.rawContactName!,
             },
           ),
         MeetingTitleStep() => StepConfig(
@@ -155,16 +152,13 @@ class MeetingFlowDefinition extends FlowDefinition<MeetingData> {
             extras: {
               // Short meet-up titles are fine — relax the tasks 3-word rule.
               'minWords': 1,
-              if (data.scheduledDate != null)
-                'selectedDate': data.scheduledDate!,
+              if (data.scheduledDate != null) 'selectedDate': data.scheduledDate!,
               if (data.title != null) 'currentTitle': data.title!,
             },
           ),
         DateStep() => StepConfig(
             question: 'When do you want to meet?',
-            hint: data.contacts.isEmpty
-                ? null
-                : 'With ${data.contacts.map((c) => c.name).join(', ')}',
+            hint: data.contacts.isEmpty ? null : 'With ${data.contacts.map((c) => c.name).join(', ')}',
           ),
         TimeStep() => const StepConfig(
             question: 'What time do you want to meet?',

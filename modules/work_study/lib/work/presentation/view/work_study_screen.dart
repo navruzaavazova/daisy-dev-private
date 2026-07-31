@@ -3,11 +3,8 @@ import 'package:common_base/common_base.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_slidable/flutter_slidable.dart';
 import 'package:intl/intl.dart';
-import 'package:work_study/work/presentation/bloc/bloc.dart';
-import 'package:work_study/work/presentation/widgets/widgets.dart';
+import 'package:work_study/work_study.dart';
 
-import '../../../localization/locale.dart';
-import '../router/work_study_router.dart';
 
 class WorkStudyScreen extends StatefulWidget {
   const WorkStudyScreen({
@@ -35,6 +32,10 @@ class _WorkStudyScreenState extends State<WorkStudyScreen> {
   int _currentPage = 1;
   int _lastStatsTick = 0;
 
+  /// Тик пробрасывается в [MainTopBar] → [UnreadCountBadge]; бампаем его в
+  /// [_refreshOnReturn], чтобы счётчик обновился при возврате на экран.
+  final ValueNotifier<int> _notificationRefresh = ValueNotifier<int>(0);
+
   @override
   void initState() {
     super.initState();
@@ -61,6 +62,7 @@ class _WorkStudyScreenState extends State<WorkStudyScreen> {
   void dispose() {
     _paginator.dispose();
     _weekController.dispose();
+    _notificationRefresh.dispose();
     super.dispose();
   }
 
@@ -165,11 +167,11 @@ class _WorkStudyScreenState extends State<WorkStudyScreen> {
     _paginator.release();
     _fetchForSelectedDay(page: 1);
     context.read<WorkWeekStatsCubit>().reload(_selectedDay);
+    _notificationRefresh.value++;
   }
 
   @override
   Widget build(BuildContext context) {
-    final asset = Assets.icons;
     final locale = context.workLocale;
     final textStyle = context.themes.textStyles;
     return Updater(
@@ -179,10 +181,9 @@ class _WorkStudyScreenState extends State<WorkStudyScreen> {
       appBar: MainTopBar(
         title: locale.work,
         onBackPressed: () => widget.router.navigateToBack(context),
-        icon: Padding(
-          padding: EdgeInsets.all(17),
-          child: asset.workNotificationRed.svg(width: 18.w, height: 18.h),
-        ),
+        isNotificationEnabled: true,
+        onNotificationTap: () => widget.router.navigateToNotifications(context),
+        notificationRefresh: _notificationRefresh,
       ),
       body: SafeArea(
         top: false,
@@ -386,4 +387,3 @@ class _BarsCard extends StatelessWidget {
     );
   }
 }
-

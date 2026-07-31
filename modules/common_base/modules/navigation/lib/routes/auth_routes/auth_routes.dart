@@ -10,7 +10,6 @@ export 'sign_up_router_impl.dart';
 export 'start_router_impl.dart';
 export 'verify_screen_router_impl.dart';
 export 'verify_otp_router_impl.dart';
-export 'welcome_sign_router_impl.dart';
 export 'create_account_router_impl.dart';
 export 'name_intro_router_impl.dart';
 export 'welcome_user_router_impl.dart';

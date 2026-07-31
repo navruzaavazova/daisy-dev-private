@@ -53,6 +53,10 @@ class Endpoints {
   static const invoiceUpcoming = '/api/v1/billing/stripe/invoice/upcoming/';
   static const stripeWebhook = '/api/v1/billing/stripe/subscription/webhook/';
 
+  ///AI usage limits (ИИ зовётся с фронта — бэк считает сессии по этим ручкам)
+  static const aiUsage = '/api/v1/ai/usage/';
+  static const aiUsageEvents = '/api/v1/ai/usage/events/';
+
   //Google calendar
   static const calendarAuthCode = '/api/v1/accounts/auth/google/authorization-token/';
   static const calendarList = '/api/v1/calendars/google/';
@@ -68,6 +72,12 @@ class Endpoints {
   static const events = '/api/v1/events/';
   //Activities
   static const activities = '/api/v1/activities/';
+
+  //Relaxation
+  static const relaxationSessions = '/api/v1/relaxation/sessions/';
+  static const relaxationGoals = '/api/v1/relaxation/goals/';
+  static const relaxationStatistics = '/api/v1/relaxation/statistics/';
+  static const relaxationDashboard = '/api/v1/relaxation/dashboard/';
 
   //Categories
   static const categories = '/api/v1/categories/';
@@ -117,6 +127,16 @@ class Endpoints {
 
   //Push Notifications
   static const pushNotification = '/api/v1/push-notifications/devices/';
+
+  //Notifications
+  static const notifications = '/api/v1/notifications/';
+
+  static String notificationRead(String notificationId) => '/api/v1/notifications/$notificationId/read';
+
+  static const notificationsReadAll = '/api/v1/notifications/read-all';
+
+  static const notificationsUnreadCount = '/api/v1/notifications/unread-count';
+
   //Reports
   static const reports = '/api/v1/reports/';
 

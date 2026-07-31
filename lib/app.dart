@@ -9,6 +9,7 @@ import 'package:daisy_ai/app_localizations.dart';
 import 'package:flutter/material.dart';
 import 'package:main/main.dart';
 import 'package:navigation/navigation.dart';
+import 'package:subscription/subscription.dart';
 
 import 'core_di_module.dart';
 
@@ -116,6 +117,12 @@ class _AppState extends State<App> with WidgetsBindingObserver {
                 ),
                 BlocProvider(
                   create: (context) => module.get<HomeSummaryBloc>(),
+                ),
+                BlocProvider(
+                  // lazy: false — блок должен подписаться на сигнал сессии
+                  // сразу, а не при первом чтении с экрана.
+                  lazy: false,
+                  create: (context) => module.get<RevenueCatBloc>(),
                 ),
               ],
               child: MaterialApp.router(

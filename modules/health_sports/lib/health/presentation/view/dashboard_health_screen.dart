@@ -23,10 +23,12 @@ class DashboardHealthScreen extends StatefulWidget {
     required this.back,
     this.home,
     this.onNavigateToConnections,
+    this.openNotifications,
   });
   final VoidCallback back;
   final VoidCallback? onNavigateToConnections;
   final VoidCallback? home;
+  final VoidCallback? openNotifications;
 
   @override
   State<DashboardHealthScreen> createState() => _DashboardHealthScreenState();
@@ -177,7 +179,6 @@ class _DashboardHealthScreenState extends State<DashboardHealthScreen> {
   @override
   Widget build(BuildContext context) {
     final locale = context.healthLocale;
-    final icon = Assets.icons;
     final color = context.themes.colors;
 
     return Scaffold(
@@ -185,13 +186,8 @@ class _DashboardHealthScreenState extends State<DashboardHealthScreen> {
       appBar: MainTopBar(
         onBackPressed: widget.home,
         title: locale.health,
-        icon: Padding(
-          padding: const EdgeInsets.all(17),
-          child: icon.workNotificationRed.svg(
-            width: 18.w,
-            height: 18.h,
-          ),
-        ),
+        isNotificationEnabled: true,
+        onNotificationTap: widget.openNotifications,
       ),
       body: SingleChildScrollView(
         child: Column(

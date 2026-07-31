@@ -8,6 +8,11 @@ abstract class LeisureRouter {
     required categoryId,
     required categoryName,
   });
+  /// Полный список активностей досуга.
+  Future<void> navigateToLeisureActivities(BuildContext context);
+
+  /// Флоу добавления активности отдыха (голосом или руками).
+  Future<void> navigateToRelaxInteraction(BuildContext context);
   Future<void> navigateToEvents({
     required BuildContext context,
     required String categoryName,

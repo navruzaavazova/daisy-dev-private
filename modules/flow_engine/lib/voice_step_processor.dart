@@ -50,10 +50,15 @@ class VoiceStepProcessor {
         PriorityStep() => _priorityFromTranscript(transcript),
 
         // Relax
-        HabitNameStep() => Future<Object?>.value(transcript),
-        RelaxDateStep() => GptExtractors.date(transcript),
-        TimeRangeStep() => GptExtractors.timeRange(transcript),
-        RelaxNotesStep() => Future<Object?>.value(transcript),
+        // Filled live in the (reused) title widget — the user confirms.
+        RelaxTitleStep() => Future<Object?>.value(null),
+        // TimeRangeStepWidget calls GptExtractors.timeRange itself and
+        // prefills both fields; Continue is the commit.
+        TimeRangeStep() => Future<Object?>.value(null),
+        // Needs a resolved backend sub_category id, so a bare label can't
+        // complete the step. RelaxSummaryStepWidget preselects a matching chip
+        // and Add Activity stays the commit.
+        RelaxSubcategoryStep() => Future<Object?>.value(null),
         _ => Future<Object?>.value(null),
       };
 

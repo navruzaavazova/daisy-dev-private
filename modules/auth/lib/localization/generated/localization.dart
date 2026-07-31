@@ -963,6 +963,24 @@ abstract class L10n {
   /// In en, this message translates to:
   /// **'Sign Up to our application now'**
   String get signUpNow;
+
+  /// No description provided for @passwordChanged.
+  ///
+  /// In en, this message translates to:
+  /// **'Your password has been successfully changed!'**
+  String get passwordChanged;
+
+  /// No description provided for @loginAgain.
+  ///
+  /// In en, this message translates to:
+  /// **'Log in again😊'**
+  String get loginAgain;
+
+  /// No description provided for @goToSignIn.
+  ///
+  /// In en, this message translates to:
+  /// **'Go to Sign In'**
+  String get goToSignIn;
 }
 
 class _L10nDelegate extends LocalizationsDelegate<L10n> {

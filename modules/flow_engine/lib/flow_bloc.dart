@@ -12,8 +12,7 @@ class FlowBloc<D extends FlowData> extends Bloc<FlowEvent, FlowState<D>> {
   FlowBloc({
     required this.definition,
     FlowSubmitter<FlowData>? submitter,
-  })  : _submitter = submitter ??
-            CategoryRegistry.tryBuildSubmitter(definition.categoryId),
+  })  : _submitter = submitter ?? CategoryRegistry.tryBuildSubmitter(definition.categoryId),
         super(FlowIdle<D>()) {
     on<FlowStarted>(_onFlowStarted);
     on<FlowStartedWithData>(_onFlowStartedWithData);
@@ -170,9 +169,7 @@ class FlowBloc<D extends FlowData> extends Bloc<FlowEvent, FlowState<D>> {
     // so the user can enrich the entry before it's submitted. We only do this
     // for an optional `next` — an already-filled required step must never be
     // re-shown.
-    final visitTrailingOptional = definition.collectsTrailingOptionalSteps &&
-        next != null &&
-        next.isOptional;
+    final visitTrailingOptional = definition.collectsTrailingOptionalSteps && next != null && next.isOptional;
     if (newData.isComplete && !visitTrailingOptional) {
       await _emitTerminal(newData, emit);
       return;
@@ -267,9 +264,7 @@ class FlowBloc<D extends FlowData> extends Bloc<FlowEvent, FlowState<D>> {
     final current = state;
     if (current is! FlowActive<D>) return;
 
-    final recovery = event.isRecoverable
-        ? definition.recoveryFor(current.currentStep, current.collectedData)
-        : null;
+    final recovery = event.isRecoverable ? definition.recoveryFor(current.currentStep, current.collectedData) : null;
 
     emit(
       FlowFailed<D>(

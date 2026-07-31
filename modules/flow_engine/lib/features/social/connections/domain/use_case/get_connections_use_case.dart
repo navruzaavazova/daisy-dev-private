@@ -6,10 +6,8 @@ import 'package:flow_engine/features/social/connections/domain/repository/connec
 /// Wraps the repo call in the shared [UseCase] so errors surface as
 /// `Result.failure(Failure)` instead of raw exceptions — same contract as
 /// `GetTasksUseCase`.
-class GetConnectionsUseCase
-    extends UseCase<ConnectionsListModel, ConnectionsQueryModel> {
-  const GetConnectionsUseCase({required ConnectionsRepository repository})
-      : _repository = repository;
+class GetConnectionsUseCase extends UseCase<ConnectionsListModel, ConnectionsQueryModel> {
+  const GetConnectionsUseCase({required ConnectionsRepository repository}) : _repository = repository;
 
   final ConnectionsRepository _repository;
 

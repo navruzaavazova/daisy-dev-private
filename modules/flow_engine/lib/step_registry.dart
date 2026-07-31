@@ -1,5 +1,6 @@
 import 'package:flow_engine/flow_data.dart';
 import 'package:flow_engine/flow_step.dart';
+import 'package:flutter/scheduler.dart';
 import 'package:flutter/widgets.dart';
 
 typedef StepWidgetBuilder = Widget Function(FlowStepContext ctx);
@@ -19,13 +20,13 @@ class StepSubmitController extends ChangeNotifier {
   Object? _owner;
   bool _canSubmit = false;
   VoidCallback? _onSubmit;
+  bool _disposed = false;
 
   /// Confirm only when the bound step is the one the host says is on screen.
   /// This filters out a binding that lingers from the previous step while it
   /// animates away — so an auto-advancing step (e.g. the date chips, which
   /// don't bind at all) never inherits a stale confirm.
-  bool get canSubmit =>
-      _canSubmit && _boundStep != null && _boundStep == _activeStep;
+  bool get canSubmit => _canSubmit && _boundStep != null && _boundStep == _activeStep;
 
   /// Host stamps the on-screen step id each build. Cheap and deliberately
   /// silent — the bar rebuilds with the host, and [canSubmit] re-derives.
@@ -44,7 +45,7 @@ class StepSubmitController extends ChangeNotifier {
     if (_canSubmit == canSubmit && _onSubmit == onSubmit) return;
     _canSubmit = canSubmit;
     _onSubmit = onSubmit;
-    notifyListeners();
+    _notify();
   }
 
   void submit() {
@@ -58,7 +59,28 @@ class StepSubmitController extends ChangeNotifier {
     _onSubmit = null;
     if (!_canSubmit) return;
     _canSubmit = false;
+    _notify();
+  }
+
+  /// [release] runs from a step's `dispose()`, which the framework calls while
+  /// it is rebuilding the tree — notifying synchronously there would
+  /// markNeedsBuild the host's ListenableBuilder mid-build ("widget tree was
+  /// locked"). Defer to the end of the frame in that case.
+  void _notify() {
+    if (_disposed) return;
+    if (SchedulerBinding.instance.schedulerPhase == SchedulerPhase.persistentCallbacks) {
+      SchedulerBinding.instance.addPostFrameCallback((_) {
+        if (!_disposed) notifyListeners();
+      });
+      return;
+    }
     notifyListeners();
+  }
+
+  @override
+  void dispose() {
+    _disposed = true;
+    super.dispose();
   }
 }
 

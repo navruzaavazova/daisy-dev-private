@@ -66,8 +66,7 @@ class CategoryRegistry {
   // Erased to FlowSubmitter<FlowData> at registration so the bloc can look
   // one up by CategoryId without type plumbing. The closure captures the
   // typed FlowSubmitter<D> and casts at call time.
-  static final Map<CategoryId, FlowSubmitter<FlowData> Function()>
-      _submitterFactories = {};
+  static final Map<CategoryId, FlowSubmitter<FlowData> Function()> _submitterFactories = {};
 
   static void register<D extends FlowData>(
     CategoryRegistration<D> registration,

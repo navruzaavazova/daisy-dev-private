@@ -142,6 +142,9 @@ class Formatter {
 
   static DateFormat get hM => DateFormat.Hm();
 
+  /// 12-hour clock, e.g. "2:30 PM".
+  static DateFormat get hMmA => DateFormat('h:mm a', 'en');
+
   static DateFormat llll(String locale) => DateFormat('LLLL', locale);
 
   static DateFormat dMMMMyyyy(String locale) =>
@@ -215,5 +218,16 @@ class Formatter {
   static DateTime startOfTodayUtc() {
     final nowUtc = DateTime.now().toUtc();
     return DateTime.utc(nowUtc.year, nowUtc.month, nowUtc.day);
+  }
+
+  static String formatNumber(double value) {
+    if (value % 1 == 0) {
+      return value.toStringAsFixed(0);
+    }
+    return value.toStringAsFixed(1);
+  }
+
+  static String formatDistance(double value) {
+    return value.toStringAsFixed(2);
   }
 }

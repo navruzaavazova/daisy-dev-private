@@ -107,7 +107,7 @@ abstract class DaisyThemeColors {
 
   static const otherRight = Color(0xffEE1014);
 
-  static const otherLeft = Color(0xff858befcc);
+  static const otherLeft = Color(0x858BEFCC);
 
   static const brand200 = Color(0xffBBF7D0);
 
@@ -182,6 +182,7 @@ abstract class DaisyThemeColors {
   static const gray50 = Color(0xffF7F7F7);
 
   static const gray200 = Color(0xffDFDFDF);
+
   static const lavender200 = Color(0xffBEC8F9);
 
   static const sage200 = Color(0xffC9E0DD);
@@ -191,4 +192,22 @@ abstract class DaisyThemeColors {
   static const olive200 = Color(0xffD9E2B1);
 
   static const grey500 = Color(0xffA1A1A1);
+
+  static const info300 = Color(0xff93C5FD);
+
+  static const green100 = Color(0xffE0F0E4);
+
+  static const green300 = Color(0xff377E36);
+
+  static const additionalColorLine = Color(0xffE3E7EC);
+
+  static const additionalColorWhite = Color(0xffFEFEFE);
+
+  static const staticPurple = Color(0xff978FED);
+
+  static const purple50 = Color(0xffF6F4FE);
+
+  static const gray400 = Color(0xff7A7A7A);
+
+  static const purple30 = Color(0xffEBEAFC);
 }

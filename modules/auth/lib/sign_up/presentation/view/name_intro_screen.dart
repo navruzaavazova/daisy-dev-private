@@ -1,3 +1,5 @@
+import 'dart:async';
+
 import 'package:auth/auth.dart';
 import 'package:common_base/common_base.dart';
 import 'package:flutter/material.dart';
@@ -15,20 +17,19 @@ class NameIntroScreen extends StatefulWidget {
 }
 
 class _NameIntroScreenState extends State<NameIntroScreen> {
-  late final Stream<int> _dotStream;
+  Timer? _navigationTimer;
 
   @override
   void initState() {
     super.initState();
-    _dotStream =
-        Stream.periodic(const Duration(milliseconds: 500), (i) => (i % 3) + 1);
-    Future.delayed(const Duration(seconds: 3), () {
+    _navigationTimer = Timer(const Duration(seconds: 3), () {
       if (mounted) widget.router.navigateToNameField(context);
     });
   }
 
   @override
   void dispose() {
+    _navigationTimer?.cancel();
     super.dispose();
   }
 
@@ -97,11 +98,9 @@ class _NameIntroScreenState extends State<NameIntroScreen> {
                     textAlign: TextAlign.center,
                   ),
                   Spacer(),
-                  StreamBuilder<int>(
-                    stream: _dotStream,
-                    initialData: 1,
-                    builder: (context, snapshot) {
-                      final questions = '?' * (snapshot.data ?? 1);
+                  AnimatedDotsBuilder(
+                    symbol: '?',
+                    builder: (context, questions) {
                       return RichText(
                         text: TextSpan(
                           children: [
@@ -109,6 +108,7 @@ class _NameIntroScreenState extends State<NameIntroScreen> {
                               text: '${locale.notNameAskName}, ',
                               style: textStyle.heading.cDRHead36.copyWith(
                                 color: color.textColors.textBrand900,
+                                fontSize: 34.sp
                               ),
                             ),
                             WidgetSpan(
@@ -122,12 +122,14 @@ class _NameIntroScreenState extends State<NameIntroScreen> {
                               text: '${locale.letMeKnowYourName} ',
                               style: textStyle.heading.cDSBHead36.copyWith(
                                 color: color.textColors.textBrand900,
+                                fontSize: 34.sp
                               ),
                             ),
                             TextSpan(
                               text: '${locale.orAreYou}$questions',
                               style: textStyle.heading.cDRHead36.copyWith(
                                 color: color.textColors.textBrand900,
+                                fontSize: 34.sp
                               ),
                             ),
                           ],

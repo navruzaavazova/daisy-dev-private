@@ -11,12 +11,10 @@ class BudgetStepWidget extends StatefulWidget {
   State<BudgetStepWidget> createState() => _BudgetStepWidgetState();
 }
 
-class _BudgetStepWidgetState extends State<BudgetStepWidget>
-    with StepSubmitBinding<BudgetStepWidget> {
+class _BudgetStepWidgetState extends State<BudgetStepWidget> with StepSubmitBinding<BudgetStepWidget> {
   final _controller = TextEditingController();
 
-  double? get _value =>
-      double.tryParse(_controller.text.replaceAll(',', '.'));
+  double? get _value => double.tryParse(_controller.text.replaceAll(',', '.'));
 
   @override
   FlowStepContext get stepContext => widget.ctx;

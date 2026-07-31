@@ -2,6 +2,7 @@ import 'package:actions/actions.dart';
 import 'package:ai_assistant/ai_assistant.dart';
 import 'package:common_base/common_base.dart';
 import 'package:flow_engine/flow_engine.dart';
+import 'package:flutter/widgets.dart';
 import 'package:network/network.dart';
 
 class FlowEngineBootstrap {
@@ -63,6 +64,9 @@ class FlowEngineBootstrap {
 
     // Groups data → domain stack, consumed by the social subcategory step.
     const GroupsDiModule().initModule(getIt);
+
+    // Sub-categories data → domain stack, consumed by the relax summary step.
+    const RelaxSubcategoriesDiModule().initModule(getIt);
   }
 
   /// FlowSubmitter implementations are registered globally (not via per-screen
@@ -86,6 +90,23 @@ class FlowEngineBootstrap {
     if (!getIt.isRegistered<MeetingFlowSubmitter>()) {
       getIt.registerFactory<MeetingFlowSubmitter>(
         () => MeetingFlowSubmitter(apiService: getIt<ApiService>()),
+      );
+    }
+
+    if (!getIt.isRegistered<RelaxFlowSubmitter>()) {
+      // The activities stack is built inline rather than through
+      // ActivitiesDiModule: that module registers unguarded, so calling it
+      // here would clash with the screen scopes that already run it.
+      getIt.registerFactory<RelaxFlowSubmitter>(
+        () => RelaxFlowSubmitter(
+          createActivity: CreateActivityUseCase(
+            repository: ActivitiesRepositoryImpl(
+              remoteDataSource: ActivitiesRemoteDataSource(
+                apiService: getIt<ApiService>(),
+              ),
+            ),
+          ),
+        ),
       );
     }
   }
@@ -115,8 +136,7 @@ class FlowEngineBootstrap {
   }
 
   static void _registerSteps() {
-    StepRegistry.register(
-        'social.subcategory', (c) => SubcategoryStepWidget(ctx: c));
+    StepRegistry.register('social.subcategory', (c) => SubcategoryStepWidget(ctx: c));
     StepRegistry.register('social.contact', (c) => ContactStepWidget(ctx: c));
     // Date + title reuse the task flow's widgets (same collect-time UX); the
     // social definition tunes them via config (hint, minWords, date chip).
@@ -125,8 +145,7 @@ class FlowEngineBootstrap {
     StepRegistry.register('social.time', (c) => TimeStepWidget(ctx: c));
     // Notes combines a free-text field (+ voice prefill) with the quick
     // suggestion grid — picking a suggestion pre-fills the notes.
-    StepRegistry.register(
-        'social.notes', (c) => NotesSuggestionStepWidget(ctx: c));
+    StepRegistry.register('social.notes', (c) => NotesSuggestionStepWidget(ctx: c));
 
     // Finance
     StepRegistry.register('finance.goal', (c) => GoalStepWidget(ctx: c));
@@ -139,14 +158,27 @@ class FlowEngineBootstrap {
     StepRegistry.register('tasks.title', (c) => TitleStepWidget(ctx: c));
     StepRegistry.register('tasks.priority', (c) => PriorityStepWidget(ctx: c));
 
-    // Relax
-    StepRegistry.register(
-        'relax.habit_name', (c) => HabitNameStepWidget(ctx: c));
-    StepRegistry.register('relax.date', (c) => DateStepWidget(ctx: c));
-    StepRegistry.register(
-        'relax.time_range', (c) => TimeRangeStepWidget(ctx: c));
-    StepRegistry.register('relax.notes', (c) => NotesStepWidget(ctx: c));
+    // Relax — the title reuses the tasks widget (its 3-word gate is relaxed to
+    // 1 via config extras); the subcategory step doubles as the summary.
+    StepRegistry.register('relax.title', (c) => TitleStepWidget(ctx: c));
+    StepRegistry.register('relax.time_range', (c) => TimeRangeStepWidget(ctx: c));
+    StepRegistry.register('relax.subcategory', (c) => RelaxSummaryStepWidget(ctx: c));
   }
+
+  // Успешный сабмит = израсходованная ИИ-сессия: оборачиваем каждый
+  // submitter репортом лимита на бэк. Упавший сабмит ничего не репортит.
+  // Finance не оборачиваем — у него нет submitter'а вовсе (ничего не
+  // создаёт), сессии этой категории лимит не тратят.
+  static FlowSubmitter<D> _withUsageReporting<D extends FlowData>(
+    GetIt getIt,
+    FlowSubmitter<D> inner,
+    CategoryId category,
+  ) =>
+      UsageReportingSubmitter<D>(
+        inner: inner,
+        report: getIt<ReportAiUsageUseCase>(),
+        category: category.id,
+      );
 
   static void _registerCategories(GetIt getIt) {
     CategoryRegistry.register<MeetingData>(
@@ -157,7 +189,11 @@ class FlowEngineBootstrap {
           onEditStep: onEditStep,
         ),
         successSheetBuilder: (_, data) => MeetingSuccessSheet(data: data),
-        submitterFactory: () => getIt<MeetingFlowSubmitter>(),
+        submitterFactory: () => _withUsageReporting(
+          getIt,
+          getIt<MeetingFlowSubmitter>(),
+          CategoryId.social,
+        ),
       ),
     );
     CategoryRegistry.register<FinanceData>(
@@ -177,15 +213,25 @@ class FlowEngineBootstrap {
           onEditStep: onEditStep,
         ),
         successSheetBuilder: (_, data) => TaskSuccessSheet(data: data),
-        submitterFactory: () => getIt<TaskFlowSubmitter>(),
+        submitterFactory: () => _withUsageReporting(
+          getIt,
+          getIt<TaskFlowSubmitter>(),
+          CategoryId.tasks,
+        ),
       ),
     );
     CategoryRegistry.register<RelaxData>(
       CategoryRegistration<RelaxData>(
         definition: const RelaxFlowDefinition(),
-        confirmSheetBuilder: (_, data, onEditStep) => RelaxConfirmSheet(
-          data: data,
-          onEditStep: onEditStep,
+        // Never built: the relax flow sets requiresConfirmation=false, so the
+        // summary step's "Add Activity" commits directly and the success sheet
+        // follows. The field is still required by the registration contract.
+        confirmSheetBuilder: (_, __, ___) => const SizedBox.shrink(),
+        successSheetBuilder: (_, data) => RelaxSuccessSheet(data: data),
+        submitterFactory: () => _withUsageReporting(
+          getIt,
+          getIt<RelaxFlowSubmitter>(),
+          CategoryId.relax,
         ),
       ),
     );

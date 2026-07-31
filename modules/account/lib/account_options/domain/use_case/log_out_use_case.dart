@@ -3,6 +3,7 @@ import 'dart:async';
 import 'package:account/account.dart';
 import 'package:common_base/common_base.dart';
 import 'package:health_sports/health_sports.dart';
+import 'package:network/network.dart';
 import 'package:tokens/tokens.dart';
 
 /// Keys the home summary owns. They live in shared preferences, which the token
@@ -23,15 +24,18 @@ class LogOutUseCase extends UseCase<void, NoParams> {
     required HealthSyncSourceStorage healthSyncStorage,
     required AccountOptionsRepository accountRepository,
     required LocalStorage localStorage,
+    required UserSessionSignal userSessionSignal,
   })  : _repository = repository,
         _healthSyncStorage = healthSyncStorage,
         _accountRepository = accountRepository,
-        _localStorage = localStorage;
+        _localStorage = localStorage,
+        _userSessionSignal = userSessionSignal;
 
   final TokenRepository _repository;
   final HealthSyncSourceStorage _healthSyncStorage;
   final AccountOptionsRepository _accountRepository;
   final LocalStorage _localStorage;
+  final UserSessionSignal _userSessionSignal;
 
   @override
   FutureOr<void> makeRequest(NoParams params) async {
@@ -49,5 +53,8 @@ class LogOutUseCase extends UseCase<void, NoParams> {
       _healthSyncStorage.clear(),
       ..._homeSummaryKeys.map(_localStorage.remove),
     ]);
+
+    // Пользователя больше нет — подписчики сигнала (RevenueCat) отвяжутся.
+    _userSessionSignal.notify(null);
   }
 }

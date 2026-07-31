@@ -18,13 +18,11 @@ class DateStepWidget extends StatelessWidget {
       children: [
         Text(ctx.config.question),
         TextButton(
-          onPressed: () =>
-              ctx.onSubmit(today, source: InputSource.keyboard),
+          onPressed: () => ctx.onSubmit(today, source: InputSource.keyboard),
           child: const Text('Today'),
         ),
         TextButton(
-          onPressed: () =>
-              ctx.onSubmit(tomorrow, source: InputSource.keyboard),
+          onPressed: () => ctx.onSubmit(tomorrow, source: InputSource.keyboard),
           child: const Text('Tomorrow'),
         ),
       ],

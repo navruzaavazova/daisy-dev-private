@@ -16,13 +16,10 @@ class ProfileAvatar extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final icon = Assets.icons;
     final hasImage = imageUrl != null && imageUrl!.isNotEmpty;
+    final size = width ?? height ?? 100.w;
 
-    final fallback = icon.userPlaceholder.svg(
-      height: height ?? 100.h,
-      width: width ?? 100.w,
-    );
+    final fallback = DaisyAvatarPlaceholder(size: size);
 
     if (!hasImage) {
       return fallback;

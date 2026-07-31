@@ -22,6 +22,7 @@ class ProfileDiModule extends BaseDiModule {
       () => ProfileRepositoryImpl(
         remoteDataSource: getIt<ProfileRemoteDataSource>(),
         localDataSource: getIt<ProfileLocalDataSource>(),
+        userSessionSignal: getIt<UserSessionSignal>(),
       ),
     );
 

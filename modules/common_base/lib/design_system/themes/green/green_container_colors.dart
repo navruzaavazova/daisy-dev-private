@@ -52,7 +52,6 @@ class GreenContainerColors extends ContainerColors {
   @override
   Color get olive => DaisyThemeColors.olive200;
 
-  @override
   Color get strokeSoftBorder => DaisyThemeColors.strokeSoft200;
 
   @override
@@ -60,4 +59,26 @@ class GreenContainerColors extends ContainerColors {
 
   @override
   Color get secondaryBorder => DaisyThemeColors.secondary500;
+
+  @override
+  Color get purple50 => DaisyThemeColors.purple50;
+
+  @override
+  Color get staticPurple => DaisyThemeColors.staticPurple;
+
+  @override
+  Color get purple30 => DaisyThemeColors.purple30;
+
+  @override
+  Color get green100 => DaisyThemeColors.green100;
+
+  @override
+  Color get additionalColorLine => DaisyThemeColors.additionalColorLine;
+
+  @override
+  Color get additionalColorWhite => DaisyThemeColors.additionalColorWhite;
+
+  @override
+  // TODO: implement info300
+  Color get info300 => DaisyThemeColors.info300;
 }

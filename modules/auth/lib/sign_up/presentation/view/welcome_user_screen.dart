@@ -21,6 +21,7 @@ class _WelcomeUserScreenState extends State<WelcomeUserScreen> {
   void initState() {
     super.initState();
     Future.delayed(const Duration(seconds: 6), () {
+      // ignore: use_build_context_synchronously
       widget.router.navigateToOnboardingVoice(context);
     });
   }

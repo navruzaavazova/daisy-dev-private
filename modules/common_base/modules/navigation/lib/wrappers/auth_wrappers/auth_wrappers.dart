@@ -12,5 +12,4 @@ export 'sign_up_screen_wrapper.dart';
 export 'start_screen_wrapper.dart';
 export 'verify_screen_wrapper.dart';
 export 'verify_otp_screen_wrapper.dart';
-export 'welcome_sign_screen_wrapper.dart';
 export 'welcome_user_screen_wrapper.dart';

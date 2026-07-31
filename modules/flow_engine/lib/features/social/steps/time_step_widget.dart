@@ -23,8 +23,7 @@ class TimeStepWidget extends StatefulWidget {
   State<TimeStepWidget> createState() => _TimeStepWidgetState();
 }
 
-class _TimeStepWidgetState extends State<TimeStepWidget>
-    with StepSubmitBinding<TimeStepWidget> {
+class _TimeStepWidgetState extends State<TimeStepWidget> with StepSubmitBinding<TimeStepWidget> {
   TimeOfDay? _time;
   StreamSubscription<String>? _transcriptSub;
 
@@ -138,7 +137,7 @@ class _PickerField extends StatelessWidget {
     final hasValue = value != null;
 
     return Padding(
-      padding: const EdgeInsets.only(bottom:13.0),
+      padding: const EdgeInsets.only(bottom: 13.0),
       child: Material(
         color: colors.bgColors.bgWhite,
         borderRadius: BorderRadius.circular(16.r),

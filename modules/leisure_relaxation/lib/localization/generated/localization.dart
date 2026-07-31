@@ -62,8 +62,7 @@ import 'localization_en.dart';
 /// be consistent with the languages listed in the L10n.supportedLocales
 /// property.
 abstract class L10n {
-  L10n(String locale)
-      : localeName = intl.Intl.canonicalizedLocale(locale.toString());
+  L10n(String locale) : localeName = intl.Intl.canonicalizedLocale(locale.toString());
 
   final String localeName;
 
@@ -83,8 +82,7 @@ abstract class L10n {
   /// Additional delegates can be added by appending to this list in
   /// MaterialApp. This list does not have to be used at all if a custom list
   /// of delegates is preferred or required.
-  static const List<LocalizationsDelegate<dynamic>> localizationsDelegates =
-      <LocalizationsDelegate<dynamic>>[
+  static const List<LocalizationsDelegate<dynamic>> localizationsDelegates = <LocalizationsDelegate<dynamic>>[
     delegate,
     GlobalMaterialLocalizations.delegate,
     GlobalCupertinoLocalizations.delegate,
@@ -94,17 +92,53 @@ abstract class L10n {
   /// A list of this localizations delegate's supported locales.
   static const List<Locale> supportedLocales = <Locale>[Locale('en')];
 
-  /// No description provided for @leisure.
+  /// No description provided for @relaxation.
   ///
   /// In en, this message translates to:
-  /// **'Leisure & Relaxation'**
-  String get leisure;
+  /// **'Relaxation'**
+  String get relaxation;
 
-  /// No description provided for @restTime.
+  /// No description provided for @relaxedHours.
   ///
   /// In en, this message translates to:
-  /// **'Rest time'**
-  String get restTime;
+  /// **'Relaxed Hours'**
+  String get relaxedHours;
+
+  /// No description provided for @productiveTime.
+  ///
+  /// In en, this message translates to:
+  /// **'Productive time'**
+  String get productiveTime;
+
+  /// No description provided for @leisureTime.
+  ///
+  /// In en, this message translates to:
+  /// **'Leisure Time of day'**
+  String get leisureTime;
+
+  /// No description provided for @hr.
+  ///
+  /// In en, this message translates to:
+  /// **'hr'**
+  String get hr;
+
+  /// No description provided for @min.
+  ///
+  /// In en, this message translates to:
+  /// **'min'**
+  String get min;
+
+  /// No description provided for @hR.
+  ///
+  /// In en, this message translates to:
+  /// **'Hr'**
+  String get hR;
+
+  /// No description provided for @mIN.
+  ///
+  /// In en, this message translates to:
+  /// **'Min'**
+  String get mIN;
 
   /// No description provided for @week.
   ///
@@ -178,6 +212,12 @@ abstract class L10n {
   /// **'hour'**
   String get hour;
 
+  /// No description provided for @hours.
+  ///
+  /// In en, this message translates to:
+  /// **'hours'**
+  String get hours;
+
   /// No description provided for @ago.
   ///
   /// In en, this message translates to:
@@ -196,17 +236,65 @@ abstract class L10n {
   /// **'day'**
   String get day;
 
-  /// No description provided for @addActivity.
+  /// No description provided for @to.
   ///
   /// In en, this message translates to:
-  /// **'Add activity'**
-  String get addActivity;
+  /// **'To'**
+  String get to;
 
-  /// No description provided for @allActivity.
+  /// No description provided for @am.
   ///
   /// In en, this message translates to:
-  /// **'All activity'**
-  String get allActivity;
+  /// **'Am'**
+  String get am;
+
+  /// No description provided for @pm.
+  ///
+  /// In en, this message translates to:
+  /// **'Pm'**
+  String get pm;
+
+  /// No description provided for @more.
+  ///
+  /// In en, this message translates to:
+  /// **'More'**
+  String get more;
+
+  /// No description provided for @lifeBalance.
+  ///
+  /// In en, this message translates to:
+  /// **'Life Balance'**
+  String get lifeBalance;
+
+  /// No description provided for @improvements.
+  ///
+  /// In en, this message translates to:
+  /// **'Improvements'**
+  String get improvements;
+
+  /// No description provided for @daily.
+  ///
+  /// In en, this message translates to:
+  /// **'Daily'**
+  String get daily;
+
+  /// No description provided for @addPastActivity.
+  ///
+  /// In en, this message translates to:
+  /// **'Add Past Activity'**
+  String get addPastActivity;
+
+  /// No description provided for @all.
+  ///
+  /// In en, this message translates to:
+  /// **'All'**
+  String get all;
+
+  /// No description provided for @asOf.
+  ///
+  /// In en, this message translates to:
+  /// **'as of'**
+  String get asOf;
 
   /// No description provided for @edit.
   ///
@@ -219,6 +307,126 @@ abstract class L10n {
   /// In en, this message translates to:
   /// **'Remove'**
   String get remove;
+
+  /// No description provided for @howToImprove.
+  ///
+  /// In en, this message translates to:
+  /// **'How to improve?'**
+  String get howToImprove;
+
+  /// No description provided for @weeklyRelaxedHours.
+  ///
+  /// In en, this message translates to:
+  /// **'Weekly Relaxed hours'**
+  String get weeklyRelaxedHours;
+
+  /// No description provided for @saved.
+  ///
+  /// In en, this message translates to:
+  /// **'saved'**
+  String get saved;
+
+  /// No description provided for @dailyHealth.
+  ///
+  /// In en, this message translates to:
+  /// **'Daily Health'**
+  String get dailyHealth;
+
+  /// No description provided for @hobby.
+  ///
+  /// In en, this message translates to:
+  /// **'Hobby'**
+  String get hobby;
+
+  /// No description provided for @editSession.
+  ///
+  /// In en, this message translates to:
+  /// **'Edit session'**
+  String get editSession;
+
+  /// No description provided for @sessionTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Title'**
+  String get sessionTitle;
+
+  /// No description provided for @sessionTitleRequired.
+  ///
+  /// In en, this message translates to:
+  /// **'Title can not be empty'**
+  String get sessionTitleRequired;
+
+  /// No description provided for @kind.
+  ///
+  /// In en, this message translates to:
+  /// **'Kind'**
+  String get kind;
+
+  /// No description provided for @startTime.
+  ///
+  /// In en, this message translates to:
+  /// **'Start'**
+  String get startTime;
+
+  /// No description provided for @endTime.
+  ///
+  /// In en, this message translates to:
+  /// **'End'**
+  String get endTime;
+
+  /// No description provided for @endAfterStart.
+  ///
+  /// In en, this message translates to:
+  /// **'End time must be later than start time'**
+  String get endAfterStart;
+
+  /// No description provided for @save.
+  ///
+  /// In en, this message translates to:
+  /// **'Save'**
+  String get save;
+
+  /// No description provided for @noActivitiesTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'No activities yet'**
+  String get noActivitiesTitle;
+
+  /// No description provided for @noActivitiesMessage.
+  ///
+  /// In en, this message translates to:
+  /// **'Your leisure activities will show up here'**
+  String get noActivitiesMessage;
+
+  /// No description provided for @skip.
+  ///
+  /// In en, this message translates to:
+  /// **'Skip'**
+  String get skip;
+
+  /// No description provided for @add.
+  ///
+  /// In en, this message translates to:
+  /// **'Add'**
+  String get add;
+
+  /// No description provided for @addTask.
+  ///
+  /// In en, this message translates to:
+  /// **'Add Task'**
+  String get addTask;
+
+  /// No description provided for @addTaskDescription.
+  ///
+  /// In en, this message translates to:
+  /// **'Record multi activity and save'**
+  String get addTaskDescription;
+
+  /// No description provided for @relaxationIs.
+  ///
+  /// In en, this message translates to:
+  /// **'Relaxation is vital for well-being, reducing stress and boosting mental clarity. Prioritizing leisure enhances focus and overall quality of life.'**
+  String get relaxationIs;
 }
 
 class _L10nDelegate extends LocalizationsDelegate<L10n> {
@@ -230,8 +438,7 @@ class _L10nDelegate extends LocalizationsDelegate<L10n> {
   }
 
   @override
-  bool isSupported(Locale locale) =>
-      <String>['en'].contains(locale.languageCode);
+  bool isSupported(Locale locale) => <String>['en'].contains(locale.languageCode);
 
   @override
   bool shouldReload(_L10nDelegate old) => false;
@@ -244,8 +451,7 @@ L10n lookupL10n(Locale locale) {
       return L10nEn();
   }
 
-  throw FlutterError(
-      'L10n.delegate failed to load unsupported locale "$locale". This is likely '
+  throw FlutterError('L10n.delegate failed to load unsupported locale "$locale". This is likely '
       'an issue with the localizations generation tool. Please file an issue '
       'on GitHub with a reproducible sample app and the gen-l10n configuration '
       'that was used.');

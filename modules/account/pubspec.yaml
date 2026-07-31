@@ -32,6 +32,8 @@ dependencies:
     path: ../common_base/modules/tokens
   health_sports:
     path: ../health_sports/
+  subscription:
+    path: ../subscription/
 
 dev_dependencies:
   build_runner: 2.5.4

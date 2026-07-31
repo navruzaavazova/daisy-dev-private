@@ -2,7 +2,9 @@ import 'package:common_base/common_base.dart';
 import 'package:flutter/material.dart';
 import 'package:leisure_relaxation/leisure_relaxation.dart';
 
-class LeisureActivityScreen extends StatelessWidget {
+/// История сессий отдыха: серверный фильтр по типу, пагинация и
+/// редактирование по тапу.
+class LeisureActivityScreen extends StatefulWidget {
   const LeisureActivityScreen({
     super.key,
     required this.router,
@@ -10,51 +12,62 @@ class LeisureActivityScreen extends StatelessWidget {
   final LeisureActivityRouter router;
 
   @override
+  State<LeisureActivityScreen> createState() => _LeisureActivityScreenState();
+}
+
+class _LeisureActivityScreenState extends State<LeisureActivityScreen> {
+  RelaxationFilter _filter = RelaxationFilter.all;
+
+  void _onFilterChanged(RelaxationFilter filter) {
+    if (_filter == filter) return;
+    setState(() => _filter = filter);
+    _reload();
+  }
+
+  void _reload() => context.read<RelaxationSessionsBloc>().add(RelaxationSessionsQuery.event(filter: _filter));
+
+  Future<void> _openSession(RelaxationSessionModel session) async {
+    final isUpdated = await showEditSessionSheet(context, session);
+    if (isUpdated != true || !mounted) return;
+    _reload();
+  }
+
+  @override
   Widget build(BuildContext context) {
     final color = context.themes.colors;
-    final textStyle = context.themes.textStyles;
     final locale = context.appLocale;
+
     return Scaffold(
-      backgroundColor: color.bgColors.bgDeepJungleGreen,
-      body: Padding(
-        padding: EdgeInsets.symmetric(
-          vertical: 25.h,
-          horizontal: 10.w,
-        ),
+      backgroundColor: color.bgColors.bgWeak50,
+      appBar: MainTopBar(
+        title: locale.relaxation,
+        isNotificationEnabled: true,
+        onBackPressed: () => widget.router.navigateToBack(context),
+      ),
+      body: SafeArea(
         child: Column(
-          spacing: 10.h,
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
-            Padding(
-              padding: EdgeInsets.only(left: 13.w),
-              child: Text(
-                "${locale.allActivity}:",
-                style: textStyle.body.sbBody14,
+            SizedBox(height: 16.h),
+            RelaxationFilterBar(
+              selected: _filter,
+              onChanged: _onFilterChanged,
+              padding: EdgeInsets.symmetric(horizontal: 20.w),
+            ),
+            SizedBox(height: 16.h),
+            Expanded(
+              child: SingleChildScrollView(
+                padding: EdgeInsets.only(
+                  left: 20.w,
+                  right: 20.w,
+                  bottom: 22.h,
+                ),
+                child: RelaxationSessionsList(
+                  filter: _filter,
+                  onSessionTap: _openSession,
+                ),
               ),
             ),
-            LeisureActivity(
-              category: 'Active rest (20%)',
-              days: '1 hour',
-              title: 'A walk in the park',
-              duration: '01:12:32',
-              onTap: () {},
-              description: 'I had a wonderful walk in the park, I rebooted',
-            ),
-            LeisureActivity(
-                category: 'Passive rest (60%)',
-                days: '1 hour',
-                title: 'Watched YouTube',
-                duration: '02:32:15',
-                onTap: () {},
-                description:
-                    'I was so exhausted and tired that I just wanted to watch a video about car restoration'),
-            LeisureActivity(
-                category: 'Active rest (20%)',
-                days: '1 hour',
-                title: 'A walk in the park',
-                duration: '01:12:32',
-                onTap: () {},
-                description: 'I had a wonderful walk in the park, I rebooted'),
           ],
         ),
       ),

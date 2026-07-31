@@ -224,7 +224,7 @@ class ImportAppleHealthService {
     //       title: _normalizeTitle(item.type),
     //       startTime: item.startTime,
     //       endTime: item.endTime,
-    //       subCategory: 7,
+    //       subCategory: 8,
     //       source: 'apple_health',
     //       status: "completed",
     //     ),

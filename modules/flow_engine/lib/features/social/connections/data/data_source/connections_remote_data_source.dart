@@ -5,8 +5,7 @@ import 'package:flow_engine/features/social/connections/data/dto/members_list_re
 import 'package:network/network.dart';
 
 class ConnectionsRemoteDataSource {
-  const ConnectionsRemoteDataSource({required ApiService apiService})
-      : _apiService = apiService;
+  const ConnectionsRemoteDataSource({required ApiService apiService}) : _apiService = apiService;
 
   final ApiService _apiService;
 

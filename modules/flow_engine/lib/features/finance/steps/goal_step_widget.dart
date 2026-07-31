@@ -11,8 +11,7 @@ class GoalStepWidget extends StatefulWidget {
   State<GoalStepWidget> createState() => _GoalStepWidgetState();
 }
 
-class _GoalStepWidgetState extends State<GoalStepWidget>
-    with StepSubmitBinding<GoalStepWidget> {
+class _GoalStepWidgetState extends State<GoalStepWidget> with StepSubmitBinding<GoalStepWidget> {
   final _controller = TextEditingController();
 
   @override
@@ -22,8 +21,7 @@ class _GoalStepWidgetState extends State<GoalStepWidget>
   bool get canStepSubmit => _controller.text.trim().isNotEmpty;
 
   @override
-  void submitStep() =>
-      widget.ctx.onSubmit(_controller.text, source: InputSource.keyboard);
+  void submitStep() => widget.ctx.onSubmit(_controller.text, source: InputSource.keyboard);
 
   @override
   void initState() {

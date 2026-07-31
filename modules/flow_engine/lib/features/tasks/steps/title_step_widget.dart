@@ -26,8 +26,7 @@ class TitleStepWidget extends StatefulWidget {
   State<TitleStepWidget> createState() => _TitleStepWidgetState();
 }
 
-class _TitleStepWidgetState extends State<TitleStepWidget>
-    with StepSubmitBinding<TitleStepWidget> {
+class _TitleStepWidgetState extends State<TitleStepWidget> with StepSubmitBinding<TitleStepWidget> {
   late final TextEditingController _controller;
   late final FocusNode _focus;
   StreamSubscription<String>? _transcriptSub;
@@ -50,10 +49,8 @@ class _TitleStepWidgetState extends State<TitleStepWidget>
     final data = widget.ctx.data;
     // Seed from the flow's own data (tasks) or, for reused flows, from a
     // `currentTitle` extra supplied by the definition.
-    final seeded = (data is TaskData ? data.title : null) ??
-        widget.ctx.config.extras['currentTitle'] as String?;
-    _controller = TextEditingController(text: seeded ?? '')
-      ..addListener(syncStepSubmit);
+    final seeded = (data is TaskData ? data.title : null) ?? widget.ctx.config.extras['currentTitle'] as String?;
+    _controller = TextEditingController(text: seeded ?? '')..addListener(syncStepSubmit);
 
     _transcriptSub = widget.ctx.voiceTranscripts?.listen(_handleTranscript);
     initStepSubmit();
@@ -104,8 +101,7 @@ class _TitleStepWidgetState extends State<TitleStepWidget>
   int get _minWordCount => (widget.ctx.config.extras['minWords'] as int?) ?? 3;
 
   bool _meetsWordCount(String text) =>
-      text.trim().split(RegExp(r'\s+')).where((w) => w.isNotEmpty).length >=
-      _minWordCount;
+      text.trim().split(RegExp(r'\s+')).where((w) => w.isNotEmpty).length >= _minWordCount;
 
   // Shrinks the title font as it grows so a long (often voice-dictated) title
   // stays fully visible instead of overflowing a fixed line cap and scrolling
