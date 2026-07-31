@@ -1,7 +1,7 @@
 import 'package:bloc_test/bloc_test.dart';
 import 'package:flow_engine/features/relax/relax_flow_data.dart';
 import 'package:flow_engine/features/relax/relax_flow_definition.dart';
-import 'package:flow_engine/features/relax/subcategories/subcategories.dart';
+import 'package:flow_engine/features/relax/relax_kind.dart';
 import 'package:flow_engine/flow_bloc.dart';
 import 'package:flow_engine/flow_event.dart';
 import 'package:flow_engine/flow_state.dart';
@@ -10,12 +10,11 @@ import 'package:flutter/material.dart' show TimeOfDay;
 import 'package:flutter_test/flutter_test.dart';
 
 void main() {
-  const reading = RelaxSubcategory(id: 2, category: 9, name: 'Reading');
   const from = TimeOfDay(hour: 9, minute: 0);
   const to = TimeOfDay(hour: 10, minute: 0);
 
-  const submission = RelaxActivitySubmission(
-    subcategory: reading,
+  const submission = RelaxSessionSubmission(
+    kind: RelaxKind.passive,
     title: 'Reading',
     timeFrom: from,
     timeTo: to,
@@ -31,15 +30,14 @@ void main() {
       );
     });
 
-    test('a label without a backend id does not complete the flow', () {
+    test('a title and times without a kind do not complete the flow', () {
       const data = RelaxData(
         title: 'Reading a book',
         timeFrom: from,
         timeTo: to,
-        subCategory: 'Reading',
       );
       expect(data.isComplete, isFalse);
-      expect(data.copyWith(subCategoryId: 2).isComplete, isTrue);
+      expect(data.copyWith(kind: RelaxKind.passive).isComplete, isTrue);
     });
 
     test('a missing date does not block completion', () {
@@ -47,7 +45,7 @@ void main() {
         title: 'Reading a book',
         timeFrom: from,
         timeTo: to,
-        subCategoryId: 2,
+        kind: RelaxKind.passive,
       );
       expect(data.date, isNull);
       expect(data.isComplete, isTrue);
@@ -91,7 +89,7 @@ void main() {
     );
 
     blocTest<FlowBloc<RelaxData>, FlowState<RelaxData>>(
-      'the time range advances to the subcategory summary, not a terminal',
+      'the time range advances to the kind summary, not a terminal',
       build: build,
       act: (bloc) async {
         bloc.start();
@@ -103,7 +101,7 @@ void main() {
       skip: 2,
       verify: (bloc) {
         final s = bloc.state as FlowActive<RelaxData>;
-        expect(s.currentStep, const RelaxSubcategoryStep());
+        expect(s.currentStep, const RelaxKindStep());
         expect(s.collectedData.timeFrom, from);
         expect(s.collectedData.timeTo, to);
       },
@@ -127,8 +125,7 @@ void main() {
         final s = bloc.state;
         expect(s, isA<FlowComplete<RelaxData>>());
         final data = (s as FlowComplete<RelaxData>).finalData;
-        expect(data.subCategory, 'Reading');
-        expect(data.subCategoryId, 2);
+        expect(data.kind, RelaxKind.passive);
         expect(data.timeFrom, from);
       },
     );
@@ -143,8 +140,8 @@ void main() {
           timeTo: to,
         ));
         await Future<void>.delayed(Duration.zero);
-        bloc.add(const StepCompleted(RelaxActivitySubmission(
-          subcategory: reading,
+        bloc.add(const StepCompleted(RelaxSessionSubmission(
+          kind: RelaxKind.hobby,
           title: 'Reading a book',
           timeFrom: TimeOfDay(hour: 18, minute: 0),
           timeTo: TimeOfDay(hour: 19, minute: 30),
@@ -154,13 +151,14 @@ void main() {
       verify: (bloc) {
         final data = (bloc.state as FlowComplete<RelaxData>).finalData;
         expect(data.title, 'Reading a book');
+        expect(data.kind, RelaxKind.hobby);
         expect(data.timeFrom, const TimeOfDay(hour: 18, minute: 0));
         expect(data.timeTo, const TimeOfDay(hour: 19, minute: 30));
       },
     );
 
     blocTest<FlowBloc<RelaxData>, FlowState<RelaxData>>(
-      'a voice preseed lands straight on the subcategory summary',
+      'a voice preseed lands straight on the kind summary',
       build: build,
       act: (bloc) => bloc.startWithData(RelaxData(
         title: 'Reading',
@@ -170,13 +168,13 @@ void main() {
       )),
       verify: (bloc) {
         final s = bloc.state as FlowActive<RelaxData>;
-        expect(s.currentStep, const RelaxSubcategoryStep());
+        expect(s.currentStep, const RelaxKindStep());
         expect(s.collectedData.title, 'Reading');
       },
     );
 
     blocTest<FlowBloc<RelaxData>, FlowState<RelaxData>>(
-      'a spoken subcategory label alone does not complete the flow',
+      'a spoken label alone does not complete the flow',
       build: build,
       act: (bloc) async {
         bloc.startWithData(const RelaxData(
@@ -190,12 +188,12 @@ void main() {
       skip: 1,
       verify: (bloc) {
         // The summary step is last, so FlowBloc would terminate on any accepted
-        // payload — validation is what stops a label with no backend id from
+        // payload — validation is what stops a bare label with no kind from
         // finalizing the flow.
         final s = bloc.state as FlowFailed<RelaxData>;
         expect(s.reason, 'Pick a category to continue');
-        expect(s.recoveryStep, const RelaxSubcategoryStep());
-        expect(s.partialData.subCategoryId, isNull);
+        expect(s.recoveryStep, const RelaxKindStep());
+        expect(s.partialData.kind, isNull);
       },
     );
 
@@ -218,45 +216,5 @@ void main() {
         expect(s.recoveryStep, const TimeRangeStep());
       },
     );
-  });
-
-  group('RelaxSubcategoriesResponse', () {
-    test('falls back to 1-based positions when the payload carries no id', () {
-      final parsed = RelaxSubcategoriesResponse.fromJson({
-        'data': [
-          {'category': 1, 'name': 'Meeting'},
-          {'category': 9, 'name': 'Reading'},
-          {'category': 9, 'name': 'Gaming'},
-        ],
-      });
-
-      expect(parsed.subcategories.map((s) => s.id), [1, 2, 3]);
-      expect(parsed.subcategories.map((s) => s.name), [
-        'Meeting',
-        'Reading',
-        'Gaming',
-      ]);
-    });
-
-    test('prefers a real id when the payload has one', () {
-      final parsed = RelaxSubcategoriesResponse.fromJson({
-        'data': [
-          {'id': 42, 'category': 9, 'name': 'Travel'},
-        ],
-      });
-
-      expect(parsed.subcategories.single.id, 42);
-    });
-
-    test('tolerates a missing or malformed data field', () {
-      expect(
-        RelaxSubcategoriesResponse.fromJson(const {}).subcategories,
-        isEmpty,
-      );
-      expect(
-        RelaxSubcategoriesResponse.fromJson(const {'data': 'nope'}).subcategories,
-        isEmpty,
-      );
-    });
   });
 }

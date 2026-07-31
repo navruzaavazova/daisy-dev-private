@@ -1,4 +1,4 @@
-import 'package:flow_engine/features/relax/subcategories/domain/models/relax_subcategory.dart';
+import 'package:flow_engine/features/relax/relax_kind.dart';
 import 'package:flow_engine/flow_data.dart';
 import 'package:flutter/material.dart' show TimeOfDay;
 
@@ -9,8 +9,7 @@ class RelaxData extends FlowData {
     this.date,
     this.timeFrom,
     this.timeTo,
-    this.subCategory,
-    this.subCategoryId,
+    this.kind,
     this.notes,
     this.source = InputSource.keyboard,
   });
@@ -27,12 +26,9 @@ class RelaxData extends FlowData {
   final TimeOfDay? timeFrom;
   final TimeOfDay? timeTo;
 
-  /// Display label of the chosen sub-category.
-  final String? subCategory;
-
-  /// Backend sub-category id behind [subCategory] — this, not the label, is
-  /// what `POST /api/v1/activities/` needs, so it's the completion gate.
-  final int? subCategoryId;
+  /// Тип отдыха — то, что `POST /relaxation/sessions/` ждёт в `kind`, поэтому
+  /// он же и гейт завершённости флоу.
+  final RelaxKind? kind;
 
   /// Voice-supplied only; no step collects it and the create request ignores
   /// it. Kept because [RelaxIntent.toFlowData] maps it.
@@ -47,8 +43,7 @@ class RelaxData extends FlowData {
     DateTime? date,
     TimeOfDay? timeFrom,
     TimeOfDay? timeTo,
-    String? subCategory,
-    int? subCategoryId,
+    RelaxKind? kind,
     String? notes,
     InputSource? source,
   }) =>
@@ -58,8 +53,7 @@ class RelaxData extends FlowData {
         date: date ?? this.date,
         timeFrom: timeFrom ?? this.timeFrom,
         timeTo: timeTo ?? this.timeTo,
-        subCategory: subCategory ?? this.subCategory,
-        subCategoryId: subCategoryId ?? this.subCategoryId,
+        kind: kind ?? this.kind,
         notes: notes ?? this.notes,
         source: source ?? this.source,
       );
@@ -67,13 +61,13 @@ class RelaxData extends FlowData {
   // [date] is deliberately not required: no step collects it, so gating on it
   // would keep a keyboard flow permanently incomplete.
   @override
-  bool get isComplete => title != null && timeFrom != null && timeTo != null && subCategoryId != null;
+  bool get isComplete => title != null && timeFrom != null && timeTo != null && kind != null;
 
   @override
   List<String> get missingRequiredStepIds => [
         if (title == null) 'relax.title',
         if (timeFrom == null || timeTo == null) 'relax.time_range',
-        if (subCategoryId == null) 'relax.subcategory',
+        if (kind == null) 'relax.kind',
       ];
 
   @override
@@ -84,8 +78,7 @@ class RelaxData extends FlowData {
         'date': date?.toIso8601String().split('T').first,
         'time_from': _formatTime(timeFrom),
         'time_to': _formatTime(timeTo),
-        'sub_category': subCategory,
-        'sub_category_id': subCategoryId,
+        'kind': kind?.apiValue,
         'notes': notes,
         'source': source.name,
       };
@@ -98,16 +91,16 @@ class RelaxData extends FlowData {
 }
 
 /// Payload of the final summary step: everything as it stands on that screen —
-/// the chosen sub-category plus the title and times, all editable there.
-class RelaxActivitySubmission {
-  const RelaxActivitySubmission({
-    required this.subcategory,
+/// the chosen kind plus the title and times, all editable there.
+class RelaxSessionSubmission {
+  const RelaxSessionSubmission({
+    required this.kind,
     required this.title,
     required this.timeFrom,
     required this.timeTo,
   });
 
-  final RelaxSubcategory subcategory;
+  final RelaxKind kind;
   final String title;
   final TimeOfDay timeFrom;
   final TimeOfDay timeTo;

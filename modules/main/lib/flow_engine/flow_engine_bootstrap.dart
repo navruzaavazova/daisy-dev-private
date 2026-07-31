@@ -3,6 +3,7 @@ import 'package:ai_assistant/ai_assistant.dart';
 import 'package:common_base/common_base.dart';
 import 'package:flow_engine/flow_engine.dart';
 import 'package:flutter/widgets.dart';
+import 'package:leisure_relaxation/leisure_relaxation.dart';
 import 'package:network/network.dart';
 
 class FlowEngineBootstrap {
@@ -64,9 +65,6 @@ class FlowEngineBootstrap {
 
     // Groups data → domain stack, consumed by the social subcategory step.
     const GroupsDiModule().initModule(getIt);
-
-    // Sub-categories data → domain stack, consumed by the relax summary step.
-    const RelaxSubcategoriesDiModule().initModule(getIt);
   }
 
   /// FlowSubmitter implementations are registered globally (not via per-screen
@@ -93,15 +91,15 @@ class FlowEngineBootstrap {
       );
     }
 
-    if (!getIt.isRegistered<RelaxFlowSubmitter>()) {
-      // The activities stack is built inline rather than through
-      // ActivitiesDiModule: that module registers unguarded, so calling it
+    if (!getIt.isRegistered<RelaxSessionSubmitter>()) {
+      // The relaxation stack is built inline rather than through
+      // RelaxationDiModule: that module registers unguarded, so calling it
       // here would clash with the screen scopes that already run it.
-      getIt.registerFactory<RelaxFlowSubmitter>(
-        () => RelaxFlowSubmitter(
-          createActivity: CreateActivityUseCase(
-            repository: ActivitiesRepositoryImpl(
-              remoteDataSource: ActivitiesRemoteDataSource(
+      getIt.registerFactory<RelaxSessionSubmitter>(
+        () => RelaxSessionSubmitter(
+          createSession: CreateRelaxationSessionUseCase(
+            repository: RelaxationRepositoryImpl(
+              remoteDataSource: RelaxationRemoteDataSource(
                 apiService: getIt<ApiService>(),
               ),
             ),
@@ -162,7 +160,7 @@ class FlowEngineBootstrap {
     // 1 via config extras); the subcategory step doubles as the summary.
     StepRegistry.register('relax.title', (c) => TitleStepWidget(ctx: c));
     StepRegistry.register('relax.time_range', (c) => TimeRangeStepWidget(ctx: c));
-    StepRegistry.register('relax.subcategory', (c) => RelaxSummaryStepWidget(ctx: c));
+    StepRegistry.register('relax.kind', (c) => RelaxSummaryStepWidget(ctx: c));
   }
 
   // Успешный сабмит = израсходованная ИИ-сессия: оборачиваем каждый
@@ -230,7 +228,7 @@ class FlowEngineBootstrap {
         successSheetBuilder: (_, data) => RelaxSuccessSheet(data: data),
         submitterFactory: () => _withUsageReporting(
           getIt,
-          getIt<RelaxFlowSubmitter>(),
+          getIt<RelaxSessionSubmitter>(),
           CategoryId.relax,
         ),
       ),

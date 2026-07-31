@@ -29,6 +29,18 @@ class RelaxationRemoteDataSource {
     );
   }
 
+  Future<RelaxationSessionResponse> createSession(
+    CreateRelaxationSessionDto request,
+  ) async {
+    return _apiService.post(
+      Endpoints.relaxationSessions,
+      body: request.toJson(),
+      parser: ObjectParser(
+        RelaxationSessionResponse.fromJson,
+      ),
+    );
+  }
+
   Future<RelaxationSessionResponse> patchSession({
     required int id,
     required PatchRelaxationSessionDto request,
@@ -40,5 +52,35 @@ class RelaxationRemoteDataSource {
         RelaxationSessionResponse.fromJson,
       ),
     );
+  }
+
+  Future<RelaxationGoalResponse> createGoal(
+    UpsertRelaxationGoalDto request,
+  ) async {
+    return _apiService.post(
+      Endpoints.relaxationGoals,
+      body: request.toJson(),
+      parser: ObjectParser(
+        RelaxationGoalResponse.fromJson,
+      ),
+    );
+  }
+
+  Future<RelaxationGoalResponse> patchGoal({
+    required int id,
+    required UpsertRelaxationGoalDto request,
+  }) async {
+    return _apiService.patch(
+      '${Endpoints.relaxationGoals}$id/',
+      body: request.toJson(),
+      parser: ObjectParser(
+        RelaxationGoalResponse.fromJson,
+      ),
+    );
+  }
+
+  /// `204 No Content` — тела нет, парсер не нужен.
+  Future<void> deleteGoal(int id) async {
+    return _apiService.delete('${Endpoints.relaxationGoals}$id/');
   }
 }

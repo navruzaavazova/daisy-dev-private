@@ -1,6 +1,6 @@
 import 'package:flow_engine/category_id.dart';
 import 'package:flow_engine/features/relax/relax_flow_data.dart';
-import 'package:flow_engine/features/relax/subcategories/domain/models/relax_subcategory.dart';
+import 'package:flow_engine/features/relax/relax_kind.dart';
 import 'package:flow_engine/flow_definition.dart';
 import 'package:flow_engine/flow_step.dart';
 import 'package:flow_engine/time_range.dart';
@@ -14,10 +14,10 @@ class TimeRangeStep extends FlowStep {
   const TimeRangeStep() : super(id: 'relax.time_range');
 }
 
-/// Final step: picks the sub-category and doubles as the summary — the title
+/// Final step: picks the relaxation kind and doubles as the summary — the title
 /// is the headline, the times stay editable and its CTA submits the flow.
-class RelaxSubcategoryStep extends FlowStep {
-  const RelaxSubcategoryStep() : super(id: 'relax.subcategory');
+class RelaxKindStep extends FlowStep {
+  const RelaxKindStep() : super(id: 'relax.kind');
 }
 
 class RelaxFlowDefinition extends FlowDefinition<RelaxData> {
@@ -26,8 +26,8 @@ class RelaxFlowDefinition extends FlowDefinition<RelaxData> {
   @override
   CategoryId get categoryId => CategoryId.relax;
 
-  // The subcategory step's "Add Activity" button is the user's commit; there's
-  // no separate confirmation screen — the host shows a success modal on
+  // The kind step's "Add Session" button is the user's commit; there's no
+  // separate confirmation screen — the host shows a success modal on
   // FlowComplete. Same arrangement as the tasks flow.
   @override
   bool get requiresConfirmation => false;
@@ -36,7 +36,7 @@ class RelaxFlowDefinition extends FlowDefinition<RelaxData> {
   List<FlowStep> get steps => const [
         RelaxTitleStep(),
         TimeRangeStep(),
-        RelaxSubcategoryStep(),
+        RelaxKindStep(),
       ];
 
   @override
@@ -54,23 +54,19 @@ class RelaxFlowDefinition extends FlowDefinition<RelaxData> {
             final TimeRange r => current.copyWith(timeFrom: r.from, timeTo: r.to),
             _ => current,
           },
-        RelaxSubcategoryStep() => switch (payload) {
+        RelaxKindStep() => switch (payload) {
             // The summary submits the picked chip together with the title and
             // times as they stand on that screen.
-            final RelaxActivitySubmission s => current.copyWith(
+            final RelaxSessionSubmission s => current.copyWith(
                 title: s.title,
-                subCategory: s.subcategory.name,
-                subCategoryId: s.subcategory.id,
+                kind: s.kind,
                 timeFrom: s.timeFrom,
                 timeTo: s.timeTo,
               ),
-            final RelaxSubcategory c => current.copyWith(
-                subCategory: c.name,
-                subCategoryId: c.id,
-              ),
+            final RelaxKind k => current.copyWith(kind: k),
             // Anything else (e.g. a bare spoken label) is rejected by
             // [validate] before it reaches here — it would otherwise finalize
-            // the flow without a backend sub_category id.
+            // the flow without a kind.
             _ => current,
           },
         _ => current,
@@ -100,16 +96,14 @@ class RelaxFlowDefinition extends FlowDefinition<RelaxData> {
   bool canEnter(FlowStep step, RelaxData data) => switch (step) {
         RelaxTitleStep() => data.title == null,
         TimeRangeStep() => data.timeFrom == null || data.timeTo == null,
-        // Keyed on the backend id — a spoken label isn't enough, the submitter
-        // needs the resolved sub_category.
-        RelaxSubcategoryStep() => data.subCategoryId == null,
+        RelaxKindStep() => data.kind == null,
         _ => true,
       };
 
   @override
   FlowStep? recoveryFor(FlowStep failedStep, RelaxData data) => switch (failedStep) {
         TimeRangeStep() => const RelaxTitleStep(),
-        RelaxSubcategoryStep() => const TimeRangeStep(),
+        RelaxKindStep() => const TimeRangeStep(),
         _ => const RelaxTitleStep(),
       };
 
@@ -121,15 +115,14 @@ class RelaxFlowDefinition extends FlowDefinition<RelaxData> {
     return switch (step) {
       TimeRangeStep() when payload is TimeRange && _toMinutes(payload.from) >= _toMinutes(payload.to) =>
         'End time must be after start time',
-      RelaxSubcategoryStep()
-          when payload is RelaxActivitySubmission && _toMinutes(payload.timeFrom) >= _toMinutes(payload.timeTo) =>
+      RelaxKindStep()
+          when payload is RelaxSessionSubmission && _toMinutes(payload.timeFrom) >= _toMinutes(payload.timeTo) =>
         'End time must be after start time',
       // The last step has no successor, so FlowBloc terminates on ANY accepted
-      // payload here regardless of `isComplete`. A bare label (voice/preseed)
-      // carries no backend id, so letting it through would finalize the flow
-      // and hand the submitter data it has to reject.
-      RelaxSubcategoryStep() when payload is! RelaxActivitySubmission && payload is! RelaxSubcategory =>
-        'Pick a category to continue',
+      // payload here regardless of `isComplete`. A bare spoken label carries no
+      // kind, so letting it through would finalize the flow and hand the
+      // submitter data it has to reject.
+      RelaxKindStep() when payload is! RelaxSessionSubmission && payload is! RelaxKind => 'Pick a category to continue',
       _ => null,
     };
   }
@@ -163,9 +156,9 @@ class RelaxFlowDefinition extends FlowDefinition<RelaxData> {
             ctaLabel: 'Continue',
             hidesKeyboardToggle: true,
           ),
-        RelaxSubcategoryStep() => StepConfig(
+        RelaxKindStep() => StepConfig(
             question: data.title ?? '',
-            ctaLabel: 'Add Activity',
+            ctaLabel: 'Add Session',
             hidesPetal: true,
             hidesKeyboardToggle: true,
           ),

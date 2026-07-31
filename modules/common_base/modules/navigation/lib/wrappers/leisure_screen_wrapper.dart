@@ -19,12 +19,22 @@ class LeisureScreenWrapper extends StatelessWidget {
       module: module,
       child: BlocDisposer<RelaxationDashboardBloc>(
         create: (_) => module.get<RelaxationDashboardBloc>()..add(const FetchRelaxationDashboardEvent()),
-        builder: (_, bloc) {
-          return BlocProvider<RelaxationDashboardBloc>(
-            create: (_) => bloc,
-            child: LeisureScreen(
-              router: LeisureRouterImpl(),
-            ),
+        builder: (_, dashboardBloc) {
+          return BlocDisposer<RelaxationGoalBloc>(
+            create: (_) => module.get<RelaxationGoalBloc>(),
+            builder: (_, goalBloc) {
+              return MultiBlocProvider(
+                providers: [
+                  BlocProvider<RelaxationDashboardBloc>(
+                    create: (_) => dashboardBloc,
+                  ),
+                  BlocProvider<RelaxationGoalBloc>(create: (_) => goalBloc),
+                ],
+                child: LeisureScreen(
+                  router: LeisureRouterImpl(),
+                ),
+              );
+            },
           );
         },
       ),

@@ -2,17 +2,16 @@ import 'dart:async';
 
 import 'package:common_base/common_base.dart';
 import 'package:flow_engine/features/relax/relax_flow_data.dart';
+import 'package:flow_engine/features/relax/relax_kind.dart';
 import 'package:flow_engine/features/relax/steps/relax_time_field.dart';
-import 'package:flow_engine/features/relax/subcategories/subcategories.dart';
 import 'package:flow_engine/flow_data.dart' show InputSource;
 import 'package:flow_engine/step_registry.dart';
 import 'package:flutter/material.dart';
 
 /// Final step of the relax flow, doubling as its summary: the title collected
-/// earlier is the headline, the leisure sub-categories (fetched from
-/// `GET /api/v1/sub-categories/`) are chips, and the From/To pair stays
-/// editable. "Add Activity" commits everything at once, which is what
-/// finalizes the flow and triggers the submitter.
+/// earlier is the headline, the three relaxation kinds are chips, and the
+/// From/To pair stays editable. "Add Session" commits everything at once, which
+/// is what finalizes the flow and triggers the submitter.
 ///
 /// The chip selection is held in widget state rather than pushed into
 /// [RelaxData] on tap: writing it eagerly would flip `isComplete` and submit
@@ -28,11 +27,10 @@ class RelaxSummaryStepWidget extends StatefulWidget {
 }
 
 class _RelaxSummaryStepWidgetState extends State<RelaxSummaryStepWidget> {
-  late final RelaxSubcategoriesCubit _cubit;
   late final TextEditingController _titleController;
   StreamSubscription<String>? _transcriptSub;
 
-  RelaxSubcategory? _selected;
+  RelaxKind? _selected;
   TimeOfDay? _from;
   TimeOfDay? _to;
 
@@ -43,15 +41,13 @@ class _RelaxSummaryStepWidgetState extends State<RelaxSummaryStepWidget> {
     if (data is RelaxData) {
       _from = data.timeFrom;
       _to = data.timeTo;
+      _selected = data.kind;
     }
     // Editable here: what voice heard on the first step is often close but not
-    // exact, and this is the last screen before the activity is created.
+    // exact, and this is the last screen before the session is created.
     _titleController = TextEditingController(
       text: (data is RelaxData ? data.title : null) ?? widget.ctx.config.question,
     )..addListener(_onTitleChanged);
-    _cubit = RelaxSubcategoriesCubit(
-      getSubcategories: GetIt.I<GetRelaxSubcategoriesUseCase>(),
-    )..load();
     _transcriptSub = widget.ctx.voiceTranscripts?.listen(_handleTranscript);
   }
 
@@ -61,7 +57,6 @@ class _RelaxSummaryStepWidgetState extends State<RelaxSummaryStepWidget> {
     _titleController
       ..removeListener(_onTitleChanged)
       ..dispose();
-    _cubit.close();
     super.dispose();
   }
 
@@ -70,29 +65,28 @@ class _RelaxSummaryStepWidgetState extends State<RelaxSummaryStepWidget> {
     if (mounted) setState(() {});
   }
 
-  // Voice path. A sentence naming one of the chips selects it (exact name
+  // Voice path. A sentence naming one of the chips selects it (exact label
   // first, then a loose contains-match); anything else is taken as a correction
-  // of the activity name. Either way it never submits — "Add Activity" stays
+  // of the activity name. Either way it never submits — "Add Session" stays
   // the user's commit.
   void _handleTranscript(String transcript) {
     if (!mounted) return;
     final spoken = transcript.trim();
     if (spoken.isEmpty) return;
     final q = spoken.toLowerCase();
-    final options = _cubit.state.subcategories;
 
-    RelaxSubcategory? match;
-    for (final s in options) {
-      if (s.name.toLowerCase() == q) {
-        match = s;
+    RelaxKind? match;
+    for (final kind in RelaxKind.values) {
+      if (kind.label.toLowerCase() == q) {
+        match = kind;
         break;
       }
     }
     if (match == null) {
-      for (final s in options) {
-        final name = s.name.toLowerCase();
-        if (q.contains(name) || name.contains(q)) {
-          match = s;
+      for (final kind in RelaxKind.values) {
+        final label = kind.label.toLowerCase();
+        if (q.contains(label) || label.contains(q)) {
+          match = kind;
           break;
         }
       }
@@ -136,8 +130,8 @@ class _RelaxSummaryStepWidgetState extends State<RelaxSummaryStepWidget> {
     if (!_canSubmit) return;
     FocusScope.of(context).unfocus();
     widget.ctx.onSubmit(
-      RelaxActivitySubmission(
-        subcategory: _selected!,
+      RelaxSessionSubmission(
+        kind: _selected!,
         title: _titleController.text.trim(),
         timeFrom: _from!,
         timeTo: _to!,
@@ -151,115 +145,89 @@ class _RelaxSummaryStepWidgetState extends State<RelaxSummaryStepWidget> {
     final colors = context.themes.colors;
     final textStyle = context.themes.textStyles;
 
-    return BlocProvider<RelaxSubcategoriesCubit>.value(
-      value: _cubit,
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.stretch,
-        mainAxisSize: MainAxisSize.min,
-        children: [
-          Text(
-            'Activity',
-            textAlign: TextAlign.center,
-            style: textStyle.body.sfRBody16.copyWith(
-              color: colors.textColors.textGrey700,
-            ),
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.stretch,
+      mainAxisSize: MainAxisSize.min,
+      children: [
+        Text(
+          'Activity',
+          textAlign: TextAlign.center,
+          style: textStyle.body.sfRBody16.copyWith(
+            color: colors.textColors.textGrey700,
           ),
-          SizedBox(height: 8.h),
-          TextField(
-            controller: _titleController,
-            textAlign: TextAlign.center,
-            minLines: 1,
-            maxLines: 3,
-            textCapitalization: TextCapitalization.sentences,
-            textInputAction: TextInputAction.done,
-            style: textStyle.heading.cDSBHead36.copyWith(
-              color: colors.textColors.textBrand900,
+        ),
+        SizedBox(height: 8.h),
+        TextField(
+          controller: _titleController,
+          textAlign: TextAlign.center,
+          minLines: 1,
+          maxLines: 3,
+          textCapitalization: TextCapitalization.sentences,
+          textInputAction: TextInputAction.done,
+          style: textStyle.heading.cDSBHead36.copyWith(
+            color: colors.textColors.textBrand900,
+            fontSize: 30.sp,
+          ),
+          decoration: InputDecoration(
+            hintText: 'Name the activity',
+            hintStyle: textStyle.heading.cDSBHead36.copyWith(
+              color: colors.textColors.textBlack.withValues(alpha: 0.2),
               fontSize: 30.sp,
             ),
-            decoration: InputDecoration(
-              hintText: 'Name the activity',
-              hintStyle: textStyle.heading.cDSBHead36.copyWith(
-                color: colors.textColors.textBlack.withValues(alpha: 0.2),
-                fontSize: 30.sp,
+            isCollapsed: true,
+            border: InputBorder.none,
+            enabledBorder: InputBorder.none,
+            focusedBorder: InputBorder.none,
+          ),
+        ),
+        SizedBox(height: 24.h),
+        _KindChips(
+          selected: _selected,
+          onSelect: (kind) => setState(() => _selected = kind),
+        ),
+        SizedBox(height: 24.h),
+        Row(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            Expanded(
+              child: RelaxTimeField(
+                label: 'From',
+                value: _from?.format(context),
+                onTap: () => _pick(isFrom: true),
               ),
-              isCollapsed: true,
-              border: InputBorder.none,
-              enabledBorder: InputBorder.none,
-              focusedBorder: InputBorder.none,
             ),
-          ),
-          SizedBox(height: 24.h),
-          BlocBuilder<RelaxSubcategoriesCubit, RelaxSubcategoriesState>(
-            builder: (context, state) {
-              if (state.isLoading) {
-                return const _StatusBox(
-                  child: ExcludeSemantics(child: CircularProgressIndicator()),
-                );
-              }
-              if (state.hasError) {
-                return _StatusBox(
-                  child: _RetryMessage(
-                    message: state.error?.message ?? 'Could not load categories',
-                    onRetry: _cubit.load,
-                  ),
-                );
-              }
-              if (state.isEmpty) {
-                return const _StatusBox(child: Text('No categories yet'));
-              }
-              return _SubcategoryChips(
-                options: state.subcategories,
-                selected: _selected,
-                onSelect: (s) => setState(() => _selected = s),
-              );
-            },
-          ),
-          SizedBox(height: 24.h),
-          Row(
-            crossAxisAlignment: CrossAxisAlignment.start,
-            children: [
-              Expanded(
-                child: RelaxTimeField(
-                  label: 'From',
-                  value: _from?.format(context),
-                  onTap: () => _pick(isFrom: true),
-                ),
+            SizedBox(width: 12.w),
+            Expanded(
+              child: RelaxTimeField(
+                label: 'To',
+                value: _to?.format(context),
+                onTap: () => _pick(isFrom: false),
               ),
-              SizedBox(width: 12.w),
-              Expanded(
-                child: RelaxTimeField(
-                  label: 'To',
-                  value: _to?.format(context),
-                  onTap: () => _pick(isFrom: false),
-                ),
-              ),
-            ],
-          ),
-          SizedBox(height: 28.h),
-          PrimarySolidButton(
-            onPressed: _canSubmit ? _submit : null,
-            state: _canSubmit ? ButtonState.enabled : ButtonState.disabled,
-            label: widget.ctx.config.ctaLabel,
-          ),
-          SizedBox(height: 24.h),
-        ],
-      ),
+            ),
+          ],
+        ),
+        SizedBox(height: 28.h),
+        PrimarySolidButton(
+          onPressed: _canSubmit ? _submit : null,
+          state: _canSubmit ? ButtonState.enabled : ButtonState.disabled,
+          label: widget.ctx.config.ctaLabel,
+        ),
+        SizedBox(height: 24.h),
+      ],
     );
   }
 }
 
 /// Pill chip mirroring `ActivitiesButton` on the leisure screen — replicated
 /// because flow_engine can't depend on leisure_relaxation.
-class _SubcategoryChips extends StatelessWidget {
-  const _SubcategoryChips({
-    required this.options,
+class _KindChips extends StatelessWidget {
+  const _KindChips({
     required this.selected,
     required this.onSelect,
   });
 
-  final List<RelaxSubcategory> options;
-  final RelaxSubcategory? selected;
-  final ValueChanged<RelaxSubcategory> onSelect;
+  final RelaxKind? selected;
+  final ValueChanged<RelaxKind> onSelect;
 
   static const _duration = Duration(milliseconds: 200);
 
@@ -273,9 +241,9 @@ class _SubcategoryChips extends StatelessWidget {
       runSpacing: 10.h,
       alignment: WrapAlignment.center,
       children: [
-        for (final option in options)
+        for (final kind in RelaxKind.values)
           GestureDetector(
-            onTap: () => onSelect(option),
+            onTap: () => onSelect(kind),
             behavior: HitTestBehavior.opaque,
             child: AnimatedContainer(
               width: 150.w,
@@ -283,13 +251,10 @@ class _SubcategoryChips extends StatelessWidget {
               duration: _duration,
               curve: Curves.easeOut,
               decoration: BoxDecoration(
-                color:
-                    option.id == selected?.id ? colors.button.secondary50 : colors.bgColors.bgWhite,
+                color: kind == selected ? colors.button.secondary50 : colors.bgColors.bgWhite,
                 borderRadius: BorderRadius.circular(100.r),
                 border: Border.all(
-                  color: option.id == selected?.id
-                      ? colors.button.secondary600
-                      : colors.colorTransparent.transparent,
+                  color: kind == selected ? colors.button.secondary600 : colors.colorTransparent.transparent,
                 ),
               ),
               child: Center(
@@ -297,54 +262,13 @@ class _SubcategoryChips extends StatelessWidget {
                   textAlign: TextAlign.center,
                   duration: _duration,
                   style: textStyle.sfMBody16.copyWith(
-                    color: option.id == selected?.id
-                        ? colors.button.secondary600
-                        : colors.textColors.textBrand900,
+                    color: kind == selected ? colors.button.secondary600 : colors.textColors.textBrand900,
                   ),
-                  child: Text(option.name),
+                  child: Text(kind.label),
                 ),
               ),
             ),
           ),
-      ],
-    );
-  }
-}
-
-class _StatusBox extends StatelessWidget {
-  const _StatusBox({required this.child});
-
-  final Widget child;
-
-  @override
-  Widget build(BuildContext context) => SizedBox(
-        height: 96.h,
-        child: Center(child: child),
-      );
-}
-
-class _RetryMessage extends StatelessWidget {
-  const _RetryMessage({required this.message, required this.onRetry});
-
-  final String message;
-  final VoidCallback onRetry;
-
-  @override
-  Widget build(BuildContext context) {
-    final textStyles = context.themes.textStyles;
-    final textColors = context.themes.colors.textColors;
-
-    return Column(
-      mainAxisSize: MainAxisSize.min,
-      children: [
-        Text(
-          message,
-          textAlign: TextAlign.center,
-          style: textStyles.body.rBody14.copyWith(
-            color: textColors.textGrey700,
-          ),
-        ),
-        TextButton(onPressed: onRetry, child: const Text('Retry')),
       ],
     );
   }

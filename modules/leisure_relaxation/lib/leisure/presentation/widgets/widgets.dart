@@ -4,6 +4,7 @@ export 'daily_health.dart';
 export 'edit_session_sheet.dart';
 export 'life_balance.dart';
 export 'relaxation_filter_bar.dart';
+export 'relaxation_goal_sheet.dart';
 export 'relaxation_intro_carousel.dart';
 export 'relaxation_sessions_list.dart';
 export 'relaxed_hours.dart';

@@ -58,7 +58,7 @@ class VoiceStepProcessor {
         // Needs a resolved backend sub_category id, so a bare label can't
         // complete the step. RelaxSummaryStepWidget preselects a matching chip
         // and Add Activity stays the commit.
-        RelaxSubcategoryStep() => Future<Object?>.value(null),
+        RelaxKindStep() => Future<Object?>.value(null),
         _ => Future<Object?>.value(null),
       };
 

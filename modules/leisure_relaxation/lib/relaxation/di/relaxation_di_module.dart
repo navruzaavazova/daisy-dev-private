@@ -29,8 +29,23 @@ class RelaxationDiModule extends BaseDiModule {
         repository: getIt<RelaxationRepository>(),
       ),
     );
+    getIt.registerFactory<CreateRelaxationSessionUseCase>(
+      () => CreateRelaxationSessionUseCase(
+        repository: getIt<RelaxationRepository>(),
+      ),
+    );
     getIt.registerFactory<PatchRelaxationSessionUseCase>(
       () => PatchRelaxationSessionUseCase(
+        repository: getIt<RelaxationRepository>(),
+      ),
+    );
+    getIt.registerFactory<UpsertRelaxationGoalUseCase>(
+      () => UpsertRelaxationGoalUseCase(
+        repository: getIt<RelaxationRepository>(),
+      ),
+    );
+    getIt.registerFactory<DeleteRelaxationGoalUseCase>(
+      () => DeleteRelaxationGoalUseCase(
         repository: getIt<RelaxationRepository>(),
       ),
     );
@@ -48,6 +63,12 @@ class RelaxationDiModule extends BaseDiModule {
     getIt.registerFactory<EditRelaxationSessionBloc>(
       () => EditRelaxationSessionBloc(
         patchSessionUseCase: getIt<PatchRelaxationSessionUseCase>(),
+      ),
+    );
+    getIt.registerFactory<RelaxationGoalBloc>(
+      () => RelaxationGoalBloc(
+        upsertGoalUseCase: getIt<UpsertRelaxationGoalUseCase>(),
+        deleteGoalUseCase: getIt<DeleteRelaxationGoalUseCase>(),
       ),
     );
   }
