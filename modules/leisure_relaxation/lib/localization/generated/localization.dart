@@ -62,8 +62,7 @@ import 'localization_en.dart';
 /// be consistent with the languages listed in the L10n.supportedLocales
 /// property.
 abstract class L10n {
-  L10n(String locale)
-      : localeName = intl.Intl.canonicalizedLocale(locale.toString());
+  L10n(String locale) : localeName = intl.Intl.canonicalizedLocale(locale.toString());
 
   final String localeName;
 
@@ -83,8 +82,7 @@ abstract class L10n {
   /// Additional delegates can be added by appending to this list in
   /// MaterialApp. This list does not have to be used at all if a custom list
   /// of delegates is preferred or required.
-  static const List<LocalizationsDelegate<dynamic>> localizationsDelegates =
-      <LocalizationsDelegate<dynamic>>[
+  static const List<LocalizationsDelegate<dynamic>> localizationsDelegates = <LocalizationsDelegate<dynamic>>[
     delegate,
     GlobalMaterialLocalizations.delegate,
     GlobalCupertinoLocalizations.delegate,
@@ -316,11 +314,11 @@ abstract class L10n {
   /// **'How to improve?'**
   String get howToImprove;
 
-  /// No description provided for @monthlyRelaxedHours.
+  /// No description provided for @weeklyRelaxedHours.
   ///
   /// In en, this message translates to:
-  /// **'Monthly Relaxed hours'**
-  String get monthlyRelaxedHours;
+  /// **'Weekly Relaxed hours'**
+  String get weeklyRelaxedHours;
 
   /// No description provided for @saved.
   ///
@@ -334,29 +332,59 @@ abstract class L10n {
   /// **'Daily Health'**
   String get dailyHealth;
 
-  /// No description provided for @reading.
+  /// No description provided for @hobby.
   ///
   /// In en, this message translates to:
-  /// **'Reading'**
-  String get reading;
+  /// **'Hobby'**
+  String get hobby;
 
-  /// No description provided for @entertainment.
+  /// No description provided for @editSession.
   ///
   /// In en, this message translates to:
-  /// **'Entertainment'**
-  String get entertainment;
+  /// **'Edit session'**
+  String get editSession;
 
-  /// No description provided for @gaming.
+  /// No description provided for @sessionTitle.
   ///
   /// In en, this message translates to:
-  /// **'Gaming'**
-  String get gaming;
+  /// **'Title'**
+  String get sessionTitle;
 
-  /// No description provided for @travel.
+  /// No description provided for @sessionTitleRequired.
   ///
   /// In en, this message translates to:
-  /// **'Travel'**
-  String get travel;
+  /// **'Title can not be empty'**
+  String get sessionTitleRequired;
+
+  /// No description provided for @kind.
+  ///
+  /// In en, this message translates to:
+  /// **'Kind'**
+  String get kind;
+
+  /// No description provided for @startTime.
+  ///
+  /// In en, this message translates to:
+  /// **'Start'**
+  String get startTime;
+
+  /// No description provided for @endTime.
+  ///
+  /// In en, this message translates to:
+  /// **'End'**
+  String get endTime;
+
+  /// No description provided for @endAfterStart.
+  ///
+  /// In en, this message translates to:
+  /// **'End time must be later than start time'**
+  String get endAfterStart;
+
+  /// No description provided for @save.
+  ///
+  /// In en, this message translates to:
+  /// **'Save'**
+  String get save;
 
   /// No description provided for @noActivitiesTitle.
   ///
@@ -410,8 +438,7 @@ class _L10nDelegate extends LocalizationsDelegate<L10n> {
   }
 
   @override
-  bool isSupported(Locale locale) =>
-      <String>['en'].contains(locale.languageCode);
+  bool isSupported(Locale locale) => <String>['en'].contains(locale.languageCode);
 
   @override
   bool shouldReload(_L10nDelegate old) => false;
@@ -424,8 +451,7 @@ L10n lookupL10n(Locale locale) {
       return L10nEn();
   }
 
-  throw FlutterError(
-      'L10n.delegate failed to load unsupported locale "$locale". This is likely '
+  throw FlutterError('L10n.delegate failed to load unsupported locale "$locale". This is likely '
       'an issue with the localizations generation tool. Please file an issue '
       'on GitHub with a reproducible sample app and the gen-l10n configuration '
       'that was used.');

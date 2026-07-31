@@ -73,6 +73,12 @@ class Endpoints {
   //Activities
   static const activities = '/api/v1/activities/';
 
+  //Relaxation
+  static const relaxationSessions = '/api/v1/relaxation/sessions/';
+  static const relaxationGoals = '/api/v1/relaxation/goals/';
+  static const relaxationStatistics = '/api/v1/relaxation/statistics/';
+  static const relaxationDashboard = '/api/v1/relaxation/dashboard/';
+
   //Categories
   static const categories = '/api/v1/categories/';
 
@@ -125,13 +131,12 @@ class Endpoints {
   //Notifications
   static const notifications = '/api/v1/notifications/';
 
-  static String notificationRead(String notificationId) =>
-      '/api/v1/notifications/$notificationId/read';
+  static String notificationRead(String notificationId) => '/api/v1/notifications/$notificationId/read';
 
   static const notificationsReadAll = '/api/v1/notifications/read-all';
 
   static const notificationsUnreadCount = '/api/v1/notifications/unread-count';
-  
+
   //Reports
   static const reports = '/api/v1/reports/';
 

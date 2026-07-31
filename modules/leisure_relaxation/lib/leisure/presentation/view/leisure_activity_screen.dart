@@ -2,6 +2,8 @@ import 'package:common_base/common_base.dart';
 import 'package:flutter/material.dart';
 import 'package:leisure_relaxation/leisure_relaxation.dart';
 
+/// История сессий отдыха: серверный фильтр по типу, пагинация и
+/// редактирование по тапу.
 class LeisureActivityScreen extends StatefulWidget {
   const LeisureActivityScreen({
     super.key,
@@ -14,11 +16,20 @@ class LeisureActivityScreen extends StatefulWidget {
 }
 
 class _LeisureActivityScreenState extends State<LeisureActivityScreen> {
-  ActivityFilter _filter = ActivityFilter.all;
+  RelaxationFilter _filter = RelaxationFilter.all;
 
-  void _onFilterChanged(ActivityFilter filter) {
+  void _onFilterChanged(RelaxationFilter filter) {
     if (_filter == filter) return;
     setState(() => _filter = filter);
+    _reload();
+  }
+
+  void _reload() => context.read<RelaxationSessionsBloc>().add(RelaxationSessionsQuery.event(filter: _filter));
+
+  Future<void> _openSession(RelaxationSessionModel session) async {
+    final isUpdated = await showEditSessionSheet(context, session);
+    if (isUpdated != true || !mounted) return;
+    _reload();
   }
 
   @override
@@ -38,7 +49,7 @@ class _LeisureActivityScreenState extends State<LeisureActivityScreen> {
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
             SizedBox(height: 16.h),
-            ActivitiesFilterBar(
+            RelaxationFilterBar(
               selected: _filter,
               onChanged: _onFilterChanged,
               padding: EdgeInsets.symmetric(horizontal: 20.w),
@@ -51,9 +62,9 @@ class _LeisureActivityScreenState extends State<LeisureActivityScreen> {
                   right: 20.w,
                   bottom: 22.h,
                 ),
-                child: LeisureActivities(
+                child: RelaxationSessionsList(
                   filter: _filter,
-                  paginated: true,
+                  onSessionTap: _openSession,
                 ),
               ),
             ),

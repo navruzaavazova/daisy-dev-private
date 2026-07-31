@@ -2,10 +2,10 @@ import 'package:common_base/common_base.dart';
 import 'package:flutter/material.dart';
 import 'package:leisure_relaxation/leisure_relaxation.dart';
 
-/// Один столбик графика: месяц, отдохнувшее время и «ёмкость» месяца —
+/// Один столбик графика: день недели, отдохнувшее время и «ёмкость» дня —
 /// высота светлой подложки, на фоне которой рисуется заливка.
-class MonthlyRelaxedBar {
-  const MonthlyRelaxedBar({
+class WeeklyRelaxedBar {
+  const WeeklyRelaxedBar({
     required this.label,
     required this.minutes,
     required this.capacityMinutes,
@@ -16,45 +16,33 @@ class MonthlyRelaxedBar {
   final int capacityMinutes;
 }
 
-/// Карточка «Monthly Relaxed hours»: итог за период, прогресс к цели
-/// и столбчатый график по месяцам.
-///
-/// Данных с бэка пока нет — если [bars] не передан, рисуются моки.
-class MonthlyRelaxedHours extends StatelessWidget {
-  const MonthlyRelaxedHours({
+/// Карточка «Weekly Relaxed hours»: итог за неделю, прогресс к недельной цели
+/// и столбчатый график по дням.
+class WeeklyRelaxedHours extends StatelessWidget {
+  const WeeklyRelaxedHours({
     super.key,
-    this.bars,
-    this.totalMinutes = 450,
-    this.achievedHours = 24,
-    this.goalHours = 65,
+    required this.bars,
+    required this.totalMinutes,
+    this.achievedHours,
+    this.goalHours,
   });
 
-  final List<MonthlyRelaxedBar>? bars;
+  final List<WeeklyRelaxedBar> bars;
 
   /// Итог, который показываем крупно слева.
   final int totalMinutes;
 
-  /// Прогресс к цели: `24 hr/65 hr`.
-  final int achievedHours;
-  final int goalHours;
-
-
-  static const _mockBars = <MonthlyRelaxedBar>[
-    MonthlyRelaxedBar(label: 'Jan', minutes: 60, capacityMinutes: 150),
-    MonthlyRelaxedBar(label: 'Feb', minutes: 132, capacityMinutes: 240),
-    MonthlyRelaxedBar(label: 'Mar', minutes: 300, capacityMinutes: 330),
-    MonthlyRelaxedBar(label: 'Apr', minutes: 90, capacityMinutes: 210),
-    MonthlyRelaxedBar(label: 'May', minutes: 40, capacityMinutes: 130),
-    MonthlyRelaxedBar(label: 'Jun', minutes: 120, capacityMinutes: 260),
-    MonthlyRelaxedBar(label: 'Jul', minutes: 150, capacityMinutes: 320),
-  ];
+  /// Прогресс к цели: `24 hr/65 hr`. Если недельной цели нет — не рисуем.
+  final int? achievedHours;
+  final int? goalHours;
 
   @override
   Widget build(BuildContext context) {
     final textStyle = context.themes.textStyles;
     final colors = context.themes.colors;
     final locale = context.appLocale;
-    final data = bars ?? _mockBars;
+    final achieved = achievedHours;
+    final goal = goalHours;
 
     return CommonContainer(
       borderRadius: 20.r,
@@ -66,7 +54,7 @@ class MonthlyRelaxedHours extends StatelessWidget {
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
             Text(
-              locale.monthlyRelaxedHours,
+              locale.weeklyRelaxedHours,
               style: textStyle.body.sfRBody12.copyWith(
                 color: colors.textColors.textGray600,
               ),
@@ -101,16 +89,19 @@ class MonthlyRelaxedHours extends StatelessWidget {
                     ],
                   ),
                 ),
-                Text(
-                  '$achievedHours ${locale.hr}/$goalHours ${locale.hr}',
-                  style: textStyle.body.cDMBody14.copyWith(
-                    color: colors.textColors.textDark200,
+                if (achieved != null && goal != null)
+                  Text(
+                    '$achieved ${locale.hr}/$goal ${locale.hr}',
+                    style: textStyle.body.cDMBody14.copyWith(
+                      color: colors.textColors.textDark200,
+                    ),
                   ),
-                ),
               ],
             ),
-            SizedBox(height: 12.h),
-            _MonthlyBars(bars: data),
+            if (bars.isNotEmpty) ...[
+              SizedBox(height: 12.h),
+              _WeeklyBars(bars: bars),
+            ],
           ],
         ),
       ),
@@ -118,10 +109,10 @@ class MonthlyRelaxedHours extends StatelessWidget {
   }
 }
 
-class _MonthlyBars extends StatelessWidget {
-  const _MonthlyBars({required this.bars});
+class _WeeklyBars extends StatelessWidget {
+  const _WeeklyBars({required this.bars});
 
-  final List<MonthlyRelaxedBar> bars;
+  final List<WeeklyRelaxedBar> bars;
 
   static const double _chartHeight = 128;
   static const double _barWidth = 40;
@@ -141,8 +132,7 @@ class _MonthlyBars extends StatelessWidget {
     final textStyle = context.themes.textStyles.body;
     final colors = context.themes.colors;
 
-    // Шкала общая для всех столбиков, иначе высоты между месяцами
-    // не сравнить.
+    // Шкала общая для всех столбиков, иначе высоты между днями не сравнить.
     final maxMinutes = bars
         .map((b) => b.capacityMinutes > b.minutes ? b.capacityMinutes : b.minutes)
         .fold<int>(1, (a, b) => a > b ? a : b);
@@ -170,8 +160,7 @@ class _MonthlyBars extends StatelessWidget {
                       child: Align(
                         alignment: Alignment.bottomCenter,
                         child: Container(
-                          height:
-                              chartHeight * bar.minutes.clamp(0, bar.capacityMinutes) / maxMinutes,
+                          height: chartHeight * bar.minutes.clamp(0, bar.capacityMinutes) / maxMinutes,
                           decoration: BoxDecoration(
                             color: colors.button.tertiary300,
                             borderRadius: BorderRadius.circular(_barRadius.r),

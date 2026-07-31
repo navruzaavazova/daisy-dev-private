@@ -1,3 +1,2 @@
-export 'activity_filter.dart';
-export 'leisure_activities_range.dart';
+export 'relaxation_filter.dart';
 export 'times_model.dart';

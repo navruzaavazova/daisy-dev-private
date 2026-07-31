@@ -1,18 +1,24 @@
-import 'package:actions/actions.dart';
 import 'package:common_base/common_base.dart';
 import 'package:flutter/material.dart';
 import 'package:leisure_relaxation/leisure_relaxation.dart';
 
+/// Превью последних сессий отдыха с чипсами по типу.
+///
+/// Данные уже лежат в стейте экрана (`recent_sessions` из dashboard), поэтому
+/// фильтрация здесь клиентская и своего блока виджету не нужно.
 class DailyHealth extends StatefulWidget {
   const DailyHealth({
     super.key,
+    required this.sessions,
     this.onAddPastActivity,
     this.onMore,
   });
 
+  final List<RelaxationSessionModel> sessions;
+
   final VoidCallback? onAddPastActivity;
 
-  /// Opens the full activity list.
+  /// Opens the full session list.
   final VoidCallback? onMore;
 
   /// How many cards the preview shows.
@@ -23,9 +29,9 @@ class DailyHealth extends StatefulWidget {
 }
 
 class _DailyHealthState extends State<DailyHealth> {
-  ActivityFilter _filter = ActivityFilter.all;
+  RelaxationFilter _filter = RelaxationFilter.all;
 
-  void _onFilterChanged(ActivityFilter filter) {
+  void _onFilterChanged(RelaxationFilter filter) {
     if (_filter == filter) return;
     setState(() => _filter = filter);
   }
@@ -35,6 +41,10 @@ class _DailyHealthState extends State<DailyHealth> {
     final textStyle = context.themes.textStyles;
     final colors = context.themes.colors;
     final locale = context.appLocale;
+
+    final filtered = widget.sessions.where((session) => _filter.matches(session.kind)).toList();
+    final visible =
+        filtered.length > DailyHealth.previewLimit ? filtered.sublist(0, DailyHealth.previewLimit) : filtered;
 
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
@@ -62,34 +72,32 @@ class _DailyHealthState extends State<DailyHealth> {
             ),
           ],
         ),
-        ActivitiesFilterBar(
+        RelaxationFilterBar(
           selected: _filter,
           onChanged: _onFilterChanged,
         ),
-        LeisureActivities(
-          filter: _filter,
-          limit: DailyHealth.previewLimit,
-        ),
-        if (widget.onMore != null)
-          BlocBuilder<GetActivitiesBloc, GetActivitiesState>(
-            builder: (context, state) {
-              if (!LeisureActivities.hasContent(state, _filter)) {
-                return const SizedBox.shrink();
-              }
-              return CustomButton(
-                onPressed: widget.onMore,
-                width: double.infinity,
-                height: 56.h,
-                borderRadius: 100.r,
-                buttonColor: colors.bgColors.bgWeak50,
-                child: Text(
-                  locale.more,
-                  style: textStyle.body.sfRBody18.copyWith(
-                    color: colors.textColors.textDark200,
-                  ),
-                ),
-              );
-            },
+        if (visible.isEmpty)
+          const SessionsEmpty()
+        else
+          Column(
+            spacing: 12.h,
+            children: [
+              ...visible.map((session) => SessionCard(session: session)),
+            ],
+          ),
+        if (widget.onMore != null && filtered.isNotEmpty)
+          CustomButton(
+            onPressed: widget.onMore,
+            width: double.infinity,
+            height: 56.h,
+            borderRadius: 100.r,
+            buttonColor: colors.bgColors.bgWeak50,
+            child: Text(
+              locale.more,
+              style: textStyle.body.sfRBody18.copyWith(
+                color: colors.textColors.textDark200,
+              ),
+            ),
           ),
       ],
     );

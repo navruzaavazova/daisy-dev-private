@@ -2,30 +2,28 @@ import 'package:common_base/common_base.dart';
 import 'package:flutter/material.dart';
 import 'package:leisure_relaxation/leisure_relaxation.dart';
 
-/// Horizontally scrollable row of [ActivityFilter] chips.
-class ActivitiesFilterBar extends StatelessWidget {
-  const ActivitiesFilterBar({
+/// Horizontally scrollable row of [RelaxationFilter] chips.
+class RelaxationFilterBar extends StatelessWidget {
+  const RelaxationFilterBar({
     super.key,
     required this.selected,
     required this.onChanged,
     this.padding,
   });
 
-  final ActivityFilter selected;
-  final ValueChanged<ActivityFilter> onChanged;
+  final RelaxationFilter selected;
+  final ValueChanged<RelaxationFilter> onChanged;
   final EdgeInsetsGeometry? padding;
 
   // L10n type is intentionally omitted: the name is exported by both
   // common_base and leisure_relaxation, so spelling it out is ambiguous
-  String _labelOf(BuildContext context, ActivityFilter filter) {
+  String _labelOf(BuildContext context, RelaxationFilter filter) {
     final locale = context.appLocale;
     return switch (filter) {
-      ActivityFilter.all => locale.all,
-      ActivityFilter.reading => locale.reading,
-      ActivityFilter.entertainment => locale.entertainment,
-      ActivityFilter.hobbies => locale.hobbies,
-      ActivityFilter.gaming => locale.gaming,
-      ActivityFilter.travel => locale.travel,
+      RelaxationFilter.all => locale.all,
+      RelaxationFilter.active => locale.active,
+      RelaxationFilter.passive => locale.passive,
+      RelaxationFilter.hobby => locale.hobby,
     };
   }
 
@@ -36,7 +34,7 @@ class ActivitiesFilterBar extends StatelessWidget {
       padding: padding,
       child: Row(
         spacing: 10.w,
-        children: ActivityFilter.values
+        children: RelaxationFilter.values
             .map(
               (filter) => ActivitiesButton(
                 label: _labelOf(context, filter),

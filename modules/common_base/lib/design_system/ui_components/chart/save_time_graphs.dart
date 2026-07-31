@@ -5,15 +5,18 @@ class SaveTimeGraphs extends StatelessWidget {
   const SaveTimeGraphs({
     super.key,
     required this.savedTime,
-    required this.percentage,
     required this.unit,
     required this.savedLabel,
     required this.asOfText,
+    this.percentage,
   });
 
   final String savedTime;
   final String unit;
-  final String percentage;
+
+  /// `null` — процент посчитать нельзя (например, прошлый период пустой),
+  /// тогда бейдж не показываем.
+  final String? percentage;
   final String savedLabel;
   final String asOfText;
 
@@ -45,25 +48,26 @@ class SaveTimeGraphs extends StatelessWidget {
                 "$savedTime $savedLabel $unit",
                 style: textStyle.cDMBody24,
               ),
-              CommonContainer(
-                borderRadius: 4.r,
-                borderColor: colors.colorTransparent.transparent,
-                bgColor: colors.containerColors.green100,
-                child: Padding(
-                  padding: EdgeInsets.symmetric(
-                    horizontal: 4.w,
-                    vertical: 2.h,
-                  ),
-                  child: Center(
-                    child: Text(
-                      "$percentage%",
-                      style: textStyle.mBody12.copyWith(
-                        color: colors.textColors.textGreen300,
+              if (percentage != null)
+                CommonContainer(
+                  borderRadius: 4.r,
+                  borderColor: colors.colorTransparent.transparent,
+                  bgColor: colors.containerColors.green100,
+                  child: Padding(
+                    padding: EdgeInsets.symmetric(
+                      horizontal: 4.w,
+                      vertical: 2.h,
+                    ),
+                    child: Center(
+                      child: Text(
+                        "$percentage%",
+                        style: textStyle.mBody12.copyWith(
+                          color: colors.textColors.textGreen300,
+                        ),
                       ),
                     ),
                   ),
                 ),
-              ),
             ],
           ),
           Text(

@@ -122,7 +122,7 @@ class L10nEn extends L10n {
   String get howToImprove => 'How to improve?';
 
   @override
-  String get monthlyRelaxedHours => 'Monthly Relaxed hours';
+  String get weeklyRelaxedHours => 'Weekly Relaxed hours';
 
   @override
   String get saved => 'saved';
@@ -131,16 +131,31 @@ class L10nEn extends L10n {
   String get dailyHealth => 'Daily Health';
 
   @override
-  String get reading => 'Reading';
+  String get hobby => 'Hobby';
 
   @override
-  String get entertainment => 'Entertainment';
+  String get editSession => 'Edit session';
 
   @override
-  String get gaming => 'Gaming';
+  String get sessionTitle => 'Title';
 
   @override
-  String get travel => 'Travel';
+  String get sessionTitleRequired => 'Title can not be empty';
+
+  @override
+  String get kind => 'Kind';
+
+  @override
+  String get startTime => 'Start';
+
+  @override
+  String get endTime => 'End';
+
+  @override
+  String get endAfterStart => 'End time must be later than start time';
+
+  @override
+  String get save => 'Save';
 
   @override
   String get noActivitiesTitle => 'No activities yet';

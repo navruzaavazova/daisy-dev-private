@@ -1,81 +1,54 @@
-import 'package:actions/actions.dart';
 import 'package:common_base/common_base.dart';
 import 'package:flutter/material.dart';
 import 'package:leisure_relaxation/leisure_relaxation.dart';
 import 'package:network/network.dart';
 
-/// Leisure activity list backed by [GetActivitiesBloc].
+/// История сессий отдыха на базе [RelaxationSessionsBloc].
 ///
-/// [filter] is applied on the client: the API only narrows by category
-/// ([ActivityFilter.categoryId]), the sub category arrives in
-/// `subCategoryDisplay`.
-class LeisureActivities extends StatefulWidget {
-  const LeisureActivities({
+/// В отличие от превью на главном экране, фильтр здесь серверный: смена
+/// чипса перезапрашивает первую страницу с `?kind=`.
+class RelaxationSessionsList extends StatefulWidget {
+  const RelaxationSessionsList({
     super.key,
     required this.filter,
-    this.limit,
-    this.paginated = false,
-    this.onActivityTap,
+    this.onSessionTap,
   });
 
-  final ActivityFilter filter;
-
-  /// Сколько карточек показать. `null` — все.
-  final int? limit;
-
-  /// Показывать кнопку «More» под списком, пока у выдачи есть следующая
-  /// страница. Загруженные страницы остаются на экране.
-  final bool paginated;
-
-  final ValueChanged<ActivityResponseModel>? onActivityTap;
-
-  /// Активности, прошедшие [filter].
-  static List<ActivityResponseModel> filtered(
-    GetActivitiesState state,
-    ActivityFilter filter,
-  ) {
-    final results = state.activities?.results ?? const <ActivityResponseModel>[];
-    return results.where((a) => filter.matches(a.subCategoryDisplay)).toList();
-  }
-
-  /// Есть ли что показать: данные загружены без ошибки и после фильтра
-  /// осталась хотя бы одна карточка.
-  static bool hasContent(GetActivitiesState state, ActivityFilter filter) =>
-      state.status == Statuses.success && filtered(state, filter).isNotEmpty;
+  final RelaxationFilter filter;
+  final ValueChanged<RelaxationSessionModel>? onSessionTap;
 
   @override
-  State<LeisureActivities> createState() => _LeisureActivitiesState();
+  State<RelaxationSessionsList> createState() => _RelaxationSessionsListState();
 }
 
-class _LeisureActivitiesState extends State<LeisureActivities> {
+class _RelaxationSessionsListState extends State<RelaxationSessionsList> {
   bool _isLoadingMore = false;
 
-  void _fetch({int page = 1}) =>
-      context.read<GetActivitiesBloc>().add(LeisureActivitiesQuery.event(
-            page: page,
-          ));
+  void _fetch({int page = 1}) => context.read<RelaxationSessionsBloc>().add(RelaxationSessionsQuery.event(
+        filter: widget.filter,
+        page: page,
+      ));
 
   void _loadMore(int loadedCount) {
     setState(() => _isLoadingMore = true);
     // Страницу считаем от уже загруженных элементов, а не от локального
-    // счётчика: иначе после retry / refresh нумерация разъедется.
-    final nextPage = (loadedCount / LeisureActivitiesQuery.pageSize).ceil() + 1;
+    // счётчика: иначе после retry / смены фильтра нумерация разъедется.
+    final nextPage = (loadedCount / RelaxationSessionsQuery.pageSize).ceil() + 1;
     _fetch(page: nextPage);
   }
 
   @override
   Widget build(BuildContext context) {
-    return BlocConsumer<GetActivitiesBloc, GetActivitiesState>(
+    return BlocConsumer<RelaxationSessionsBloc, RelaxationSessionsState>(
       listener: (context, state) {
         if (_isLoadingMore) setState(() => _isLoadingMore = false);
       },
       builder: (context, state) {
-        final loaded = state.activities?.results ?? const [];
         return switch (state.status) {
-          Statuses.initial || Statuses.loading => const _ActivitiesLoading(),
+          Statuses.initial || Statuses.loading => const _SessionsLoading(),
           // Упавшая догрузка страницы не должна стирать уже показанные
           // карточки — разворачиваем ошибку только на пустом списке.
-          Statuses.error when loaded.isEmpty => _ActivitiesError(
+          Statuses.error when state.results.isEmpty => _SessionsError(
               failure: state.error,
               onRetry: _fetch,
             ),
@@ -85,39 +58,24 @@ class _LeisureActivitiesState extends State<LeisureActivities> {
     );
   }
 
-  Widget _buildList(GetActivitiesState state) {
-    final filtered = LeisureActivities.filtered(state, widget.filter);
-    final hasNextPage = state.activities?.next != null;
-    // Всего загружено — до фильтра: пагинация живёт на стороне выдачи.
-    final loadedCount = state.activities?.results.length ?? 0;
+  Widget _buildList(RelaxationSessionsState state) {
+    final sessions = state.results;
 
-    if (filtered.isEmpty && !(widget.paginated && hasNextPage)) {
-      return const _ActivitiesEmpty();
-    }
-
-    final maxCount = widget.limit;
-    final visible = maxCount != null && filtered.length > maxCount
-        ? filtered.sublist(0, maxCount)
-        : filtered;
+    if (sessions.isEmpty) return const SessionsEmpty();
 
     return Column(
       spacing: 12.h,
       children: [
-        if (visible.isEmpty)
-          const _ActivitiesEmpty()
-        else
-          ...visible.map(
-            (activity) => ActivityCard(
-              activity: activity,
-              onTap: widget.onActivityTap == null
-                  ? null
-                  : () => widget.onActivityTap!(activity),
-            ),
+        ...sessions.map(
+          (session) => SessionCard(
+            session: session,
+            onTap: widget.onSessionTap == null ? null : () => widget.onSessionTap!(session),
           ),
-        if (widget.paginated && hasNextPage)
+        ),
+        if (state.hasNext)
           _LoadMoreButton(
             isLoading: _isLoadingMore,
-            onPressed: () => _loadMore(loadedCount),
+            onPressed: () => _loadMore(sessions.length),
           ),
       ],
     );
@@ -156,8 +114,8 @@ class _LoadMoreButton extends StatelessWidget {
   }
 }
 
-class _ActivitiesLoading extends StatelessWidget {
-  const _ActivitiesLoading();
+class _SessionsLoading extends StatelessWidget {
+  const _SessionsLoading();
 
   @override
   Widget build(BuildContext context) {
@@ -174,8 +132,10 @@ class _ActivitiesLoading extends StatelessWidget {
   }
 }
 
-class _ActivitiesEmpty extends StatelessWidget {
-  const _ActivitiesEmpty();
+/// Пустой список сессий. Публичный: тем же плейсхолдером пользуется превью
+/// на главном экране.
+class SessionsEmpty extends StatelessWidget {
+  const SessionsEmpty({super.key});
 
   @override
   Widget build(BuildContext context) {
@@ -217,8 +177,8 @@ class _ActivitiesEmpty extends StatelessWidget {
   }
 }
 
-class _ActivitiesError extends StatelessWidget {
-  const _ActivitiesError({
+class _SessionsError extends StatelessWidget {
+  const _SessionsError({
     required this.failure,
     required this.onRetry,
   });
@@ -231,7 +191,7 @@ class _ActivitiesError extends StatelessWidget {
     final colors = context.themes.colors;
     final currentFailure = failure;
 
-    if (currentFailure == null) return const _ActivitiesEmpty();
+    if (currentFailure == null) return const SessionsEmpty();
 
     return CommonContainer(
       width: double.infinity,

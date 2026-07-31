@@ -1,4 +1,3 @@
-import 'package:actions/actions.dart';
 import 'package:auto_route/auto_route.dart';
 import 'package:common_base/common_base.dart';
 import 'package:flutter/material.dart';
@@ -9,24 +8,35 @@ import 'package:navigation/navigation.dart';
 class LeisureActivityScreenWrapper extends StatelessWidget {
   const LeisureActivityScreenWrapper({
     super.key,
-    this.module = const ActivitiesDiModule(),
+    this.module = const RelaxationDiModule(),
   });
 
-  final ActivitiesDiModule module;
+  final RelaxationDiModule module;
 
   @override
   Widget build(BuildContext context) {
     return DiScopeWidget(
       module: module,
-      child: BlocDisposer<GetActivitiesBloc>(
-        create: (_) =>
-            module.get<GetActivitiesBloc>()..add(LeisureActivitiesQuery.event()),
-        builder: (_, bloc) {
-          return BlocProvider<GetActivitiesBloc>(
-            create: (_) => bloc,
-            child: LeisureActivityScreen(
-              router: LeisureActivityRouterImpl(),
-            ),
+      child: BlocDisposer<RelaxationSessionsBloc>(
+        create: (_) => module.get<RelaxationSessionsBloc>()..add(RelaxationSessionsQuery.event()),
+        builder: (_, sessionsBloc) {
+          return BlocDisposer<EditRelaxationSessionBloc>(
+            create: (_) => module.get<EditRelaxationSessionBloc>(),
+            builder: (_, editBloc) {
+              return MultiBlocProvider(
+                providers: [
+                  BlocProvider<RelaxationSessionsBloc>(
+                    create: (_) => sessionsBloc,
+                  ),
+                  BlocProvider<EditRelaxationSessionBloc>(
+                    create: (_) => editBloc,
+                  ),
+                ],
+                child: LeisureActivityScreen(
+                  router: LeisureActivityRouterImpl(),
+                ),
+              );
+            },
           );
         },
       ),

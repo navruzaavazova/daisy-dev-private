@@ -1,4 +1,3 @@
-import 'package:actions/actions.dart';
 import 'package:auto_route/auto_route.dart';
 import 'package:common_base/common_base.dart';
 import 'package:flutter/material.dart';
@@ -9,20 +8,19 @@ import 'package:navigation/navigation.dart';
 class LeisureScreenWrapper extends StatelessWidget {
   const LeisureScreenWrapper({
     super.key,
-    this.module = const ActivitiesDiModule(),
+    this.module = const RelaxationDiModule(),
   });
 
-  final ActivitiesDiModule module;
+  final RelaxationDiModule module;
 
   @override
   Widget build(BuildContext context) {
     return DiScopeWidget(
       module: module,
-      child: BlocDisposer<GetActivitiesBloc>(
-        create: (_) =>
-            module.get<GetActivitiesBloc>()..add(LeisureActivitiesQuery.event()),
+      child: BlocDisposer<RelaxationDashboardBloc>(
+        create: (_) => module.get<RelaxationDashboardBloc>()..add(const FetchRelaxationDashboardEvent()),
         builder: (_, bloc) {
-          return BlocProvider<GetActivitiesBloc>(
+          return BlocProvider<RelaxationDashboardBloc>(
             create: (_) => bloc,
             child: LeisureScreen(
               router: LeisureRouterImpl(),

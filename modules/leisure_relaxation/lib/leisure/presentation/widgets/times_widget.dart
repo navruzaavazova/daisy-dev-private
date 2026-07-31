@@ -9,12 +9,15 @@ class TimesWidget extends StatelessWidget {
   });
   final TimesModel time;
 
+  /// Знак нужен всегда: «+30» и «-30» читаются по-разному.
+  String _signed(int value) => value > 0 ? '+$value' : '$value';
+
   @override
   Widget build(BuildContext context) {
-    // final textStyle = context.themes.textStyles.body;
     final colors = context.themes.colors;
     final locale = context.appLocale;
     final now = DateTime.now();
+    final changePercentage = time.changePercentage;
 
     return Column(
       spacing: 8.h,
@@ -27,7 +30,8 @@ class TimesWidget extends StatelessWidget {
               child: TimeContainer(
                 name: locale.productiveTime,
                 bgColor: colors.containerColors.sage,
-                minutes: time.activeTimeMinutes,
+                hours: time.productiveMinutes >= 60 ? time.productiveMinutes ~/ 60 : null,
+                minutes: time.productiveMinutes % 60,
                 width: double.infinity,
               ),
             ),
@@ -36,16 +40,17 @@ class TimesWidget extends StatelessWidget {
               child: TimeContainer(
                 name: locale.leisureTime,
                 bgColor: colors.containerColors.olive,
-                minutes: time.activeTimeMinutes,
+                hours: time.leisureMinutes >= 60 ? time.leisureMinutes ~/ 60 : null,
+                minutes: time.leisureMinutes % 60,
                 width: double.infinity,
               ),
             )
           ],
         ),
         SaveTimeGraphs(
-          savedTime: "+25",
-          percentage: "+3.4",
-          unit: "minutes",
+          savedTime: _signed(time.changeMinutes),
+          percentage: changePercentage == null ? null : _signed(changePercentage.round()),
+          unit: locale.min,
           savedLabel: locale.saved,
           asOfText: "${locale.asOf} "
               "${Formatter.ddMMDateFormat.format(now)} "

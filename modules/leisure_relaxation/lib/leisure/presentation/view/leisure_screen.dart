@@ -2,15 +2,16 @@ import 'package:actions/actions.dart';
 import 'package:common_base/common_base.dart';
 import 'package:flutter/material.dart';
 import 'package:leisure_relaxation/leisure_relaxation.dart';
+import 'package:network/network.dart';
 
 class LeisureScreen extends StatelessWidget {
   const LeisureScreen({
     super.key,
     required this.router,
-    this.module = const ActivitiesDiModule(),
+    this.module = const RelaxationDiModule(),
   });
   final LeisureRouter router;
-  final ActivitiesDiModule module;
+  final RelaxationDiModule module;
 
   static const double _horizontalPadding = 20;
 
@@ -19,15 +20,12 @@ class LeisureScreen extends StatelessWidget {
     final color = context.themes.colors;
     final locale = context.appLocale;
     final icon = Assets.icons;
-    // TEMP: превью пустого экрана нового пользователя. Убрать вместе с
-    // подключением реального «нет данных» условия.
-    // return LeisureEmptyScreen(router: router);
-    // ignore: dead_code
+
     return Updater(
       // Coming back from the relax flow (or any pushed screen) re-fetches the
-      // activities so a just-created one shows up right away.
-      onResume: () => context.read<GetActivitiesBloc>().add(
-            LeisureActivitiesQuery.event(),
+      // dashboard so a just-created session shows up right away.
+      onResume: () => context.read<RelaxationDashboardBloc>().add(
+            const FetchRelaxationDashboardEvent(),
           ),
       child: Scaffold(
         backgroundColor: color.bgColors.bgWhite,
@@ -48,39 +46,149 @@ class LeisureScreen extends StatelessWidget {
           isNotificationEnabled: true,
         ),
         body: SafeArea(
-          child: Padding(
-            padding: EdgeInsets.symmetric(
-              vertical: 22.h,
-              horizontal: _horizontalPadding.w,
-            ),
-            child: SingleChildScrollView(
-              child: Column(
-                spacing: 30.h,
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: [
-                  const RelaxedHours(
-                    hours: 2,
-                    minutes: 12,
+          child: BlocBuilder<RelaxationDashboardBloc, RelaxationDashboardState>(
+            builder: (context, state) {
+              final dashboard = state.dashboard;
+
+              return switch (state.status) {
+                Statuses.initial || Statuses.loading => const _DashboardLoading(),
+                // Упавшее обновление не должно стирать уже показанные цифры —
+                // разворачиваем ошибку только когда показывать нечего.
+                Statuses.error when dashboard == null => _DashboardError(
+                    failure: state.error,
+                    onRetry: () => context.read<RelaxationDashboardBloc>().add(
+                          const FetchRelaxationDashboardEvent(),
+                        ),
                   ),
-                  const TimesWidget(
-                    time: TimesModel(
-                      activeTimeMinutes: 12,
-                      leisureTimeMinutes: 12,
-                    ),
-                  ),
-                  DailyHealth(
-                    onMore: () => router.navigateToLeisureActivities(context),
-                  ),
-                  const LifeBalance(),
-                  const MonthlyRelaxedHours(),
-                  // Пока только UI: обработчик Add подключим вместе с флоу
-                  // создания активности.
-                  const AddTaskCard(),
-                ],
-              ),
-            ),
+                Statuses.error || Statuses.success => dashboard == null
+                    ? const _DashboardLoading()
+                    : _DashboardContent(dashboard: dashboard, router: router),
+              };
+            },
           ),
         ),
+      ),
+    );
+  }
+}
+
+class _DashboardContent extends StatelessWidget {
+  const _DashboardContent({
+    required this.dashboard,
+    required this.router,
+  });
+
+  final RelaxationDashboardModel dashboard;
+  final LeisureRouter router;
+
+  @override
+  Widget build(BuildContext context) {
+    final today = dashboard.today;
+    final week = dashboard.week;
+    final weekGoal = week.goalOf(RelaxationGoalKind.overall);
+
+    return Padding(
+      padding: EdgeInsets.symmetric(
+        vertical: 22.h,
+        horizontal: LeisureScreen._horizontalPadding.w,
+      ),
+      child: SingleChildScrollView(
+        child: Column(
+          spacing: 30.h,
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            RelaxedHours(
+              hours: today.totalSeconds ~/ 3600,
+              minutes: (today.totalSeconds % 3600) ~/ 60,
+            ),
+            TimesWidget(
+              time: TimesModel(
+                // Активный отдых считаем продуктивным временем, пассивный
+                // и хобби — досугом.
+                productiveMinutes: today.minutesOf(RelaxationKind.active),
+                leisureMinutes: today.minutesOf(RelaxationKind.passive) + today.minutesOf(RelaxationKind.hobby),
+                changeMinutes: today.changeSeconds ~/ 60,
+                changePercentage: today.changePercentage,
+              ),
+            ),
+            DailyHealth(
+              sessions: dashboard.recentSessions,
+              onMore: () => router.navigateToLeisureActivities(context),
+            ),
+            LifeBalance(byKind: week.byKind),
+            WeeklyRelaxedHours(
+              bars: _weeklyBars(context),
+              totalMinutes: week.totalMinutes.round(),
+              achievedHours: weekGoal == null ? null : weekGoal.actualSeconds ~/ 3600,
+              goalHours: weekGoal == null ? null : weekGoal.targetMinutes ~/ 60,
+            ),
+            // Пока только UI: обработчик Add подключим вместе с флоу
+            // создания активности.
+            const AddTaskCard(),
+          ],
+        ),
+      ),
+    );
+  }
+
+  /// Светлая подложка столбика — дневная цель. Её может не быть, тогда за
+  /// «полный» столбик берём самый насыщенный день недели.
+  List<WeeklyRelaxedBar> _weeklyBars(BuildContext context) {
+    final trend = dashboard.week.trend;
+    if (trend.isEmpty) return const [];
+
+    final minutes = trend.map((point) => point.totalMinutes.round()).toList();
+    final dayGoalMinutes = dashboard.today.goalOf(RelaxationGoalKind.overall)?.targetMinutes;
+    final fallbackCapacity = minutes.fold<int>(1, (a, b) => a > b ? a : b);
+    final capacity = (dayGoalMinutes != null && dayGoalMinutes > 0) ? dayGoalMinutes : fallbackCapacity;
+
+    return [
+      for (var i = 0; i < trend.length; i++)
+        WeeklyRelaxedBar(
+          label: Formatter.eDateFormat.format(trend[i].date),
+          minutes: minutes[i],
+          capacityMinutes: capacity,
+        ),
+    ];
+  }
+}
+
+class _DashboardLoading extends StatelessWidget {
+  const _DashboardLoading();
+
+  @override
+  Widget build(BuildContext context) {
+    final colors = context.themes.colors;
+    return Center(
+      child: CircularProgressIndicator(
+        color: colors.button.bgSecondary,
+        strokeWidth: 2,
+      ),
+    );
+  }
+}
+
+class _DashboardError extends StatelessWidget {
+  const _DashboardError({
+    required this.failure,
+    required this.onRetry,
+  });
+
+  final Failure? failure;
+  final VoidCallback onRetry;
+
+  @override
+  Widget build(BuildContext context) {
+    final currentFailure = failure;
+    if (currentFailure == null) return const SizedBox.shrink();
+
+    return Padding(
+      padding: EdgeInsets.symmetric(
+        horizontal: LeisureScreen._horizontalPadding.w,
+      ),
+      child: FailureView(
+        failure: currentFailure,
+        onRetry: onRetry,
       ),
     );
   }

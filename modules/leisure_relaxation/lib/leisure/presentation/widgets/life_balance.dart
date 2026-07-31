@@ -17,20 +17,19 @@ class LifeBalanceSegment {
   final Color color;
 }
 
-/// Блок «Life Balance»: концентрические дуги по категориям отдыха
+/// Блок «Life Balance»: концентрические дуги по типам отдыха
 /// и подсказка «How to improve?».
-///
-/// Данных с бэка пока нет — если [segments] не передан, рисуются моки.
 class LifeBalance extends StatelessWidget {
   const LifeBalance({
     super.key,
-    this.segments,
+    required this.byKind,
     this.description,
     this.onImprovements,
   });
 
-  /// Сегменты в порядке отрисовки: первый — самая внешняя дуга.
-  final List<LifeBalanceSegment>? segments;
+  /// Статистика `by_kind` за неделю. Отсутствующий тип рисуем нулём, чтобы
+  /// набор дуг не «прыгал» между обновлениями.
+  final List<RelaxationKindStatsModel> byKind;
 
   /// Текст подсказки под диаграммой.
   final String? description;
@@ -39,46 +38,50 @@ class LifeBalance extends StatelessWidget {
 
   /// Палитра дуг. В дизайн-системе этих оттенков пока нет — заменить на
   /// `colors.chartColors`, когда их туда добавят.
-  static const _arcColors = <Color>[
-    Color(0xFF0FA47D),
-    Color(0xFF2E7BF6),
-    Color(0xFFF5911E),
-    Color(0xFFFBC12D),
-  ];
+  static const _arcColors = <RelaxationKind, Color>{
+    RelaxationKind.active: Color(0xFF0FA47D),
+    RelaxationKind.passive: Color(0xFF2E7BF6),
+    RelaxationKind.hobby: Color(0xFFF5911E),
+  };
 
+  // Пока бэк не отдаёт текст рекомендаций — блок «How to improve?» остаётся
+  // на заглушке.
   static const _mockDescription = 'Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do '
       'eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim '
       'ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut '
       'aliquip';
+
+  // L10n type is intentionally omitted: the name is exported by both
+  // common_base and leisure_relaxation, so spelling it out is ambiguous
+  String _labelOf(BuildContext context, RelaxationKind kind) {
+    final locale = context.appLocale;
+    return switch (kind) {
+      RelaxationKind.active => locale.active,
+      RelaxationKind.passive => locale.passive,
+      RelaxationKind.hobby => locale.hobbies,
+    };
+  }
+
+  int _percentOf(RelaxationKind kind) {
+    for (final stats in byKind) {
+      if (stats.kind == kind) return stats.percentage.round();
+    }
+    return 0;
+  }
 
   @override
   Widget build(BuildContext context) {
     final textStyle = context.themes.textStyles;
     final colors = context.themes.colors;
     final locale = context.appLocale;
-    final data = segments ??
-        [
-          LifeBalanceSegment(
-            label: locale.active,
-            percent: 39,
-            color: _arcColors[0],
-          ),
-          LifeBalanceSegment(
-            label: locale.passive,
-            percent: 38,
-            color: _arcColors[1],
-          ),
-          LifeBalanceSegment(
-            label: locale.hobbies,
-            percent: 27,
-            color: _arcColors[2],
-          ),
-          LifeBalanceSegment(
-            label: locale.daily,
-            percent: 22,
-            color: _arcColors[3],
-          ),
-        ];
+    final data = [
+      for (final kind in RelaxationKind.values)
+        LifeBalanceSegment(
+          label: _labelOf(context, kind),
+          percent: _percentOf(kind),
+          color: _arcColors[kind]!,
+        ),
+    ];
 
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
@@ -106,7 +109,14 @@ class LifeBalance extends StatelessWidget {
             ),
           ],
         ),
-        Center(child: _LifeBalanceChart(segments: data)),
+        Center(
+          child: _LifeBalanceChart(
+            segments: data,
+            // За период не было ни одной сессии — рисуем серые дуги-заглушки
+            // той же формы, чтобы блок не выглядел сломанным.
+            isEmpty: data.every((segment) => segment.percent == 0),
+          ),
+        ),
         CommonContainer(
           borderRadius: 12.r,
           bgColor: colors.button.info50,
@@ -142,9 +152,16 @@ class LifeBalance extends StatelessWidget {
 
 /// Квадратная диаграмма: дуги + подписи, приклеенные к их началу.
 class _LifeBalanceChart extends StatelessWidget {
-  const _LifeBalanceChart({required this.segments});
+  const _LifeBalanceChart({
+    required this.segments,
+    this.isEmpty = false,
+  });
 
   final List<LifeBalanceSegment> segments;
+
+  /// Данных за период нет: дуги рисуются серыми и во всю длину, подписи
+  /// при этом честно показывают `0%`.
+  final bool isEmpty;
 
   /// Толщина дуги и просвет между соседними дугами.
   static const double _stroke = 12;
@@ -178,6 +195,7 @@ class _LifeBalanceChart extends StatelessWidget {
               stroke: stroke,
               step: step,
               maxSweepDegrees: _maxSweepDegrees,
+              emptyColor: isEmpty ? colors.containerColors.additionalColorLine : null,
             ),
           ),
           for (var i = 0; i < segments.length; i++)
@@ -225,6 +243,7 @@ class _LifeBalanceArcsPainter extends CustomPainter {
     required this.stroke,
     required this.step,
     required this.maxSweepDegrees,
+    this.emptyColor,
   });
 
   final List<LifeBalanceSegment> segments;
@@ -232,10 +251,14 @@ class _LifeBalanceArcsPainter extends CustomPainter {
   final double step;
   final double maxSweepDegrees;
 
+  /// Не `null` — данных нет: все дуги рисуем этим цветом и во всю длину.
+  final Color? emptyColor;
+
   @override
   void paint(Canvas canvas, Size size) {
     if (segments.isEmpty) return;
 
+    final placeholderColor = emptyColor;
     final center = Offset(size.width / 2, size.height / 2);
     final maxPercent = segments.map((s) => s.percent).reduce((a, b) => a > b ? a : b).clamp(1, 100);
     final outerRadius = size.shortestSide / 2 - stroke / 2;
@@ -244,9 +267,9 @@ class _LifeBalanceArcsPainter extends CustomPainter {
       final radius = outerRadius - i * step;
       if (radius <= 0) break;
 
-      final sweep = (segments[i].percent / maxPercent) * maxSweepDegrees;
+      final sweep = placeholderColor != null ? maxSweepDegrees : (segments[i].percent / maxPercent) * maxSweepDegrees;
       final paint = Paint()
-        ..color = segments[i].color
+        ..color = placeholderColor ?? segments[i].color
         ..style = PaintingStyle.stroke
         ..strokeCap = StrokeCap.round
         ..strokeWidth = stroke;
@@ -266,5 +289,6 @@ class _LifeBalanceArcsPainter extends CustomPainter {
       oldDelegate.segments != segments ||
       oldDelegate.stroke != stroke ||
       oldDelegate.step != step ||
-      oldDelegate.maxSweepDegrees != maxSweepDegrees;
+      oldDelegate.maxSweepDegrees != maxSweepDegrees ||
+      oldDelegate.emptyColor != emptyColor;
 }
