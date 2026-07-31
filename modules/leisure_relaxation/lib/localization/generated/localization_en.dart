@@ -158,6 +158,30 @@ class L10nEn extends L10n {
   String get save => 'Save';
 
   @override
+  String get relaxationGoal => 'Relaxation goal';
+
+  @override
+  String get setGoal => 'Set goal';
+
+  @override
+  String get period => 'Period';
+
+  @override
+  String get periodDay => 'Day';
+
+  @override
+  String get periodWeek => 'Week';
+
+  @override
+  String get targetMinutes => 'Target, minutes';
+
+  @override
+  String get goalTargetRequired => 'Target must be greater than zero';
+
+  @override
+  String get delete => 'Delete';
+
+  @override
   String get noActivitiesTitle => 'No activities yet';
 
   @override

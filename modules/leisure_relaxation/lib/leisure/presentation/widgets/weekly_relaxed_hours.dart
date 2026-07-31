@@ -25,6 +25,7 @@ class WeeklyRelaxedHours extends StatelessWidget {
     required this.totalMinutes,
     this.achievedHours,
     this.goalHours,
+    this.onGoalTap,
   });
 
   final List<WeeklyRelaxedBar> bars;
@@ -32,9 +33,13 @@ class WeeklyRelaxedHours extends StatelessWidget {
   /// Итог, который показываем крупно слева.
   final int totalMinutes;
 
-  /// Прогресс к цели: `24 hr/65 hr`. Если недельной цели нет — не рисуем.
+  /// Прогресс к цели: `24 hr/65 hr`. Если недельной цели нет — вместо него
+  /// показываем «Set goal», иначе тапать не по чему.
   final int? achievedHours;
   final int? goalHours;
+
+  /// Открывает шит цели. Тап ловит вся строка шапки.
+  final VoidCallback? onGoalTap;
 
   @override
   Widget build(BuildContext context) {
@@ -59,44 +64,55 @@ class WeeklyRelaxedHours extends StatelessWidget {
                 color: colors.textColors.textGray600,
               ),
             ),
-            Row(
-              mainAxisAlignment: MainAxisAlignment.spaceBetween,
-              crossAxisAlignment: CrossAxisAlignment.center,
-              children: [
-                RichText(
-                  text: TextSpan(
-                    style: textStyle.body.cDSBBody18.copyWith(
-                      color: colors.textColors.textDark200,
-                      fontSize: 16.sp,
-                    ),
-                    children: [
-                      TextSpan(text: '${totalMinutes ~/ 60}'),
-                      TextSpan(
-                        text: locale.hR,
-                        style: textStyle.body.cDRBody10.copyWith(
-                          color: colors.textColors.textDark200,
-                          fontSize: 12.sp,
-                        ),
+            GestureDetector(
+              onTap: onGoalTap,
+              behavior: HitTestBehavior.opaque,
+              child: Row(
+                mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                crossAxisAlignment: CrossAxisAlignment.center,
+                children: [
+                  RichText(
+                    text: TextSpan(
+                      style: textStyle.body.cDSBBody18.copyWith(
+                        color: colors.textColors.textDark200,
+                        fontSize: 16.sp,
                       ),
-                      TextSpan(text: ' ${totalMinutes % 60}'),
-                      TextSpan(
-                        text: locale.mIN,
-                        style: textStyle.body.cDRBody10.copyWith(
-                          color: colors.textColors.textDark200,
-                          fontSize: 12.sp,
+                      children: [
+                        TextSpan(text: '${totalMinutes ~/ 60}'),
+                        TextSpan(
+                          text: locale.hR,
+                          style: textStyle.body.cDRBody10.copyWith(
+                            color: colors.textColors.textDark200,
+                            fontSize: 12.sp,
+                          ),
                         ),
-                      ),
-                    ],
-                  ),
-                ),
-                if (achieved != null && goal != null)
-                  Text(
-                    '$achieved ${locale.hr}/$goal ${locale.hr}',
-                    style: textStyle.body.cDMBody14.copyWith(
-                      color: colors.textColors.textDark200,
+                        TextSpan(text: ' ${totalMinutes % 60}'),
+                        TextSpan(
+                          text: locale.mIN,
+                          style: textStyle.body.cDRBody10.copyWith(
+                            color: colors.textColors.textDark200,
+                            fontSize: 12.sp,
+                          ),
+                        ),
+                      ],
                     ),
                   ),
-              ],
+                  if (achieved != null && goal != null)
+                    Text(
+                      '$achieved ${locale.hr}/$goal ${locale.hr}',
+                      style: textStyle.body.cDMBody14.copyWith(
+                        color: colors.textColors.textDark200,
+                      ),
+                    )
+                  else if (onGoalTap != null)
+                    Text(
+                      locale.setGoal,
+                      style: textStyle.body.cDMBody14.copyWith(
+                        color: colors.textColors.textGray600,
+                      ),
+                    ),
+                ],
+              ),
             ),
             if (bars.isNotEmpty) ...[
               SizedBox(height: 12.h),

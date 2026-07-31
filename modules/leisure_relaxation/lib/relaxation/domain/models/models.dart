@@ -1,6 +1,8 @@
+export 'create_relaxation_session_params.dart';
 export 'patch_relaxation_session_params.dart';
 export 'relaxation_dashboard_model.dart';
 export 'relaxation_dashboard_query_model.dart';
+export 'relaxation_goal_model.dart';
 export 'relaxation_goal_progress_model.dart';
 export 'relaxation_kind.dart';
 export 'relaxation_kind_stats_model.dart';
@@ -9,3 +11,4 @@ export 'relaxation_session_model.dart';
 export 'relaxation_sessions_list_model.dart';
 export 'relaxation_sessions_query_model.dart';
 export 'relaxation_trend_point_model.dart';
+export 'upsert_relaxation_goal_params.dart';

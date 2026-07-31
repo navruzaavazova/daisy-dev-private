@@ -121,6 +121,7 @@ class _DashboardContent extends StatelessWidget {
               totalMinutes: week.totalMinutes.round(),
               achievedHours: weekGoal == null ? null : weekGoal.actualSeconds ~/ 3600,
               goalHours: weekGoal == null ? null : weekGoal.targetMinutes ~/ 60,
+              onGoalTap: () => _openGoalSheet(context),
             ),
             // Пока только UI: обработчик Add подключим вместе с флоу
             // создания активности.
@@ -129,6 +130,17 @@ class _DashboardContent extends StatelessWidget {
         ),
       ),
     );
+  }
+
+  /// Цели сидируются из dashboard — отдельный `GET /goals/` не нужен.
+  Future<void> _openGoalSheet(BuildContext context) async {
+    final isChanged = await showRelaxationGoalSheet(
+      context,
+      dayGoal: dashboard.today.goalOf(RelaxationGoalKind.overall),
+      weekGoal: dashboard.week.goalOf(RelaxationGoalKind.overall),
+    );
+    if (isChanged != true || !context.mounted) return;
+    context.read<RelaxationDashboardBloc>().add(const FetchRelaxationDashboardEvent());
   }
 
   /// Светлая подложка столбика — дневная цель. Её может не быть, тогда за

@@ -386,6 +386,54 @@ abstract class L10n {
   /// **'Save'**
   String get save;
 
+  /// No description provided for @relaxationGoal.
+  ///
+  /// In en, this message translates to:
+  /// **'Relaxation goal'**
+  String get relaxationGoal;
+
+  /// No description provided for @setGoal.
+  ///
+  /// In en, this message translates to:
+  /// **'Set goal'**
+  String get setGoal;
+
+  /// No description provided for @period.
+  ///
+  /// In en, this message translates to:
+  /// **'Period'**
+  String get period;
+
+  /// No description provided for @periodDay.
+  ///
+  /// In en, this message translates to:
+  /// **'Day'**
+  String get periodDay;
+
+  /// No description provided for @periodWeek.
+  ///
+  /// In en, this message translates to:
+  /// **'Week'**
+  String get periodWeek;
+
+  /// No description provided for @targetMinutes.
+  ///
+  /// In en, this message translates to:
+  /// **'Target, minutes'**
+  String get targetMinutes;
+
+  /// No description provided for @goalTargetRequired.
+  ///
+  /// In en, this message translates to:
+  /// **'Target must be greater than zero'**
+  String get goalTargetRequired;
+
+  /// No description provided for @delete.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete'**
+  String get delete;
+
   /// No description provided for @noActivitiesTitle.
   ///
   /// In en, this message translates to:

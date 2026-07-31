@@ -1,5 +1,6 @@
 import 'package:common_base/common_base.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 
 class CustomInputField extends StatefulWidget {
   const CustomInputField({
@@ -25,6 +26,8 @@ class CustomInputField extends StatefulWidget {
     this.prefixIcon,
     this.focusNode,
     this.textInputAction,
+    this.keyboardType,
+    this.inputFormatters,
     this.showShadow = false,
     super.key,
   });
@@ -51,6 +54,8 @@ class CustomInputField extends StatefulWidget {
   final Widget? prefixIcon;
   final FocusNode? focusNode;
   final TextInputAction? textInputAction;
+  final TextInputType? keyboardType;
+  final List<TextInputFormatter>? inputFormatters;
   final bool showShadow;
 
   @override
@@ -123,15 +128,15 @@ class _CustomInputFieldState extends State<CustomInputField> {
               obscureText: _isObscured,
               obscuringCharacter: '*',
               style: widget.textStyle.copyWith(
-                color: isError
-                    ? textColor.textPrimary600
-                    : widget.textStyle.color,
+                color: isError ? textColor.textPrimary600 : widget.textStyle.color,
               ),
               cursorColor: widget.cursorColor,
               validator: widget.validator,
               onChanged: widget.onChanged,
               onFieldSubmitted: widget.onSubmitted,
               textInputAction: widget.textInputAction,
+              keyboardType: widget.keyboardType,
+              inputFormatters: widget.inputFormatters,
               decoration: InputDecoration(
                 filled: true,
                 fillColor: isError ? inputColor.inputError : widget.bgColor,
@@ -147,8 +152,7 @@ class _CustomInputFieldState extends State<CustomInputField> {
                         child: widget.prefixIcon,
                       )
                     : null,
-                prefixIconConstraints:
-                    widget.prefixIcon != null ? const BoxConstraints() : null,
+                prefixIconConstraints: widget.prefixIcon != null ? const BoxConstraints() : null,
                 suffixIcon: widget.obscureToggleEnabled
                     ? GestureDetector(
                         onTap: () => setState(() => _isObscured = !_isObscured),
@@ -161,8 +165,7 @@ class _CustomInputFieldState extends State<CustomInputField> {
                         ),
                       )
                     : null,
-                suffixIconConstraints:
-                    widget.obscureToggleEnabled ? const BoxConstraints() : null,
+                suffixIconConstraints: widget.obscureToggleEnabled ? const BoxConstraints() : null,
                 border: border,
                 enabledBorder: border,
                 focusedBorder: OutlineInputBorder(
