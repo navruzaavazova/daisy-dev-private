@@ -1,10 +1,12 @@
 export 'activities_button.dart';
+export 'add_task_card.dart';
 export 'activities_filter_bar.dart';
 export 'activity_card.dart';
 export 'daily_health.dart';
 export 'leisure_activities.dart';
 export 'life_balance.dart';
 export 'monthly_relaxed_hours.dart';
+export 'relaxation_intro_carousel.dart';
 export 'relaxed_hours.dart';
 export 'time_container.dart';
 export 'times_widget.dart';

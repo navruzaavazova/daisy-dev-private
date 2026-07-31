@@ -19,6 +19,10 @@ class LeisureScreen extends StatelessWidget {
     final color = context.themes.colors;
     final locale = context.appLocale;
     final icon = Assets.icons;
+    // TEMP: превью пустого экрана нового пользователя. Убрать вместе с
+    // подключением реального «нет данных» условия.
+    // return LeisureEmptyScreen(router: router);
+    // ignore: dead_code
     return Updater(
       // Coming back from the relax flow (or any pushed screen) re-fetches the
       // activities so a just-created one shows up right away.
@@ -69,6 +73,9 @@ class LeisureScreen extends StatelessWidget {
                   ),
                   const LifeBalance(),
                   const MonthlyRelaxedHours(),
+                  // Пока только UI: обработчик Add подключим вместе с флоу
+                  // создания активности.
+                  const AddTaskCard(),
                 ],
               ),
             ),

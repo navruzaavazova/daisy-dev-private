@@ -441,6 +441,9 @@ class $AssetsIconsGen {
   /// File path: assets/icons/plus.svg
   SvgGenImage get plus => const SvgGenImage('assets/icons/plus.svg');
 
+  /// File path: assets/icons/relax_note.svg
+  SvgGenImage get relaxNote => const SvgGenImage('assets/icons/relax_note.svg');
+
   /// File path: assets/icons/rest_icon.svg
   SvgGenImage get restIcon => const SvgGenImage('assets/icons/rest_icon.svg');
 
@@ -676,6 +679,7 @@ class $AssetsIconsGen {
     pause,
     play,
     plus,
+    relaxNote,
     restIcon,
     rightUpArrowIcon,
     runIcon,
@@ -849,10 +853,6 @@ class $AssetsImagesGen {
   AssetGenImage get passiveRest =>
       const AssetGenImage('assets/images/passive_rest.png');
 
-  /// File path: assets/images/passive_resting.png
-  AssetGenImage get passiveResting =>
-      const AssetGenImage('assets/images/passive_resting.png');
-
   /// File path: assets/images/relax.png
   AssetGenImage get relax => const AssetGenImage('assets/images/relax.png');
 
@@ -970,7 +970,6 @@ class $AssetsImagesGen {
     newAiPetal,
     pairKeyLogo,
     passiveRest,
-    passiveResting,
     relax,
     relaxDark,
     relaxStats,

@@ -149,6 +149,18 @@ class L10nEn extends L10n {
   String get noActivitiesMessage => 'Your leisure activities will show up here';
 
   @override
+  String get skip => 'Skip';
+
+  @override
+  String get add => 'Add';
+
+  @override
+  String get addTask => 'Add Task';
+
+  @override
+  String get addTaskDescription => 'Record multi activity and save';
+
+  @override
   String get relaxationIs =>
       'Relaxation is vital for well-being, reducing stress and boosting mental clarity. Prioritizing leisure enhances focus and overall quality of life.';
 }

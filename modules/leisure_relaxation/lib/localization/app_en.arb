@@ -46,6 +46,10 @@
   "travel": "Travel",
   "noActivitiesTitle": "No activities yet",
   "noActivitiesMessage": "Your leisure activities will show up here",
+  "skip": "Skip",
+  "add": "Add",
+  "addTask": "Add Task",
+  "addTaskDescription": "Record multi activity and save",
   "relaxationIs": "Relaxation is vital for well-being, reducing stress and boosting mental clarity. Prioritizing leisure enhances focus and overall quality of life."
 
 }

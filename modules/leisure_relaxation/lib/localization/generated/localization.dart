@@ -370,6 +370,30 @@ abstract class L10n {
   /// **'Your leisure activities will show up here'**
   String get noActivitiesMessage;
 
+  /// No description provided for @skip.
+  ///
+  /// In en, this message translates to:
+  /// **'Skip'**
+  String get skip;
+
+  /// No description provided for @add.
+  ///
+  /// In en, this message translates to:
+  /// **'Add'**
+  String get add;
+
+  /// No description provided for @addTask.
+  ///
+  /// In en, this message translates to:
+  /// **'Add Task'**
+  String get addTask;
+
+  /// No description provided for @addTaskDescription.
+  ///
+  /// In en, this message translates to:
+  /// **'Record multi activity and save'**
+  String get addTaskDescription;
+
   /// No description provided for @relaxationIs.
   ///
   /// In en, this message translates to:
