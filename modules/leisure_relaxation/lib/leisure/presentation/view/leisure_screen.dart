@@ -44,6 +44,7 @@ class LeisureScreen extends StatelessWidget {
         appBar: MainTopBar(
           title: locale.relaxation,
           isNotificationEnabled: true,
+          onNotificationTap: () => router.navigateToNotifications(context),
         ),
         body: SafeArea(
           child: BlocBuilder<RelaxationDashboardBloc, RelaxationDashboardState>(

@@ -16,8 +16,7 @@ class NotificationItemDto {
     this.entityId,
   });
 
-  factory NotificationItemDto.fromJson(Map<String, dynamic> json) =>
-      _$NotificationItemDtoFromJson(json);
+  factory NotificationItemDto.fromJson(Map<String, dynamic> json) => _$NotificationItemDtoFromJson(json);
 
   final String id;
   final String category;

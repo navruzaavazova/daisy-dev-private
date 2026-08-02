@@ -23,8 +23,7 @@ mixin _$UnreadCountState {
   @JsonKey(includeFromJson: false, includeToJson: false)
   @pragma('vm:prefer-inline')
   $UnreadCountStateCopyWith<UnreadCountState> get copyWith =>
-      _$UnreadCountStateCopyWithImpl<UnreadCountState>(
-          this as UnreadCountState, _$identity);
+      _$UnreadCountStateCopyWithImpl<UnreadCountState>(this as UnreadCountState, _$identity);
 
   @override
   bool operator ==(Object other) {
@@ -47,16 +46,14 @@ mixin _$UnreadCountState {
 
 /// @nodoc
 abstract mixin class $UnreadCountStateCopyWith<$Res> {
-  factory $UnreadCountStateCopyWith(
-          UnreadCountState value, $Res Function(UnreadCountState) _then) =
+  factory $UnreadCountStateCopyWith(UnreadCountState value, $Res Function(UnreadCountState) _then) =
       _$UnreadCountStateCopyWithImpl;
   @useResult
   $Res call({Statuses status, int count, Failure? error});
 }
 
 /// @nodoc
-class _$UnreadCountStateCopyWithImpl<$Res>
-    implements $UnreadCountStateCopyWith<$Res> {
+class _$UnreadCountStateCopyWithImpl<$Res> implements $UnreadCountStateCopyWith<$Res> {
   _$UnreadCountStateCopyWithImpl(this._self, this._then);
 
   final UnreadCountState _self;
@@ -248,9 +245,7 @@ extension UnreadCountStatePatterns on UnreadCountState {
 /// @nodoc
 
 class _UnreadCountState extends UnreadCountState {
-  const _UnreadCountState(
-      {this.status = Statuses.initial, this.count = 0, this.error})
-      : super._();
+  const _UnreadCountState({this.status = Statuses.initial, this.count = 0, this.error}) : super._();
 
   @override
   @JsonKey()
@@ -289,10 +284,8 @@ class _UnreadCountState extends UnreadCountState {
 }
 
 /// @nodoc
-abstract mixin class _$UnreadCountStateCopyWith<$Res>
-    implements $UnreadCountStateCopyWith<$Res> {
-  factory _$UnreadCountStateCopyWith(
-          _UnreadCountState value, $Res Function(_UnreadCountState) _then) =
+abstract mixin class _$UnreadCountStateCopyWith<$Res> implements $UnreadCountStateCopyWith<$Res> {
+  factory _$UnreadCountStateCopyWith(_UnreadCountState value, $Res Function(_UnreadCountState) _then) =
       __$UnreadCountStateCopyWithImpl;
   @override
   @useResult
@@ -300,8 +293,7 @@ abstract mixin class _$UnreadCountStateCopyWith<$Res>
 }
 
 /// @nodoc
-class __$UnreadCountStateCopyWithImpl<$Res>
-    implements _$UnreadCountStateCopyWith<$Res> {
+class __$UnreadCountStateCopyWithImpl<$Res> implements _$UnreadCountStateCopyWith<$Res> {
   __$UnreadCountStateCopyWithImpl(this._self, this._then);
 
   final _UnreadCountState _self;

@@ -12,6 +12,5 @@ class UnreadCountResponse extends BaseResponse<UnreadCountDto> {
     required super.message,
   });
 
-  factory UnreadCountResponse.fromJson(Map<String, dynamic> json) =>
-      _$UnreadCountResponseFromJson(json);
+  factory UnreadCountResponse.fromJson(Map<String, dynamic> json) => _$UnreadCountResponseFromJson(json);
 }

@@ -6,12 +6,10 @@ part of 'unread_count_dto.dart';
 // JsonSerializableGenerator
 // **************************************************************************
 
-UnreadCountDto _$UnreadCountDtoFromJson(Map<String, dynamic> json) =>
-    UnreadCountDto(
+UnreadCountDto _$UnreadCountDtoFromJson(Map<String, dynamic> json) => UnreadCountDto(
       unreadCount: (json['unread_count'] as num).toInt(),
     );
 
-Map<String, dynamic> _$UnreadCountDtoToJson(UnreadCountDto instance) =>
-    <String, dynamic>{
+Map<String, dynamic> _$UnreadCountDtoToJson(UnreadCountDto instance) => <String, dynamic>{
       'unread_count': instance.unreadCount,
     };

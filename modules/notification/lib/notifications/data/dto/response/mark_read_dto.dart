@@ -11,8 +11,7 @@ class MarkReadDto {
     this.readAt,
   });
 
-  factory MarkReadDto.fromJson(Map<String, dynamic> json) =>
-      _$MarkReadDtoFromJson(json);
+  factory MarkReadDto.fromJson(Map<String, dynamic> json) => _$MarkReadDtoFromJson(json);
 
   final String id;
   final bool isRead;

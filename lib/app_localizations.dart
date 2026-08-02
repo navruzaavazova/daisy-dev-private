@@ -11,6 +11,7 @@ import 'package:actions/actions.dart' as actions;
 import 'package:common_base/common_base.dart' as common;
 import 'package:ai_assistant/ai_assistant.dart' as ai;
 import 'package:reports/reports.dart' as report;
+import 'package:notification/notification.dart' as notification;
 import 'package:flutter/material.dart';
 
 class AppLocalizations {
@@ -30,6 +31,7 @@ class AppLocalizations {
     ...common.L10n.localizationsDelegates,
     ...ai.L10n.localizationsDelegates,
     ...report.L10n.localizationsDelegates,
+    ...notification.L10n.localizationsDelegates,
   ];
 
   static const List<Locale> supportedLocales = [
@@ -46,5 +48,6 @@ class AppLocalizations {
     ...common.L10n.supportedLocales,
     ...ai.L10n.supportedLocales,
     ...report.L10n.supportedLocales,
+    ...notification.L10n.supportedLocales,
   ];
 }

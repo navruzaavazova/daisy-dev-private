@@ -3,8 +3,7 @@ import 'package:network/network.dart';
 import 'package:notification/notification.dart';
 
 class NotificationsRemoteDataSource {
-  const NotificationsRemoteDataSource({required ApiService apiService})
-      : _apiService = apiService;
+  const NotificationsRemoteDataSource({required ApiService apiService}) : _apiService = apiService;
 
   final ApiService _apiService;
 

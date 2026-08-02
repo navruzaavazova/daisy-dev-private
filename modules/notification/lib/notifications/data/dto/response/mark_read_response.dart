@@ -12,6 +12,5 @@ class MarkReadResponse extends BaseResponse<MarkReadDto> {
     required super.message,
   });
 
-  factory MarkReadResponse.fromJson(Map<String, dynamic> json) =>
-      _$MarkReadResponseFromJson(json);
+  factory MarkReadResponse.fromJson(Map<String, dynamic> json) => _$MarkReadResponseFromJson(json);
 }

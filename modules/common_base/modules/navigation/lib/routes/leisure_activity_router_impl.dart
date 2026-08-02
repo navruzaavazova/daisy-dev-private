@@ -11,4 +11,9 @@ class LeisureActivityRouterImpl implements LeisureActivityRouter {
   void navigateToProfile(BuildContext context) => context.router.push(
         AccountOptionsScreenRoute(),
       );
+
+  @override
+  void navigateToNotifications(BuildContext context) => context.router.push(
+        NotificationsScreenRoute(),
+      );
 }

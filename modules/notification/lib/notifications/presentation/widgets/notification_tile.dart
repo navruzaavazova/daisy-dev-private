@@ -3,6 +3,10 @@ import 'package:flutter/material.dart';
 import 'package:intl/intl.dart';
 import 'package:notification/notification.dart';
 
+/// Карточка уведомления: сверху иконка и время, снизу заголовок и описание.
+///
+/// Контейнер повторяет `SessionCard` из leisure_relaxation, чтобы списки в
+/// разных модулях выглядели одинаково.
 class NotificationTile extends StatelessWidget {
   const NotificationTile({
     required this.notification,
@@ -16,68 +20,77 @@ class NotificationTile extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final colors = context.themes.colors;
-    final textStyles = context.themes.textStyles;
+    final textStyle = context.themes.textStyles.body;
+    final locale = context.notificationLocale;
+    final icon = Assets.icons;
+
     final createdAt = notification.createdAt;
+    final title = notification.title.trim();
+    final subtitle = notification.subtitle?.trim();
 
     return GestureDetector(
       onTap: onTap,
+      behavior: HitTestBehavior.opaque,
       child: CommonContainer(
-        borderRadius: 12.8.r,
         width: double.infinity,
-        borderColor: notification.isRead
-            ? colors.button.bgSecondary
-            : colors.button.bgPrimary,
-        bgColor: colors.button.bgSub,
+        borderRadius: 16.r,
+        // Непрочитанное выделяем зелёной рамкой; у прочитанного она прозрачная,
+        // как у SessionCard.
+        borderColor:
+            notification.isRead ? colors.colorTransparent.transparent : colors.containerColors.greenBorderColor,
+        bgColor: colors.bgColors.bgWhite,
         child: Padding(
           padding: EdgeInsets.symmetric(
             horizontal: 15.w,
-            vertical: 14.h,
+            vertical: 17.h,
           ),
-          child: Row(
+          child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
-            spacing: 12.w,
+            spacing: 8.h,
             children: [
-              Padding(
-                padding: EdgeInsets.only(top: 4.h),
-                child: Assets.icons.icBell.svg(
-                  width: 18.w,
-                  height: 18.h,
-                ),
-              ),
-              Expanded(
-                child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  spacing: 6.h,
-                  children: [
-                    Text(
-                      notification.title,
-                      style: textStyles.body.sbBody16,
-                    ),
-                    if (notification.subtitle case final subtitle?)
-                      Text(
-                        subtitle,
-                        style: textStyles.body.rBody14.copyWith(
-                          color: colors.textColors.textHintOldSilver,
-                        ),
-                      ),
-                    if (createdAt != null)
-                      Text(
+              Row(
+                children: [
+                  icon.icBell.svg(
+                    width: 17.w,
+                    height: 17.w,
+                  ),
+                  SizedBox(width: 6.w),
+                  if (createdAt != null)
+                    Expanded(
+                      child: Text(
                         DateFormat('HH:mm').format(createdAt.toLocal()),
-                        style: textStyles.body.rBody12.copyWith(
-                          color: colors.textColors.textHintOldSilver,
+                        maxLines: 1,
+                        overflow: TextOverflow.ellipsis,
+                        style: textStyle.sfLBody14.copyWith(
+                          color: colors.textColors.textStrong950,
                         ),
                       ),
-                  ],
-                ),
+                    )
+                  else
+                    const Spacer(),
+                  SizedBox(width: 8.w),
+                  Text(
+                    notification.isRead ? locale.read : locale.unread,
+                    maxLines: 1,
+                    overflow: TextOverflow.ellipsis,
+                    style: textStyle.cDMBody14.copyWith(
+                      color: notification.isRead ? colors.textColors.textGrey500 : colors.textColors.textBrand900,
+                    ),
+                  ),
+                ],
               ),
-              if (!notification.isRead)
-                Container(
-                  margin: EdgeInsets.only(top: 6.h),
-                  width: 8.w,
-                  height: 8.w,
-                  decoration: BoxDecoration(
-                    shape: BoxShape.circle,
-                    color: colors.button.bgPrimary,
+              if (title.isNotEmpty)
+                Text(
+                  title,
+                  style: textStyle.cDMBody16.copyWith(
+                    color: colors.textColors.textDark200,
+                  ),
+                ),
+              if (subtitle != null && subtitle.isNotEmpty)
+                Text(
+                  subtitle,
+                  style: textStyle.sfRBody14.copyWith(
+                    color: colors.textColors.textHintOldSilver,
                   ),
                 ),
             ],

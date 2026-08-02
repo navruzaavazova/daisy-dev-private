@@ -11,8 +11,7 @@ class PushNotificationDto {
     required this.platform,
   });
 
-  factory PushNotificationDto.fromJson(Map<String, dynamic> json) =>
-      _$PushNotificationDtoFromJson(json);
+  factory PushNotificationDto.fromJson(Map<String, dynamic> json) => _$PushNotificationDtoFromJson(json);
 
   final int id;
   final int user;

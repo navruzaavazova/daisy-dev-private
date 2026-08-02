@@ -8,8 +8,7 @@ class UnreadCountDto {
     required this.unreadCount,
   });
 
-  factory UnreadCountDto.fromJson(Map<String, dynamic> json) =>
-      _$UnreadCountDtoFromJson(json);
+  factory UnreadCountDto.fromJson(Map<String, dynamic> json) => _$UnreadCountDtoFromJson(json);
 
   final int unreadCount;
 }
