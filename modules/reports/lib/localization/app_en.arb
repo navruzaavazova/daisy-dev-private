@@ -1,6 +1,13 @@
 {
   "@@locale": "en",
   "historyReports": "History & Reports",
+  "reportFreeTitle": "This is a free account",
+  "reportFreeDescription": "Reports and data export are available with Daisy Pro.",
+  "reportTrialEndedTitle": "Your free trial has ended",
+  "reportTrialEndedDescription": "Subscribe to Daisy Pro to get your reports back.",
+  "reportUpgradeCta": "Upgrade to Pro",
+  "reportProTitle": "This is a paid account",
+  "reportProDescription": "Reports are coming soon.",
   "week": "Week",
   "month": "Month",
   "effiencyLevel": "Efficiency Level",

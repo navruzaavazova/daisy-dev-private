@@ -37,6 +37,8 @@ dependencies:
     path: ../notification/
   account:
     path: ../account
+  subscription:
+    path: ../subscription/
   leisure_relaxation:
     path: ../leisure_relaxation/
   flow_engine:

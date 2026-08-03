@@ -15,8 +15,7 @@ class AccountOptionsRouterImpl implements AccountOptionsRouter {
       );
 
   @override
-  void navigateToSubscriptionStatus(BuildContext context) =>
-      _openSubscription(context);
+  void navigateToSubscriptionStatus(BuildContext context) => _openSubscription(context);
 
   /// Pro → сразу Customer Center (управление подпиской), Free → промо-воронка
   /// Hello Daisy Pro. Статус берём из RevenueCat (источник правды).
@@ -25,6 +24,8 @@ class AccountOptionsRouterImpl implements AccountOptionsRouter {
 
     if (await service.isProActive()) {
       await service.presentCustomerCenter();
+      // В Customer Center можно отменить подписку — статус мог измениться.
+      refreshDaisyProStatus();
       return;
     }
 
@@ -39,8 +40,7 @@ class AccountOptionsRouterImpl implements AccountOptionsRouter {
       );
 
   @override
-  void navigateToHealthProvider(BuildContext context) =>
-      context.router.push(HealthProviderScreenRoute());
+  void navigateToHealthProvider(BuildContext context) => context.router.push(HealthProviderScreenRoute());
 
   @override
   void navigateToEditProfile(BuildContext context) {
@@ -53,6 +53,8 @@ class AccountOptionsRouterImpl implements AccountOptionsRouter {
   void navigateToSettings(BuildContext context) => context.router.push(SettingsScreenRoute());
 
   @override
-  void navigateToHelloDaisy(BuildContext context) =>
-      context.router.push(HelloDaisyProScreenRoute());
+  void navigateToReports(BuildContext context) => context.router.push(ReportScreenRoute());
+
+  @override
+  void navigateToHelloDaisy(BuildContext context) => context.router.push(HelloDaisyProScreenRoute());
 }

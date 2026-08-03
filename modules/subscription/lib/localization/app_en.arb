@@ -62,7 +62,37 @@
   "save": "Save",
   "status": "Status",
   "active": "Active!",
-  "home": "Home"
+  "home": "Home",
+  "expiringOn": "Expiring on {date}",
+  "@expiringOn": {
+    "description": "Subscription expiry line on the payment result screen",
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "renewingOn": "Renewing on {date}",
+  "@renewingOn": {
+    "description": "Next billing date on the payment result screen",
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "failed": "Failed!",
+  "tryAgain": "Try again",
+  "trialBadge": "Trial",
+  "trialBadgeDays": "Trial · {days}d",
+  "@trialBadgeDays": {
+    "description": "Pro badge during the free trial, with days left",
+    "placeholders": {
+      "days": {
+        "type": "int"
+      }
+    }
+  }
 
 
 

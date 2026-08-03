@@ -471,6 +471,42 @@ abstract class L10n {
   /// In en, this message translates to:
   /// **'Home'**
   String get home;
+
+  /// Subscription expiry line on the payment result screen
+  ///
+  /// In en, this message translates to:
+  /// **'Expiring on {date}'**
+  String expiringOn(String date);
+
+  /// Next billing date on the payment result screen
+  ///
+  /// In en, this message translates to:
+  /// **'Renewing on {date}'**
+  String renewingOn(String date);
+
+  /// No description provided for @failed.
+  ///
+  /// In en, this message translates to:
+  /// **'Failed!'**
+  String get failed;
+
+  /// No description provided for @tryAgain.
+  ///
+  /// In en, this message translates to:
+  /// **'Try again'**
+  String get tryAgain;
+
+  /// No description provided for @trialBadge.
+  ///
+  /// In en, this message translates to:
+  /// **'Trial'**
+  String get trialBadge;
+
+  /// Pro badge during the free trial, with days left
+  ///
+  /// In en, this message translates to:
+  /// **'Trial · {days}d'**
+  String trialBadgeDays(int days);
 }
 
 class _L10nDelegate extends LocalizationsDelegate<L10n> {

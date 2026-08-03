@@ -4,6 +4,7 @@ import 'package:subscription/subscription.dart';
 
 class PaymentFail extends StatelessWidget {
   const PaymentFail({super.key, required this.resultFunc});
+
   final VoidCallback resultFunc;
 
   @override
@@ -12,42 +13,47 @@ class PaymentFail extends StatelessWidget {
     final textStyle = context.themes.textStyles;
     final color = context.themes.colors;
     final image = Assets.images;
+
     return SafeArea(
       child: Padding(
-        padding: EdgeInsets.only(
-          top: 32.h,
-          left: 20.w,
-          right: 20.w,
-        ),
+        padding: EdgeInsets.symmetric(horizontal: 32.w),
         child: Column(
-          spacing: 27.h,
           children: [
+            const Spacer(),
             image.newAiPetal.image(
+              width: 240.w,
+              height: 240.h,
               fit: BoxFit.contain,
             ),
-            Padding(
-              padding: EdgeInsets.only(
-                top: 20.h,
-              ),
-              child: Text(
-                locale.subscriptionHasNotBeenActivated,
-                style: textStyle.heading.cDMHead24,
-                textAlign: TextAlign.center,
-              ),
+            SizedBox(height: 32.h),
+            Text(
+              locale.failed,
+              style: textStyle.heading.cDSBHead36,
+              textAlign: TextAlign.center,
             ),
+            SizedBox(height: 12.h),
+            Text(
+              locale.subscriptionHasNotBeenActivated,
+              style: textStyle.body.sfRBody16.copyWith(
+                color: color.textColors.textSub600,
+              ),
+              textAlign: TextAlign.center,
+            ),
+            const Spacer(),
             CustomButton(
               onPressed: resultFunc,
               borderRadius: 40.r,
-              buttonColor: color.button.bgSecondary,
+              buttonColor: color.bgColors.bgWhite,
               height: 71.h,
               width: double.infinity,
-              child: Text(
-                locale.home,
-                style: textStyle.body.mBody20.copyWith(
-                  color: color.textColors.textWarmBlack,
+              child: Center(
+                child: Text(
+                  locale.tryAgain,
+                  style: textStyle.body.sfMBody20,
                 ),
               ),
             ),
+            SizedBox(height: 24.h),
           ],
         ),
       ),

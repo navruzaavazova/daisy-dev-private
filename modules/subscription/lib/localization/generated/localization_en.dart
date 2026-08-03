@@ -207,4 +207,28 @@ class L10nEn extends L10n {
 
   @override
   String get home => 'Home';
+
+  @override
+  String expiringOn(String date) {
+    return 'Expiring on $date';
+  }
+
+  @override
+  String renewingOn(String date) {
+    return 'Renewing on $date';
+  }
+
+  @override
+  String get failed => 'Failed!';
+
+  @override
+  String get tryAgain => 'Try again';
+
+  @override
+  String get trialBadge => 'Trial';
+
+  @override
+  String trialBadgeDays(int days) {
+    return 'Trial · ${days}d';
+  }
 }

@@ -10,7 +10,9 @@ import 'package:flutter/material.dart';
 import 'package:main/main.dart';
 import 'package:network/network.dart';
 import 'package:notification/notification.dart';
-
+// Узкий импорт: полный barrel subscription экспортирует extension `appLocale`,
+// который конфликтует с одноимённым из account.
+import 'package:subscription/revenue_cat/revenue_cat.dart';
 
 const _hiddenMeetupStatuses = {'completed', 'deleted', 'cancelled'};
 
@@ -64,9 +66,7 @@ class _HomeScreenState extends State<HomeScreen> {
     // The name only tunes the model's tone — the greeting itself renders the
     // name from the profile bloc, so an unresolved profile is harmless here.
     final firstName = context.read<GetProfileInfoBloc>().state.profile?.firstName;
-    context
-        .read<HomeSummaryBloc>()
-        .add(LoadHomeSummary(firstName: firstName, force: force));
+    context.read<HomeSummaryBloc>().add(LoadHomeSummary(firstName: firstName, force: force));
   }
 
   /// Pull-to-refresh. `force` lets the user ask for freshly worded copy even
@@ -106,16 +106,12 @@ class _HomeScreenState extends State<HomeScreen> {
 
   void _loadCategoryStats() {
     final week = _thisWeek;
-    context
-        .read<CategoryStatsBloc>()
-        .add(SetCategoryStatsEvent(startTime: week.start, endTime: week.end));
+    context.read<CategoryStatsBloc>().add(SetCategoryStatsEvent(startTime: week.start, endTime: week.end));
   }
-
 
   void _loadProfile() {
     context.read<GetProfileInfoBloc>().add(SetGetProfileInfoEvent());
   }
-
 
   void _refreshOnReturn() {
     _loadProfile();
@@ -277,8 +273,8 @@ class _HomeScreenState extends State<HomeScreen> {
     final profilePhoto = profile?.profilePicture ?? '';
     final profileName = profile?.firstName ?? '';
 
-    final categoryStats = context.watch<CategoryStatsBloc>().state.categoryStats ??
-        const <CategoryStatsResponseModel>[];
+    final categoryStats =
+        context.watch<CategoryStatsBloc>().state.categoryStats ?? const <CategoryStatsResponseModel>[];
     final healthStat = _statFor(categoryStats, ['health', 'sport']);
     final relaxStat = _statFor(categoryStats, ['relax', 'leisure']);
 
@@ -292,56 +288,60 @@ class _HomeScreenState extends State<HomeScreen> {
     return Updater(
       onResume: _refreshOnReturn,
       child: Scaffold(
-          backgroundColor: color.bgColors.bgWeak50,
-          body: Padding(
-            padding: EdgeInsets.symmetric(horizontal: 24.w),
-            child: SafeArea(
-              bottom: false,
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: [
-                  Row(
-                    mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                    children: [
-                      CustomAvatar(
-                        size: 40.h,
-                        onTap: () => widget.router.navigateToAccount(context),
-                        imageUrl: profilePhoto,
-                      ),
-                      IconButton(
-                        onPressed: () {
-                          showDialog(
-                            fullscreenDialog: true,
-                            barrierColor: Colors.black.withValues(alpha: 0.6),
-                            context: context,
-                            builder: (context) => AIQuicker(
-                              goBack: () => widget.router.back(context),
-                              goVoice: () => widget.router.navigateToAssistant(context),
-                              goHealth: () => widget.router.navigateToHealth(
-                                context: context,
-                                isNewUser: false,
-                              ),
-                              goFinance: () =>
-                                  widget.router.navigateToFinanceAddGoal(context),
-                              goCategory: (category) => widget.router.navigateToInteractionCategory(
-                                context,
-                                category,
-                              ),
-                            ),
-                          );
-                        },
-                        icon: icon.dashMenu.svg(width: 24, height: 24),
-                      ),
-                    ],
-                  ),
-                  Expanded(
-                    child: Stack(
+        backgroundColor: color.bgColors.bgWeak50,
+        body: Padding(
+          padding: EdgeInsets.symmetric(horizontal: 24.w),
+          child: SafeArea(
+            bottom: false,
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Row(
+                  mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                  children: [
+                    Row(
+                      spacing: 8.w,
                       children: [
-                        RefreshIndicator(
-                          onRefresh: _onPullToRefresh,
-                          child: ListView(
-                            physics: const AlwaysScrollableScrollPhysics(),
-                            children: [
+                        CustomAvatar(
+                          size: 40.h,
+                          onTap: () => widget.router.navigateToAccount(context),
+                          imageUrl: profilePhoto,
+                        ),
+                        const ProBadge(),
+                      ],
+                    ),
+                    IconButton(
+                      onPressed: () {
+                        showDialog(
+                          fullscreenDialog: true,
+                          barrierColor: Colors.black.withValues(alpha: 0.6),
+                          context: context,
+                          builder: (context) => AIQuicker(
+                            goBack: () => widget.router.back(context),
+                            goVoice: () => widget.router.navigateToAssistant(context),
+                            goHealth: () => widget.router.navigateToHealth(
+                              context: context,
+                              isNewUser: false,
+                            ),
+                            goCategory: (category) => widget.router.navigateToInteractionCategory(
+                              context,
+                              category,
+                            ),
+                          ),
+                        );
+                      },
+                      icon: icon.dashMenu.svg(width: 24, height: 24),
+                    ),
+                  ],
+                ),
+                Expanded(
+                  child: Stack(
+                    children: [
+                      RefreshIndicator(
+                        onRefresh: _onPullToRefresh,
+                        child: ListView(
+                          physics: const AlwaysScrollableScrollPhysics(),
+                          children: [
                             Row(
                               spacing: 10.w,
                               children: [
@@ -407,8 +407,10 @@ class _HomeScreenState extends State<HomeScreen> {
                                 ),
                               ),
                             ),
-
-                            SizedBox(height: 12.h,),                            DashboardIndicatorButton(
+                            SizedBox(
+                              height: 12.h,
+                            ),
+                            DashboardIndicatorButton(
                               onPressed: () => widget.router.navigateToFamily(context),
                               percent: _familyPercent,
                               color: color.button.greenDash.withValues(alpha: 0.5),
@@ -444,10 +446,8 @@ class _HomeScreenState extends State<HomeScreen> {
                                 ),
                               ),
                             ),
-
                             SizedBox(height: 12.h),
                             DashboardIndicatorButton(
-
                               onPressed: () => widget.router.navigateToLeisure(context),
                               percent: _percentFor(relaxStat),
                               color: color.button.blueDash.withValues(alpha: 0.5),
@@ -463,51 +463,51 @@ class _HomeScreenState extends State<HomeScreen> {
                               ),
                             ),
                             SizedBox(height: 40.h),
-                            ],
-                          ),
+                          ],
                         ),
-                        Positioned(
-                          left: 0,
-                          right: 0,
-                          bottom: 0,
-                          child: IgnorePointer(
-                            child: ClipRect(
-                              child: BackdropFilter(
-                                filter: ImageFilter.blur(sigmaX: 12, sigmaY: 12),
-                                child: Container(
-                                  height: 70.h,
-                                  decoration: BoxDecoration(
-                                    gradient: LinearGradient(
-                                      begin: Alignment.topCenter,
-                                      end: Alignment.bottomCenter,
-                                      colors: [
-                                        Colors.white.withValues(alpha: 0.0),
-                                        Colors.white.withValues(alpha: 0.75),
-                                      ],
-                                    ),
+                      ),
+                      Positioned(
+                        left: 0,
+                        right: 0,
+                        bottom: 0,
+                        child: IgnorePointer(
+                          child: ClipRect(
+                            child: BackdropFilter(
+                              filter: ImageFilter.blur(sigmaX: 12, sigmaY: 12),
+                              child: Container(
+                                height: 70.h,
+                                decoration: BoxDecoration(
+                                  gradient: LinearGradient(
+                                    begin: Alignment.topCenter,
+                                    end: Alignment.bottomCenter,
+                                    colors: [
+                                      Colors.white.withValues(alpha: 0.0),
+                                      Colors.white.withValues(alpha: 0.75),
+                                    ],
                                   ),
                                 ),
                               ),
                             ),
                           ),
                         ),
-                      ],
-                    ),
+                      ),
+                    ],
                   ),
-                ],
-              ),
+                ),
+              ],
             ),
           ),
-          floatingActionButton: RoundButton(
-            onTap: () => widget.router.navigateToInteraction(context),
-            child: icon.icMic01.svg(
-              width: 18.w,
-              height: 18.h,
-              color: color.button.brandMain,
-            ),
-          ),
-          floatingActionButtonLocation: FloatingActionButtonLocation.endDocked,
         ),
+        floatingActionButton: RoundButton(
+          onTap: () => widget.router.navigateToInteraction(context),
+          child: icon.icMic01.svg(
+            width: 18.w,
+            height: 18.h,
+            color: color.button.brandMain,
+          ),
+        ),
+        floatingActionButtonLocation: FloatingActionButtonLocation.endDocked,
+      ),
     );
   }
 }

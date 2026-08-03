@@ -1,290 +1,115 @@
-import 'dart:io';
-
-import 'package:ai_assistant/ai_assistant.dart';
 import 'package:common_base/common_base.dart';
-import 'package:cross_file/cross_file.dart';
 import 'package:flutter/material.dart';
 import 'package:reports/reports.dart';
-import 'package:share_plus/share_plus.dart';
+// Узкий импорт: полный barrel subscription экспортирует extension `appLocale`.
+import 'package:subscription/revenue_cat/revenue_cat.dart';
 
-class ReportScreen extends StatefulWidget {
+/// Гейт по подписке для отчётов.
+///
+/// Free видит, что функция платная (и почему именно — просто бесплатный тариф
+/// или сгоревший триал), Pro/Trial — пока заглушку: сам отчёт лежит в
+/// [ReportContent] и включится, когда фича будет готова.
+class ReportScreen extends StatelessWidget {
   const ReportScreen({super.key, required this.router});
+
   final ReportRouter router;
 
   @override
-  State<ReportScreen> createState() => _ReportScreenState();
+  Widget build(BuildContext context) {
+    final colors = context.themes.colors;
+
+    return BlocBuilder<RevenueCatBloc, RevenueCatState>(
+      buildWhen: (previous, current) => previous.plan != current.plan || previous.status != current.status,
+      builder: (context, state) {
+        if (state.status == Statuses.initial) {
+          return Scaffold(
+            backgroundColor: colors.bgColors.bgDeepJungleGreen,
+            body: Center(
+              child: CircularProgressIndicator(color: colors.button.bgSecondary),
+            ),
+          );
+        }
+
+        return _ReportPlaceholder(plan: state.plan);
+      },
+    );
+  }
 }
 
-class _ReportScreenState extends State<ReportScreen> {
-  @override
-  void initState() {
-    super.initState();
-    context.read<CreateReportBloc>().add(
-          SetCreateReportEvent(
-            period: periodSelected,
-          ),
-        );
-  }
+class _ReportPlaceholder extends StatelessWidget {
+  const _ReportPlaceholder({required this.plan});
 
-  int categorySelected = 1;
-  PeriodEnum periodSelected = PeriodEnum.week;
+  final ProStatus plan;
+
   @override
   Widget build(BuildContext context) {
-    final color = context.themes.colors;
-    final textStyle = context.themes.textStyles;
+    final colors = context.themes.colors;
+    final textStyles = context.themes.textStyles;
     final locale = context.reportsLocale;
+    final icons = Assets.icons;
+
+    final isPro = plan.isPro;
+    final title = switch ((isPro, plan.trialExpired)) {
+      (true, _) => locale.reportProTitle,
+      (false, true) => locale.reportTrialEndedTitle,
+      (false, false) => locale.reportFreeTitle,
+    };
+    final description = switch ((isPro, plan.trialExpired)) {
+      (true, _) => locale.reportProDescription,
+      (false, true) => locale.reportTrialEndedDescription,
+      (false, false) => locale.reportFreeDescription,
+    };
+
     return Scaffold(
-      backgroundColor: color.bgColors.bgDeepJungleGreen,
-      body: Padding(
-        padding: EdgeInsets.symmetric(
-          vertical: 10.h,
-          horizontal: 10.w,
-        ),
-        child: SingleChildScrollView(
+      backgroundColor: colors.bgColors.bgDeepJungleGreen,
+      appBar: MainTopBar(title: locale.historyReports),
+      body: SafeArea(
+        child: Padding(
+          padding: EdgeInsets.symmetric(horizontal: 32.w),
           child: Column(
-            spacing: 10.h,
-            mainAxisAlignment: MainAxisAlignment.start,
-            crossAxisAlignment: CrossAxisAlignment.start,
+            mainAxisAlignment: MainAxisAlignment.center,
             children: [
-              Padding(
-                padding: EdgeInsets.only(
-                  top: 10.h,
-                ),
-                child: ReportSegmentedController(
-                  selectedSegment: periodSelected.name,
-                  segment1: locale.week,
-                  segment2: locale.month,
-                  onSegmentChosen: (value) {
-                    setState(() {
-                      periodSelected = value.toConvertPeriod;
-                      context.read<CreateReportBloc>().add(
-                            SetCreateReportEvent(
-                              period: value.toConvertPeriod,
-                            ),
-                          );
-                    });
-                  },
-                  height: 31.h,
+              (isPro ? icons.aiReports : icons.iconLock).svg(
+                width: 72.w,
+                height: 72.h,
+              ),
+              SizedBox(height: 24.h),
+              Text(
+                title,
+                textAlign: TextAlign.center,
+                style: textStyles.body.cDSBBody24.copyWith(
+                  color: colors.textColors.textWhite,
                 ),
               ),
-              CircleMenu(
-                selectedIndex: categorySelected,
-                onSelected: (index) => setState(() => categorySelected = index),
+              SizedBox(height: 12.h),
+              Text(
+                description,
+                textAlign: TextAlign.center,
+                style: textStyles.body.sfRBody16.copyWith(
+                  color: colors.textColors.textWhite.withValues(alpha: 0.7),
+                ),
               ),
-              BlocBuilder<CreateReportBloc, CreateReportState>(
-                builder: (context, state) {
-                  if (state.status.isError) {
-                    return Center(
-                      child: Text(
-                        'Error with loading data',
-                        style: textStyle.body.rBody14
-                            .copyWith(color: color.textColors.textWhite),
+              if (!isPro) ...[
+                SizedBox(height: 32.h),
+                CustomButton(
+                  onPressed: () => openDaisySubscription(context),
+                  borderRadius: 15.r,
+                  buttonColor: colors.button.bgPrimary,
+                  height: 54.h,
+                  width: double.infinity,
+                  child: Center(
+                    child: Text(
+                      locale.reportUpgradeCta,
+                      style: textStyles.body.sfMBody20.copyWith(
+                        color: colors.textColors.textWarmBlack,
                       ),
-                    );
-                  } else if (state.status.isSuccess) {
-                    final reports = state.reports ?? [];
-                    final selectedReport = reports.firstWhere(
-                      (r) =>
-                          r.categoryId ==
-                          categorySelected, // fallback на первый элемент
-                    );
-                    return Column(
-                      spacing: 10.h,
-                      mainAxisAlignment: MainAxisAlignment.start,
-                      crossAxisAlignment: CrossAxisAlignment.start,
-                      children: [
-                        // Общий процент
-                        CommonContainer(
-                          borderRadius: 15.r,
-                          borderColor: color.containerColors.greenBorderColor
-                              .withValues(alpha: 0.7),
-                          bgColor: color.containerColors.bgColor,
-                          child: PercentageLevel(
-                            percentage: selectedReport.percentage.toDouble(),
-                          ),
-                        ),
-
-                        Padding(
-                          padding: EdgeInsets.only(
-                            top: 5.h,
-                            left: 10.w,
-                          ),
-                          child: Text(
-                            "${locale.subCategories} ${selectedReport.categoryName}:",
-                            style: textStyle.body.sbBody14,
-                          ),
-                        ),
-
-                        // Сабкатегории
-                        if (selectedReport.subcategories.isNotEmpty)
-                          ...selectedReport.subcategories.map(
-                            (sub) => CommonContainer(
-                              borderRadius: 15.r,
-                              borderColor: color
-                                  .containerColors.greenBorderColor
-                                  .withValues(alpha: 0.7),
-                              bgColor: color.containerColors.bgColor,
-                              child: SubCategoryData(
-                                title: sub.subcategoryName,
-                                percentage:
-                                    sub.distributionPercentage.toString(),
-                              ),
-                            ),
-                          )
-                        else
-                          Text(
-                            "No data",
-                            style: textStyle.body.rBody14
-                                .copyWith(color: color.textColors.textWhite),
-                          ),
-
-                        // Время
-                        CommonContainer(
-                          borderRadius: 15.r,
-                          borderColor: color.containerColors.greenBorderColor
-                              .withValues(alpha: 0.7),
-                          bgColor: color.containerColors.bgColor,
-                          child: TimeLevel(
-                            duration:
-                                "${selectedReport.actualHours.toStringAsFixed(0)}h",
-                          ),
-                        ),
-
-                        // Рекомендация
-                        if (selectedReport.aiInsights.isNotEmpty)
-                          HistoryAnalysis(
-                            isLoading: false,
-                            analysisText:
-                                selectedReport.aiInsights.first.recommendation,
-                          )
-                        else
-                          HistoryAnalysis(
-                            isLoading: false,
-                            analysisText: 'No Recommendation',
-                          ),
-                      ],
-                    );
-                  }
-                  return Center(
-                    child: CircularProgressIndicator(
-                      color: color.button.bgSecondary,
-                    ),
-                  );
-                },
-              ),
-              SizedBox(height: 20.h),
-              Center(
-                child: PdfDownloadButton(
-                  onPressed: () async {
-                    // Show filter dialog
-                    final result = await showDialog<Map<String, dynamic>>(
-                      context: context,
-                      builder: (context) => PdfExportFilterDialog(
-                        currentCategoryId: categorySelected,
-                        currentPeriod: periodSelected,
-                      ),
-                    );
-
-                    if (result == null || !context.mounted) return;
-
-                    final exportAll = result['exportAll'] as bool;
-                    final selectedPeriod = result['period'] as PeriodEnum;
-
-                    try {
-                      // Fetch reports for selected period if different
-                      if (selectedPeriod != periodSelected) {
-                        context.read<CreateReportBloc>().add(
-                              SetCreateReportEvent(period: selectedPeriod),
-                            );
-                        // Wait a bit for the data to load
-                        await Future.delayed(const Duration(milliseconds: 500));
-                      }
-
-                      final reports =
-                          context.read<CreateReportBloc>().state.reports ?? [];
-
-                      if (reports.isEmpty) {
-                        if (context.mounted) {
-                          ScaffoldMessenger.of(context).showSnackBar(
-                            const SnackBar(
-                              content: Text('No reports available'),
-                              backgroundColor: Colors.orange,
-                            ),
-                          );
-                        }
-                        return;
-                      }
-
-                      final pdfService = PdfGeneratorServiceImpl();
-                      final File pdfFile;
-
-                      if (exportAll) {
-                        // Generate PDF for all categories
-                        pdfFile = await pdfService.generateMultipleReportsPdf(
-                          reports,
-                          selectedPeriod,
-                        );
-                      } else {
-                        // Generate PDF for current category only
-                        final selectedReport = reports.firstWhere(
-                          (r) => r.categoryId == categorySelected,
-                        );
-                        pdfFile =
-                            await pdfService.generateReportPdf(selectedReport);
-                      }
-
-                      // Share PDF using share_plus
-                      if (context.mounted) {
-                        await Share.shareXFiles(
-                          [XFile(pdfFile.path)],
-                          subject: exportAll
-                              ? 'Complete Report - All Categories'
-                              : 'Report: ${reports.firstWhere((r) => r.categoryId == categorySelected).categoryName}',
-                        );
-                      }
-                    } catch (e) {
-                      if (context.mounted) {
-                        ScaffoldMessenger.of(context).showSnackBar(
-                          SnackBar(
-                            content: Text('Error generating PDF: $e'),
-                            backgroundColor: Colors.red,
-                          ),
-                        );
-                      }
-                    }
-                  },
-                ),
-              ),
-              SizedBox(height: 10.h),
-              Center(
-                child: GestureDetector(
-                  onTap: () {},
-                  child: Text(
-                    locale.history,
-                    style: textStyle.body.rBody14.copyWith(
-                      color: color.textColors.textWhite,
-                      decoration: TextDecoration.underline,
-                      decorationColor: color.textColors.textWhite,
                     ),
                   ),
                 ),
-              ),
-              SizedBox(height: 60.h),
+              ],
             ],
           ),
-
-          // 4. DEFAULT (нет данных и не loading/error)
         ),
-      ),
-      bottomSheet: Container(
-        color: color.bgColors.bgDeepJungleGreen,
-        padding: EdgeInsets.only(
-          left: 10.w,
-          right: 10.w,
-          top: 5.h,
-          bottom: 20.h,
-        ),
-        child: const AssistantTextField(),
       ),
     );
   }

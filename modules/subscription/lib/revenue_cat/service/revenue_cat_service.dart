@@ -7,7 +7,7 @@ import 'package:subscription/revenue_cat/domain/models/models.dart';
 
 /// ID entitlement-а из дашборда RevenueCat (Project settings -> Entitlements),
 /// который открывает Pro-доступ. Должен совпадать с идентификатором в дашборде.
-const String kProEntitlementId = 'daisy_subscription_ios';
+const String kProEntitlementId = 'Daisy AI Pro';
 
 abstract interface class RevenueCatService {
   /// Инициализация SDK. Вызывается один раз при старте приложения.
@@ -20,6 +20,13 @@ abstract interface class RevenueCatService {
   /// Активен ли Pro (подписка или триал).
   Future<bool> isProActive();
 
+  /// Полный статус: тир, срок, автопродление, признак сгоревшего триала.
+  Future<ProStatus> currentProStatus();
+
+  /// То же, но со сбросом кэша CustomerInfo — сразу после покупки SDK ещё
+  /// отдаёт старое значение (особенно в sandbox).
+  Future<ProStatus> refreshProStatus();
+
   /// Офферинги (пейволы) из дашборда RevenueCat.
   Future<Offerings> getOfferings();
 
@@ -27,7 +34,10 @@ abstract interface class RevenueCatService {
   Future<CustomerInfo> purchase(Package package);
 
   /// Восстановление покупок (обязательная кнопка для ревью Apple).
-  Future<CustomerInfo> restorePurchases();
+  ///
+  /// На нативном пейволе и в Customer Center RevenueCat делает restore сам.
+  /// Этот метод — для кастомного UI. Возвращает null, если SDK не сконфигурирован.
+  Future<CustomerInfo?> restorePurchases();
 
   /// Нативный RevenueCat Customer Center: управление подпиской, отмена,
   /// восстановление. Показывается уже-подписчику (Pro).
@@ -40,7 +50,7 @@ abstract interface class RevenueCatService {
   });
 
   /// Обновления статуса подписчика (покупка, продление, отмена).
-  Stream<CustomerInfo> get customerInfoUpdates;
+  Stream<ProStatus> get proStatusUpdates;
 
   /// Привязать RevenueCat-подписчика к id пользователя нашего бэкенда.
   Future<void> logIn(String appUserId);
@@ -55,7 +65,7 @@ class RevenueCatServiceImpl implements RevenueCatService {
   final String _apiKey;
   bool _configured = false;
 
-  final StreamController<CustomerInfo> _customerInfoController = StreamController<CustomerInfo>.broadcast();
+  final StreamController<ProStatus> _proStatusController = StreamController<ProStatus>.broadcast();
 
   @override
   bool get isConfigured => _configured;
@@ -78,15 +88,80 @@ class RevenueCatServiceImpl implements RevenueCatService {
     final configuration = PurchasesConfiguration(_apiKey)..appUserID = appUserId;
     await Purchases.configure(configuration);
 
-    Purchases.addCustomerInfoUpdateListener(_customerInfoController.add);
+    Purchases.addCustomerInfoUpdateListener((info) {
+      _logEntitlements(info, source: 'listener');
+      _proStatusController.add(_mapStatus(info));
+    });
     _configured = true;
   }
 
   @override
-  Future<bool> isProActive() async {
-    if (!_configured) return false;
+  Future<bool> isProActive() async => (await currentProStatus()).isPro;
+
+  @override
+  Future<ProStatus> currentProStatus() async {
+    if (!_configured) return ProStatus.free;
     final info = await Purchases.getCustomerInfo();
-    return info.entitlements.active.containsKey(kProEntitlementId);
+    _logEntitlements(info, source: 'current');
+    return _mapStatus(info);
+  }
+
+  @override
+  Future<ProStatus> refreshProStatus() async {
+    if (!_configured) return ProStatus.free;
+    // Сразу после покупки закэшированный CustomerInfo ещё старый — в sandbox
+    // это и есть причина «оплатил, а статус Free».
+    await Purchases.invalidateCustomerInfoCache();
+    final info = await Purchases.getCustomerInfo();
+    _logEntitlements(info, source: 'refresh');
+    return _mapStatus(info);
+  }
+
+  ProStatus _mapStatus(CustomerInfo info) {
+    final active = info.entitlements.active[kProEntitlementId];
+    if (active != null) {
+      return ProStatus(
+        tier: active.periodType == PeriodType.trial ? PlanTier.trial : PlanTier.pro,
+        expiresAt: _parseDate(active.expirationDate),
+        willRenew: active.willRenew,
+      );
+    }
+
+    // Истёкшие entitlement-ы остаются в `all` — только оттуда и можно узнать,
+    // что триал был и сгорел, а не «пользователь никогда не платил».
+    final past = info.entitlements.all[kProEntitlementId];
+    return ProStatus(
+      trialExpired: past != null && past.periodType == PeriodType.trial,
+      expiresAt: _parseDate(past?.expirationDate),
+    );
+  }
+
+  DateTime? _parseDate(String? raw) {
+    if (raw == null) return null;
+    return DateTime.tryParse(raw)?.toLocal();
+  }
+
+  /// Единственный способ сверить [kProEntitlementId] с дашбордом: в репозитории
+  /// эта константа больше нигде не встречается. Если подписка активна, а ключ
+  /// другой — статус навсегда останется Free, и об этом кричит MISMATCH.
+  void _logEntitlements(CustomerInfo info, {required String source}) {
+    if (!kDebugMode) return;
+
+    final active = info.entitlements.active;
+    final pro = active[kProEntitlementId];
+    debugPrint(
+      '[RevenueCat/$source] expecting="$kProEntitlementId" '
+      'active=${active.keys.toList()} all=${info.entitlements.all.keys.toList()} '
+      'periodType=${pro?.periodType} expirationDate=${pro?.expirationDate} '
+      'willRenew=${pro?.willRenew} appUserId=${info.originalAppUserId}',
+    );
+
+    if (active.isNotEmpty && !active.containsKey(kProEntitlementId)) {
+      debugPrint(
+        '[RevenueCat] MISMATCH: подписка активна, но id entitlement-а не совпадает '
+        'с kProEntitlementId — проверь дашборд (Project settings -> Entitlements).',
+      );
+    }
   }
 
   @override
@@ -101,7 +176,10 @@ class RevenueCatServiceImpl implements RevenueCatService {
   }
 
   @override
-  Future<CustomerInfo> restorePurchases() => Purchases.restorePurchases();
+  Future<CustomerInfo?> restorePurchases() async {
+    if (!_configured) return null;
+    return Purchases.restorePurchases();
+  }
 
   @override
   Future<void> presentCustomerCenter() async {
@@ -135,7 +213,7 @@ class RevenueCatServiceImpl implements RevenueCatService {
       };
 
   @override
-  Stream<CustomerInfo> get customerInfoUpdates => _customerInfoController.stream;
+  Stream<ProStatus> get proStatusUpdates => _proStatusController.stream;
 
   @override
   Future<void> logIn(String appUserId) async {

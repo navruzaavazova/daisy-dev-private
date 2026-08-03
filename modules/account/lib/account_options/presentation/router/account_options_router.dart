@@ -16,4 +16,7 @@ abstract class AccountOptionsRouter {
   void navigateToEditProfile(BuildContext context);
 
   void navigateToSettings(BuildContext context);
+
+  /// Отчёты и экспорт данных — платная функция, гейт живёт внутри экрана.
+  void navigateToReports(BuildContext context);
 }

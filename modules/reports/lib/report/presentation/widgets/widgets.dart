@@ -3,6 +3,7 @@ export 'history_analysis.dart';
 export 'pdf_download_button.dart';
 export 'pdf_export_filter_dialog.dart';
 export 'percentage_level.dart';
+export 'report_content.dart';
 export 'report_segmented_controller.dart';
 export 'statistics_level.dart';
 export 'sub_category_data.dart';

@@ -4,8 +4,10 @@ part of 'revenue_cat_bloc.dart';
 abstract class RevenueCatState with _$RevenueCatState {
   const factory RevenueCatState({
     @Default(Statuses.initial) Statuses status,
-    @Default(false) bool isPro,
+    @Default(ProStatus.free) ProStatus plan,
     Failure? error,
   }) = _RevenueCatState;
   const RevenueCatState._();
+
+  bool get isPro => plan.isPro;
 }

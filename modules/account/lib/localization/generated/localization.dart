@@ -94,6 +94,84 @@ abstract class L10n {
   /// A list of this localizations delegate's supported locales.
   static const List<Locale> supportedLocales = <Locale>[Locale('en')];
 
+  /// No description provided for @planFree.
+  ///
+  /// In en, this message translates to:
+  /// **'Free'**
+  String get planFree;
+
+  /// Subscription row subtitle during a free trial
+  ///
+  /// In en, this message translates to:
+  /// **'Trial · ends {date}'**
+  String planTrialEnds(String date);
+
+  /// No description provided for @planTrialEnded.
+  ///
+  /// In en, this message translates to:
+  /// **'Trial ended'**
+  String get planTrialEnded;
+
+  /// Subscription row subtitle for an auto-renewing Pro plan
+  ///
+  /// In en, this message translates to:
+  /// **'Pro · renews {date}'**
+  String planRenews(String date);
+
+  /// Subscription row subtitle for a cancelled Pro plan still in its paid period
+  ///
+  /// In en, this message translates to:
+  /// **'Pro · ends {date}'**
+  String planEnds(String date);
+
+  /// No description provided for @planPro.
+  ///
+  /// In en, this message translates to:
+  /// **'Pro'**
+  String get planPro;
+
+  /// No description provided for @exportFreeTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'This is a free account'**
+  String get exportFreeTitle;
+
+  /// No description provided for @exportFreeDescription.
+  ///
+  /// In en, this message translates to:
+  /// **'Data export is available with Daisy Pro.'**
+  String get exportFreeDescription;
+
+  /// No description provided for @exportTrialEndedTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Your free trial has ended'**
+  String get exportTrialEndedTitle;
+
+  /// No description provided for @exportTrialEndedDescription.
+  ///
+  /// In en, this message translates to:
+  /// **'Subscribe to Daisy Pro to keep exporting your data.'**
+  String get exportTrialEndedDescription;
+
+  /// No description provided for @exportUpgradeCta.
+  ///
+  /// In en, this message translates to:
+  /// **'Upgrade to Pro'**
+  String get exportUpgradeCta;
+
+  /// No description provided for @exportProTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'This is a paid account'**
+  String get exportProTitle;
+
+  /// No description provided for @exportProDescription.
+  ///
+  /// In en, this message translates to:
+  /// **'Data export is coming soon.'**
+  String get exportProDescription;
+
   /// No description provided for @language.
   ///
   /// In en, this message translates to:

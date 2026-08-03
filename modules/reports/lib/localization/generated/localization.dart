@@ -100,6 +100,48 @@ abstract class L10n {
   /// **'History & Reports'**
   String get historyReports;
 
+  /// No description provided for @reportFreeTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'This is a free account'**
+  String get reportFreeTitle;
+
+  /// No description provided for @reportFreeDescription.
+  ///
+  /// In en, this message translates to:
+  /// **'Reports and data export are available with Daisy Pro.'**
+  String get reportFreeDescription;
+
+  /// No description provided for @reportTrialEndedTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Your free trial has ended'**
+  String get reportTrialEndedTitle;
+
+  /// No description provided for @reportTrialEndedDescription.
+  ///
+  /// In en, this message translates to:
+  /// **'Subscribe to Daisy Pro to get your reports back.'**
+  String get reportTrialEndedDescription;
+
+  /// No description provided for @reportUpgradeCta.
+  ///
+  /// In en, this message translates to:
+  /// **'Upgrade to Pro'**
+  String get reportUpgradeCta;
+
+  /// No description provided for @reportProTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'This is a paid account'**
+  String get reportProTitle;
+
+  /// No description provided for @reportProDescription.
+  ///
+  /// In en, this message translates to:
+  /// **'Reports are coming soon.'**
+  String get reportProDescription;
+
   /// No description provided for @week.
   ///
   /// In en, this message translates to:

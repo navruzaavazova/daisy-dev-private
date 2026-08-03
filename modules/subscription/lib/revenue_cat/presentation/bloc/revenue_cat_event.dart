@@ -14,7 +14,14 @@ class _UserSessionChanged extends RevenueCatEvent {
 
 /// Внутренний: пришло обновление статуса подписчика от SDK.
 class _ProStatusChanged extends RevenueCatEvent {
-  const _ProStatusChanged({required this.isPro});
+  const _ProStatusChanged({required this.plan});
 
-  final bool isPro;
+  final ProStatus plan;
+}
+
+/// Публичный: перепроверить статус. Дёргается после нативных экранов
+/// RevenueCat (пейвол, Customer Center) — они меняют подписку, а пуш
+/// CustomerInfo в sandbox приходит с задержкой либо не приходит вовсе.
+class RevenueCatRefreshRequested extends RevenueCatEvent {
+  const RevenueCatRefreshRequested();
 }

@@ -14,6 +14,29 @@ class L10nEn extends L10n {
   String get historyReports => 'History & Reports';
 
   @override
+  String get reportFreeTitle => 'This is a free account';
+
+  @override
+  String get reportFreeDescription =>
+      'Reports and data export are available with Daisy Pro.';
+
+  @override
+  String get reportTrialEndedTitle => 'Your free trial has ended';
+
+  @override
+  String get reportTrialEndedDescription =>
+      'Subscribe to Daisy Pro to get your reports back.';
+
+  @override
+  String get reportUpgradeCta => 'Upgrade to Pro';
+
+  @override
+  String get reportProTitle => 'This is a paid account';
+
+  @override
+  String get reportProDescription => 'Reports are coming soon.';
+
+  @override
   String get week => 'Week';
 
   @override
