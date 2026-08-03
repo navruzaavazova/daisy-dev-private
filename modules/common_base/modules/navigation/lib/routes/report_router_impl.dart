@@ -13,6 +13,8 @@ class ReportRouterImpl implements ReportRouter {
   }
 
   @override
-  void navigateToProfile(BuildContext context) =>
-      context.router.push(AccountOptionsScreenRoute());
+  void navigateToProfile(BuildContext context) => context.router.push(AccountOptionsScreenRoute());
+
+  @override
+  void navigateToHome(BuildContext context) => context.router.replaceAll([HomeScreenRoute(skipVerify: true)]);
 }

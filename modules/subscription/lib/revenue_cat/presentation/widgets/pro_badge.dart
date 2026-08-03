@@ -54,7 +54,13 @@ class ProBadge extends StatelessWidget {
         return GestureDetector(
           behavior: HitTestBehavior.opaque,
           onTap: onTap ?? () => openDaisySubscription(context),
-          child: badge,
+          child:CommonContainer(
+            bgColor: colors.bgColors.bgSub,
+            borderRadius: 20.r,
+            borderColor: colors.bgColors.bgWhite,
+            width: 50.w,
+            height: 24.h,
+            child: Center(child: badge)),
         );
       },
     );

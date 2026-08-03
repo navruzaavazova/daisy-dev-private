@@ -13,6 +13,7 @@ class ProStatus {
     this.expiresAt,
     this.willRenew = false,
     this.trialExpired = false,
+    this.hadAccess = false,
   });
 
   static const ProStatus free = ProStatus();
@@ -29,6 +30,10 @@ class ProStatus {
 
   /// Триал был и закончился без оплаты. Актуально только при [PlanTier.free].
   final bool trialExpired;
+
+  /// Доступ когда-то был — триал или платная подписка — и сейчас его нет.
+  /// Отличает «отвалившегося» от того, кто вообще ни разу не подписывался.
+  final bool hadAccess;
 
   bool get isPro => tier != PlanTier.free;
 
@@ -52,12 +57,13 @@ class ProStatus {
           other.tier == tier &&
           other.expiresAt == expiresAt &&
           other.willRenew == willRenew &&
-          other.trialExpired == trialExpired;
+          other.trialExpired == trialExpired &&
+          other.hadAccess == hadAccess;
 
   @override
-  int get hashCode => Object.hash(tier, expiresAt, willRenew, trialExpired);
+  int get hashCode => Object.hash(tier, expiresAt, willRenew, trialExpired, hadAccess);
 
   @override
   String toString() => 'ProStatus(tier: $tier, expiresAt: $expiresAt, '
-      'willRenew: $willRenew, trialExpired: $trialExpired)';
+      'willRenew: $willRenew, trialExpired: $trialExpired, hadAccess: $hadAccess)';
 }

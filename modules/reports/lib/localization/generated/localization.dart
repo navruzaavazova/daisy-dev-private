@@ -100,47 +100,47 @@ abstract class L10n {
   /// **'History & Reports'**
   String get historyReports;
 
-  /// No description provided for @reportFreeTitle.
+  /// No description provided for @reportsTitle.
   ///
   /// In en, this message translates to:
-  /// **'This is a free account'**
-  String get reportFreeTitle;
+  /// **'Reports'**
+  String get reportsTitle;
 
-  /// No description provided for @reportFreeDescription.
+  /// No description provided for @reportsWelcomeTitle.
   ///
   /// In en, this message translates to:
-  /// **'Reports and data export are available with Daisy Pro.'**
-  String get reportFreeDescription;
+  /// **'Welcome to Daisy Reports'**
+  String get reportsWelcomeTitle;
 
-  /// No description provided for @reportTrialEndedTitle.
+  /// No description provided for @reportsWelcomeDescription.
   ///
   /// In en, this message translates to:
-  /// **'Your free trial has ended'**
-  String get reportTrialEndedTitle;
+  /// **'Daisy Reports are vital for your well-being. They help track relaxation, reduce stress, and enhance mental clarity. By focusing on leisure, you can improve your focus and overall quality of life.'**
+  String get reportsWelcomeDescription;
 
-  /// No description provided for @reportTrialEndedDescription.
+  /// No description provided for @unlockReportsTitle.
   ///
   /// In en, this message translates to:
-  /// **'Subscribe to Daisy Pro to get your reports back.'**
-  String get reportTrialEndedDescription;
+  /// **'Unlock Reports'**
+  String get unlockReportsTitle;
 
-  /// No description provided for @reportUpgradeCta.
+  /// No description provided for @unlockReportsSubtitle.
   ///
   /// In en, this message translates to:
-  /// **'Upgrade to Pro'**
-  String get reportUpgradeCta;
+  /// **'Available with Daisy Pro'**
+  String get unlockReportsSubtitle;
 
-  /// No description provided for @reportProTitle.
+  /// No description provided for @unlockReportsDescription.
   ///
   /// In en, this message translates to:
-  /// **'This is a paid account'**
-  String get reportProTitle;
+  /// **'Upgrade to the premium version of Daisy to seamlessly connect with your favorite fitness devices like Apple Watch, Whoop, and Garmin. Enjoy enhanced features and better data syncing!'**
+  String get unlockReportsDescription;
 
-  /// No description provided for @reportProDescription.
+  /// No description provided for @subscribeCta.
   ///
   /// In en, this message translates to:
-  /// **'Reports are coming soon.'**
-  String get reportProDescription;
+  /// **'Subscribe'**
+  String get subscribeCta;
 
   /// No description provided for @week.
   ///

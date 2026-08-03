@@ -84,16 +84,7 @@ class _SubscriptionStatusScreenState extends State<SubscriptionStatusScreen> {
       backgroundColor: color.bgColors.bgSub,
       appBar: MainTopBar(
         title: locale.plans,
-        icon: Padding(
-          padding: const EdgeInsets.symmetric(
-            horizontal: 14.5,
-            vertical: 14.5,
-          ),
-          child: icon.icShare.svg(
-            height: 24.h,
-            width: 24.w,
-          ),
-        ),
+        
       ),
       body: SafeArea(
         child: Column(

@@ -132,6 +132,9 @@ class RevenueCatServiceImpl implements RevenueCatService {
     final past = info.entitlements.all[kProEntitlementId];
     return ProStatus(
       trialExpired: past != null && past.periodType == PeriodType.trial,
+      // Запись в `all` без активности = доступ был и кончился, неважно чем он
+      // был — триалом или оплаченной подпиской.
+      hadAccess: past != null,
       expiresAt: _parseDate(past?.expirationDate),
     );
   }
