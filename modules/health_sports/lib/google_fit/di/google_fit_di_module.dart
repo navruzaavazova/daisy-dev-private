@@ -2,6 +2,7 @@ import 'package:actions/actions.dart';
 import 'package:common_base/common_base.dart';
 import 'package:health_sports/health_sports.dart';
 import 'package:network/network.dart';
+import 'package:talker/talker.dart';
 
 class GoogleFitDiModule extends BaseDiModule {
   const GoogleFitDiModule();
@@ -41,14 +42,35 @@ class GoogleFitDiModule extends BaseDiModule {
       );
     }
 
+    // Именованная регистрация: движок синка один на оба источника, различить
+    // google-инстанс от apple-инстанса по типу нельзя.
+    if (!getIt.isRegistered<HealthBackendSyncService>(
+      instanceName: HealthSyncInstance.google,
+    )) {
+      getIt.registerFactory<HealthBackendSyncService>(
+        () => HealthBackendSyncService(
+          source: GoogleFitSyncSource(service: getIt<GoogleFitService>()),
+          store: HealthSyncStore(
+            localStorage: getIt<LocalStorage>(),
+            storageKey: LocalStorageKey.googleFitSyncState,
+          ),
+          createActivityUseCase: getIt<CreateActivityUseCase>(),
+          createHealthRecordUseCase: getIt<CreateHealthRecordUseCase>(),
+          getActivitiesUseCase: getIt<GetActivitiesUseCase>(),
+          logger: getIt<Talker>(),
+        ),
+        instanceName: HealthSyncInstance.google,
+      );
+    }
+
     if (!getIt.isRegistered<ImportGoogleFitService>()) {
       getIt.registerFactory<ImportGoogleFitService>(
         () => ImportGoogleFitService(
-          getActivitiesUseCase: getIt<GetActivitiesUseCase>(),
           googleFitService: getIt<GoogleFitService>(),
-          createActivityUseCase: getIt<CreateActivityUseCase>(),
-          createHealthRecordUseCase: getIt<CreateHealthRecordUseCase>(),
           permissionStorage: getIt<GoogleFitPermissionStorage>(),
+          syncService: getIt<HealthBackendSyncService>(
+            instanceName: HealthSyncInstance.google,
+          ),
         ),
       );
     }

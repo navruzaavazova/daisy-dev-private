@@ -420,18 +420,8 @@ class HealthDashboardMetrics {
     return record.endTime.difference(record.startTime);
   }
 
-  static double? _numericValue(HealthValue? value) {
-    if (value == null) return null;
-    if (value is NumericHealthValue) {
-      return value.numericValue.toDouble();
-    }
-
-    final match = RegExp(r'[-+]?[0-9]*\.?[0-9]+').firstMatch(
-      value.toString(),
-    );
-    if (match == null) return null;
-    return double.tryParse(match.group(0)!);
-  }
+  static double? _numericValue(HealthValue? value) =>
+      readNumericHealthValue(value);
 
   static double _metersToMiles(double meters) {
     return meters / 1609.344;

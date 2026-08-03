@@ -2,6 +2,7 @@ import 'package:actions/actions.dart';
 import 'package:common_base/common_base.dart';
 import 'package:health_sports/health_sports.dart';
 import 'package:network/network.dart';
+import 'package:talker/talker.dart';
 
 class AppleHealthDiModule extends BaseDiModule {
   const AppleHealthDiModule();
@@ -48,14 +49,38 @@ class AppleHealthDiModule extends BaseDiModule {
       );
     }
 
+    // Именованная регистрация: движок синка один на оба источника, различить
+    // apple-инстанс от google-инстанса по типу нельзя.
+    if (!getIt.isRegistered<HealthBackendSyncService>(
+      instanceName: HealthSyncInstance.apple,
+    )) {
+      getIt.registerFactory<HealthBackendSyncService>(
+        () => HealthBackendSyncService(
+          source: AppleHealthSyncSource(
+            service: getIt<AppleHealthService>(),
+            permissionStorage: getIt<HealthPermissionStorage>(),
+          ),
+          store: HealthSyncStore(
+            localStorage: getIt<LocalStorage>(),
+            storageKey: LocalStorageKey.appleHealthSyncState,
+          ),
+          createActivityUseCase: getIt<CreateActivityUseCase>(),
+          createHealthRecordUseCase: getIt<CreateHealthRecordUseCase>(),
+          getActivitiesUseCase: getIt<GetActivitiesUseCase>(),
+          logger: getIt<Talker>(),
+        ),
+        instanceName: HealthSyncInstance.apple,
+      );
+    }
+
     if (!getIt.isRegistered<ImportAppleHealthService>()) {
       getIt.registerFactory<ImportAppleHealthService>(
         () => ImportAppleHealthService(
-          getActivitiesUseCase: getIt<GetActivitiesUseCase>(),
           appleHealthService: getIt<AppleHealthService>(),
-          createActivityUseCase: getIt<CreateActivityUseCase>(),
-          createHealthRecordUseCase: getIt<CreateHealthRecordUseCase>(),
           permissionStorage: getIt<HealthPermissionStorage>(),
+          syncService: getIt<HealthBackendSyncService>(
+            instanceName: HealthSyncInstance.apple,
+          ),
         ),
       );
     }

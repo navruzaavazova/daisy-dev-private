@@ -46,4 +46,13 @@ enum LocalStorageKey {
   // Absent means "not a fresh sign-up", so every unknown falls to the
   // established-user copy. See HomeSummaryState.isFirstRun.
   homeSummaryFirstRunPending,
+
+  // Bookkeeping for the Apple Health / Google Fit → backend import: the last
+  // sync time plus, per already-uploaded time bucket, the activity id, its
+  // owner and which measurements are attached. See HealthSyncStore.
+  //
+  // Local state is the fast path only — `custom_activity_id` is unique server
+  // side, so a lost store can never produce duplicates, just an extra reseed.
+  appleHealthSyncState,
+  googleFitSyncState,
 }

@@ -61,7 +61,12 @@ class _DashboardHealthScreenState extends State<DashboardHealthScreen> {
       if (_isExternalSource) {
         _loadHealthStats();
       } else {
-        context.read<HealthDashboardBloc>().add(const LoadHealthDashboardMetrics());
+        final bloc = context.read<HealthDashboardBloc>();
+        bloc.add(const LoadHealthDashboardMetrics());
+        // Заодно доливаем закрытые часы на бэкенд. Garmin/Whoop сюда не
+        // попадают — их синкает сервер по своему OAuth. Троттлинг внутри,
+        // так что частые заходы на экран запросов не порождают.
+        bloc.add(const SyncHealthToBackend());
       }
     });
   }
