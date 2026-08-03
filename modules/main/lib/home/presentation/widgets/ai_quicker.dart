@@ -10,10 +10,12 @@ class AIQuicker extends StatelessWidget {
     required this.goVoice,
     required this.goCategory,
     required this.goHealth,
+    required this.goFinance,
   });
   final VoidCallback goBack;
   final VoidCallback goVoice;
   final VoidCallback goHealth;
+  final VoidCallback goFinance;
 
   final void Function(CategoryId category) goCategory;
 
@@ -49,11 +51,11 @@ class AIQuicker extends StatelessWidget {
                 ),
               ),
             ),
-            // QuickerButton(
-            //   onPressed: goVoice,
-            //   title: locale.finance,
-            //   image: image.financeDark,
-            // ),
+            QuickerButton(
+              onPressed: goFinance,
+              title: locale.finance,
+              image: image.financeDark,
+            ),
             QuickerButton(
               onPressed: () => goCategory(CategoryId.social),
               title: locale.family,

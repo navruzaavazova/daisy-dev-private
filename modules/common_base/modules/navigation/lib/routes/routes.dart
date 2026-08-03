@@ -27,8 +27,6 @@ export 'interactions_router_impl.dart';
 export 'leisure_activity_router_impl.dart';
 export 'leisure_router_impl.dart';
 export 'money_router_impl.dart';
-export 'money_transaction_router_impl.dart';
-export 'money_upcoming_router_impl.dart';
 export 'payment_result_router_impl.dart';
 export 'paywall_router_impl.dart';
 export 'person_detail_router_impl.dart';

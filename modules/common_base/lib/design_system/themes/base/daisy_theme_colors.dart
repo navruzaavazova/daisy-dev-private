@@ -148,6 +148,8 @@ abstract class DaisyThemeColors {
   static const redDash = Color(0xFFD84379);
 
   static const orangeDash = Color(0xFFFBE2C9);
+  // Finance dashboard accent — matches the purple of the finance tile icon.
+  static const purpleDash = Color(0xFF9850F8);
 
   static const primary600 = Color(0xffDD252C);
 

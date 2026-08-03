@@ -498,6 +498,10 @@ class $AssetsIconsGen {
   /// File path: assets/icons/walk_icon.svg
   SvgGenImage get walkIcon => const SvgGenImage('assets/icons/walk_icon.svg');
 
+  /// File path: assets/icons/welcome_finance.svg
+  SvgGenImage get welcomeFinance =>
+      const SvgGenImage('assets/icons/welcome_finance.svg');
+
   /// File path: assets/icons/whoop.svg
   SvgGenImage get whoop => const SvgGenImage('assets/icons/whoop.svg');
 
@@ -696,6 +700,7 @@ class $AssetsIconsGen {
     vectorDown,
     voiceIcon,
     walkIcon,
+    welcomeFinance,
     whoop,
     workAddPlus,
     workCalendar,

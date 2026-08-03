@@ -1,1 +1,1 @@
-export 'money_di_module.dart';
+export 'finance_goals_di_module.dart';

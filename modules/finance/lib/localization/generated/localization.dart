@@ -237,6 +237,144 @@ abstract class L10n {
   /// In en, this message translates to:
   /// **'Remove'**
   String get remove;
+
+  /// No description provided for @getStarted.
+  ///
+  /// In en, this message translates to:
+  /// **'Get Started'**
+  String get getStarted;
+
+  /// No description provided for @financeWelcomeTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Achieve realistic financial goals with Daisy!'**
+  String get financeWelcomeTitle;
+
+  /// No description provided for @financeWelcomeSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Set realistic financial goals with Daisy! Track your activity, sleep, nutrition, and more by connecting your devices and linking to services to get started.'**
+  String get financeWelcomeSubtitle;
+
+  /// No description provided for @financialRoutineStart.
+  ///
+  /// In en, this message translates to:
+  /// **'Your financial routine Start here!'**
+  String get financialRoutineStart;
+
+  /// No description provided for @overallInYear.
+  ///
+  /// In en, this message translates to:
+  /// **'Overall in {year}'**
+  String overallInYear(int year);
+
+  /// No description provided for @totalSavedMoney.
+  ///
+  /// In en, this message translates to:
+  /// **'Total Saved Money'**
+  String get totalSavedMoney;
+
+  /// No description provided for @finGoals.
+  ///
+  /// In en, this message translates to:
+  /// **'Fin Goals'**
+  String get finGoals;
+
+  /// No description provided for @goalsLoadError.
+  ///
+  /// In en, this message translates to:
+  /// **'Couldn\'t load your goals. Pull to retry.'**
+  String get goalsLoadError;
+
+  /// No description provided for @noGoalsYet.
+  ///
+  /// In en, this message translates to:
+  /// **'No goals yet. Tap + to add your first one.'**
+  String get noGoalsYet;
+
+  /// No description provided for @completed.
+  ///
+  /// In en, this message translates to:
+  /// **'Completed'**
+  String get completed;
+
+  /// No description provided for @savedAmount.
+  ///
+  /// In en, this message translates to:
+  /// **'Saved: {current} / {target}'**
+  String savedAmount(String current, String target);
+
+  /// No description provided for @dragToSavePrompt.
+  ///
+  /// In en, this message translates to:
+  /// **'How much did you saved? Drag me'**
+  String get dragToSavePrompt;
+
+  /// No description provided for @markComplete.
+  ///
+  /// In en, this message translates to:
+  /// **'Mark Complete'**
+  String get markComplete;
+
+  /// No description provided for @editItem.
+  ///
+  /// In en, this message translates to:
+  /// **'Edit Item'**
+  String get editItem;
+
+  /// No description provided for @targetAmount.
+  ///
+  /// In en, this message translates to:
+  /// **'Target Amount'**
+  String get targetAmount;
+
+  /// No description provided for @savedAsOfNow.
+  ///
+  /// In en, this message translates to:
+  /// **'Saved as of now'**
+  String get savedAsOfNow;
+
+  /// No description provided for @confirm.
+  ///
+  /// In en, this message translates to:
+  /// **'Confirm'**
+  String get confirm;
+
+  /// No description provided for @cancel.
+  ///
+  /// In en, this message translates to:
+  /// **'Cancel'**
+  String get cancel;
+
+  /// No description provided for @delete.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete'**
+  String get delete;
+
+  /// No description provided for @deleteGoalTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete goal?'**
+  String get deleteGoalTitle;
+
+  /// No description provided for @deleteGoalMessage.
+  ///
+  /// In en, this message translates to:
+  /// **'This will permanently remove this goal and its progress.'**
+  String get deleteGoalMessage;
+
+  /// No description provided for @goalUpdateFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'Couldn\'t update the goal. Please try again.'**
+  String get goalUpdateFailed;
+
+  /// No description provided for @goalDeleteFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'Couldn\'t delete the goal. Please try again.'**
+  String get goalDeleteFailed;
 }
 
 class _L10nDelegate extends LocalizationsDelegate<L10n> {

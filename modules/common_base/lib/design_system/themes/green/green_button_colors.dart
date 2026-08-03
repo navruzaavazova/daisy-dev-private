@@ -77,6 +77,9 @@ class GreenButtonColors extends ButtonColors {
   Color get orangeDash => DaisyThemeColors.orangeDash;
 
   @override
+  Color get purpleDash => DaisyThemeColors.purpleDash;
+
+  @override
   Color get primary500 => DaisyThemeColors.primary500;
 
   @override

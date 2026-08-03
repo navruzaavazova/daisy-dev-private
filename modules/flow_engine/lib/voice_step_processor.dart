@@ -36,7 +36,6 @@ class VoiceStepProcessor {
         // Finance
         GoalStep() => Future<Object?>.value(transcript),
         BudgetStep() => GptExtractors.amount(transcript),
-        FinanceNotesStep() => Future<Object?>.value(transcript),
 
         // Tasks
         // Title is filled live in TitleStepWidget — return null so the

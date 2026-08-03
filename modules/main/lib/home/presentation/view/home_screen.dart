@@ -35,6 +35,13 @@ class _HomeScreenState extends State<HomeScreen> {
 
   int _familyMeetups = 0;
 
+  // Finance savings progress, derived client-side from the user's goals — the
+  // backend category-stats feed is task-shaped (completed/total) and carries no
+  // finance entry, so the tile would otherwise always read 0%.
+  double _financePercent = 0;
+  int _financeGoalCount = 0;
+  double _financeLeft = 0;
+
   @override
   void initState() {
     super.initState();
@@ -47,6 +54,7 @@ class _HomeScreenState extends State<HomeScreen> {
       _loadWorkTaskStats();
       _loadFamilyDashboard();
       _loadFamilyMeetups();
+      _loadFinanceProgress();
       _loadHomeSummary();
       _initPushAndAppleSync();
     });
@@ -72,6 +80,7 @@ class _HomeScreenState extends State<HomeScreen> {
       _loadWorkTaskStats(),
       _loadFamilyDashboard(),
       _loadFamilyMeetups(),
+      _loadFinanceProgress(),
     ]);
   }
 
@@ -114,6 +123,7 @@ class _HomeScreenState extends State<HomeScreen> {
     _loadWorkTaskStats();
     _loadFamilyDashboard();
     _loadFamilyMeetups();
+    _loadFinanceProgress();
     // Returning from a create/edit flow is the most common way the summary goes
     // stale. Stage 2 adds the CRUD-driven signal; this covers the common path.
     _loadHomeSummary();
@@ -147,6 +157,38 @@ class _HomeScreenState extends State<HomeScreen> {
         });
       },
     );
+  }
+
+  Future<void> _loadFinanceProgress() async {
+    try {
+      final res = await GetIt.I<ApiService>().get<Map<String, dynamic>>(
+        Endpoints.financeGoals,
+        params: const {'is_active': true, 'page': 1, 'page_size': 50},
+        parser: ObjectParser<Map<String, dynamic>>((json) => json),
+      );
+      final data = res['data'] as Map<String, dynamic>? ?? const {};
+      final results = (data['results'] as List?) ?? const [];
+      var saved = 0.0;
+      var target = 0.0;
+      for (final r in results.whereType<Map<String, dynamic>>()) {
+        saved += _toDouble(r['current_amount']);
+        target += _toDouble(r['target_amount']);
+      }
+      if (!mounted) return;
+      setState(() {
+        _financeGoalCount = results.length;
+        _financePercent =
+            target > 0 ? ((saved / target) * 100).clamp(0, 100).toDouble() : 0;
+        _financeLeft = (target - saved).clamp(0, double.infinity).toDouble();
+      });
+    } catch (_) {
+      // Leave the tile at its last-known values on a fetch miss.
+    }
+  }
+
+  static double _toDouble(Object? v) {
+    if (v is num) return v.toDouble();
+    return double.tryParse(v?.toString() ?? '') ?? 0;
   }
 
   Future<void> _loadFamilyMeetups() async {
@@ -238,7 +280,6 @@ class _HomeScreenState extends State<HomeScreen> {
     final categoryStats = context.watch<CategoryStatsBloc>().state.categoryStats ??
         const <CategoryStatsResponseModel>[];
     final healthStat = _statFor(categoryStats, ['health', 'sport']);
-    final financeStat = _statFor(categoryStats, ['finance', 'money']);
     final relaxStat = _statFor(categoryStats, ['relax', 'leisure']);
 
     Widget trailing(int total, double percent, VoidCallback onTap) => total > 0
@@ -280,6 +321,8 @@ class _HomeScreenState extends State<HomeScreen> {
                                 context: context,
                                 isNewUser: false,
                               ),
+                              goFinance: () =>
+                                  widget.router.navigateToFinanceAddGoal(context),
                               goCategory: (category) => widget.router.navigateToInteractionCategory(
                                 context,
                                 category,
@@ -382,16 +425,24 @@ class _HomeScreenState extends State<HomeScreen> {
                             ),
                               SizedBox(height: 12.h),
                              DashboardIndicatorButton(
-                              onPressed: () => widget.router.navigateToFamily(context),
-                              color: color.button.blueDash.withValues(alpha: 0.5),
+                              onPressed: () => widget.router.navigateToFinance(context),
+                              percent: _financePercent,
+                              color: color.button.purpleDash.withValues(alpha: 0.5),
                               height: 98.h,
                               borderRadius: 20.r,
-                              comingSoon: true,
-                              comingSoonLabel: locale.comingSoon,
                               title: locale.finance,
-                              subtitle: '150 left for the goal',//TODO propose better locale and localize
+                              subtitle: _financeGoalCount > 0
+                                  ? '\$${_financeLeft.round()} left to your goals'
+                                  : 'Set your first goal',
                               icon: image.finance.image(width: 36.w, height: 36.h),
-                              child: SizedBox(),
+                              child: trailing(
+                                _financeGoalCount,
+                                _financePercent,
+                                () => widget.router.navigateToFinance(
+                                  context,
+                                  isNewUser: true,
+                                ),
+                              ),
                             ),
 
                             SizedBox(height: 12.h),

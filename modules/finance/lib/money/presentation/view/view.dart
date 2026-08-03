@@ -1,3 +1,2 @@
 export 'money_screen.dart';
-export 'money_transaction_screen.dart';
-export 'money_upcoming_screen.dart';
+export 'welcome_finance_screen.dart';

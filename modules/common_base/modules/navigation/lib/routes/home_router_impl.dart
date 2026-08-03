@@ -1,4 +1,5 @@
 import 'package:auto_route/auto_route.dart';
+import 'package:common_base/common_base.dart';
 import 'package:flow_engine/flow_engine.dart' show CategoryId;
 import 'package:flutter/material.dart';
 import 'package:main/main.dart';
@@ -32,9 +33,26 @@ class HomeRouterImpl implements HomeRouter {
   }
 
   @override
-  void navigateToFinance(BuildContext context) => context.router.push(
-        MoneyScreenRoute(),
+  void navigateToFinance(BuildContext context, {bool isNewUser = false}) =>
+      context.router.push(
+        MoneyScreenRoute(isNewUser: isNewUser),
       );
+
+  @override
+  Future<void> navigateToFinanceAddGoal(BuildContext context) async {
+    // Drop the user straight into goal creation…
+    await context.router.push(
+      InteractionScreenRoute(categoryId: CategoryId.finance),
+    );
+    if (!context.mounted) return;
+    // …then land them on the finance dashboard whether they completed the goal
+    // or backed out. Consume the one-time welcome first — entering this way is a
+    // deliberate onboarding, so the welcome screen shouldn't interrupt.
+    await GetIt.instance<LocalStorage>()
+        .setBool(LocalStorageKey.hasSeenFinanceWelcome, true);
+    if (!context.mounted) return;
+    context.router.push(MoneyScreenRoute());
+  }
 
   @override
   void navigateToHealth({

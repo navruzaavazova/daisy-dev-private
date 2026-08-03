@@ -91,6 +91,12 @@ class FlowEngineBootstrap {
       );
     }
 
+    if (!getIt.isRegistered<FinanceGoalFlowSubmitter>()) {
+      getIt.registerFactory<FinanceGoalFlowSubmitter>(
+        () => FinanceGoalFlowSubmitter(apiService: getIt<ApiService>()),
+      );
+    }
+
     if (!getIt.isRegistered<RelaxSessionSubmitter>()) {
       // The relaxation stack is built inline rather than through
       // RelaxationDiModule: that module registers unguarded, so calling it
@@ -148,7 +154,6 @@ class FlowEngineBootstrap {
     // Finance
     StepRegistry.register('finance.goal', (c) => GoalStepWidget(ctx: c));
     StepRegistry.register('finance.budget', (c) => BudgetStepWidget(ctx: c));
-    StepRegistry.register('finance.notes', (c) => NotesStepWidget(ctx: c));
 
     // Tasks
     StepRegistry.register('tasks.due_date', (c) => TaskDateStepWidget(ctx: c));
@@ -165,8 +170,6 @@ class FlowEngineBootstrap {
 
   // Успешный сабмит = израсходованная ИИ-сессия: оборачиваем каждый
   // submitter репортом лимита на бэк. Упавший сабмит ничего не репортит.
-  // Finance не оборачиваем — у него нет submitter'а вовсе (ничего не
-  // создаёт), сессии этой категории лимит не тратят.
   static FlowSubmitter<D> _withUsageReporting<D extends FlowData>(
     GetIt getIt,
     FlowSubmitter<D> inner,
@@ -200,6 +203,12 @@ class FlowEngineBootstrap {
         confirmSheetBuilder: (_, data, onEditStep) => FinanceConfirmSheet(
           data: data,
           onEditStep: onEditStep,
+        ),
+        successSheetBuilder: (_, data) => FinanceSuccessSheet(data: data),
+        submitterFactory: () => _withUsageReporting(
+          getIt,
+          getIt<FinanceGoalFlowSubmitter>(),
+          CategoryId.finance,
         ),
       ),
     );

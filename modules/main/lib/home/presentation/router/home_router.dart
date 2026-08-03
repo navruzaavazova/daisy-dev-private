@@ -3,7 +3,12 @@ import 'package:flutter/material.dart';
 
 abstract interface class HomeRouter {
   void navigateToWork(BuildContext context);
-  void navigateToFinance(BuildContext context);
+  void navigateToFinance(BuildContext context, {bool isNewUser = false});
+
+  /// Opens the finance goal-creation flow directly, then lands the user on the
+  /// finance dashboard once they finish the goal or back out. Used by the AI
+  /// Quicker menu's Finance entry.
+  Future<void> navigateToFinanceAddGoal(BuildContext context);
   void navigateToLeisure(BuildContext context);
   void navigateToFamily(BuildContext context);
   void navigateToHealth({

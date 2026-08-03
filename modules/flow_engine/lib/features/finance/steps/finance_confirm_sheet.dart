@@ -4,9 +4,12 @@ import 'package:flow_engine/features/finance/finance_flow_data.dart';
 import 'package:flow_engine/features/finance/finance_flow_definition.dart';
 import 'package:flow_engine/features/shared/flow_review_card.dart';
 import 'package:flutter/material.dart';
+import 'package:intl/intl.dart';
 
-/// Review step shown before a finance entry is committed. Tap any field to fix
-/// it, then Confirm to commit.
+/// Review step shown before a finance goal is committed. Uses the shared
+/// [FlowReviewCard] so the confirmation looks and behaves consistently with the
+/// other categories (task, meet-up, relax): the user checks the details, taps
+/// any field to fix it, then commits via the shell's shared confirm button.
 class FinanceConfirmSheet extends StatelessWidget {
   const FinanceConfirmSheet({
     required this.data,
@@ -21,11 +24,12 @@ class FinanceConfirmSheet extends StatelessWidget {
   Widget build(BuildContext context) {
     final colors = context.themes.colors;
     final textStyles = context.themes.textStyles;
+    final date = data.targetDate;
+    final budget = data.budget;
 
     return SingleChildScrollView(
+      // No horizontal padding: the interaction shell already insets the pane.
       child: Padding(
-        // No horizontal padding: the interaction shell already insets the pane
-        // (30.w each side). Adding more here made the review card too narrow.
         padding: EdgeInsets.symmetric(vertical: 8.h),
         child: Column(
           mainAxisSize: MainAxisSize.min,
@@ -51,20 +55,21 @@ class FinanceConfirmSheet extends StatelessWidget {
               rows: [
                 FlowReviewRow(
                   label: 'Goal',
-                  value: _valueOr(data.goal),
+                  value: data.goal ?? 'Not set',
+                  onEdit: () => onEditStep(const GoalStep()),
+                ),
+                FlowReviewRow(
+                  label: 'Date',
+                  // Date is captured on the goal step — edit it there.
+                  value: date != null
+                      ? DateFormat('EEE, d MMM yyyy').format(date)
+                      : 'Not set',
                   onEdit: () => onEditStep(const GoalStep()),
                 ),
                 FlowReviewRow(
                   label: 'Budget',
-                  value: data.budget != null
-                      ? data.budget!.toStringAsFixed(2)
-                      : 'Not set',
+                  value: budget != null ? _money(budget) : 'Not set',
                   onEdit: () => onEditStep(const BudgetStep()),
-                ),
-                FlowReviewRow(
-                  label: 'Notes',
-                  value: _valueOr(data.notes),
-                  onEdit: () => onEditStep(const FinanceNotesStep()),
                 ),
               ],
             ),
@@ -74,6 +79,8 @@ class FinanceConfirmSheet extends StatelessWidget {
     );
   }
 
-  String _valueOr(String? value) =>
-      (value != null && value.isNotEmpty) ? value : 'Not set';
+  String _money(double v) {
+    final whole = v == v.roundToDouble();
+    return '\$${whole ? v.toStringAsFixed(0) : v.toStringAsFixed(2)}';
+  }
 }

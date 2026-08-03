@@ -9,6 +9,9 @@ enum LocalStorageKey {
   isAppleHealthSync,
   isGoogleFitSync,
   isHealthNewUser,
+  // Set the first time the finance category is opened, so its welcome screen
+  // shows exactly once instead of on every visit.
+  hasSeenFinanceWelcome,
   healthSyncSource,
   isGarminSynced,
   isWhoopSynced,

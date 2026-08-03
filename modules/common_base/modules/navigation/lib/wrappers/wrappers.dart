@@ -24,8 +24,6 @@ export 'interactions_screen_wrapper.dart';
 export 'leisure_activity_screen_wrapper.dart';
 export 'leisure_screen_wrapper.dart';
 export 'money_screen_wrapper.dart';
-export 'money_transaction_screen_wrapper.dart';
-export 'money_upcoming_screen_wrapper.dart';
 export 'payment_result_screen_wrapper.dart';
 export 'plan_meet_up_screen_wrapper.dart';
 export 'recent_interactions_screen_wrapper.dart';

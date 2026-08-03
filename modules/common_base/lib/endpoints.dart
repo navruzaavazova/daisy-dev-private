@@ -66,6 +66,13 @@ class Endpoints {
 
   //Goals
   static const goals = '/api/v1/goals/';
+  //Finance goals
+  static const financeGoals = '/api/v1/finance/goals/';
+  //Single finance goal (GET detail / PUT / PATCH / DELETE).
+  static String financeGoalById(int id) => '/api/v1/finance/goals/$id/';
+  //Adjust a goal's saved amount by a delta (PATCH { amount_change }).
+  static String financeGoalProgress(int id) =>
+      '/api/v1/finance/goals/$id/progress/';
   //Tasks
   static const tasks = '/api/v1/tasks/';
   //Events

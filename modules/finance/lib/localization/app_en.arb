@@ -23,5 +23,45 @@
   "left": "Left",
   "days": "days..",
   "edit": "Edit",
-  "remove": "Remove"
+  "remove": "Remove",
+  "getStarted": "Get Started",
+  "financeWelcomeTitle": "Achieve realistic financial goals with Daisy!",
+  "financeWelcomeSubtitle": "Set realistic financial goals with Daisy! Track your activity, sleep, nutrition, and more by connecting your devices and linking to services to get started.",
+  "financialRoutineStart": "Your financial routine Start here!",
+  "overallInYear": "Overall in {year}",
+  "@overallInYear": {
+    "placeholders": {
+      "year": {
+        "type": "int"
+      }
+    }
+  },
+  "totalSavedMoney": "Total Saved Money",
+  "finGoals": "Fin Goals",
+  "goalsLoadError": "Couldn't load your goals. Pull to retry.",
+  "noGoalsYet": "No goals yet. Tap + to add your first one.",
+  "completed": "Completed",
+  "savedAmount": "Saved: {current} / {target}",
+  "@savedAmount": {
+    "placeholders": {
+      "current": {
+        "type": "String"
+      },
+      "target": {
+        "type": "String"
+      }
+    }
+  },
+  "dragToSavePrompt": "How much did you saved? Drag me",
+  "markComplete": "Mark Complete",
+  "editItem": "Edit Item",
+  "targetAmount": "Target Amount",
+  "savedAsOfNow": "Saved as of now",
+  "confirm": "Confirm",
+  "cancel": "Cancel",
+  "delete": "Delete",
+  "deleteGoalTitle": "Delete goal?",
+  "deleteGoalMessage": "This will permanently remove this goal and its progress.",
+  "goalUpdateFailed": "Couldn't update the goal. Please try again.",
+  "goalDeleteFailed": "Couldn't delete the goal. Please try again."
 }

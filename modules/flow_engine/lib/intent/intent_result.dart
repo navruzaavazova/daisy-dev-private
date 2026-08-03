@@ -41,18 +41,16 @@ class SocialIntent extends IntentResult {
 }
 
 class FinanceIntent extends IntentResult {
-  const FinanceIntent({this.goal, this.budget, this.notes});
+  const FinanceIntent({this.goal, this.budget});
 
   final String? goal;
   final double? budget;
-  final String? notes;
 
   bool get isComplete => goal != null && budget != null;
 
   FinanceData toFlowData() => FinanceData(
         goal: goal,
         budget: budget,
-        notes: notes,
         source: InputSource.voice,
       );
 }

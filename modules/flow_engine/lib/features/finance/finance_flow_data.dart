@@ -1,16 +1,38 @@
 import 'package:flow_engine/flow_data.dart';
 
+/// Payload submitted by the goal step. The goal screen captures both the goal
+/// title and the (editable, default-today) target date via its chip, so it
+/// submits them together — the definition unpacks both in `onStepCompleted`.
+class FinanceGoalInput {
+  const FinanceGoalInput({required this.goal, required this.targetDate});
+
+  final String goal;
+  final DateTime targetDate;
+}
+
+/// Collected state for the finance goal-creation flow. The flow gathers a
+/// [goal] title and a target [budget]; [targetDate] defaults to today and is
+/// edited via the chip on the goal step. The remaining API fields
+/// (goal_type / current_amount / is_active) are constants applied by the
+/// submitter, so they don't live here.
 class FinanceData extends FlowData {
   const FinanceData({
     this.goal,
     this.budget,
-    this.notes,
+    this.targetDate,
     this.source = InputSource.keyboard,
   });
 
+  /// The saving goal title, e.g. "Need a gaming PC". Maps to `title`.
   final String? goal;
+
+  /// Target amount for the goal. Maps to `target_amount`.
   final double? budget;
-  final String? notes;
+
+  /// The date the user wants to reach the goal by. Defaults to today (set in
+  /// the definition's [initialData]) and is always present. Maps to
+  /// `target_date`.
+  final DateTime? targetDate;
 
   @override
   final InputSource source;
@@ -18,13 +40,13 @@ class FinanceData extends FlowData {
   FinanceData copyWith({
     String? goal,
     double? budget,
-    String? notes,
+    DateTime? targetDate,
     InputSource? source,
   }) =>
       FinanceData(
         goal: goal ?? this.goal,
         budget: budget ?? this.budget,
-        notes: notes ?? this.notes,
+        targetDate: targetDate ?? this.targetDate,
         source: source ?? this.source,
       );
 
@@ -42,7 +64,7 @@ class FinanceData extends FlowData {
         'category': 'finance',
         'goal': goal,
         'budget': budget,
-        'notes': notes,
+        'target_date': targetDate?.toIso8601String().split('T').first,
         'source': source.name,
       };
 }

@@ -52,7 +52,6 @@ class OpenAiIntentExtractor implements IntentExtractor {
         return FinanceIntent(
           goal: p['goal'] as String?,
           budget: (p['budget'] as num?)?.toDouble(),
-          notes: p['notes'] as String?,
         );
       case 'tasks':
         final p = json['tasks'] as Map<String, dynamic>?;

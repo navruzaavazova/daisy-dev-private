@@ -52,3 +52,6 @@ app.*.map.json
 .fvm/
 # melos-generated per-package dependency overrides (see tool/melos_pre_bootstrap.sh)
 pubspec_overrides.yaml
+
+# Internal AI-migration working docs / backend specs (not part of the app)
+docs/

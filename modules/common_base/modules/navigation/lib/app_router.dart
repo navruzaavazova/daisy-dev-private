@@ -147,14 +147,6 @@ class AppRouter extends RootStackRouter {
       path: RoutesPath.money,
     ),
     CustomRoute(
-      page: MoneyTransactionScreenRoute.page,
-      path: RoutesPath.moneyTransaction,
-    ),
-    CustomRoute(
-      page: MoneyUpcomingScreenRoute.page,
-      path: RoutesPath.moneyUpcoming,
-    ),
-    CustomRoute(
       page: HealthScreenRoute.page,
       path: RoutesPath.health,
     ),

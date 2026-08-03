@@ -1,1 +1,1 @@
-export 'goal_slider_model.dart';
+export 'goal_model.dart';

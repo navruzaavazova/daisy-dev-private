@@ -11,10 +11,10 @@ class BudgetStep extends FlowStep {
   const BudgetStep() : super(id: 'finance.budget');
 }
 
-class FinanceNotesStep extends FlowStep {
-  const FinanceNotesStep() : super(id: 'finance.notes', isOptional: true);
-}
-
+/// Finance goal-creation flow: name the saving goal (with a target date picked
+/// via the chip) → enter the target budget → confirm → POST. Mirrors the task
+/// flow's structure; the date is captured on the goal step rather than as its
+/// own step, so there are only two collect steps.
 class FinanceFlowDefinition extends FlowDefinition<FinanceData> {
   const FinanceFlowDefinition();
 
@@ -25,11 +25,15 @@ class FinanceFlowDefinition extends FlowDefinition<FinanceData> {
   List<FlowStep> get steps => const [
         GoalStep(),
         BudgetStep(),
-        FinanceNotesStep(),
       ];
 
+  /// Target date defaults to today (editable via the goal step's chip), so it
+  /// is always present. Not const — it reads the current day.
   @override
-  FinanceData get initialData => const FinanceData();
+  FinanceData get initialData {
+    final now = DateTime.now();
+    return FinanceData(targetDate: DateTime(now.year, now.month, now.day));
+  }
 
   @override
   FinanceData onStepCompleted(
@@ -38,9 +42,14 @@ class FinanceFlowDefinition extends FlowDefinition<FinanceData> {
     Object payload,
   ) =>
       switch (step) {
+        GoalStep() when payload is FinanceGoalInput => current.copyWith(
+            goal: payload.goal,
+            targetDate: payload.targetDate,
+          ),
+        // Tolerate a bare string (e.g. voice extraction) — keep the existing
+        // date.
         GoalStep() => current.copyWith(goal: payload as String),
         BudgetStep() => current.copyWith(budget: payload as double),
-        FinanceNotesStep() => current.copyWith(notes: payload as String),
         _ => current,
       };
 
@@ -50,11 +59,6 @@ class FinanceFlowDefinition extends FlowDefinition<FinanceData> {
       final nextMissingId = data.missingRequiredStepIds.first;
       return steps.firstWhere((s) => s.id == nextMissingId);
     }
-    final index = steps.indexOf(current);
-    if (index < steps.length - 1) {
-      final next = steps[index + 1];
-      if (next.isOptional && canEnter(next, data)) return next;
-    }
     return null;
   }
 
@@ -62,21 +66,22 @@ class FinanceFlowDefinition extends FlowDefinition<FinanceData> {
   bool canEnter(FlowStep step, FinanceData data) => switch (step) {
         GoalStep() => data.goal == null,
         BudgetStep() => data.budget == null,
-        FinanceNotesStep() => true,
         _ => true,
       };
 
   @override
-  FlowStep? recoveryFor(FlowStep failedStep, FinanceData data) => switch (failedStep) {
-        BudgetStep() => const GoalStep(),
-        _ => const GoalStep(),
-      };
+  FlowStep? recoveryFor(FlowStep failedStep, FinanceData data) =>
+      const GoalStep();
 
   @override
   String? validate(FlowStep step, FinanceData current, Object payload) {
     return switch (step) {
-      BudgetStep() when payload is double && payload <= 0 => 'Budget must be greater than zero',
-      GoalStep() when payload is String && payload.trim().isEmpty => 'Please describe the goal',
+      BudgetStep() when payload is double && payload <= 0 =>
+        'Budget must be greater than zero',
+      GoalStep() when payload is FinanceGoalInput && payload.goal.trim().isEmpty =>
+        'Please describe the goal',
+      GoalStep() when payload is String && payload.trim().isEmpty =>
+        'Please describe the goal',
       _ => null,
     };
   }
@@ -84,17 +89,13 @@ class FinanceFlowDefinition extends FlowDefinition<FinanceData> {
   @override
   StepConfig configFor(FlowStep step, FinanceData data) => switch (step) {
         GoalStep() => const StepConfig(
-            question: 'What is the goal?',
+            question: "What's the saving goal you want daisy to fulfil?",
+            ctaLabel: 'Continue',
             showBack: false,
           ),
-        BudgetStep() => StepConfig(
-            question: 'What is the budget?',
-            hint: data.goal,
-          ),
-        FinanceNotesStep() => const StepConfig(
-            question: 'Any notes to add?',
-            ctaLabel: 'Add note',
-            showSkip: true,
+        BudgetStep() => const StepConfig(
+            question: 'Estimated Budget?',
+            ctaLabel: 'Continue',
           ),
         _ => const StepConfig(question: ''),
       };
