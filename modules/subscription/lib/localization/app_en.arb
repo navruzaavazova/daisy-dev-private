@@ -63,6 +63,13 @@
   "status": "Status",
   "active": "Active!",
   "home": "Home",
+  "planSlideTasksTitle": "Tasks & To-Do",
+  "planSlideTasksSubtitle": "Keep your errands and tasks under control together with Daisy AI.",
+  "planSlideFitnessSubtitle": "Track your workouts and see how your activity changes week by week.",
+  "planSlideCalendarTitle": "Smart Planning",
+  "planSlideCalendarSubtitle": "Plan your day, sync your calendars and never miss an event again.",
+  "planSlideFinanceTitle": "Money & Payments",
+  "planSlideFinanceSubtitle": "Keep an eye on your spending, payments and subscriptions in one place.",
   "expiringOn": "Expiring on {date}",
   "@expiringOn": {
     "description": "Subscription expiry line on the payment result screen",

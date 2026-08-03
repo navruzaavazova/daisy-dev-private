@@ -472,6 +472,48 @@ abstract class L10n {
   /// **'Home'**
   String get home;
 
+  /// No description provided for @planSlideTasksTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Tasks & To-Do'**
+  String get planSlideTasksTitle;
+
+  /// No description provided for @planSlideTasksSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Keep your errands and tasks under control together with Daisy AI.'**
+  String get planSlideTasksSubtitle;
+
+  /// No description provided for @planSlideFitnessSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Track your workouts and see how your activity changes week by week.'**
+  String get planSlideFitnessSubtitle;
+
+  /// No description provided for @planSlideCalendarTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Smart Planning'**
+  String get planSlideCalendarTitle;
+
+  /// No description provided for @planSlideCalendarSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Plan your day, sync your calendars and never miss an event again.'**
+  String get planSlideCalendarSubtitle;
+
+  /// No description provided for @planSlideFinanceTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Money & Payments'**
+  String get planSlideFinanceTitle;
+
+  /// No description provided for @planSlideFinanceSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Keep an eye on your spending, payments and subscriptions in one place.'**
+  String get planSlideFinanceSubtitle;
+
   /// Subscription expiry line on the payment result screen
   ///
   /// In en, this message translates to:

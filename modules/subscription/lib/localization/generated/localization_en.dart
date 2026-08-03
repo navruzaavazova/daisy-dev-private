@@ -209,6 +209,31 @@ class L10nEn extends L10n {
   String get home => 'Home';
 
   @override
+  String get planSlideTasksTitle => 'Tasks & To-Do';
+
+  @override
+  String get planSlideTasksSubtitle =>
+      'Keep your errands and tasks under control together with Daisy AI.';
+
+  @override
+  String get planSlideFitnessSubtitle =>
+      'Track your workouts and see how your activity changes week by week.';
+
+  @override
+  String get planSlideCalendarTitle => 'Smart Planning';
+
+  @override
+  String get planSlideCalendarSubtitle =>
+      'Plan your day, sync your calendars and never miss an event again.';
+
+  @override
+  String get planSlideFinanceTitle => 'Money & Payments';
+
+  @override
+  String get planSlideFinanceSubtitle =>
+      'Keep an eye on your spending, payments and subscriptions in one place.';
+
+  @override
   String expiringOn(String date) {
     return 'Expiring on $date';
   }

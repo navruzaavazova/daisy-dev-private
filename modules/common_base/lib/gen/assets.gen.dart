@@ -769,6 +769,10 @@ class $AssetsImagesGen {
   AssetGenImage get bgSignUp =>
       const AssetGenImage('assets/images/bg_sign_up.png');
 
+  /// File path: assets/images/calendar_plan.png
+  AssetGenImage get calendarPlan =>
+      const AssetGenImage('assets/images/calendar_plan.png');
+
   /// File path: assets/images/connection_logo.png
   AssetGenImage get connectionLogo =>
       const AssetGenImage('assets/images/connection_logo.png');
@@ -842,6 +846,10 @@ class $AssetsImagesGen {
   AssetGenImage get lockImage =>
       const AssetGenImage('assets/images/lock_image.png');
 
+  /// File path: assets/images/man_phone.png
+  AssetGenImage get manPhone =>
+      const AssetGenImage('assets/images/man_phone.png');
+
   /// File path: assets/images/metabolic_bg.png
   AssetGenImage get metabolicBg =>
       const AssetGenImage('assets/images/metabolic_bg.png');
@@ -857,6 +865,10 @@ class $AssetsImagesGen {
   /// File path: assets/images/passive_rest.png
   AssetGenImage get passiveRest =>
       const AssetGenImage('assets/images/passive_rest.png');
+
+  /// File path: assets/images/payment_check.png
+  AssetGenImage get paymentCheck =>
+      const AssetGenImage('assets/images/payment_check.png');
 
   /// File path: assets/images/relax.png
   AssetGenImage get relax => const AssetGenImage('assets/images/relax.png');
@@ -951,6 +963,7 @@ class $AssetsImagesGen {
     bgSaved,
     bgSignIn,
     bgSignUp,
+    calendarPlan,
     connectionLogo,
     connectionWatch,
     dividerLeft,
@@ -971,10 +984,12 @@ class $AssetsImagesGen {
     icJhon,
     lifeBackground,
     lockImage,
+    manPhone,
     metabolicBg,
     newAiPetal,
     pairKeyLogo,
     passiveRest,
+    paymentCheck,
     relax,
     relaxDark,
     relaxStats,
