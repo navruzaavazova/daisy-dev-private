@@ -4,22 +4,49 @@ import 'package:flutter/material.dart';
 import 'package:leisure_relaxation/leisure_relaxation.dart';
 import 'package:network/network.dart';
 
-class LeisureScreen extends StatelessWidget {
+class LeisureScreen extends StatefulWidget {
   const LeisureScreen({
     super.key,
     required this.router,
     this.module = const RelaxationDiModule(),
+    this.isNewUser = false,
   });
   final LeisureRouter router;
   final RelaxationDiModule module;
 
+  /// При `true` категория открывается на приветственном [LeisureEmptyScreen]
+  /// вместо дашборда. Решение принимает враппер по локальному флагу «онбординг
+  /// уже видели»; «Skip» отсюда переводит на дашборд на месте, без навигации.
+  final bool isNewUser;
+
   static const double _horizontalPadding = 20;
 
   @override
+  State<LeisureScreen> createState() => _LeisureScreenState();
+}
+
+class _LeisureScreenState extends State<LeisureScreen> {
+  late bool _showWelcome = widget.isNewUser;
+
+  @override
   Widget build(BuildContext context) {
+    final router = widget.router;
     final color = context.themes.colors;
     final locale = context.appLocale;
     final icon = Assets.icons;
+
+    if (_showWelcome) {
+      return LeisureEmptyScreen(
+        router: router,
+        onSkip: () => setState(() => _showWelcome = false),
+        // Добавили активность — онбординг больше не нужен: возвращаться
+        // пользователь будет уже на дашборд с этой сессией.
+        onAddPastActivity: () {
+          setState(() => _showWelcome = false);
+          router.navigateToRelaxInteraction(context);
+        },
+      );
+    }
 
     return Updater(
       // Coming back from the relax flow (or any pushed screen) re-fetches the
