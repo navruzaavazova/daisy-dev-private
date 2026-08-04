@@ -17,14 +17,16 @@ class L10nEn extends L10n {
   String get tryToSay => 'Try to say your command within 1 minute';
 
   @override
-  String get eventExample1 => 'Create an event for my university project ending on March 12, 2025, at 12:30 PM.';
+  String get eventExample1 =>
+      'Create an event for my university project ending on March 12, 2025, at 12:30 PM.';
 
   @override
   String get eventExample2 =>
       'I want to create an event called \\\'University Project\\\' with the deadline set to March 12, 2025, at 12:30 PM.';
 
   @override
-  String get activityExample1 => 'Add an activity called \'Prepare slides\' to my \'University Project\' event.';
+  String get activityExample1 =>
+      'Add an activity called \'Prepare slides\' to my \'University Project\' event.';
 
   @override
   String get example => 'Example';
@@ -42,7 +44,8 @@ class L10nEn extends L10n {
   String get failedCreate => 'Failed to create your request';
 
   @override
-  String get whatsTheTaskYouWantDaisyAddTask => 'What would you like Daisy to help with?';
+  String get whatsTheTaskYouWantDaisyAddTask =>
+      'What would you like Daisy to help with?';
 
   @override
   String get typeHere => 'Type here…';

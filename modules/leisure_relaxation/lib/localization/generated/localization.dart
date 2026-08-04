@@ -316,6 +316,12 @@ abstract class L10n {
   /// **'How to improve?'**
   String get howToImprove;
 
+  /// No description provided for @relaxationTip.
+  ///
+  /// In en, this message translates to:
+  /// **'Rest is not a reward for finished work — it is part of getting it done. Try to mix active, passive and hobby time across the week: variety restores more than hours alone.'**
+  String get relaxationTip;
+
   /// No description provided for @weeklyRelaxedHours.
   ///
   /// In en, this message translates to:

@@ -15,6 +15,9 @@ class SettingsRouterImpl implements SettingsRouter {
   void navigateToPrivacyPolicy(BuildContext context) => context.router.push(PrivacyPolicyScreenRoute());
 
   @override
+  void navigateToNotifications(BuildContext context) => context.router.push(NotificationsScreenRoute());
+
+  @override
   void navigateToHelpSupport(BuildContext context) {
     // TODO: навигация на экран Help & Support, когда он будет создан
     // context.router.push(HelpSupportScreenRoute());

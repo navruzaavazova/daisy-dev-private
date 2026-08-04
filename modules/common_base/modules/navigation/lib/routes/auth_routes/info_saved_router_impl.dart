@@ -17,7 +17,7 @@ class InfoSavedRouterImpl implements InfoSavedRouter {
     required BuildContext context,
     required bool skipVerify,
   }) =>
-      context.router.replace(
+      context.router.replaceAll([
         HomeScreenRoute(skipVerify: skipVerify),
-      );
+      ]);
 }

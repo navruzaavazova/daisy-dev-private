@@ -134,7 +134,8 @@ class _DashboardContent extends StatelessWidget {
                 // Активный отдых считаем продуктивным временем, пассивный
                 // и хобби — досугом.
                 productiveMinutes: today.minutesOf(RelaxationKind.active),
-                leisureMinutes: today.minutesOf(RelaxationKind.passive) + today.minutesOf(RelaxationKind.hobby),
+                leisureMinutes:
+                    today.minutesOf(RelaxationKind.passive) + today.minutesOf(RelaxationKind.hobby),
                 changeMinutes: today.changeSeconds ~/ 60,
                 changePercentage: today.changePercentage,
               ),
@@ -153,7 +154,9 @@ class _DashboardContent extends StatelessWidget {
             ),
             // Пока только UI: обработчик Add подключим вместе с флоу
             // создания активности.
-            const AddTaskCard(),
+            AddTaskCard(
+              onAdd: () => router.navigateToRelaxInteraction(context),
+            ),
           ],
         ),
       ),
@@ -180,7 +183,8 @@ class _DashboardContent extends StatelessWidget {
     final minutes = trend.map((point) => point.totalMinutes.round()).toList();
     final dayGoalMinutes = dashboard.today.goalOf(RelaxationGoalKind.overall)?.targetMinutes;
     final fallbackCapacity = minutes.fold<int>(1, (a, b) => a > b ? a : b);
-    final capacity = (dayGoalMinutes != null && dayGoalMinutes > 0) ? dayGoalMinutes : fallbackCapacity;
+    final capacity =
+        (dayGoalMinutes != null && dayGoalMinutes > 0) ? dayGoalMinutes : fallbackCapacity;
 
     return [
       for (var i = 0; i < trend.length; i++)

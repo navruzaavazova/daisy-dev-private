@@ -122,6 +122,10 @@ class L10nEn extends L10n {
   String get howToImprove => 'How to improve?';
 
   @override
+  String get relaxationTip =>
+      'Rest is not a reward for finished work — it is part of getting it done. Try to mix active, passive and hobby time across the week: variety restores more than hours alone.';
+
+  @override
   String get weeklyRelaxedHours => 'Weekly Relaxed hours';
 
   @override

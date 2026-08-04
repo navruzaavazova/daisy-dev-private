@@ -38,9 +38,7 @@ class HomeSummaryWidget extends StatelessWidget {
     final textStyle = context.themes.textStyles;
 
     final result = state.result;
-    final aiIsCurrent = result != null &&
-        snapshot != null &&
-        result.matches(snapshot.contentHash, timeBucketOf(now));
+    final aiIsCurrent = result != null && snapshot != null && result.matches(snapshot.contentHash, timeBucketOf(now));
 
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
@@ -128,6 +126,9 @@ class _Greeting extends StatelessWidget {
               size: 24.h,
               imageUrl: profilePhoto,
               onTap: onAvatarTap,
+              // Внутри строки текста круг вокруг эмодзи лишний, а само эмодзи
+              // без фона крупнее и садится в строку ровнее.
+              showPlaceholderBackground: false,
             ),
           ),
           const TextSpan(text: ' '),

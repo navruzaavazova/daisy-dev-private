@@ -10,6 +10,7 @@ class CustomAvatar extends StatelessWidget {
     this.size,
     this.borderWidth,
     this.onTap,
+    this.showPlaceholderBackground = true,
   });
   final String imageUrl;
   final Color? borderColor;
@@ -17,17 +18,21 @@ class CustomAvatar extends StatelessWidget {
   final double? borderWidth;
   final VoidCallback? onTap;
 
+  /// `false` — когда фото нет, рисуем голое эмодзи без круга и обводки.
+  /// Нужно там, где аватарка стоит внутри строки текста: круг там читается
+  /// как лишний элемент, а эмодзи без фона занимает слот целиком и не
+  /// выглядит смещённым.
+  final bool showPlaceholderBackground;
+
   static const double _defaultSize = 24;
 
   @override
   Widget build(BuildContext context) {
     final color = context.themes.colors;
     final diameter = size ?? _defaultSize;
-    // Здесь плейсхолдер — только эмодзи: круг и обводку рисовать не нужно,
-    // аватарка и так маленькая.
     final fallback = DaisyAvatarPlaceholder(
       size: diameter,
-      showBackground: true,
+      showBackground: showPlaceholderBackground,
     );
 
     return GestureDetector(
