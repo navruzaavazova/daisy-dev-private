@@ -32,6 +32,9 @@ dependencies:
     path: ../common_base/modules/tokens/
   ai_assistant:
     path: ../ai_assistant/
+  subscription:
+    path: ../subscription/
+  share_plus: 11.0.0
 
 dev_dependencies:
   build_runner: 2.5.4

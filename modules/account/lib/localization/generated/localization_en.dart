@@ -11,6 +11,53 @@ class L10nEn extends L10n {
   L10nEn([String locale = 'en']) : super(locale);
 
   @override
+  String get planFree => 'Free';
+
+  @override
+  String planTrialEnds(String date) {
+    return 'Trial · ends $date';
+  }
+
+  @override
+  String get planTrialEnded => 'Trial ended';
+
+  @override
+  String planRenews(String date) {
+    return 'Pro · renews $date';
+  }
+
+  @override
+  String planEnds(String date) {
+    return 'Pro · ends $date';
+  }
+
+  @override
+  String get planPro => 'Pro';
+
+  @override
+  String get exportFreeTitle => 'This is a free account';
+
+  @override
+  String get exportFreeDescription =>
+      'Data export is available with Daisy Pro.';
+
+  @override
+  String get exportTrialEndedTitle => 'Your free trial has ended';
+
+  @override
+  String get exportTrialEndedDescription =>
+      'Subscribe to Daisy Pro to keep exporting your data.';
+
+  @override
+  String get exportUpgradeCta => 'Upgrade to Pro';
+
+  @override
+  String get exportProTitle => 'This is a paid account';
+
+  @override
+  String get exportProDescription => 'Data export is coming soon.';
+
+  @override
   String get language => 'Language';
 
   @override

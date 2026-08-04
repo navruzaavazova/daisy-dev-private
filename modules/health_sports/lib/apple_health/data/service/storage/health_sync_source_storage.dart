@@ -66,6 +66,13 @@ class HealthSyncSourceStorage {
   // synced devices (Garmin/Whoop) never leak into the next session on the
   // same device — these flags live in SharedPreferences, which the token
   // clear path doesn't touch.
+  //
+  // The Apple Health / Google Fit import state is wiped here too, and it is
+  // not optional: those entries carry the previous account's `user` id and
+  // activity ids, so keeping them would make the next account skip buckets it
+  // never uploaded — and, worse, try to attach its measurements to someone
+  // else's activities. The connect flags go with them, otherwise the new
+  // account inherits a "granted" state it never agreed to.
   Future<void> clear() async {
     await Future.wait([
       _localStorage.remove(LocalStorageKey.healthSyncSource),
@@ -75,6 +82,10 @@ class HealthSyncSourceStorage {
       _localStorage.remove(LocalStorageKey.whoopProviderId),
       _localStorage.remove(LocalStorageKey.isGarminMain),
       _localStorage.remove(LocalStorageKey.isWhoopMain),
+      _localStorage.remove(LocalStorageKey.appleHealthSyncState),
+      _localStorage.remove(LocalStorageKey.googleFitSyncState),
+      _localStorage.remove(LocalStorageKey.isAppleHealthSync),
+      _localStorage.remove(LocalStorageKey.isGoogleFitSync),
     ]);
   }
 }

@@ -1,6 +1,13 @@
 {
   "@@locale": "en",
   "historyReports": "History & Reports",
+  "reportsTitle": "Reports",
+  "reportsWelcomeTitle": "Welcome to Daisy Reports",
+  "reportsWelcomeDescription": "Daisy Reports are vital for your well-being. They help track relaxation, reduce stress, and enhance mental clarity. By focusing on leisure, you can improve your focus and overall quality of life.",
+  "unlockReportsTitle": "Unlock Reports",
+  "unlockReportsSubtitle": "Available with Daisy Pro",
+  "unlockReportsDescription": "Upgrade to the premium version of Daisy to seamlessly connect with your favorite fitness devices like Apple Watch, Whoop, and Garmin. Enjoy enhanced features and better data syncing!",
+  "subscribeCta": "Subscribe",
   "week": "Week",
   "month": "Month",
   "effiencyLevel": "Efficiency Level",

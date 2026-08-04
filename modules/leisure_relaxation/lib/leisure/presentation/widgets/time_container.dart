@@ -38,18 +38,24 @@ class TimeContainer extends StatelessWidget {
               style: textStyle.sfSBBody16
                   .copyWith(fontSize: 14.sp, color: colors.textColors.textGray400),
             ),
-            if (hours != null)
-              CustomRichText(
-                firstText: "$hours",
-                firstTextTextStyle: textStyle.cDSBBody24,
-                secondText: locale.hr,
-                secondTextTextStyle: textStyle.sfRBody16,
-              ),
-            CustomRichText(
-              firstText: "$minutes",
-              firstTextTextStyle: textStyle.cDSBBody24,
-              secondText: locale.min,
-              secondTextTextStyle: textStyle.sfRBody16,
+            Row(
+              spacing: 2.w,
+              mainAxisAlignment: MainAxisAlignment.center,
+              children: [
+                if (hours != null)
+                  CustomRichText(
+                    firstText: "$hours",
+                    firstTextTextStyle: textStyle.cDSBBody24,
+                    secondText: locale.hr,
+                    secondTextTextStyle: textStyle.sfRBody16,
+                  ),
+                CustomRichText(
+                  firstText: "$minutes",
+                  firstTextTextStyle: textStyle.cDSBBody24,
+                  secondText: locale.min,
+                  secondTextTextStyle: textStyle.sfRBody16,
+                ),
+              ],
             ),
           ],
         ),

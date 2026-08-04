@@ -158,6 +158,43 @@ void main() {
     );
 
     blocTest<FlowBloc<RelaxData>, FlowState<RelaxData>>(
+      'seedData fills the collected data without leaving the current step',
+      build: build,
+      act: (bloc) async {
+        bloc.start();
+        await Future<void>.delayed(Duration.zero);
+        bloc.seedData(const RelaxData(
+          title: 'Watched youtube',
+          timeFrom: from,
+          timeTo: to,
+        ));
+      },
+      skip: 1,
+      verify: (bloc) {
+        // Голос закрыл два шага, но перебрасывать пользователя рано: он должен
+        // увидеть распознанное и подтвердить сам.
+        final s = bloc.state as FlowActive<RelaxData>;
+        expect(s.currentStep, const RelaxTitleStep());
+        expect(s.collectedData.title, 'Watched youtube');
+        expect(s.collectedData.timeFrom, from);
+        expect(s.collectedData.timeTo, to);
+      },
+    );
+
+    blocTest<FlowBloc<RelaxData>, FlowState<RelaxData>>(
+      'a voice preseed with only a title lands on the time range step',
+      build: build,
+      act: (bloc) => bloc.startWithData(const RelaxData(title: 'Watched youtube')),
+      verify: (bloc) {
+        // Голос назвал занятие, но не время — спрашиваем ровно недостающее,
+        // а шаг заголовка пропускаем.
+        final s = bloc.state as FlowActive<RelaxData>;
+        expect(s.currentStep, const TimeRangeStep());
+        expect(s.collectedData.title, 'Watched youtube');
+      },
+    );
+
+    blocTest<FlowBloc<RelaxData>, FlowState<RelaxData>>(
       'a voice preseed lands straight on the kind summary',
       build: build,
       act: (bloc) => bloc.startWithData(RelaxData(

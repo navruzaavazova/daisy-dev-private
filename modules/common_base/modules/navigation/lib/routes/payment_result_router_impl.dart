@@ -5,10 +5,13 @@ import 'package:subscription/subscription.dart';
 
 class PaymentResultRouterImpl implements PaymentResultRouter {
   @override
-  void navigateToMain(
-          {required BuildContext context, required bool skipVerify}) =>
-      context.router.replace(
+  void navigateToMain({required BuildContext context, required bool skipVerify}) => context.router.replace(
         HomeScreenRoute(skipVerify: skipVerify),
+      );
+
+  @override
+  void navigateToNotifications(BuildContext context) => context.router.push(
+        NotificationsScreenRoute(),
       );
 
   @override

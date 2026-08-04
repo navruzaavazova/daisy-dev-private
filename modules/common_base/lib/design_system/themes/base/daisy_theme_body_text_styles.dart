@@ -163,6 +163,8 @@ abstract class DaisyThemeBodyTextStyles {
 
   TextStyle get cDRBody24;
 
+  TextStyle get cDMBody11;
+
   TextStyle get cDMBody14;
 
   TextStyle get cDMBody16;

@@ -16,6 +16,7 @@ class FlowBloc<D extends FlowData> extends Bloc<FlowEvent, FlowState<D>> {
         super(FlowIdle<D>()) {
     on<FlowStarted>(_onFlowStarted);
     on<FlowStartedWithData>(_onFlowStartedWithData);
+    on<FlowDataSeeded>(_onFlowDataSeeded);
     on<StepCompleted>(_onStepCompleted);
     on<BackRequested>(_onBackRequested);
     on<StepSkipped>(_onStepSkipped);
@@ -37,6 +38,8 @@ class FlowBloc<D extends FlowData> extends Bloc<FlowEvent, FlowState<D>> {
   void start() => add(const FlowStarted());
 
   void startWithData(D preseeded) => add(FlowStartedWithData(preseeded));
+
+  void seedData(D data) => add(FlowDataSeeded(data));
 
   /// Single fan-out point for "the user finished collecting." Confirmation
   /// flows pause at the confirm sheet first (the submitter fires later, from
@@ -122,6 +125,28 @@ class FlowBloc<D extends FlowData> extends Bloc<FlowEvent, FlowState<D>> {
         collectedData: preseeded,
         backStack: const [],
         config: definition.configFor(firstMissing, preseeded),
+      ),
+    );
+  }
+
+  /// Обновляет собранные данные, оставляя пользователя на текущем шаге.
+  ///
+  /// Игнорируется вне [FlowActive]: сидировать нечего, пока шага нет на экране.
+  void _onFlowDataSeeded(
+    FlowDataSeeded event,
+    Emitter<FlowState<D>> emit,
+  ) {
+    final current = state;
+    if (current is! FlowActive<D>) return;
+
+    final seeded = event.data as D;
+    emit(
+      FlowActive<D>(
+        currentStep: current.currentStep,
+        collectedData: seeded,
+        backStack: current.backStack,
+        returnToConfirm: current.returnToConfirm,
+        config: definition.configFor(current.currentStep, seeded),
       ),
     );
   }

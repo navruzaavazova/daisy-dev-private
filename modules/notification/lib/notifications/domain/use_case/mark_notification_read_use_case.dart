@@ -1,8 +1,7 @@
 import 'package:common_base/common_base.dart';
 import 'package:notification/notification.dart';
 
-class MarkNotificationReadUseCase
-    extends UseCase<MarkReadResultModel, NotificationId> {
+class MarkNotificationReadUseCase extends UseCase<MarkReadResultModel, NotificationId> {
   const MarkNotificationReadUseCase({
     required NotificationsRepository repository,
   }) : _repository = repository;

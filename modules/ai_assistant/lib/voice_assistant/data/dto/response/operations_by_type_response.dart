@@ -12,6 +12,5 @@ class OperationsByTypeResponse extends BaseResponse<OperationsByTypeDto> {
     required super.message,
   });
 
-  factory OperationsByTypeResponse.fromJson(Map<String, dynamic> json) =>
-      _$OperationsByTypeResponseFromJson(json);
+  factory OperationsByTypeResponse.fromJson(Map<String, dynamic> json) => _$OperationsByTypeResponseFromJson(json);
 }

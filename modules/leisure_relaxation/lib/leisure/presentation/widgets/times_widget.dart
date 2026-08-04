@@ -10,7 +10,7 @@ class TimesWidget extends StatelessWidget {
   final TimesModel time;
 
   /// Знак нужен всегда: «+30» и «-30» читаются по-разному.
-  String _signed(int value) => value > 0 ? '+$value' : '$value';
+  String _signed(String value) => value.startsWith('-') ? value : '+$value';
 
   @override
   Widget build(BuildContext context) {
@@ -18,6 +18,13 @@ class TimesWidget extends StatelessWidget {
     final locale = context.appLocale;
     final now = DateTime.now();
     final changePercentage = time.changePercentage;
+
+    // Час и больше показываем в часах: «+90 saved min» читается хуже, чем
+    // «+1.5 saved hr». Дробная часть остаётся, иначе получасовая разница
+    // просто исчезнет из подписи.
+    final change = time.changeMinutes;
+    final isChangeInHours = change.abs() >= 60;
+    final changeText = isChangeInHours ? Formatter.formatNumber(change / 60) : '$change';
 
     return Column(
       spacing: 8.h,
@@ -48,9 +55,9 @@ class TimesWidget extends StatelessWidget {
           ],
         ),
         SaveTimeGraphs(
-          savedTime: _signed(time.changeMinutes),
-          percentage: changePercentage == null ? null : _signed(changePercentage.round()),
-          unit: locale.min,
+          savedTime: _signed(changeText),
+          percentage: changePercentage == null ? null : _signed('${changePercentage.round()}'),
+          unit: isChangeInHours ? locale.hr : locale.min,
           savedLabel: locale.saved,
           asOfText: "${locale.asOf} "
               "${Formatter.ddMMDateFormat.format(now)} "

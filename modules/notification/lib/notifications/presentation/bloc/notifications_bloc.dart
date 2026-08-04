@@ -122,9 +122,7 @@ class NotificationsBloc extends BaseBloc<NotificationsEvent, NotificationsState>
               unreadCount: marked.unreadCount,
               groups: _updateItems(
                 page.groups,
-                (item) => item.id == marked.id
-                    ? item.copyWith(isRead: marked.isRead)
-                    : item,
+                (item) => item.id == marked.id ? item.copyWith(isRead: marked.isRead) : item,
               ),
             ),
           ),
@@ -154,9 +152,8 @@ class NotificationsBloc extends BaseBloc<NotificationsEvent, NotificationsState>
               unreadCount: marked.unreadCount,
               groups: _updateItems(
                 page.groups,
-                (item) => event.category == null || item.category == event.category
-                    ? item.copyWith(isRead: true)
-                    : item,
+                (item) =>
+                    event.category == null || item.category == event.category ? item.copyWith(isRead: true) : item,
               ),
             ),
           ),

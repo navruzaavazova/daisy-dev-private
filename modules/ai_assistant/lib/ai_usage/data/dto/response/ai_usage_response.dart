@@ -12,6 +12,5 @@ class AiUsageResponse extends BaseResponse<AiUsageDto> {
     required super.message,
   });
 
-  factory AiUsageResponse.fromJson(Map<String, dynamic> json) =>
-      _$AiUsageResponseFromJson(json);
+  factory AiUsageResponse.fromJson(Map<String, dynamic> json) => _$AiUsageResponseFromJson(json);
 }

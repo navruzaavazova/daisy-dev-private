@@ -1,6 +1,7 @@
 import 'package:account/account.dart';
 import 'package:common_base/common_base.dart';
 import 'package:flutter/material.dart';
+import 'package:intl/intl.dart';
 // Узкий импорт revenue_cat (без subscription-локали, чтобы не конфликтовать
 // с account-овым extension appLocale).
 import 'package:subscription/revenue_cat/revenue_cat.dart';
@@ -35,6 +36,24 @@ class _AccountOptionsScreenState extends State<AccountOptionsScreen> {
     context.read<GetProfileInfoBloc>().add(SetGetProfileInfoEvent());
   }
 
+  /// Тир и срок одной строкой: пользователю нужно видеть не только «Pro», но и
+  /// до какого числа он действует, а сгоревший триал — отличать от «просто Free».
+  String _planSubtitle(ProStatus plan) {
+    final locale = context.appLocale;
+    final expiresAt = plan.expiresAt;
+    final date = expiresAt == null ? null : DateFormat('d MMM').format(expiresAt);
+
+    return switch (plan.tier) {
+      PlanTier.trial => date == null ? locale.planPro : locale.planTrialEnds(date),
+      PlanTier.pro => switch ((plan.willRenew, date)) {
+          (_, null) => locale.planPro,
+          (true, final String d) => locale.planRenews(d),
+          (false, final String d) => locale.planEnds(d),
+        },
+      PlanTier.free => plan.trialExpired ? locale.planTrialEnded : locale.planFree,
+    };
+  }
+
   @override
   Widget build(BuildContext context) {
     final color = context.themes.colors;
@@ -65,8 +84,7 @@ class _AccountOptionsScreenState extends State<AccountOptionsScreen> {
                 right: 20.w,
                 bottom: 10.h,
               ),
-              child:
-                  BlocBuilder<GetProfileInfoBloc, GetProfileInfoState>(builder: (context, state) {
+              child: BlocBuilder<GetProfileInfoBloc, GetProfileInfoState>(builder: (context, state) {
                 return SingleChildScrollView(
                   child: Column(
                     spacing: 10.h,
@@ -95,8 +113,21 @@ class _AccountOptionsScreenState extends State<AccountOptionsScreen> {
                                   padding: EdgeInsets.only(
                                     bottom: 10.h,
                                   ),
-                                  child: ProfileAvatar(
-                                    imageUrl: state.profile?.profilePicture,
+                                  // Бейдж висит на краю аватара, поэтому
+                                  // Clip.none — иначе широкий «Trial · 5d»
+                                  // обрежется по границе стека.
+                                  child: Stack(
+                                    clipBehavior: Clip.none,
+                                    children: [
+                                      ProfileAvatar(
+                                        imageUrl: state.profile?.profilePicture,
+                                      ),
+                                      Positioned(
+                                        top: -4,
+                                        right: -12,
+                                        child: const ProBadge(),
+                                      ),
+                                    ],
                                   ),
                                 ),
                                 Row(
@@ -170,9 +201,7 @@ class _AccountOptionsScreenState extends State<AccountOptionsScreen> {
                         ),
                       ),
                       AccountButton(
-                        enabled: false,
-                        // TODO: подставить навигацию на экран экспорта, когда появится
-                        onTap: () {},
+                        onTap: () => widget.router.navigateToReports(context),
                         title: locale.export,
                         subtitle: locale.exportYourData,
                         icon: asset.export.svg(
@@ -182,13 +211,12 @@ class _AccountOptionsScreenState extends State<AccountOptionsScreen> {
                       ),
                       BlocBuilder<RevenueCatBloc, RevenueCatState>(
                         builder: (context, state) => AccountButton(
-                          onTap: () =>
-                              widget.router.navigateToSubscriptionStatus(
+                          onTap: () => widget.router.navigateToSubscriptionStatus(
                             context,
                           ),
                           title: locale.subscription,
-                          // Статус из RevenueCat (источник правды): Pro/Free.
-                          subtitle: state.isPro ? 'Pro' : 'Free',
+                          // Статус из RevenueCat (источник правды): тир + срок.
+                          subtitle: _planSubtitle(state.plan),
                           icon: asset.subscriptionProfile.svg(
                             width: 24.w,
                             height: 24.h,

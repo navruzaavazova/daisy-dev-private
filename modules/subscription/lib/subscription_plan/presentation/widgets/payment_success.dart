@@ -1,5 +1,6 @@
 import 'package:common_base/common_base.dart';
 import 'package:flutter/material.dart';
+import 'package:intl/intl.dart';
 import 'package:subscription/subscription.dart';
 
 class PaymentSuccess extends StatelessWidget {
@@ -7,6 +8,7 @@ class PaymentSuccess extends StatelessWidget {
     super.key,
     required this.resultFunc,
   });
+
   final VoidCallback resultFunc;
 
   @override
@@ -14,43 +16,72 @@ class PaymentSuccess extends StatelessWidget {
     final locale = context.appLocale;
     final textStyle = context.themes.textStyles;
     final color = context.themes.colors;
+    final image = Assets.images;
+
     return SafeArea(
       child: Padding(
-        padding: EdgeInsets.only(
-          top: 40.h,
-          left: 20.w,
-          right: 20.w,
-        ),
+        padding: EdgeInsets.symmetric(horizontal: 32.w),
         child: Column(
-          spacing: 27.h,
           children: [
-       
-            Padding(
-              padding: EdgeInsets.only(
-                top: 20.h,
-              ),
-              child: Text(
-                locale.subscriptionActivated,
-                style: textStyle.body.mBody24,
-                textAlign: TextAlign.center,
-              ),
+            const Spacer(),
+            image.newAiPetal.image(
+              width: 240.w,
+              height: 240.h,
+              fit: BoxFit.contain,
             ),
+            SizedBox(height: 32.h),
+            Text(
+              locale.active,
+              style: textStyle.heading.cDSBHead36,
+              textAlign: TextAlign.center,
+            ),
+            SizedBox(height: 12.h),
+            // Дата приходит из RevenueCat и появляется чуть позже самого экрана
+            // (после refresh по закрытию пейвола), поэтому строка живая.
+            BlocBuilder<RevenueCatBloc, RevenueCatState>(
+              buildWhen: (previous, current) => previous.plan != current.plan,
+              builder: (context, state) {
+                final subtitle = _expiryLine(state.plan, context);
+                if (subtitle == null) return const SizedBox.shrink();
+
+                return Text(
+                  subtitle,
+                  style: textStyle.body.sfRBody16.copyWith(
+                    color: color.textColors.textSub600,
+                  ),
+                  textAlign: TextAlign.center,
+                );
+              },
+            ),
+            const Spacer(),
             CustomButton(
               onPressed: resultFunc,
-              borderRadius: 15.r,
-              buttonColor: color.button.bgPrimary,
-              height: 48.h,
+              borderRadius: 40.r,
+              buttonColor: color.bgColors.bgWhite,
+              height: 71.h,
               width: double.infinity,
-              child: Text(
-                locale.veryCool,
-                style: textStyle.body.mBody20.copyWith(
-                  color: color.textColors.textWarmBlack,
+              child: Center(
+                child: Text(
+                  locale.home,
+                  style: textStyle.body.sfMBody20,
                 ),
               ),
             ),
+            SizedBox(height: 24.h),
           ],
         ),
       ),
     );
+  }
+
+  /// «Expiring on …» для отменённой подписки и триала, «Renewing on …» — для
+  /// той, что продлится сама. Без даты (бессрочный доступ) строки нет вовсе.
+  String? _expiryLine(ProStatus plan, BuildContext context) {
+    final locale = context.appLocale;
+    final expiresAt = plan.expiresAt;
+    if (expiresAt == null) return null;
+
+    final date = DateFormat('MMMM d, y').format(expiresAt);
+    return plan.willRenew ? locale.renewingOn(date) : locale.expiringOn(date);
   }
 }

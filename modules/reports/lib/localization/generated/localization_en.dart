@@ -14,6 +14,29 @@ class L10nEn extends L10n {
   String get historyReports => 'History & Reports';
 
   @override
+  String get reportsTitle => 'Reports';
+
+  @override
+  String get reportsWelcomeTitle => 'Welcome to Daisy Reports';
+
+  @override
+  String get reportsWelcomeDescription =>
+      'Daisy Reports are vital for your well-being. They help track relaxation, reduce stress, and enhance mental clarity. By focusing on leisure, you can improve your focus and overall quality of life.';
+
+  @override
+  String get unlockReportsTitle => 'Unlock Reports';
+
+  @override
+  String get unlockReportsSubtitle => 'Available with Daisy Pro';
+
+  @override
+  String get unlockReportsDescription =>
+      'Upgrade to the premium version of Daisy to seamlessly connect with your favorite fitness devices like Apple Watch, Whoop, and Garmin. Enjoy enhanced features and better data syncing!';
+
+  @override
+  String get subscribeCta => 'Subscribe';
+
+  @override
   String get week => 'Week';
 
   @override

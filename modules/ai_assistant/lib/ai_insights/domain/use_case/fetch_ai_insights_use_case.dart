@@ -1,8 +1,7 @@
 import 'package:ai_assistant/ai_assistant.dart';
 import 'package:common_base/common_base.dart';
 
-class FetchAiInsightsUseCase
-    extends UseCase<AiInsightsModel?, AiInsightsQueryUseCaseParams> {
+class FetchAiInsightsUseCase extends UseCase<AiInsightsModel?, AiInsightsQueryUseCaseParams> {
   const FetchAiInsightsUseCase({
     required AiInsightsRepository repository,
   }) : _repository = repository;

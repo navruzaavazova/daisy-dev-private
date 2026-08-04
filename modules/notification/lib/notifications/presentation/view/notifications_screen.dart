@@ -74,11 +74,14 @@ class _NotificationsScreenState extends State<NotificationsScreen> {
     }
   }
 
-  String _groupTitle(NotificationGroupModel group) {
+  /// Ключ группы приходит с бэка; всё, что не из известного набора, — это уже
+  /// готовая к показу дата, переводить её нечем.
+  String _groupTitle(BuildContext context, NotificationGroupModel group) {
+    final locale = context.notificationLocale;
     return switch (group.key) {
-      'today' => 'Today',
-      'yesterday' => 'Yesterday',
-      'earlier' => 'Earlier',
+      'today' => locale.groupToday,
+      'yesterday' => locale.groupYesterday,
+      'earlier' => locale.groupEarlier,
       _ => group.date ?? group.key,
     };
   }
@@ -86,18 +89,18 @@ class _NotificationsScreenState extends State<NotificationsScreen> {
   @override
   Widget build(BuildContext context) {
     final textStyle = context.themes.textStyles;
+    final locale = context.notificationLocale;
 
     return Scaffold(
       resizeToAvoidBottomInset: true,
       appBar: MainTopBar(
-        title: 'Notifications',
+        title: locale.notifications,
         onBackPressed: () => widget.router.back(context),
       ),
       body: SafeArea(
         top: false,
         child: BlocConsumer<NotificationsBloc, NotificationsState>(
-          listenWhen: (prev, next) =>
-              prev.error != next.error && !next.isEmpty,
+          listenWhen: (prev, next) => prev.error != next.error && !next.isEmpty,
           listener: (context, state) {
             // Ошибка догрузки следующей страницы — контент уже на экране,
             // показываем снек с ретраем (как в work_study).
@@ -106,10 +109,8 @@ class _NotificationsScreenState extends State<NotificationsScreen> {
               context.showFailureSnackBar(
                 failure,
                 action: SnackBarAction(
-                  label: 'Retry',
-                  onPressed: () => context
-                      .read<NotificationsBloc>()
-                      .add(const LoadMoreNotificationsEvent()),
+                  label: context.notificationLocale.retry,
+                  onPressed: () => context.read<NotificationsBloc>().add(const LoadMoreNotificationsEvent()),
                 ),
               );
             }
@@ -117,6 +118,7 @@ class _NotificationsScreenState extends State<NotificationsScreen> {
           builder: (context, state) {
             final showInitialSpinner = state.status.isLoading;
             final showFullError = state.status.isError && state.isEmpty;
+            final groups = state.groups;
 
             return RefreshIndicator(
               onRefresh: _refresh,
@@ -124,23 +126,6 @@ class _NotificationsScreenState extends State<NotificationsScreen> {
                 controller: _scrollController,
                 physics: const AlwaysScrollableScrollPhysics(),
                 slivers: [
-                  if (state.unreadCount > 0)
-                    SliverPadding(
-                      padding: EdgeInsets.only(
-                        top: 20.h,
-                        left: 26.w,
-                        right: 26.w,
-                      ),
-                      sliver: SliverToBoxAdapter(
-                        child: _MarkAllReadRow(
-                          onTap: () => context.read<NotificationsBloc>().add(
-                                MarkAllNotificationsReadEvent(
-                                  category: widget.category,
-                                ),
-                              ),
-                        ),
-                      ),
-                    ),
                   if (showInitialSpinner)
                     const SliverFillRemaining(
                       hasScrollBody: false,
@@ -150,31 +135,47 @@ class _NotificationsScreenState extends State<NotificationsScreen> {
                     SliverFillRemaining(
                       hasScrollBody: false,
                       child: _NotificationsMessage(
-                        message: state.error?.toUserMessage() ??
-                            "Couldn't load notifications.",
+                        message: state.error?.toUserMessage() ?? locale.notificationsLoadError,
                         onRetry: () => _fetch(),
                       ),
                     )
                   else if (state.isEmpty)
-                    const SliverFillRemaining(
+                    SliverFillRemaining(
                       hasScrollBody: false,
                       child: _NotificationsMessage(
-                        message: 'No notifications yet.',
+                        message: locale.noNotificationsYet,
                       ),
                     )
                   else ...[
-                    for (final group in state.groups) ...[
+                    for (final (index, group) in groups.indexed) ...[
                       SliverPadding(
                         padding: EdgeInsets.only(
-                          top: 20.h,
+                          top: 5.h,
                           bottom: 10.h,
                           left: 26.w,
                           right: 26.w,
                         ),
                         sliver: SliverToBoxAdapter(
-                          child: Text(
-                            _groupTitle(group),
-                            style: textStyle.heading.sbHead20,
+                          child: Row(
+                            mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                            crossAxisAlignment: CrossAxisAlignment.center,
+                            children: [
+                              Text(
+                                _groupTitle(context, group),
+                                style: textStyle.heading.sbHead20,
+                              ),
+                              // «Прочитать всё» живёт в строке первой группы:
+                              // отдельный ряд над списком съедал вертикаль и
+                              // висел ни к чему не привязанным.
+                              if (index == 0 && state.unreadCount > 0)
+                                _MarkAllReadRow(
+                                  onTap: () => context.read<NotificationsBloc>().add(
+                                        MarkAllNotificationsReadEvent(
+                                          category: widget.category,
+                                        ),
+                                      ),
+                                ),
+                            ],
                           ),
                         ),
                       ),
@@ -195,8 +196,7 @@ class _NotificationsScreenState extends State<NotificationsScreen> {
                         ),
                       ),
                     ],
-                    if (state.isLoadingMore)
-                      const SliverToBoxAdapter(child: _TrailingLoader()),
+                    if (state.isLoadingMore) const SliverToBoxAdapter(child: _TrailingLoader()),
                     SliverPadding(padding: EdgeInsets.only(bottom: 24.h)),
                   ],
                 ],
@@ -209,8 +209,11 @@ class _NotificationsScreenState extends State<NotificationsScreen> {
   }
 }
 
-/// Right-aligned «пометить всё прочитанным». Держим в теле списка, а не в
-/// топбаре — [MainTopBar] остаётся чистым, как на work-экране.
+/// «Пометить всё прочитанным». Держим в теле списка, а не в топбаре —
+/// [MainTopBar] остаётся чистым, как на work-экране.
+///
+/// Собственного выравнивания нет: виджет стоит в [Row] заголовка первой
+/// группы, позицию задаёт он.
 class _MarkAllReadRow extends StatelessWidget {
   const _MarkAllReadRow({required this.onTap});
 
@@ -221,16 +224,13 @@ class _MarkAllReadRow extends StatelessWidget {
     final textStyle = context.themes.textStyles;
     final color = context.themes.colors;
 
-    return Align(
-      alignment: Alignment.centerRight,
-      child: GestureDetector(
-        onTap: onTap,
-        behavior: HitTestBehavior.opaque,
-        child: Text(
-          'Mark all read',
-          style: textStyle.body.sfRBody14.copyWith(
-            color: color.button.bgPrimary,
-          ),
+    return GestureDetector(
+      onTap: onTap,
+      behavior: HitTestBehavior.opaque,
+      child: Text(
+        context.notificationLocale.markAllRead,
+        style: textStyle.body.sfRBody14.copyWith(
+          color: color.textColors.textBrand900,
         ),
       ),
     );
@@ -287,7 +287,10 @@ class _NotificationsMessage extends StatelessWidget {
             ),
             if (onRetry != null) ...[
               SizedBox(height: 12.h),
-              TextButton(onPressed: onRetry, child: const Text('Retry')),
+              TextButton(
+                onPressed: onRetry,
+                child: Text(context.notificationLocale.retry),
+              ),
             ],
           ],
         ),

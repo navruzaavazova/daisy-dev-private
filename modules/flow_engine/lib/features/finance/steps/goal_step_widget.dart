@@ -24,8 +24,7 @@ class GoalStepWidget extends StatefulWidget {
   State<GoalStepWidget> createState() => _GoalStepWidgetState();
 }
 
-class _GoalStepWidgetState extends State<GoalStepWidget>
-    with StepSubmitBinding<GoalStepWidget> {
+class _GoalStepWidgetState extends State<GoalStepWidget> with StepSubmitBinding<GoalStepWidget> {
   late final TextEditingController _controller;
   late final FocusNode _focus;
   late DateTime _targetDate;
@@ -54,8 +53,7 @@ class _GoalStepWidgetState extends State<GoalStepWidget>
     final data = widget.ctx.data;
     final seeded = data is FinanceData ? data.goal : null;
     _targetDate = (data is FinanceData ? data.targetDate : null) ?? _today;
-    _controller = TextEditingController(text: seeded ?? '')
-      ..addListener(syncStepSubmit);
+    _controller = TextEditingController(text: seeded ?? '')..addListener(syncStepSubmit);
 
     _transcriptSub = widget.ctx.voiceTranscripts?.listen(_handleTranscript);
     initStepSubmit();
@@ -159,8 +157,7 @@ class _GoalStepWidgetState extends State<GoalStepWidget>
                         padding: EdgeInsets.symmetric(vertical: 10.h),
                         child: CustomCalendar(
                           initialDate: selected,
-                          onDateSelected: (date) =>
-                              setSheetState(() => selected = date),
+                          onDateSelected: (date) => setSheetState(() => selected = date),
                         ),
                       ),
                     ),
@@ -178,8 +175,7 @@ class _GoalStepWidgetState extends State<GoalStepWidget>
       },
     );
     if (picked != null && mounted) {
-      setState(() =>
-          _targetDate = DateTime(picked.year, picked.month, picked.day));
+      setState(() => _targetDate = DateTime(picked.year, picked.month, picked.day));
     }
   }
 
@@ -236,9 +232,7 @@ class _GoalStepWidgetState extends State<GoalStepWidget>
             date: _targetDate,
             onEdit: _pickDate,
             // Reset to today rather than clearing — the API always needs a date.
-            onClear: _targetDate == _today
-                ? null
-                : () => setState(() => _targetDate = _today),
+            onClear: _targetDate == _today ? null : () => setState(() => _targetDate = _today),
           ),
         ),
         SizedBox(height: 16.h),

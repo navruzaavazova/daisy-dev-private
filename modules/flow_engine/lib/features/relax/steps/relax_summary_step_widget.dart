@@ -103,6 +103,9 @@ class _RelaxSummaryStepWidgetState extends State<RelaxSummaryStepWidget> {
       context,
       initialTime: isFrom ? _from : _to,
       title: isFrom ? 'From' : 'To',
+      // Пустое поле: без явной прокрутки Save отдал бы «сейчас», и сессия
+      // молча уезжала бы на текущее время вместо названного.
+      requireExplicitPick: true,
     );
     if (picked == null) return;
     setState(() {

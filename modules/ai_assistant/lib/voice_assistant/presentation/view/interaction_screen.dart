@@ -67,6 +67,17 @@ class _InteractionViewState<D extends FlowData> extends State<_InteractionView<D
 
   StreamSubscription<String>? _transcriptSub;
 
+  // Распознанные голосом поля, уже положенные в данные шага, но ещё не
+  // «подтверждённые»: прыжок на первый незаполненный шаг делает CTA этого
+  // шага, а не сам факт распознавания — пользователь должен успеть увидеть,
+  // что поняла Дейзи, и поправить.
+  D? _pendingSeed;
+
+  // Растёт на каждый seed, чтобы виджет шага пересоздался и перечитал
+  // подставленные значения: ключ контента иначе не меняется (шаг тот же), и
+  // initState со свежими данными не отработает.
+  int _seedTick = 0;
+
   // Guards against the FlowComplete listener firing twice and showing two
   // success sheets on top of each other.
   bool _completionHandled = false;
@@ -114,6 +125,26 @@ class _InteractionViewState<D extends FlowData> extends State<_InteractionView<D
     super.dispose();
   }
 
+  /// CTA шага. Обычно просто завершает шаг; но если перед этим голос заполнил
+  /// сразу несколько полей, именно нажатие подтверждает распознанное — и флоу
+  /// перезапускается с этих данных, приземляясь на первый незаполненный шаг.
+  /// Так пропуск шагов остаётся осознанным действием пользователя.
+  void _onStepSubmit(FlowStep step, Object payload, InputSource source) {
+    final bloc = _bloc;
+    if (bloc == null) return;
+
+    final seed = _pendingSeed;
+    if (seed == null) {
+      bloc.add(StepCompleted(payload, source: source));
+      return;
+    }
+
+    _pendingSeed = null;
+    // Поле пользователь мог поправить — накладываем его правку поверх seed'а
+    // тем же способом, каким это сделал бы обычный StepCompleted.
+    bloc.startWithData(bloc.definition.onStepCompleted(step, seed, payload));
+  }
+
   // ── Transcript handler (one-shot signal from ListeningCubit) ────────────
 
   Future<void> _handleTranscript(String transcript) async {
@@ -126,12 +157,16 @@ class _InteractionViewState<D extends FlowData> extends State<_InteractionView<D
       if (state is FlowActive<D>) {
         final step = state.currentStep;
         // Opening steps can opt into whole-sentence parsing: one utterance
-        // fills several fields and the flow restarts at the first one it
-        // didn't cover.
+        // fills several fields, and the flow skips to the first one it didn't
+        // cover — но только когда пользователь нажмёт CTA шага, см. _onStepSubmit.
         if (state.config.seedsFromVoiceIntent) {
           final seed = await _seedFromIntent(transcript, state.collectedData);
           if (seed != null && mounted) {
-            bloc.startWithData(seed);
+            setState(() {
+              _pendingSeed = seed;
+              _seedTick++;
+            });
+            bloc.seedData(seed);
             return;
           }
         }
@@ -156,12 +191,17 @@ class _InteractionViewState<D extends FlowData> extends State<_InteractionView<D
   /// returns it as this flow's data — but only when the sentence is worth
   /// jumping for. Returns null (so the step handles the transcript itself) if
   /// the extractor failed, classified the sentence into a different category,
-  /// or only covered the step the user is already on.
+  /// or covered nothing at all.
   Future<D?> _seedFromIntent(String transcript, D current) async {
     IntentResult intent;
     try {
-      intent = await _intentExtractor.extract(transcript);
-    } on Exception catch (e) {
+      // Пришли с экрана категории — категория уже известна, и угадывать её
+      // незачем: экстрактор в этом случае только достаёт поля.
+      intent = await _intentExtractor.extract(transcript, expected: _categoryId);
+      // Ловим и Error: `jsonDecode(...) as Map` на неожиданной форме ответа
+      // бросает TypeError, который мимо `on Exception` улетал в незакрытый
+      // future — пользователь молча шёл по всему флоу.
+    } catch (e) {
       debugPrint('[FLOW] seed: extractor failed — $e');
       return null;
     }
@@ -182,15 +222,15 @@ class _InteractionViewState<D extends FlowData> extends State<_InteractionView<D
       return null;
     }
 
-    // Worth a jump only when it clears the current step AND at least one more;
-    // otherwise the step's own live prefill (typewriter, picker) is the better
-    // experience — it leaves the value editable before it's committed.
+    // Закрыт хотя бы один шаг — перезапускаем флоу с первого незакрытого.
+    // На нуле не прыгаем: экстрактор ничего не достал, и пустые данные затёрли
+    // бы то, что пользователь уже набрал.
     final covered = current.missingRequiredStepIds.length - parsed.missingRequiredStepIds.length;
     debugPrint(
       '[FLOW] seed: ${intent.runtimeType} covered $covered step(s), '
       'still missing ${parsed.missingRequiredStepIds}',
     );
-    return covered >= 2 ? parsed : null;
+    return covered >= 1 ? parsed : null;
   }
 
   // A single, consistent voice nudge — no raw exceptions, no stacked bars.
@@ -343,7 +383,9 @@ class _InteractionViewState<D extends FlowData> extends State<_InteractionView<D
 
   String _contentKey(FlowState<D> state) => switch (state) {
         FlowIdle<D>() => 'idle',
-        FlowActive<D>() => 'step-${state.currentStep.id}',
+        // _seedTick в ключе: после голосового seed'а шаг тот же, но виджету
+        // надо пересоздаться и перечитать подставленные значения.
+        FlowActive<D>() => 'step-${state.currentStep.id}-$_seedTick',
         FlowReadyToConfirm<D>() => 'confirm',
         FlowSubmitting<D>() => 'submitting',
         FlowFailed<D>() => 'failed',
@@ -358,9 +400,13 @@ class _InteractionViewState<D extends FlowData> extends State<_InteractionView<D
               data: state.collectedData,
               config: state.config,
               submitController: _submitController,
-              onSubmit: (payload, {source = InputSource.keyboard}) =>
-                  _bloc?.add(StepCompleted(payload, source: source)),
-              onBack: () => _bloc?.add(const BackRequested()),
+              onSubmit: (payload, {source = InputSource.keyboard}) => _onStepSubmit(state.currentStep, payload, source),
+              onBack: () {
+                // Ушли назад — распознанное перестаёт быть «тем, что сейчас на
+                // экране», и подтверждать его на другом шаге нечего.
+                _pendingSeed = null;
+                _bloc?.add(const BackRequested());
+              },
               onSkip: state.currentStep.isOptional ? () => _bloc?.add(const StepSkipped()) : null,
               voiceTranscripts: ctx.read<ListeningCubit>().transcripts,
             ),

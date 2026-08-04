@@ -8,9 +8,9 @@ sealed class PrivacyPolicyEvent {
 class LoadPrivacyPolicyEvent extends PrivacyPolicyEvent {
   const LoadPrivacyPolicyEvent({
     required this.slug,
-    required this.language
-
+    required this.language,
   });
+
   final String slug;
   final String language;
 }

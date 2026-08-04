@@ -9,8 +9,7 @@ class AssistantTextField extends StatefulWidget {
   State<AssistantTextField> createState() => _AssistantTextFieldState();
 }
 
-class _AssistantTextFieldState extends State<AssistantTextField>
-    with SingleTickerProviderStateMixin {
+class _AssistantTextFieldState extends State<AssistantTextField> with SingleTickerProviderStateMixin {
   late final TextEditingController _controller;
   bool _hasText = false;
 
@@ -111,8 +110,7 @@ class _AssistantTextFieldState extends State<AssistantTextField>
                         backgroundColor: color.bgColors.bgWarmBlack,
                         content: Text(
                           state.error?.message ?? locale.somethingWentWrong,
-                          style:
-                              context.themes.textStyles.body.mBody14.copyWith(
+                          style: context.themes.textStyles.body.mBody14.copyWith(
                             color: color.textColors.textWhite,
                           ),
                         ),
@@ -127,8 +125,7 @@ class _AssistantTextFieldState extends State<AssistantTextField>
                         backgroundColor: color.bgColors.bgWarmBlack,
                         content: Text(
                           state.aiData!.success ? "" : "",
-                          style:
-                              context.themes.textStyles.body.mBody14.copyWith(
+                          style: context.themes.textStyles.body.mBody14.copyWith(
                             color: color.textColors.textWhite,
                           ),
                         ),
@@ -188,8 +185,7 @@ class _AssistantTextFieldState extends State<AssistantTextField>
                   splashRadius: 24.r,
                   icon: AnimatedSwitcher(
                     duration: const Duration(milliseconds: 200),
-                    transitionBuilder: (c, anim) =>
-                        FadeTransition(opacity: anim, child: c),
+                    transitionBuilder: (c, anim) => FadeTransition(opacity: anim, child: c),
                     child: animatedChild,
                   ),
                 );

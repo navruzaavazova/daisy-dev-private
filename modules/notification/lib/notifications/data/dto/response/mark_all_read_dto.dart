@@ -9,8 +9,7 @@ class MarkAllReadDto {
     required this.unreadCount,
   });
 
-  factory MarkAllReadDto.fromJson(Map<String, dynamic> json) =>
-      _$MarkAllReadDtoFromJson(json);
+  factory MarkAllReadDto.fromJson(Map<String, dynamic> json) => _$MarkAllReadDtoFromJson(json);
 
   final int updatedCount;
   final int unreadCount;

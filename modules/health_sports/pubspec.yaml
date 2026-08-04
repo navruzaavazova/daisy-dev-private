@@ -26,6 +26,7 @@ dependencies:
   flutter_blue_plus: 2.3.3
   webview_flutter: 4.13.0
   collection: 1.19.1
+  talker: 4.9.2
 
   common_base:
     path: ../common_base/

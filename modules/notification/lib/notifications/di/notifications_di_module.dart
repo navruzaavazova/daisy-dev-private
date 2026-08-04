@@ -41,8 +41,7 @@ class NotificationsDiModule extends BaseDiModule {
       () => NotificationsBloc(
         getNotificationsUseCase: getIt<GetNotificationsUseCase>(),
         markNotificationReadUseCase: getIt<MarkNotificationReadUseCase>(),
-        markAllNotificationsReadUseCase:
-            getIt<MarkAllNotificationsReadUseCase>(),
+        markAllNotificationsReadUseCase: getIt<MarkAllNotificationsReadUseCase>(),
       ),
     );
   }

@@ -23,6 +23,5 @@ class ReportAiUsageUseCase extends UseCase<AiUsageModel, ReportAiUsageParams> {
   final AiUsageRepository _repository;
 
   @override
-  Future<AiUsageModel> makeRequest(ReportAiUsageParams params) =>
-      _repository.reportUsage(params);
+  Future<AiUsageModel> makeRequest(ReportAiUsageParams params) => _repository.reportUsage(params);
 }

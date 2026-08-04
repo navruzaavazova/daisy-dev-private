@@ -11,13 +11,10 @@ AiUsageDto _$AiUsageDtoFromJson(Map<String, dynamic> json) => AiUsageDto(
       limit: (json['limit'] as num?)?.toInt(),
       allowed: json['allowed'] as bool?,
       isPro: json['is_pro'] as bool?,
-      resetsAt: json['resets_at'] == null
-          ? null
-          : DateTime.parse(json['resets_at'] as String),
+      resetsAt: json['resets_at'] == null ? null : DateTime.parse(json['resets_at'] as String),
     );
 
-Map<String, dynamic> _$AiUsageDtoToJson(AiUsageDto instance) =>
-    <String, dynamic>{
+Map<String, dynamic> _$AiUsageDtoToJson(AiUsageDto instance) => <String, dynamic>{
       'used': instance.used,
       'limit': instance.limit,
       'allowed': instance.allowed,

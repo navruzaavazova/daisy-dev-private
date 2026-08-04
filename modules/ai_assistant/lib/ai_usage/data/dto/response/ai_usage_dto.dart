@@ -14,8 +14,7 @@ class AiUsageDto {
     this.resetsAt,
   });
 
-  factory AiUsageDto.fromJson(Map<String, dynamic> json) =>
-      _$AiUsageDtoFromJson(json);
+  factory AiUsageDto.fromJson(Map<String, dynamic> json) => _$AiUsageDtoFromJson(json);
 
   final int? used;
   final int? limit;

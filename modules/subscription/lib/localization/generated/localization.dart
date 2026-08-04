@@ -471,6 +471,84 @@ abstract class L10n {
   /// In en, this message translates to:
   /// **'Home'**
   String get home;
+
+  /// No description provided for @planSlideTasksTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Tasks & To-Do'**
+  String get planSlideTasksTitle;
+
+  /// No description provided for @planSlideTasksSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Keep your errands and tasks under control together with Daisy AI.'**
+  String get planSlideTasksSubtitle;
+
+  /// No description provided for @planSlideFitnessSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Track your workouts and see how your activity changes week by week.'**
+  String get planSlideFitnessSubtitle;
+
+  /// No description provided for @planSlideCalendarTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Smart Planning'**
+  String get planSlideCalendarTitle;
+
+  /// No description provided for @planSlideCalendarSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Plan your day, sync your calendars and never miss an event again.'**
+  String get planSlideCalendarSubtitle;
+
+  /// No description provided for @planSlideFinanceTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Money & Payments'**
+  String get planSlideFinanceTitle;
+
+  /// No description provided for @planSlideFinanceSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Keep an eye on your spending, payments and subscriptions in one place.'**
+  String get planSlideFinanceSubtitle;
+
+  /// Subscription expiry line on the payment result screen
+  ///
+  /// In en, this message translates to:
+  /// **'Expiring on {date}'**
+  String expiringOn(String date);
+
+  /// Next billing date on the payment result screen
+  ///
+  /// In en, this message translates to:
+  /// **'Renewing on {date}'**
+  String renewingOn(String date);
+
+  /// No description provided for @failed.
+  ///
+  /// In en, this message translates to:
+  /// **'Failed!'**
+  String get failed;
+
+  /// No description provided for @tryAgain.
+  ///
+  /// In en, this message translates to:
+  /// **'Try again'**
+  String get tryAgain;
+
+  /// No description provided for @trialBadge.
+  ///
+  /// In en, this message translates to:
+  /// **'Trial'**
+  String get trialBadge;
+
+  /// Pro badge during the free trial, with days left
+  ///
+  /// In en, this message translates to:
+  /// **'Trial · {days}d'**
+  String trialBadgeDays(int days);
 }
 
 class _L10nDelegate extends LocalizationsDelegate<L10n> {

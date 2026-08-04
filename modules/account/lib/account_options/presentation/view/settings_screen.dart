@@ -14,8 +14,6 @@ class SettingsScreen extends StatefulWidget {
 }
 
 class _SettingsScreenState extends State<SettingsScreen> {
-
-
   @override
   Widget build(BuildContext context) {
     final color = context.themes.colors;
@@ -91,7 +89,6 @@ class _SettingsScreenState extends State<SettingsScreen> {
                     SizedBox(
                       height: 20.h,
                     ),
-
                     AccountButton(
                       onTap: () => widget.router.navigateToCalendarSync(context),
                       title: 'Calendar Sync',
@@ -102,11 +99,10 @@ class _SettingsScreenState extends State<SettingsScreen> {
                         color: color.bgColors.bgBlack,
                       ),
                     ),
-                     AccountButton(
-                      enabled: false,
-                      onTap: () => widget.router.navigateToPrivacySecurity(context),
-                      title: 'Privacy & Security',
-                      subtitle: 'Privacy & Security',
+                    AccountButton(
+                      onTap: () => widget.router.navigateToPrivacyPolicy(context),
+                      title: 'Privacy Policy',
+                      subtitle: 'Read our privacy policy',
                       icon: asset.icPrivacy.svg(
                         width: 24.w,
                         height: 24.h,

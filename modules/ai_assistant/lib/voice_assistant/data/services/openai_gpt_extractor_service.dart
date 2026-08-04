@@ -15,8 +15,7 @@ import 'open_ai_service.dart';
 /// then simply keeps the user on the step to pick the value by hand; it never
 /// falls back to a fabricated/guessed value.
 class OpenAiGptExtractorService implements GptExtractorService {
-  OpenAiGptExtractorService(this._serviceProvider,
-      {this.model = 'gpt-4o-mini'});
+  OpenAiGptExtractorService(this._serviceProvider, {this.model = 'gpt-4o-mini'});
 
   /// Lazy provider — deferred so a missing key doesn't crash app start, only
   /// no-ops the (optional) voice extraction.
@@ -157,8 +156,7 @@ Return {"amount": <number>} or {"amount": null} if none stated. Never guess.''',
     final json = await _chat(
       transcript: t,
       schemaName: 'daisy_priority',
-      schema: _oneField('priority', 'string',
-          enumValues: ['low', 'medium', 'high', null]),
+      schema: _oneField('priority', 'string', enumValues: ['low', 'medium', 'high', null]),
       system: '''
 Extract the task priority the user stated: "low", "medium", or "high".
 "urgent"/"asap"/"important" -> "high"; "whenever"/"no rush" -> "low".
@@ -186,8 +184,7 @@ Return {"location": "..."} or {"location": null} if none is stated.''',
     final json = await _chat(
       transcript: t,
       schemaName: 'daisy_subcategory',
-      schema: _oneField('subcategory', 'string',
-          enumValues: ['family', 'friends', 'personal', null]),
+      schema: _oneField('subcategory', 'string', enumValues: ['family', 'friends', 'personal', null]),
       system: '''
 Classify the relationship group referenced: "family" (partner, kids, parents,
 siblings, relatives), "friends", or "personal" (romantic non-family).

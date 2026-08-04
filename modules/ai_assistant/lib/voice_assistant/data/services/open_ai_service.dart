@@ -62,9 +62,8 @@ class OpenAiSpeechService {
       // Surface OpenAI's actual error body — Dio's default toString swallows
       // the response payload, so callers only see "status code 400".
       final body = e.response?.data;
-      final detail = body is Map
-          ? (body['error']?['message'] ?? body.toString())
-          : body?.toString() ?? e.message ?? 'unknown';
+      final detail =
+          body is Map ? (body['error']?['message'] ?? body.toString()) : body?.toString() ?? e.message ?? 'unknown';
       throw Exception('OpenAI ${e.response?.statusCode ?? ""}: $detail');
     }
   }

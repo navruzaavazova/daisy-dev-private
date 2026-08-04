@@ -70,18 +70,14 @@ class FinanceFlowDefinition extends FlowDefinition<FinanceData> {
       };
 
   @override
-  FlowStep? recoveryFor(FlowStep failedStep, FinanceData data) =>
-      const GoalStep();
+  FlowStep? recoveryFor(FlowStep failedStep, FinanceData data) => const GoalStep();
 
   @override
   String? validate(FlowStep step, FinanceData current, Object payload) {
     return switch (step) {
-      BudgetStep() when payload is double && payload <= 0 =>
-        'Budget must be greater than zero',
-      GoalStep() when payload is FinanceGoalInput && payload.goal.trim().isEmpty =>
-        'Please describe the goal',
-      GoalStep() when payload is String && payload.trim().isEmpty =>
-        'Please describe the goal',
+      BudgetStep() when payload is double && payload <= 0 => 'Budget must be greater than zero',
+      GoalStep() when payload is FinanceGoalInput && payload.goal.trim().isEmpty => 'Please describe the goal',
+      GoalStep() when payload is String && payload.trim().isEmpty => 'Please describe the goal',
       _ => null,
     };
   }

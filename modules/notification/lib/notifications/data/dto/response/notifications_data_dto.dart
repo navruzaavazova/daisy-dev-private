@@ -12,8 +12,7 @@ class NotificationsDataDto {
     this.hasMore = false,
   });
 
-  factory NotificationsDataDto.fromJson(Map<String, dynamic> json) =>
-      _$NotificationsDataDtoFromJson(json);
+  factory NotificationsDataDto.fromJson(Map<String, dynamic> json) => _$NotificationsDataDtoFromJson(json);
 
   final int unreadCount;
   final List<NotificationGroupDto> groups;

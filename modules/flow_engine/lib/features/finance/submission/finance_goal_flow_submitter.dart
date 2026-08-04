@@ -11,8 +11,7 @@ import 'package:network/network.dart';
 /// `is_active: true`. Lives in the finance feature folder; wired via
 /// `CategoryRegistry` in `flow_engine_bootstrap.dart`.
 class FinanceGoalFlowSubmitter implements FlowSubmitter<FinanceData> {
-  const FinanceGoalFlowSubmitter({required ApiService apiService})
-      : _apiService = apiService;
+  const FinanceGoalFlowSubmitter({required ApiService apiService}) : _apiService = apiService;
 
   final ApiService _apiService;
 
@@ -48,8 +47,7 @@ class FinanceGoalFlowSubmitter implements FlowSubmitter<FinanceData> {
     return data;
   }
 
-  static String _yyyyMmDd(DateTime d) =>
-      '${d.year.toString().padLeft(4, '0')}-'
+  static String _yyyyMmDd(DateTime d) => '${d.year.toString().padLeft(4, '0')}-'
       '${d.month.toString().padLeft(2, '0')}-'
       '${d.day.toString().padLeft(2, '0')}';
 }

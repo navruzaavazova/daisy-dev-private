@@ -1,3 +1,4 @@
+import 'package:flow_engine/category_id.dart';
 import 'package:flow_engine/intent/intent_result.dart';
 
 // Resolves a free-text transcript into a typed IntentResult — which category
@@ -7,14 +8,20 @@ import 'package:flow_engine/intent/intent_result.dart';
 // MockIntentExtractor routes into the social flow so the listening → flowing
 // transition can be exercised without network.
 abstract class IntentExtractor {
-  Future<IntentResult> extract(String transcript);
+  /// [expected] — категория, уже известная из точки входа (микрофон на экране
+  /// конкретной категории). Когда она задана, классифицировать нечего:
+  /// реализация только извлекает поля для этой категории. `null` — обычный
+  /// путь с угадыванием категории (микрофон на главном экране).
+  Future<IntentResult> extract(String transcript, {CategoryId? expected});
 }
 
 class MockIntentExtractor implements IntentExtractor {
   const MockIntentExtractor();
 
   @override
-  Future<IntentResult> extract(String transcript) async {
+  // [expected] сознательно игнорируется: мок нужен, чтобы прогонять переход
+  // listening → flowing без сети, и всегда отдаёт один и тот же social-интент.
+  Future<IntentResult> extract(String transcript, {CategoryId? expected}) async {
     await Future<void>.delayed(const Duration(milliseconds: 600));
     // Only non-preseeding HINTS are set — the spoken category and a
     // contact-search prefill. Never a date/time/title: fabricating those from

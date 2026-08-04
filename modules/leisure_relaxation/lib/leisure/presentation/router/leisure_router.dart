@@ -8,8 +8,12 @@ abstract class LeisureRouter {
     required categoryId,
     required categoryName,
   });
+
   /// Полный список активностей досуга.
   Future<void> navigateToLeisureActivities(BuildContext context);
+
+  /// Экран уведомлений — по колокольчику в топбаре.
+  void navigateToNotifications(BuildContext context);
 
   /// Флоу добавления активности отдыха (голосом или руками).
   Future<void> navigateToRelaxInteraction(BuildContext context);

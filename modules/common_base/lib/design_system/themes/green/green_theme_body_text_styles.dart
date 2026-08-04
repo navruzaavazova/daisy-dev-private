@@ -587,6 +587,14 @@ class GreenThemeBodyTextStyles extends DaisyThemeBodyTextStyles {
       );
 
   @override
+  TextStyle get cDMBody11 => TextStyle(
+        fontFamily: clashDisplay,
+        fontSize: 11.sp,
+        fontWeight: FontWeight.w500,
+        color: DaisyThemeColors.black,
+      );
+
+  @override
   TextStyle get cDMBody16 => TextStyle(
         fontFamily: clashDisplay,
         fontSize: 16.sp,
@@ -681,24 +689,24 @@ class GreenThemeBodyTextStyles extends DaisyThemeBodyTextStyles {
         color: DaisyThemeColors.black,
       );
 
-        @override
-        TextStyle get cDRBody20 => TextStyle(
+  @override
+  TextStyle get cDRBody20 => TextStyle(
         fontFamily: clashDisplay,
         fontSize: 20.sp,
         fontWeight: FontWeight.w400,
         color: DaisyThemeColors.black,
       );
 
-        @override
-        TextStyle get cDSBBody20 => TextStyle(
+  @override
+  TextStyle get cDSBBody20 => TextStyle(
         fontFamily: clashDisplay,
         fontSize: 20.sp,
         fontWeight: FontWeight.w600,
         color: DaisyThemeColors.black,
       );
 
-        @override
-        TextStyle get cDRBody16 => TextStyle(
+  @override
+  TextStyle get cDRBody16 => TextStyle(
         fontFamily: clashDisplay,
         fontSize: 16.sp,
         fontWeight: FontWeight.w400,

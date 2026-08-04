@@ -11,8 +11,7 @@ class NotificationGroupDto {
     this.date,
   });
 
-  factory NotificationGroupDto.fromJson(Map<String, dynamic> json) =>
-      _$NotificationGroupDtoFromJson(json);
+  factory NotificationGroupDto.fromJson(Map<String, dynamic> json) => _$NotificationGroupDtoFromJson(json);
 
   final String key;
   final String? date;

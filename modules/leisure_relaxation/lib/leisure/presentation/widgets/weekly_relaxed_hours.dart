@@ -48,6 +48,7 @@ class WeeklyRelaxedHours extends StatelessWidget {
     final locale = context.appLocale;
     final achieved = achievedHours;
     final goal = goalHours;
+    final hasGoal = achieved != null && goal != null;
 
     return CommonContainer(
       borderRadius: 20.r,
@@ -97,19 +98,28 @@ class WeeklyRelaxedHours extends StatelessWidget {
                       ],
                     ),
                   ),
-                  if (achieved != null && goal != null)
-                    Text(
-                      '$achieved ${locale.hr}/$goal ${locale.hr}',
-                      style: textStyle.body.cDMBody14.copyWith(
-                        color: colors.textColors.textDark200,
-                      ),
-                    )
-                  else if (onGoalTap != null)
-                    Text(
-                      locale.setGoal,
-                      style: textStyle.body.cDMBody14.copyWith(
-                        color: colors.textColors.textGray600,
-                      ),
+                  if (hasGoal || onGoalTap != null)
+                    Row(
+                      mainAxisSize: MainAxisSize.min,
+                      crossAxisAlignment: CrossAxisAlignment.center,
+                      children: [
+                        Text(
+                          hasGoal ? '$achieved ${locale.hr}/$goal ${locale.hr}' : locale.setGoal,
+                          style: textStyle.body.cDMBody14.copyWith(
+                            color: hasGoal ? colors.textColors.textDark200 : colors.textColors.textGray600,
+                          ),
+                        ),
+                        // Карандаш — как у имени в профиле: подсказывает, что
+                        // по строке можно тапнуть и когда цель уже стоит.
+                        if (onGoalTap != null) ...[
+                          SizedBox(width: 6.w),
+                          Icon(
+                            Icons.edit_outlined,
+                            size: 18.w,
+                            color: colors.textColors.textGray600,
+                          ),
+                        ],
+                      ],
                     ),
                 ],
               ),

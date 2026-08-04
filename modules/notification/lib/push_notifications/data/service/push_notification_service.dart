@@ -35,8 +35,7 @@ class PushNotificationService {
         _localDataSource = localDataSource;
 
   final FirebaseMessaging _firebaseMessaging = FirebaseMessaging.instance;
-  final FlutterLocalNotificationsPlugin _localNotifications =
-      FlutterLocalNotificationsPlugin();
+  final FlutterLocalNotificationsPlugin _localNotifications = FlutterLocalNotificationsPlugin();
 
   final PushNotificationRemoteDataSource _remoteDataSource;
   final PushNotificationLocalDataSource _localDataSource;
@@ -108,12 +107,10 @@ class PushNotificationService {
     );
 
     await _localNotifications
-        .resolvePlatformSpecificImplementation<
-            AndroidFlutterLocalNotificationsPlugin>()
+        .resolvePlatformSpecificImplementation<AndroidFlutterLocalNotificationsPlugin>()
         ?.createNotificationChannel(androidChannel);
 
-    await FirebaseMessaging.instance
-        .setForegroundNotificationPresentationOptions(
+    await FirebaseMessaging.instance.setForegroundNotificationPresentationOptions(
       alert: true,
       badge: true,
       sound: true,
@@ -129,8 +126,7 @@ class PushNotificationService {
 
     await _localNotifications.initialize(
       settings: settings,
-      onDidReceiveBackgroundNotificationResponse:
-          onReceiveBackgroundNotification,
+      onDidReceiveBackgroundNotificationResponse: onReceiveBackgroundNotification,
       onDidReceiveNotificationResponse: onReceiveBackgroundNotification,
     );
   }

@@ -1,4 +1,3 @@
-import 'package:actions/actions.dart';
 import 'package:health/health.dart';
 import 'package:health_sports/health_sports.dart';
 
@@ -29,8 +28,17 @@ class GoogleFitService {
     return _health.requestAuthorization(types, permissions: permissions);
   }
 
-  Future<List<ActivityHealthRecord>> fetchHealthData() async {
-    return _fetchHealthData(types: _importTypes);
+  /// Без границ отдаёт последние сутки. Синк с бэкендом передаёт своё окно —
+  /// от прошлой успешной отправки, чтобы не перечитывать уже залитое.
+  Future<List<ActivityHealthRecord>> fetchHealthData({
+    DateTime? startTime,
+    DateTime? endTime,
+  }) {
+    return _fetchHealthData(
+      types: _importTypes,
+      startTime: startTime,
+      endTime: endTime,
+    );
   }
 
   Future<HealthDashboardMetrics> fetchDashboardMetrics() async {
@@ -61,10 +69,6 @@ class GoogleFitService {
           endTime: endTime ?? now,
           types: [type],
         );
-        for (final item in items) {
-
-        }
-
         data.addAll(items);
       } catch (_) {
         continue;
@@ -135,24 +139,48 @@ class GoogleFitService {
       ];
 }
 
-class ImportGoogleFitService {
-  final GoogleFitService _googleFitService;
-  final CreateActivityUseCase _createActivityUseCase;
-  final CreateHealthRecordUseCase _createHealthRecordUseCase;
-  final GetActivitiesUseCase _getActivitiesUseCase;
-  final GoogleFitPermissionStorage _permissionStorage;
+/// Источник Google Fit / Health Connect для общего движка синка.
+class GoogleFitSyncSource implements HealthSyncSource {
+  const GoogleFitSyncSource({required GoogleFitService service})
+      : _service = service;
 
+  final GoogleFitService _service;
+
+  @override
+  String get source => 'google_fit';
+
+  @override
+  String get sourceName => 'Google Fit';
+
+  @override
+  int get subCategory => 7;
+
+  /// Health Connect, в отличие от HealthKit, отдаёт реальный статус — можно
+  /// спрашивать систему, а не полагаться на локальный флаг.
+  @override
+  Future<bool> hasPermission() => _service.hasCorePermissions();
+
+  @override
+  Future<List<ActivityHealthRecord>> fetchRecords({
+    required DateTime start,
+    required DateTime end,
+  }) {
+    return _service.fetchHealthData(startTime: start, endTime: end);
+  }
+}
+
+class ImportGoogleFitService {
   ImportGoogleFitService({
     required GoogleFitService googleFitService,
-    required CreateActivityUseCase createActivityUseCase,
-    required CreateHealthRecordUseCase createHealthRecordUseCase,
-    required GetActivitiesUseCase getActivitiesUseCase,
     required GoogleFitPermissionStorage permissionStorage,
+    required HealthBackendSyncService syncService,
   })  : _googleFitService = googleFitService,
-        _createActivityUseCase = createActivityUseCase,
-        _createHealthRecordUseCase = createHealthRecordUseCase,
-        _getActivitiesUseCase = getActivitiesUseCase,
-        _permissionStorage = permissionStorage;
+        _permissionStorage = permissionStorage,
+        _syncService = syncService;
+
+  final GoogleFitService _googleFitService;
+  final GoogleFitPermissionStorage _permissionStorage;
+  final HealthBackendSyncService _syncService;
 
   Future<bool> requestPermission() async {
     final authorized = await _googleFitService.requestPermissions();
@@ -160,128 +188,9 @@ class ImportGoogleFitService {
     return authorized;
   }
 
-  Future<void> import() async {
-    final savedPermission = _permissionStorage.getSyncEnabled();
-    bool authorized;
-
-    if (savedPermission == false) {
-      authorized = await _googleFitService.requestPermissions();
-      await _permissionStorage.saveSyncEnabled(authorized);
-    } else {
-      authorized = true;
-    }
-
-    if (!authorized) {
-      return;
-    }
-
-    // ---------- 1. Получаем уже импортированные ----------
-    final now = DateTime.now();
-    final startOfDay = DateTime(now.year, now.month, now.day);
-
-    final existingResult = await _getActivitiesUseCase(
-      ActivitiesQueryModel(
-        category: 2,
-        startDateFrom: startOfDay,
-        endToDate: now,
-      ),
-    );
-
-    final importedIds = existingResult.fold<Set<String>>(
-      onFailure: (_) => <String>{},
-      onSuccess: (s) =>
-          s.results.map((e) => e.customActivityId).whereType<String>().toSet(),
-    );
-
-    // ---------- 2. Данные Google Fit ----------
-    final healthData = await _googleFitService.fetchHealthData();
-
-
-    // ---------- 3. Фильтр ----------
-    final newItems = healthData.where((item) {
-      final exists = importedIds.contains(item.id);
-      if (exists) {
-      }
-      return !exists;
-    }).toList();
-
-    // ---------- 4. Импорт ----------
-    for (final item in newItems) {
-      final value = toDoubleSafe(item.value);
-      if (value == null) continue;
-
-      final activityResult = await _createActivityUseCase(
-        ActivityUseCaseParams(
-          customActivityId: item.id,
-          title: _normalizeTitle(item.type),
-          startTime: item.startTime,
-          endTime: item.endTime,
-          subCategory: 7,
-          source: 'google_fit',
-          status: "completed",
-        ),
-      );
-
-      await activityResult.fold(
-        onFailure: (_) async {
-
-        },
-        onSuccess: (activity) async {
-          final userId = activity.user;
-          if (userId == null) return;
-          await _createHealthRecordUseCase(
-            CreateHealthRecordUseCaseParams(
-              user: userId,
-              activity: activity.id,
-              source: "google_fit",
-              value: value,
-              unit: normalizeUnit(item.unit),
-            ),
-          );
-        },
-      );
-    }
-
-  }
-
-  // Helpers
-  String _normalizeTitle(String raw) {
-    switch (raw) {
-      case "HEART_RATE":
-        return "Heart Rate";
-      case "STEPS":
-        return "Steps";
-      default:
-        return raw.replaceAll("_", " ").toLowerCase();
-    }
-  }
-
-  double? toDoubleSafe(dynamic value) {
-    if (value == null) return null;
-
-    if (value is NumericHealthValue) {
-      return value.numericValue.toDouble();
-    }
-
-    if (value is num) {
-      return value.toDouble();
-    }
-
-    return null;
-  }
-
-  String normalizeUnit(String? raw) {
-    if (raw == null) return "";
-    final normalized = raw.toLowerCase().trim();
-
-    if (normalized.contains('beat')) return 'bpm';
-    if (normalized.contains('calorie')) return 'kcal';
-    if (normalized.contains('meter')) return 'm';
-    if (normalized.contains('minute')) return 'min';
-    if (normalized.contains('hour')) return 'h';
-    if (normalized.contains('count')) return 'count';
-    if (normalized.contains('step')) return 'steps';
-
-    return normalized;
+  /// [force] обходит троттлинг: ручной тап по кнопке импорта должен сработать
+  /// сразу, фоновый заход на экран — нет.
+  Future<HealthSyncResult> import({bool force = true}) {
+    return _syncService.sync(force: force);
   }
 }

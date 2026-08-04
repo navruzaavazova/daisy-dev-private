@@ -43,8 +43,7 @@ class _NotesSuggestionStepWidgetState extends State<NotesSuggestionStepWidget>
   bool get canStepSubmit => true;
 
   @override
-  void submitStep() => widget.ctx
-      .onSubmit(_controller.text.trim(), source: InputSource.keyboard);
+  void submitStep() => widget.ctx.onSubmit(_controller.text.trim(), source: InputSource.keyboard);
 
   @override
   void initState() {
@@ -249,9 +248,7 @@ class _SuggestionChip extends StatelessWidget {
     // border when selected). Icon and label keep the suggestion's own accent
     // colour so the palette stays as-is.
     return Material(
-      color: isSelected
-          ? colors.containerColors.secondarySoftBg
-          : colors.bgColors.bgWhite,
+      color: isSelected ? colors.containerColors.secondarySoftBg : colors.bgColors.bgWhite,
       borderRadius: radius,
       child: InkWell(
         onTap: onTap,
@@ -262,9 +259,7 @@ class _SuggestionChip extends StatelessWidget {
           decoration: BoxDecoration(
             borderRadius: radius,
             border: Border.all(
-              color: isSelected
-                  ? colors.containerColors.secondaryBorder
-                  : colors.containerColors.strokeSoftBorder,
+              color: isSelected ? colors.containerColors.secondaryBorder : colors.containerColors.strokeSoftBorder,
               width: isSelected ? 1.5 : 1,
             ),
           ),

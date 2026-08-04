@@ -136,6 +136,24 @@ abstract class L10n {
   /// **'Relax'**
   String get relax;
 
+  /// No description provided for @setWeeklyGoal.
+  ///
+  /// In en, this message translates to:
+  /// **'Set your weekly goal'**
+  String get setWeeklyGoal;
+
+  /// No description provided for @weeklyGoalReached.
+  ///
+  /// In en, this message translates to:
+  /// **'Weekly goal reached'**
+  String get weeklyGoalReached;
+
+  /// No description provided for @leftToYourGoal.
+  ///
+  /// In en, this message translates to:
+  /// **'{duration} left to your goal'**
+  String leftToYourGoal(String duration);
+
   /// No description provided for @dynamics.
   ///
   /// In en, this message translates to:

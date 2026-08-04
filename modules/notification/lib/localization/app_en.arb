@@ -1,0 +1,13 @@
+{
+  "@@locale": "en",
+  "notifications": "Notifications",
+  "markAllRead": "Mark all read",
+  "groupToday": "Today",
+  "groupYesterday": "Yesterday",
+  "groupEarlier": "Earlier",
+  "noNotificationsYet": "No notifications yet.",
+  "notificationsLoadError": "Couldn't load notifications.",
+  "retry": "Retry",
+  "read": "Read",
+  "unread": "Unread"
+}

@@ -42,6 +42,7 @@ class _LeisureActivityScreenState extends State<LeisureActivityScreen> {
       appBar: MainTopBar(
         title: locale.relaxation,
         isNotificationEnabled: true,
+        onNotificationTap: () => widget.router.navigateToNotifications(context),
         onBackPressed: () => widget.router.navigateToBack(context),
       ),
       body: SafeArea(

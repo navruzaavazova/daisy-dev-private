@@ -39,8 +39,7 @@ class UnreadCountBadge extends StatelessWidget {
     return DiScopeWidget(
       module: module,
       child: BlocDisposer<UnreadCountBloc>(
-        create: (_) =>
-            module.get<UnreadCountBloc>()..add(const FetchUnreadCountEvent()),
+        create: (_) => module.get<UnreadCountBloc>()..add(const FetchUnreadCountEvent()),
         builder: (_, bloc) {
           return BlocProvider<UnreadCountBloc>(
             create: (_) => bloc,
@@ -95,8 +94,7 @@ class _UnreadCountViewState extends State<_UnreadCountView> {
     super.dispose();
   }
 
-  void _refetch() =>
-      context.read<UnreadCountBloc>().add(const FetchUnreadCountEvent());
+  void _refetch() => context.read<UnreadCountBloc>().add(const FetchUnreadCountEvent());
 
   @override
   Widget build(BuildContext context) {

@@ -64,16 +64,12 @@ class ConfirmationSheet extends StatelessWidget {
                 ),
                 FlowReviewRow(
                   label: 'Who',
-                  value: data.contacts.isEmpty
-                      ? 'Not set'
-                      : data.contacts.map((c) => c.name).join(', '),
+                  value: data.contacts.isEmpty ? 'Not set' : data.contacts.map((c) => c.name).join(', '),
                   onEdit: () => onEditStep(const ContactStep()),
                 ),
                 FlowReviewRow(
                   label: 'Date',
-                  value: date != null
-                      ? DateFormat('EEE, d MMM yyyy').format(date)
-                      : 'Not set',
+                  value: date != null ? DateFormat('EEE, d MMM yyyy').format(date) : 'Not set',
                   onEdit: () => onEditStep(const DateStep()),
                 ),
                 FlowReviewRow(
@@ -94,6 +90,5 @@ class ConfirmationSheet extends StatelessWidget {
     );
   }
 
-  String _valueOr(String? value) =>
-      (value != null && value.isNotEmpty) ? value : 'Not set';
+  String _valueOr(String? value) => (value != null && value.isNotEmpty) ? value : 'Not set';
 }

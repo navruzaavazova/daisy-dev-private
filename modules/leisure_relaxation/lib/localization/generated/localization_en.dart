@@ -173,7 +173,16 @@ class L10nEn extends L10n {
   String get periodWeek => 'Week';
 
   @override
-  String get targetMinutes => 'Target, minutes';
+  String get target => 'Target';
+
+  @override
+  String get unitMinutes => 'Minutes';
+
+  @override
+  String get unitHours => 'Hours';
+
+  @override
+  String get saveAs => 'Saves as';
 
   @override
   String get goalTargetRequired => 'Target must be greater than zero';

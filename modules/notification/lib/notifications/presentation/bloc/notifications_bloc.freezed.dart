@@ -27,8 +27,7 @@ mixin _$NotificationsState {
   @JsonKey(includeFromJson: false, includeToJson: false)
   @pragma('vm:prefer-inline')
   $NotificationsStateCopyWith<NotificationsState> get copyWith =>
-      _$NotificationsStateCopyWithImpl<NotificationsState>(
-          this as NotificationsState, _$identity);
+      _$NotificationsStateCopyWithImpl<NotificationsState>(this as NotificationsState, _$identity);
 
   @override
   bool operator ==(Object other) {
@@ -36,19 +35,16 @@ mixin _$NotificationsState {
         (other.runtimeType == runtimeType &&
             other is NotificationsState &&
             (identical(other.status, status) || other.status == status) &&
-            (identical(other.isLoadingMore, isLoadingMore) ||
-                other.isLoadingMore == isLoadingMore) &&
+            (identical(other.isLoadingMore, isLoadingMore) || other.isLoadingMore == isLoadingMore) &&
             (identical(other.page, page) || other.page == page) &&
-            (identical(other.category, category) ||
-                other.category == category) &&
+            (identical(other.category, category) || other.category == category) &&
             (identical(other.limit, limit) || other.limit == limit) &&
             (identical(other.tz, tz) || other.tz == tz) &&
             (identical(other.error, error) || other.error == error));
   }
 
   @override
-  int get hashCode => Object.hash(
-      runtimeType, status, isLoadingMore, page, category, limit, tz, error);
+  int get hashCode => Object.hash(runtimeType, status, isLoadingMore, page, category, limit, tz, error);
 
   @override
   String toString() {
@@ -58,8 +54,7 @@ mixin _$NotificationsState {
 
 /// @nodoc
 abstract mixin class $NotificationsStateCopyWith<$Res> {
-  factory $NotificationsStateCopyWith(
-          NotificationsState value, $Res Function(NotificationsState) _then) =
+  factory $NotificationsStateCopyWith(NotificationsState value, $Res Function(NotificationsState) _then) =
       _$NotificationsStateCopyWithImpl;
   @useResult
   $Res call(
@@ -73,8 +68,7 @@ abstract mixin class $NotificationsStateCopyWith<$Res> {
 }
 
 /// @nodoc
-class _$NotificationsStateCopyWithImpl<$Res>
-    implements $NotificationsStateCopyWith<$Res> {
+class _$NotificationsStateCopyWithImpl<$Res> implements $NotificationsStateCopyWith<$Res> {
   _$NotificationsStateCopyWithImpl(this._self, this._then);
 
   final NotificationsState _self;
@@ -219,22 +213,16 @@ extension NotificationsStatePatterns on NotificationsState {
 
   @optionalTypeArgs
   TResult maybeWhen<TResult extends Object?>(
-    TResult Function(
-            Statuses status,
-            bool isLoadingMore,
-            NotificationsPageModel? page,
-            NotificationCategory? category,
-            int? limit,
-            String? tz,
-            Failure? error)?
+    TResult Function(Statuses status, bool isLoadingMore, NotificationsPageModel? page, NotificationCategory? category,
+            int? limit, String? tz, Failure? error)?
         $default, {
     required TResult orElse(),
   }) {
     final _that = this;
     switch (_that) {
       case _NotificationsState() when $default != null:
-        return $default(_that.status, _that.isLoadingMore, _that.page,
-            _that.category, _that.limit, _that.tz, _that.error);
+        return $default(
+            _that.status, _that.isLoadingMore, _that.page, _that.category, _that.limit, _that.tz, _that.error);
       case _:
         return orElse();
     }
@@ -255,21 +243,15 @@ extension NotificationsStatePatterns on NotificationsState {
 
   @optionalTypeArgs
   TResult when<TResult extends Object?>(
-    TResult Function(
-            Statuses status,
-            bool isLoadingMore,
-            NotificationsPageModel? page,
-            NotificationCategory? category,
-            int? limit,
-            String? tz,
-            Failure? error)
+    TResult Function(Statuses status, bool isLoadingMore, NotificationsPageModel? page, NotificationCategory? category,
+            int? limit, String? tz, Failure? error)
         $default,
   ) {
     final _that = this;
     switch (_that) {
       case _NotificationsState():
-        return $default(_that.status, _that.isLoadingMore, _that.page,
-            _that.category, _that.limit, _that.tz, _that.error);
+        return $default(
+            _that.status, _that.isLoadingMore, _that.page, _that.category, _that.limit, _that.tz, _that.error);
       case _:
         throw StateError('Unexpected subclass');
     }
@@ -289,21 +271,15 @@ extension NotificationsStatePatterns on NotificationsState {
 
   @optionalTypeArgs
   TResult? whenOrNull<TResult extends Object?>(
-    TResult? Function(
-            Statuses status,
-            bool isLoadingMore,
-            NotificationsPageModel? page,
-            NotificationCategory? category,
-            int? limit,
-            String? tz,
-            Failure? error)?
+    TResult? Function(Statuses status, bool isLoadingMore, NotificationsPageModel? page, NotificationCategory? category,
+            int? limit, String? tz, Failure? error)?
         $default,
   ) {
     final _that = this;
     switch (_that) {
       case _NotificationsState() when $default != null:
-        return $default(_that.status, _that.isLoadingMore, _that.page,
-            _that.category, _that.limit, _that.tz, _that.error);
+        return $default(
+            _that.status, _that.isLoadingMore, _that.page, _that.category, _that.limit, _that.tz, _that.error);
       case _:
         return null;
     }
@@ -354,19 +330,16 @@ class _NotificationsState extends NotificationsState {
         (other.runtimeType == runtimeType &&
             other is _NotificationsState &&
             (identical(other.status, status) || other.status == status) &&
-            (identical(other.isLoadingMore, isLoadingMore) ||
-                other.isLoadingMore == isLoadingMore) &&
+            (identical(other.isLoadingMore, isLoadingMore) || other.isLoadingMore == isLoadingMore) &&
             (identical(other.page, page) || other.page == page) &&
-            (identical(other.category, category) ||
-                other.category == category) &&
+            (identical(other.category, category) || other.category == category) &&
             (identical(other.limit, limit) || other.limit == limit) &&
             (identical(other.tz, tz) || other.tz == tz) &&
             (identical(other.error, error) || other.error == error));
   }
 
   @override
-  int get hashCode => Object.hash(
-      runtimeType, status, isLoadingMore, page, category, limit, tz, error);
+  int get hashCode => Object.hash(runtimeType, status, isLoadingMore, page, category, limit, tz, error);
 
   @override
   String toString() {
@@ -375,10 +348,8 @@ class _NotificationsState extends NotificationsState {
 }
 
 /// @nodoc
-abstract mixin class _$NotificationsStateCopyWith<$Res>
-    implements $NotificationsStateCopyWith<$Res> {
-  factory _$NotificationsStateCopyWith(
-          _NotificationsState value, $Res Function(_NotificationsState) _then) =
+abstract mixin class _$NotificationsStateCopyWith<$Res> implements $NotificationsStateCopyWith<$Res> {
+  factory _$NotificationsStateCopyWith(_NotificationsState value, $Res Function(_NotificationsState) _then) =
       __$NotificationsStateCopyWithImpl;
   @override
   @useResult
@@ -393,8 +364,7 @@ abstract mixin class _$NotificationsStateCopyWith<$Res>
 }
 
 /// @nodoc
-class __$NotificationsStateCopyWithImpl<$Res>
-    implements _$NotificationsStateCopyWith<$Res> {
+class __$NotificationsStateCopyWithImpl<$Res> implements _$NotificationsStateCopyWith<$Res> {
   __$NotificationsStateCopyWithImpl(this._self, this._then);
 
   final _NotificationsState _self;

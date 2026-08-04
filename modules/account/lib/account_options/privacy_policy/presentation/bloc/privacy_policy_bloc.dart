@@ -24,9 +24,9 @@ class PrivacyPolicyBloc extends BaseBloc<PrivacyPolicyEvent, PrivacyPolicyState>
     emit(state.copyWith(loadDocumentStatus: Statuses.loading));
 
     final result = await _getPrivacyDocumentUseCase(
-      const GetPrivacyDocumentParams(
-        slug: 'terms-of-service',
-        language: 'en',
+      GetPrivacyDocumentParams(
+        slug: event.slug,
+        language: event.language,
       ),
     );
 

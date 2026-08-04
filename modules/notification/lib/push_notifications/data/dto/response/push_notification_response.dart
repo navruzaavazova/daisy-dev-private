@@ -12,6 +12,5 @@ class PushNotificationResponse extends BaseResponse<PushNotificationDto> {
     required super.message,
   });
 
-  factory PushNotificationResponse.fromJson(Map<String, dynamic> json) =>
-      _$PushNotificationResponseFromJson(json);
+  factory PushNotificationResponse.fromJson(Map<String, dynamic> json) => _$PushNotificationResponseFromJson(json);
 }

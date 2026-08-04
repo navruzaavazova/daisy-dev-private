@@ -53,8 +53,7 @@ class TaskData extends FlowData {
       );
 
   @override
-  bool get isComplete =>
-      title != null && dueDate != null && startTime != null && endTime != null;
+  bool get isComplete => title != null && dueDate != null && startTime != null && endTime != null;
 
   @override
   List<String> get missingRequiredStepIds => [
@@ -75,6 +74,5 @@ class TaskData extends FlowData {
         'source': source.name,
       };
 
-  static String _hhmm(TimeOfDay t) =>
-      '${t.hour.toString().padLeft(2, '0')}:${t.minute.toString().padLeft(2, '0')}';
+  static String _hhmm(TimeOfDay t) => '${t.hour.toString().padLeft(2, '0')}:${t.minute.toString().padLeft(2, '0')}';
 }

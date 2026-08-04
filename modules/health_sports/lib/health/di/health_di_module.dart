@@ -1,5 +1,6 @@
 import 'package:common_base/common_base.dart';
 import 'package:health_sports/health_sports.dart';
+import 'package:talker/talker.dart';
 
 class HealthDiModule extends BaseDiModule {
   const HealthDiModule();
@@ -18,10 +19,24 @@ class HealthDiModule extends BaseDiModule {
         ),
       );
     }
+    if (!getIt.isRegistered<HealthSyncCoordinator>()) {
+      getIt.registerFactory<HealthSyncCoordinator>(
+        () => HealthSyncCoordinator(
+          appleSync: getIt<HealthBackendSyncService>(
+            instanceName: HealthSyncInstance.apple,
+          ),
+          googleSync: getIt<HealthBackendSyncService>(
+            instanceName: HealthSyncInstance.google,
+          ),
+        ),
+      );
+    }
     if (!getIt.isRegistered<HealthDashboardBloc>()) {
       getIt.registerFactory<HealthDashboardBloc>(
         () => HealthDashboardBloc(
           dashboardService: getIt<HealthDashboardService>(),
+          syncCoordinator: getIt<HealthSyncCoordinator>(),
+          logger: getIt<Talker>(),
         ),
       );
     }

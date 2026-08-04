@@ -12,6 +12,5 @@ class NotificationsResponse extends BaseResponse<NotificationsDataDto> {
     required super.message,
   });
 
-  factory NotificationsResponse.fromJson(Map<String, dynamic> json) =>
-      _$NotificationsResponseFromJson(json);
+  factory NotificationsResponse.fromJson(Map<String, dynamic> json) => _$NotificationsResponseFromJson(json);
 }

@@ -4,8 +4,7 @@ import 'package:common_base/common_base.dart';
 import 'package:network/network.dart';
 
 class VoiceAssistantRemoteDataSource {
-  const VoiceAssistantRemoteDataSource({required ApiService apiService})
-      : _apiService = apiService;
+  const VoiceAssistantRemoteDataSource({required ApiService apiService}) : _apiService = apiService;
 
   final ApiService _apiService;
 

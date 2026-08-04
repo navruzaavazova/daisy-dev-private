@@ -80,8 +80,7 @@ class _VoiceScreenState extends State<VoiceScreen> {
                         borderRadius: 32.5.r,
                         height: 64.h,
                         width: 64.w,
-                        glassColor:
-                            color.button.bgSecondary.withValues(alpha: 0.05),
+                        glassColor: color.button.bgSecondary.withValues(alpha: 0.05),
                         child: Padding(
                           padding: EdgeInsets.all(22.w),
                           child: icon.icMic01.svg(
@@ -99,8 +98,7 @@ class _VoiceScreenState extends State<VoiceScreen> {
                         borderRadius: 32.5.r,
                         height: 64.h,
                         width: 64.w,
-                        glassColor:
-                            color.button.bgSecondary.withValues(alpha: 0.05),
+                        glassColor: color.button.bgSecondary.withValues(alpha: 0.05),
                         child: Padding(
                           padding: EdgeInsets.all(22.w),
                           child: icon.icKeyboard.svg(

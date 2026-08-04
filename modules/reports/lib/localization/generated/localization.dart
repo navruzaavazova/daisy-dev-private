@@ -100,6 +100,48 @@ abstract class L10n {
   /// **'History & Reports'**
   String get historyReports;
 
+  /// No description provided for @reportsTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Reports'**
+  String get reportsTitle;
+
+  /// No description provided for @reportsWelcomeTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Welcome to Daisy Reports'**
+  String get reportsWelcomeTitle;
+
+  /// No description provided for @reportsWelcomeDescription.
+  ///
+  /// In en, this message translates to:
+  /// **'Daisy Reports are vital for your well-being. They help track relaxation, reduce stress, and enhance mental clarity. By focusing on leisure, you can improve your focus and overall quality of life.'**
+  String get reportsWelcomeDescription;
+
+  /// No description provided for @unlockReportsTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Unlock Reports'**
+  String get unlockReportsTitle;
+
+  /// No description provided for @unlockReportsSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Available with Daisy Pro'**
+  String get unlockReportsSubtitle;
+
+  /// No description provided for @unlockReportsDescription.
+  ///
+  /// In en, this message translates to:
+  /// **'Upgrade to the premium version of Daisy to seamlessly connect with your favorite fitness devices like Apple Watch, Whoop, and Garmin. Enjoy enhanced features and better data syncing!'**
+  String get unlockReportsDescription;
+
+  /// No description provided for @subscribeCta.
+  ///
+  /// In en, this message translates to:
+  /// **'Subscribe'**
+  String get subscribeCta;
+
   /// No description provided for @week.
   ///
   /// In en, this message translates to:

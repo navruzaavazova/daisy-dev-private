@@ -15,7 +15,7 @@ T _$identity<T>(T value) => value;
 /// @nodoc
 mixin _$RevenueCatState {
   Statuses get status;
-  bool get isPro;
+  ProStatus get plan;
   Failure? get error;
 
   /// Create a copy of RevenueCatState
@@ -23,7 +23,8 @@ mixin _$RevenueCatState {
   @JsonKey(includeFromJson: false, includeToJson: false)
   @pragma('vm:prefer-inline')
   $RevenueCatStateCopyWith<RevenueCatState> get copyWith =>
-      _$RevenueCatStateCopyWithImpl<RevenueCatState>(this as RevenueCatState, _$identity);
+      _$RevenueCatStateCopyWithImpl<RevenueCatState>(
+          this as RevenueCatState, _$identity);
 
   @override
   bool operator ==(Object other) {
@@ -31,29 +32,31 @@ mixin _$RevenueCatState {
         (other.runtimeType == runtimeType &&
             other is RevenueCatState &&
             (identical(other.status, status) || other.status == status) &&
-            (identical(other.isPro, isPro) || other.isPro == isPro) &&
+            (identical(other.plan, plan) || other.plan == plan) &&
             (identical(other.error, error) || other.error == error));
   }
 
   @override
-  int get hashCode => Object.hash(runtimeType, status, isPro, error);
+  int get hashCode => Object.hash(runtimeType, status, plan, error);
 
   @override
   String toString() {
-    return 'RevenueCatState(status: $status, isPro: $isPro, error: $error)';
+    return 'RevenueCatState(status: $status, plan: $plan, error: $error)';
   }
 }
 
 /// @nodoc
 abstract mixin class $RevenueCatStateCopyWith<$Res> {
-  factory $RevenueCatStateCopyWith(RevenueCatState value, $Res Function(RevenueCatState) _then) =
+  factory $RevenueCatStateCopyWith(
+          RevenueCatState value, $Res Function(RevenueCatState) _then) =
       _$RevenueCatStateCopyWithImpl;
   @useResult
-  $Res call({Statuses status, bool isPro, Failure? error});
+  $Res call({Statuses status, ProStatus plan, Failure? error});
 }
 
 /// @nodoc
-class _$RevenueCatStateCopyWithImpl<$Res> implements $RevenueCatStateCopyWith<$Res> {
+class _$RevenueCatStateCopyWithImpl<$Res>
+    implements $RevenueCatStateCopyWith<$Res> {
   _$RevenueCatStateCopyWithImpl(this._self, this._then);
 
   final RevenueCatState _self;
@@ -65,7 +68,7 @@ class _$RevenueCatStateCopyWithImpl<$Res> implements $RevenueCatStateCopyWith<$R
   @override
   $Res call({
     Object? status = null,
-    Object? isPro = null,
+    Object? plan = null,
     Object? error = freezed,
   }) {
     return _then(_self.copyWith(
@@ -73,10 +76,10 @@ class _$RevenueCatStateCopyWithImpl<$Res> implements $RevenueCatStateCopyWith<$R
           ? _self.status
           : status // ignore: cast_nullable_to_non_nullable
               as Statuses,
-      isPro: null == isPro
-          ? _self.isPro
-          : isPro // ignore: cast_nullable_to_non_nullable
-              as bool,
+      plan: null == plan
+          ? _self.plan
+          : plan // ignore: cast_nullable_to_non_nullable
+              as ProStatus,
       error: freezed == error
           ? _self.error
           : error // ignore: cast_nullable_to_non_nullable
@@ -178,13 +181,14 @@ extension RevenueCatStatePatterns on RevenueCatState {
 
   @optionalTypeArgs
   TResult maybeWhen<TResult extends Object?>(
-    TResult Function(Statuses status, bool isPro, Failure? error)? $default, {
+    TResult Function(Statuses status, ProStatus plan, Failure? error)?
+        $default, {
     required TResult orElse(),
   }) {
     final _that = this;
     switch (_that) {
       case _RevenueCatState() when $default != null:
-        return $default(_that.status, _that.isPro, _that.error);
+        return $default(_that.status, _that.plan, _that.error);
       case _:
         return orElse();
     }
@@ -205,12 +209,12 @@ extension RevenueCatStatePatterns on RevenueCatState {
 
   @optionalTypeArgs
   TResult when<TResult extends Object?>(
-    TResult Function(Statuses status, bool isPro, Failure? error) $default,
+    TResult Function(Statuses status, ProStatus plan, Failure? error) $default,
   ) {
     final _that = this;
     switch (_that) {
       case _RevenueCatState():
-        return $default(_that.status, _that.isPro, _that.error);
+        return $default(_that.status, _that.plan, _that.error);
       case _:
         throw StateError('Unexpected subclass');
     }
@@ -230,12 +234,13 @@ extension RevenueCatStatePatterns on RevenueCatState {
 
   @optionalTypeArgs
   TResult? whenOrNull<TResult extends Object?>(
-    TResult? Function(Statuses status, bool isPro, Failure? error)? $default,
+    TResult? Function(Statuses status, ProStatus plan, Failure? error)?
+        $default,
   ) {
     final _that = this;
     switch (_that) {
       case _RevenueCatState() when $default != null:
-        return $default(_that.status, _that.isPro, _that.error);
+        return $default(_that.status, _that.plan, _that.error);
       case _:
         return null;
     }
@@ -245,14 +250,16 @@ extension RevenueCatStatePatterns on RevenueCatState {
 /// @nodoc
 
 class _RevenueCatState extends RevenueCatState {
-  const _RevenueCatState({this.status = Statuses.initial, this.isPro = false, this.error}) : super._();
+  const _RevenueCatState(
+      {this.status = Statuses.initial, this.plan = ProStatus.free, this.error})
+      : super._();
 
   @override
   @JsonKey()
   final Statuses status;
   @override
   @JsonKey()
-  final bool isPro;
+  final ProStatus plan;
   @override
   final Failure? error;
 
@@ -270,30 +277,33 @@ class _RevenueCatState extends RevenueCatState {
         (other.runtimeType == runtimeType &&
             other is _RevenueCatState &&
             (identical(other.status, status) || other.status == status) &&
-            (identical(other.isPro, isPro) || other.isPro == isPro) &&
+            (identical(other.plan, plan) || other.plan == plan) &&
             (identical(other.error, error) || other.error == error));
   }
 
   @override
-  int get hashCode => Object.hash(runtimeType, status, isPro, error);
+  int get hashCode => Object.hash(runtimeType, status, plan, error);
 
   @override
   String toString() {
-    return 'RevenueCatState(status: $status, isPro: $isPro, error: $error)';
+    return 'RevenueCatState(status: $status, plan: $plan, error: $error)';
   }
 }
 
 /// @nodoc
-abstract mixin class _$RevenueCatStateCopyWith<$Res> implements $RevenueCatStateCopyWith<$Res> {
-  factory _$RevenueCatStateCopyWith(_RevenueCatState value, $Res Function(_RevenueCatState) _then) =
+abstract mixin class _$RevenueCatStateCopyWith<$Res>
+    implements $RevenueCatStateCopyWith<$Res> {
+  factory _$RevenueCatStateCopyWith(
+          _RevenueCatState value, $Res Function(_RevenueCatState) _then) =
       __$RevenueCatStateCopyWithImpl;
   @override
   @useResult
-  $Res call({Statuses status, bool isPro, Failure? error});
+  $Res call({Statuses status, ProStatus plan, Failure? error});
 }
 
 /// @nodoc
-class __$RevenueCatStateCopyWithImpl<$Res> implements _$RevenueCatStateCopyWith<$Res> {
+class __$RevenueCatStateCopyWithImpl<$Res>
+    implements _$RevenueCatStateCopyWith<$Res> {
   __$RevenueCatStateCopyWithImpl(this._self, this._then);
 
   final _RevenueCatState _self;
@@ -305,7 +315,7 @@ class __$RevenueCatStateCopyWithImpl<$Res> implements _$RevenueCatStateCopyWith<
   @pragma('vm:prefer-inline')
   $Res call({
     Object? status = null,
-    Object? isPro = null,
+    Object? plan = null,
     Object? error = freezed,
   }) {
     return _then(_RevenueCatState(
@@ -313,10 +323,10 @@ class __$RevenueCatStateCopyWithImpl<$Res> implements _$RevenueCatStateCopyWith<
           ? _self.status
           : status // ignore: cast_nullable_to_non_nullable
               as Statuses,
-      isPro: null == isPro
-          ? _self.isPro
-          : isPro // ignore: cast_nullable_to_non_nullable
-              as bool,
+      plan: null == plan
+          ? _self.plan
+          : plan // ignore: cast_nullable_to_non_nullable
+              as ProStatus,
       error: freezed == error
           ? _self.error
           : error // ignore: cast_nullable_to_non_nullable

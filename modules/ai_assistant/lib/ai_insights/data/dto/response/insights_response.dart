@@ -12,6 +12,5 @@ class InsightsResponse extends BaseResponse<InsightsDto> {
     required super.message,
   });
 
-  factory InsightsResponse.fromJson(Map<String, dynamic> json) =>
-      _$InsightsResponseFromJson(json);
+  factory InsightsResponse.fromJson(Map<String, dynamic> json) => _$InsightsResponseFromJson(json);
 }
