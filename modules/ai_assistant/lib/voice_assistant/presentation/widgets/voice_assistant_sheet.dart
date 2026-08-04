@@ -72,8 +72,7 @@ class _VoiceAssistantSheetState extends State<VoiceAssistantSheet> {
             textAlign: TextAlign.center,
           ),
           SizedBox(height: 20.h),
-          BlocBuilder<VoiceCrudBloc, VoiceCrudState>(
-              builder: (context, voiceCrudState) {
+          BlocBuilder<VoiceCrudBloc, VoiceCrudState>(builder: (context, voiceCrudState) {
             final isTranscribed = voiceCrudState.status.isSuccess;
             if (voiceCrudState.status.isLoading) {
               return Column(
@@ -125,16 +124,14 @@ class _VoiceAssistantSheetState extends State<VoiceAssistantSheet> {
                     decoration: InputDecoration(
                       hintText: "Edit your command",
                       hintStyle: textStyle.body.rBody14.copyWith(
-                        color:
-                            color.textColors.textWhite.withValues(alpha: 0.5),
+                        color: color.textColors.textWhite.withValues(alpha: 0.5),
                       ),
                       filled: true,
                       fillColor: color.bgColors.bgWarmBlack,
                       focusedBorder: InputBorder.none,
                       focusColor: color.bgColors.bgDeepJungleGreen,
                       border: OutlineInputBorder(
-                        borderSide:
-                            BorderSide(color: color.bgColors.bgDeepJungleGreen),
+                        borderSide: BorderSide(color: color.bgColors.bgDeepJungleGreen),
                         borderRadius: BorderRadius.circular(12.r),
                       ),
                     ),
@@ -150,17 +147,14 @@ class _VoiceAssistantSheetState extends State<VoiceAssistantSheet> {
                             ? null
                             : () {
                                 context.read<TextCrudBloc>().add(
-                                      SetTextCrudEvent(
-                                          text: _textController.text),
+                                      SetTextCrudEvent(text: _textController.text),
                                     );
                               },
                         child: Container(
                           padding: EdgeInsets.symmetric(vertical: 14.h),
                           width: double.infinity,
                           decoration: BoxDecoration(
-                            color: isLoading
-                                ? color.button.bgPrimary.withOpacity(0.6)
-                                : color.button.bgPrimary,
+                            color: isLoading ? color.button.bgPrimary.withOpacity(0.6) : color.button.bgPrimary,
                             borderRadius: BorderRadius.circular(12.r),
                           ),
                           child: Center(
@@ -201,18 +195,14 @@ class _VoiceAssistantSheetState extends State<VoiceAssistantSheet> {
                 return Column(
                   children: [
                     // Waveform controlling
-                    if (isRecording || isFinished)
-                      Waveform(wave: wave)
-                    else
-                      SizedBox(height: 60.h),
+                    if (isRecording || isFinished) Waveform(wave: wave) else SizedBox(height: 60.h),
 
                     Padding(
                       padding: EdgeInsets.symmetric(vertical: 16.h),
                       child: Text(
                         locale.tryToSay,
                         style: textStyle.body.rBody14.copyWith(
-                          color:
-                              color.textColors.textWhite.withValues(alpha: 0.7),
+                          color: color.textColors.textWhite.withValues(alpha: 0.7),
                         ),
                       ),
                     ),
@@ -243,8 +233,7 @@ class _VoiceAssistantSheetState extends State<VoiceAssistantSheet> {
                                 width: 32.w,
                                 height: 32.h,
                                 color: isIdle
-                                    ? color.textColors.textWhite
-                                        .withValues(alpha: 0.7)
+                                    ? color.textColors.textWhite.withValues(alpha: 0.7)
                                     : color.textColors.textWhite,
                               ),
                             ),
@@ -274,9 +263,7 @@ class _VoiceAssistantSheetState extends State<VoiceAssistantSheet> {
                               if (state.filePath != null) {
                                 final realFile = File(state.filePath!);
                                 if (realFile.existsSync()) {
-                                  context
-                                      .read<VoiceCrudBloc>()
-                                      .add(SetVoiceCrudEvent(file: realFile));
+                                  context.read<VoiceCrudBloc>().add(SetVoiceCrudEvent(file: realFile));
                                 }
                                 recordBloc.add(ResetRecord());
                               }
@@ -288,10 +275,7 @@ class _VoiceAssistantSheetState extends State<VoiceAssistantSheet> {
                               color: isRecording || isFinished
                                   ? color.button.bgPrimary
                                   : color.colorTransparent.transparent,
-                              border: isIdle
-                                  ? Border.all(
-                                      color: color.button.bgPrimary, width: 2)
-                                  : null,
+                              border: isIdle ? Border.all(color: color.button.bgPrimary, width: 2) : null,
                             ),
                             child: isIdle || isRecording
                                 ? Padding(
@@ -302,9 +286,7 @@ class _VoiceAssistantSheetState extends State<VoiceAssistantSheet> {
                                     child: icon.voiceIcon.svg(
                                       width: 20.w,
                                       height: 32.h,
-                                      color: isRecording
-                                          ? color.button.bgSecondary
-                                          : color.button.bgPrimary,
+                                      color: isRecording ? color.button.bgSecondary : color.button.bgPrimary,
                                     ),
                                   )
                                 : Padding(
@@ -340,21 +322,17 @@ class _VoiceAssistantSheetState extends State<VoiceAssistantSheet> {
                   builder: (_) => AlertDialog(
                     backgroundColor: color.bgColors.bgWarmBlack,
                     title: Text(
-                      state.aiData?.transcription ??
-                          "The text command has not been processed",
+                      state.aiData?.transcription ?? "The text command has not been processed",
                       textAlign: TextAlign.center,
                       style: textStyle.body.sbBody16.copyWith(
                         color: color.textColors.textWhite,
                       ),
                     ),
                     content: Text(
-                      state.aiData?.success == true
-                          ? "Success created"
-                          : "Couldn't create event or activity",
+                      state.aiData?.success == true ? "Success created" : "Couldn't create event or activity",
                       textAlign: TextAlign.center,
                       style: textStyle.body.rBody14.copyWith(
-                        color:
-                            color.textColors.textWhite.withValues(alpha: 0.7),
+                        color: color.textColors.textWhite.withValues(alpha: 0.7),
                       ),
                     ),
                   ),

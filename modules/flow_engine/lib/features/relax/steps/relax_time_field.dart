@@ -63,8 +63,7 @@ class RelaxTimeField extends StatelessWidget {
                   Text(
                     value ?? hint,
                     style: textStyle.body.sfRBody14.copyWith(
-                      color:
-                          hasValue ? colors.textColors.textGrey900 : colors.textColors.textSoft400,
+                      color: hasValue ? colors.textColors.textGrey900 : colors.textColors.textSoft400,
                     ),
                   ),
                 ],

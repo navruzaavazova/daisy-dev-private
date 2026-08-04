@@ -16,8 +16,7 @@ class TextCrudBloc extends BaseBloc<TextCrudEvent, TextCrudState> {
   }
   final TextCrudUseCase _textCrudUseCase;
 
-  Future<void> _sendText(
-      SetTextCrudEvent event, Emitter<TextCrudState> emit) async {
+  Future<void> _sendText(SetTextCrudEvent event, Emitter<TextCrudState> emit) async {
     emit(
       state.copyWith(
         status: Statuses.loading,

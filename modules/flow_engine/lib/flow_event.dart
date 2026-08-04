@@ -53,6 +53,18 @@ final class FlowStartedWithData extends FlowEvent {
   final Object data;
 }
 
+/// Кладёт распознанные голосом поля в собранные данные, **не** меняя шаг.
+///
+/// Отличие от [FlowStartedWithData]: тот перезапускает флоу и сразу
+/// перебрасывает на первый незаполненный шаг. Здесь пользователь остаётся, где
+/// был, видит, что распозналось, и переходит дальше сам — прыжок делает уже
+/// [FlowStartedWithData] по его нажатию.
+final class FlowDataSeeded extends FlowEvent {
+  const FlowDataSeeded(this.data);
+
+  final Object data;
+}
+
 /// Retry hook after a submission failure. Carries the data the user already
 /// collected (which the bloc surfaced on [FlowFailed.partialData]) so we
 /// don't make them re-type every field.

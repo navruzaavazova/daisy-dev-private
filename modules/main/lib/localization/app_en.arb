@@ -7,6 +7,14 @@
   "health": "Health",
   "finance": "Finance",
   "relax": "Relax",
+  "setWeeklyGoal": "Set your weekly goal",
+  "weeklyGoalReached": "Weekly goal reached",
+  "leftToYourGoal": "{duration} left to your goal",
+  "@leftToYourGoal": {
+    "placeholders": {
+      "duration": { "type": "String" }
+    }
+  },
   "dynamics": "Dynamics",
   "start": "Start",
   "activities": "Activities",

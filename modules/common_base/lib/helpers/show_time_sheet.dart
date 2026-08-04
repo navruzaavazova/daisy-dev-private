@@ -2,11 +2,16 @@ import 'package:common_base/common_base.dart';
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 
-
+/// [requireExplicitPick] — на пустом поле (`initialTime == null`) барабаны
+/// стартуют с текущего времени, и Save без прокрутки молча вернул бы «сейчас»:
+/// пользователь не отличает подтверждённое значение от просто закрытого шита.
+/// С этим флагом Save заблокирован, пока не покрутили хотя бы один барабан.
+/// По умолчанию `false` — прежнее поведение для уже существующих вызовов.
 Future<TimeOfDay?> showTimeSheet(
   BuildContext context, {
   TimeOfDay? initialTime,
   String title = 'From',
+  bool requireExplicitPick = false,
 }) {
   return showModalBottomSheet<TimeOfDay>(
     context: context,
@@ -18,15 +23,22 @@ Future<TimeOfDay?> showTimeSheet(
     builder: (_) => _TimeSheet(
       title: title,
       initial: initialTime ?? TimeOfDay.now(),
+      // Значение уже было — оно и есть осознанный выбор, подтверждать нечего.
+      requirePick: requireExplicitPick && initialTime == null,
     ),
   );
 }
 
 class _TimeSheet extends StatefulWidget {
-  const _TimeSheet({required this.title, required this.initial});
+  const _TimeSheet({
+    required this.title,
+    required this.initial,
+    this.requirePick = false,
+  });
 
   final String title;
   final TimeOfDay initial;
+  final bool requirePick;
 
   @override
   State<_TimeSheet> createState() => _TimeSheetState();
@@ -38,6 +50,11 @@ class _TimeSheetState extends State<_TimeSheet> {
   late int _hourIndex; // 0..11 → hours 1..12
   late int _minuteIndex; // 0..59
   late int _periodIndex; // 0 = AM, 1 = PM
+
+  /// Крутили ли хоть один барабан. Нужно только в режиме [_TimeSheet.requirePick].
+  bool _isPicked = false;
+
+  bool get _canSave => _isPicked || !widget.requirePick;
 
   late final FixedExtentScrollController _hourCtrl;
   late final FixedExtentScrollController _minuteCtrl;
@@ -65,12 +82,17 @@ class _TimeSheetState extends State<_TimeSheet> {
     super.dispose();
   }
 
+  void _onWheelChanged(VoidCallback apply) {
+    setState(() {
+      apply();
+      _isPicked = true;
+    });
+  }
+
   void _save() {
     final hour12 = _hourIndex + 1;
     final isPm = _periodIndex == 1;
-    final hour24 = isPm
-        ? (hour12 == 12 ? 12 : hour12 + 12)
-        : (hour12 == 12 ? 0 : hour12);
+    final hour24 = isPm ? (hour12 == 12 ? 12 : hour12 + 12) : (hour12 == 12 ? 0 : hour12);
     Navigator.of(context).pop(TimeOfDay(hour: hour24, minute: _minuteIndex));
   }
 
@@ -139,7 +161,7 @@ class _TimeSheetState extends State<_TimeSheet> {
                             count: 12,
                             selected: _hourIndex,
                             label: (i) => '${i + 1}',
-                            onChanged: (i) => setState(() => _hourIndex = i),
+                            onChanged: (i) => _onWheelChanged(() => _hourIndex = i),
                           ),
                         ),
                         Expanded(
@@ -149,7 +171,7 @@ class _TimeSheetState extends State<_TimeSheet> {
                             count: 60,
                             selected: _minuteIndex,
                             label: (i) => i.toString().padLeft(2, '0'),
-                            onChanged: (i) => setState(() => _minuteIndex = i),
+                            onChanged: (i) => _onWheelChanged(() => _minuteIndex = i),
                           ),
                         ),
                         Expanded(
@@ -159,7 +181,7 @@ class _TimeSheetState extends State<_TimeSheet> {
                             count: 2,
                             selected: _periodIndex,
                             label: (i) => i == 0 ? 'AM' : 'PM',
-                            onChanged: (i) => setState(() => _periodIndex = i),
+                            onChanged: (i) => _onWheelChanged(() => _periodIndex = i),
                           ),
                         ),
                       ],
@@ -169,7 +191,11 @@ class _TimeSheetState extends State<_TimeSheet> {
               ),
             ),
             SizedBox(height: 24.h),
-            PrimarySolidButton(label: 'Save', onPressed: _save),
+            PrimarySolidButton(
+              label: 'Save',
+              onPressed: _canSave ? _save : null,
+              state: _canSave ? ButtonState.enabled : ButtonState.disabled,
+            ),
           ],
         ),
       ),
@@ -210,12 +236,7 @@ class _Wheel extends StatelessWidget {
       children: List.generate(count, (i) {
         final isSelected = i == selected;
         return Center(
-          child: Text(
-            label(i),
-            style: isSelected
-                ? textStyles.body.cDSBBody24
-                : textStyles.body.cDMBody24
-          ),
+          child: Text(label(i), style: isSelected ? textStyles.body.cDSBBody24 : textStyles.body.cDMBody24),
         );
       }),
     );

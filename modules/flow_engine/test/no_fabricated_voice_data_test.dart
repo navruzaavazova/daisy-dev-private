@@ -8,8 +8,7 @@ import 'package:flutter_test/flutter_test.dart';
 // mis-set whatever the user said. These tests fail if that regresses.
 void main() {
   test('MockIntentExtractor never preseeds a date/time/title/notes', () async {
-    final intent = await const MockIntentExtractor()
-        .extract('meet Amanda for coffee at 6pm tomorrow');
+    final intent = await const MockIntentExtractor().extract('meet Amanda for coffee at 6pm tomorrow');
 
     expect(intent, isA<SocialIntent>());
     final social = intent as SocialIntent;
@@ -19,8 +18,7 @@ void main() {
     expect(social.notes, isNull, reason: 'must not fabricate notes');
   });
 
-  test('per-step GptExtractors default (null stub) fabricates nothing',
-      () async {
+  test('per-step GptExtractors default (null stub) fabricates nothing', () async {
     // Production installs no extractor, so the null stub is active.
     expect(await GptExtractors.date('tomorrow'), isNull);
     expect(await GptExtractors.time('6pm'), isNull);

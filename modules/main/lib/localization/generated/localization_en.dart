@@ -32,6 +32,17 @@ class L10nEn extends L10n {
   String get relax => 'Relax';
 
   @override
+  String get setWeeklyGoal => 'Set your weekly goal';
+
+  @override
+  String get weeklyGoalReached => 'Weekly goal reached';
+
+  @override
+  String leftToYourGoal(String duration) {
+    return '$duration left to your goal';
+  }
+
+  @override
   String get dynamics => 'Dynamics';
 
   @override

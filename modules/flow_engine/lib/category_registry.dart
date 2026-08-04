@@ -72,12 +72,11 @@ class CategoryRegistry {
     CategoryRegistration<D> registration,
   ) {
     final id = registration.definition.categoryId;
-    _confirmSheets[id] =
-        (ctx, data, onEditStep) => registration.confirmSheetBuilder(
-              ctx,
-              data as D,
-              onEditStep,
-            );
+    _confirmSheets[id] = (ctx, data, onEditStep) => registration.confirmSheetBuilder(
+          ctx,
+          data as D,
+          onEditStep,
+        );
     final success = registration.successSheetBuilder;
     if (success != null) {
       _successSheets[id] = (ctx, data) => success(ctx, data as D);

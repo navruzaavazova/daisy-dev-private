@@ -7,6 +7,7 @@ import 'package:family_relationships/family/data/data_source/dashboard_remote_da
 import 'package:family_relationships/family/data/repository/dashboard_repository_impl.dart';
 import 'package:family_relationships/family/domain/use_case/get_dashboard_use_case.dart';
 import 'package:flutter/material.dart';
+import 'package:leisure_relaxation/leisure_relaxation.dart';
 import 'package:main/main.dart';
 import 'package:network/network.dart';
 import 'package:notification/notification.dart';
@@ -44,6 +45,14 @@ class _HomeScreenState extends State<HomeScreen> {
   int _financeGoalCount = 0;
   double _financeLeft = 0;
 
+  // Relax progress against the weekly `overall` goal. Как и у финансов,
+  // category-stats тут не годится: он считает завершённые активности, а отдых
+  // живёт в своём `/relaxation/dashboard/` и меряется временем, а не штуками.
+  // `_relaxGoalMinutes == 0` — цели нет, плитка остаётся на Start.
+  double _relaxPercent = 0;
+  int _relaxGoalMinutes = 0;
+  int _relaxLeftMinutes = 0;
+
   @override
   void initState() {
     super.initState();
@@ -57,6 +66,7 @@ class _HomeScreenState extends State<HomeScreen> {
       _loadFamilyDashboard();
       _loadFamilyMeetups();
       _loadFinanceProgress();
+      _loadRelaxProgress();
       _loadHomeSummary();
       _initPushAndAppleSync();
     });
@@ -81,6 +91,7 @@ class _HomeScreenState extends State<HomeScreen> {
       _loadFamilyDashboard(),
       _loadFamilyMeetups(),
       _loadFinanceProgress(),
+      _loadRelaxProgress(),
     ]);
   }
 
@@ -120,6 +131,7 @@ class _HomeScreenState extends State<HomeScreen> {
     _loadFamilyDashboard();
     _loadFamilyMeetups();
     _loadFinanceProgress();
+    _loadRelaxProgress();
     // Returning from a create/edit flow is the most common way the summary goes
     // stale. Stage 2 adds the CRUD-driven signal; this covers the common path.
     _loadHomeSummary();
@@ -173,13 +185,45 @@ class _HomeScreenState extends State<HomeScreen> {
       if (!mounted) return;
       setState(() {
         _financeGoalCount = results.length;
-        _financePercent =
-            target > 0 ? ((saved / target) * 100).clamp(0, 100).toDouble() : 0;
+        _financePercent = target > 0 ? ((saved / target) * 100).clamp(0, 100).toDouble() : 0;
         _financeLeft = (target - saved).clamp(0, double.infinity).toDouble();
       });
     } catch (_) {
       // Leave the tile at its last-known values on a fetch miss.
     }
+  }
+
+  Future<void> _loadRelaxProgress() async {
+    // Стек собирается инлайном, как у семейного дашборда: RelaxationDiModule
+    // регистрирует без guard'а и конфликтовал бы со скоупом экрана Relaxation.
+    final useCase = GetRelaxationDashboardUseCase(
+      repository: RelaxationRepositoryImpl(
+        remoteDataSource: RelaxationRemoteDataSource(
+          apiService: GetIt.I<ApiService>(),
+        ),
+      ),
+    );
+    final result = await useCase(RelaxationDashboardQueryModel());
+    if (!mounted) return;
+    result.fold(
+      onFailure: (_) {},
+      onSuccess: (dashboard) {
+        final goal = dashboard.week.goalOf(RelaxationGoalKind.overall);
+        setState(() {
+          if (goal == null) {
+            _relaxGoalMinutes = 0;
+            _relaxPercent = 0;
+            _relaxLeftMinutes = 0;
+            return;
+          }
+          _relaxGoalMinutes = goal.targetMinutes;
+          // Бэк не ограничивает прогресс сотней — индикатору выше 100 нечего
+          // рисовать.
+          _relaxPercent = goal.progressPercentage.clamp(0, 100).toDouble();
+          _relaxLeftMinutes = (goal.targetMinutes - goal.actualMinutes).clamp(0, goal.targetMinutes);
+        });
+      },
+    );
   }
 
   static double _toDouble(Object? v) {
@@ -248,6 +292,22 @@ class _HomeScreenState extends State<HomeScreen> {
     return null;
   }
 
+  /// «7 hr 30 min» / «45 min» / «2 hr» — как в блоке Weekly Relaxed hours.
+  String _durationText(int minutes) {
+    final h = minutes ~/ 60;
+    final m = minutes % 60;
+    if (h == 0) return '$m min';
+    if (m == 0) return '$h hr';
+    return '$h hr $m min';
+  }
+
+  String _relaxSubtitle() {
+    final locale = context.mainLocale;
+    if (_relaxGoalMinutes <= 0) return locale.setWeeklyGoal;
+    if (_relaxLeftMinutes <= 0) return locale.weeklyGoalReached;
+    return locale.leftToYourGoal(_durationText(_relaxLeftMinutes));
+  }
+
   String _pendingText(int n) => '$n Pending ${n == 1 ? 'Task' : 'Tasks'}';
 
   String _meetupsText(int n) => '$n Upcoming ${n == 1 ? 'Meetup' : 'Meetups'}';
@@ -276,7 +336,6 @@ class _HomeScreenState extends State<HomeScreen> {
     final categoryStats =
         context.watch<CategoryStatsBloc>().state.categoryStats ?? const <CategoryStatsResponseModel>[];
     final healthStat = _statFor(categoryStats, ['health', 'sport']);
-    final relaxStat = _statFor(categoryStats, ['relax', 'leisure']);
 
     Widget trailing(int total, double percent, VoidCallback onTap) => total > 0
         ? PercentRow(
@@ -323,6 +382,7 @@ class _HomeScreenState extends State<HomeScreen> {
                               context: context,
                               isNewUser: false,
                             ),
+                            goFinance: () => widget.router.navigateToFinance(context),
                             goCategory: (category) => widget.router.navigateToInteractionCategory(
                               context,
                               category,
@@ -425,72 +485,45 @@ class _HomeScreenState extends State<HomeScreen> {
                           ),
                           SizedBox(height: 12.h),
                           DashboardIndicatorButton(
-                            onPressed: () => widget.router.navigateToFamily(context),
-                            color: color.button.blueDash.withValues(alpha: 0.5),
+                            onPressed: () => widget.router.navigateToFinance(context),
+                            percent: _financePercent,
+                            color: color.button.purpleDash.withValues(alpha: 0.5),
                             height: 98.h,
                             borderRadius: 20.r,
-                            comingSoon: true,
-                            comingSoonLabel: locale.comingSoon,
                             title: locale.finance,
-                            subtitle: '150 left for the goal', //TODO propose better locale and localize
+                            subtitle: _financeGoalCount > 0
+                                ? '\$${_financeLeft.round()} left to your goals'
+                                : 'Set your first goal',
                             icon: image.finance.image(width: 36.w, height: 36.h),
-                            child: SizedBox(),
+                            child: trailing(
+                              _financeGoalCount,
+                              _financePercent,
+                              () => widget.router.navigateToFinance(
+                                context,
+                                isNewUser: true,
+                              ),
+                            ),
                           ),
                           SizedBox(height: 12.h),
                           DashboardIndicatorButton(
                             onPressed: () => widget.router.navigateToLeisure(context),
-                            percent: _percentFor(relaxStat),
+                            percent: _relaxPercent,
                             color: color.button.blueDash.withValues(alpha: 0.5),
                             height: 98.h,
                             borderRadius: 20.r,
-                            title: 'Relax',
-                            subtitle: _pendingLabel(relaxStat),
+                            title: locale.relax,
+                            subtitle: _relaxSubtitle(),
                             icon: image.relax.image(width: 36.w, height: 36.h),
+                            // Без недельной цели прогресс не от чего считать —
+                            // плитка остаётся на Start, как финансовая.
                             child: trailing(
-                              relaxStat?.total ?? 0,
-                              _percentFor(relaxStat),
+                              _relaxGoalMinutes,
+                              _relaxPercent,
                               () => widget.router.navigateToLeisure(context),
                             ),
-                              SizedBox(height: 12.h),
-                             DashboardIndicatorButton(
-                              onPressed: () => widget.router.navigateToFinance(context),
-                              percent: _financePercent,
-                              color: color.button.purpleDash.withValues(alpha: 0.5),
-                              height: 98.h,
-                              borderRadius: 20.r,
-                              title: locale.finance,
-                              subtitle: _financeGoalCount > 0
-                                  ? '\$${_financeLeft.round()} left to your goals'
-                                  : 'Set your first goal',
-                              icon: image.finance.image(width: 36.w, height: 36.h),
-                              child: trailing(
-                                _financeGoalCount,
-                                _financePercent,
-                                () => widget.router.navigateToFinance(
-                                  context,
-                                  isNewUser: true,
-                                ),
-                              ),
-                            ),
-                            SizedBox(height: 12.h),
-                            DashboardIndicatorButton(
-                              onPressed: () => widget.router.navigateToLeisure(context),
-                              percent: _percentFor(relaxStat),
-                              color: color.button.blueDash.withValues(alpha: 0.5),
-                              height: 98.h,
-                              borderRadius: 20.r,
-                              title: 'Relax',
-                              subtitle: _pendingLabel(relaxStat),
-                              icon: image.relax.image(width: 36.w, height: 36.h),
-                              child: trailing(
-                                relaxStat?.total ?? 0,
-                                _percentFor(relaxStat),
-                                () => widget.router.navigateToLeisure(context),
-                              ),
-                            ),
-                            SizedBox(height: 40.h),
-                          ],
-                        ),
+                          ),
+                          SizedBox(height: 40.h),
+                        ],
                       ),
                       Positioned(
                         left: 0,

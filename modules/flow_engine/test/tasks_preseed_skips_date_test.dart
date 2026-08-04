@@ -17,8 +17,7 @@ void main() {
     final viewedDay = DateTime(2026, 7, 16);
     bloc.startWithData(TaskData(dueDate: viewedDay));
 
-    final state = await bloc.stream.firstWhere((s) => s is FlowActive<TaskData>)
-        as FlowActive<TaskData>;
+    final state = await bloc.stream.firstWhere((s) => s is FlowActive<TaskData>) as FlowActive<TaskData>;
 
     // The flow opens on the TIME step, NOT the date step — the preseeded date is
     // preserved, so the task can never land on the wrong (tomorrow) day.
@@ -27,8 +26,7 @@ void main() {
     expect(state.collectedData.dueDate, viewedDay);
   });
 
-  test('without a preseeded date, the flow still opens on the date step',
-      () async {
+  test('without a preseeded date, the flow still opens on the date step', () async {
     final bloc = FlowBloc<TaskData>(
       definition: const TaskFlowDefinition(),
       submitter: null,
@@ -37,8 +35,7 @@ void main() {
 
     bloc.start();
 
-    final state = await bloc.stream.firstWhere((s) => s is FlowActive<TaskData>)
-        as FlowActive<TaskData>;
+    final state = await bloc.stream.firstWhere((s) => s is FlowActive<TaskData>) as FlowActive<TaskData>;
 
     expect(state.currentStep.id, 'tasks.due_date');
   });

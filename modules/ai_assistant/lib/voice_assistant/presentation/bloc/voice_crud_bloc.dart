@@ -20,8 +20,7 @@ class VoiceCrudBloc extends BaseBloc<VoiceCrudEvent, VoiceCrudState> {
 
   final VoiceCrudUseCase _voiceCrudUseCase;
 
-  Future<void> _sendVoice(
-      SetVoiceCrudEvent event, Emitter<VoiceCrudState> emit) async {
+  Future<void> _sendVoice(SetVoiceCrudEvent event, Emitter<VoiceCrudState> emit) async {
     emit(
       state.copyWith(
         status: Statuses.loading,

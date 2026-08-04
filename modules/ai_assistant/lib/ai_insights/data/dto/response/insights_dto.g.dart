@@ -11,8 +11,7 @@ InsightsDto _$InsightsDtoFromJson(Map<String, dynamic> json) => InsightsDto(
       recommendation: json['recommendation'] as String?,
     );
 
-Map<String, dynamic> _$InsightsDtoToJson(InsightsDto instance) =>
-    <String, dynamic>{
+Map<String, dynamic> _$InsightsDtoToJson(InsightsDto instance) => <String, dynamic>{
       'highlight': instance.highlight,
       'recommendation': instance.recommendation,
     };

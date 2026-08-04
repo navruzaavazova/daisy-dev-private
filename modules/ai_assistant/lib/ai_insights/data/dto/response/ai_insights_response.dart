@@ -12,6 +12,5 @@ class AiInsightsResponse extends BaseResponse<AiInsightsDto> {
     required super.message,
   });
 
-  factory AiInsightsResponse.fromJson(Map<String, dynamic> json) =>
-      _$AiInsightsResponseFromJson(json);
+  factory AiInsightsResponse.fromJson(Map<String, dynamic> json) => _$AiInsightsResponseFromJson(json);
 }

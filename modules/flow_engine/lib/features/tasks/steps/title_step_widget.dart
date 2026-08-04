@@ -130,8 +130,7 @@ class _TitleStepWidgetState extends State<TitleStepWidget> with StepSubmitBindin
     // The previously-picked date, shown as a chip. Tasks read it off TaskData;
     // reused flows pass it via the `selectedDate` extra.
     final selectedDate =
-        (widget.ctx.config.extras['selectedDate'] as DateTime?) ??
-            (data is TaskData ? data.dueDate : null);
+        (widget.ctx.config.extras['selectedDate'] as DateTime?) ?? (data is TaskData ? data.dueDate : null);
 
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,

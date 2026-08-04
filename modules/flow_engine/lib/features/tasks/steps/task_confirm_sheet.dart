@@ -58,9 +58,7 @@ class TaskConfirmSheet extends StatelessWidget {
                 ),
                 FlowReviewRow(
                   label: 'Due',
-                  value: dueDate != null
-                      ? DateFormat('EEE, d MMM yyyy').format(dueDate)
-                      : 'Not set',
+                  value: dueDate != null ? DateFormat('EEE, d MMM yyyy').format(dueDate) : 'Not set',
                   onEdit: () => onEditStep(const DueDateStep()),
                 ),
                 FlowReviewRow(
@@ -72,9 +70,7 @@ class TaskConfirmSheet extends StatelessWidget {
                 ),
                 FlowReviewRow(
                   label: 'Priority',
-                  value: data.priority != null
-                      ? _priorityLabel(data.priority!)
-                      : 'Not set',
+                  value: data.priority != null ? _priorityLabel(data.priority!) : 'Not set',
                   onEdit: () => onEditStep(const PriorityStep()),
                 ),
               ],

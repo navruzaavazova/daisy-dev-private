@@ -11,14 +11,29 @@ class OpenAiIntentExtractor implements IntentExtractor {
   final String model;
 
   static const _schemaName = 'daisy_intent';
+  static const _relaxSchemaName = 'daisy_relax_fields';
 
   @override
-  Future<IntentResult> extract(String transcript) async {
+  Future<IntentResult> extract(String transcript, {CategoryId? expected}) async {
     final now = DateTime.now();
     final today =
         '${now.year.toString().padLeft(4, '0')}-${now.month.toString().padLeft(2, '0')}-${now.day.toString().padLeft(2, '0')}';
-    final clock =
-        '${now.hour.toString().padLeft(2, '0')}:${now.minute.toString().padLeft(2, '0')}';
+    final clock = '${now.hour.toString().padLeft(2, '0')}:${now.minute.toString().padLeft(2, '0')}';
+
+    // Вход с экрана Relaxation: категория уже известна, угадывать её не надо —
+    // и не стоит. Общий классификатор описывает relax как планирование
+    // будущего, поэтому «I watched youtube from 1 to 3 pm» он уводит в tasks.
+    if (expected == CategoryId.relax) {
+      final raw = await _service.chatJson(
+        model: model,
+        systemPrompt: _relaxFieldsPrompt(today, clock),
+        userPrompt: transcript,
+        jsonSchema: _relaxFieldsSchema,
+        schemaName: _relaxSchemaName,
+      );
+
+      return _parseRelax(jsonDecode(raw) as Map<String, dynamic>);
+    }
 
     final raw = await _service.chatJson(
       model: model,
@@ -31,6 +46,14 @@ class OpenAiIntentExtractor implements IntentExtractor {
     final json = jsonDecode(raw) as Map<String, dynamic>;
     return _parse(json, transcript);
   }
+
+  RelaxIntent _parseRelax(Map<String, dynamic> json) => RelaxIntent(
+        habitName: json['habitName'] as String?,
+        date: _parseDate(json['date'] as String?),
+        timeFrom: _parseTime(json['timeFrom'] as String?),
+        timeTo: _parseTime(json['timeTo'] as String?),
+        notes: json['notes'] as String?,
+      );
 
   IntentResult _parse(Map<String, dynamic> json, String transcript) {
     final category = json['category'] as String?;
@@ -298,6 +321,73 @@ EXAMPLES
 → category:unrecognized, social:null, finance:null, tasks:null, relax:null
 ''';
 
+  /// Извлечение полей для relax, когда категория уже известна. Ничего не
+  /// классифицирует и не отказывается — этим он и отличается от общего
+  /// [_systemPrompt], который заточен под планирование будущего.
+  static String _relaxFieldsPrompt(String today, String clock) => '''
+You extract fields from a sentence about a REST or LEISURE session for DaisyAI.
+
+The category is ALREADY KNOWN to be rest/leisure. Never classify, never refuse,
+never return an empty result because the sentence "does not sound like rest".
+
+CURRENT DATE: $today
+CURRENT LOCAL TIME: $clock
+
+The user is usually LOGGING something already done:
+  "I watched youtube from 1 pm to 3 pm today"
+  "read a book for a bit yesterday evening"
+  "played games all afternoon"
+Sometimes planning instead: "yoga at 6pm". Both are valid — treat them the same.
+
+FIELDS
+
+habitName
+  Short label of the activity, in the user's own words, without the time.
+  "I watched youtube from 1 to 3 pm" -> "Watched youtube"
+  "played some guitar"               -> "Played guitar"
+  Not stated -> null.
+
+date
+  "YYYY-MM-DD", only if the user named a day ("today", "yesterday", "on
+  Monday"). Not stated -> null. Never default to today.
+
+timeFrom / timeTo
+  24-hour "HH:MM".
+  "from 1 pm to 3 pm" -> timeFrom "13:00", timeTo "15:00"
+  "3-5pm"             -> timeFrom "15:00", timeTo "17:00"
+  "at 6pm"            -> timeFrom "18:00", timeTo null
+  A duration with no clock times ("for 30 minutes", "all afternoon") -> BOTH
+  null. Never compute a range out of a duration.
+
+notes
+  Anything else worth keeping, else null.
+
+Never invent a value the user did not state. Unstated fields are null.
+''';
+
+  static const Map<String, dynamic> _relaxFieldsSchema = {
+    'type': 'object',
+    'properties': {
+      'habitName': {
+        'type': ['string', 'null']
+      },
+      'date': {
+        'type': ['string', 'null']
+      },
+      'timeFrom': {
+        'type': ['string', 'null']
+      },
+      'timeTo': {
+        'type': ['string', 'null']
+      },
+      'notes': {
+        'type': ['string', 'null']
+      },
+    },
+    'required': ['habitName', 'date', 'timeFrom', 'timeTo', 'notes'],
+    'additionalProperties': false,
+  };
+
   static const Map<String, dynamic> _schema = {
     'type': 'object',
     'properties': {
@@ -312,11 +402,21 @@ EXAMPLES
             'type': ['string', 'null'],
             'enum': ['family', 'friends', 'personal', null],
           },
-          'rawContactName': {'type': ['string', 'null']},
-          'title': {'type': ['string', 'null']},
-          'date': {'type': ['string', 'null']},
-          'time': {'type': ['string', 'null']},
-          'notes': {'type': ['string', 'null']},
+          'rawContactName': {
+            'type': ['string', 'null']
+          },
+          'title': {
+            'type': ['string', 'null']
+          },
+          'date': {
+            'type': ['string', 'null']
+          },
+          'time': {
+            'type': ['string', 'null']
+          },
+          'notes': {
+            'type': ['string', 'null']
+          },
         },
         'required': [
           'subcategory',
@@ -331,9 +431,15 @@ EXAMPLES
       'finance': {
         'type': ['object', 'null'],
         'properties': {
-          'goal': {'type': ['string', 'null']},
-          'budget': {'type': ['number', 'null']},
-          'notes': {'type': ['string', 'null']},
+          'goal': {
+            'type': ['string', 'null']
+          },
+          'budget': {
+            'type': ['number', 'null']
+          },
+          'notes': {
+            'type': ['string', 'null']
+          },
         },
         'required': ['goal', 'budget', 'notes'],
         'additionalProperties': false,
@@ -341,8 +447,12 @@ EXAMPLES
       'tasks': {
         'type': ['object', 'null'],
         'properties': {
-          'title': {'type': ['string', 'null']},
-          'dueDate': {'type': ['string', 'null']},
+          'title': {
+            'type': ['string', 'null']
+          },
+          'dueDate': {
+            'type': ['string', 'null']
+          },
           'priority': {
             'type': ['string', 'null'],
             'enum': ['low', 'medium', 'high', null],
@@ -354,11 +464,21 @@ EXAMPLES
       'relax': {
         'type': ['object', 'null'],
         'properties': {
-          'habitName': {'type': ['string', 'null']},
-          'date': {'type': ['string', 'null']},
-          'timeFrom': {'type': ['string', 'null']},
-          'timeTo': {'type': ['string', 'null']},
-          'notes': {'type': ['string', 'null']},
+          'habitName': {
+            'type': ['string', 'null']
+          },
+          'date': {
+            'type': ['string', 'null']
+          },
+          'timeFrom': {
+            'type': ['string', 'null']
+          },
+          'timeTo': {
+            'type': ['string', 'null']
+          },
+          'notes': {
+            'type': ['string', 'null']
+          },
         },
         'required': ['habitName', 'date', 'timeFrom', 'timeTo', 'notes'],
         'additionalProperties': false,

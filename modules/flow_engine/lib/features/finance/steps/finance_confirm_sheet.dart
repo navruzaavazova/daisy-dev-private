@@ -61,9 +61,7 @@ class FinanceConfirmSheet extends StatelessWidget {
                 FlowReviewRow(
                   label: 'Date',
                   // Date is captured on the goal step — edit it there.
-                  value: date != null
-                      ? DateFormat('EEE, d MMM yyyy').format(date)
-                      : 'Not set',
+                  value: date != null ? DateFormat('EEE, d MMM yyyy').format(date) : 'Not set',
                   onEdit: () => onEditStep(const GoalStep()),
                 ),
                 FlowReviewRow(

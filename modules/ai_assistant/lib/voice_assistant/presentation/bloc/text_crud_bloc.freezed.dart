@@ -23,8 +23,7 @@ mixin _$TextCrudState {
   @JsonKey(includeFromJson: false, includeToJson: false)
   @pragma('vm:prefer-inline')
   $TextCrudStateCopyWith<TextCrudState> get copyWith =>
-      _$TextCrudStateCopyWithImpl<TextCrudState>(
-          this as TextCrudState, _$identity);
+      _$TextCrudStateCopyWithImpl<TextCrudState>(this as TextCrudState, _$identity);
 
   @override
   bool operator ==(Object other) {
@@ -47,16 +46,13 @@ mixin _$TextCrudState {
 
 /// @nodoc
 abstract mixin class $TextCrudStateCopyWith<$Res> {
-  factory $TextCrudStateCopyWith(
-          TextCrudState value, $Res Function(TextCrudState) _then) =
-      _$TextCrudStateCopyWithImpl;
+  factory $TextCrudStateCopyWith(TextCrudState value, $Res Function(TextCrudState) _then) = _$TextCrudStateCopyWithImpl;
   @useResult
   $Res call({Statuses status, AiCrudModel? aiData, Failure? error});
 }
 
 /// @nodoc
-class _$TextCrudStateCopyWithImpl<$Res>
-    implements $TextCrudStateCopyWith<$Res> {
+class _$TextCrudStateCopyWithImpl<$Res> implements $TextCrudStateCopyWith<$Res> {
   _$TextCrudStateCopyWithImpl(this._self, this._then);
 
   final TextCrudState _self;
@@ -181,8 +177,7 @@ extension TextCrudStatePatterns on TextCrudState {
 
   @optionalTypeArgs
   TResult maybeWhen<TResult extends Object?>(
-    TResult Function(Statuses status, AiCrudModel? aiData, Failure? error)?
-        $default, {
+    TResult Function(Statuses status, AiCrudModel? aiData, Failure? error)? $default, {
     required TResult orElse(),
   }) {
     final _that = this;
@@ -209,8 +204,7 @@ extension TextCrudStatePatterns on TextCrudState {
 
   @optionalTypeArgs
   TResult when<TResult extends Object?>(
-    TResult Function(Statuses status, AiCrudModel? aiData, Failure? error)
-        $default,
+    TResult Function(Statuses status, AiCrudModel? aiData, Failure? error) $default,
   ) {
     final _that = this;
     switch (_that) {
@@ -235,8 +229,7 @@ extension TextCrudStatePatterns on TextCrudState {
 
   @optionalTypeArgs
   TResult? whenOrNull<TResult extends Object?>(
-    TResult? Function(Statuses status, AiCrudModel? aiData, Failure? error)?
-        $default,
+    TResult? Function(Statuses status, AiCrudModel? aiData, Failure? error)? $default,
   ) {
     final _that = this;
     switch (_that) {
@@ -251,9 +244,7 @@ extension TextCrudStatePatterns on TextCrudState {
 /// @nodoc
 
 class _TextCrudState extends TextCrudState {
-  const _TextCrudState(
-      {this.status = Statuses.initial, this.aiData, this.error})
-      : super._();
+  const _TextCrudState({this.status = Statuses.initial, this.aiData, this.error}) : super._();
 
   @override
   @JsonKey()
@@ -291,10 +282,8 @@ class _TextCrudState extends TextCrudState {
 }
 
 /// @nodoc
-abstract mixin class _$TextCrudStateCopyWith<$Res>
-    implements $TextCrudStateCopyWith<$Res> {
-  factory _$TextCrudStateCopyWith(
-          _TextCrudState value, $Res Function(_TextCrudState) _then) =
+abstract mixin class _$TextCrudStateCopyWith<$Res> implements $TextCrudStateCopyWith<$Res> {
+  factory _$TextCrudStateCopyWith(_TextCrudState value, $Res Function(_TextCrudState) _then) =
       __$TextCrudStateCopyWithImpl;
   @override
   @useResult
@@ -302,8 +291,7 @@ abstract mixin class _$TextCrudStateCopyWith<$Res>
 }
 
 /// @nodoc
-class __$TextCrudStateCopyWithImpl<$Res>
-    implements _$TextCrudStateCopyWith<$Res> {
+class __$TextCrudStateCopyWithImpl<$Res> implements _$TextCrudStateCopyWith<$Res> {
   __$TextCrudStateCopyWithImpl(this._self, this._then);
 
   final _TextCrudState _self;

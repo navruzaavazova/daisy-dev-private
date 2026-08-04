@@ -23,8 +23,7 @@ mixin _$VoiceCrudState {
   @JsonKey(includeFromJson: false, includeToJson: false)
   @pragma('vm:prefer-inline')
   $VoiceCrudStateCopyWith<VoiceCrudState> get copyWith =>
-      _$VoiceCrudStateCopyWithImpl<VoiceCrudState>(
-          this as VoiceCrudState, _$identity);
+      _$VoiceCrudStateCopyWithImpl<VoiceCrudState>(this as VoiceCrudState, _$identity);
 
   @override
   bool operator ==(Object other) {
@@ -47,16 +46,14 @@ mixin _$VoiceCrudState {
 
 /// @nodoc
 abstract mixin class $VoiceCrudStateCopyWith<$Res> {
-  factory $VoiceCrudStateCopyWith(
-          VoiceCrudState value, $Res Function(VoiceCrudState) _then) =
+  factory $VoiceCrudStateCopyWith(VoiceCrudState value, $Res Function(VoiceCrudState) _then) =
       _$VoiceCrudStateCopyWithImpl;
   @useResult
   $Res call({Statuses status, String? text, Failure? error});
 }
 
 /// @nodoc
-class _$VoiceCrudStateCopyWithImpl<$Res>
-    implements $VoiceCrudStateCopyWith<$Res> {
+class _$VoiceCrudStateCopyWithImpl<$Res> implements $VoiceCrudStateCopyWith<$Res> {
   _$VoiceCrudStateCopyWithImpl(this._self, this._then);
 
   final VoiceCrudState _self;
@@ -248,8 +245,7 @@ extension VoiceCrudStatePatterns on VoiceCrudState {
 /// @nodoc
 
 class _VoiceCrudState extends VoiceCrudState {
-  const _VoiceCrudState({this.status = Statuses.initial, this.text, this.error})
-      : super._();
+  const _VoiceCrudState({this.status = Statuses.initial, this.text, this.error}) : super._();
 
   @override
   @JsonKey()
@@ -287,10 +283,8 @@ class _VoiceCrudState extends VoiceCrudState {
 }
 
 /// @nodoc
-abstract mixin class _$VoiceCrudStateCopyWith<$Res>
-    implements $VoiceCrudStateCopyWith<$Res> {
-  factory _$VoiceCrudStateCopyWith(
-          _VoiceCrudState value, $Res Function(_VoiceCrudState) _then) =
+abstract mixin class _$VoiceCrudStateCopyWith<$Res> implements $VoiceCrudStateCopyWith<$Res> {
+  factory _$VoiceCrudStateCopyWith(_VoiceCrudState value, $Res Function(_VoiceCrudState) _then) =
       __$VoiceCrudStateCopyWithImpl;
   @override
   @useResult
@@ -298,8 +292,7 @@ abstract mixin class _$VoiceCrudStateCopyWith<$Res>
 }
 
 /// @nodoc
-class __$VoiceCrudStateCopyWithImpl<$Res>
-    implements _$VoiceCrudStateCopyWith<$Res> {
+class __$VoiceCrudStateCopyWithImpl<$Res> implements _$VoiceCrudStateCopyWith<$Res> {
   __$VoiceCrudStateCopyWithImpl(this._self, this._then);
 
   final _VoiceCrudState _self;

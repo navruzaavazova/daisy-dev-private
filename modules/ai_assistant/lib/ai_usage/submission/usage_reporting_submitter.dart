@@ -32,8 +32,7 @@ class UsageReportingSubmitter<D extends FlowData> implements FlowSubmitter<D> {
 
   // Времени + случайного суффикса достаточно: ключ должен быть уникален
   // только в рамках одного юзера, тащить uuid ради этого не стали.
-  static String _newEventId() =>
-      '${DateTime.now().microsecondsSinceEpoch}-${Random().nextInt(0xFFFFFF)}';
+  static String _newEventId() => '${DateTime.now().microsecondsSinceEpoch}-${Random().nextInt(0xFFFFFF)}';
 
   @override
   Future<D> submit(D data) async {

@@ -23,8 +23,7 @@ mixin _$AiInsightsState {
   @JsonKey(includeFromJson: false, includeToJson: false)
   @pragma('vm:prefer-inline')
   $AiInsightsStateCopyWith<AiInsightsState> get copyWith =>
-      _$AiInsightsStateCopyWithImpl<AiInsightsState>(
-          this as AiInsightsState, _$identity);
+      _$AiInsightsStateCopyWithImpl<AiInsightsState>(this as AiInsightsState, _$identity);
 
   @override
   bool operator ==(Object other) {
@@ -47,16 +46,14 @@ mixin _$AiInsightsState {
 
 /// @nodoc
 abstract mixin class $AiInsightsStateCopyWith<$Res> {
-  factory $AiInsightsStateCopyWith(
-          AiInsightsState value, $Res Function(AiInsightsState) _then) =
+  factory $AiInsightsStateCopyWith(AiInsightsState value, $Res Function(AiInsightsState) _then) =
       _$AiInsightsStateCopyWithImpl;
   @useResult
   $Res call({Statuses status, AiInsightsModel? data, Failure? error});
 }
 
 /// @nodoc
-class _$AiInsightsStateCopyWithImpl<$Res>
-    implements $AiInsightsStateCopyWith<$Res> {
+class _$AiInsightsStateCopyWithImpl<$Res> implements $AiInsightsStateCopyWith<$Res> {
   _$AiInsightsStateCopyWithImpl(this._self, this._then);
 
   final AiInsightsState _self;
@@ -181,8 +178,7 @@ extension AiInsightsStatePatterns on AiInsightsState {
 
   @optionalTypeArgs
   TResult maybeWhen<TResult extends Object?>(
-    TResult Function(Statuses status, AiInsightsModel? data, Failure? error)?
-        $default, {
+    TResult Function(Statuses status, AiInsightsModel? data, Failure? error)? $default, {
     required TResult orElse(),
   }) {
     final _that = this;
@@ -209,8 +205,7 @@ extension AiInsightsStatePatterns on AiInsightsState {
 
   @optionalTypeArgs
   TResult when<TResult extends Object?>(
-    TResult Function(Statuses status, AiInsightsModel? data, Failure? error)
-        $default,
+    TResult Function(Statuses status, AiInsightsModel? data, Failure? error) $default,
   ) {
     final _that = this;
     switch (_that) {
@@ -235,8 +230,7 @@ extension AiInsightsStatePatterns on AiInsightsState {
 
   @optionalTypeArgs
   TResult? whenOrNull<TResult extends Object?>(
-    TResult? Function(Statuses status, AiInsightsModel? data, Failure? error)?
-        $default,
+    TResult? Function(Statuses status, AiInsightsModel? data, Failure? error)? $default,
   ) {
     final _that = this;
     switch (_that) {
@@ -251,9 +245,7 @@ extension AiInsightsStatePatterns on AiInsightsState {
 /// @nodoc
 
 class _AiInsightsState extends AiInsightsState {
-  const _AiInsightsState(
-      {this.status = Statuses.initial, this.data, this.error})
-      : super._();
+  const _AiInsightsState({this.status = Statuses.initial, this.data, this.error}) : super._();
 
   @override
   @JsonKey()
@@ -291,10 +283,8 @@ class _AiInsightsState extends AiInsightsState {
 }
 
 /// @nodoc
-abstract mixin class _$AiInsightsStateCopyWith<$Res>
-    implements $AiInsightsStateCopyWith<$Res> {
-  factory _$AiInsightsStateCopyWith(
-          _AiInsightsState value, $Res Function(_AiInsightsState) _then) =
+abstract mixin class _$AiInsightsStateCopyWith<$Res> implements $AiInsightsStateCopyWith<$Res> {
+  factory _$AiInsightsStateCopyWith(_AiInsightsState value, $Res Function(_AiInsightsState) _then) =
       __$AiInsightsStateCopyWithImpl;
   @override
   @useResult
@@ -302,8 +292,7 @@ abstract mixin class _$AiInsightsStateCopyWith<$Res>
 }
 
 /// @nodoc
-class __$AiInsightsStateCopyWithImpl<$Res>
-    implements _$AiInsightsStateCopyWith<$Res> {
+class __$AiInsightsStateCopyWithImpl<$Res> implements _$AiInsightsStateCopyWith<$Res> {
   __$AiInsightsStateCopyWithImpl(this._self, this._then);
 
   final _AiInsightsState _self;

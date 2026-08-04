@@ -24,8 +24,7 @@ mixin _$VoiceRecordState {
   @JsonKey(includeFromJson: false, includeToJson: false)
   @pragma('vm:prefer-inline')
   $VoiceRecordStateCopyWith<VoiceRecordState> get copyWith =>
-      _$VoiceRecordStateCopyWithImpl<VoiceRecordState>(
-          this as VoiceRecordState, _$identity);
+      _$VoiceRecordStateCopyWithImpl<VoiceRecordState>(this as VoiceRecordState, _$identity);
 
   @override
   bool operator ==(Object other) {
@@ -33,16 +32,14 @@ mixin _$VoiceRecordState {
         (other.runtimeType == runtimeType &&
             other is VoiceRecordState &&
             (identical(other.status, status) || other.status == status) &&
-            (identical(other.duration, duration) ||
-                other.duration == duration) &&
-            (identical(other.filePath, filePath) ||
-                other.filePath == filePath) &&
+            (identical(other.duration, duration) || other.duration == duration) &&
+            (identical(other.filePath, filePath) || other.filePath == filePath) &&
             const DeepCollectionEquality().equals(other.waveData, waveData));
   }
 
   @override
-  int get hashCode => Object.hash(runtimeType, status, duration, filePath,
-      const DeepCollectionEquality().hash(waveData));
+  int get hashCode =>
+      Object.hash(runtimeType, status, duration, filePath, const DeepCollectionEquality().hash(waveData));
 
   @override
   String toString() {
@@ -52,20 +49,14 @@ mixin _$VoiceRecordState {
 
 /// @nodoc
 abstract mixin class $VoiceRecordStateCopyWith<$Res> {
-  factory $VoiceRecordStateCopyWith(
-          VoiceRecordState value, $Res Function(VoiceRecordState) _then) =
+  factory $VoiceRecordStateCopyWith(VoiceRecordState value, $Res Function(VoiceRecordState) _then) =
       _$VoiceRecordStateCopyWithImpl;
   @useResult
-  $Res call(
-      {VoiceStatus status,
-      Duration? duration,
-      String? filePath,
-      List<double>? waveData});
+  $Res call({VoiceStatus status, Duration? duration, String? filePath, List<double>? waveData});
 }
 
 /// @nodoc
-class _$VoiceRecordStateCopyWithImpl<$Res>
-    implements $VoiceRecordStateCopyWith<$Res> {
+class _$VoiceRecordStateCopyWithImpl<$Res> implements $VoiceRecordStateCopyWith<$Res> {
   _$VoiceRecordStateCopyWithImpl(this._self, this._then);
 
   final VoiceRecordState _self;
@@ -195,16 +186,13 @@ extension VoiceRecordStatePatterns on VoiceRecordState {
 
   @optionalTypeArgs
   TResult maybeWhen<TResult extends Object?>(
-    TResult Function(VoiceStatus status, Duration? duration, String? filePath,
-            List<double>? waveData)?
-        $default, {
+    TResult Function(VoiceStatus status, Duration? duration, String? filePath, List<double>? waveData)? $default, {
     required TResult orElse(),
   }) {
     final _that = this;
     switch (_that) {
       case _VoiceRecordState() when $default != null:
-        return $default(
-            _that.status, _that.duration, _that.filePath, _that.waveData);
+        return $default(_that.status, _that.duration, _that.filePath, _that.waveData);
       case _:
         return orElse();
     }
@@ -225,15 +213,12 @@ extension VoiceRecordStatePatterns on VoiceRecordState {
 
   @optionalTypeArgs
   TResult when<TResult extends Object?>(
-    TResult Function(VoiceStatus status, Duration? duration, String? filePath,
-            List<double>? waveData)
-        $default,
+    TResult Function(VoiceStatus status, Duration? duration, String? filePath, List<double>? waveData) $default,
   ) {
     final _that = this;
     switch (_that) {
       case _VoiceRecordState():
-        return $default(
-            _that.status, _that.duration, _that.filePath, _that.waveData);
+        return $default(_that.status, _that.duration, _that.filePath, _that.waveData);
       case _:
         throw StateError('Unexpected subclass');
     }
@@ -253,15 +238,12 @@ extension VoiceRecordStatePatterns on VoiceRecordState {
 
   @optionalTypeArgs
   TResult? whenOrNull<TResult extends Object?>(
-    TResult? Function(VoiceStatus status, Duration? duration, String? filePath,
-            List<double>? waveData)?
-        $default,
+    TResult? Function(VoiceStatus status, Duration? duration, String? filePath, List<double>? waveData)? $default,
   ) {
     final _that = this;
     switch (_that) {
       case _VoiceRecordState() when $default != null:
-        return $default(
-            _that.status, _that.duration, _that.filePath, _that.waveData);
+        return $default(_that.status, _that.duration, _that.filePath, _that.waveData);
       case _:
         return null;
     }
@@ -271,11 +253,7 @@ extension VoiceRecordStatePatterns on VoiceRecordState {
 /// @nodoc
 
 class _VoiceRecordState extends VoiceRecordState {
-  const _VoiceRecordState(
-      {this.status = VoiceStatus.idle,
-      this.duration,
-      this.filePath,
-      final List<double>? waveData})
+  const _VoiceRecordState({this.status = VoiceStatus.idle, this.duration, this.filePath, final List<double>? waveData})
       : _waveData = waveData,
         super._();
 
@@ -310,16 +288,14 @@ class _VoiceRecordState extends VoiceRecordState {
         (other.runtimeType == runtimeType &&
             other is _VoiceRecordState &&
             (identical(other.status, status) || other.status == status) &&
-            (identical(other.duration, duration) ||
-                other.duration == duration) &&
-            (identical(other.filePath, filePath) ||
-                other.filePath == filePath) &&
+            (identical(other.duration, duration) || other.duration == duration) &&
+            (identical(other.filePath, filePath) || other.filePath == filePath) &&
             const DeepCollectionEquality().equals(other._waveData, _waveData));
   }
 
   @override
-  int get hashCode => Object.hash(runtimeType, status, duration, filePath,
-      const DeepCollectionEquality().hash(_waveData));
+  int get hashCode =>
+      Object.hash(runtimeType, status, duration, filePath, const DeepCollectionEquality().hash(_waveData));
 
   @override
   String toString() {
@@ -328,23 +304,16 @@ class _VoiceRecordState extends VoiceRecordState {
 }
 
 /// @nodoc
-abstract mixin class _$VoiceRecordStateCopyWith<$Res>
-    implements $VoiceRecordStateCopyWith<$Res> {
-  factory _$VoiceRecordStateCopyWith(
-          _VoiceRecordState value, $Res Function(_VoiceRecordState) _then) =
+abstract mixin class _$VoiceRecordStateCopyWith<$Res> implements $VoiceRecordStateCopyWith<$Res> {
+  factory _$VoiceRecordStateCopyWith(_VoiceRecordState value, $Res Function(_VoiceRecordState) _then) =
       __$VoiceRecordStateCopyWithImpl;
   @override
   @useResult
-  $Res call(
-      {VoiceStatus status,
-      Duration? duration,
-      String? filePath,
-      List<double>? waveData});
+  $Res call({VoiceStatus status, Duration? duration, String? filePath, List<double>? waveData});
 }
 
 /// @nodoc
-class __$VoiceRecordStateCopyWithImpl<$Res>
-    implements _$VoiceRecordStateCopyWith<$Res> {
+class __$VoiceRecordStateCopyWithImpl<$Res> implements _$VoiceRecordStateCopyWith<$Res> {
   __$VoiceRecordStateCopyWithImpl(this._self, this._then);
 
   final _VoiceRecordState _self;

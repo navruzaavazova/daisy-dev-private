@@ -106,8 +106,7 @@ class ListeningCubit extends Cubit<ListeningState> {
   // state because state describes what's happening *now*, while the screen
   // needs a fire-once event to navigate. Broadcast so the screen can attach
   // / detach safely across rebuilds.
-  final StreamController<String> _transcripts =
-      StreamController<String>.broadcast();
+  final StreamController<String> _transcripts = StreamController<String>.broadcast();
   Stream<String> get transcripts => _transcripts.stream;
 
   // ── Voice ───────────────────────────────────────────────────────────────

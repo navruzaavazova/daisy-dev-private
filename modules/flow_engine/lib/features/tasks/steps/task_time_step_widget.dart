@@ -20,8 +20,7 @@ class TaskTimeStepWidget extends StatefulWidget {
   State<TaskTimeStepWidget> createState() => _TaskTimeStepWidgetState();
 }
 
-class _TaskTimeStepWidgetState extends State<TaskTimeStepWidget>
-    with StepSubmitBinding<TaskTimeStepWidget> {
+class _TaskTimeStepWidgetState extends State<TaskTimeStepWidget> with StepSubmitBinding<TaskTimeStepWidget> {
   late TimeOfDay _start;
   late TimeOfDay _end;
   StreamSubscription<String>? _transcriptSub;
@@ -33,8 +32,7 @@ class _TaskTimeStepWidgetState extends State<TaskTimeStepWidget>
   bool get canStepSubmit => _minutes(_end) > _minutes(_start);
 
   @override
-  void submitStep() => widget.ctx.onSubmit(TimeRange(from: _start, to: _end),
-      source: InputSource.keyboard);
+  void submitStep() => widget.ctx.onSubmit(TimeRange(from: _start, to: _end), source: InputSource.keyboard);
 
   @override
   void initState() {
@@ -89,8 +87,7 @@ class _TaskTimeStepWidgetState extends State<TaskTimeStepWidget>
   }
 
   Future<void> _pickStart() async {
-    final picked =
-        await showTimeSheet(context, initialTime: _start, title: 'Start time');
+    final picked = await showTimeSheet(context, initialTime: _start, title: 'Start time');
     if (picked != null && mounted) {
       setState(() {
         _start = picked;
@@ -103,8 +100,7 @@ class _TaskTimeStepWidgetState extends State<TaskTimeStepWidget>
   }
 
   Future<void> _pickEnd() async {
-    final picked =
-        await showTimeSheet(context, initialTime: _end, title: 'End time');
+    final picked = await showTimeSheet(context, initialTime: _end, title: 'End time');
     if (picked != null && mounted) {
       setState(() => _end = picked);
       syncStepSubmit();
@@ -203,8 +199,7 @@ class _TaskTimeField extends StatelessWidget {
               padding: EdgeInsets.symmetric(horizontal: 16.w),
               decoration: BoxDecoration(
                 borderRadius: BorderRadius.circular(16.r),
-                border:
-                    Border.all(color: colors.containerColors.strokeSoftBorder),
+                border: Border.all(color: colors.containerColors.strokeSoftBorder),
               ),
               child: Row(
                 children: [
@@ -213,8 +208,7 @@ class _TaskTimeField extends StatelessWidget {
                     height: 28.r,
                     alignment: Alignment.center,
                     decoration: BoxDecoration(
-                      color: colors.textColors.textBrand700
-                          .withValues(alpha: 0.12),
+                      color: colors.textColors.textBrand700.withValues(alpha: 0.12),
                       borderRadius: BorderRadius.circular(8.r),
                     ),
                     child: Icon(

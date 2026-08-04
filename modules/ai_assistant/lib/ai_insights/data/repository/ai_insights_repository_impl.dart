@@ -6,8 +6,7 @@ class AiInsightsRepositoryImpl implements AiInsightsRepository {
   }) : _remoteDataSource = remoteDataSource;
   final AiInsightsRemoteDataSource _remoteDataSource;
   @override
-  Future<AiInsightsModel?> fetchAiInsights(
-      AiInsightsQueryUseCaseParams params) async {
+  Future<AiInsightsModel?> fetchAiInsights(AiInsightsQueryUseCaseParams params) async {
     final value = await _remoteDataSource.fetchAiInsights(params.category);
 
     if (value == null) return null;

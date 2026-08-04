@@ -12,6 +12,5 @@ class AiCrudResponse extends BaseResponse<AiCrudDto> {
     required super.message,
   });
 
-  factory AiCrudResponse.fromJson(Map<String, dynamic> json) =>
-      _$AiCrudResponseFromJson(json);
+  factory AiCrudResponse.fromJson(Map<String, dynamic> json) => _$AiCrudResponseFromJson(json);
 }

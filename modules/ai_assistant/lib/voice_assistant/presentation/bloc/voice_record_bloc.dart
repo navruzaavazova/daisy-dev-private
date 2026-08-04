@@ -126,8 +126,7 @@ class VoiceRecordBloc extends BaseBloc<VoiceRecordEvent, VoiceRecordState> {
     Emitter<VoiceRecordState> emit,
   ) {
     const cap = 2000; // ограничиваем размер, чтобы не лагало
-    final next = List<double>.of(state.waveData ?? const [])
-      ..add(event.amplitude);
+    final next = List<double>.of(state.waveData ?? const [])..add(event.amplitude);
     final trimmed = next.length > cap ? next.sublist(next.length - cap) : next;
 
     emit(state.copyWith(

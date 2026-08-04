@@ -78,8 +78,7 @@ class TaskFlowDefinition extends FlowDefinition<TaskData> {
       };
 
   @override
-  FlowStep? recoveryFor(FlowStep failedStep, TaskData data) =>
-      switch (failedStep) {
+  FlowStep? recoveryFor(FlowStep failedStep, TaskData data) => switch (failedStep) {
         TitleStep() => const TaskTimeStep(),
         TaskTimeStep() => const DueDateStep(),
         PriorityStep() => const TitleStep(),
@@ -89,10 +88,8 @@ class TaskFlowDefinition extends FlowDefinition<TaskData> {
   @override
   String? validate(FlowStep step, TaskData current, Object payload) {
     return switch (step) {
-      TitleStep() when payload is String && payload.trim().isEmpty =>
-        'Title cannot be empty',
-      TaskTimeStep() when payload is TimeRange && !_endAfterStart(payload) =>
-        'End time must be after the start time',
+      TitleStep() when payload is String && payload.trim().isEmpty => 'Title cannot be empty',
+      TaskTimeStep() when payload is TimeRange && !_endAfterStart(payload) => 'End time must be after the start time',
       _ => null,
     };
   }

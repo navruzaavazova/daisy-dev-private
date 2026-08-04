@@ -3,8 +3,7 @@ import 'package:common_base/common_base.dart';
 import 'package:network/network.dart';
 
 class AiInsightsRemoteDataSource {
-  const AiInsightsRemoteDataSource({required ApiService apiService})
-      : _apiService = apiService;
+  const AiInsightsRemoteDataSource({required ApiService apiService}) : _apiService = apiService;
 
   final ApiService _apiService;
   Future<AiInsightsDto?> fetchAiInsights(int category) async {

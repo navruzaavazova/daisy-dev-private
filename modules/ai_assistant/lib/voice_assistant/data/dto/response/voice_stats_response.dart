@@ -12,6 +12,5 @@ class VoiceStatsResponse extends BaseResponse<VoiceStatsDto> {
     required super.message,
   });
 
-  factory VoiceStatsResponse.fromJson(Map<String, dynamic> json) =>
-      _$VoiceStatsResponseFromJson(json);
+  factory VoiceStatsResponse.fromJson(Map<String, dynamic> json) => _$VoiceStatsResponseFromJson(json);
 }

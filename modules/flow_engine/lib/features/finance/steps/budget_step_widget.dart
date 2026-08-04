@@ -17,13 +17,11 @@ class BudgetStepWidget extends StatefulWidget {
   State<BudgetStepWidget> createState() => _BudgetStepWidgetState();
 }
 
-class _BudgetStepWidgetState extends State<BudgetStepWidget>
-    with StepSubmitBinding<BudgetStepWidget> {
+class _BudgetStepWidgetState extends State<BudgetStepWidget> with StepSubmitBinding<BudgetStepWidget> {
   late final TextEditingController _controller;
   late final FocusNode _focus;
 
-  double? get _value =>
-      double.tryParse(_controller.text.replaceAll(',', '.'));
+  double? get _value => double.tryParse(_controller.text.replaceAll(',', '.'));
 
   @override
   FlowStepContext get stepContext => widget.ctx;
@@ -58,8 +56,7 @@ class _BudgetStepWidgetState extends State<BudgetStepWidget>
     super.dispose();
   }
 
-  static String _trimZeros(double v) =>
-      v == v.roundToDouble() ? v.toStringAsFixed(0) : v.toString();
+  static String _trimZeros(double v) => v == v.roundToDouble() ? v.toStringAsFixed(0) : v.toString();
 
   void _submit() {
     final value = _value;
@@ -103,8 +100,7 @@ class _BudgetStepWidgetState extends State<BudgetStepWidget>
                 focusNode: _focus,
                 autofocus: true,
                 textAlign: TextAlign.center,
-                keyboardType:
-                    const TextInputType.numberWithOptions(decimal: true),
+                keyboardType: const TextInputType.numberWithOptions(decimal: true),
                 inputFormatters: [
                   FilteringTextInputFormatter.allow(RegExp(r'[0-9.,]')),
                 ],
@@ -133,7 +129,7 @@ class _BudgetStepWidgetState extends State<BudgetStepWidget>
             color: color.textColors.textBrand900.withValues(alpha: 0.6),
           ),
         ),
-         SizedBox(height: 16.h),
+        SizedBox(height: 16.h),
       ],
     );
   }
