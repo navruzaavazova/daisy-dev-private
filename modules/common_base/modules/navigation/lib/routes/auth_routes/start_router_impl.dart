@@ -23,10 +23,10 @@ class StartRouterImpl implements StartScreenRouter {
 
   @override
   void navigateToHome(BuildContext context) {
-    context.router.replace(
+    context.router.replaceAll([
       HomeScreenRoute(
         skipVerify: true,
       ),
-    );
+    ]);
   }
 }

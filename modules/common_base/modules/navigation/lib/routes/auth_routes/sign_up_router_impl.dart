@@ -7,9 +7,9 @@ class SignUpRouterImpl implements SignUpRouter {
   @override
   void navigateToMainScreen(
           {required BuildContext context, required bool skipVerify}) =>
-      context.router.replace(
+      context.router.replaceAll([
         HomeScreenRoute(skipVerify: skipVerify),
-      );
+      ]);
 
   @override
   void navigateToSignIn(BuildContext context) => context.router.replace(

@@ -12,6 +12,8 @@ enum LocalStorageKey {
   // Set the first time the finance category is opened, so its welcome screen
   // shows exactly once instead of on every visit.
   hasSeenFinanceWelcome,
+  // Same one-time onboarding gate for the relaxation category.
+  hasSeenRelaxWelcome,
   healthSyncSource,
   isGarminSynced,
   isWhoopSynced,

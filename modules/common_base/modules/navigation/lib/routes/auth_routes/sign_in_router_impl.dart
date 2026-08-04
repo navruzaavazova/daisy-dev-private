@@ -7,11 +7,15 @@ class SignInRouterImpl implements SignInRouter {
   @override
   void navigateToMainScreen(
           {required BuildContext context, required bool skipVerify}) =>
-      context.router.replace(
+      // replaceAll, а не replace: replace снимает только верхний роут, и весь
+      // стек онбординга/авторизации остаётся снизу — back с Home возвращал на
+      // sign_in. Home — корень залогиненного приложения, под ним ничего быть
+      // не должно.
+      context.router.replaceAll([
         HomeScreenRoute(
           skipVerify: skipVerify,
         ),
-      );
+      ]);
 
   @override
   void navigateToSignUp(BuildContext context) => context.router.replace(

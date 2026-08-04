@@ -5,6 +5,9 @@ abstract class SettingsRouter {
 
   void navigateToPrivacyPolicy(BuildContext context);
 
+  /// Opens the notifications feed.
+  void navigateToNotifications(BuildContext context);
+
   void navigateToHelpSupport(BuildContext context);
 
   /// Opens the consolidated calendar-sync settings (Work + Family device

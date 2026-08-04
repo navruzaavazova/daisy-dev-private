@@ -90,12 +90,22 @@ class _SettingsScreenState extends State<SettingsScreen> {
                       height: 20.h,
                     ),
                     AccountButton(
+                      onTap: () => widget.router.navigateToNotifications(context),
+                      title: 'Notifications',
+                      subtitle: 'View your notifications feed',
+                      icon: asset.icBell.svg(
+                        width: 24.w,
+                        height: 24.h,
+                        color: color.bgColors.bgBlack,
+                      ),
+                    ),
+                    AccountButton(
                       onTap: () => widget.router.navigateToCalendarSync(context),
                       title: 'Calendar Sync',
                       subtitle: 'Sync work tasks & family meet-ups',
-                      icon: Icon(
-                        Icons.event_available_outlined,
-                        size: 24,
+                      icon: asset.icCalendar.svg(
+                        width: 24.w,
+                        height: 24.h,
                         color: color.bgColors.bgBlack,
                       ),
                     ),
@@ -104,8 +114,8 @@ class _SettingsScreenState extends State<SettingsScreen> {
                       title: 'Privacy Policy',
                       subtitle: 'Read our privacy policy',
                       icon: asset.icPrivacy.svg(
-                        width: 24.w,
-                        height: 24.h,
+                        width: 28.w,
+                        height: 28.h,
                         color: color.bgColors.bgBlack,
                       ),
                     ),

@@ -18,9 +18,9 @@ class CreateAccountRouterImpl implements CreateAccountRouter {
       );
 
   @override
-  void navigateToMain({required BuildContext context, required bool skipVerify}) => context.router.replace(
+  void navigateToMain({required BuildContext context, required bool skipVerify}) => context.router.replaceAll([
         HomeScreenRoute(
           skipVerify: skipVerify,
         ),
-      );
+      ]);
 }

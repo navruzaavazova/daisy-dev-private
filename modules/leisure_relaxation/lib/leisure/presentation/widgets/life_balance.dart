@@ -44,13 +44,6 @@ class LifeBalance extends StatelessWidget {
     RelaxationKind.hobby: Color(0xFFF5911E),
   };
 
-  // Пока бэк не отдаёт текст рекомендаций — блок «How to improve?» остаётся
-  // на заглушке.
-  static const _mockDescription = 'Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do '
-      'eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim '
-      'ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut '
-      'aliquip';
-
   // L10n type is intentionally omitted: the name is exported by both
   // common_base and leisure_relaxation, so spelling it out is ambiguous
   String _labelOf(BuildContext context, RelaxationKind kind) {
@@ -136,7 +129,9 @@ class LifeBalance extends StatelessWidget {
                   ),
                 ),
                 Text(
-                  description ?? _mockDescription,
+                  // Пока бэк не отдаёт персональные рекомендации, показываем
+                  // общий совет — он верен для любого пользователя.
+                  description ?? locale.relaxationTip,
                   style: textStyle.body.sfRBody12.copyWith(
                     color: colors.textColors.textDark200,
                   ),

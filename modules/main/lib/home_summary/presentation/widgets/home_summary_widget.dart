@@ -38,9 +38,7 @@ class HomeSummaryWidget extends StatelessWidget {
     final textStyle = context.themes.textStyles;
 
     final result = state.result;
-    final aiIsCurrent = result != null &&
-        snapshot != null &&
-        result.matches(snapshot.contentHash, timeBucketOf(now));
+    final aiIsCurrent = result != null && snapshot != null && result.matches(snapshot.contentHash, timeBucketOf(now));
 
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
@@ -122,15 +120,18 @@ class _Greeting extends StatelessWidget {
           // The model is instructed never to include the name — home renders it
           // alongside the avatar, and duplicating it would read badly.
           TextSpan(text: '$greeting, '),
-          // WidgetSpan(
-          //   alignment: PlaceholderAlignment.middle,
-          //   child: CustomAvatar(
-          //     size: 24.h,
-          //     imageUrl: profilePhoto,
-          //     onTap: onAvatarTap,
-          //   ),
-          // ),
-          // const TextSpan(text: ' '),
+          WidgetSpan(
+            alignment: PlaceholderAlignment.middle,
+            child: CustomAvatar(
+              size: 24.h,
+              imageUrl: profilePhoto,
+              onTap: onAvatarTap,
+              // Внутри строки текста круг вокруг эмодзи лишний, а само эмодзи
+              // без фона крупнее и садится в строку ровнее.
+              showPlaceholderBackground: false,
+            ),
+          ),
+          const TextSpan(text: ' '),
           TextSpan(text: profileName, style: textStyle.body.cDSBBody20),
         ],
       ),
