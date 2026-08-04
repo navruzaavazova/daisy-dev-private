@@ -186,6 +186,7 @@ class RevenueCatServiceImpl implements RevenueCatService {
 
   @override
   Future<void> presentCustomerCenter() async {
+    await _ensureConfigured();
     if (!_configured) return;
     await RevenueCatUI.presentCustomerCenter();
   }
@@ -194,7 +195,18 @@ class RevenueCatServiceImpl implements RevenueCatService {
   Future<PaywallFlowResult> presentPaywall({
     PaywallPresentationMode mode = PaywallPresentationMode.ifNeeded,
   }) async {
-    if (!_configured) return PaywallFlowResult.notPresented;
+    await _ensureConfigured();
+
+    if (!_configured) {
+      debugPrint(
+        '[RevenueCat/paywall] SDK не сконфигурирован, пейвол не показан. '
+        'apiKeyEmpty=${_apiKey.isEmpty} — если true, сборка идёт без '
+        '--dart-define-from-file=secrets.json.',
+      );
+      return PaywallFlowResult.notPresented;
+    }
+
+    await _logOfferings();
 
     final PaywallResult result;
     switch (mode) {
@@ -204,7 +216,47 @@ class RevenueCatServiceImpl implements RevenueCatService {
         result = await RevenueCatUI.presentPaywall();
     }
 
+    debugPrint('[RevenueCat/paywall] mode=${mode.name} result=$result');
+
     return _mapPaywallResult(result);
+  }
+
+  /// Поднять SDK, если этого ещё не сделал блок.
+  ///
+  /// Штатно [configure] вызывается по сигналу сессии — после загрузки профиля.
+  /// Но пейвол могут открыть раньше (или профиль не загрузился вовсе), и тогда
+  /// без этой страховки экран молча не покажется. Анонимной конфигурации
+  /// достаточно: когда id пользователя придёт, блок сделает [logIn].
+  Future<void> _ensureConfigured() async {
+    if (_configured || _apiKey.isEmpty) return;
+
+    debugPrint('[RevenueCat/paywall] SDK ещё не поднят — конфигурируем на месте.');
+    await configure();
+  }
+
+  /// Пейвол берётся из current offering: нет офферинга, продуктов в нём или
+  /// привязанного к нему пейвола — SDK молча вернёт notPresented.
+  Future<void> _logOfferings() async {
+    if (!kDebugMode) return;
+
+    try {
+      final offerings = await Purchases.getOfferings();
+      final current = offerings.current;
+      debugPrint(
+        '[RevenueCat/paywall] current=${current?.identifier} '
+        'packages=${current?.availablePackages.length ?? 0} '
+        'allOfferings=${offerings.all.keys.toList()}',
+      );
+      if (current == null || current.availablePackages.isEmpty) {
+        debugPrint(
+          '[RevenueCat] Нет current offering или в нём нет доступных продуктов — '
+          'пейвол показать нечем. Проверь Offerings в дашборде и статус продуктов '
+          'в App Store Connect.',
+        );
+      }
+    } catch (e) {
+      debugPrint('[RevenueCat] getOfferings упал: $e');
+    }
   }
 
   PaywallFlowResult _mapPaywallResult(PaywallResult result) => switch (result) {
