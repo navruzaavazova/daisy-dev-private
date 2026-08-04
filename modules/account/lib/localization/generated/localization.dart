@@ -130,6 +130,12 @@ abstract class L10n {
   /// **'Pro'**
   String get planPro;
 
+  /// No description provided for @planBillingIssue.
+  ///
+  /// In en, this message translates to:
+  /// **'Payment failed · update payment method'**
+  String get planBillingIssue;
+
   /// No description provided for @exportFreeTitle.
   ///
   /// In en, this message translates to:

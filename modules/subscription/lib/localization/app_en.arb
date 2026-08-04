@@ -89,6 +89,7 @@
     }
   },
   "failed": "Failed!",
+  "paymentFailedDescription": "Something went wrong and the payment didn’t go through. You haven’t been charged — you can try again.",
   "tryAgain": "Try again",
   "trialBadge": "Trial",
   "trialBadgeDays": "Trial · {days}d",

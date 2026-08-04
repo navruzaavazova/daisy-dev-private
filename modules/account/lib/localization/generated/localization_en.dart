@@ -35,6 +35,9 @@ class L10nEn extends L10n {
   String get planPro => 'Pro';
 
   @override
+  String get planBillingIssue => 'Payment failed · update payment method';
+
+  @override
   String get exportFreeTitle => 'This is a free account';
 
   @override

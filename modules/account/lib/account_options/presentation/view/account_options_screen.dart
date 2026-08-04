@@ -43,6 +43,10 @@ class _AccountOptionsScreenState extends State<AccountOptionsScreen> {
     final expiresAt = plan.expiresAt;
     final date = expiresAt == null ? null : DateFormat('d MMM').format(expiresAt);
 
+    // Проблема со списанием важнее срока: доступ ещё есть, но оборвётся, если
+    // не поправить способ оплаты. Тап по строке ведёт в Customer Center.
+    if (plan.billingIssue) return locale.planBillingIssue;
+
     return switch (plan.tier) {
       PlanTier.trial => date == null ? locale.planPro : locale.planTrialEnds(date),
       PlanTier.pro => switch ((plan.willRenew, date)) {

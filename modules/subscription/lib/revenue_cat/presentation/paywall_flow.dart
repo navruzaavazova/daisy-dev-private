@@ -19,7 +19,9 @@ Future<PaywallFlowResult> showDaisyPaywall(
   BuildContext context, {
   PaywallPresentationMode mode = PaywallPresentationMode.ifNeeded,
   bool navigateOnSuccess = true,
-  bool navigateOnError = false,
+  // Сорвавшаяся оплата без объяснения выглядит как «ничего не произошло»:
+  // по умолчанию показываем экран с причиной. Отмена сюда не попадает.
+  bool navigateOnError = true,
 }) async {
   final result = await DiGetter.get<PaywallCoordinator>().show(
     context: context,

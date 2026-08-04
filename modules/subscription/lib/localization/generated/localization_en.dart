@@ -247,6 +247,10 @@ class L10nEn extends L10n {
   String get failed => 'Failed!';
 
   @override
+  String get paymentFailedDescription =>
+      'Something went wrong and the payment didn’t go through. You haven’t been charged — you can try again.';
+
+  @override
   String get tryAgain => 'Try again';
 
   @override
