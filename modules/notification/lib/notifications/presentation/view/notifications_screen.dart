@@ -2,41 +2,6 @@ import 'package:common_base/common_base.dart';
 import 'package:flutter/material.dart';
 import 'package:notification/notification.dart';
 
-// TEMP: бэк пока отдаёт пустой список, а посмотреть вёрстку списка нужно.
-// Выключить флаг (и удалить [_previewGroups]) сразу, как уведомления начнут
-// приходить с сервера.
-const bool _usePreviewNotifications = true;
-
-/// Демонстрационные данные: непрочитанное и прочитанное уведомления, чтобы
-/// оба состояния тайла были видны на одном экране.
-List<NotificationGroupModel> _previewGroups() {
-  final now = DateTime.now();
-
-  return [
-    NotificationGroupModel(
-      key: 'today',
-      items: [
-        NotificationModel(
-          id: 'preview-1',
-          category: NotificationCategory.reminder,
-          title: 'Time to relax',
-          subtitle: 'You have not logged any rest today. A short walk counts.',
-          createdAt: now.subtract(const Duration(hours: 1)),
-          isRead: false,
-        ),
-        NotificationModel(
-          id: 'preview-2',
-          category: NotificationCategory.insight,
-          title: 'Weekly goal reached',
-          subtitle: 'You relaxed 10 hr this week — that is your full goal.',
-          createdAt: now.subtract(const Duration(hours: 5)),
-          isRead: true,
-        ),
-      ],
-    ),
-  ];
-}
-
 class NotificationsScreen extends StatefulWidget {
   const NotificationsScreen({
     required this.router,
@@ -153,9 +118,7 @@ class _NotificationsScreenState extends State<NotificationsScreen> {
           builder: (context, state) {
             final showInitialSpinner = state.status.isLoading;
             final showFullError = state.status.isError && state.isEmpty;
-            // TEMP: подменяем пустую выдачу демо-данными — см. флаг выше.
-            final isPreview = _usePreviewNotifications && state.isEmpty && !showInitialSpinner && !showFullError;
-            final groups = isPreview ? _previewGroups() : state.groups;
+            final groups = state.groups;
 
             return RefreshIndicator(
               onRefresh: _refresh,
@@ -176,7 +139,7 @@ class _NotificationsScreenState extends State<NotificationsScreen> {
                         onRetry: () => _fetch(),
                       ),
                     )
-                  else if (state.isEmpty && !isPreview)
+                  else if (state.isEmpty)
                     SliverFillRemaining(
                       hasScrollBody: false,
                       child: _NotificationsMessage(
@@ -204,7 +167,7 @@ class _NotificationsScreenState extends State<NotificationsScreen> {
                               // «Прочитать всё» живёт в строке первой группы:
                               // отдельный ряд над списком съедал вертикаль и
                               // висел ни к чему не привязанным.
-                              if (index == 0 && (state.unreadCount > 0 || isPreview))
+                              if (index == 0 && state.unreadCount > 0)
                                 _MarkAllReadRow(
                                   onTap: () => context.read<NotificationsBloc>().add(
                                         MarkAllNotificationsReadEvent(

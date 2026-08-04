@@ -56,8 +56,7 @@ class _PrivacyPolicyScreenState extends State<PrivacyPolicyScreen> {
               ),
               child: BlocBuilder<PrivacyPolicyBloc, PrivacyPolicyState>(
                 buildWhen: (previous, current) =>
-                    previous.loadDocumentStatus != current.loadDocumentStatus ||
-                    previous.document != current.document,
+                    previous.loadDocumentStatus != current.loadDocumentStatus || previous.document != current.document,
                 builder: (context, state) {
                   if (state.loadDocumentStatus.isLoading) {
                     return const Center(

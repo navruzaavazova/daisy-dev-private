@@ -122,15 +122,15 @@ class _Greeting extends StatelessWidget {
           // The model is instructed never to include the name — home renders it
           // alongside the avatar, and duplicating it would read badly.
           TextSpan(text: '$greeting, '),
-          WidgetSpan(
-            alignment: PlaceholderAlignment.middle,
-            child: CustomAvatar(
-              size: 24.h,
-              imageUrl: profilePhoto,
-              onTap: onAvatarTap,
-            ),
-          ),
-          const TextSpan(text: ' '),
+          // WidgetSpan(
+          //   alignment: PlaceholderAlignment.middle,
+          //   child: CustomAvatar(
+          //     size: 24.h,
+          //     imageUrl: profilePhoto,
+          //     onTap: onAvatarTap,
+          //   ),
+          // ),
+          // const TextSpan(text: ' '),
           TextSpan(text: profileName, style: textStyle.body.cDSBBody20),
         ],
       ),
