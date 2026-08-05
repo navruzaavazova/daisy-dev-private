@@ -32,8 +32,9 @@ class PaymentFail extends StatelessWidget {
               textAlign: TextAlign.center,
             ),
             SizedBox(height: 12.h),
+            // Главное, что должен унести пользователь: деньги не списаны.
             Text(
-              locale.subscriptionHasNotBeenActivated,
+              locale.paymentFailedDescription,
               style: textStyle.body.sfRBody16.copyWith(
                 color: color.textColors.textSub600,
               ),

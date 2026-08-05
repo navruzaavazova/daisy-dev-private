@@ -1,10 +1,54 @@
 import 'package:health/health.dart';
 import 'package:health_sports/health_sports.dart';
 
+/// Доменный статус Health Connect — чтобы presentation не тянул типы плагина.
+enum HealthConnectAvailability {
+  available,
+
+  /// Провайдера нет: до Android 14 это отдельное приложение из Play, а на части
+  /// прошивок (MIUI/HyperOS) его нет вовсе.
+  notInstalled,
+
+  /// Провайдер есть, но версия старая — нужен апдейт из Play.
+  updateRequired,
+}
+
 class GoogleFitService {
   final Health _health = Health();
 
+  bool _configured = false;
+
+  /// Плагин требует configure() до любого обращения — иначе deviceId пустой.
+  Future<void> _ensureConfigured() async {
+    if (_configured) return;
+    await _health.configure();
+    _configured = true;
+  }
+
+  /// Без этой проверки любой вызов плагина на устройстве без Health Connect
+  /// бросает UnsupportedError.
+  Future<HealthConnectAvailability> checkAvailability() async {
+    await _ensureConfigured();
+    final status = await _health.getHealthConnectSdkStatus();
+    return switch (status) {
+      HealthConnectSdkStatus.sdkAvailable => HealthConnectAvailability.available,
+      HealthConnectSdkStatus.sdkUnavailableProviderUpdateRequired =>
+        HealthConnectAvailability.updateRequired,
+      _ => HealthConnectAvailability.notInstalled,
+    };
+  }
+
+  Future<bool> isAvailable() async {
+    await _ensureConfigured();
+    return _health.isHealthConnectAvailable();
+  }
+
+  /// Открывает Play Store на странице Health Connect — и для установки, и для
+  /// обновления устаревшего провайдера.
+  Future<void> installHealthConnect() => _health.installHealthConnect();
+
   Future<bool> hasPermissions() async {
+    if (!await isAvailable()) return false;
     final types = _importTypes;
     final permissions = types.map((e) => HealthDataAccess.READ).toList();
     return await _health.hasPermissions(types, permissions: permissions) == true;
@@ -15,12 +59,14 @@ class GoogleFitService {
   /// годится: один невыданный необязательный тип (например, добавленный позже)
   /// заставит hasPermissions вернуть false, хотя аккаунт реально подключён.
   Future<bool> hasCorePermissions() async {
+    if (!await isAvailable()) return false;
     const core = [HealthDataType.STEPS];
     final permissions = core.map((e) => HealthDataAccess.READ).toList();
     return await _health.hasPermissions(core, permissions: permissions) == true;
   }
 
   Future<bool> requestPermissions() async {
+    if (!await isAvailable()) return false;
     final types = _importTypes;
     final permissions = types.map((e) => HealthDataAccess.READ).toList();
 
@@ -58,6 +104,8 @@ class GoogleFitService {
     DateTime? startTime,
     DateTime? endTime,
   }) async {
+    if (!await isAvailable()) return const [];
+
     final now = DateTime.now();
     final start = startTime ?? now.subtract(const Duration(days: 1));
 

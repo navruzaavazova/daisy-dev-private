@@ -30,8 +30,7 @@ class VerifyCodeBloc extends BaseBloc<VerifyCodeEvent, VerifyCodeState> {
 
   String? _pendingEmail;
   String? _pendingPassword;
-  Future<void> _onSetVerifyCodeEvent(
-      SetVerifyCodeEvent event, Emitter<VerifyCodeState> emit) async {
+  Future<void> _onSetVerifyCodeEvent(SetVerifyCodeEvent event, Emitter<VerifyCodeState> emit) async {
     emit(
       state.copyWith(
         verifyCodeStatus: Statuses.loading,
@@ -59,9 +58,7 @@ class VerifyCodeBloc extends BaseBloc<VerifyCodeEvent, VerifyCodeState> {
         ),
       );
 
-      if (r == true &&
-          _pendingEmail != null &&
-          _pendingPassword != null) {
+      if (r == true && _pendingEmail != null && _pendingPassword != null) {
         emit(state.copyWith(autoSignInStatus: Statuses.loading));
 
         final signInResult = await _signInUseCase(
@@ -83,10 +80,6 @@ class VerifyCodeBloc extends BaseBloc<VerifyCodeEvent, VerifyCodeState> {
             errorMessage: signInFailure!.message,
           ));
         } else {
-          await _localStorage.setBool(
-            LocalStorageKey.isHealthNewUser,
-            true,
-          );
           // The only moment the app knows an account is genuinely new. The home
           // summary greets them differently until they have something to
           // summarise, and it cannot infer this later without mislabelling
@@ -109,8 +102,7 @@ class VerifyCodeBloc extends BaseBloc<VerifyCodeEvent, VerifyCodeState> {
     _pendingPassword = event.password;
   }
 
-  Future<void> _onResendCodeEvent(
-      ResendCodeEvent event, Emitter<VerifyCodeState> emit) async {
+  Future<void> _onResendCodeEvent(ResendCodeEvent event, Emitter<VerifyCodeState> emit) async {
     emit(
       state.copyWith(
         resendCodeStatus: Statuses.loading,

@@ -91,6 +91,12 @@
   "enableBluetooth": "Enable Bluetooth",
 
   "accountLinked": "Account linked",
+  "healthConnectRequired": "Health Connect required",
+  "healthConnectNotInstalled": "Google Fit data is provided through Health Connect. Install it from Google Play to link your activity.",
+  "healthConnectUpdateRequired": "Health Connect update required",
+  "healthConnectOutdated": "Your Health Connect version is outdated. Update it from Google Play to link your activity.",
+  "install": "Install",
+  "update": "Update",
   "googleFit": "Google Fit",
   "syncOn": "Sync on",
   "syncOff": "Sync off"

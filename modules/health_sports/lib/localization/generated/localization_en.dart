@@ -289,6 +289,26 @@ class L10nEn extends L10n {
   String get accountLinked => 'Account linked';
 
   @override
+  String get healthConnectRequired => 'Health Connect required';
+
+  @override
+  String get healthConnectNotInstalled =>
+      'Google Fit data is provided through Health Connect. Install it from Google Play to link your activity.';
+
+  @override
+  String get healthConnectUpdateRequired => 'Health Connect update required';
+
+  @override
+  String get healthConnectOutdated =>
+      'Your Health Connect version is outdated. Update it from Google Play to link your activity.';
+
+  @override
+  String get install => 'Install';
+
+  @override
+  String get update => 'Update';
+
+  @override
   String get googleFit => 'Google Fit';
 
   @override

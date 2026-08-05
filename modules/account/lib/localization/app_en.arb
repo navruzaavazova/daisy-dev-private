@@ -30,6 +30,7 @@
     }
   },
   "planPro": "Pro",
+  "planBillingIssue": "Payment failed · update payment method",
   "exportFreeTitle": "This is a free account",
   "exportFreeDescription": "Data export is available with Daisy Pro.",
   "exportTrialEndedTitle": "Your free trial has ended",

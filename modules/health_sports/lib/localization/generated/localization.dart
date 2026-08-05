@@ -628,6 +628,42 @@ abstract class L10n {
   /// **'Account linked'**
   String get accountLinked;
 
+  /// No description provided for @healthConnectRequired.
+  ///
+  /// In en, this message translates to:
+  /// **'Health Connect required'**
+  String get healthConnectRequired;
+
+  /// No description provided for @healthConnectNotInstalled.
+  ///
+  /// In en, this message translates to:
+  /// **'Google Fit data is provided through Health Connect. Install it from Google Play to link your activity.'**
+  String get healthConnectNotInstalled;
+
+  /// No description provided for @healthConnectUpdateRequired.
+  ///
+  /// In en, this message translates to:
+  /// **'Health Connect update required'**
+  String get healthConnectUpdateRequired;
+
+  /// No description provided for @healthConnectOutdated.
+  ///
+  /// In en, this message translates to:
+  /// **'Your Health Connect version is outdated. Update it from Google Play to link your activity.'**
+  String get healthConnectOutdated;
+
+  /// No description provided for @install.
+  ///
+  /// In en, this message translates to:
+  /// **'Install'**
+  String get install;
+
+  /// No description provided for @update.
+  ///
+  /// In en, this message translates to:
+  /// **'Update'**
+  String get update;
+
   /// No description provided for @googleFit.
   ///
   /// In en, this message translates to:

@@ -8,12 +8,15 @@ enum LocalStorageKey {
   isGoogleCalendarAuthorized,
   isAppleHealthSync,
   isGoogleFitSync,
-  isHealthNewUser,
   // Set the first time the finance category is opened, so its welcome screen
   // shows exactly once instead of on every visit.
   hasSeenFinanceWelcome,
   // Same one-time onboarding gate for the relaxation category.
   hasSeenRelaxWelcome,
+  // And for health. Replaces the old `isHealthNewUser`, which was only ever
+  // set on sign-up — anyone who signed in on a new device never saw the
+  // welcome at all.
+  hasSeenHealthWelcome,
   healthSyncSource,
   isGarminSynced,
   isWhoopSynced,

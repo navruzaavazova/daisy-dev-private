@@ -124,6 +124,9 @@ class RevenueCatServiceImpl implements RevenueCatService {
         tier: active.periodType == PeriodType.trial ? PlanTier.trial : PlanTier.pro,
         expiresAt: _parseDate(active.expirationDate),
         willRenew: active.willRenew,
+        // Списание не прошло: доступ ещё живой (grace period), но без правки
+        // способа оплаты подписка оборвётся.
+        billingIssue: active.billingIssueDetectedAt != null,
       );
     }
 

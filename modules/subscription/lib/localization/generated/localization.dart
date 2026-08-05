@@ -532,6 +532,12 @@ abstract class L10n {
   /// **'Failed!'**
   String get failed;
 
+  /// No description provided for @paymentFailedDescription.
+  ///
+  /// In en, this message translates to:
+  /// **'Something went wrong and the payment didn’t go through. You haven’t been charged — you can try again.'**
+  String get paymentFailedDescription;
+
   /// No description provided for @tryAgain.
   ///
   /// In en, this message translates to:
