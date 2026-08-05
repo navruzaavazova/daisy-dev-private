@@ -21,6 +21,7 @@ class _HealthConnectionState extends State<HealthConnection> {
 
   final _garminModule = const GarminDiModule();
   final _whoopModule = const WhoopDiModule();
+  final _googleFitService = GoogleFitService();
 
   @override
   void initState() {
@@ -40,7 +41,7 @@ class _HealthConnectionState extends State<HealthConnection> {
       // Android (Health Connect): проверяем реальный грант по ключевому типу
       // (steps), а не по всему списку типов — иначе один невыданный
       // необязательный тип ломает детект. Флаг — как запасной сигнал.
-      final hasCore = await GoogleFitService().hasCorePermissions();
+      final hasCore = await _googleFitService.hasCorePermissions();
       final stored = GetIt.instance<GoogleFitPermissionStorage>().getSyncEnabled();
       result = hasCore || stored;
     }
@@ -133,7 +134,57 @@ class _HealthConnectionState extends State<HealthConnection> {
     );
   }
 
+  /// Health Connect может отсутствовать (Android < 14 без установленного
+  /// приложения, часть прошивок) или быть устаревшим. В обоих случаях плагин
+  /// бросает UnsupportedError, поэтому до входа во флоу ведём юзера в Play.
+  Future<bool> _ensureHealthConnectReady() async {
+    if (!Platform.isAndroid) return true;
+
+    final availability = await _googleFitService.checkAvailability();
+    if (availability == HealthConnectAvailability.available) return true;
+    if (!mounted) return false;
+
+    final locale = context.healthLocale;
+    final isUpdate = availability == HealthConnectAvailability.updateRequired;
+
+    final proceed = await showDialog<bool>(
+      context: context,
+      builder: (dialogContext) => AlertDialog(
+        title: Text(
+          isUpdate ? locale.healthConnectUpdateRequired : locale.healthConnectRequired,
+          textAlign: TextAlign.center,
+        ),
+        content: Text(
+          isUpdate ? locale.healthConnectOutdated : locale.healthConnectNotInstalled,
+          textAlign: TextAlign.center,
+        ),
+        actions: [
+          TextButton(
+            onPressed: () => Navigator.pop(dialogContext, false),
+            child: Text(
+              locale.cancel,
+              style: const TextStyle(color: Colors.black),
+            ),
+          ),
+          TextButton(
+            onPressed: () => Navigator.pop(dialogContext, true),
+            child: Text(
+              isUpdate ? locale.update : locale.install,
+              style: const TextStyle(color: Colors.black),
+            ),
+          ),
+        ],
+      ),
+    );
+
+    if (proceed == true) await _googleFitService.installHealthConnect();
+    return false;
+  }
+
   Future<void> _onAddNativeHealth() async {
+    if (!await _ensureHealthConnectReady()) return;
+    if (!mounted) return;
+
     await widget.router.navigateToHealthDashboard(context);
     if (mounted) _refreshNativePermission();
   }
