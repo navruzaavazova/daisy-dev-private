@@ -37,8 +37,7 @@ class HomeRouterImpl implements HomeRouter {
   }
 
   @override
-  void navigateToFinance(BuildContext context, {bool isNewUser = false}) =>
-      context.router.push(
+  void navigateToFinance(BuildContext context, {bool isNewUser = false}) => context.router.push(
         MoneyScreenRoute(isNewUser: isNewUser),
       );
 
@@ -52,8 +51,7 @@ class HomeRouterImpl implements HomeRouter {
     // …then land them on the finance dashboard whether they completed the goal
     // or backed out. Consume the one-time welcome first — entering this way is a
     // deliberate onboarding, so the welcome screen shouldn't interrupt.
-    await GetIt.instance<LocalStorage>()
-        .setBool(LocalStorageKey.hasSeenFinanceWelcome, true);
+    await GetIt.instance<LocalStorage>().setBool(LocalStorageKey.hasSeenFinanceWelcome, true);
     if (!context.mounted) return;
     context.router.push(MoneyScreenRoute());
   }
@@ -62,7 +60,8 @@ class HomeRouterImpl implements HomeRouter {
   void navigateToHealth({
     required BuildContext context,
     required bool isNewUser,
-  }) => context.router.push(
+  }) =>
+      context.router.push(
         HealthScreenRoute(isNewUser: isNewUser),
       );
 
@@ -87,8 +86,7 @@ class HomeRouterImpl implements HomeRouter {
       );
 
   @override
-  void navigateToEventDetail(BuildContext context, int eventId) =>
-      context.router.push(
+  void navigateToEventDetail(BuildContext context, int eventId) => context.router.push(
         EventDetailScreenRoute(eventId: eventId),
       );
 
@@ -100,6 +98,11 @@ class HomeRouterImpl implements HomeRouter {
   }) =>
       context.router.push(
         PersonDetailScreenRoute(personId: personId, title: title),
+      );
+
+  @override
+  void navigateToHome(BuildContext context) => context.router.push(
+        HomeScreenRoute(skipVerify: true),
       );
 
   @override
@@ -120,8 +123,8 @@ class HomeRouterImpl implements HomeRouter {
       ]);
 
   @override
-  void navigateToSubscription(BuildContext context) =>
-      openDaisySubscription(context);
+  void navigateToSubscription(BuildContext context) => openDaisySubscription(context);
 
+  @override
   void back(BuildContext context) => context.router.pop();
 }

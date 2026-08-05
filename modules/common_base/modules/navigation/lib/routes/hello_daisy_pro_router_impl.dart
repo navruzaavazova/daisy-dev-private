@@ -12,10 +12,12 @@ class HelloDaisyProRouterImpl implements HelloDaisyProRouter {
     showDaisyPaywall(context);
   }
 
+  // replaceAll, а не replace: дашборд — корень залогиненного приложения, под
+  // ним не должно остаться экрана, с которого сюда пришли.
   @override
-  void navigateToHome({required BuildContext context, required bool skipVerify}) => context.router.replace(
-        HomeScreenRoute(skipVerify: skipVerify),
-      );
+  void navigateToHome({required BuildContext context, required bool skipVerify}) => context.router.replaceAll([
+        DashboardScreenRoute(),
+      ]);
 
   /// Не сразу на пейвол: сначала промо-карусель Plans, а уже с её последнего
   /// слайда пользователь уходит на оплату.

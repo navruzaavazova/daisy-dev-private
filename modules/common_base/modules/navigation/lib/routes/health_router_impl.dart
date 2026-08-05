@@ -8,8 +8,7 @@ class HealthRouterImpl implements HealthRouter {
   void navigateToBack(BuildContext context) => context.router.pop();
 
   @override
-  void navigateToNotifications(BuildContext context) =>
-      context.router.push(NotificationsScreenRoute());
+  void navigateToNotifications(BuildContext context) => context.router.push(NotificationsScreenRoute());
 
   @override
   void navigateToProfile(BuildContext context) => context.router.push(
@@ -51,8 +50,7 @@ class HealthRouterImpl implements HealthRouter {
       );
 
   @override
-  void navigateToActivities(
-          {required BuildContext context, required int categoryId, required String categoryName}) =>
+  void navigateToActivities({required BuildContext context, required int categoryId, required String categoryName}) =>
       context.router.push(ActivitiesScreenRoute(
         categoryId: categoryId,
         categoryName: categoryName,
@@ -63,11 +61,10 @@ class HealthRouterImpl implements HealthRouter {
         HealthConnectionScreenRoute(),
       );
 
+  // replaceAll, а не replace: дашборд — корень залогиненного приложения, под
+  // ним не должно остаться экрана, с которого сюда пришли.
   @override
-  void navigateToHome({required BuildContext context, required skipVerify}) =>
-      context.router.replace(
-        HomeScreenRoute(
-          skipVerify: skipVerify,
-        ),
-      );
+  void navigateToHome({required BuildContext context, required skipVerify}) => context.router.replaceAll([
+        DashboardScreenRoute(),
+      ]);
 }

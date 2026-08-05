@@ -9,8 +9,7 @@ class WorkStudyRouterImpl implements WorkStudyRouter {
   void navigateToBack(BuildContext context) => context.router.pop();
 
   @override
-  void navigateToNotifications(BuildContext context) =>
-      context.router.push(NotificationsScreenRoute());
+  void navigateToNotifications(BuildContext context) => context.router.push(NotificationsScreenRoute());
 
   @override
   Future<void> navigateToActivities({
@@ -38,10 +37,11 @@ class WorkStudyRouterImpl implements WorkStudyRouter {
         ),
       );
 
+  // replaceAll, а не replace: дашборд — корень залогиненного приложения, под
+  // ним не должно остаться экрана, с которого сюда пришли.
   @override
-  void navigateToHome(
-          {required BuildContext context, required bool skipVerify}) =>
-      context.router.replace(HomeScreenRoute(skipVerify: false));
+  void navigateToHome({required BuildContext context, required bool skipVerify}) =>
+      context.router.replaceAll([DashboardScreenRoute()]);
 
   @override
   Future<DateTime?> navigateToWorkCalendar(BuildContext context) =>

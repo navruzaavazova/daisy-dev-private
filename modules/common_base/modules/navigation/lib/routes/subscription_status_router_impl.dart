@@ -12,10 +12,10 @@ class SubscriptionStatusRouterImpl implements SubscriptionStatusRouter {
     showDaisyPaywall(context);
   }
 
+  // replaceAll, а не replace: дашборд — корень залогиненного приложения, под
+  // ним не должно остаться экрана, с которого сюда пришли.
   @override
-  void navigateToHome(
-          {required BuildContext context, required bool skipVerify}) =>
-      context.router.replace(
-        HomeScreenRoute(skipVerify: skipVerify),
-      );
+  void navigateToHome({required BuildContext context, required bool skipVerify}) => context.router.replaceAll([
+        DashboardScreenRoute(),
+      ]);
 }

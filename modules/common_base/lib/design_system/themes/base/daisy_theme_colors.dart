@@ -151,6 +151,18 @@ abstract class DaisyThemeColors {
   // Finance dashboard accent — matches the purple of the finance tile icon.
   static const purpleDash = Color(0xFF9850F8);
 
+  // Цвета чаши (back) лепестков цветка на дашборде — отдельно от основных
+  // *Dash, которыми красится слой заполнения (front). Пока совпадают с ними.
+  static const blueBackDash = Color(0xFF0088FF);
+
+  static const greenBackDash = Color(0xff54C756);
+
+  static const redBackDash = Color(0xFFD84379);
+
+  static const orangeBackDash = Color(0xFFFBE2C9);
+
+  static const purpleBackDash = Color(0xFF9850F8);
+
   static const primary600 = Color(0xffDD252C);
 
   static const primary400 = Color(0xffF97176);
