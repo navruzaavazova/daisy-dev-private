@@ -20,16 +20,19 @@ class HealthScreenWrapper extends StatefulWidget {
 }
 
 class _HealthScreenWrapperState extends State<HealthScreenWrapper> {
-  late final bool _isNewUser;
+  late final bool _showWelcome;
 
   @override
   void initState() {
     super.initState();
+    // Одноразовый онбординг: показываем при самом первом открытии Health и
+    // сразу помечаем как увиденный. Решает хранилище, а не входящий
+    // isNewUser — плитка на главном истории не знает.
     final storage = GetIt.instance<LocalStorage>();
-    final stored = storage.getBool(LocalStorageKey.isHealthNewUser);
-    _isNewUser = stored ?? false;
-    if (_isNewUser) {
-      storage.setBool(LocalStorageKey.isHealthNewUser, false);
+    final seen = storage.getBool(LocalStorageKey.hasSeenHealthWelcome) ?? false;
+    _showWelcome = !seen;
+    if (_showWelcome) {
+      storage.setBool(LocalStorageKey.hasSeenHealthWelcome, true);
     }
   }
 
@@ -53,7 +56,7 @@ class _HealthScreenWrapperState extends State<HealthScreenWrapper> {
           ),
         ],
         child: HealthScreen(
-          isNewUser: _isNewUser,
+          isNewUser: _showWelcome,
           router: HealthRouterImpl(),
         ),
       ),
