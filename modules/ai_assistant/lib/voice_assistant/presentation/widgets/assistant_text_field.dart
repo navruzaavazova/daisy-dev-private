@@ -124,8 +124,11 @@ class _AssistantTextFieldState extends State<AssistantTextField> with SingleTick
                       SnackBar(
                         backgroundColor: color.bgColors.bgWarmBlack,
                         content: Text(
-                          state.aiData!.success ? "" : "",
-                          style: context.themes.textStyles.body.mBody14.copyWith(
+                          // Surface the backend job summary so the assistant's
+                          // result is visible after a successful command.
+                          state.aiData?.detail ?? '',
+                          style:
+                              context.themes.textStyles.body.mBody14.copyWith(
                             color: color.textColors.textWhite,
                           ),
                         ),

@@ -21,23 +21,14 @@ Future<void> initializeApp({Flavor? flavor}) async {
       AppFlavor.flavor = flavor;
       WidgetsFlutterBinding.ensureInitialized();
 
-      // TEMP diagnostic: confirms whether --dart-define-from-file landed.
-      // Expect length ~150 when the flag is wired. 0 means the build did not
-      // see it. Remove once secrets are confirmed working.
-      // ignore: avoid_print
-      print('[secrets] OPENAI_API_KEY length: '
-          '${const String.fromEnvironment('OPENAI_API_KEY').length}');
-
       await SystemChrome.setPreferredOrientations([
         DeviceOrientation.portraitUp,
       ]);
 
-      final coreDiModule = CoreDiModule();
-
-      await BaseDiModule.initDi(coreDiModule);
-
-      FlowEngineBootstrap.initialize(GetIt.instance);
-
+      // Firebase must be up BEFORE the DI: CoreDiModule wires CrashReporter →
+      // FirebaseCrashlytics.instance, and some services are resolved during
+      // initDi. Initialising it after initDi throws "No Firebase App
+      // '[DEFAULT]'" whenever native auto-init hasn't already created it.
       await Firebase.initializeApp(
         options: DefaultFirebaseOptions.currentPlatform,
       );
@@ -50,6 +41,12 @@ Future<void> initializeApp({Flavor? flavor}) async {
         FirebaseCrashlytics.instance.recordError(error, stack, fatal: true);
         return true;
       };
+
+      final coreDiModule = CoreDiModule();
+
+      await BaseDiModule.initDi(coreDiModule);
+
+      FlowEngineBootstrap.initialize(GetIt.instance);
 
       // In release, replace Flutter's default grey error box with a friendly
       // fallback so a widget that throws during build never shows users a

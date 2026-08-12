@@ -90,24 +90,32 @@ class DashboardIndicatorButton extends StatelessWidget {
                       crossAxisAlignment: CrossAxisAlignment.center,
                       children: [
                         icon,
-                        Column(
-                          crossAxisAlignment: CrossAxisAlignment.start,
-                          mainAxisAlignment: MainAxisAlignment.center,
-                          children: [
-                            Text(
-                              title,
-                              style: textStyle.body.cDSBBody14,
-                            ),
-                            Text(
-                              subtitle,
-                              style: textStyle.body.sfMBody14.copyWith(
-                                fontSize: 12.sp,
-                                color: textColor.textBrand900,
+                        // Flexible so a long title/subtitle absorbs the slack and
+                        // ellipsizes instead of pushing the row past its width
+                        // (the old fixed Column + Spacer overflowed by ~1.5px).
+                        Expanded(
+                          child: Column(
+                            crossAxisAlignment: CrossAxisAlignment.start,
+                            mainAxisAlignment: MainAxisAlignment.center,
+                            children: [
+                              Text(
+                                title,
+                                maxLines: 1,
+                                overflow: TextOverflow.ellipsis,
+                                style: textStyle.body.cDSBBody14,
                               ),
-                            ),
-                          ],
+                              Text(
+                                subtitle,
+                                maxLines: 1,
+                                overflow: TextOverflow.ellipsis,
+                                style: textStyle.body.sfMBody14.copyWith(
+                                  fontSize: 12.sp,
+                                  color: textColor.textBrand900,
+                                ),
+                              ),
+                            ],
+                          ),
                         ),
-                        Spacer(),
                         if (comingSoon)
                           _ComingSoonPill(label: comingSoonLabel ?? 'Coming soon')
                         else

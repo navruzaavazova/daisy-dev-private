@@ -76,13 +76,9 @@ class HomeSummaryDiModule extends BaseDiModule {
         ),
       ];
 
-  /// Resolving [OpenAiSpeechService] throws when `OPENAI_API_KEY` is unset, so
-  /// check first rather than letting a keyless dev build crash the home screen.
-  /// Without a generator the summary is simply deterministic — still correct.
-  HomeSummaryGenerator? _generatorOrNull(GetIt getIt) {
-    const apiKey = String.fromEnvironment('OPENAI_API_KEY');
-    if (apiKey.isEmpty) return null;
-
-    return HomeSummaryGenerator(service: getIt<OpenAiSpeechService>());
-  }
+  /// The generator now routes through the backend AI bridge (auth is the app's
+  /// bearer token — no OpenAI key), so it's always available. Kept nullable so
+  /// the caller's deterministic-fallback path stays intact.
+  HomeSummaryGenerator? _generatorOrNull(GetIt getIt) =>
+      HomeSummaryGenerator(bridge: getIt<AiBridgeService>());
 }

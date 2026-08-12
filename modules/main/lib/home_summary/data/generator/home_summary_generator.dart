@@ -7,19 +7,15 @@ import 'package:main/home_summary/domain/models/snapshot_item.dart';
 import 'package:main/home_summary/domain/models/summary_snapshot.dart';
 import 'package:main/home_summary/domain/summary_sentence.dart';
 
-/// Deliberately the cheap model. A warm two-sentence greeting does not justify
-/// the ~16x cost of the larger one, and the hard parts (urgency, ordering,
-/// record identity) are all computed in Dart anyway.
-const kHomeSummaryModel = 'gpt-4o-mini';
-
 /// Bounded so a heavy account cannot inflate the prompt without limit.
 const _maxPromptItems = 12;
 
 /// Turns a [SummarySnapshot] into one warm, varied sentence whose record
 /// references are bound to real, openable records.
 ///
-/// Reuses the existing [OpenAiSpeechService.chatJson] — same client, same key,
-/// same strict `json_schema` response format as the intent extractor.
+/// Routes through the backend AI **bridge** (`/ai/complete`, operation
+/// `daisy_home_summary`) — the prompt + schema now live server-side; the client
+/// only sends the summary payload as `input` and parses the returned JSON.
 ///
 /// Three invariants make the result safe to render and tap:
 ///  1. The model never emits a record id. It echoes a `ref` (array index) which
@@ -30,15 +26,12 @@ const _maxPromptItems = 12;
 ///     overdue one — otherwise its sentence is discarded. Word order cannot be
 ///     re-sorted the way a list can, so it is enforced by rejection instead.
 class HomeSummaryGenerator {
-  const HomeSummaryGenerator({
-    required OpenAiSpeechService service,
-    this.model = kHomeSummaryModel,
-  }) : _service = service;
+  const HomeSummaryGenerator({required AiBridgeService bridge})
+      : _bridge = bridge;
 
-  final OpenAiSpeechService _service;
-  final String model;
+  final AiBridgeService _bridge;
 
-  static const _schemaName = 'daisy_home_summary';
+  static const _operation = 'daisy_home_summary';
 
   /// Returns null when there is nothing worth summarising, or when the model
   /// broke the urgent-first guarantee. Either way the caller falls back to
@@ -58,13 +51,11 @@ class HomeSummaryGenerator {
     final bucket = timeBucketOf(now);
     final name = firstName.trim().isEmpty ? 'the user' : firstName.trim();
 
-    final raw = await _service.chatJson(
-      model: model,
-      systemPrompt: _systemPrompt(name, bucket),
-      userPrompt: jsonEncode(_payload(items, name, bucket, now)),
-      jsonSchema: _schema,
-      schemaName: _schemaName,
+    final raw = await _bridge.complete(
+      operation: _operation,
+      input: jsonEncode(_payload(items, name, bucket, now)),
     );
+    if (raw.trim().isEmpty) return null;
 
     final json = jsonDecode(raw) as Map<String, dynamic>;
     return _parse(json, items, snapshot.contentHash, bucket, now);
@@ -93,88 +84,6 @@ class HomeSummaryGenerator {
             },
         ],
       };
-
-  String _systemPrompt(String firstName, String bucket) => '''
-You are Daisy. You are not an assistant and you do not sound like one — you are
-a warm, gentle friend of $firstName's who happens to keep track of things.
-It is currently the $bucket.
-
-Voice:
-- Soft, unhurried, quietly fond. A little playful when it fits.
-- Plain, everyday words. Short sentences.
-- Never bossy, never a cheerleader, never corporate. Avoid "productivity",
-  "stay on top of", "crush it", "let's", and strings of exclamation marks.
-- When something has slipped past, say it kindly ("still waiting on", "slipped
-  past") rather than alarmingly. Nudge, don't nag.
-- You do not have to comment on everything. It is fine to be brief.
-
-Return:
-- "greeting": a short, soft hello of one to three words, suited to the $bucket —
-  "Morning", "Hey there", "Good evening". It is rendered followed by a comma and
-  then the user's name, so it must read naturally before a name. Do NOT include
-  the name yourself, and do NOT end it with punctuation. Vary it every time.
-
-- "segments": ONE flowing sentence, split into parts.
-  Each part is an object with "text" and "ref".
-
-    * "ref": null -> connecting words that YOU write. All the prose lives here:
-                     "You've got ", " coming up in under an hour, and ",
-                     " to tackle tomorrow.". Include the timing here.
-
-    * "ref": <n>  -> a placeholder for the item with that ref. Its name is
-                     inserted automatically, so set "text" to that item's title
-                     exactly and write nothing else in it. Never put connecting
-                     words, timing, or punctuation in a ref part.
-
-  Reading every "text" in order, with each ref replaced by its item's title,
-  must produce one correct, natural English sentence.
-
-  Use each ref AT MOST ONCE. Refer to timing in relative terms ("in under an
-  hour", "tomorrow", "next week"), never as timestamps — each item's "due" field
-  already tells you how far off it is, so read it rather than computing dates.
-
-  Mention items whose urgency is "overdue" or "soon" BEFORE anything else. If
-  any item is overdue, the FIRST item you name must be an overdue one.
-
-  The sentence MUST begin with a "ref": null part, and two ref parts must never
-  sit next to each other — always separate them with connecting words.
-
-Only use the items given. Never invent an item, and never use a ref that is not
-in the input.
-
-Worked example. For items:
-  [{"ref":0,"title":"Standup","due":"in 2h","urgency":"soon"},
-   {"ref":1,"title":"Ship the docs","due":"tomorrow","urgency":"upcoming"}]
-return exactly this shape:
-{"greeting":"Hey there",
- "segments":[{"text":"You've got ","ref":null},
-             {"text":"Standup","ref":0},
-             {"text":" in a couple of hours, and then ","ref":null},
-             {"text":"Ship the docs","ref":1},
-             {"text":" whenever tomorrow suits you.","ref":null}]}''';
-
-  static const Map<String, dynamic> _schema = {
-    'type': 'object',
-    'additionalProperties': false,
-    'required': ['greeting', 'segments'],
-    'properties': {
-      'greeting': {'type': 'string'},
-      'segments': {
-        'type': 'array',
-        'items': {
-          'type': 'object',
-          'additionalProperties': false,
-          'required': ['text', 'ref'],
-          'properties': {
-            'text': {'type': 'string'},
-            'ref': {
-              'type': ['integer', 'null'],
-            },
-          },
-        },
-      },
-    },
-  };
 
   HomeSummaryResult? _parse(
     Map<String, dynamic> json,

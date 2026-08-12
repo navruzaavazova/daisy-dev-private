@@ -42,11 +42,18 @@ class SnapshotProjector {
     // The one place categories are gated. Adapters classify honestly; the
     // projector decides what ships. Filtering here (before hashing) also keeps
     // an unreleased category from invalidating the cache or reaching the model.
-    final items = collected
+    final sorted = collected
         .expand((items) => items)
         .where((item) => item.category.isSummarised)
         .toList()
       ..sort(_urgentFirstThenSoonest);
+
+    // Dedup: one backend record can surface from more than one source (a task
+    // mirrored into the calendar shows up in both the tasks and events feeds),
+    // which paints the same item twice. Sort runs first, so the copy kept is the
+    // most urgent one.
+    final seen = <String>{};
+    final items = sorted.where((item) => seen.add(_identityOf(item))).toList();
 
     return SummarySnapshot(
       generatedAt: now,
@@ -73,6 +80,16 @@ class SnapshotProjector {
       reason: 'Home summary source failed: ${adapter.runtimeType}',
     );
   }
+}
+
+/// Stable identity for de-duplication. A backend record is unique within its
+/// (category, kind) by its `recordId`; metrics carry no id, so they key on the
+/// title (there is only ever one "Steps", one "Calories", …).
+String _identityOf(SnapshotItem item) {
+  final id = item.recordId;
+  return id != null
+      ? '${item.category.name}|${item.kind.name}|$id'
+      : '${item.category.name}|${item.kind.name}|${item.title}';
 }
 
 /// Overdue before soon before upcoming; within a tier, whatever is due first.

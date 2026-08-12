@@ -1,27 +1,21 @@
 import 'dart:convert';
 
-import 'package:dio/dio.dart';
+import 'package:common_base/common_base.dart';
+import 'package:network/network.dart';
 
-/// Lightweight OpenAI client scoped to the onboarding age screen.
-///
-/// Deliberately separate from the backend `ApiService` (network module): it
-/// talks directly to `api.openai.com` with its own Dio so the auth feature
-/// stays self-contained and doesn't pull in `ai_assistant` / `flow_engine`.
+/// Voice-to-age for onboarding, backed by the app's `ApiService` → the backend
+/// AI **bridge** (no direct OpenAI, no API key). Kept inside `auth` — it uses
+/// the shared network client, so it still doesn't pull in `ai_assistant` /
+/// `flow_engine`. See docs/ai-backend-migration-guide.md (§5.13 daisy_age).
 ///
 /// Two steps, both tuned for reliability (first impression must not misfire):
-///   1. [transcribe]  — audio → raw text via Whisper (`gpt-4o-transcribe`).
-///   2. [extractAge]  — raw text → integer age via a strict JSON-schema chat
-///      call, so "fifty two" / "мне 52" / "I'm fifty-two" all collapse to `52`.
+///   1. [transcribe]  — audio → raw text (`/ai/transcribe`, Whisper bias hint).
+///   2. [extractAge]  — raw text → integer age (`/ai/complete`, op `daisy_age`),
+///      so "fifty two" / "мне 52" / "I'm fifty-two" all collapse to `52`.
 class AgeVoiceService {
-  AgeVoiceService({required String apiKey})
-      : _dio = Dio(
-          BaseOptions(
-            baseUrl: 'https://api.openai.com/v1/',
-            headers: {'Authorization': 'Bearer $apiKey'},
-          ),
-        );
+  const AgeVoiceService({required ApiService apiService}) : _api = apiService;
 
-  final Dio _dio;
+  final ApiService _api;
 
   // Plausible human age bounds — anything outside is treated as "not an age".
   static const _minAge = 1;
@@ -29,30 +23,17 @@ class AgeVoiceService {
 
   Future<String> transcribe(String path) async {
     final form = FormData.fromMap({
-      'file': await MultipartFile.fromFile(path),
-      'model': 'gpt-4o-transcribe',
-      'response_format': 'text',
+      'audio': await MultipartFile.fromFile(path),
       // Bias the model toward a bare number for the age utterance.
       'prompt': 'The user says their age as a number.',
     });
-
-    try {
-      final response = await _dio.post<dynamic>(
-        'audio/transcriptions',
-        data: form,
-      );
-      return response.data.toString();
-    } on DioException catch (e) {
-      throw Exception('OpenAI transcribe ${_errorDetail(e)}');
-    }
-  }
-
-  String _errorDetail(DioException e) {
-    final body = e.response?.data;
-    final detail = body is Map
-        ? (body['error']?['message'] ?? body.toString())
-        : body?.toString() ?? e.message ?? 'unknown';
-    return '${e.response?.statusCode ?? ''}: $detail';
+    final body = await _api.postObject<Map<String, dynamic>>(
+      Endpoints.aiTranscribe,
+      body: form,
+      parser: ObjectParser<Map<String, dynamic>>((json) => json),
+    );
+    final data = body['data'] as Map<String, dynamic>?;
+    return (data?['text'] ?? '').toString();
   }
 
   /// Returns the age as an integer, or `null` if the transcript contains no
@@ -61,52 +42,18 @@ class AgeVoiceService {
     final cleaned = transcript.trim();
     if (cleaned.isEmpty) return null;
 
-    try {
-      final response = await _dio.post<Map<String, dynamic>>(
-        'chat/completions',
-        data: {
-          'model': 'gpt-4o-mini',
-          'messages': [
-            {
-              'role': 'system',
-              'content':
-                  "Extract the person's age as an integer from the text. "
-                      'Spoken or written number words must be converted to '
-                      'digits (e.g. "fifty two" -> 52). If no age is stated, '
-                      'return null.',
-            },
-            {'role': 'user', 'content': cleaned},
-          ],
-          'response_format': {
-            'type': 'json_schema',
-            'json_schema': {
-              'name': 'age_extraction',
-              'strict': true,
-              'schema': {
-                'type': 'object',
-                'additionalProperties': false,
-                'properties': {
-                  'age': {
-                    'type': ['integer', 'null'],
-                  },
-                },
-                'required': ['age'],
-              },
-            },
-          },
-        },
-      );
+    final body = await _api.post<Map<String, dynamic>>(
+      Endpoints.aiComplete,
+      body: {'operation': 'daisy_age', 'input': cleaned},
+      parser: ObjectParser<Map<String, dynamic>>((json) => json),
+    );
+    final data = body['data'] as Map<String, dynamic>?;
+    final content = data?['content'] as String?;
+    if (content == null || content.trim().isEmpty) return null;
 
-      final choices = response.data?['choices'] as List<dynamic>?;
-      final content = choices?.first['message']['content'] as String?;
-      if (content == null) return null;
-
-      final age = (jsonDecode(content) as Map<String, dynamic>)['age'];
-      if (age is! int) return null;
-      if (age < _minAge || age > _maxAge) return null;
-      return age;
-    } on DioException catch (e) {
-      throw Exception('OpenAI extractAge ${_errorDetail(e)}');
-    }
+    final age = (jsonDecode(content) as Map<String, dynamic>)['age'];
+    if (age is! int) return null;
+    if (age < _minAge || age > _maxAge) return null;
+    return age;
   }
 }

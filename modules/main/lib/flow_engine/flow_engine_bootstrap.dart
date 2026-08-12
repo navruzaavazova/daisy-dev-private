@@ -12,7 +12,7 @@ class FlowEngineBootstrap {
   });
 
   // Whole-transcript classifier fired in the listening shell (one mic press →
-  // category + structured fields). Real OpenAI by default — that's the path
+  // category + structured fields). Real backend AI by default — that's the path
   // the user enters from the home FAB.
   final bool useMockIntentExtractor;
 
@@ -27,18 +27,17 @@ class FlowEngineBootstrap {
 
     Bloc.observer = const FlowBlocObserver();
 
-    // Real per-step voice extraction (date/time/amount/…) via gpt-4o. The
-    // OpenAiSpeechService is resolved lazily so a missing API key doesn't crash
-    // boot — it just no-ops the extraction (returns null), and the user picks
-    // the value by hand. No fabricated fallbacks: a canned value would silently
-    // mis-set whatever the user said (the old "always tomorrow" bug).
+    // Per-step voice extraction (date/time/amount/…) goes through the backend
+    // AI bridge (/ai/complete, daisy_* operations). Any failure returns null,
+    // so the user just picks the value by hand — no fabricated fallbacks.
     GptExtractors.use(
-      OpenAiGptExtractorService(() => getIt<OpenAiSpeechService>()),
+      BackendGptExtractorService(getIt<AiBridgeService>()),
     );
 
+    // Transcription goes through the bridge (/ai/transcribe).
     if (!getIt.isRegistered<WhisperService>()) {
       getIt.registerFactory<WhisperService>(
-        () => OpenAiWhisperService(getIt<OpenAiSpeechService>()),
+        () => BackendWhisperService(getIt<AiBridgeService>()),
       );
     }
 
@@ -48,8 +47,10 @@ class FlowEngineBootstrap {
           () => const MockIntentExtractor(),
         );
       } else {
+        // Intent classification goes through the backend AI bridge
+        // (/ai/complete, operation: daisy_intent).
         getIt.registerFactory<IntentExtractor>(
-          () => OpenAiIntentExtractor(getIt<OpenAiSpeechService>()),
+          () => BackendIntentExtractor(getIt<AiBridgeService>()),
         );
       }
     }

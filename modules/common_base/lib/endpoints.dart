@@ -126,6 +126,17 @@ class Endpoints {
   //Text Assistant
   static const textCrud = '/api/v1/assistant/text-crud/';
 
+  //AI command jobs (async: submit -> poll status). See ai-endpoints guide.
+  static const aiTextJobs = '/api/v1/assistant/text-jobs/';
+  static const aiVoiceJobs = '/api/v1/assistant/voice-jobs/';
+  // Shared status endpoint; append '{job_id}/'.
+  static const aiJobs = '/api/v1/assistant/jobs/';
+
+  //AI bridge (sync proxy to OpenAI; backend owns prompts).
+  //See docs/ai-backend-migration-guide.md. Verify trailing-slash with backend.
+  static const aiTranscribe = '/api/v1/ai/transcribe/';
+  static const aiComplete = '/api/v1/ai/complete/';
+
   //AI Insights
   static const aiInsights = '/api/v1/ai-insights/';
 
