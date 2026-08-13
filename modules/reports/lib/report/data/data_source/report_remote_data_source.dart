@@ -11,7 +11,7 @@ class ReportRemoteDataSource {
 
   Future<List<ReportDto>?> createReport(CreateReportRequestDto request) async{
       final result = await _apiService.post<ReportResponse>(
-        Endpoints.reports,
+        Endpoints.reportsLegacy,
         body: request.toJson(),
         parser: ObjectParser(
           ReportResponse.fromJson,

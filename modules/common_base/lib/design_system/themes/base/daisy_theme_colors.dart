@@ -211,6 +211,8 @@ abstract class DaisyThemeColors {
 
   static const green100 = Color(0xffE0F0E4);
 
+  static const mint200 = Color(0xffC7E9D0);
+
   static const green300 = Color(0xff377E36);
 
   static const additionalColorLine = Color(0xffE3E7EC);
@@ -224,4 +226,6 @@ abstract class DaisyThemeColors {
   static const gray400 = Color(0xff7A7A7A);
 
   static const purple30 = Color(0xffEBEAFC);
+
+  static const secondary800 = Color(0xff115E59);
 }

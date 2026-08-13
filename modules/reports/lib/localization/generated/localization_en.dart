@@ -77,4 +77,150 @@ class L10nEn extends L10n {
 
   @override
   String get subCategories => 'Categories in';
+
+  @override
+  String get work => 'Work';
+
+  @override
+  String get health => 'Health';
+
+  @override
+  String get relaxation => 'Relaxation';
+
+  @override
+  String get family => 'Family';
+
+  @override
+  String get overall => 'Overall';
+
+  @override
+  String get weekly => 'Weekly';
+
+  @override
+  String get monthly => 'Monthly';
+
+  @override
+  String get completionPercent => 'Completion %';
+
+  @override
+  String get plannedVsCompleted => 'Planned vs Completed';
+
+  @override
+  String get overallHealth => 'Overall Health';
+
+  @override
+  String get drinkWater => 'Drink Water';
+
+  @override
+  String get pending => 'Pending';
+
+  @override
+  String get caloriesToday => 'Calories Today -';
+
+  @override
+  String get kcal => 'Kcal';
+
+  @override
+  String get relaxed => 'Relaxed';
+
+  @override
+  String get productiveTimeOfDay => 'Productive time';
+
+  @override
+  String get leisureTimeOfDay => 'Leisure Time of day';
+
+  @override
+  String get saved => 'saved';
+
+  @override
+  String get hours => 'hours';
+
+  @override
+  String savedHoursAsOf(String date) {
+    return 'as of $date';
+  }
+
+  @override
+  String get savedHoursAllTime => 'all time';
+
+  @override
+  String get productiveTime => 'Productive Time';
+
+  @override
+  String get activeHours => 'Active Hours';
+
+  @override
+  String get dailyActivities => 'Daily Activities';
+
+  @override
+  String get hobbies => 'Hobbies';
+
+  @override
+  String get relationships => 'Relationships';
+
+  @override
+  String get recentInteraction => 'Recent Interaction';
+
+  @override
+  String get parents => 'Parents';
+
+  @override
+  String get friends => 'Friends';
+
+  @override
+  String get relatives => 'Relatives';
+
+  @override
+  String get unitMin => 'min';
+
+  @override
+  String get unitMins => 'mins';
+
+  @override
+  String get unitHour => 'Hr';
+
+  @override
+  String get unitHourShort => 'hr';
+
+  @override
+  String get reportsLoadFailed => 'Couldn\'t refresh reports';
+
+  @override
+  String get retry => 'Retry';
+
+  @override
+  String get justNow => 'just now';
+
+  @override
+  String minutesAgo(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count mins ago',
+      one: '1 min ago',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String hoursAgo(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count hrs ago',
+      one: '1 hr ago',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String daysAgo(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count days ago',
+      one: '1 day ago',
+    );
+    return '$_temp0';
+  }
 }

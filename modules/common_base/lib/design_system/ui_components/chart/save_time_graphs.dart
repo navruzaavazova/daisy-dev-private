@@ -44,9 +44,15 @@ class SaveTimeGraphs extends StatelessWidget {
             mainAxisAlignment: MainAxisAlignment.center,
             spacing: 4.w,
             children: [
-              Text(
-                "$savedTime $savedLabel $unit",
-                style: textStyle.cDMBody24,
+              // Гибкий: строка собирается из локализованных кусков и на узком
+              // экране легко перерастает ширину карточки.
+              Flexible(
+                child: Text(
+                  "$savedTime $savedLabel $unit",
+                  style: textStyle.cDMBody24,
+                  maxLines: 1,
+                  overflow: TextOverflow.ellipsis,
+                ),
               ),
               if (percentage != null)
                 CommonContainer(

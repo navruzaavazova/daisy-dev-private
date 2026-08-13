@@ -156,7 +156,12 @@ class Endpoints {
   static const notificationsUnreadCount = '/api/v1/notifications/unread-count';
 
   //Reports
+  /// Агрегат для экрана Reports: read-only GET с `?period=weekly|monthly|overall`.
   static const reports = '/api/v1/reports/';
+
+  /// Старый эндпоинт с сохранением отчётов в БД. Переехал сюда, когда `/reports/`
+  /// стал read-only агрегатом.
+  static const reportsLegacy = '/api/v1/reports-legacy/';
 
   static const healthStats = '/api/v1/stats/health-sports/';
 

@@ -81,7 +81,9 @@ class _ReportScreenState extends State<ReportScreen> {
           );
         }
 
-        if (state.plan.isPro) return ReportContent(router: widget.router);
+        // Новый макет отчётов. Старый экран с данными и PDF-экспортом жив в
+        // [ReportContent] — вернуть его можно заменой одной этой строки.
+        if (!state.plan.isPro) return ReportsOverviewScreen(router: widget.router);
 
         _maybeShowUnlockSheet(state.plan);
 
