@@ -8,6 +8,8 @@ abstract class RoutesPath {
 
   static const String home = '/home';
 
+  static const String aiSummary = '/aiSummary';
+
   static const String forgotPassword = '/forgotPassword';
   static const String verifyOtp = '/verifyOtp';
   static const String resetPassword = '/resetPassword';

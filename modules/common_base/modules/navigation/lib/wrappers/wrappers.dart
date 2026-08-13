@@ -1,4 +1,5 @@
 export 'account_options_screen_wrapper.dart';
+export 'ai_summary_screen_wrapper.dart';
 export 'privacy_policy_screen_wrapper.dart';
 export 'add_person_screen_wrapper.dart';
 export 'onboarding_wrappers/onboarding_wrappers.dart';

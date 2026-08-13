@@ -18,6 +18,9 @@ abstract interface class HomeRouter {
   void navigateToAssistant(BuildContext context);
   void navigateToInteraction(BuildContext context);
 
+  /// Opens the dedicated AI day-summary page (moved off the home header).
+  void navigateToAiSummary(BuildContext context);
+
   /// Opens the interaction screen directly into [categoryId]'s flow, skipping
   /// the listening shell. Used by the AI Quicker sheet to launch a flow by
   /// category instead of resolving it from voice/text input.

@@ -331,7 +331,20 @@ class _HomeScreenState extends State<HomeScreen> {
 
     final profile = context.watch<GetProfileInfoBloc>().state.profile;
     final profilePhoto = profile?.profilePicture ?? '';
-    final profileName = profile?.firstName ?? '';
+
+    // The header greeting is the entry point to the AI summary page. Prefer the
+    // model's warm greeting once it's caught up to the current snapshot;
+    // otherwise the deterministic time-of-day greeting.
+    final summaryState = context.watch<HomeSummaryBloc>().state;
+    final aiResult = summaryState.result;
+    final aiSnapshot = summaryState.snapshot;
+    final aiGreetingCurrent = aiResult != null &&
+        aiSnapshot != null &&
+        aiResult.matches(aiSnapshot.contentHash, timeBucketOf(now));
+    final greeting = greetingLead(
+      aiGreetingCurrent ? aiResult.greeting : greetingFor(now),
+      now,
+    );
 
     final categoryStats =
         context.watch<CategoryStatsBloc>().state.categoryStats ?? const <CategoryStatsResponseModel>[];
@@ -401,31 +414,64 @@ class _HomeScreenState extends State<HomeScreen> {
                         onRefresh: _onPullToRefresh,
                         children: [
                           Row(
-                            spacing: 10.w,
+                            crossAxisAlignment: CrossAxisAlignment.center,
                             children: [
+                              // Day of week + the date stacked compactly beside
+                              // it (day/month over year).
                               Text(
                                 DashboardFormatter.formatDayOfWeek(now),
                                 style: textStyle.heading.cDMHead64.copyWith(
                                   color: color.textColors.textBrand900,
                                 ),
                               ),
-                              icon.happyMainIcon.svg(
-                                width: 45.w,
-                                height: 45.h,
+                              SizedBox(width: 8.w),
+                              Column(
+                                crossAxisAlignment: CrossAxisAlignment.start,
+                                mainAxisSize: MainAxisSize.min,
+                                children: [
+                                  Text(
+                                    DashboardFormatter.formatDayMonth(now),
+                                    style: textStyle.body.sfRBody16.copyWith(
+                                      color: color.textColors.textBrand900,
+                                    ),
+                                  ),
+                                  Text(
+                                    DashboardFormatter.formatYear(now),
+                                    style: textStyle.body.sfRBody16.copyWith(
+                                      color: color.textColors.textBrand900,
+                                    ),
+                                  ),
+                                ],
+                              ),
+                              SizedBox(width: 12.w),
+                              // The AI day-summary moved to its own page; the
+                              // greeting is now the tappable entry point to it.
+                              Expanded(
+                                child: GestureDetector(
+                                  behavior: HitTestBehavior.opaque,
+                                  onTap: () => widget.router
+                                      .navigateToAiSummary(context),
+                                  // Bold, underlined greeting — the tap target
+                                  // for the AI summary page. FittedBox keeps it
+                                  // on one line, scaling down only if needed.
+                                  child: FittedBox(
+                                    fit: BoxFit.scaleDown,
+                                    alignment: Alignment.centerRight,
+                                    child: Text(
+                                      greeting,
+                                      maxLines: 1,
+                                      style: textStyle.heading.cDSBHead30
+                                          .copyWith(
+                                        color: color.textColors.textBlack,
+                                        decoration: TextDecoration.underline,
+                                        decorationColor:
+                                            color.textColors.textBlack,
+                                      ),
+                                    ),
+                                  ),
+                                ),
                               ),
                             ],
-                          ),
-                          Text(
-                            DashboardFormatter.formatDayWithSuffix(now),
-                            style: textStyle.body.sfRBody16.copyWith(
-                              color: color.textColors.textBrand900,
-                            ),
-                          ),
-                          SizedBox(height: 12.h),
-                          HomeSummaryWidget(
-                            router: widget.router,
-                            profileName: profileName,
-                            profilePhoto: profilePhoto,
                           ),
                           SizedBox(height: 30.h),
                           DashboardIndicatorButton(

@@ -22,6 +22,10 @@ class HomeRouterImpl implements HomeRouter {
   }
 
   @override
+  void navigateToAiSummary(BuildContext context) =>
+      context.router.push(AiSummaryScreenRoute());
+
+  @override
   void navigateToInteractionCategory(
     BuildContext context,
     CategoryId categoryId,

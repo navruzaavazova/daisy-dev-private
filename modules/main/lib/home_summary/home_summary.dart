@@ -18,3 +18,4 @@ export 'presentation/bloc/home_summary_bloc.dart';
 export 'presentation/bloc/home_summary_event.dart';
 export 'presentation/bloc/home_summary_state.dart';
 export 'presentation/widgets/home_summary_widget.dart';
+export 'presentation/view/ai_summary_screen.dart';

@@ -41,6 +41,10 @@ class AppRouter extends RootStackRouter {
       path: RoutesPath.home,
     ),
     CustomRoute(
+      page: AiSummaryScreenRoute.page,
+      path: RoutesPath.aiSummary,
+    ),
+    CustomRoute(
       page: ForgotPasswordScreenRoute.page,
       path: RoutesPath.forgotPassword,
     ),
