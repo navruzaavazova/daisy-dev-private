@@ -42,6 +42,10 @@ abstract interface class HomeRouter {
     required String title,
   });
 
+  /// Открывает экран AI-саммари. Он больше не корневой: его кладут поверх
+  /// дашборда по надписи «AI Summary».
+  void navigateToHome(BuildContext context);
+
   void navigateToSignIn(BuildContext context);
   void navigateToHistoryAndReports(BuildContext context);
   void navigateToSubscription(BuildContext context);

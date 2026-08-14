@@ -136,6 +136,8 @@ class Formatter {
 
   static DateFormat get mmmYyyyDateFormat => DateFormat('MMM yyyy', "en");
 
+  static DateFormat get mmmDateFormat => DateFormat('MMM', "en");
+
   static DateFormat get yyyyMMddDateFormat => DateFormat('yyyy.MM.dd');
 
   static DateFormat get llllYYYYDateFormat => DateFormat('LLLL yyyy', "en");

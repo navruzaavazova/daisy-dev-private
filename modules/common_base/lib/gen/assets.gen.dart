@@ -424,6 +424,20 @@ class $AssetsIconsGen {
   /// File path: assets/icons/money_icon.svg
   SvgGenImage get moneyIcon => const SvgGenImage('assets/icons/money_icon.svg');
 
+  /// File path: assets/icons/nd_calendar.svg
+  SvgGenImage get ndCalendar =>
+      const SvgGenImage('assets/icons/nd_calendar.svg');
+
+  /// File path: assets/icons/nd_clock.svg
+  SvgGenImage get ndClock => const SvgGenImage('assets/icons/nd_clock.svg');
+
+  /// File path: assets/icons/nd_flag.svg
+  SvgGenImage get ndFlag => const SvgGenImage('assets/icons/nd_flag.svg');
+
+  /// File path: assets/icons/nd_go_module.svg
+  SvgGenImage get ndGoModule =>
+      const SvgGenImage('assets/icons/nd_go_module.svg');
+
   /// File path: assets/icons/onboarding_flower_ic.svg
   SvgGenImage get onboardingFlowerIc =>
       const SvgGenImage('assets/icons/onboarding_flower_ic.svg');
@@ -678,6 +692,10 @@ class $AssetsIconsGen {
     mainIcon,
     menuIcon,
     moneyIcon,
+    ndCalendar,
+    ndClock,
+    ndFlag,
+    ndGoModule,
     onboardingFlowerIc,
     orangeStar,
     pause,
@@ -792,6 +810,9 @@ class $AssetsImagesGen {
   /// File path: assets/images/done.png
   AssetGenImage get done => const AssetGenImage('assets/images/done.png');
 
+  /// File path: assets/images/ellipse.png
+  AssetGenImage get ellipse => const AssetGenImage('assets/images/ellipse.png');
+
   /// File path: assets/images/family.png
   AssetGenImage get family => const AssetGenImage('assets/images/family.png');
 
@@ -799,12 +820,20 @@ class $AssetsImagesGen {
   AssetGenImage get familyDark =>
       const AssetGenImage('assets/images/family_dark.png');
 
+  /// File path: assets/images/family_flower.png
+  AssetGenImage get familyFlower =>
+      const AssetGenImage('assets/images/family_flower.png');
+
   /// File path: assets/images/finance.png
   AssetGenImage get finance => const AssetGenImage('assets/images/finance.png');
 
   /// File path: assets/images/finance_dark.png
   AssetGenImage get financeDark =>
       const AssetGenImage('assets/images/finance_dark.png');
+
+  /// File path: assets/images/finance_flower.png
+  AssetGenImage get financeFlower =>
+      const AssetGenImage('assets/images/finance_flower.png');
 
   /// File path: assets/images/flower_frame.png
   AssetGenImage get flowerFrame =>
@@ -827,6 +856,10 @@ class $AssetsImagesGen {
   /// File path: assets/images/heart_dark.png
   AssetGenImage get heartDark =>
       const AssetGenImage('assets/images/heart_dark.png');
+
+  /// File path: assets/images/heart_flower.png
+  AssetGenImage get heartFlower =>
+      const AssetGenImage('assets/images/heart_flower.png');
 
   /// File path: assets/images/hobbies.png
   AssetGenImage get hobbies => const AssetGenImage('assets/images/hobbies.png');
@@ -876,6 +909,10 @@ class $AssetsImagesGen {
   /// File path: assets/images/relax_dark.png
   AssetGenImage get relaxDark =>
       const AssetGenImage('assets/images/relax_dark.png');
+
+  /// File path: assets/images/relax_flower.png
+  AssetGenImage get relaxFlower =>
+      const AssetGenImage('assets/images/relax_flower.png');
 
   /// File path: assets/images/relax_stats.png
   AssetGenImage get relaxStats =>
@@ -943,6 +980,10 @@ class $AssetsImagesGen {
   AssetGenImage get workDark =>
       const AssetGenImage('assets/images/work_dark.png');
 
+  /// File path: assets/images/work_flower.png
+  AssetGenImage get workFlower =>
+      const AssetGenImage('assets/images/work_flower.png');
+
   /// File path: assets/images/zigzag.png
   AssetGenImage get zigzag => const AssetGenImage('assets/images/zigzag.png');
 
@@ -969,16 +1010,20 @@ class $AssetsImagesGen {
     dividerLeft,
     dividerRight,
     done,
+    ellipse,
     family,
     familyDark,
+    familyFlower,
     finance,
     financeDark,
+    financeFlower,
     flowerFrame,
     garmin,
     garminImage,
     grassImage,
     heart,
     heartDark,
+    heartFlower,
     hobbies,
     howDaisy,
     icJhon,
@@ -992,6 +1037,7 @@ class $AssetsImagesGen {
     paymentCheck,
     relax,
     relaxDark,
+    relaxFlower,
     relaxStats,
     relaxationFrame,
     settingImage,
@@ -1009,6 +1055,7 @@ class $AssetsImagesGen {
     whoopImage,
     work,
     workDark,
+    workFlower,
     zigzag,
   ];
 }

@@ -4,10 +4,12 @@ import 'package:navigation/navigation.dart';
 import 'package:subscription/subscription.dart';
 
 class PaymentResultRouterImpl implements PaymentResultRouter {
+  // replaceAll, а не replace: дашборд — корень залогиненного приложения, под
+  // ним не должно остаться экрана, с которого сюда пришли.
   @override
-  void navigateToMain({required BuildContext context, required bool skipVerify}) => context.router.replace(
-        HomeScreenRoute(skipVerify: skipVerify),
-      );
+  void navigateToMain({required BuildContext context, required bool skipVerify}) => context.router.replaceAll([
+        DashboardScreenRoute(),
+      ]);
 
   @override
   void navigateToNotifications(BuildContext context) => context.router.push(

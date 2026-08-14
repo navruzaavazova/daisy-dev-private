@@ -53,6 +53,16 @@ abstract class ButtonColors {
 
   Color get purpleDash;
 
+  Color get blueBackDash;
+
+  Color get greenBackDash;
+
+  Color get redBackDash;
+
+  Color get orangeBackDash;
+
+  Color get purpleBackDash;
+
   Color get primary500;
 
   Color get heartGreen;

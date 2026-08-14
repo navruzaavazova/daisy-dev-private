@@ -18,6 +18,6 @@ class InfoSavedRouterImpl implements InfoSavedRouter {
     required bool skipVerify,
   }) =>
       context.router.replaceAll([
-        HomeScreenRoute(skipVerify: skipVerify),
+        DashboardScreenRoute(),
       ]);
 }

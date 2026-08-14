@@ -10,11 +10,7 @@ class SplashRouterImpl implements SplashRouter {
       );
 
   @override
-  void navigateToMain(
-          {required BuildContext context, required bool skipVerify}) =>
-      context.router.replaceAll([
-        HomeScreenRoute(
-          skipVerify: skipVerify,
-        ),
+  void navigateToMain({required BuildContext context, required bool skipVerify}) => context.router.replaceAll([
+        DashboardScreenRoute(),
       ]);
 }

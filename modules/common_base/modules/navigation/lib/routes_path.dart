@@ -6,8 +6,11 @@ abstract class RoutesPath {
   static const String createAccount = '/createAccount';
   static const String backAgain = '/backAgain';
 
+  /// Экран AI-саммари. Больше не корневой: открывается поверх [dashboard].
   static const String home = '/home';
 
+  /// Цветочный дашборд — корень залогиненного приложения.
+  static const String dashboard = '/dashboard';
   static const String aiSummary = '/aiSummary';
 
   static const String forgotPassword = '/forgotPassword';

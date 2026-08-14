@@ -1,19 +1,12 @@
 import 'dart:ui';
 import 'package:account/account.dart';
 import 'package:actions/actions.dart';
-import 'package:calendars/calendars.dart';
 import 'package:common_base/common_base.dart';
-import 'package:family_relationships/family/data/data_source/dashboard_remote_data_source.dart';
-import 'package:family_relationships/family/data/repository/dashboard_repository_impl.dart';
-import 'package:family_relationships/family/domain/use_case/get_dashboard_use_case.dart';
+import 'package:family_relationships/family_relationships.dart';
 import 'package:flutter/material.dart';
 import 'package:leisure_relaxation/leisure_relaxation.dart';
 import 'package:main/main.dart';
 import 'package:network/network.dart';
-import 'package:notification/notification.dart';
-// Узкий импорт: полный barrel subscription экспортирует extension `appLocale`,
-// который конфликтует с одноимённым из account.
-import 'package:subscription/revenue_cat/revenue_cat.dart';
 
 const _hiddenMeetupStatuses = {'completed', 'deleted', 'cancelled'};
 
@@ -68,7 +61,6 @@ class _HomeScreenState extends State<HomeScreen> {
       _loadFinanceProgress();
       _loadRelaxProgress();
       _loadHomeSummary();
-      _initPushAndAppleSync();
     });
   }
 
@@ -93,18 +85,6 @@ class _HomeScreenState extends State<HomeScreen> {
       _loadFinanceProgress(),
       _loadRelaxProgress(),
     ]);
-  }
-
-  Future<void> _initPushAndAppleSync() async {
-    final pushService = GetIt.instance<PushNotificationService>();
-    await pushService.init();
-    if (!mounted) return;
-    final syncService = AppleSyncService(
-      eventsBloc: context.read<GetEventsListBloc>(),
-      appleBloc: context.read<GetAppleEventsBloc>(),
-      createBloc: context.read<CreateEventBloc>(),
-    );
-    syncService.syncAppleEvents();
   }
 
   ({DateTime start, DateTime end}) get _thisWeek {
@@ -371,16 +351,10 @@ class _HomeScreenState extends State<HomeScreen> {
                 Row(
                   mainAxisAlignment: MainAxisAlignment.spaceBetween,
                   children: [
-                    Row(
-                      spacing: 8.w,
-                      children: [
-                        CustomAvatar(
-                          size: 40.h,
-                          onTap: () => widget.router.navigateToAccount(context),
-                          imageUrl: profilePhoto,
-                        ),
-                        const ProBadge(),
-                      ],
+                    CustomAvatar(
+                      size: 40.h,
+                      onTap: () => widget.router.navigateToAccount(context),
+                      imageUrl: profilePhoto,
                     ),
                     IconButton(
                       onPressed: () {

@@ -11,6 +11,7 @@ export 'bluetooth_search_screen_wrapper.dart';
 export 'calendar_screen_wrapper.dart';
 export 'category_detail_screen_wrapper.dart';
 export 'create_health_record_screen_wrapper.dart';
+export 'dashboard_screen_wrapper.dart';
 export 'event_detail_screen_wrapper.dart';
 export 'events_list_screen_wrapper.dart';
 export 'events_screen_wrapper.dart';
