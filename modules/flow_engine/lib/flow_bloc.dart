@@ -109,7 +109,10 @@ class FlowBloc<D extends FlowData> extends Bloc<FlowEvent, FlowState<D>> {
     FlowStartedWithData event,
     Emitter<FlowState<D>> emit,
   ) async {
-    final preseeded = event.data as D;
+    // Layer the definition's defaults under the preseed. Without this the
+    // preseeded path bypasses `initialData` entirely, so any field defaulted
+    // there — rather than collected by a step — arrives null at the submitter.
+    final preseeded = definition.withDefaults(event.data as D);
     if (preseeded.isComplete) {
       await _emitTerminal(preseeded, emit);
       return;
@@ -139,7 +142,9 @@ class FlowBloc<D extends FlowData> extends Bloc<FlowEvent, FlowState<D>> {
     final current = state;
     if (current is! FlowActive<D>) return;
 
-    final seeded = event.data as D;
+    // Same reasoning as `_onFlowStartedWithData`: seeded data replaces the
+    // collected state wholesale, so defaults have to be re-applied under it.
+    final seeded = definition.withDefaults(event.data as D);
     emit(
       FlowActive<D>(
         currentStep: current.currentStep,

@@ -21,8 +21,11 @@ class FinanceGoalFlowSubmitter implements FlowSubmitter<FinanceData> {
     final budget = data.budget;
     final targetDate = data.targetDate;
     if (goal == null || budget == null || targetDate == null) {
-      // The engine guarantees goal + budget before the terminal state, and the
-      // date defaults to today — hitting this means the flow was bypassed.
+      // The engine guarantees goal + budget before the terminal state, and
+      // `FinanceFlowDefinition.withDefaults` fills the date on every entry
+      // path — hitting this means the flow was bypassed. Deliberately not
+      // defaulted here: the confirm sheet renders this date, so quietly
+      // substituting one would show the user a value and save another.
       throw StateError(
         'FinanceGoalFlowSubmitter received incomplete data: '
         'goal=$goal, budget=$budget, targetDate=$targetDate',

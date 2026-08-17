@@ -76,6 +76,13 @@ class BackendIntentExtractor implements IntentExtractor {
         return FinanceIntent(
           goal: p['goal'] as String?,
           budget: (p['budget'] as num?)?.toDouble(),
+          // `targetDate` is canonical; `date` is accepted because the prompt
+          // that produces this JSON lives on the backend and ships separately,
+          // so the two cannot be changed atomically. Reading both means whichever
+          // key the prompt settles on works without another app release.
+          targetDate: _parseDate(
+            (p['targetDate'] ?? p['date']) as String?,
+          ),
         );
       case 'tasks':
         final p = json['tasks'] as Map<String, dynamic>?;

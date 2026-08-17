@@ -5,9 +5,9 @@ import 'package:flutter/material.dart';
 
 /// Карточка со сводкой и кольцевым индикатором.
 ///
-/// [percent] приходит снаружи: подходящего фида под этот блок в бэке пока нет,
-/// и придумывать его на клиенте — врать пользователю. Экран передаёт то, что у
-/// него есть, а карточка просто рисует.
+/// [percent] приходит снаружи: карточка ничего не считает сама. `null` —
+/// у категории нет обоснованного числа; тогда рисуется пустая дорожка и
+/// прочерк вместо «0 %», который читался бы как честный ноль.
 class TicketOverviewCard extends StatelessWidget {
   const TicketOverviewCard({
     super.key,
@@ -20,8 +20,8 @@ class TicketOverviewCard extends StatelessWidget {
   final String title;
   final String subtitle;
 
-  /// 0..100.
-  final double percent;
+  /// 0..100, либо `null`, если считать не из чего.
+  final double? percent;
   final Color? color;
 
   @override
@@ -29,9 +29,10 @@ class TicketOverviewCard extends StatelessWidget {
     final colors = context.themes.colors;
     final textStyles = context.themes.textStyles;
     final ringColor = color ?? colors.button.orangeDash;
+    final value = percent;
 
     return CommonContainer(
-     bgColor: colors.bgColors.bgWhite,
+      bgColor: colors.bgColors.bgWhite,
       borderColor: colors.colorTransparent.transparent,
       borderRadius: 16.r,
       child: Padding(
@@ -44,16 +45,12 @@ class TicketOverviewCard extends StatelessWidget {
                 children: [
                   Text(
                     title,
-                    style: textStyles.body.cDSBBody18.copyWith(
-                      fontSize: 16.sp,
-
-                    ),
+                    style: textStyles.body.cDSBBody18.copyWith(fontSize: 16.sp),
                   ),
                   SizedBox(height: 2.h),
                   Text(
                     subtitle,
                     style: textStyles.body.sfRBody11.copyWith(
-
                       color: colors.textColors.textGrey500,
                     ),
                   ),
@@ -66,13 +63,15 @@ class TicketOverviewCard extends StatelessWidget {
               height: 64.w,
               child: CustomPaint(
                 painter: _RingPainter(
-                  percent: percent.clamp(0, 100).toDouble(),
+                  // null → 0 рисует ту же пустую дорожку, что и настоящий ноль;
+                  // разницу между ними несёт подпись ниже.
+                  percent: (value ?? 0).clamp(0, 100).toDouble(),
                   color: ringColor,
                   track: colors.containerColors.gray200,
                 ),
                 child: Center(
                   child: Text(
-                    '${percent.round()} %',
+                    value == null ? '—' : '${value.round()} %',
                     style: textStyles.body.cDSBBody14.copyWith(
                       color: colors.textColors.textBrand900,
                     ),

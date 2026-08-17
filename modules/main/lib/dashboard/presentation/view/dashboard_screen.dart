@@ -14,8 +14,12 @@ import 'package:subscription/revenue_cat/revenue_cat.dart';
 ///
 /// Корень залогиненного приложения, поэтому здесь же инициализируются push и
 /// синк Apple-календаря. Старый [HomeScreen] с AI-саммари остался вторичным —
-/// открывается по надписи «AI Summary» и считает проценты тем же
-/// [DashboardMetricsController], чтобы цифры на двух экранах не разъезжались.
+/// открывается по надписи «AI Summary».
+///
+/// ВНИМАНИЕ: [HomeScreen] считает свои плитки собственными инлайн-загрузчиками,
+/// а не этим слоем, и часть определений у него другая (работа считается за
+/// неделю, встречи — «все будущие»). Пока он не переехал на те же use case'ы,
+/// цифры двух экранов могут расходиться.
 ///
 /// Скролла здесь нет намеренно — вертикальный скролл конкурировал бы с
 /// вращением цветка за один и тот же жест.
@@ -29,21 +33,20 @@ class DashboardScreen extends StatefulWidget {
 }
 
 class _DashboardScreenState extends State<DashboardScreen> {
-  final DashboardMetricsController _metrics = DashboardMetricsController();
-
-  /// Индекс лепестка в верхнем слоте цветка; от него живут обе карточки.
-  /// 0 == work — совпадает со стартовой позицией [PetalFlower].
-  int _selectedPetal = 0;
+  /// Держит по сводке на лепесток и решает, когда какую грузить: активный
+  /// лепесток плюс соседи, пересчёт на смене суток и на возврате в приложение.
+  final DashboardPetalsController _petalsController =
+      GetIt.instance<DashboardPetalsController>();
 
   @override
   void initState() {
     super.initState();
-    _metrics.addListener(_onMetricsChanged);
+    _petalsController.addListener(_onPetalsChanged);
     WidgetsBinding.instance.addPostFrameCallback((_) {
       if (!mounted) return;
       _loadProfile();
       _loadCategoryStats();
-      _metrics.loadAll();
+      _petalsController.start();
       _loadHomeSummary();
       _initPushAndAppleSync();
     });
@@ -51,12 +54,12 @@ class _DashboardScreenState extends State<DashboardScreen> {
 
   @override
   void dispose() {
-    _metrics.removeListener(_onMetricsChanged);
-    _metrics.dispose();
+    _petalsController.removeListener(_onPetalsChanged);
+    _petalsController.dispose();
     super.dispose();
   }
 
-  void _onMetricsChanged() {
+  void _onPetalsChanged() {
     if (mounted) setState(() {});
   }
 
@@ -86,69 +89,47 @@ class _DashboardScreenState extends State<DashboardScreen> {
     syncService.syncAppleEvents();
   }
 
+  /// Дашборд сам эти цифры не рисует — прогревает bloc для [HomeScreen], куда
+  /// пользователь уходит по «AI Summary».
   void _loadCategoryStats() {
-    final week = DashboardMetricsController.thisWeek;
+    final week = DashboardWindows.week(DateTime.now());
     context.read<CategoryStatsBloc>().add(SetCategoryStatsEvent(startTime: week.start, endTime: week.end));
   }
 
   void _refreshOnReturn() {
     _loadProfile();
     _loadCategoryStats();
-    _metrics.loadAll();
+    // Пересчитывает активный лепесток и соседей, а если пока нас не было
+    // сменились сутки — сбрасывает все сводки: карточка с подписью «Today»,
+    // посчитанная вчера, хуже пустой.
+    _petalsController.refresh();
     _loadHomeSummary();
   }
 
-  /// Порядок совпадает с раскладкой макета: сверху по часовой — работа,
-  /// здоровье, отдых, семья, финансы. Индекс лепестка = индекс в
-  /// [DashboardCategory.all]; менять порядки только синхронно.
-  List<PetalData> _petals(BuildContext context, double healthPercent) {
-    final colors = context.themes.colors.button;
-    final images = Assets.images;
-    final locale = context.mainLocale;
-
-    // Иконка на пластине в тон лепестка: скруглённый квадрат с градиентом и
-    // осветлённым бордером, как в макете.
-    Widget icon(AssetGenImage image, Color color) => image.image(fit: BoxFit.contain);
-
-    // color — слой заполнения (front), backColor — чаша (back); оба из
-    // Dash-палитры темы.
+  /// Порядок на ободе задаётся самим [DashboardPetal] — раньше он дублировался
+  /// в двух списках, которые надо было держать в одном порядке руками.
+  ///
+  /// Заполнение лепестка берётся из той же сводки, что кормит кольцо над ним:
+  /// до этого здесь стояли фиксированные дроби (5%, 50%, 65%…), и как только
+  /// кольцо начало показывать настоящий процент, лепесток под ним противоречил
+  /// ему для той же категории. Нерешённый лепесток остаётся пустым — своего
+  /// честного значения у него ещё нет, а придумывать нельзя.
+  List<PetalData> _petals(BuildContext context) {
     return [
-      PetalData(
-        color: Color(0xFFF89C41).withValues(alpha: 0.2),
-        backColor: Color(0xffff7e00).withValues(alpha: 0.14),
-        progress: 5 / 100,
-        icon: icon(images.workFlower, colors.orangeDash),
-        label: locale.work,
-      ),
-      PetalData(
-        color: Color(0xFFE193B2),
-        backColor: Color(0xFFF08AB9),
-        progress: 50 / 100,
-        icon: icon(images.heartFlower, colors.redDash),
-        label: locale.health,
-      ),
-      PetalData(
-        color: Color(0xFFA1BEF0).withValues(alpha: 0.3),
-        backColor: Color(0xff3680FF).withValues(alpha: 0.14),
-        progress: 65 / 100,
-        icon: icon(images.relaxFlower, colors.blueDash),
-        label: locale.relax,
-      ),
-      PetalData(
-        color: Color(0xFFA5DBAB),
-        backColor: Color(0xff54C756).withValues(alpha: 0.14),
-        progress: 30 / 100,
-        icon: icon(images.familyFlower, colors.greenDash),
-        label: locale.family,
-      ),
-      PetalData(
-        color: Color(0xFFB68EEA),
-        backColor: Color(0xff9D50FF).withValues(alpha: 0.10),
-        progress: 10 / 100,
-        icon: icon(images.financeFlower, colors.purpleDash),
-        label: locale.finance,
-      ),
+      for (final petal in DashboardPetal.values)
+        PetalData(
+          color: petal.petalFill,
+          backColor: petal.petalBack,
+          progress: _petalFill(petal),
+          icon: petal.flowerImage.image(fit: BoxFit.contain),
+          label: petal.label(context),
+        ),
     ];
+  }
+
+  double _petalFill(DashboardPetal petal) {
+    final percent = _petalsController.summaryFor(petal).overview.percent;
+    return ((percent ?? 0) / 100).clamp(0.0, 1.0);
   }
 
   @override
@@ -161,18 +142,10 @@ class _DashboardScreenState extends State<DashboardScreen> {
     final profile = context.watch<GetProfileInfoBloc>().state.profile;
     final profilePhoto = profile?.profilePicture ?? '';
 
-    final categoryStats =
-        context.watch<CategoryStatsBloc>().state.categoryStats ?? const <CategoryStatsResponseModel>[];
-    final healthStat = DashboardMetricsController.statFor(categoryStats, ['health', 'sport']);
-    final healthPercent = DashboardMetricsController.percentFor(healthStat);
-
-    final category = DashboardCategory.all[_selectedPetal];
-    final categoryData = (
-      metrics: _metrics,
-      healthDone: healthStat?.completed ?? 0,
-      healthTotal: healthStat?.total ?? 0,
-      healthPercent: healthPercent,
-    );
+    // Обе карточки живут от сводки верхнего лепестка. Ни одна из них не знает,
+    // какая это категория: заголовок, три слота и кольцо приходят готовыми.
+    final petal = _petalsController.active;
+    final summary = _petalsController.activeSummary;
 
     return Updater(
       onResume: _refreshOnReturn,
@@ -180,8 +153,6 @@ class _DashboardScreenState extends State<DashboardScreen> {
         backgroundColor: colors.bgColors.bgWeak50,
         body: SafeArea(
           bottom: false,
-          // Поля навешены на верхний блок, а не на весь экран: цветку нужна вся
-          // ширина, как в макете, где кляксы уходят под края.
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.stretch,
             children: [
@@ -261,51 +232,55 @@ class _DashboardScreenState extends State<DashboardScreen> {
                             ),
                           ],
                         ),
-                        Spacer(),
-                        // Вход на старый экран с AI-саммари: сам дашборд его не
-                        // показывает, но текст туда прогружается заранее.
-                        FittedBox(
-                          fit: BoxFit.scaleDown,
-                          alignment: Alignment.centerRight,
-                          child: GestureDetector(
-                            behavior: HitTestBehavior.opaque,
-                            onTap: () => widget.router.navigateToHome(context),
-                            child: Text('AI Summary', style: textStyles.heading.cDMHead24),
+                        // Вход на страницу AI-саммари — тот же виджет, что в
+                        // шапке [HomeScreen]. Expanded вместо Spacer: FittedBox
+                        // масштабирует текст только внутри заданной ширины, а с
+                        // одним Spacer'ом длинное приветствие вылезало из Row.
+                        Expanded(
+                          child: AiSummaryEntry(
+                            onTap: () => widget.router.navigateToAiSummary(context),
+                            style: textStyles.heading.cDMHead24,
                           ),
                         ),
                       ],
                     ),
                     SizedBox(height: 5.h),
                     TasksSummaryCard(
-                      title: category.title(categoryData),
-                      subtitle: category.subtitle,
-                      metrics: category.metrics(categoryData),
-                      onOpen: () => category.navigate(context, widget.router),
+                      title: summary.title,
+                      metrics: PetalStatIcons.toMetrics(summary.stats),
+                      onOpen: () => petal.navigate(context, widget.router),
                     ),
-                    SizedBox(height: 12.h),
-                    TicketOverviewCard(
-                      title: category.ticketTitle,
-                      subtitle: category.ticketSubtitle,
-                      percent: category.ticketPercent(categoryData),
-                      color: category.accent(context),
+                    SizedBox(height: 10.h),
+                    Padding(
+                      padding: const EdgeInsets.symmetric(horizontal: 9.0),
+                      child: TicketOverviewCard(
+                        title: summary.overview.title,
+                        subtitle: summary.overview.subtitle,
+                        // Категории без обороняемого числа отдают null — кольцо
+                        // рисует пустую дорожку и прочерк вместо выдуманного нуля.
+                        percent: summary.overview.percent,
+                        color: petal.accent(context),
+                      ),
                     ),
                   ],
                 ),
               ),
+              SizedBox(height: 15.h),
               Expanded(
                 child: PetalFlower(
-                  petals: _petals(context, healthPercent),
-                  onPetalTap: (index) => DashboardCategory.all[index].navigate(context, widget.router),
+                  petals: _petals(context),
+                  onPetalTap: (index) =>
+                      DashboardPetal.fromIndex(index).navigate(context, widget.router),
                   onSelectedChanged: (index) {
                     HapticFeedback.selectionClick();
-                    setState(() => _selectedPetal = index);
+                    // Контроллер сам решит, что грузить: новый активный
+                    // лепесток и его соседей, уже загруженное — не трогает.
+                    _petalsController.onPetalChanged(index);
                   },
                   // Из макета: лепесток максимум 148×113, короткая сторона
                   // масштабируется по дизайн-сетке.
                   maxPetalWidth: 113.w,
-                  // Расстояние от носика лепестка до центра иконки. 80 —
-                  // как было при доле 0.46; меньше — иконка ближе к центру
-                  // цветка, больше — к внешнему краю.
+
                   iconDistanceFromTip: 65.h,
                 ),
               ),

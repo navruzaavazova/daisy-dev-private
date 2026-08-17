@@ -60,4 +60,15 @@ enum LocalStorageKey {
   // side, so a lost store can never produce duplicates, just an extra reseed.
   appleHealthSyncState,
   googleFitSyncState,
+
+  // Daily step count above which a day counts toward the dashboard's Health
+  // ring ("active days out of 7"). User-editable; defaults to 7,000. There is
+  // no backend equivalent, so this is the only place the goal exists.
+  healthDailyStepGoal,
+
+  // Step totals for days that have already ended, keyed `yyyy-mm-dd`. The ring
+  // needs seven days and the stats feed has no per-day series, so each day is a
+  // separate request — but a finished day's total never changes, so only the
+  // current day is ever re-fetched. See HealthDayStepsCache.
+  healthDailyStepsCache,
 }

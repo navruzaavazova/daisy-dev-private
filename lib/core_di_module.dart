@@ -194,6 +194,11 @@ class CoreDiModule extends BaseDiModule {
     const TasksDiModule().initModule(getIt);
     const EventsDiModule().initModule(getIt);
     const HomeSummaryDiModule().initModule(getIt);
+    // The flower dashboard is the root screen of the logged-in app, so its
+    // stack lives at the root scope. It borrows the finance and relaxation
+    // stacks, whose own DI modules are screen-scoped — registration there is
+    // guarded, and a route scope opening later shadows it.
+    const DashboardDiModule().initModule(getIt);
     const AiInsightsDiModule().initModule(getIt);
     const ActivitiesDiModule().initModule(getIt);
     const PushNotificationDiModule().initModule(getIt);

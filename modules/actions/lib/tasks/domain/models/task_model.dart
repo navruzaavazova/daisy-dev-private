@@ -11,6 +11,8 @@ class TaskModel {
     this.statusDisplay,
     this.startTime,
     this.endTime,
+    this.dueDate,
+    this.isAllDay = false,
     this.completedAt,
   });
 
@@ -21,6 +23,20 @@ class TaskModel {
   final String? categoryDisplay;
   final DateTime? startTime;
   final DateTime? endTime;
+
+  /// When the task is owed, as distinct from when it is scheduled.
+  ///
+  /// The backend has no due-date column yet, so `TaskMapper` derives this from
+  /// [endTime]. That derivation is deliberately invisible from here: domain
+  /// code reads a real field and stays correct the day the column lands, when
+  /// only the mapper changes.
+  final DateTime? dueDate;
+
+  /// A whole-day block rather than an appointment — the task flow stores an
+  /// undated task as midnight → 23:59:59. Callers should render such a task as
+  /// a date, never as a time, or every one of them reads as "due 23:59".
+  final bool isAllDay;
+
   final String status;
   final String? statusDisplay;
   final bool isVoiceAdded;
@@ -37,6 +53,8 @@ class TaskModel {
     String? categoryDisplay,
     DateTime? startTime,
     DateTime? endTime,
+    DateTime? dueDate,
+    bool? isAllDay,
     String? status,
     String? statusDisplay,
     bool? isVoiceAdded,
@@ -51,6 +69,8 @@ class TaskModel {
         categoryDisplay: categoryDisplay ?? this.categoryDisplay,
         startTime: startTime ?? this.startTime,
         endTime: endTime ?? this.endTime,
+        dueDate: dueDate ?? this.dueDate,
+        isAllDay: isAllDay ?? this.isAllDay,
         status: status ?? this.status,
         statusDisplay: statusDisplay ?? this.statusDisplay,
         isVoiceAdded: isVoiceAdded ?? this.isVoiceAdded,

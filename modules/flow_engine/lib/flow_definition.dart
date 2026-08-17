@@ -11,6 +11,19 @@ abstract class FlowDefinition<D extends FlowData> {
 
   D get initialData;
 
+  /// Applies the flow's defaults to data collected elsewhere.
+  ///
+  /// [initialData] only covers the `start()` path. Data arriving from voice or
+  /// text intent extraction goes through `startWithData`/`seedData` instead, and
+  /// used to replace the initial state outright — silently dropping every
+  /// default the definition declares. A flow whose submitter relies on a default
+  /// then failed only on the preseeded path, and only at the very end.
+  ///
+  /// Override for any field that is required downstream but is *not* collected
+  /// by a step, and express [initialData] in terms of this so the default lives
+  /// in exactly one place. Must leave values the caller supplied untouched.
+  D withDefaults(D preseeded) => preseeded;
+
   D onStepCompleted(FlowStep step, D current, Object payload);
 
   D onStepSkipped(FlowStep step, D current) => current;

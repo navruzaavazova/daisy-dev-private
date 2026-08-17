@@ -41,16 +41,28 @@ class SocialIntent extends IntentResult {
 }
 
 class FinanceIntent extends IntentResult {
-  const FinanceIntent({this.goal, this.budget});
+  const FinanceIntent({this.goal, this.budget, this.targetDate});
 
   final String? goal;
   final double? budget;
 
+  /// The date the user said they want the goal met by, when they said one.
+  ///
+  /// Finance was the only category with no date here, while social, tasks and
+  /// relax all carried one — so "save for an RTX 5070 **by 31 December**" had
+  /// nowhere to put the date and it was dropped on the floor. Null still means
+  /// "the user didn't say"; `FinanceFlowDefinition.withDefaults` supplies the
+  /// fallback, and never overwrites a real answer.
+  final DateTime? targetDate;
+
+  /// Mirrors what the flow's steps collect. The target date is not a step and
+  /// has a default, so it does not gate completeness.
   bool get isComplete => goal != null && budget != null;
 
   FinanceData toFlowData() => FinanceData(
         goal: goal,
         budget: budget,
+        targetDate: targetDate,
         source: InputSource.voice,
       );
 }

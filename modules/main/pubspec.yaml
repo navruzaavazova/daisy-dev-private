@@ -45,6 +45,8 @@ dependencies:
     path: ../flow_engine
   family_relationships:
     path: ../family_relationships
+  finance:
+    path: ../finance
 
 dev_dependencies:
   build_runner: 2.5.4

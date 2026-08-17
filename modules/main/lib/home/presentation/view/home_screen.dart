@@ -87,13 +87,9 @@ class _HomeScreenState extends State<HomeScreen> {
     ]);
   }
 
-  ({DateTime start, DateTime end}) get _thisWeek {
-    final now = DateTime.now();
-    final today = DateTime(now.year, now.month, now.day);
-    final monday = today.subtract(Duration(days: now.weekday - 1));
-    final sunday = DateTime(monday.year, monday.month, monday.day + 6, 23, 59, 59);
-    return (start: monday, end: sunday);
-  }
+  /// Единый на приложение расчёт недели (пн–вс). Раньше здесь лежала своя копия
+  /// этой арифметики — третья в кодовой базе.
+  DayWindow get _thisWeek => DashboardWindows.week(DateTime.now());
 
   void _loadCategoryStats() {
     final week = _thisWeek;
@@ -147,30 +143,23 @@ class _HomeScreenState extends State<HomeScreen> {
     );
   }
 
+  /// Читает через тот же use case, что и лепесток «Финансы» на дашборде, вместо
+  /// собственного запроса к `Endpoints.financeGoals` с разбором `Map` руками.
+  /// Числа те же — считались они и раньше одинаково, просто в двух местах.
   Future<void> _loadFinanceProgress() async {
-    try {
-      final res = await GetIt.I<ApiService>().get<Map<String, dynamic>>(
-        Endpoints.financeGoals,
-        params: const {'is_active': true, 'page': 1, 'page_size': 50},
-        parser: ObjectParser<Map<String, dynamic>>((json) => json),
-      );
-      final data = res['data'] as Map<String, dynamic>? ?? const {};
-      final results = (data['results'] as List?) ?? const [];
-      var saved = 0.0;
-      var target = 0.0;
-      for (final r in results.whereType<Map<String, dynamic>>()) {
-        saved += _toDouble(r['current_amount']);
-        target += _toDouble(r['target_amount']);
-      }
-      if (!mounted) return;
-      setState(() {
-        _financeGoalCount = results.length;
-        _financePercent = target > 0 ? ((saved / target) * 100).clamp(0, 100).toDouble() : 0;
-        _financeLeft = (target - saved).clamp(0, double.infinity).toDouble();
-      });
-    } catch (_) {
-      // Leave the tile at its last-known values on a fetch miss.
-    }
+    final result = await GetIt.I<GetFinanceSummaryUseCase>()(DateTime.now());
+    if (!mounted) return;
+    result.fold(
+      // Плитка остаётся на последних известных значениях — как и было.
+      onFailure: (_) {},
+      onSuccess: (summary) {
+        setState(() {
+          _financeGoalCount = summary.goalCount;
+          _financePercent = summary.percent;
+          _financeLeft = summary.left;
+        });
+      },
+    );
   }
 
   Future<void> _loadRelaxProgress() async {
@@ -204,11 +193,6 @@ class _HomeScreenState extends State<HomeScreen> {
         });
       },
     );
-  }
-
-  static double _toDouble(Object? v) {
-    if (v is num) return v.toDouble();
-    return double.tryParse(v?.toString() ?? '') ?? 0;
   }
 
   Future<void> _loadFamilyMeetups() async {
@@ -312,20 +296,6 @@ class _HomeScreenState extends State<HomeScreen> {
     final profile = context.watch<GetProfileInfoBloc>().state.profile;
     final profilePhoto = profile?.profilePicture ?? '';
 
-    // The header greeting is the entry point to the AI summary page. Prefer the
-    // model's warm greeting once it's caught up to the current snapshot;
-    // otherwise the deterministic time-of-day greeting.
-    final summaryState = context.watch<HomeSummaryBloc>().state;
-    final aiResult = summaryState.result;
-    final aiSnapshot = summaryState.snapshot;
-    final aiGreetingCurrent = aiResult != null &&
-        aiSnapshot != null &&
-        aiResult.matches(aiSnapshot.contentHash, timeBucketOf(now));
-    final greeting = greetingLead(
-      aiGreetingCurrent ? aiResult.greeting : greetingFor(now),
-      now,
-    );
-
     final categoryStats =
         context.watch<CategoryStatsBloc>().state.categoryStats ?? const <CategoryStatsResponseModel>[];
     final healthStat = _statFor(categoryStats, ['health', 'sport']);
@@ -419,30 +389,13 @@ class _HomeScreenState extends State<HomeScreen> {
                               ),
                               SizedBox(width: 12.w),
                               // The AI day-summary moved to its own page; the
-                              // greeting is now the tappable entry point to it.
+                              // greeting is the tappable entry point to it. Same
+                              // widget as on the flower dashboard — it picks the
+                              // greeting itself, so the rule lives in one place.
                               Expanded(
-                                child: GestureDetector(
-                                  behavior: HitTestBehavior.opaque,
-                                  onTap: () => widget.router
-                                      .navigateToAiSummary(context),
-                                  // Bold, underlined greeting — the tap target
-                                  // for the AI summary page. FittedBox keeps it
-                                  // on one line, scaling down only if needed.
-                                  child: FittedBox(
-                                    fit: BoxFit.scaleDown,
-                                    alignment: Alignment.centerRight,
-                                    child: Text(
-                                      greeting,
-                                      maxLines: 1,
-                                      style: textStyle.heading.cDSBHead30
-                                          .copyWith(
-                                        color: color.textColors.textBlack,
-                                        decoration: TextDecoration.underline,
-                                        decorationColor:
-                                            color.textColors.textBlack,
-                                      ),
-                                    ),
-                                  ),
+                                child: AiSummaryEntry(
+                                  onTap: () =>
+                                      widget.router.navigateToAiSummary(context),
                                 ),
                               ),
                             ],

@@ -2,6 +2,7 @@ import 'package:flow_engine/category_id.dart';
 import 'package:flow_engine/features/finance/finance_flow_data.dart';
 import 'package:flow_engine/flow_definition.dart';
 import 'package:flow_engine/flow_step.dart';
+import 'package:flutter/foundation.dart' show visibleForTesting;
 
 class GoalStep extends FlowStep {
   const GoalStep() : super(id: 'finance.goal');
@@ -27,12 +28,45 @@ class FinanceFlowDefinition extends FlowDefinition<FinanceData> {
         BudgetStep(),
       ];
 
-  /// Target date defaults to today (editable via the goal step's chip), so it
-  /// is always present. Not const — it reads the current day.
+  /// Target date is always present, defaulted here and editable via the goal
+  /// step's chip. Not const — it reads the current day.
   @override
-  FinanceData get initialData {
-    final now = DateTime.now();
-    return FinanceData(targetDate: DateTime(now.year, now.month, now.day));
+  FinanceData get initialData => withDefaults(const FinanceData());
+
+  /// The target date is required by the submitter but is **not** a step — it
+  /// rides along on the goal step's date chip. So a flow that skips the goal
+  /// step never sets it, which is exactly what happens when voice extraction
+  /// preseeds the goal: the confirm sheet showed "Not set" and the submitter
+  /// then threw `StateError`.
+  ///
+  /// Defined here rather than only in [initialData] so both entry points —
+  /// `start()` and `startWithData()`/`seedData()` — get the same default.
+  ///
+  /// One month out, not today. "Save $11,000 by today" is never what anyone
+  /// means, and the value is not hidden: the confirm sheet shows the date and
+  /// routes edits back to the goal step, so an assumption the user can see and
+  /// correct beats an extra step on the say-it-all-at-once path.
+  @override
+  FinanceData withDefaults(FinanceData preseeded) {
+    if (preseeded.targetDate != null) return preseeded;
+    return preseeded.copyWith(targetDate: oneMonthFrom(DateTime.now()));
+  }
+
+  /// Same day next month, clamped to that month's length.
+  ///
+  /// `DateTime(y, m + 1, 31)` silently rolls over — 31 January would land on
+  /// 3 March rather than reading as "a month later". Clamping keeps it at
+  /// 28 February.
+  ///
+  /// Exposed so the edge cases can be tested against fixed dates instead of
+  /// against a copy of this arithmetic, which would agree with a bug in it.
+  @visibleForTesting
+  static DateTime oneMonthFrom(DateTime now) {
+    final year = now.month == 12 ? now.year + 1 : now.year;
+    final month = now.month == 12 ? 1 : now.month + 1;
+    // Day 0 of the following month is the last day of `month`.
+    final lastDayOfMonth = DateTime(year, month + 1, 0).day;
+    return DateTime(year, month, now.day.clamp(1, lastDayOfMonth));
   }
 
   @override

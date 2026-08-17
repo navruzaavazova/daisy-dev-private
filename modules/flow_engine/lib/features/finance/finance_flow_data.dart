@@ -29,8 +29,9 @@ class FinanceData extends FlowData {
   /// Target amount for the goal. Maps to `target_amount`.
   final double? budget;
 
-  /// The date the user wants to reach the goal by. Defaults to today (set in
-  /// the definition's [initialData]) and is always present. Maps to
+  /// The date the user wants to reach the goal by. Always present in practice:
+  /// `FinanceFlowDefinition.withDefaults` fills it a month out when the caller
+  /// supplies nothing, on both the keyboard and the voice path. Maps to
   /// `target_date`.
   final DateTime? targetDate;
 
