@@ -83,7 +83,7 @@ class _ReportScreenState extends State<ReportScreen> {
 
         // Новый макет отчётов. Старый экран с данными и PDF-экспортом жив в
         // [ReportContent] — вернуть его можно заменой одной этой строки.
-        if (!state.plan.isPro) return ReportsOverviewScreen(router: widget.router);
+        if (state.plan.isPro) return ReportsOverviewScreen(router: widget.router);
 
         _maybeShowUnlockSheet(state.plan);
 
@@ -92,7 +92,7 @@ class _ReportScreenState extends State<ReportScreen> {
         final hadAccess = state.plan.hadAccess;
 
         return Scaffold(
-          backgroundColor: hadAccess ? color.bgColors.bgDeepJungleGreen : color.bgColors.bgWhite,
+          backgroundColor: hadAccess ? color.bgColors.bgSub : color.bgColors.bgWhite,
           appBar: MainTopBar(
             title: locale.reportsTitle,
             icon: Padding(

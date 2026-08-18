@@ -28,9 +28,7 @@ class _ReportsOverviewScreenState extends State<ReportsOverviewScreen> {
   }
 
   void _fetch(ReportPeriod period) {
-    context
-        .read<ReportsOverviewBloc>()
-        .add(FetchReportsOverviewEvent(period: period));
+    context.read<ReportsOverviewBloc>().add(FetchReportsOverviewEvent(period: period));
   }
 
   @override
@@ -56,8 +54,11 @@ class _ReportsOverviewScreenState extends State<ReportsOverviewScreen> {
           title: locale.reportsTitle,
           onBackPressed: () => widget.router.back(context),
           icon: Padding(
-            padding: const EdgeInsets.all(14.5),
-            child: icon.icShare.svg(height: 24.h, width: 24.w),
+            padding: EdgeInsets.symmetric(horizontal: 15.5.w, vertical: 15.5.h),
+            child: icon.icShare.svg(
+              height: 22.h,
+              width: 22.w,
+            ),
           ),
         ),
         body: SingleChildScrollView(
@@ -70,8 +71,7 @@ class _ReportsOverviewScreenState extends State<ReportsOverviewScreen> {
               OverviewSegmentedControl(
                 segments: [locale.overall, locale.weekly, locale.monthly],
                 initialIndex: _initialPeriod.segmentIndex,
-                onSegmentChosen: (index) =>
-                    _fetch(ReportPeriod.fromSegmentIndex(index)),
+                onSegmentChosen: (index) => _fetch(ReportPeriod.fromSegmentIndex(index)),
               ),
               SizedBox(height: 20.h),
               BlocBuilder<ReportsOverviewBloc, ReportsOverviewState>(

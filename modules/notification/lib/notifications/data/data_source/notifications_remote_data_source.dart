@@ -20,7 +20,7 @@ class NotificationsRemoteDataSource {
   }
 
   Future<MarkReadResponse> markAsRead({required String notificationId}) async {
-    return _apiService.post(
+    return _apiService.patch(
       Endpoints.notificationRead(notificationId),
       parser: ObjectParser(
         MarkReadResponse.fromJson,
