@@ -32,7 +32,7 @@ class WorkOverviewSection extends StatelessWidget {
               decimals: 2,
             ),
             bgColor: color.containerColors.mint200,
-            icon: icon.icComplete.svg(
+            icon: icon.icDoneNew.svg(
               color: color.bgColors.bgBlack
             ),
           ),
@@ -43,7 +43,7 @@ class WorkOverviewSection extends StatelessWidget {
             // «/ 80» — приписка к ней.
             unit: '/ ${OverviewFormatters.number(work?.completedCount)}',
             bgColor: color.button.orangeDash,
-            icon: icon.icBlood.svg(),
+            icon: icon.loading.svg(),
           ),
         ),
       ],

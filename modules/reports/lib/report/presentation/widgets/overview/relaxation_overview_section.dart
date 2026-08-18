@@ -96,7 +96,9 @@ class RelaxationOverviewSection extends StatelessWidget {
             value: OverviewFormatters.compactNumber(relaxation?.activeHours),
             unit: locale.unitHour,
             bgColor: color.containerColors.sky,
-            icon: icon.icRunning.svg(),
+            icon: icon.walkIcon.svg(
+              color: color.bgColors.bgBlack
+            ),
           ),
         ),
         SizedBox(height: 12.h),
@@ -117,7 +119,7 @@ class RelaxationOverviewSection extends StatelessWidget {
             ),
             unit: locale.unitMins,
             bgColor: color.containerColors.sage,
-            icon: icon.icBlood.svg(),
+            icon: icon.book.svg(),
           ),
         ),
       ],
