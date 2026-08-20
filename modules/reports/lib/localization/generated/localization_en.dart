@@ -156,6 +156,23 @@ class L10nEn extends L10n {
   String get hobbies => 'Hobbies';
 
   @override
+  String get finance => 'Finance';
+
+  @override
+  String get savedAmount => 'Saved';
+
+  @override
+  String get targetAmount => 'Target';
+
+  @override
+  String get goals => 'Goals';
+
+  @override
+  String goalDue(String date) {
+    return 'due $date';
+  }
+
+  @override
   String get relationships => 'Relationships';
 
   @override

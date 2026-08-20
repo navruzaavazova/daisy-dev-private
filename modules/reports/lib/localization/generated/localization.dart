@@ -376,6 +376,36 @@ abstract class L10n {
   /// **'Hobbies'**
   String get hobbies;
 
+  /// No description provided for @finance.
+  ///
+  /// In en, this message translates to:
+  /// **'Finance'**
+  String get finance;
+
+  /// No description provided for @savedAmount.
+  ///
+  /// In en, this message translates to:
+  /// **'Saved'**
+  String get savedAmount;
+
+  /// No description provided for @targetAmount.
+  ///
+  /// In en, this message translates to:
+  /// **'Target'**
+  String get targetAmount;
+
+  /// No description provided for @goals.
+  ///
+  /// In en, this message translates to:
+  /// **'Goals'**
+  String get goals;
+
+  /// No description provided for @goalDue.
+  ///
+  /// In en, this message translates to:
+  /// **'due {date}'**
+  String goalDue(String date);
+
   /// No description provided for @relationships.
   ///
   /// In en, this message translates to:

@@ -1,3 +1,4 @@
+import 'package:intl/intl.dart';
 import 'package:reports/reports.dart';
 
 /// Форматирование цифр отчёта под макет.
@@ -24,6 +25,20 @@ abstract final class OverviewFormatters {
     if (value == null) return placeholder;
 
     return _trimTrailingZeros(value.toStringAsFixed(maxDecimals));
+  }
+
+  /// Сумма с разделителем разрядов и валютой: `3500` → `$3,500`.
+  ///
+  /// Символ валюты параметром и с дефолтом: в ответе `finance` валюты нет, и
+  /// когда она там появится (или приедет из профиля), менять придётся только
+  /// вызовы, а не форматтер.
+  ///
+  /// Дробную часть отбрасываем — в отчёте важен порядок суммы, а не центы.
+  static String money(num? value, {String symbol = r'$'}) {
+    if (value == null) return placeholder;
+
+    return NumberFormat.currency(symbol: symbol, decimalDigits: 0)
+        .format(value);
   }
 
   /// Дельта со знаком: `+25`, `-3`. Ноль остаётся без плюса.

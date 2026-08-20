@@ -1,5 +1,7 @@
 export 'family_card.dart';
 export 'family_overview_section.dart';
+export 'finance_goal_card.dart';
+export 'finance_overview_section.dart';
 export 'health_card.dart';
 export 'health_overview_section.dart';
 export 'health_score_card.dart';

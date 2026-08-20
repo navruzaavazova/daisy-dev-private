@@ -35,9 +35,28 @@ FamilyGroupModel _group(int id, String name, {String icon = 'family'}) {
   );
 }
 
+FinanceGoalModel _goal(
+  int id,
+  String title, {
+  double progress = 19.17,
+  bool isActive = true,
+}) {
+  return FinanceGoalModel(
+    id: id,
+    title: title,
+    goalType: 'saving',
+    isActive: isActive,
+    targetAmount: 12000,
+    currentAmount: 2300,
+    progressPercentage: progress,
+    targetDate: DateTime(2026, 8, 4),
+  );
+}
+
 /// Заполненный отчёт «как с бэка».
 ReportsOverviewModel _filledReport({
   List<FamilyGroupModel> groups = const [],
+  List<FinanceGoalModel> financeGoals = const [],
   RecentInteractionModel? recentInteraction,
 }) {
   return ReportsOverviewModel(
@@ -75,7 +94,13 @@ ReportsOverviewModel _filledReport({
       recentInteraction: recentInteraction,
       groups: groups,
     ),
-    finance: const FinanceReportModel(goals: []),
+    finance: FinanceReportModel(
+      totalTargetAmount: 16000,
+      totalCurrentAmount: 3500,
+      overallProgressPercentage: 24.58,
+      accumulatedToTargetRatio: 21.88,
+      goals: financeGoals,
+    ),
   );
 }
 
@@ -98,6 +123,7 @@ void main() {
       HealthOverviewSection(),
       RelaxationOverviewSection(),
       FamilyOverviewSection(),
+      FinanceOverviewSection(),
     ];
 
     for (final section in sections) {
@@ -139,8 +165,8 @@ void main() {
     );
     await tester.pump();
 
-    // Бэкенд ни overall_health_percentage, ни drink_water пока не считает —
-    // отсюда ровно два плейсхолдера при живых калориях.
+    // overall_health_percentage бэкенд не считает, шаги в этой фикстуре не
+    // заданы — отсюда ровно два плейсхолдера при живых калориях.
     expect(find.text(OverviewFormatters.placeholder), findsNWidgets(2));
     expect(find.text('1450'), findsOneWidget);
     expect(tester.takeException(), isNull);
@@ -234,6 +260,52 @@ void main() {
     );
     await tester.pump();
 
+    expect(tester.takeException(), isNull);
+  });
+
+  testWidgets('finance: суммы форматируются с разрядами и валютой',
+      (tester) async {
+    await tester.pumpWidget(
+      _host(FinanceOverviewSection(finance: _filledReport().finance)),
+    );
+    await tester.pump();
+
+    expect(find.text(r'$3,500'), findsOneWidget);
+    expect(find.text(r'$16,000'), findsOneWidget);
+    // Средний прогресс по целям — в шапке.
+    expect(find.text('25'), findsOneWidget);
+  });
+
+  testWidgets('finance без целей прячет блок Goals', (tester) async {
+    await tester.pumpWidget(
+      _host(FinanceOverviewSection(finance: _filledReport().finance)),
+    );
+    await tester.pump();
+
+    expect(find.text('Goals'), findsNothing);
+    expect(find.byType(FinanceGoalCard), findsNothing);
+  });
+
+  testWidgets('finance рисует по строке на каждую цель', (tester) async {
+    final report = _filledReport(
+      financeGoals: [
+        _goal(11, 'I want to buy new house.'),
+        _goal(10, 'I want to buy laptop with 4000 price.', progress: 30),
+        _goal(9, 'Closed one', isActive: false),
+      ],
+    );
+
+    await tester.pumpWidget(
+      _host(FinanceOverviewSection(finance: report.finance)),
+    );
+    await tester.pump();
+
+    expect(find.byType(FinanceGoalCard), findsNWidgets(3));
+    expect(find.text('Goals'), findsOneWidget);
+    // Длинное название целиком помещается в строку во всю ширину.
+    expect(find.text('I want to buy laptop with 4000 price.'), findsOneWidget);
+    expect(find.text(r'$2,300 / $12,000'), findsNWidgets(3));
+    expect(find.text('due 4 Aug'), findsNWidgets(3));
     expect(tester.takeException(), isNull);
   });
 }

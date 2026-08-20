@@ -154,6 +154,8 @@ class _Sections extends StatelessWidget {
         ),
         SizedBox(height: _sectionGap.h),
         FamilyOverviewSection(family: report?.family),
+        SizedBox(height: _sectionGap.h),
+        FinanceOverviewSection(finance: report?.finance),
       ],
     );
   }

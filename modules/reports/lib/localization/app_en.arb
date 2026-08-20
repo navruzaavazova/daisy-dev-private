@@ -58,6 +58,17 @@
   "dailyActivities": "Daily Activities",
   "hobbies": "Hobbies",
 
+  "finance": "Finance",
+  "savedAmount": "Saved",
+  "targetAmount": "Target",
+  "goals": "Goals",
+  "goalDue": "due {date}",
+  "@goalDue": {
+    "placeholders": {
+      "date": { "type": "String" }
+    }
+  },
+
   "relationships": "Relationships",
   "recentInteraction": "Recent Interaction",
   "parents": "Parents",
