@@ -13,6 +13,7 @@ class ReportsOverviewDto {
     this.health,
     this.relaxation,
     this.familyRelationships,
+    this.finance,
   });
 
   factory ReportsOverviewDto.fromJson(Map<String, dynamic> json) =>
@@ -25,6 +26,7 @@ class ReportsOverviewDto {
   final HealthReportDto? health;
   final RelaxationReportDto? relaxation;
   final FamilyRelationshipsDto? familyRelationships;
+  final FinanceReportDto? finance;
 }
 
 // {
@@ -34,5 +36,6 @@ class ReportsOverviewDto {
 //   "work": { ... },
 //   "health": { ... },
 //   "relaxation": { ... },
-//   "family_relationships": { ... }
+//   "family_relationships": { ... },
+//   "finance": { ... }
 // }

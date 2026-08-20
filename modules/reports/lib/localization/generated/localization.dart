@@ -286,11 +286,11 @@ abstract class L10n {
   /// **'Overall Health'**
   String get overallHealth;
 
-  /// No description provided for @drinkWater.
+  /// No description provided for @steps.
   ///
   /// In en, this message translates to:
-  /// **'Drink Water'**
-  String get drinkWater;
+  /// **'Steps'**
+  String get steps;
 
   /// No description provided for @pending.
   ///

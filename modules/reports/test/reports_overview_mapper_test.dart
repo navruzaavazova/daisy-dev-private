@@ -30,7 +30,7 @@ Map<String, dynamic> _fullPayload() => {
               'body_battery_pct': null,
             },
           ],
-          'drink_water': null,
+          'steps': 8432,
           'calories_today': 1450.0,
         },
         'relaxation': {
@@ -77,6 +77,34 @@ Map<String, dynamic> _fullPayload() => {
             },
           ],
         },
+        'finance': {
+          'total_target_amount': 16000.0,
+          'total_current_amount': 3500.0,
+          'overall_progress_percentage': 24.58,
+          'accumulated_to_target_ratio': 21.88,
+          'goals': [
+            {
+              'id': 11,
+              'title': 'I want to buy new house.',
+              'goal_type': 'saving',
+              'target_amount': 12000.0,
+              'current_amount': 2300.0,
+              'progress_percentage': 19.17,
+              'is_active': true,
+              'target_date': '2026-08-04',
+            },
+            {
+              'id': 10,
+              'title': 'I want to buy laptop with 4000 price.',
+              'goal_type': 'saving',
+              'target_amount': 4000.0,
+              'current_amount': 1200.0,
+              'progress_percentage': 30.0,
+              'is_active': true,
+              'target_date': '2026-08-04',
+            },
+          ],
+        },
       },
     };
 
@@ -97,7 +125,7 @@ Map<String, dynamic> _emptyPayload() => {
         'health': {
           'overall_health_percentage': null,
           'health_history': null,
-          'drink_water': null,
+          'steps': null,
           'calories_today': null,
         },
         'relaxation': {
@@ -115,6 +143,13 @@ Map<String, dynamic> _emptyPayload() => {
           'overall_family_relationships_percentage': null,
           'recent_interaction': null,
           'groups': <dynamic>[],
+        },
+        'finance': {
+          'total_target_amount': null,
+          'total_current_amount': null,
+          'overall_progress_percentage': null,
+          'accumulated_to_target_ratio': null,
+          'goals': <dynamic>[],
         },
       },
     };
@@ -149,9 +184,9 @@ void main() {
       expect(report.health.history.last.value, isNull);
 
       expect(report.health.caloriesToday, 1450.0);
-      // Бэкенд эти две фичи пока не считает.
+      expect(report.health.steps, 8432);
+      // Общий процент здоровья бэкенд пока не считает.
       expect(report.health.overallHealthPercentage, isNull);
-      expect(report.health.drinkWater, isNull);
     });
 
     test('точка истории усредняет только непустые метрики', () {
@@ -182,6 +217,29 @@ void main() {
       expect(family.groups.single.name, 'Family');
       expect(family.groups.single.interactionScore, 80);
       expect(family.recentInteraction?.personDisplayName, 'Mom');
+    });
+
+    test('finance: суммы и цели', () {
+      final finance = report.finance;
+
+      expect(finance.totalTargetAmount, 16000.0);
+      expect(finance.totalCurrentAmount, 3500.0);
+      expect(finance.overallProgressPercentage, 24.58);
+      // Бэкенд считает это отношение отдельно — оно не обязано совпадать с
+      // общим прогрессом.
+      expect(finance.accumulatedToTargetRatio, 21.88);
+      expect(finance.goals, hasLength(2));
+
+      final goal = finance.goals.first;
+      expect(goal.id, 11);
+      expect(goal.title, 'I want to buy new house.');
+      expect(goal.goalType, 'saving');
+      expect(goal.targetAmount, 12000.0);
+      expect(goal.currentAmount, 2300.0);
+      expect(goal.progressPercentage, 19.17);
+      expect(goal.isActive, isTrue);
+      // Срок цели — календарная дата, без времени и без сдвига в UTC.
+      expect(goal.targetDate, DateTime(2026, 8, 4));
     });
 
     test('UTC-инстанты переводятся в локальное время', () {
@@ -216,6 +274,7 @@ void main() {
       expect(report.health.history, isEmpty);
       expect(report.relaxation.trend, isEmpty);
       expect(report.family.groups, isEmpty);
+      expect(report.finance.goals, isEmpty);
     });
 
     test('отсутствующие метрики остаются null', () {
@@ -223,6 +282,10 @@ void main() {
       expect(report.relaxation.savedHoursChangePercentage, isNull);
       expect(report.family.overallPercentage, isNull);
       expect(report.family.recentInteraction, isNull);
+      expect(report.health.steps, isNull);
+      // Суммы именно null, а не нули: «целей нет» и «накоплено 0» — разное.
+      expect(report.finance.totalTargetAmount, isNull);
+      expect(report.finance.totalCurrentAmount, isNull);
     });
   });
 
@@ -246,6 +309,43 @@ void main() {
       expect(report.health.history, isEmpty);
       expect(report.relaxation.savedHours, isNull);
       expect(report.family.groups, isEmpty);
+      expect(report.finance.goals, isEmpty);
+    });
+
+    test('цель без названия не попадает в список', () {
+      final payload = _fullPayload();
+      final finance =
+          (payload['data'] as Map<String, dynamic>)['finance'] as Map<String, dynamic>;
+      finance['goals'] = [
+        {'id': 1, 'title': null, 'target_amount': 100},
+        {'id': 2, 'title': 'Laptop', 'target_amount': 4000},
+      ];
+
+      final goals = _parse(payload).finance.goals;
+
+      expect(goals, hasLength(1));
+      expect(goals.single.title, 'Laptop');
+    });
+
+    test('цель без is_active считается активной', () {
+      final payload = _fullPayload();
+      final finance =
+          (payload['data'] as Map<String, dynamic>)['finance'] as Map<String, dynamic>;
+      finance['goals'] = [
+        {'id': 1, 'title': 'Laptop'},
+      ];
+
+      // Прятать цель из-за недосказанности бэкенда хуже, чем показать лишнюю.
+      expect(_parse(payload).finance.goals.single.isActive, isTrue);
+    });
+
+    test('шаги приходят дробным числом', () {
+      final payload = _fullPayload();
+      final health =
+          (payload['data'] as Map<String, dynamic>)['health'] as Map<String, dynamic>;
+      health['steps'] = 8432.0;
+
+      expect(_parse(payload).health.steps, 8432);
     });
 
     test('группа без имени не попадает в список', () {

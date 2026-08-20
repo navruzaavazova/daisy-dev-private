@@ -8,7 +8,7 @@ class HealthReportDto {
   const HealthReportDto({
     this.overallHealthPercentage,
     this.healthHistory,
-    this.drinkWater,
+    this.steps,
     this.caloriesToday,
   });
 
@@ -17,13 +17,15 @@ class HealthReportDto {
 
   final num? overallHealthPercentage;
   final List<HealthHistoryPointDto>? healthHistory;
-  final num? drinkWater;
+
+  /// Шаги за сегодня. `num`, а не `int`: бэкенд может прислать и `8432.0`.
+  final num? steps;
   final num? caloriesToday;
 }
 
 // "health": {
 //   "overall_health_percentage": null,
 //   "health_history": [ { ... } ],
-//   "drink_water": null,
+//   "steps": 8432,
 //   "calories_today": 1450.0
 // }

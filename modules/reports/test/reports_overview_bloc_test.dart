@@ -48,6 +48,7 @@ ReportsOverviewModel _report(ReportPeriod period, {int planned = 3}) {
     health: const HealthReportModel(history: []),
     relaxation: const RelaxationReportModel(trend: []),
     family: const FamilyRelationshipsModel(groups: []),
+    finance: const FinanceReportModel(goals: []),
   );
 }
 

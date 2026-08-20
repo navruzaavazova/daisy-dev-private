@@ -25,6 +25,9 @@ ReportsOverviewDto _$ReportsOverviewDtoFromJson(Map<String, dynamic> json) =>
           ? null
           : FamilyRelationshipsDto.fromJson(
               json['family_relationships'] as Map<String, dynamic>),
+      finance: json['finance'] == null
+          ? null
+          : FinanceReportDto.fromJson(json['finance'] as Map<String, dynamic>),
     );
 
 Map<String, dynamic> _$ReportsOverviewDtoToJson(ReportsOverviewDto instance) =>
@@ -36,4 +39,5 @@ Map<String, dynamic> _$ReportsOverviewDtoToJson(ReportsOverviewDto instance) =>
       'health': instance.health,
       'relaxation': instance.relaxation,
       'family_relationships': instance.familyRelationships,
+      'finance': instance.finance,
     };

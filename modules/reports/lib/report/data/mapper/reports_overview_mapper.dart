@@ -18,6 +18,7 @@ extension ReportsOverviewMapper on ReportsOverviewDto {
       health: health.toEntity(),
       relaxation: relaxation.toEntity(),
       family: familyRelationships.toEntity(),
+      finance: finance.toEntity(),
     );
   }
 }
@@ -36,7 +37,9 @@ extension HealthReportMapper on HealthReportDto? {
   HealthReportModel toEntity() {
     return HealthReportModel(
       overallHealthPercentage: this?.overallHealthPercentage?.toDouble(),
-      drinkWater: this?.drinkWater?.toDouble(),
+      // `toInt`, а не приведение: шаги приходят числом, но не обязательно
+      // целым — `8432.0` в JSON так же валиден, как `8432`.
+      steps: this?.steps?.toInt(),
       caloriesToday: this?.caloriesToday?.toDouble(),
       history: this
               ?.healthHistory
@@ -148,6 +151,46 @@ extension RecentInteractionMapper on RecentInteractionDto {
       occurredAt: occurred.toLocal(),
       personId: personId,
       personDisplayName: personDisplayName,
+    );
+  }
+}
+
+extension FinanceReportMapper on FinanceReportDto? {
+  FinanceReportModel toEntity() {
+    return FinanceReportModel(
+      totalTargetAmount: this?.totalTargetAmount?.toDouble(),
+      totalCurrentAmount: this?.totalCurrentAmount?.toDouble(),
+      overallProgressPercentage: this?.overallProgressPercentage?.toDouble(),
+      accumulatedToTargetRatio: this?.accumulatedToTargetRatio?.toDouble(),
+      goals: this
+              ?.goals
+              ?.map((e) => e.toEntity())
+              .whereType<FinanceGoalModel>()
+              .toList() ??
+          const [],
+    );
+  }
+}
+
+extension FinanceGoalMapper on FinanceGoalDto {
+  /// `null`, когда у цели нет id или названия: безымянная строка в списке
+  /// накоплений бесполезна — по ней ни перейти, ни понять, о чём она.
+  FinanceGoalModel? toEntity() {
+    final int? goalId = id;
+    final String? goalTitle = title;
+    if (goalId == null || goalTitle == null || goalTitle.isEmpty) return null;
+
+    return FinanceGoalModel(
+      id: goalId,
+      title: goalTitle,
+      goalType: goalType ?? '',
+      targetAmount: targetAmount?.toDouble(),
+      currentAmount: currentAmount?.toDouble(),
+      progressPercentage: progressPercentage?.toDouble(),
+      // Отсутствие флага трактуем как «цель активна»: скрывать цель из-за
+      // недосказанности бэкенда хуже, чем показать лишнюю.
+      isActive: isActive ?? true,
+      targetDate: _parseDate(targetDate),
     );
   }
 }

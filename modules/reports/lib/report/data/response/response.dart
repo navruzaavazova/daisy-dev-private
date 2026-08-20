@@ -1,5 +1,7 @@
 export 'family_group_dto.dart';
 export 'family_relationships_dto.dart';
+export 'finance_goal_dto.dart';
+export 'finance_report_dto.dart';
 export 'health_history_point_dto.dart';
 export 'health_report_dto.dart';
 export 'recent_interaction_dto.dart';

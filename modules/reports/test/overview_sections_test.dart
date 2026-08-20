@@ -75,6 +75,7 @@ ReportsOverviewModel _filledReport({
       recentInteraction: recentInteraction,
       groups: groups,
     ),
+    finance: const FinanceReportModel(goals: []),
   );
 }
 

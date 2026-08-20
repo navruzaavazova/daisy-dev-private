@@ -109,7 +109,7 @@ class L10nEn extends L10n {
   String get overallHealth => 'Overall Health';
 
   @override
-  String get drinkWater => 'Drink Water';
+  String get steps => 'Steps';
 
   @override
   String get pending => 'Pending';

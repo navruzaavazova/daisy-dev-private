@@ -32,11 +32,9 @@ class HealthOverviewSection extends StatelessWidget {
         SizedBox(height: 12.h),
         OverviewStatRow(
           left: HealthCard(
-            title: locale.drinkWater,
-            // Вода на бэкенде тоже не реализована — на то и `pending` в
-            // юните, иначе ноль читался бы как «сегодня не пил».
-            value: OverviewFormatters.number(health?.drinkWater, decimals: 1),
-            unit: locale.pending,
+            title: locale.steps,
+            // Шаги за сегодня — как и калории рядом, не за выбранный период.
+            value: OverviewFormatters.number(health?.steps),
             bgColor: color.containerColors.lavender,
             icon: icon.icBlood.svg(),
           ),

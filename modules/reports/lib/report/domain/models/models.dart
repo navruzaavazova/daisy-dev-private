@@ -1,6 +1,8 @@
 export 'create_report_use_case_params.dart';
 export 'family_group_model.dart';
 export 'family_relationships_model.dart';
+export 'finance_goal_model.dart';
+export 'finance_report_model.dart';
 export 'health_history_point_model.dart';
 export 'health_report_model.dart';
 export 'recent_interaction_model.dart';

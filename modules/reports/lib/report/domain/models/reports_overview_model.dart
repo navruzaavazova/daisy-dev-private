@@ -11,6 +11,7 @@ class ReportsOverviewModel {
     required this.health,
     required this.relaxation,
     required this.family,
+    required this.finance,
     this.startDate,
     this.endDate,
   });
@@ -25,4 +26,5 @@ class ReportsOverviewModel {
   final HealthReportModel health;
   final RelaxationReportModel relaxation;
   final FamilyRelationshipsModel family;
+  final FinanceReportModel finance;
 }

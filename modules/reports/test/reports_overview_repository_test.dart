@@ -54,7 +54,7 @@ void main() {
   });
 
   group('пропущенные поля переживаются', () {
-    test('нет drink_water — соседние метрики не страдают', () async {
+    test('нет steps — соседние метрики не страдают', () async {
       final report = await _load(
         _envelope(const {
           'period': 'weekly',
@@ -62,7 +62,7 @@ void main() {
         }),
       );
 
-      expect(report.health.drinkWater, isNull);
+      expect(report.health.steps, isNull);
       expect(report.health.caloriesToday, 1450.0);
     });
 

@@ -13,7 +13,7 @@ HealthReportDto _$HealthReportDtoFromJson(Map<String, dynamic> json) =>
           ?.map(
               (e) => HealthHistoryPointDto.fromJson(e as Map<String, dynamic>))
           .toList(),
-      drinkWater: json['drink_water'] as num?,
+      steps: json['steps'] as num?,
       caloriesToday: json['calories_today'] as num?,
     );
 
@@ -21,6 +21,6 @@ Map<String, dynamic> _$HealthReportDtoToJson(HealthReportDto instance) =>
     <String, dynamic>{
       'overall_health_percentage': instance.overallHealthPercentage,
       'health_history': instance.healthHistory,
-      'drink_water': instance.drinkWater,
+      'steps': instance.steps,
       'calories_today': instance.caloriesToday,
     };
