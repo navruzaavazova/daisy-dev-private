@@ -74,6 +74,9 @@ class $AssetsIconsGen {
   SvgGenImage get backWelcomeImage =>
       const SvgGenImage('assets/icons/back_welcome_image.svg');
 
+  /// File path: assets/icons/book.svg
+  SvgGenImage get book => const SvgGenImage('assets/icons/book.svg');
+
   /// File path: assets/icons/calendar_content.svg
   SvgGenImage get calendarContent =>
       const SvgGenImage('assets/icons/calendar_content.svg');
@@ -408,6 +411,9 @@ class $AssetsIconsGen {
   /// File path: assets/icons/like_icon.svg
   SvgGenImage get likeIcon => const SvgGenImage('assets/icons/like_icon.svg');
 
+  /// File path: assets/icons/loading.svg
+  SvgGenImage get loading => const SvgGenImage('assets/icons/loading.svg');
+
   /// File path: assets/icons/lock.svg
   SvgGenImage get lock => const SvgGenImage('assets/icons/lock.svg');
 
@@ -590,6 +596,7 @@ class $AssetsIconsGen {
     arrowRight,
     backMain,
     backWelcomeImage,
+    book,
     calendarContent,
     chevronLeft,
     chevronRight,
@@ -687,6 +694,7 @@ class $AssetsIconsGen {
     language,
     leftIcon,
     likeIcon,
+    loading,
     lock,
     logosApple,
     mainIcon,

@@ -21,5 +21,84 @@
   "planned": "Planned",
   "completed": "Completed",
   "history": "History",
-  "subCategories": "Categories in"
+  "subCategories": "Categories in",
+
+  "work": "Work",
+  "health": "Health",
+  "relaxation": "Relaxation",
+  "family": "Family",
+
+  "overall": "Overall",
+  "weekly": "Weekly",
+  "monthly": "Monthly",
+
+  "completionPercent": "Completion %",
+  "plannedVsCompleted": "Planned vs Completed",
+
+  "overallHealth": "Overall Health",
+  "steps": "Steps",
+  "pending": "Pending",
+  "caloriesToday": "Calories Today -",
+  "kcal": "Kcal",
+
+  "relaxed": "Relaxed",
+  "productiveTimeOfDay": "Productive time",
+  "leisureTimeOfDay": "Leisure Time of day",
+  "saved": "saved",
+  "hours": "hours",
+  "savedHoursAsOf": "as of {date}",
+  "@savedHoursAsOf": {
+    "placeholders": {
+      "date": { "type": "String" }
+    }
+  },
+  "savedHoursAllTime": "all time",
+  "productiveTime": "Productive Time",
+  "activeHours": "Active Hours",
+  "dailyActivities": "Daily Activities",
+  "hobbies": "Hobbies",
+
+  "finance": "Finance",
+  "savedAmount": "Saved",
+  "targetAmount": "Target",
+  "goals": "Goals",
+  "goalDue": "due {date}",
+  "@goalDue": {
+    "placeholders": {
+      "date": { "type": "String" }
+    }
+  },
+
+  "relationships": "Relationships",
+  "recentInteraction": "Recent Interaction",
+  "parents": "Parents",
+  "friends": "Friends",
+  "relatives": "Relatives",
+
+  "unitMin": "min",
+  "unitMins": "mins",
+  "unitHour": "Hr",
+  "unitHourShort": "hr",
+
+  "reportsLoadFailed": "Couldn't refresh reports",
+  "retry": "Retry",
+  "justNow": "just now",
+  "minutesAgo": "{count, plural, =1{1 min ago} other{{count} mins ago}}",
+  "@minutesAgo": {
+    "placeholders": {
+      "count": { "type": "int" }
+    }
+  },
+  "hoursAgo": "{count, plural, =1{1 hr ago} other{{count} hrs ago}}",
+  "@hoursAgo": {
+    "placeholders": {
+      "count": { "type": "int" }
+    }
+  },
+  "daysAgo": "{count, plural, =1{1 day ago} other{{count} days ago}}",
+  "@daysAgo": {
+    "placeholders": {
+      "count": { "type": "int" }
+    }
+  }
 }

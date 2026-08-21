@@ -56,12 +56,12 @@ class AiSummaryEntry extends StatelessWidget {
         // Right-anchored: it sits at the end of both screens' header rows.
         alignment: Alignment.centerRight,
         child: Text(
-          greeting,
+          "AI Summary",
           maxLines: 1,
           style: (style ?? textStyles.heading.cDSBHead30).copyWith(
             color: colors.textColors.textBlack,
-            decoration: TextDecoration.underline,
-            decorationColor: colors.textColors.textBlack,
+
+            
           ),
         ),
       ),

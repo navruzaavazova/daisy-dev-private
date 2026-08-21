@@ -73,12 +73,20 @@ class GreenContainerColors extends ContainerColors {
   Color get green100 => DaisyThemeColors.green100;
 
   @override
+  Color get mint200 => DaisyThemeColors.mint200;
+
+  @override
   Color get additionalColorLine => DaisyThemeColors.additionalColorLine;
 
   @override
   Color get additionalColorWhite => DaisyThemeColors.additionalColorWhite;
 
   @override
-  // TODO: implement info300
   Color get info300 => DaisyThemeColors.info300;
+
+  @override
+  Color get gray100 => DaisyThemeColors.gray100;
+
+  @override
+  Color get secondary800 => DaisyThemeColors.secondary800;
 }

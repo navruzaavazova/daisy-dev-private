@@ -172,7 +172,7 @@ class _DashboardScreenState extends State<DashboardScreen> {
                               onTap: () => widget.router.navigateToAccount(context),
                               imageUrl: profilePhoto,
                             ),
-                            const ProBadge(),
+                            const ProBadge.compact(),
                           ],
                         ),
                         IconButton(

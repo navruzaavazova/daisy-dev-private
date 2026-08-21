@@ -14,13 +14,24 @@ class ReportScreenWrapper extends StatelessWidget {
   Widget build(BuildContext context) {
     return DiScopeWidget(
       module: module,
-      child: BlocDisposer(
+      child: BlocDisposer<CreateReportBloc>(
         create: (_) => module.get<CreateReportBloc>(),
-        builder: (_, bloc) {
+        builder: (_, createReportBloc) {
           return BlocProvider<CreateReportBloc>(
-            create: (_) => bloc,
-            child: ReportScreen(
-              router: ReportRouterImpl(),
+            create: (_) => createReportBloc,
+            // Второй блок — данные нового макета отчётов. Провайдится здесь, а
+            // не внутри [ReportsOverviewScreen]: экран строится из
+            // [ReportScreen] по ветке подписки, и блок обязан быть выше неё.
+            child: BlocDisposer<ReportsOverviewBloc>(
+              create: (_) => module.get<ReportsOverviewBloc>(),
+              builder: (_, overviewBloc) {
+                return BlocProvider<ReportsOverviewBloc>(
+                  create: (_) => overviewBloc,
+                  child: ReportScreen(
+                    router: ReportRouterImpl(),
+                  ),
+                );
+              },
             ),
           );
         },

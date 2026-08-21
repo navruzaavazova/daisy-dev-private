@@ -7,10 +7,11 @@ class CommonContainer extends StatelessWidget {
     required this.borderColor,
     required this.bgColor,
     required this.child,
-    this.width,
-    this.height,
     this.clipContent = false,
     this.hasShadow = false,
+     this.width,
+    this.height,
+    this.borderWidth,
   });
 
   final double borderRadius;
@@ -21,11 +22,11 @@ class CommonContainer extends StatelessWidget {
   final double? width;
   final double? height;
   final bool clipContent;
-
-  static const double _borderWidth = 1;
+  final double? borderWidth;
 
   @override
   Widget build(BuildContext context) {
+    final borderWidthOrDefault = borderWidth ?? 1;
     return SizedBox(
       height: height,
       width: width,
@@ -37,7 +38,7 @@ class CommonContainer extends StatelessWidget {
           ),
           border: Border.all(
             color: borderColor,
-            width: _borderWidth,
+            width: borderWidthOrDefault,
           ),
           boxShadow: hasShadow
               ? [
@@ -54,10 +55,10 @@ class CommonContainer extends StatelessWidget {
             ? Padding(
                 // inset the content by the border width and clip it with the
                 // inner radius, otherwise it paints over the border
-                padding: const EdgeInsets.all(_borderWidth),
+                padding: EdgeInsets.all(borderWidthOrDefault),
                 child: ClipRRect(
                   borderRadius: BorderRadius.circular(
-                    (borderRadius - _borderWidth).clamp(0, double.infinity),
+                    (borderRadius - borderWidthOrDefault).clamp(0, double.infinity),
                   ),
                   child: child,
                 ),

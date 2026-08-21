@@ -225,6 +225,276 @@ abstract class L10n {
   /// In en, this message translates to:
   /// **'Categories in'**
   String get subCategories;
+
+  /// No description provided for @work.
+  ///
+  /// In en, this message translates to:
+  /// **'Work'**
+  String get work;
+
+  /// No description provided for @health.
+  ///
+  /// In en, this message translates to:
+  /// **'Health'**
+  String get health;
+
+  /// No description provided for @relaxation.
+  ///
+  /// In en, this message translates to:
+  /// **'Relaxation'**
+  String get relaxation;
+
+  /// No description provided for @family.
+  ///
+  /// In en, this message translates to:
+  /// **'Family'**
+  String get family;
+
+  /// No description provided for @overall.
+  ///
+  /// In en, this message translates to:
+  /// **'Overall'**
+  String get overall;
+
+  /// No description provided for @weekly.
+  ///
+  /// In en, this message translates to:
+  /// **'Weekly'**
+  String get weekly;
+
+  /// No description provided for @monthly.
+  ///
+  /// In en, this message translates to:
+  /// **'Monthly'**
+  String get monthly;
+
+  /// No description provided for @completionPercent.
+  ///
+  /// In en, this message translates to:
+  /// **'Completion %'**
+  String get completionPercent;
+
+  /// No description provided for @plannedVsCompleted.
+  ///
+  /// In en, this message translates to:
+  /// **'Planned vs Completed'**
+  String get plannedVsCompleted;
+
+  /// No description provided for @overallHealth.
+  ///
+  /// In en, this message translates to:
+  /// **'Overall Health'**
+  String get overallHealth;
+
+  /// No description provided for @steps.
+  ///
+  /// In en, this message translates to:
+  /// **'Steps'**
+  String get steps;
+
+  /// No description provided for @pending.
+  ///
+  /// In en, this message translates to:
+  /// **'Pending'**
+  String get pending;
+
+  /// No description provided for @caloriesToday.
+  ///
+  /// In en, this message translates to:
+  /// **'Calories Today -'**
+  String get caloriesToday;
+
+  /// No description provided for @kcal.
+  ///
+  /// In en, this message translates to:
+  /// **'Kcal'**
+  String get kcal;
+
+  /// No description provided for @relaxed.
+  ///
+  /// In en, this message translates to:
+  /// **'Relaxed'**
+  String get relaxed;
+
+  /// No description provided for @productiveTimeOfDay.
+  ///
+  /// In en, this message translates to:
+  /// **'Productive time'**
+  String get productiveTimeOfDay;
+
+  /// No description provided for @leisureTimeOfDay.
+  ///
+  /// In en, this message translates to:
+  /// **'Leisure Time of day'**
+  String get leisureTimeOfDay;
+
+  /// No description provided for @saved.
+  ///
+  /// In en, this message translates to:
+  /// **'saved'**
+  String get saved;
+
+  /// No description provided for @hours.
+  ///
+  /// In en, this message translates to:
+  /// **'hours'**
+  String get hours;
+
+  /// No description provided for @savedHoursAsOf.
+  ///
+  /// In en, this message translates to:
+  /// **'as of {date}'**
+  String savedHoursAsOf(String date);
+
+  /// No description provided for @savedHoursAllTime.
+  ///
+  /// In en, this message translates to:
+  /// **'all time'**
+  String get savedHoursAllTime;
+
+  /// No description provided for @productiveTime.
+  ///
+  /// In en, this message translates to:
+  /// **'Productive Time'**
+  String get productiveTime;
+
+  /// No description provided for @activeHours.
+  ///
+  /// In en, this message translates to:
+  /// **'Active Hours'**
+  String get activeHours;
+
+  /// No description provided for @dailyActivities.
+  ///
+  /// In en, this message translates to:
+  /// **'Daily Activities'**
+  String get dailyActivities;
+
+  /// No description provided for @hobbies.
+  ///
+  /// In en, this message translates to:
+  /// **'Hobbies'**
+  String get hobbies;
+
+  /// No description provided for @finance.
+  ///
+  /// In en, this message translates to:
+  /// **'Finance'**
+  String get finance;
+
+  /// No description provided for @savedAmount.
+  ///
+  /// In en, this message translates to:
+  /// **'Saved'**
+  String get savedAmount;
+
+  /// No description provided for @targetAmount.
+  ///
+  /// In en, this message translates to:
+  /// **'Target'**
+  String get targetAmount;
+
+  /// No description provided for @goals.
+  ///
+  /// In en, this message translates to:
+  /// **'Goals'**
+  String get goals;
+
+  /// No description provided for @goalDue.
+  ///
+  /// In en, this message translates to:
+  /// **'due {date}'**
+  String goalDue(String date);
+
+  /// No description provided for @relationships.
+  ///
+  /// In en, this message translates to:
+  /// **'Relationships'**
+  String get relationships;
+
+  /// No description provided for @recentInteraction.
+  ///
+  /// In en, this message translates to:
+  /// **'Recent Interaction'**
+  String get recentInteraction;
+
+  /// No description provided for @parents.
+  ///
+  /// In en, this message translates to:
+  /// **'Parents'**
+  String get parents;
+
+  /// No description provided for @friends.
+  ///
+  /// In en, this message translates to:
+  /// **'Friends'**
+  String get friends;
+
+  /// No description provided for @relatives.
+  ///
+  /// In en, this message translates to:
+  /// **'Relatives'**
+  String get relatives;
+
+  /// No description provided for @unitMin.
+  ///
+  /// In en, this message translates to:
+  /// **'min'**
+  String get unitMin;
+
+  /// No description provided for @unitMins.
+  ///
+  /// In en, this message translates to:
+  /// **'mins'**
+  String get unitMins;
+
+  /// No description provided for @unitHour.
+  ///
+  /// In en, this message translates to:
+  /// **'Hr'**
+  String get unitHour;
+
+  /// No description provided for @unitHourShort.
+  ///
+  /// In en, this message translates to:
+  /// **'hr'**
+  String get unitHourShort;
+
+  /// No description provided for @reportsLoadFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'Couldn\'t refresh reports'**
+  String get reportsLoadFailed;
+
+  /// No description provided for @retry.
+  ///
+  /// In en, this message translates to:
+  /// **'Retry'**
+  String get retry;
+
+  /// No description provided for @justNow.
+  ///
+  /// In en, this message translates to:
+  /// **'just now'**
+  String get justNow;
+
+  /// No description provided for @minutesAgo.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{1 min ago} other{{count} mins ago}}'**
+  String minutesAgo(int count);
+
+  /// No description provided for @hoursAgo.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{1 hr ago} other{{count} hrs ago}}'**
+  String hoursAgo(int count);
+
+  /// No description provided for @daysAgo.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{1 day ago} other{{count} days ago}}'**
+  String daysAgo(int count);
 }
 
 class _L10nDelegate extends LocalizationsDelegate<L10n> {

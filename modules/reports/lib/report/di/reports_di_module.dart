@@ -29,5 +29,31 @@ class ReportsDiModule extends BaseDiModule {
         createReportUseCase: getIt<CreateReportUseCase>(),
       ),
     );
+
+    // Новый агрегат экрана Reports: живёт рядом с легаси-веткой, пока старый
+    // экран с PDF-экспортом не выведен из обращения.
+    getIt.registerFactory<ReportsOverviewRemoteDataSource>(
+      () => ReportsOverviewRemoteDataSource(
+        apiService: getIt<ApiService>(),
+      ),
+    );
+
+    getIt.registerFactory<ReportsOverviewRepository>(
+      () => ReportsOverviewRepositoryImpl(
+        remoteDataSource: getIt<ReportsOverviewRemoteDataSource>(),
+      ),
+    );
+
+    getIt.registerFactory<GetReportsOverviewUseCase>(
+      () => GetReportsOverviewUseCase(
+        repository: getIt<ReportsOverviewRepository>(),
+      ),
+    );
+
+    getIt.registerFactory<ReportsOverviewBloc>(
+      () => ReportsOverviewBloc(
+        getReportsOverviewUseCase: getIt<GetReportsOverviewUseCase>(),
+      ),
+    );
   }
 }

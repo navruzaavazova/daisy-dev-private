@@ -21,6 +21,10 @@ abstract class ContainerColors {
 
   Color get gray50;
 
+  Color get gray100;
+
+  Color get secondary800;
+
   Color get gray200;
 
   Color get brown100;
@@ -47,6 +51,8 @@ abstract class ContainerColors {
   Color get purple30;
 
   Color get green100;
+
+  Color get mint200;
 
   Color get additionalColorLine;
 

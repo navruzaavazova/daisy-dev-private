@@ -129,7 +129,7 @@ class _AccountOptionsScreenState extends State<AccountOptionsScreen> {
                                       Positioned(
                                         top: -4,
                                         right: -12,
-                                        child: const ProBadge(),
+                                        child: const ProBadge.detailed(),
                                       ),
                                     ],
                                   ),
