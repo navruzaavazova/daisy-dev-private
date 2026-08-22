@@ -29,6 +29,13 @@ extension BuildContextEx on BuildContext {
         return failure.message.trim().isNotEmpty
             ? failure.message
             : l10n.errorGenericMessage;
+      case RateLimitFailure():
+        // Копия бэка точнее нашей: он знает, какой именно лимит исчерпан.
+        final serverMessage = failure.errorDto?.message?.trim();
+        if (serverMessage != null && serverMessage.isNotEmpty) {
+          return serverMessage;
+        }
+        return l10n.errorRateLimitMessage;
       case NetworkInfoFailure():
         return l10n.errorGenericMessage;
       case ParseFailure():
@@ -54,6 +61,7 @@ extension BuildContextEx on BuildContext {
     return switch (failure) {
       NoConnectionFailure() => l10n.errorOfflineTitle,
       NetworkInfoFailure() => l10n.errorOfflineTitle,
+      RateLimitFailure() => l10n.errorRateLimitTitle,
       InvalidRefreshTokenFailure() => l10n.errorSessionTitle,
       ServerFailure(:final statusCode) when statusCode == 401 =>
         l10n.errorSessionTitle,

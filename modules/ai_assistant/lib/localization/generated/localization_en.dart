@@ -52,4 +52,20 @@ class L10nEn extends L10n {
 
   @override
   String get daisyAI => 'Daisy AI';
+
+  @override
+  String get aiLimitTitle => 'You\'ve used up your free AI';
+
+  @override
+  String get aiLimitSubtitle => 'Daisy needs a Pro plan to keep going';
+
+  @override
+  String get aiLimitDescription =>
+      'Your free AI requests for this period are done. Go Pro for unlimited voice and text requests — or come back when your limit resets.';
+
+  @override
+  String get aiLimitUpgradeCta => 'Go Pro';
+
+  @override
+  String get aiLimitDismiss => 'Not now';
 }

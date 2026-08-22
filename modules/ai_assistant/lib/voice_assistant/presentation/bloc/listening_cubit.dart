@@ -4,6 +4,7 @@ import 'package:ai_assistant/voice_assistant/data/services/audio_record_service.
 import 'package:flow_engine/flow_engine.dart';
 import 'package:flutter/foundation.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:network/network.dart';
 
 /// Single, friendly copy for every "we couldn't understand the voice" outcome —
 /// non-speech (a pet, noise), an empty/too-short recording, a transcription or
@@ -91,6 +92,15 @@ class ListeningError extends ListeningState {
   final String message;
 }
 
+/// Бэк отказал по лимиту (429). Отдельное состояние, а не [ListeningError]:
+/// это не сбой распознавания, и экран реагирует на него предложением
+/// подписки, а не подсказкой «повтори».
+class ListeningLimitReached extends ListeningState {
+  const ListeningLimitReached(this.failure);
+
+  final RateLimitFailure failure;
+}
+
 class ListeningCubit extends Cubit<ListeningState> {
   ListeningCubit({
     required AudioRecordService audio,
@@ -132,11 +142,21 @@ class ListeningCubit extends Cubit<ListeningState> {
     final String transcript;
     try {
       transcript = await _whisper.transcribe(s.recordingPath);
-    } on Exception catch (e) {
+    } on RateLimitFailure catch (e) {
+      // Лимит исчерпан — «не расслышала» тут было бы враньём: юзер повторит
+      // запись и упрётся в тот же отказ.
+      emit(ListeningLimitReached(e));
+      emit(const ListeningIdle());
+      return;
+    } catch (e) {
       // Non-speech (a pet, background noise), audio too short, or a network
       // hiccup all land here. To the user that's "we didn't get usable
       // speech" — a gentle nudge, never a raw exception. Keep the detail in
       // the logs for debugging.
+      //
+      // Ловим всё, а не `on Exception`: сетевые сбои приходят типом [Failure],
+      // который наследует Equatable, а не Exception, и мимо `on Exception`
+      // улетал в незакрытый future — юзер оставался с крутящимся лепестком.
       debugPrint('[voice] transcription failed: $e');
       emit(const ListeningError(unheardMessage));
       emit(const ListeningIdle());

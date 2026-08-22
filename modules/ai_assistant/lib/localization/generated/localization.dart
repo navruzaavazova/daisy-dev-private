@@ -171,6 +171,36 @@ abstract class L10n {
   /// In en, this message translates to:
   /// **'Daisy AI'**
   String get daisyAI;
+
+  /// No description provided for @aiLimitTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'You\'ve used up your free AI'**
+  String get aiLimitTitle;
+
+  /// No description provided for @aiLimitSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Daisy needs a Pro plan to keep going'**
+  String get aiLimitSubtitle;
+
+  /// No description provided for @aiLimitDescription.
+  ///
+  /// In en, this message translates to:
+  /// **'Your free AI requests for this period are done. Go Pro for unlimited voice and text requests — or come back when your limit resets.'**
+  String get aiLimitDescription;
+
+  /// No description provided for @aiLimitUpgradeCta.
+  ///
+  /// In en, this message translates to:
+  /// **'Go Pro'**
+  String get aiLimitUpgradeCta;
+
+  /// No description provided for @aiLimitDismiss.
+  ///
+  /// In en, this message translates to:
+  /// **'Not now'**
+  String get aiLimitDismiss;
 }
 
 class _L10nDelegate extends LocalizationsDelegate<L10n> {

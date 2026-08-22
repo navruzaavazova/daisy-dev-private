@@ -10,24 +10,9 @@ class AiUsageRepositoryImpl implements AiUsageRepository {
   @override
   Future<AiUsageModel> getUsage() async {
     final response = await _remoteDataSource.getUsage();
-    if (response == null) {
-      throw Exception('No data found');
-    }
-    return response.toEntity();
-  }
-
-  @override
-  Future<AiUsageModel> reportUsage(ReportAiUsageParams params) async {
-    final response = await _remoteDataSource.reportUsage(
-      AiUsageEventRequestDto(
-        eventId: params.eventId,
-        category: params.category,
-        occurredAt: DateTime.now().toUtc(),
-      ),
-    );
-    if (response == null) {
-      throw Exception('No data found');
-    }
+    // Пустое тело трактуем как безлимит, а не как ошибку: гейт fail-open,
+    // и падать здесь значило бы запирать ИИ на кривом ответе.
+    if (response == null) return const AiUsageModel(isPro: false);
     return response.toEntity();
   }
 }

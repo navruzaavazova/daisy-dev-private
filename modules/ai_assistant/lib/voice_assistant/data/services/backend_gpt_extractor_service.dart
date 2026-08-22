@@ -3,6 +3,7 @@ import 'dart:convert';
 import 'package:ai_assistant/ai_assistant.dart';
 import 'package:flow_engine/flow_engine.dart';
 import 'package:flutter/material.dart' show TimeOfDay;
+import 'package:network/network.dart';
 
 /// Per-step voice field extractor backed by the AI **bridge** (`/ai/complete`)
 /// instead of client-side OpenAI. Drop-in replacement for
@@ -37,6 +38,12 @@ class BackendGptExtractorService implements GptExtractorService {
       );
       if (raw.trim().isEmpty) return null;
       return jsonDecode(raw) as Map<String, dynamic>;
+    } on RateLimitFailure catch (e) {
+      // Контракт держим — наружу отдаём null, иначе шаг упадёт вместо того
+      // чтобы дать заполнить поле руками. Но про лимит сообщаем отдельно:
+      // молчаливый null здесь неотличим от «не разобрала».
+      GptExtractors.reportRateLimit(e);
+      return null;
     } catch (_) {
       return null; // Never a wrong/guessed value — the user picks instead.
     }

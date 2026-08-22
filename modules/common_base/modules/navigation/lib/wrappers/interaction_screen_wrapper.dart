@@ -4,10 +4,12 @@ import 'package:flow_engine/flow_engine.dart';
 import 'package:flutter/material.dart';
 import 'package:navigation/navigation.dart';
 
+// Один на все ветки: без состояния, только показывает пейвол.
+const _limitRouter = AiLimitRouterImpl();
+
 @RoutePage()
 class InteractionScreenWrapper extends StatelessWidget {
-  const InteractionScreenWrapper(
-      {this.categoryId, this.initialDate, super.key});
+  const InteractionScreenWrapper({this.categoryId, this.initialDate, super.key});
 
   // Optional: when present, the interaction screen opens directly into the
   // category's flow at step 1 (skipping the listening shell). When null the
@@ -24,10 +26,13 @@ class InteractionScreenWrapper extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final cat = categoryId;
-    if (cat == null) return const InteractionScreen<FlowData>();
+    if (cat == null) {
+      return const InteractionScreen<FlowData>(limitRouter: _limitRouter);
+    }
     final seededDate = initialDate;
     return switch (cat) {
       CategoryId.tasks => InteractionScreen<TaskData>(
+          limitRouter: _limitRouter,
           definition: const TaskFlowDefinition(),
           initialData: seededDate != null
               ? TaskData(
@@ -40,18 +45,20 @@ class InteractionScreenWrapper extends StatelessWidget {
               : null,
         ),
       CategoryId.social => InteractionScreen<MeetingData>(
+          limitRouter: _limitRouter,
           definition: const MeetingFlowDefinition(),
           // Finishing a meet-up lands on the family dashboard rather than
           // popping back to wherever it was launched (home/voice) — so family
           // creation always ends in the family context. Work is intentionally
           // left on its default pop-back behaviour.
-          onComplete: (context, _) =>
-              context.router.replace(const FamilyScreenRoute()),
+          onComplete: (context, _) => context.router.replace(const FamilyScreenRoute()),
         ),
       CategoryId.finance => const InteractionScreen<FinanceData>(
+          limitRouter: _limitRouter,
           definition: FinanceFlowDefinition(),
         ),
       CategoryId.relax => const InteractionScreen<RelaxData>(
+          limitRouter: _limitRouter,
           definition: RelaxFlowDefinition(),
         ),
     };

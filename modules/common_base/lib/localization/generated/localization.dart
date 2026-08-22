@@ -286,6 +286,18 @@ abstract class L10n {
   /// **'We couldn\'t read the response. Please try again.'**
   String get errorParseMessage;
 
+  /// No description provided for @errorRateLimitTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Limit reached'**
+  String get errorRateLimitTitle;
+
+  /// No description provided for @errorRateLimitMessage.
+  ///
+  /// In en, this message translates to:
+  /// **'You\'ve hit the limit for now. Please try again later.'**
+  String get errorRateLimitMessage;
+
   /// No description provided for @actionTryAgain.
   ///
   /// In en, this message translates to:

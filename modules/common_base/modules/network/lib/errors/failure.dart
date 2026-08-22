@@ -47,6 +47,31 @@ class ServerFailure extends NetworkFailure {
       ];
 }
 
+/// HTTP 429 — сервер отказал по лимиту, а не по ошибке в запросе.
+///
+/// Отдельный тип, а не [ServerFailure] со статусом 429: «исчерпан лимит» —
+/// это штатный ответ, и реагировать на него надо иначе, чем на 4xx-ошибки
+/// валидации (предложить подписку либо подождать), поэтому вызывающему коду
+/// нужно уметь отличить его по типу, не сверяя числа.
+class RateLimitFailure extends NetworkFailure {
+  const RateLimitFailure({
+    super.message = 'Rate limit reached',
+    this.retryAfter,
+    this.errorDto,
+  }) : super(statusCode: 429);
+
+  /// Из заголовка `Retry-After`, когда сервер его прислал. Null — сервер не
+  /// сказал, когда лимит отпустит.
+  final Duration? retryAfter;
+
+  /// Разобранное тело ответа: у бэка своя копия про исчерпанный лимит, и она
+  /// точнее нашей общей.
+  final ErrorDetailDto? errorDto;
+
+  @override
+  List<Object?> get props => [statusCode, message, retryAfter, errorDto];
+}
+
 class NetworkInfoFailure extends NetworkFailure {
   const NetworkInfoFailure({
     super.message = 'Network info error',
@@ -79,8 +104,7 @@ class CustomFailure extends Failure {
 }
 
 class InvalidRefreshTokenFailure extends Failure {
-  const InvalidRefreshTokenFailure()
-      : super(message: 'InvalidRefreshTokenFailure');
+  const InvalidRefreshTokenFailure() : super(message: 'InvalidRefreshTokenFailure');
 }
 
 /// Fallback for anything not mapped to a more specific [Failure].
@@ -90,8 +114,7 @@ class InvalidRefreshTokenFailure extends Failure {
 /// being an untyped outlier. Carries the original [error]/[stackTrace] for
 /// crash reporting.
 class UnhandledFailure extends Failure {
-  const UnhandledFailure(this.error, this.stackTrace)
-      : super(message: 'Something went wrong.');
+  const UnhandledFailure(this.error, this.stackTrace) : super(message: 'Something went wrong.');
 
   final StackTrace stackTrace;
   final Object error;
