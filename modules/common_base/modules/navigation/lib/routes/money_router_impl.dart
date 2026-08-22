@@ -9,10 +9,16 @@ class MoneyRouterImpl implements MoneyRouter {
   void navigateToBack(BuildContext context) => context.router.pop();
 
   @override
-  Future<void> navigateToCreateGoal(BuildContext context) =>
-      context.router.push(
+  Future<void> navigateToCreateGoal(BuildContext context) async {
+    // Тот же вход в ИИ, что и с главной, — значит и тот же гейт. Без него
+    // «Add goal» оставался лазейкой в обход лимита.
+    if (!await ensureAiAccess(context)) return;
+    if (context.mounted) {
+      await context.router.push(
         InteractionScreenRoute(categoryId: CategoryId.finance),
       );
+    }
+  }
 
   @override
   void navigateToProfile(BuildContext context) => context.router.push(

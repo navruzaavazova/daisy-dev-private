@@ -43,6 +43,8 @@ class HomeRouterImpl implements HomeRouter {
 
   @override
   Future<void> navigateToFinanceAddGoal(BuildContext context) async {
+    if (!await ensureAiAccess(context)) return;
+    if (!context.mounted) return;
     // Drop the user straight into goal creation…
     await context.router.push(
       InteractionScreenRoute(categoryId: CategoryId.finance),

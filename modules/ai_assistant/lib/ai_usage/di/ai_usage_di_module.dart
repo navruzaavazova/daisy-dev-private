@@ -22,10 +22,5 @@ class AiUsageDiModule extends BaseDiModule {
         repository: getIt<AiUsageRepository>(),
       ),
     );
-    getIt.registerFactory<ReportAiUsageUseCase>(
-      () => ReportAiUsageUseCase(
-        repository: getIt<AiUsageRepository>(),
-      ),
-    );
   }
 }

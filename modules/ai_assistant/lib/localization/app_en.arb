@@ -13,6 +13,12 @@
 
   "whatsTheTaskYouWantDaisyAddTask": "What would you like Daisy to help with?",
   "typeHere": "Type here…",
-  "daisyAI": "Daisy AI"
+  "daisyAI": "Daisy AI",
+
+  "aiLimitTitle": "You've used up your free AI",
+  "aiLimitSubtitle": "Daisy needs a Pro plan to keep going",
+  "aiLimitDescription": "Your free AI requests for this period are done. Go Pro for unlimited voice and text requests — or come back when your limit resets.",
+  "aiLimitUpgradeCta": "Go Pro",
+  "aiLimitDismiss": "Not now"
 
 }

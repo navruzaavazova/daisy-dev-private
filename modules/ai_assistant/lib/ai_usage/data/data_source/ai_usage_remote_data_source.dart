@@ -9,16 +9,7 @@ class AiUsageRemoteDataSource {
 
   Future<AiUsageDto?> getUsage() async {
     final result = await _apiService.get<AiUsageResponse>(
-      Endpoints.aiUsage,
-      parser: ObjectParser(AiUsageResponse.fromJson),
-    );
-    return result.data;
-  }
-
-  Future<AiUsageDto?> reportUsage(AiUsageEventRequestDto request) async {
-    final result = await _apiService.post<AiUsageResponse>(
-      Endpoints.aiUsageEvents,
-      body: request.toJson(),
+      Endpoints.aiEntitlements,
       parser: ObjectParser(AiUsageResponse.fromJson),
     );
     return result.data;
