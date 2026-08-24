@@ -102,7 +102,7 @@ flutter:
           weight: 400
         - asset: fonts/sf_pro/SF-Pro-Display-Medium.otf
           weight: 500
-        - asset: fonts/sf_pro/SF-Pro-Display-SemiBold.otf
+        - asset: fonts/sf_pro/SF-Pro-Display-Semibold.otf
           weight: 600
         - asset: fonts/sf_pro/SF-Pro-Display-Bold.otf
           weight: 700

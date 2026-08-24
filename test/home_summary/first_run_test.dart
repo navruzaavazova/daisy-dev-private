@@ -33,7 +33,8 @@ SnapshotItem _metric() => const SnapshotItem(
       urgency: SnapUrgency.none,
     );
 
-SummarySnapshot _snapshot(List<SnapshotItem> items, {bool isDegraded = false}) =>
+SummarySnapshot _snapshot(List<SnapshotItem> items,
+        {bool isDegraded = false}) =>
     SummarySnapshot(
       generatedAt: _now,
       windowStart: _now,

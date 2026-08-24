@@ -1,0 +1,210 @@
+name: iOS → TestFlight
+
+on:
+  push:
+    branches: ['release/**']       # release/1.4.0 → версия 1.4.0
+  workflow_dispatch:
+    inputs:
+      build_name:
+        description: 'Версия, напр. 1.4.0 (пусто — возьму из имени ветки)'
+        required: false
+      changelog:
+        description: 'What to Test для TestFlight'
+        required: false
+
+concurrency:
+  group: testflight-${{ github.ref }}
+  cancel-in-progress: false        # не обрываем аплоад на полпути
+
+permissions:
+  contents: write                  # нужен для тега успешного билда
+
+env:
+  FLUTTER_VERSION: '3.35.0'
+  XCODE_VERSION: '16.4'            # см. actions/runner-images для актуального списка на macos-15
+
+jobs:
+  checks:
+    uses: ./.github/workflows/ci.yml   # тот же линт/тесты, без дублирования
+
+  testflight:
+    needs: checks
+    runs-on: macos-15
+    timeout-minutes: 60
+    environment: testflight        # можно повесить required reviewers → релиз с апрувом
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Select Xcode
+        run: sudo xcode-select -s /Applications/Xcode_${{ env.XCODE_VERSION }}.app
+
+      - uses: subosito/flutter-action@v2
+        with:
+          flutter-version: ${{ env.FLUTTER_VERSION }}
+          channel: stable
+          cache: true
+
+      # ---------- версия ----------
+      - name: Resolve version
+        id: ver
+        run: |
+          NAME="${{ github.event.inputs.build_name }}"
+          [[ -n "$NAME" ]] || NAME="${GITHUB_REF_NAME#release/}"
+          if [[ ! "$NAME" =~ ^[0-9]+\.[0-9]+\.[0-9]+$ ]]; then
+            echo "::error::Не могу вывести версию из '$GITHUB_REF_NAME'. Ветка должна называться release/1.4.0"
+            exit 1
+          fi
+          OFFSET="${{ vars.BUILD_NUMBER_OFFSET || 0 }}"
+          echo "build_name=$NAME"                                >> "$GITHUB_OUTPUT"
+          echo "build_number=$(( ${{ github.run_number }} + OFFSET ))" >> "$GITHUB_OUTPUT"
+
+      # ---------- подпись ----------
+      - name: Import distribution certificate
+        uses: apple-actions/import-codesign-certs@v3
+        with:
+          p12-file-base64: ${{ secrets.IOS_DIST_CERT_P12 }}
+          p12-password: ${{ secrets.IOS_DIST_CERT_PASSWORD }}
+
+      - name: Install provisioning profile
+        id: profile
+        env:
+          PROFILE_B64: ${{ secrets.IOS_PROVISIONING_PROFILE }}
+        run: |
+          set -euo pipefail
+          # Xcode ≤15 и Xcode ≥16 читают профили из разных папок — кладём в обе
+          for DIR in "$HOME/Library/MobileDevice/Provisioning Profiles" \
+                     "$HOME/Library/Developer/Xcode/UserData/Provisioning Profiles"; do
+            mkdir -p "$DIR"
+            echo "$PROFILE_B64" | base64 --decode > "$DIR/ci.mobileprovision"
+          done
+          security cms -D -i "$HOME/Library/MobileDevice/Provisioning Profiles/ci.mobileprovision" > /tmp/profile.plist
+
+          NAME="$(/usr/libexec/PlistBuddy -c 'Print :Name' /tmp/profile.plist)"
+          APPID="$(/usr/libexec/PlistBuddy -c 'Print :Entitlements:application-identifier' /tmp/profile.plist)"
+          BUNDLE_ID="${APPID#*.}"
+
+          echo "Профиль:  $NAME"
+          echo "App ID:   $APPID"
+          echo "Истекает: $(/usr/libexec/PlistBuddy -c 'Print :ExpirationDate' /tmp/profile.plist)"
+
+          # Xcode-managed профиль (IsXcodeManaged) в manual signing xcodebuild не примет
+          if /usr/libexec/PlistBuddy -c 'Print :IsXcodeManaged' /tmp/profile.plist 2>/dev/null | grep -q true; then
+            echo "::error::В секрете лежит Xcode-managed профиль. Нужен свой, созданный на developer.apple.com."
+            exit 1
+          fi
+          # wildcard не годится: push и Apple Pay требуют explicit App ID
+          if [[ "$BUNDLE_ID" == "*" ]]; then
+            echo "::error::Профиль wildcard ($APPID). Нужен explicit App ID."
+            exit 1
+          fi
+
+          echo "profile_name=$NAME"   >> "$GITHUB_OUTPUT"
+          echo "bundle_id=$BUNDLE_ID" >> "$GITHUB_OUTPUT"
+
+      - name: Configure manual signing
+        env:
+          PROFILE_NAME: ${{ steps.profile.outputs.profile_name }}
+          BUNDLE_ID: ${{ steps.profile.outputs.bundle_id }}
+          TEAM_ID: FVGYSSUA5A
+        run: |
+          set -euo pipefail
+          # Архив собирается с настройками проекта, а там signing style = Automatic:
+          # на раннере нет залогиненного Xcode, который подобрал бы профиль, поэтому
+          # задаём подпись явно. Правки живут только в раннере, в репо не уезжают.
+          {
+            echo ""
+            echo "// --- добавлено CI ---"
+            echo "CODE_SIGN_STYLE = Manual"
+            echo "DEVELOPMENT_TEAM = $TEAM_ID"
+            echo "CODE_SIGN_IDENTITY = Apple Distribution"
+            # на уровне проекта лежит условный CODE_SIGN_IDENTITY[sdk=iphoneos*] = iPhone Developer;
+            # дублируем условной формой, чтобы не зависеть от порядка резолва настроек
+            echo "CODE_SIGN_IDENTITY[sdk=iphoneos*] = Apple Distribution"
+            echo "PROVISIONING_PROFILE_SPECIFIER = $PROFILE_NAME"
+          } >> ios/Flutter/Release.xcconfig
+
+          # имя профиля в plist держим в синхроне с тем, что реально лежит в секрете:
+          # иначе ротация профиля молча ломает экспорт через полгода
+          /usr/libexec/PlistBuddy -c "Delete :provisioningProfiles" ios/ExportOptions.plist 2>/dev/null || true
+          /usr/libexec/PlistBuddy -c "Add :provisioningProfiles dict" ios/ExportOptions.plist
+          /usr/libexec/PlistBuddy -c "Add :provisioningProfiles:$BUNDLE_ID string $PROFILE_NAME" ios/ExportOptions.plist
+          echo "ExportOptions.plist:"
+          /usr/libexec/PlistBuddy -c 'Print :provisioningProfiles' ios/ExportOptions.plist
+
+      - name: Install App Store Connect API key
+        env:
+          ASC_KEY_P8: ${{ secrets.ASC_KEY_P8 }}
+          ASC_KEY_ID: ${{ secrets.ASC_KEY_ID }}
+        run: |
+          set -euo pipefail
+          mkdir -p ~/.appstoreconnect/private_keys
+          echo "$ASC_KEY_P8" | base64 --decode > ~/.appstoreconnect/private_keys/AuthKey_${ASC_KEY_ID}.p8
+          chmod 600 ~/.appstoreconnect/private_keys/*.p8
+
+      # Xcode-проект содержит Run Script phase «FlutterFire: upload-crashlytics-symbols»,
+      # которая зовёт flutterfire. Локально он стоит глобально, на раннере — нет,
+      # и архив падает с «flutterfire: command not found» после 9 минут компиляции.
+      # Скрипт ищет бинарь в $HOME/.pub-cache/bin, туда его и кладём.
+      - name: Install FlutterFire CLI
+        run: |
+          set -euo pipefail
+          dart pub global activate flutterfire_cli
+          echo "$HOME/.pub-cache/bin" >> "$GITHUB_PATH"
+          "$HOME/.pub-cache/bin/flutterfire" --version
+
+      # ---------- секреты приложения ----------
+      - name: Materialize secrets.json
+        env:
+          DART_DEFINES_B64: ${{ secrets.DART_DEFINES_B64 }}
+        run: |
+          set -euo pipefail
+          echo "$DART_DEFINES_B64" | base64 --decode > secrets.json
+          python3 -c "import json; json.load(open('secrets.json'))" \
+            || { echo "::error::secrets.json — невалидный JSON, проверь DART_DEFINES_B64"; exit 1; }
+          # маскируем значения, чтобы они не всплыли в логах flutter/xcodebuild
+          python3 - <<'PY'
+          import json
+          for v in json.load(open('secrets.json')).values():
+              if isinstance(v, str) and len(v) > 6:
+                  print(f"::add-mask::{v}")
+          PY
+
+      - uses: actions/cache@v4
+        with:
+          path: ios/Pods
+          key: pods-${{ runner.os }}-${{ hashFiles('ios/Podfile.lock') }}
+          restore-keys: pods-${{ runner.os }}-
+
+      # ---------- сборка и заливка ----------
+      - name: Build & upload to TestFlight
+        env:
+          ASC_KEY_ID: ${{ secrets.ASC_KEY_ID }}
+          ASC_ISSUER_ID: ${{ secrets.ASC_ISSUER_ID }}
+        run: |
+          chmod +x scripts/build_ipa.sh
+          ./scripts/build_ipa.sh --ci --upload \
+            --export-options ios/ExportOptions.plist \
+            --build-name   "${{ steps.ver.outputs.build_name }}" \
+            --build-number "${{ steps.ver.outputs.build_number }}" \
+            --obfuscate
+
+      - name: Upload artifacts
+        uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: ios-${{ steps.ver.outputs.build_name }}-${{ steps.ver.outputs.build_number }}
+          path: |
+            build/ios/ipa/*.ipa
+            build/symbols/**
+            build/ios/archive/*.xcarchive/dSYMs/**
+          retention-days: 30
+          if-no-files-found: warn
+
+      - name: Tag successful build
+        if: success()
+        run: |
+          TAG="v${{ steps.ver.outputs.build_name }}+${{ steps.ver.outputs.build_number }}"
+          git tag "$TAG"
+          git push origin "$TAG"

@@ -63,9 +63,10 @@ class DefaultFirebaseOptions {
     messagingSenderId: '58946162108',
     projectId: 'daisyai-dev-2867a',
     storageBucket: 'daisyai-dev-2867a.firebasestorage.app',
-    androidClientId: '58946162108-q9pvro5q24c5kh7hpo3in04brigitpu1.apps.googleusercontent.com',
-    iosClientId: '58946162108-89e9aom8nqv541v245agedk1mqoo6s28.apps.googleusercontent.com',
+    androidClientId:
+        '58946162108-q9pvro5q24c5kh7hpo3in04brigitpu1.apps.googleusercontent.com',
+    iosClientId:
+        '58946162108-89e9aom8nqv541v245agedk1mqoo6s28.apps.googleusercontent.com',
     iosBundleId: 'com.daisy.ai.dev',
   );
-
 }

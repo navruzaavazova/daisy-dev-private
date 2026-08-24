@@ -49,7 +49,8 @@ void main() {
     });
 
     test('clips mid-word rather than leaving a stub', () {
-      final short = shortLabel('Supercalifragilisticexpialidociousness matters');
+      final short =
+          shortLabel('Supercalifragilisticexpialidociousness matters');
 
       expect(short, endsWith('…'));
       expect(short.length, lessThanOrEqualTo(29));

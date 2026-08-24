@@ -88,7 +88,10 @@ void main() {
   group('healthSentence', () {
     test('renders metrics as their value, tappable to the dashboard', () {
       final segments = healthSentence(
-        _snapshot([_metric('Steps', 8432, 'steps'), _metric('Calories', 412, 'kcal')]),
+        _snapshot([
+          _metric('Steps', 8432, 'steps'),
+          _metric('Calories', 412, 'kcal')
+        ]),
       );
 
       expect(
@@ -115,7 +118,8 @@ void main() {
     });
 
     test('a whole-number double does not render as 8432.0', () {
-      final segments = healthSentence(_snapshot([_metric('Steps', 8432.0, 'steps')]));
+      final segments =
+          healthSentence(_snapshot([_metric('Steps', 8432.0, 'steps')]));
 
       expect(_read(segments), contains('8,432 steps'));
       expect(_read(segments), isNot(contains('8432.0')));

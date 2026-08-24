@@ -85,7 +85,8 @@ void main() {
       expect(result.total, 3);
     });
 
-    test('an overdue task from a previous day is not in today\'s denominator', () {
+    test('an overdue task from a previous day is not in today\'s denominator',
+        () {
       // The permanent 0/43 guilt counter this rule exists to prevent.
       final withOverdue = [
         ...tasks,
@@ -154,7 +155,8 @@ void main() {
       expect(nearest!.id, 2);
     });
 
-    test('a today deadline already past this morning still counts as upcoming', () {
+    test('a today deadline already past this morning still counts as upcoming',
+        () {
       // Restricted overdue: same-day is not overdue while due is derived from
       // the end time, so 09:00 today is still the nearest deadline at 15:00.
       final nearest = TaskDayScope.nearestDue([
@@ -166,7 +168,8 @@ void main() {
       expect(TaskDayScope.isOverdue(nearest, _now), isFalse);
     });
 
-    test('falls back to the most recent miss only when nothing is upcoming', () {
+    test('falls back to the most recent miss only when nothing is upcoming',
+        () {
       final nearest = TaskDayScope.nearestDue([
         _task(id: 1, end: _at(3, 9)),
         _task(id: 2, end: _at(11, 9)),
