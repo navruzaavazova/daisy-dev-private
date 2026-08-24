@@ -1,0 +1,94 @@
+name: CI
+
+on:
+  pull_request:
+    branches: [main, develop, 'release/**']
+  push:
+    branches: [main, develop]
+  workflow_call: {}          # чтобы релизный workflow мог переиспользовать эти же проверки
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+env:
+  FLUTTER_VERSION: '3.35.0'  # ← подставь свою; держи в одном месте с релизным workflow
+
+jobs:
+  static-and-tests:
+    name: Format / Analyze / Test
+    runs-on: ubuntu-latest    # ×1 по тарифу — сюда уезжает всё, что не требует Xcode
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: subosito/flutter-action@v2
+        with:
+          flutter-version: ${{ env.FLUTTER_VERSION }}
+          channel: stable
+          cache: true
+
+      - name: pub get
+        run: flutter pub get
+
+      - name: Format
+        run: dart format --output=none --set-exit-if-changed lib test
+
+      - name: Analyze
+        # убери --fatal-infos, если сейчас в проекте много info-подсказок
+        run: flutter analyze --fatal-infos
+
+      - name: Codegen up to date
+        run: |
+          if grep -q "build_runner" pubspec.yaml; then
+            dart run build_runner build --delete-conflicting-outputs
+            if ! git diff --exit-code; then
+              echo "::error::Сгенерированные файлы устарели — прогони build_runner и закоммить результат."
+              exit 1
+            fi
+          else
+            echo "build_runner не используется — пропускаю."
+          fi
+
+      - name: Test
+        run: flutter test --coverage --reporter expanded
+
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: coverage
+          path: coverage/lcov.info
+          retention-days: 7
+
+  ios-compile:
+    name: iOS build (no codesign)
+    # macOS-раннер тарифицируется ×10, поэтому только для PR в релизную ветку —
+    # ловит сломанные Podfile/Swift-плагины до того, как ты нажмёшь релиз.
+    if: github.event_name == 'pull_request' && startsWith(github.base_ref, 'release/')
+    runs-on: macos-15
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: subosito/flutter-action@v2
+        with:
+          flutter-version: ${{ env.FLUTTER_VERSION }}
+          channel: stable
+          cache: true
+
+      - uses: actions/cache@v4
+        with:
+          path: ios/Pods
+          key: pods-${{ runner.os }}-${{ hashFiles('ios/Podfile.lock') }}
+          restore-keys: pods-${{ runner.os }}-
+
+      - name: pub get
+        run: flutter pub get
+
+      - name: pod install
+        working-directory: ios
+        run: pod install
+
+      - name: Build (unsigned)
+        # без --dart-define-from-file: секреты на этом шаге не нужны, компиляция их не требует
+        run: flutter build ios --release --no-codesign
