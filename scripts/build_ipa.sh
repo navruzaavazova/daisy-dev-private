@@ -104,10 +104,31 @@ grep -q "REVENUECAT_IOS_API_KEY" "$ENV_FILE" || fail "В '$ENV_FILE' нет REVE
 [[ -n "$EXPORT_OPTIONS" && ! -f "$EXPORT_OPTIONS" ]] && fail "Не найден '$EXPORT_OPTIONS'."
 
 # ---------- проверка подписи (падение здесь дешевле, чем через 20 минут на exportArchive) ----------
-# Гоняем не только в CI: локально ровно эта проверка ловит истёкший distribution-сертификат
-# до того, как Xcode честно соберёт архив и умрёт на экспорте.
+# Гоняем не только в CI: локально ровно эта проверка ловит истёкший сертификат и профиль,
+# который не подходит под manual signing, до того как Xcode честно соберёт архив и умрёт на экспорте.
 if [[ -n "$EXPORT_OPTIONS" || $CI_MODE -eq 1 ]]; then
   log "Проверка code signing"
+
+  # Один разбор профиля вместо пяти вызовов PlistBuddy: имя, срок, managed, тип, сертификаты.
+  # Дату считаем здесь, а не через date -j: PlistBuddy печатает зону как «+05», и %Z её не берёт.
+  # Формат вывода: name \t expires_ts \t managed \t has_devices \t sha1,sha1
+  _profile_info() {
+    python3 -c '
+import datetime, hashlib, plistlib, subprocess, sys
+raw = subprocess.run(["security", "cms", "-D", "-i", sys.argv[1]], capture_output=True).stdout
+d = plistlib.loads(raw)
+exp = d.get("ExpirationDate")
+ts = int(exp.replace(tzinfo=datetime.timezone.utc).timestamp()) if exp else 0
+hashes = [hashlib.sha1(c).hexdigest().upper() for c in d.get("DeveloperCertificates", [])]
+print("\t".join([
+    d.get("Name", ""),
+    str(ts),
+    "true" if d.get("IsXcodeManaged") else "false",
+    "true" if "ProvisionedDevices" in d else "false",
+    ",".join(hashes),
+]))
+' "$1" 2>/dev/null || true
+  }
 
   # 1) distribution-сертификат: нужен с приватным ключом и живым сроком.
   #    find-identity -v показывает только валидные, поэтому истёкший выглядит как отсутствующий —
@@ -124,7 +145,7 @@ if [[ -n "$EXPORT_OPTIONS" || $CI_MODE -eq 1 ]]; then
     fail "В keychain нет distribution-сертификата. Создай его: Xcode → Settings → Accounts → Manage Certificates → + → Apple Distribution."
   fi
 
-  # 2) профиль, который требует plist: должен быть установлен, жив и быть App Store, а не development.
+  # 2) профиль из plist: установлен, жив, App Store, НЕ Xcode-managed и знает наш сертификат
   if [[ -n "$EXPORT_OPTIONS" ]]; then
     WANT="$(/usr/libexec/PlistBuddy -c 'Print :provisioningProfiles' "$EXPORT_OPTIONS" 2>/dev/null \
             | sed -n 's/^ *[^ =]* = //p' | head -n1)"
@@ -135,8 +156,9 @@ if [[ -n "$EXPORT_OPTIONS" || $CI_MODE -eq 1 ]]; then
       "$HOME/Library/Developer/Xcode/UserData/Provisioning Profiles"
       "$HOME/Library/MobileDevice/Provisioning Profiles"
     )
-    TMP_PROFILE="$(mktemp -t profile)"
     NOW_TS=$(date +%s)
+    # хэши сертификатов, которыми реально можем подписать
+    IDENT_HASHES="$(security find-identity -v -p codesigning | awk '{print $2}' | grep -E '^[0-9A-F]{40}$' || true)"
     FOUND=0
     AVAILABLE=""
 
@@ -144,35 +166,87 @@ if [[ -n "$EXPORT_OPTIONS" || $CI_MODE -eq 1 ]]; then
       [[ -d "$DIR" ]] || continue
       for P in "$DIR"/*.mobileprovision; do
         [[ -e "$P" ]] || continue
-        security cms -D -i "$P" > "$TMP_PROFILE" 2>/dev/null || continue
 
-        PNAME="$(/usr/libexec/PlistBuddy -c 'Print :Name' "$TMP_PROFILE" 2>/dev/null || echo '')"
-        EXP="$(/usr/libexec/PlistBuddy -c 'Print :ExpirationDate' "$TMP_PROFILE" 2>/dev/null || echo '')"
-        EXP_TS=$(date -j -f "%a %b %d %T %Z %Y" "$EXP" +%s 2>/dev/null || echo 0)
+        IFS=$'\t' read -r PNAME EXP_TS MANAGED HAS_DEVICES PCERTS <<< "$(_profile_info "$P")"
+        [[ -n "${PNAME:-}" ]] || continue
 
-        (( EXP_TS > 0 && EXP_TS < NOW_TS )) && continue
-        # ProvisionedDevices есть только у development/ad-hoc — для App Store такой не годится
-        /usr/libexec/PlistBuddy -c 'Print :ProvisionedDevices' "$TMP_PROFILE" >/dev/null 2>&1 && continue
+        (( EXP_TS > 0 && EXP_TS < NOW_TS )) && continue   # истёк
+        [[ "$HAS_DEVICES" == "true" ]] && continue        # development/ad-hoc, не App Store
 
-        [[ "$AVAILABLE" == *"• $PNAME"$'\n'* ]] || AVAILABLE+="    • $PNAME"$'\n'
+        if [[ "$PNAME" != "$WANT" ]]; then
+          # в подсказку кладём только то, что реально годится для manual signing
+          [[ "$MANAGED" == "true" ]] && continue
+          [[ "$AVAILABLE" == *"• $PNAME"$'\n'* ]] || AVAILABLE+="    • $PNAME"$'\n'
+          continue
+        fi
 
-        if [[ "$PNAME" == "$WANT" ]]; then
-          FOUND=1
-          if (( EXP_TS > 0 )); then
-            DAYS=$(( (EXP_TS - NOW_TS) / 86400 ))
-            (( DAYS < 21 )) && warn "Профиль '$PNAME' истекает через $DAYS дн. — пора перевыпускать."
-          fi
+        FOUND=1
+
+        # Xcode-managed профиль в manual signing xcodebuild не примет — совпадение имени не спасёт
+        [[ "$MANAGED" == "true" ]] && fail "Профиль '$PNAME' — Xcode-managed, а plist требует signingStyle=manual. Заведи свой профиль на developer.apple.com (Profiles → + → App Store Connect) либо собирай без plist: --export-method app-store"
+
+        # профиль вшивает конкретные сертификаты: после перевыпуска сертификата старый профиль мёртв
+        MATCH=0
+        for H in ${PCERTS//,/ }; do
+          grep -qx "$H" <<< "$IDENT_HASHES" && { MATCH=1; break; }
+        done
+        (( MATCH == 1 )) || fail "Профиль '$PNAME' не содержит ни одного сертификата из твоего keychain — он выпущен под старый сертификат. Перевыпусти профиль на developer.apple.com, выбрав актуальный Apple Distribution."
+
+        if (( EXP_TS > 0 )); then
+          DAYS=$(( (EXP_TS - NOW_TS) / 86400 ))
+          (( DAYS < 21 )) && warn "Профиль '$PNAME' истекает через $DAYS дн. — пора перевыпускать."
         fi
       done
     done
-    rm -f "$TMP_PROFILE"
 
     if [[ $FOUND -eq 0 ]]; then
       printf "\033[1;31m✗ Профиль '%s' (из %s) не установлен, истёк или не App Store.\033[0m\n" "$WANT" "$EXPORT_OPTIONS" >&2
-      printf "  Живые App Store профили на этой машине:\n%s" "${AVAILABLE:-    (ни одного)$(echo)}" >&2
+      printf "  Профили, годные для manual signing:\n%s" "${AVAILABLE:-    (ни одного)$'\n'}" >&2
       fail "Поправь имя в plist, либо собирай через automatic signing: --export-method app-store"
     fi
   fi
+fi
+
+# ---------- проверка ключа App Store Connect (до сборки, а не после) ----------
+# altool ищет .p8 сам, но ругается только на аплоаде — то есть через 20 минут после
+# начала сборки. Здесь ещё ничего не собрано, падение стоит секунду.
+if [[ $VALIDATE -eq 1 || $UPLOAD -eq 1 ]]; then
+  log "Проверка ключа App Store Connect"
+
+  [[ -n "${ASC_KEY_ID:-}"    ]] || fail "Не задан ASC_KEY_ID — Key ID ключа App Store Connect API."
+  [[ -n "${ASC_ISSUER_ID:-}" ]] || fail "Не задан ASC_ISSUER_ID — Issuer ID со страницы Users and Access → Integrations."
+
+  # Key ID у Apple — ровно 10 символов [A-Z0-9]; так ловим плейсхолдер, скопированный из примера
+  [[ "$ASC_KEY_ID" =~ ^[A-Z0-9]{10}$ ]] \
+    || fail "ASC_KEY_ID='$ASC_KEY_ID' не похож на Key ID: ждём 10 символов A-Z0-9. Похоже, подставлен плейсхолдер вместо настоящего ключа."
+  [[ "$ASC_ISSUER_ID" =~ ^[0-9a-fA-F]{8}(-[0-9a-fA-F]{4}){3}-[0-9a-fA-F]{12}$ ]] \
+    || fail "ASC_ISSUER_ID='$ASC_ISSUER_ID' не похож на Issuer ID: ждём UUID."
+
+  # ровно те каталоги, в которых altool ищет ключ, и в том же порядке
+  KEY_DIRS=(
+    "$PWD/private_keys"
+    "$HOME/private_keys"
+    "$HOME/.private_keys"
+    "$HOME/.appstoreconnect/private_keys"
+  )
+  ASC_KEY_FILE=""
+  for D in "${KEY_DIRS[@]}"; do
+    if [[ -f "$D/AuthKey_${ASC_KEY_ID}.p8" ]]; then ASC_KEY_FILE="$D/AuthKey_${ASC_KEY_ID}.p8"; break; fi
+  done
+
+  if [[ -z "$ASC_KEY_FILE" ]]; then
+    printf "\033[1;31m✗ Не найден AuthKey_%s.p8. altool ищет его только здесь:\033[0m\n" "$ASC_KEY_ID" >&2
+    printf "    %s\n" "${KEY_DIRS[@]}" >&2
+    # покажем, какие ключи реально есть — обычно опечатка именно в ASC_KEY_ID
+    HAVE="$(ls "${KEY_DIRS[@]}" 2>/dev/null | grep -E '^AuthKey_.*\.p8$' | sort -u || true)"
+    [[ -n "$HAVE" ]] && printf "  Установленные ключи:\n%s\n" "$(sed 's/^/    • /' <<< "$HAVE")" >&2
+    if [[ $CI_MODE -eq 1 ]]; then
+      fail "Проверь секреты ASC_KEY_ID и ASC_KEY_P8 — шаг «Install App Store Connect API key» кладёт файл по имени из ASC_KEY_ID."
+    fi
+    fail "Положи ключ: mkdir -p ~/.appstoreconnect/private_keys && cp AuthKey_${ASC_KEY_ID}.p8 ~/.appstoreconnect/private_keys/"
+  fi
+
+  log "Ключ ASC: $ASC_KEY_FILE"
 fi
 
 # ---------- подготовка ----------
@@ -237,9 +311,7 @@ fi
 
 # ---------- validate / upload ----------
 if [[ $VALIDATE -eq 1 || $UPLOAD -eq 1 ]]; then
-  : "${ASC_KEY_ID:?Нужен ASC_KEY_ID (ключ App Store Connect API)}"
-  : "${ASC_ISSUER_ID:?Нужен ASC_ISSUER_ID}"
-  # .p8 должен лежать в ~/.appstoreconnect/private_keys/AuthKey_${ASC_KEY_ID}.p8
+  # ASC_KEY_ID / ASC_ISSUER_ID и наличие .p8 проверены до сборки
 
   log "altool --validate-app"
   xcrun altool --validate-app -f "$IPA" -t ios \

@@ -12,14 +12,13 @@
   <key>teamID</key>
   <string>FVGYSSUA5A</string>
 
-  <!-- ключ = bundle id, значение = ИМЯ профиля (не UUID), ровно как в Name профиля.
-       Сейчас указан Xcode-managed профиль — единственный живой App Store профиль для этого
-       bundle id. Для CI лучше завести свой именованный на developer.apple.com: managed-профили
-       Xcode пересоздаёт сам, и в секрет их приходится перезаливать. -->
+  <!-- ключ = bundle id, значение = ИМЯ профиля (не UUID), ровно как его Name.
+       Профиль должен быть свой, созданный на developer.apple.com: Xcode-managed
+       ("iOS Team Store Provisioning Profile: …") при signingStyle=manual не принимается. -->
   <key>provisioningProfiles</key>
   <dict>
     <key>com.daisy.ai.dev</key>
-    <string>iOS Team Store Provisioning Profile: com.daisy.ai.dev</string>
+    <string>Daisy AI Profile</string>
   </dict>
 
   <key>uploadSymbols</key>

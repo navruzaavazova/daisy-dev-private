@@ -68,6 +68,7 @@ jobs:
           p12-password: ${{ secrets.IOS_DIST_CERT_PASSWORD }}
 
       - name: Install provisioning profile
+        id: profile
         env:
           PROFILE_B64: ${{ secrets.IOS_PROVISIONING_PROFILE }}
         run: |
@@ -79,8 +80,58 @@ jobs:
             echo "$PROFILE_B64" | base64 --decode > "$DIR/ci.mobileprovision"
           done
           security cms -D -i "$HOME/Library/MobileDevice/Provisioning Profiles/ci.mobileprovision" > /tmp/profile.plist
-          echo "Профиль: $(/usr/libexec/PlistBuddy -c 'Print :Name' /tmp/profile.plist)"
+
+          NAME="$(/usr/libexec/PlistBuddy -c 'Print :Name' /tmp/profile.plist)"
+          APPID="$(/usr/libexec/PlistBuddy -c 'Print :Entitlements:application-identifier' /tmp/profile.plist)"
+          BUNDLE_ID="${APPID#*.}"
+
+          echo "Профиль:  $NAME"
+          echo "App ID:   $APPID"
           echo "Истекает: $(/usr/libexec/PlistBuddy -c 'Print :ExpirationDate' /tmp/profile.plist)"
+
+          # Xcode-managed профиль (IsXcodeManaged) в manual signing xcodebuild не примет
+          if /usr/libexec/PlistBuddy -c 'Print :IsXcodeManaged' /tmp/profile.plist 2>/dev/null | grep -q true; then
+            echo "::error::В секрете лежит Xcode-managed профиль. Нужен свой, созданный на developer.apple.com."
+            exit 1
+          fi
+          # wildcard не годится: push и Apple Pay требуют explicit App ID
+          if [[ "$BUNDLE_ID" == "*" ]]; then
+            echo "::error::Профиль wildcard ($APPID). Нужен explicit App ID."
+            exit 1
+          fi
+
+          echo "profile_name=$NAME"   >> "$GITHUB_OUTPUT"
+          echo "bundle_id=$BUNDLE_ID" >> "$GITHUB_OUTPUT"
+
+      - name: Configure manual signing
+        env:
+          PROFILE_NAME: ${{ steps.profile.outputs.profile_name }}
+          BUNDLE_ID: ${{ steps.profile.outputs.bundle_id }}
+          TEAM_ID: FVGYSSUA5A
+        run: |
+          set -euo pipefail
+          # Архив собирается с настройками проекта, а там signing style = Automatic:
+          # на раннере нет залогиненного Xcode, который подобрал бы профиль, поэтому
+          # задаём подпись явно. Правки живут только в раннере, в репо не уезжают.
+          {
+            echo ""
+            echo "// --- добавлено CI ---"
+            echo "CODE_SIGN_STYLE = Manual"
+            echo "DEVELOPMENT_TEAM = $TEAM_ID"
+            echo "CODE_SIGN_IDENTITY = Apple Distribution"
+            # на уровне проекта лежит условный CODE_SIGN_IDENTITY[sdk=iphoneos*] = iPhone Developer;
+            # дублируем условной формой, чтобы не зависеть от порядка резолва настроек
+            echo "CODE_SIGN_IDENTITY[sdk=iphoneos*] = Apple Distribution"
+            echo "PROVISIONING_PROFILE_SPECIFIER = $PROFILE_NAME"
+          } >> ios/Flutter/Release.xcconfig
+
+          # имя профиля в plist держим в синхроне с тем, что реально лежит в секрете:
+          # иначе ротация профиля молча ломает экспорт через полгода
+          /usr/libexec/PlistBuddy -c "Delete :provisioningProfiles" ios/ExportOptions.plist 2>/dev/null || true
+          /usr/libexec/PlistBuddy -c "Add :provisioningProfiles dict" ios/ExportOptions.plist
+          /usr/libexec/PlistBuddy -c "Add :provisioningProfiles:$BUNDLE_ID string $PROFILE_NAME" ios/ExportOptions.plist
+          echo "ExportOptions.plist:"
+          /usr/libexec/PlistBuddy -c 'Print :provisioningProfiles' ios/ExportOptions.plist
 
       - name: Install App Store Connect API key
         env:
