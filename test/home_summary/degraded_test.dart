@@ -55,7 +55,8 @@ class _RecordingCrashReporter implements CrashReporter {
   }
 }
 
-SummarySnapshot _snapshot(List<SnapshotItem> items, {bool isDegraded = false}) =>
+SummarySnapshot _snapshot(List<SnapshotItem> items,
+        {bool isDegraded = false}) =>
     SummarySnapshot(
       generatedAt: _now,
       windowStart: _now,
@@ -88,7 +89,10 @@ void main() {
 
     test('one source failing still yields the others', () async {
       final snapshot = await SnapshotProjector(
-        adapters: [const _Failing(), _Working([_task('Ship it')])],
+        adapters: [
+          const _Failing(),
+          _Working([_task('Ship it')])
+        ],
       ).project(_now);
 
       expect(snapshot.isDegraded, isTrue);
@@ -142,7 +146,8 @@ void main() {
         now: _now,
       );
 
-      expect(_read(segments), 'Nothing needs you right now — enjoy your afternoon.');
+      expect(_read(segments),
+          'Nothing needs you right now — enjoy your afternoon.');
     });
 
     test('degraded but partial shows what we have, silently', () {

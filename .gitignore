@@ -36,6 +36,9 @@ migrate_working_dir/
 .pub/
 /build/
 
+# Отчёт покрытия от `flutter test --coverage`; в CI уезжает артефактом
+coverage/
+
 #Daisy environment
 # Symbolication related
 app.*.symbols

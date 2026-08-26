@@ -22,16 +22,19 @@ class MemoryLocalStorage implements LocalStorage {
   double? getDouble(LocalStorageKey key) => values[key] as double?;
 
   @override
-  Future<void> setString(LocalStorageKey key, String value) async => _set(key, value);
+  Future<void> setString(LocalStorageKey key, String value) async =>
+      _set(key, value);
 
   @override
-  Future<void> setBool(LocalStorageKey key, bool value) async => _set(key, value);
+  Future<void> setBool(LocalStorageKey key, bool value) async =>
+      _set(key, value);
 
   @override
   Future<void> setInt(LocalStorageKey key, int value) async => _set(key, value);
 
   @override
-  Future<void> setDouble(LocalStorageKey key, double value) async => _set(key, value);
+  Future<void> setDouble(LocalStorageKey key, double value) async =>
+      _set(key, value);
 
   @override
   Future<void> remove(LocalStorageKey key) async => values.remove(key);

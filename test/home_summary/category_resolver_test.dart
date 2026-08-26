@@ -111,8 +111,8 @@ void main() {
       await resolver.ensureLoaded();
 
       expect(resolver.resolve(code: 1, display: 'Health'), SnapCategory.health);
-      expect(resolver.resolve(code: 6, display: 'Finance'),
-          SnapCategory.finance);
+      expect(
+          resolver.resolve(code: 6, display: 'Finance'), SnapCategory.finance);
     });
 
     test('the table is used when a record carries no display name', () async {

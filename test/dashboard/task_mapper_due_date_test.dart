@@ -26,7 +26,8 @@ void main() {
       expect(task.dueDate, DateTime(2026, 8, 13, 10));
     });
 
-    test('a task with no end has no due date, rather than a fabricated one', () {
+    test('a task with no end has no due date, rather than a fabricated one',
+        () {
       expect(_dto(start: DateTime(2026, 8, 13, 9)).toEntity().dueDate, isNull);
     });
   });

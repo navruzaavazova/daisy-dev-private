@@ -32,7 +32,8 @@ void main() {
         clock: () => now,
       );
 
-  test('opening the screen loads the active petal and its neighbours only', () async {
+  test('opening the screen loads the active petal and its neighbours only',
+      () async {
     final controller = build()..start();
     await Future<void>.delayed(Duration.zero);
 
@@ -109,7 +110,8 @@ void main() {
       now = now.add(const Duration(seconds: 20));
       // Past the debounce.
       await Future<void>.delayed(
-        DashboardPetalsController.mutationDebounce + const Duration(milliseconds: 50),
+        DashboardPetalsController.mutationDebounce +
+            const Duration(milliseconds: 50),
       );
 
       expect(useCase.requested, contains(DashboardPetal.work));
@@ -133,7 +135,8 @@ void main() {
         ..notify('/api/v1/events/')
         ..notify('/api/v1/tasks/1/');
       await Future<void>.delayed(
-        DashboardPetalsController.mutationDebounce + const Duration(milliseconds: 50),
+        DashboardPetalsController.mutationDebounce +
+            const Duration(milliseconds: 50),
       );
 
       // Active petal plus its two neighbours, once — not three times over.
@@ -175,7 +178,8 @@ void main() {
       controller.dispose();
       signal.notify('/api/v1/tasks/');
       await Future<void>.delayed(
-        DashboardPetalsController.mutationDebounce + const Duration(milliseconds: 50),
+        DashboardPetalsController.mutationDebounce +
+            const Duration(milliseconds: 50),
       );
 
       expect(useCase.requested, isEmpty);
@@ -252,7 +256,8 @@ void main() {
     });
   });
 
-  test('a resume after midnight discards summaries computed yesterday', () async {
+  test('a resume after midnight discards summaries computed yesterday',
+      () async {
     final controller = build()..start();
     await Future<void>.delayed(Duration.zero);
     expect(controller.activeSummary.isLoading, isFalse);
