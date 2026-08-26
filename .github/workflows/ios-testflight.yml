@@ -143,6 +143,17 @@ jobs:
           echo "$ASC_KEY_P8" | base64 --decode > ~/.appstoreconnect/private_keys/AuthKey_${ASC_KEY_ID}.p8
           chmod 600 ~/.appstoreconnect/private_keys/*.p8
 
+      # Xcode-проект содержит Run Script phase «FlutterFire: upload-crashlytics-symbols»,
+      # которая зовёт flutterfire. Локально он стоит глобально, на раннере — нет,
+      # и архив падает с «flutterfire: command not found» после 9 минут компиляции.
+      # Скрипт ищет бинарь в $HOME/.pub-cache/bin, туда его и кладём.
+      - name: Install FlutterFire CLI
+        run: |
+          set -euo pipefail
+          dart pub global activate flutterfire_cli
+          echo "$HOME/.pub-cache/bin" >> "$GITHUB_PATH"
+          "$HOME/.pub-cache/bin/flutterfire" --version
+
       # ---------- секреты приложения ----------
       - name: Materialize secrets.json
         env:
