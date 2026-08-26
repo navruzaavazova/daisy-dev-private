@@ -21,7 +21,10 @@ permissions:
 
 env:
   FLUTTER_VERSION: '3.35.0'
-  XCODE_VERSION: '16.4'            # см. actions/runner-images для актуального списка на macos-15
+  # Apple отклоняет билды, собранные не на iOS 26 SDK ("SDK version issue", 409),
+  # поэтому Xcode 16.x больше не годится. 26.5 — та же версия, что на рабочей машине.
+  # Актуальный список версий: actions/runner-images → images/macos/macos-26-Readme.md
+  XCODE_VERSION: '26.5'
 
 jobs:
   checks:
@@ -29,7 +32,7 @@ jobs:
 
   testflight:
     needs: checks
-    runs-on: macos-15
+    runs-on: macos-26          # Xcode 26.x есть только здесь и частично на macos-15
     timeout-minutes: 60
     environment: testflight        # можно повесить required reviewers → релиз с апрувом
     steps:
