@@ -14,7 +14,8 @@ SnapshotItem _dueAt(DateTime end) => SnapshotItem(
       end: end,
     );
 
-String _label(Duration fromNow) => relativeLabel(_dueAt(_now.add(fromNow)), _now);
+String _label(Duration fromNow) =>
+    relativeLabel(_dueAt(_now.add(fromNow)), _now);
 
 void main() {
   group('relativeLabel reasons in days AND weeks', () {

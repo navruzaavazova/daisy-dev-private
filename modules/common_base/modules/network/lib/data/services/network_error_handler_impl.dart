@@ -73,6 +73,17 @@ class NetworkErrorHandlerImpl implements NetworkErrorHandler {
         return await _tryCall(call, false);
       }
 
+      // Исчерпанный лимит — штатный ответ, а не сбой: отдаём отдельным типом,
+      // чтобы вызывающий не разбирал статус-коды сам. Ловится здесь, а не у
+      // конкретной ручки, так что работает для любого запроса.
+      if (statusCode == 429) {
+        throw RateLimitFailure(
+          message: errorMessage?.error?.message ?? '',
+          retryAfter: _retryAfter(e.response?.headers.value('retry-after')),
+          errorDto: errorMessage?.error,
+        );
+      }
+
       // Report server-side faults (5xx). Expected client errors (4xx —
       // validation, auth) are surfaced to the user, not tracked as incidents.
       if (statusCode >= 500) {
@@ -91,5 +102,14 @@ class NetworkErrorHandlerImpl implements NetworkErrorHandler {
       _crashReporter.recordNonFatal(e, s, reason: 'Unhandled error');
       throw UnhandledFailure(e, s);
     }
+  }
+
+  /// `Retry-After` приходит либо числом секунд, либо HTTP-датой. Разбираем
+  /// только секунды — дату сервер шлёт редко, а неверно понятый срок хуже
+  /// отсутствующего.
+  static Duration? _retryAfter(String? header) {
+    final seconds = int.tryParse(header?.trim() ?? '');
+    if (seconds == null || seconds < 0) return null;
+    return Duration(seconds: seconds);
   }
 }

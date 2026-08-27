@@ -17,6 +17,8 @@ extension FailureMessageX on Failure {
         'No internet connection. Check your network and try again.',
       ServerFailure() => _serverMessage(self),
       NetworkInfoFailure() => 'Network error. Try again.',
+      RateLimitFailure() => _extractFromErrorDto(self.errorDto) ??
+          "You've hit the limit for now. Please try again later.",
       ParseFailure() => 'Something went wrong reading the response.',
       RetryMaxAttemptsFailure() =>
         "We couldn't reach the server after several tries.",

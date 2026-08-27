@@ -104,6 +104,7 @@ class FailureView extends StatelessWidget {
         NoConnectionFailure() => Icons.wifi_off_rounded,
         NetworkInfoFailure() => Icons.wifi_off_rounded,
         InvalidRefreshTokenFailure() => Icons.lock_clock_outlined,
+        RateLimitFailure() => Icons.hourglass_empty_rounded,
         _ => Icons.error_outline_rounded,
       };
 }

@@ -1,5 +1,8 @@
+import 'dart:async';
+
 import 'package:flow_engine/time_range.dart';
 import 'package:flutter/material.dart' show TimeOfDay;
+import 'package:network/network.dart';
 
 export 'package:flow_engine/time_range.dart';
 
@@ -25,6 +28,22 @@ class GptExtractors {
   static GptExtractorService _instance = const _StubGptExtractorService();
 
   static void use(GptExtractorService service) => _instance = service;
+
+  // Broadcast, статический и никогда не закрывается — как и [_instance]:
+  // фасад живёт всё приложение, а слушатели (шаги, экран) приходят и уходят.
+  static final StreamController<RateLimitFailure> _rateLimits = StreamController<RateLimitFailure>.broadcast();
+
+  /// Бэк отказал по лимиту во время разбора шага.
+  ///
+  /// Экстракторы по контракту не бросают: любая неудача — это null, и шаг
+  /// остаётся на ручном вводе. Для исчерпанной квоты такого мало — молчаливый
+  /// null неотличим от «не разобрала», и пользователь будет жать микрофон в
+  /// пустоту. Поэтому отказ уходит отдельным сигналом, а хост-экран решает,
+  /// что показать.
+  static Stream<RateLimitFailure> get rateLimits => _rateLimits.stream;
+
+  /// Вызывается реализацией [GptExtractorService], поймавшей 429.
+  static void reportRateLimit(RateLimitFailure failure) => _rateLimits.add(failure);
 
   static Future<String?> subcategory(String t) => _instance.subcategory(t);
   static Future<String?> contact(String t) => _instance.contact(t);

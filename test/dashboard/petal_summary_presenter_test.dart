@@ -53,7 +53,8 @@ void main() {
       expect(summary.stats[2].value, PetalStat.emptyValue);
     });
 
-    test('with neither metric the slot shows the priority label and a dash', () {
+    test('with neither metric the slot shows the priority label and a dash',
+        () {
       final summary = PetalSummaryPresenter.health(const HealthSummary());
 
       expect(summary.stats[2].label, 'Sleep');
@@ -96,7 +97,8 @@ void main() {
   });
 
   group('Relaxation', () {
-    test('the difference is signed and derived, not rendered by the widget', () {
+    test('the difference is signed and derived, not rendered by the widget',
+        () {
       final summary = PetalSummaryPresenter.relaxation(
         const RelaxationSummary(
           productive: Duration(hours: 4),
@@ -227,7 +229,8 @@ void main() {
       expect(summary.stats[2].value, PetalStat.emptyValue);
     });
 
-    test('the ring uses the weekly union, so it cannot disagree with Slot 1', () {
+    test('the ring uses the weekly union, so it cannot disagree with Slot 1',
+        () {
       final summary = PetalSummaryPresenter.work(work(), _now);
       expect(summary.overview.percent, 40);
       expect(summary.overview.subtitle, 'Your weekly work progress.');
@@ -259,8 +262,7 @@ void main() {
     });
 
     test('an empty day truthfully shows zero', () {
-      final summary =
-          PetalSummaryPresenter.meetup(const MeetupSummary.empty());
+      final summary = PetalSummaryPresenter.meetup(const MeetupSummary.empty());
 
       expect(summary.stats[0].value, '0 Today');
       expect(summary.stats[1].value, PetalStat.emptyValue);

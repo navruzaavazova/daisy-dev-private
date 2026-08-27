@@ -113,6 +113,13 @@ class L10nEn extends L10n {
       'We couldn\'t read the response. Please try again.';
 
   @override
+  String get errorRateLimitTitle => 'Limit reached';
+
+  @override
+  String get errorRateLimitMessage =>
+      'You\'ve hit the limit for now. Please try again later.';
+
+  @override
   String get actionTryAgain => 'Try again';
 
   @override

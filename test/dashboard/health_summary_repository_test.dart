@@ -60,7 +60,8 @@ void main() {
         dayCache: HealthDayStepsCache(localStorage: storage),
       );
 
-  void connectSource() => storage.values[LocalStorageKey.isAppleHealthSync] = true;
+  void connectSource() =>
+      storage.values[LocalStorageKey.isAppleHealthSync] = true;
 
   setUp(() {
     storage = MemoryLocalStorage();
@@ -167,12 +168,14 @@ void main() {
       expect(summary.activeDaysThisWeek, 0);
     });
 
-    test('a day with no reading is not cached, so it retries next time', () async {
+    test('a day with no reading is not cached, so it retries next time',
+        () async {
       connectSource();
       repo = _FakeStatsRepo(sevenGoodDays()..remove('2026-08-10'));
 
       await build().getSummary(_now);
-      expect(HealthDayStepsCache(localStorage: storage).read().keys, hasLength(5));
+      expect(
+          HealthDayStepsCache(localStorage: storage).read().keys, hasLength(5));
 
       repo
         ..requested.clear()
@@ -195,7 +198,8 @@ void main() {
       expect(summary.distanceMeters, 5200);
     });
 
-    test('are null when today has no reading, without erroring the petal', () async {
+    test('are null when today has no reading, without erroring the petal',
+        () async {
       connectSource();
       repo = _FakeStatsRepo(sevenGoodDays()..remove('2026-08-13'));
 

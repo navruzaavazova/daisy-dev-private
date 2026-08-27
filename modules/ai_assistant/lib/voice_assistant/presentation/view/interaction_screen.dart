@@ -8,6 +8,7 @@ import 'package:network/network.dart';
 
 class InteractionScreen<D extends FlowData> extends StatelessWidget {
   const InteractionScreen({
+    required this.limitRouter,
     this.definition,
     this.initialData,
     this.onComplete,
@@ -17,6 +18,9 @@ class InteractionScreen<D extends FlowData> extends StatelessWidget {
   final FlowDefinition<D>? definition;
   final D? initialData;
   final void Function(BuildContext context, D data)? onComplete;
+
+  /// Куда идти, когда бэк отказал по лимиту ИИ (429).
+  final AiLimitRouter limitRouter;
 
   @override
   Widget build(BuildContext context) {
@@ -29,6 +33,7 @@ class InteractionScreen<D extends FlowData> extends StatelessWidget {
         definition: definition,
         initialData: initialData,
         onComplete: onComplete,
+        limitRouter: limitRouter,
       ),
     );
   }
@@ -36,6 +41,7 @@ class InteractionScreen<D extends FlowData> extends StatelessWidget {
 
 class _InteractionView<D extends FlowData> extends StatefulWidget {
   const _InteractionView({
+    required this.limitRouter,
     this.definition,
     this.initialData,
     this.onComplete,
@@ -44,6 +50,7 @@ class _InteractionView<D extends FlowData> extends StatefulWidget {
   final FlowDefinition<D>? definition;
   final D? initialData;
   final void Function(BuildContext context, D data)? onComplete;
+  final AiLimitRouter limitRouter;
 
   @override
   State<_InteractionView<D>> createState() => _InteractionViewState<D>();
@@ -66,6 +73,7 @@ class _InteractionViewState<D extends FlowData> extends State<_InteractionView<D
   final StepSubmitController _submitController = StepSubmitController();
 
   StreamSubscription<String>? _transcriptSub;
+  StreamSubscription<RateLimitFailure>? _rateLimitSub;
 
   // Распознанные голосом поля, уже положенные в данные шага, но ещё не
   // «подтверждённые»: прыжок на первый незаполненный шаг делает CTA этого
@@ -82,6 +90,10 @@ class _InteractionViewState<D extends FlowData> extends State<_InteractionView<D
   // success sheets on top of each other.
   bool _completionHandled = false;
 
+  // То же для шита лимита: один отказ бэка может прилететь сразу с двух
+  // сторон (шаг и экран разбирают один транскрипт).
+  bool _limitSheetShown = false;
+
   // Where a horizontal drag began, so a left-edge → rightward fling can stand
   // in for the platform swipe-back (unavailable on this CustomRoute).
   double _backSwipeStartX = 0;
@@ -97,6 +109,11 @@ class _InteractionViewState<D extends FlowData> extends State<_InteractionView<D
     _transcriptSub = context.read<ListeningCubit>().transcripts.listen(
           _handleTranscript,
         );
+
+    // Разбор отдельного поля упёрся в лимит. Экстракторы по контракту не
+    // бросают (шаг остаётся на ручном вводе), поэтому отказ приходит сюда
+    // сигналом — иначе он был бы неотличим от «не разобрала».
+    _rateLimitSub = GptExtractors.rateLimits.listen(_handleLimitReached);
 
     final definition = widget.definition;
     if (definition != null) {
@@ -117,6 +134,7 @@ class _InteractionViewState<D extends FlowData> extends State<_InteractionView<D
   @override
   void dispose() {
     _transcriptSub?.cancel();
+    _rateLimitSub?.cancel();
     _petalController.dispose();
     _textController.dispose();
     _textFocus.dispose();
@@ -198,6 +216,11 @@ class _InteractionViewState<D extends FlowData> extends State<_InteractionView<D
       // Пришли с экрана категории — категория уже известна, и угадывать её
       // незачем: экстрактор в этом случае только достаёт поля.
       intent = await _intentExtractor.extract(transcript, expected: _categoryId);
+    } on RateLimitFailure catch (e) {
+      // Лимит исчерпан: seed'ить нечем, но и молчать нельзя — иначе юзер
+      // пройдёт весь флоу руками, не поняв, почему Дейзи оглохла.
+      await _handleLimitReached(e);
+      return null;
       // Ловим и Error: `jsonDecode(...) as Map` на неожиданной форме ответа
       // бросает TypeError, который мимо `on Exception` улетал в незакрытый
       // future — пользователь молча шёл по всему флоу.
@@ -233,6 +256,37 @@ class _InteractionViewState<D extends FlowData> extends State<_InteractionView<D
     return covered >= 1 ? parsed : null;
   }
 
+  /// Единственная реакция на исчерпанный лимит — сюда сходятся все источники:
+  /// транскрипция, классификация интента, разбор поля и сабмит.
+  ///
+  /// Отказался от подписки — уводим с ИИ-экрана обратно туда, откуда пришёл:
+  /// без лимита делать здесь нечего, а пустой экран с мёртвым микрофоном
+  /// выглядит как поломка.
+  Future<void> _handleLimitReached(RateLimitFailure failure) async {
+    // Сигналы приходят пачкой (шаг + экран на один и тот же транскрипт), а
+    // шит нужен один.
+    if (!mounted || _limitSheetShown) return;
+    _limitSheetShown = true;
+
+    final wantsUpgrade = await showAiLimitSheet(
+      context,
+      serverMessage: failure.errorDto?.message,
+    );
+    if (!mounted) return;
+
+    if (wantsUpgrade) {
+      final purchased = await widget.limitRouter.showPaywall(context);
+      if (!mounted) return;
+      if (purchased) {
+        // Лимита больше нет — оставляем на месте, с уже собранными данными.
+        _limitSheetShown = false;
+        return;
+      }
+    }
+
+    await Navigator.of(context).maybePop();
+  }
+
   // A single, consistent voice nudge — no raw exceptions, no stacked bars.
   void _showVoiceHint(String message) {
     if (!mounted) return;
@@ -245,9 +299,18 @@ class _InteractionViewState<D extends FlowData> extends State<_InteractionView<D
     IntentResult intent;
     try {
       intent = await _intentExtractor.extract(transcript);
-    } on Exception catch (e) {
+    } on RateLimitFailure catch (e) {
+      // Категорию определить не на что — это не «не расслышала», а отказ по
+      // лимиту, и предлагать «попробуйте ещё раз» было бы враньём.
+      await _handleLimitReached(e);
+      return;
+    } catch (e) {
       // Classifier failure (network, bad response) is not the user's problem —
       // nudge them to retry and keep the detail in the logs.
+      //
+      // Ловим всё, а не `on Exception`: [Failure] наследует Equatable, а не
+      // Exception, так что сетевой сбой мимо `on Exception` улетал в
+      // незакрытый future и юзер не видел вообще ничего.
       debugPrint('[voice] intent extraction failed: $e');
       _showVoiceHint(unheardMessage);
       return;
@@ -460,6 +523,8 @@ class _InteractionViewState<D extends FlowData> extends State<_InteractionView<D
         }
         if (state is ListeningError) {
           _showVoiceHint(state.message);
+        } else if (state is ListeningLimitReached) {
+          _handleLimitReached(state.failure);
         }
       },
       child: BlocBuilder<ListeningCubit, ListeningState>(
@@ -483,6 +548,11 @@ class _InteractionViewState<D extends FlowData> extends State<_InteractionView<D
                 if (_completionHandled) return;
                 _completionHandled = true;
                 _onFlowComplete(fctx, state.finalData);
+              } else if (state is FlowFailed<D> && state.failure is RateLimitFailure) {
+                // Отказ по лимиту — не ошибка сабмита: показываем предложение
+                // подписки вместо FailureView с кнопкой «Повторить», которая
+                // упёрлась бы в тот же 429.
+                _handleLimitReached(state.failure! as RateLimitFailure);
               } else if (state is FlowIdle<D>) {
                 Navigator.of(fctx).maybePop();
               }

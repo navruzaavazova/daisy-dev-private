@@ -84,11 +84,14 @@ void main() {
       // If leisure leaked into the hash, a leisure edit would trigger a paid
       // regeneration for a category the user cannot even see.
       final withoutLeisure = SnapshotProjector(
-        adapters: [_FixedAdapter([_item(SnapCategory.work)])],
+        adapters: [
+          _FixedAdapter([_item(SnapCategory.work)])
+        ],
       );
       final withLeisure = SnapshotProjector(
         adapters: [
-          _FixedAdapter([_item(SnapCategory.work), _item(SnapCategory.leisure)]),
+          _FixedAdapter(
+              [_item(SnapCategory.work), _item(SnapCategory.leisure)]),
         ],
       );
 
