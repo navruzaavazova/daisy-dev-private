@@ -8,9 +8,12 @@ class GoogleFitDiModule extends BaseDiModule {
   const GoogleFitDiModule();
   @override
   void initModule(GetIt getIt) {
+    // Синглтон, а не factory: сервис кэширует флаг configure(), а каждый его
+    // экземпляр держит свой Health() — в 13.2.1 это обычный класс, и на
+    // каждый resolve уходил лишний configure() через канал device_info.
     if (!getIt.isRegistered<GoogleFitService>()) {
-      getIt.registerFactory<GoogleFitService>(
-        () => GoogleFitService(),
+      getIt.registerLazySingleton<GoogleFitService>(
+        () => GoogleFitService(logger: getIt<Talker>()),
       );
     }
     if (!getIt.isRegistered<GoogleFitPermissionStorage>()) {

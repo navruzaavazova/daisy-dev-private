@@ -21,7 +21,7 @@ class _HealthConnectionState extends State<HealthConnection> {
 
   final _garminModule = const GarminDiModule();
   final _whoopModule = const WhoopDiModule();
-  final _googleFitService = GoogleFitService();
+  final _googleFitService = GetIt.instance<GoogleFitService>();
 
   @override
   void initState() {

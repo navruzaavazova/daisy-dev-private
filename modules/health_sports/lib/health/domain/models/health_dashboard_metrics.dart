@@ -96,6 +96,12 @@ class HealthDashboardMetrics {
     final workoutRecords = <NativeActivityRecordItem>[];
     final respiratoryRecords = <NativeActivityRecordItem>[];
 
+    // Сон приезжает несколькими типами сразу: сессия целиком плюс её же
+    // стадии. Считаем ровно один тип — тем же правилом, что и
+    // [HealthBucketBuilder], иначе карточка разойдётся с тем, что уехало на
+    // бэкенд, и ночь удвоится.
+    final sleepType = pickSleepType(records);
+
     for (final record in records) {
       final type = record.type.toUpperCase();
       final value = _numericValue(record.value);
@@ -201,7 +207,7 @@ class HealthDashboardMetrics {
             workoutTime += workoutDuration;
           }
         default:
-          if (type.startsWith('SLEEP_')) {
+          if (sleepType != null && type == sleepType) {
             final sleepDuration = record.endTime.difference(record.startTime);
             relaxTime += sleepDuration;
             sleepTime += sleepDuration;

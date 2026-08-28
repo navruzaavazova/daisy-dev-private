@@ -43,13 +43,6 @@ class HealthBucketBuilder {
   static const _totalCaloriesType = 'TOTAL_CALORIES_BURNED';
   static const _activeCaloriesType = 'ACTIVE_ENERGY_BURNED';
 
-  /// Сон: `SLEEP_ASLEEP` — сегменты фактического сна, `SLEEP_SESSION` — окно
-  /// сессии целиком. Берём что-то одно, иначе ночь посчитается дважды.
-  /// Стадии (DEEP/LIGHT/REM) не шлём: это подотрезки того же сна, их
-  /// отправка удвоила бы длительность и дала бы десятки записей за ночь.
-  static const _sleepAsleepType = 'SLEEP_ASLEEP';
-  static const _sleepSessionType = 'SLEEP_SESSION';
-
   /// Разовые замеры: их мало (единицы в сутки), усреднять по часу нечего —
   /// шлём как есть, ключ по uuid.
   static const _sessionTypes = {
@@ -64,7 +57,8 @@ class HealthBucketBuilder {
   }) {
     final closedHourEnd = _floorToHour(now);
     final caloriesType = _pickCaloriesType(records);
-    final sleepType = _pickSleepType(records);
+    // Один тип сна на прогон — иначе ночь уедет дважды (см. [pickSleepType]).
+    final sleepType = pickSleepType(records);
 
     final hourly = <DateTime, Map<HealthMetric, _Accumulator>>{};
     final sessions = <HealthSyncBucket>[];
@@ -230,19 +224,6 @@ class HealthBucketBuilder {
     }
     if (hasTotal) return _totalCaloriesType;
     if (hasActive) return _activeCaloriesType;
-    return null;
-  }
-
-  String? _pickSleepType(List<ActivityHealthRecord> records) {
-    var hasAsleep = false;
-    var hasSession = false;
-    for (final record in records) {
-      final type = record.type.toUpperCase();
-      if (type == _sleepAsleepType) hasAsleep = true;
-      if (type == _sleepSessionType) hasSession = true;
-    }
-    if (hasAsleep) return _sleepAsleepType;
-    if (hasSession) return _sleepSessionType;
     return null;
   }
 

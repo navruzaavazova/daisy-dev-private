@@ -1,5 +1,8 @@
+import 'dart:io';
+
 import 'package:health/health.dart';
 import 'package:health_sports/health_sports.dart';
+import 'package:talker/talker.dart';
 
 /// Доменный статус Health Connect — чтобы presentation не тянул типы плагина.
 enum HealthConnectAvailability {
@@ -13,10 +16,58 @@ enum HealthConnectAvailability {
   updateRequired,
 }
 
+/// Прочитать Health Connect не удалось — это НЕ то же самое, что «данных нет».
+///
+/// Разница принципиальна для [HealthBackendSyncService]: на пустом результате
+/// он считает прогон успешным и двигает `lastSyncAt`. Если под пустотой
+/// пряталась ошибка чтения, окно теряется навсегда — перехлёст следующего
+/// прогона всего два часа.
+class HealthConnectReadFailure implements Exception {
+  const HealthConnectReadFailure(this.message);
+
+  final String message;
+
+  @override
+  String toString() => 'HealthConnectReadFailure: $message';
+}
+
 class GoogleFitService {
+  GoogleFitService({required Talker logger}) : _logger = logger;
+
+  final Talker _logger;
   final Health _health = Health();
 
   bool _configured = false;
+
+  /// Типы, которые читаем, — один список и для импорта на бэкенд, и для
+  /// дашборда: раньше их было два, дословно совпадающих.
+  ///
+  /// Стадий сна (DEEP / LIGHT / REM / AWAKE / OUT_OF_BED / UNKNOWN) здесь нет
+  /// намеренно. Health Connect отдаёт их как подотрезки той же
+  /// `SleepSessionRecord`, из которой получаются `SLEEP_ASLEEP` и
+  /// `SLEEP_SESSION`, — потребителям (см. [pickSleepType]) они не нужны, а
+  /// каждый лишний тип стоит отдельного роундтрипа через канал.
+  static const _types = <HealthDataType>[
+    HealthDataType.STEPS,
+    HealthDataType.HEART_RATE,
+    HealthDataType.WORKOUT,
+    HealthDataType.SLEEP_ASLEEP,
+    HealthDataType.SLEEP_SESSION,
+    HealthDataType.BLOOD_PRESSURE_DIASTOLIC,
+    HealthDataType.BLOOD_PRESSURE_SYSTOLIC,
+    HealthDataType.RESPIRATORY_RATE,
+    HealthDataType.TOTAL_CALORIES_BURNED,
+    HealthDataType.ACTIVE_ENERGY_BURNED,
+    HealthDataType.SPEED,
+    HealthDataType.DISTANCE_DELTA,
+  ];
+
+  /// Ключевой тип для проверки «подключён ли аккаунт»: он всегда входит в
+  /// запрос разрешений, и по нему грант однозначен.
+  static const _coreTypes = <HealthDataType>[HealthDataType.STEPS];
+
+  static List<HealthDataAccess> _readAccess(List<HealthDataType> types) =>
+      List<HealthDataAccess>.filled(types.length, HealthDataAccess.READ);
 
   /// Плагин требует configure() до любого обращения — иначе deviceId пустой.
   Future<void> _ensureConfigured() async {
@@ -38,7 +89,11 @@ class GoogleFitService {
     };
   }
 
+  /// На iOS плагин рапортует Health Connect как доступный (его там нет по
+  /// определению), поэтому платформу проверяем сами: иначе сервис пошёл бы
+  /// читать HealthKit и выдавать его данные за Google Fit.
   Future<bool> isAvailable() async {
+    if (!Platform.isAndroid) return false;
     await _ensureConfigured();
     return _health.isHealthConnectAvailable();
   }
@@ -47,51 +102,42 @@ class GoogleFitService {
   /// обновления устаревшего провайдера.
   Future<void> installHealthConnect() => _health.installHealthConnect();
 
-  Future<bool> hasPermissions() async {
-    if (!await isAvailable()) return false;
-    final types = _importTypes;
-    final permissions = types.map((e) => HealthDataAccess.READ).toList();
-    return await _health.hasPermissions(types, permissions: permissions) == true;
-  }
-
-  /// Проверка «подключён ли Google Fit» по ключевому типу (STEPS), который
-  /// всегда входит в запрос разрешений. Полный список _importTypes для этого не
-  /// годится: один невыданный необязательный тип (например, добавленный позже)
+  /// Проверка «подключён ли Google Fit» по ключевому типу (STEPS). Полный
+  /// список типов для этого не годится: один невыданный необязательный тип
   /// заставит hasPermissions вернуть false, хотя аккаунт реально подключён.
   Future<bool> hasCorePermissions() async {
     if (!await isAvailable()) return false;
-    const core = [HealthDataType.STEPS];
-    final permissions = core.map((e) => HealthDataAccess.READ).toList();
-    return await _health.hasPermissions(core, permissions: permissions) == true;
+    final granted = await _health.hasPermissions(
+      _coreTypes,
+      permissions: _readAccess(_coreTypes),
+    );
+    return granted == true;
   }
 
   Future<bool> requestPermissions() async {
     if (!await isAvailable()) return false;
-    final types = _importTypes;
-    final permissions = types.map((e) => HealthDataAccess.READ).toList();
 
     // Google Fit тоже через этот метод работает
-    return _health.requestAuthorization(types, permissions: permissions);
+    return _health.requestAuthorization(
+      _types,
+      permissions: _readAccess(_types),
+    );
   }
 
   /// Без границ отдаёт последние сутки. Синк с бэкендом передаёт своё окно —
   /// от прошлой успешной отправки, чтобы не перечитывать уже залитое.
+  ///
+  /// Бросает [HealthConnectReadFailure], если источник недоступен или чтение
+  /// провалилось целиком.
   Future<List<ActivityHealthRecord>> fetchHealthData({
     DateTime? startTime,
     DateTime? endTime,
   }) {
-    return _fetchHealthData(
-      types: _importTypes,
-      startTime: startTime,
-      endTime: endTime,
-    );
+    return _fetchHealthData(startTime: startTime, endTime: endTime);
   }
 
   Future<HealthDashboardMetrics> fetchDashboardMetrics() async {
-    final records = await _fetchHealthData(
-      types: _dashboardTypes,
-      startTime: _startOfToday(),
-    );
+    final records = await _fetchHealthData(startTime: _startOfToday());
 
     return HealthDashboardMetrics.fromRecords(
       sourceName: 'Google Fit',
@@ -100,27 +146,50 @@ class GoogleFitService {
   }
 
   Future<List<ActivityHealthRecord>> _fetchHealthData({
-    required List<HealthDataType> types,
     DateTime? startTime,
     DateTime? endTime,
   }) async {
-    if (!await isAvailable()) return const [];
+    if (!await isAvailable()) {
+      throw const HealthConnectReadFailure('Health Connect is not available');
+    }
 
     final now = DateTime.now();
     final start = startTime ?? now.subtract(const Duration(days: 1));
+    final end = endTime ?? now;
 
     final data = <HealthDataPoint>[];
-    for (final type in types) {
+    var failed = 0;
+
+    // Читаем по одному типу, а не пачкой, ровно ради изоляции: отозванный на
+    // конкретный тип грант или неподдерживаемая прошивкой запись роняют
+    // только свой тип, остальные доезжают.
+    for (final type in _types) {
       try {
         final items = await _health.getHealthDataFromTypes(
           startTime: start,
-          endTime: endTime ?? now,
+          endTime: end,
           types: [type],
         );
         data.addAll(items);
-      } catch (_) {
-        continue;
+      } catch (e, st) {
+        failed++;
+        _logger.handle(e, st, '[google_fit] read ${type.name} failed');
       }
+    }
+
+    // Упало всё — это отказ источника, а не «сегодня нечего показать»:
+    // провайдер лёг или обновляется, и плагин бросает UnsupportedError. Молча
+    // вернуть пустой список нельзя, иначе движок синка запишет прогон в
+    // успешные и сдвинет курсор мимо непрочитанных данных.
+    //
+    // Отзыв гранта сюда НЕ попадает: Health Connect на невыданный тип отдаёт
+    // пустой список, а не ошибку (HealthDataReader фильтрует типы по
+    // getGrantedPermissions). От этого страхует гейт hasPermission() в движке
+    // синка — без гранта на STEPS прогон вообще не начнётся.
+    if (failed == _types.length) {
+      throw HealthConnectReadFailure(
+        'all ${_types.length} health data types failed to read',
+      );
     }
 
     return data
@@ -141,50 +210,6 @@ class GoogleFitService {
     final now = DateTime.now();
     return DateTime(now.year, now.month, now.day);
   }
-
-  List<HealthDataType> get _importTypes => [
-        HealthDataType.STEPS,
-        HealthDataType.HEART_RATE,
-        HealthDataType.WORKOUT,
-        HealthDataType.SLEEP_ASLEEP,
-        HealthDataType.SLEEP_AWAKE,
-        HealthDataType.SLEEP_DEEP,
-        HealthDataType.SLEEP_LIGHT,
-        HealthDataType.SLEEP_REM,
-        HealthDataType.SLEEP_SESSION,
-        HealthDataType.SLEEP_AWAKE_IN_BED,
-        HealthDataType.SLEEP_OUT_OF_BED,
-        HealthDataType.SLEEP_UNKNOWN,
-        HealthDataType.BLOOD_PRESSURE_DIASTOLIC,
-        HealthDataType.BLOOD_PRESSURE_SYSTOLIC,
-        HealthDataType.RESPIRATORY_RATE,
-        HealthDataType.TOTAL_CALORIES_BURNED,
-        HealthDataType.ACTIVE_ENERGY_BURNED,
-        HealthDataType.SPEED,
-        HealthDataType.DISTANCE_DELTA,
-      ];
-
-  List<HealthDataType> get _dashboardTypes => [
-        HealthDataType.STEPS,
-        HealthDataType.HEART_RATE,
-        HealthDataType.WORKOUT,
-        HealthDataType.SLEEP_ASLEEP,
-        HealthDataType.SLEEP_AWAKE,
-        HealthDataType.SLEEP_DEEP,
-        HealthDataType.SLEEP_LIGHT,
-        HealthDataType.SLEEP_REM,
-        HealthDataType.SLEEP_SESSION,
-        HealthDataType.SLEEP_AWAKE_IN_BED,
-        HealthDataType.SLEEP_OUT_OF_BED,
-        HealthDataType.SLEEP_UNKNOWN,
-        HealthDataType.BLOOD_PRESSURE_DIASTOLIC,
-        HealthDataType.BLOOD_PRESSURE_SYSTOLIC,
-        HealthDataType.RESPIRATORY_RATE,
-        HealthDataType.TOTAL_CALORIES_BURNED,
-        HealthDataType.ACTIVE_ENERGY_BURNED,
-        HealthDataType.SPEED,
-        HealthDataType.DISTANCE_DELTA,
-      ];
 }
 
 /// Источник Google Fit / Health Connect для общего движка синка.
