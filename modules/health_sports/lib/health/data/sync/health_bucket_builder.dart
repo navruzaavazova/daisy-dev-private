@@ -37,12 +37,6 @@ class HealthBucketBuilder {
   static const _respiratoryTypes = {'RESPIRATORY_RATE'};
   static const _speedTypes = {'WALKING_SPEED', 'SPEED'};
 
-  /// Обе платформы отдают и total, и active — суммировать их вместе значит
-  /// посчитать калории дважды. Выбираем один тип на весь прогон, как это уже
-  /// делает [HealthDashboardMetrics].
-  static const _totalCaloriesType = 'TOTAL_CALORIES_BURNED';
-  static const _activeCaloriesType = 'ACTIVE_ENERGY_BURNED';
-
   /// Разовые замеры: их мало (единицы в сутки), усреднять по часу нечего —
   /// шлём как есть, ключ по uuid.
   static const _sessionTypes = {
@@ -56,8 +50,9 @@ class HealthBucketBuilder {
     required DateTime now,
   }) {
     final closedHourEnd = _floorToHour(now);
-    final caloriesType = _pickCaloriesType(records);
-    // Один тип сна на прогон — иначе ночь уедет дважды (см. [pickSleepType]).
+    // По одному типу калорий и сна на прогон — иначе и то, и другое уедет
+    // дважды (см. [pickCaloriesType], [pickSleepType]).
+    final caloriesType = pickCaloriesType(records);
     final sleepType = pickSleepType(records);
 
     final hourly = <DateTime, Map<HealthMetric, _Accumulator>>{};
@@ -169,28 +164,18 @@ class HealthBucketBuilder {
           ? _humanize(value.workoutActivityType.name)
           : 'Workout';
 
+      // Только длительность. Калории и дистанцию тренировки шлём НЕ отсюда:
+      // `WorkoutHealthValue.totalEnergyBurned` и `totalDistance` — это не
+      // собственные поля тренировки, а пересчёт плагином тех же самых
+      // TotalCaloriesBurned / Distance записей за её окно (см.
+      // HealthDataReader.handleWorkoutData: три отдельных readRecords). Они уже
+      // уехали часовыми бакетами, и отправка отсюда посчитала бы их дважды.
       measurements.add(
         HealthMeasurement(
           metric: HealthMetric.duration,
           value: duration.inSeconds / 60.0,
         ),
       );
-      if (value is WorkoutHealthValue) {
-        final kcal = value.totalEnergyBurned;
-        if (kcal != null && kcal > 0) {
-          measurements.add(HealthMeasurement(
-            metric: HealthMetric.calories,
-            value: kcal.toDouble(),
-          ));
-        }
-        final meters = value.totalDistance;
-        if (meters != null && meters > 0) {
-          measurements.add(HealthMeasurement(
-            metric: HealthMetric.distance,
-            value: meters.toDouble(),
-          ));
-        }
-      }
     } else {
       final value = readNumericHealthValue(record.value);
       if (value == null || value <= 0) return null;
@@ -212,19 +197,6 @@ class HealthBucketBuilder {
       endTime: record.endTime,
       measurements: measurements,
     );
-  }
-
-  String? _pickCaloriesType(List<ActivityHealthRecord> records) {
-    var hasTotal = false;
-    var hasActive = false;
-    for (final record in records) {
-      final type = record.type.toUpperCase();
-      if (type == _totalCaloriesType) hasTotal = true;
-      if (type == _activeCaloriesType) hasActive = true;
-    }
-    if (hasTotal) return _totalCaloriesType;
-    if (hasActive) return _activeCaloriesType;
-    return null;
   }
 
   static DateTime _floorToHour(DateTime value) =>

@@ -39,16 +39,31 @@ class GoogleFitService {
 
   bool _configured = false;
 
-  /// Типы, которые читаем, — один список и для импорта на бэкенд, и для
-  /// дашборда: раньше их было два, дословно совпадающих.
+  /// Суммируемые типы, которые Health Connect умеет сложить сам.
+  ///
+  /// Сырые записи для них читать нельзя: HC хранит данные каждого приложения
+  /// отдельно, и если шаги пишут и телефон, и часы, и Samsung Health — это три
+  /// набора записей за один интервал. Плагин их не схлопнет (`removeDuplicates`
+  /// сравнивает точки по `uuid` и имени пакета), так что наша сумма выросла бы
+  /// кратно числу источников. Родная агрегация HC перекрытия разруливает.
+  static const _aggregatedTypes = <HealthDataType>[
+    HealthDataType.STEPS,
+    HealthDataType.DISTANCE_DELTA,
+    HealthDataType.ACTIVE_ENERGY_BURNED,
+    HealthDataType.TOTAL_CALORIES_BURNED,
+  ];
+
+  /// Остальное читаем записями как есть: агрегата для них либо нет, либо он не
+  /// тот (`HEART_RATE` плагин агрегирует в `MEASUREMENTS_COUNT` — это
+  /// количество замеров, а не среднее), а сессиям нужен `uuid`, которого
+  /// агрегированный ответ не содержит.
   ///
   /// Стадий сна (DEEP / LIGHT / REM / AWAKE / OUT_OF_BED / UNKNOWN) здесь нет
   /// намеренно. Health Connect отдаёт их как подотрезки той же
   /// `SleepSessionRecord`, из которой получаются `SLEEP_ASLEEP` и
   /// `SLEEP_SESSION`, — потребителям (см. [pickSleepType]) они не нужны, а
   /// каждый лишний тип стоит отдельного роундтрипа через канал.
-  static const _types = <HealthDataType>[
-    HealthDataType.STEPS,
+  static const _rawTypes = <HealthDataType>[
     HealthDataType.HEART_RATE,
     HealthDataType.WORKOUT,
     HealthDataType.SLEEP_ASLEEP,
@@ -56,11 +71,16 @@ class GoogleFitService {
     HealthDataType.BLOOD_PRESSURE_DIASTOLIC,
     HealthDataType.BLOOD_PRESSURE_SYSTOLIC,
     HealthDataType.RESPIRATORY_RATE,
-    HealthDataType.TOTAL_CALORIES_BURNED,
-    HealthDataType.ACTIVE_ENERGY_BURNED,
     HealthDataType.SPEED,
-    HealthDataType.DISTANCE_DELTA,
   ];
+
+  /// Полный список — для запроса разрешений: гранты нужны на всё, что читаем,
+  /// независимо от способа чтения.
+  static const _types = <HealthDataType>[..._aggregatedTypes, ..._rawTypes];
+
+  /// Слайс агрегации: движок синка складывает данные в часовые бакеты, так что
+  /// и агрегат просим часовой.
+  static const _hourSeconds = 3600;
 
   /// Ключевой тип для проверки «подключён ли аккаунт»: он всегда входит в
   /// запрос разрешений, и по нему грант однозначен.
@@ -124,8 +144,12 @@ class GoogleFitService {
     );
   }
 
-  /// Без границ отдаёт последние сутки. Синк с бэкендом передаёт своё окно —
-  /// от прошлой успешной отправки, чтобы не перечитывать уже залитое.
+  /// Данные для отправки на бэкенд. Без границ отдаёт последние сутки; синк
+  /// передаёт своё окно — от прошлой успешной отправки, чтобы не перечитывать
+  /// уже залитое.
+  ///
+  /// Суммируемые типы приезжают часовыми агрегатами HC — ровно в той нарезке,
+  /// в которой их ждёт [HealthBucketBuilder].
   ///
   /// Бросает [HealthConnectReadFailure], если источник недоступен или чтение
   /// провалилось целиком.
@@ -133,19 +157,116 @@ class GoogleFitService {
     DateTime? startTime,
     DateTime? endTime,
   }) {
-    return _fetchHealthData(startTime: startTime, endTime: endTime);
+    return _fetchHealthData(
+      startTime: startTime,
+      endTime: endTime,
+      aggregateHourly: true,
+    );
   }
 
+  /// Данные для дашборда.
+  ///
+  /// Сырые записи нужны для деталей: карточки показывают отдельные замеры с их
+  /// интервалами, а `totalActiveDuration` считает union реальных отрезков
+  /// активности — на часовых агрегатах он выродился бы в «сколько часов было
+  /// хоть что-то».
+  ///
+  /// А суммируемые метрики берём у самого Health Connect — сырым записям тут
+  /// верить нельзя, см. [_aggregatedRecords].
   Future<HealthDashboardMetrics> fetchDashboardMetrics() async {
-    final records = await _fetchHealthData(startTime: _startOfToday());
+    final start = _startOfToday();
+    final now = DateTime.now();
+    final records = await _fetchHealthData(
+      startTime: start,
+      endTime: now,
+      aggregateHourly: false,
+    );
 
     return HealthDashboardMetrics.fromRecords(
       sourceName: 'Google Fit',
       records: records,
+      aggregated: await _aggregatedRecords(from: start, to: now),
     );
   }
 
+  /// Почасовые суммы за окно, посчитанные самим Health Connect.
+  ///
+  /// Две причины не складывать сырые записи руками:
+  ///
+  /// 1. HC хранит данные каждого приложения отдельно. Телефон, часы и Samsung
+  ///    Health за один интервал дадут три набора записей, а `removeDuplicates`
+  ///    плагина сравнивает точки по `uuid` — то есть не схлопнет ничего.
+  /// 2. Запрос за сегодня возвращает и запись, которая началась вчера
+  ///    в 22:00, — целиком, вместе со вчерашним расходом внутри. Агрегат режет
+  ///    по границам окна, сырая выборка — нет.
+  ///
+  /// Второе как раз и даёт «в Google Fit 500, у нас 1200»: суточная запись
+  /// калорий приезжает во вчерашнем объёме плюс сегодняшний.
+  ///
+  /// Отдаём именно записи, а не сумму: из них строится и число на карточке, и
+  /// список замеров под ней — иначе одно разойдётся с другим.
+  Future<List<ActivityHealthRecord>> _aggregatedRecords({
+    required DateTime from,
+    required DateTime to,
+  }) async {
+    final byType = <HealthDataType, List<ActivityHealthRecord>>{};
+
+    for (final type in _aggregatedTypes) {
+      try {
+        final items = await _health.getHealthIntervalDataFromTypes(
+          startDate: from,
+          endDate: to,
+          types: [type],
+          interval: _hourSeconds,
+        );
+        final records = _toRecords(items);
+        // Пустой или нулевой агрегат — это не «за час ничего не было», а
+        // молчаливый отказ: getAggregateData на любой ошибке (нет гранта,
+        // метрика не поддержана прошивкой) отвечает success(null), и сюда
+        // приезжает пустота. Отдать её наружу нельзя — потребитель выбросит
+        // сырые записи этого типа и обнулит метрику.
+        final sum = records.fold<double>(
+          0,
+          (acc, r) => acc + (readNumericHealthValue(r.value) ?? 0),
+        );
+        if (sum > 0) byType[type] = records;
+      } catch (e, st) {
+        _logger.handle(e, st, '[google_fit] aggregate ${type.name} failed');
+      }
+    }
+
+    // Обе калории сразу отдавать нельзя: [pickCaloriesType] ниже по потоку
+    // выберет active для суммы, но в списке замеров остались бы и строки total.
+    final active = byType.remove(HealthDataType.ACTIVE_ENERGY_BURNED);
+    final total = byType.remove(HealthDataType.TOTAL_CALORIES_BURNED);
+
+    final records = [
+      ...byType.values.expand((e) => e),
+      ...?(active ?? total),
+    ];
+
+    _logRecords('aggregate', records, from);
+
+    return records;
+  }
+
+  List<ActivityHealthRecord> _toRecords(List<HealthDataPoint> points) {
+    return points
+        .map(
+          (e) => ActivityHealthRecord(
+            id: e.uuid,
+            type: e.typeString,
+            value: e.value,
+            unit: e.unitString,
+            startTime: e.dateFrom,
+            endTime: e.dateTo,
+          ),
+        )
+        .toList();
+  }
+
   Future<List<ActivityHealthRecord>> _fetchHealthData({
+    required bool aggregateHourly,
     DateTime? startTime,
     DateTime? endTime,
   }) async {
@@ -160,10 +281,14 @@ class GoogleFitService {
     final data = <HealthDataPoint>[];
     var failed = 0;
 
+    final rawTypes = aggregateHourly ? _rawTypes : _types;
+    final aggregatedTypes =
+        aggregateHourly ? _aggregatedTypes : const <HealthDataType>[];
+
     // Читаем по одному типу, а не пачкой, ровно ради изоляции: отозванный на
     // конкретный тип грант или неподдерживаемая прошивкой запись роняют
     // только свой тип, остальные доезжают.
-    for (final type in _types) {
+    for (final type in rawTypes) {
       try {
         final items = await _health.getHealthDataFromTypes(
           startTime: start,
@@ -177,6 +302,28 @@ class GoogleFitService {
       }
     }
 
+    // Агрегат режет окно слайсами ОТ переданного начала, а не по стенным
+    // часам: со стартом в 10:37 слайсы поедут как 10:37–11:37, и часовые
+    // бакеты разъедутся с границами часов. Поэтому округляем вниз до часа —
+    // лишний прихваченный кусок безвреден, стор дедуплицирует по метрике.
+    final aggregateStart = _floorToHour(start);
+    for (final type in aggregatedTypes) {
+      try {
+        final items = await _health.getHealthIntervalDataFromTypes(
+          startDate: aggregateStart,
+          endDate: end,
+          types: [type],
+          interval: _hourSeconds,
+        );
+        data.addAll(items);
+      } catch (e, st) {
+        failed++;
+        _logger.handle(e, st, '[google_fit] aggregate ${type.name} failed');
+      }
+    }
+
+    final attempted = rawTypes.length + aggregatedTypes.length;
+
     // Упало всё — это отказ источника, а не «сегодня нечего показать»:
     // провайдер лёг или обновляется, и плагин бросает UnsupportedError. Молча
     // вернуть пустой список нельзя, иначе движок синка запишет прогон в
@@ -186,29 +333,73 @@ class GoogleFitService {
     // пустой список, а не ошибку (HealthDataReader фильтрует типы по
     // getGrantedPermissions). От этого страхует гейт hasPermission() в движке
     // синка — без гранта на STEPS прогон вообще не начнётся.
-    if (failed == _types.length) {
+    if (failed == attempted) {
       throw HealthConnectReadFailure(
-        'all ${_types.length} health data types failed to read',
+        'all $attempted health data types failed to read',
       );
     }
 
-    return data
-        .map(
-          (e) => ActivityHealthRecord(
-            id: e.uuid,
-            type: e.typeString,
-            value: e.value,
-            unit: e.unitString,
-            startTime: e.dateFrom,
-            endTime: e.dateTo,
-          ),
-        )
-        .toList();
+    final records = _toRecords(data);
+    _logRecords('read', records, start);
+    return records;
   }
 
   DateTime _startOfToday() {
     final now = DateTime.now();
     return DateTime(now.year, now.month, now.day);
+  }
+
+  DateTime _floorToHour(DateTime value) =>
+      DateTime(value.year, value.month, value.day, value.hour);
+
+  static String _stamp(DateTime value) {
+    String two(int v) => v.toString().padLeft(2, '0');
+    return '${two(value.month)}-${two(value.day)} '
+        '${two(value.hour)}:${two(value.minute)}';
+  }
+
+  /// Сводка прочитанного в лог: по каждому типу — сколько записей, их сумма и
+  /// реальные границы.
+  ///
+  /// Стоит копейки, а закрывает главный вопрос при расхождении с
+  /// приложением-источником: запись, начавшаяся вчера, видна в границах сразу,
+  /// и не нужно гадать, откуда лишние сотни килокалорий.
+  void _logRecords(
+    String tag,
+    List<ActivityHealthRecord> records,
+    DateTime from,
+  ) {
+    if (records.isEmpty) {
+      _logger.debug('[google_fit] $tag from ${_stamp(from)}: пусто');
+      return;
+    }
+
+    final byType = <String, List<ActivityHealthRecord>>{};
+    for (final record in records) {
+      (byType[record.type.toUpperCase()] ??= []).add(record);
+    }
+
+    final lines = <String>[];
+    for (final entry in byType.entries) {
+      var sum = 0.0;
+      var earliest = entry.value.first.startTime;
+      var latest = entry.value.first.endTime;
+      for (final record in entry.value) {
+        sum += readNumericHealthValue(record.value) ?? 0;
+        if (record.startTime.isBefore(earliest)) earliest = record.startTime;
+        if (record.endTime.isAfter(latest)) latest = record.endTime;
+      }
+      final straddles = earliest.isBefore(from) ? ' ВЫХОДИТ ЗА ОКНО' : '';
+      lines.add(
+        '  ${entry.key}: n=${entry.value.length} '
+        'sum=${sum.toStringAsFixed(1)} '
+        '${_stamp(earliest)}–${_stamp(latest)}$straddles',
+      );
+    }
+
+    _logger.debug(
+      '[google_fit] $tag from ${_stamp(from)}\n${lines.join('\n')}',
+    );
   }
 }
 
