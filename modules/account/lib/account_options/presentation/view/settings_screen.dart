@@ -120,11 +120,9 @@ class _SettingsScreenState extends State<SettingsScreen> {
                       ),
                     ),
                     AccountButton(
-                      enabled: false,
-                      // TODO: подставить навигацию на экран Help & Support, когда появится
                       onTap: () => widget.router.navigateToHelpSupport(context),
                       title: 'Help and Support',
-                      subtitle: 'Help and Support',
+                      subtitle: 'FAQ and a direct line to our team',
                       icon: asset.icHeadphone.svg(
                         width: 24.w,
                         height: 24.h,

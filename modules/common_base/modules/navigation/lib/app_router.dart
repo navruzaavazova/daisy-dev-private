@@ -151,6 +151,10 @@ class AppRouter extends RootStackRouter {
       path: RoutesPath.privacyPolicy,
     ),
     CustomRoute(
+      page: HelpSupportScreenRoute.page,
+      path: RoutesPath.helpSupport,
+    ),
+    CustomRoute(
       page: MoneyScreenRoute.page,
       path: RoutesPath.money,
     ),
