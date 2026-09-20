@@ -206,7 +206,7 @@ class _AccountOptionsScreenState extends State<AccountOptionsScreen> {
                       ),
                       AccountButton(
                         onTap: () => widget.router.navigateToReports(context),
-                        title: locale.export,
+                        title: locale.reports,
                         subtitle: locale.exportYourData,
                         icon: asset.export.svg(
                           width: 24.w,
