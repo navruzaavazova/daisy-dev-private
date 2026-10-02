@@ -1,10 +1,10 @@
+import 'package:common_base/common_base.dart';
 import 'package:flow_engine/category_id.dart';
 import 'package:flow_engine/features/relax/relax_flow_data.dart';
 import 'package:flow_engine/features/relax/relax_kind.dart';
 import 'package:flow_engine/flow_definition.dart';
 import 'package:flow_engine/flow_step.dart';
 import 'package:flow_engine/time_range.dart';
-import 'package:flutter/material.dart' show TimeOfDay;
 
 class RelaxTitleStep extends FlowStep {
   const RelaxTitleStep() : super(id: 'relax.title');
@@ -113,11 +113,13 @@ class RelaxFlowDefinition extends FlowDefinition<RelaxData> {
   @override
   String? validate(FlowStep step, RelaxData current, Object payload) {
     return switch (step) {
-      TimeRangeStep() when payload is TimeRange && _toMinutes(payload.from) >= _toMinutes(payload.to) =>
-        'End time must be after start time',
+      // Сабмиттер сессий уже умел переносить конец на следующие сутки — эта
+      // проверка просто не давала такую сессию ввести.
+      TimeRangeStep() when payload is TimeRange && !DayTimeRange.isValid(payload.from, payload.to) =>
+        'Start and end time cannot be the same',
       RelaxKindStep()
-          when payload is RelaxSessionSubmission && _toMinutes(payload.timeFrom) >= _toMinutes(payload.timeTo) =>
-        'End time must be after start time',
+          when payload is RelaxSessionSubmission && !DayTimeRange.isValid(payload.timeFrom, payload.timeTo) =>
+        'Start and end time cannot be the same',
       // The last step has no successor, so FlowBloc terminates on ANY accepted
       // payload here regardless of `isComplete`. A bare spoken label carries no
       // kind, so letting it through would finalize the flow and hand the
@@ -126,8 +128,6 @@ class RelaxFlowDefinition extends FlowDefinition<RelaxData> {
       _ => null,
     };
   }
-
-  int _toMinutes(TimeOfDay t) => t.hour * 60 + t.minute;
 
   @override
   StepConfig configFor(FlowStep step, RelaxData data) => switch (step) {

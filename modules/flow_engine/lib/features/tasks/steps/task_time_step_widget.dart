@@ -29,7 +29,7 @@ class _TaskTimeStepWidgetState extends State<TaskTimeStepWidget> with StepSubmit
   FlowStepContext get stepContext => widget.ctx;
 
   @override
-  bool get canStepSubmit => _minutes(_end) > _minutes(_start);
+  bool get canStepSubmit => DayTimeRange.isValid(_start, _end);
 
   @override
   void submitStep() => widget.ctx.onSubmit(TimeRange(from: _start, to: _end), source: InputSource.keyboard);
@@ -57,6 +57,15 @@ class _TaskTimeStepWidgetState extends State<TaskTimeStepWidget> with StepSubmit
   }
 
   int _minutes(TimeOfDay t) => t.hour * 60 + t.minute;
+
+  /// «8h 30m» — длительность помогает отличить ночную смену от опечатки.
+  static String _durationLabel(TimeOfDay start, TimeOfDay end) {
+    final d = DayTimeRange.durationOf(start, end);
+    final h = d.inHours;
+    final m = d.inMinutes.remainder(60);
+    if (h > 0 && m > 0) return '${h}h ${m}m';
+    return h > 0 ? '${h}h' : '${m}m';
+  }
 
   TimeOfDay _defaultStart() {
     final now = DateTime.now();
@@ -91,9 +100,10 @@ class _TaskTimeStepWidgetState extends State<TaskTimeStepWidget> with StepSubmit
     if (picked != null && mounted) {
       setState(() {
         _start = picked;
-        // Keep end after start: if the new start reaches/passes end, push end to
-        // one hour later (capped at 23:59 so it never crosses midnight).
-        if (_minutes(_end) <= _minutes(_start)) _end = _endAfter(_start);
+        // Конец больше не «подтягивается» вперёд: 22:50 → 07:20 — это ночная
+        // задача, а не ошибка. Поправляем только совпадение начала и конца,
+        // потому что интервал нулевой длины не описывает ничего.
+        if (_minutes(_end) == _minutes(_start)) _end = _endAfter(_start);
       });
       syncStepSubmit();
     }
@@ -111,7 +121,10 @@ class _TaskTimeStepWidgetState extends State<TaskTimeStepWidget> with StepSubmit
   Widget build(BuildContext context) {
     final color = context.themes.colors;
     final textStyle = context.themes.textStyles;
-    final endInvalid = _minutes(_end) <= _minutes(_start);
+    final endInvalid = !DayTimeRange.isValid(_start, _end);
+    // Ночная задача — валидна, но пользователю надо показать, что мы поняли
+    // именно её: иначе «22:50 → 07:20» неотличимо от опечатки.
+    final overnight = !endInvalid && DayTimeRange.spansMidnight(_start, _end);
 
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
@@ -148,9 +161,17 @@ class _TaskTimeStepWidgetState extends State<TaskTimeStepWidget> with StepSubmit
         if (endInvalid) ...[
           SizedBox(height: 8.h),
           Text(
-            'End time must be after the start time.',
+            'Start and end time cannot be the same.',
             style: textStyle.body.rBody12.copyWith(
               color: color.textColors.textRed400,
+            ),
+          ),
+        ] else if (overnight) ...[
+          SizedBox(height: 8.h),
+          Text(
+            'Ends the next day · ${_durationLabel(_start, _end)}',
+            style: textStyle.body.rBody12.copyWith(
+              color: color.textColors.textGrey700,
             ),
           ),
         ],
