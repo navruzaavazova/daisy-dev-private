@@ -124,7 +124,9 @@ void main() {
       expect(buckets, isEmpty);
     });
 
-    test('калории не удваиваются: при наличии total активные игнорируются', () {
+    test('калории не удваиваются: при наличии active total игнорируется', () {
+      // Active приоритетнее: в total зашит базовый обмен, который человек
+      // никуда не потратил.
       final buckets = _build([
         _record(
             type: 'TOTAL_CALORIES_BURNED',
@@ -136,18 +138,18 @@ void main() {
             value: 60),
       ]);
 
-      expect(_valueOf(buckets.single, HealthMetric.calories), 100);
+      expect(_valueOf(buckets.single, HealthMetric.calories), 60);
     });
 
-    test('без total калории берутся из active', () {
+    test('без active калории берутся из total', () {
       final buckets = _build([
         _record(
-            type: 'ACTIVE_ENERGY_BURNED',
-            start: DateTime(2026, 8, 2, 9, 6),
-            value: 60),
+            type: 'TOTAL_CALORIES_BURNED',
+            start: DateTime(2026, 8, 2, 9, 5),
+            value: 100),
       ]);
 
-      expect(_valueOf(buckets.single, HealthMetric.calories), 60);
+      expect(_valueOf(buckets.single, HealthMetric.calories), 100);
     });
 
     test('сон считается длительностью в минутах', () {
@@ -229,7 +231,7 @@ void main() {
   });
 
   group('сессии', () {
-    test('тренировка шлётся по uuid с длительностью и калориями', () {
+    test('тренировка шлётся по uuid только с длительностью', () {
       final buckets = _build([
         _record(
           type: 'WORKOUT',
@@ -249,8 +251,10 @@ void main() {
       expect(bucket.key, 'apple_health:s:abc-123');
       expect(bucket.title, 'Running');
       expect(_valueOf(bucket, HealthMetric.duration), 30);
-      expect(_valueOf(bucket, HealthMetric.calories), 250);
-      expect(_valueOf(bucket, HealthMetric.distance), 5000);
+      // Калории и дистанция тренировки — пересчёт плагином тех же записей за
+      // её окно, они уже уехали часовыми бакетами. Отсюда их слать нельзя.
+      expect(_valueOf(bucket, HealthMetric.calories), isNull);
+      expect(_valueOf(bucket, HealthMetric.distance), isNull);
     });
 
     test('сэмпл без uuid пропускается — его нечем дедуплицировать', () {

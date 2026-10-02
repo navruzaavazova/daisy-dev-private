@@ -55,5 +55,34 @@ class ReportsDiModule extends BaseDiModule {
         getReportsOverviewUseCase: getIt<GetReportsOverviewUseCase>(),
       ),
     );
+
+    // Экспорт отчёта в PDF: сборка на клиенте из того же агрегата, что на
+    // экране, — отдельного эндпоинта под файл на бэке нет.
+    getIt.registerFactory<ReportPdfBuilder>(
+      () => const ReportPdfBuilder(),
+    );
+
+    getIt.registerFactory<ExportLocalDataSource>(
+      () => const ExportLocalDataSource(),
+    );
+
+    getIt.registerFactory<ExportRepository>(
+      () => ExportRepositoryImpl(
+        pdfBuilder: getIt<ReportPdfBuilder>(),
+        localDataSource: getIt<ExportLocalDataSource>(),
+      ),
+    );
+
+    getIt.registerFactory<ExportReportUseCase>(
+      () => ExportReportUseCase(
+        repository: getIt<ExportRepository>(),
+      ),
+    );
+
+    getIt.registerFactory<ExportReportBloc>(
+      () => ExportReportBloc(
+        exportReportUseCase: getIt<ExportReportUseCase>(),
+      ),
+    );
   }
 }

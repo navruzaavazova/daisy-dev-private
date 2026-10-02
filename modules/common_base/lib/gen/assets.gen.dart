@@ -444,6 +444,14 @@ class $AssetsIconsGen {
   SvgGenImage get ndGoModule =>
       const SvgGenImage('assets/icons/nd_go_module.svg');
 
+  /// File path: assets/icons/new_notification_icon.svg
+  SvgGenImage get newNotificationIcon =>
+      const SvgGenImage('assets/icons/new_notification_icon.svg');
+
+  /// File path: assets/icons/new_reports_icon.svg
+  SvgGenImage get newReportsIcon =>
+      const SvgGenImage('assets/icons/new_reports_icon.svg');
+
   /// File path: assets/icons/onboarding_flower_ic.svg
   SvgGenImage get onboardingFlowerIc =>
       const SvgGenImage('assets/icons/onboarding_flower_ic.svg');
@@ -704,6 +712,8 @@ class $AssetsIconsGen {
     ndClock,
     ndFlag,
     ndGoModule,
+    newNotificationIcon,
+    newReportsIcon,
     onboardingFlowerIc,
     orangeStar,
     pause,

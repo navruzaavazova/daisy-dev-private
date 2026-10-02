@@ -100,5 +100,29 @@
     "placeholders": {
       "count": { "type": "int" }
     }
-  }
+  },
+
+  "exportReportTitle": "Export Report",
+  "exportReportSubtitle": "PDF for the selected period",
+  "downloadToDevice": "Download to device",
+  "shareFile": "Share file",
+  "reportSaved": "Report saved",
+
+  "reportPdfTitle": "Daisy Report",
+  "reportPdfShareSubject": "My Daisy report",
+  "reportPdfGeneratedOn": "Generated on {date}",
+  "@reportPdfGeneratedOn": {
+    "placeholders": {
+      "date": { "type": "String" }
+    }
+  },
+  "caloriesTodayLabel": "Calories Today",
+  "timeSaved": "Time Saved",
+  "progress": "Progress",
+  "group": "Group",
+  "interaction": "Interaction",
+  "lastContact": "Last Contact",
+  "dueDate": "Due",
+  "noGroupsYet": "No groups yet",
+  "noGoalsYet": "No goals yet"
 }

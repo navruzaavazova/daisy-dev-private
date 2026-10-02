@@ -190,11 +190,11 @@ abstract class L10n {
   /// **'Subscription'**
   String get subscription;
 
-  /// No description provided for @export.
+  /// No description provided for @reports.
   ///
   /// In en, this message translates to:
-  /// **'Export'**
-  String get export;
+  /// **'Reports'**
+  String get reports;
 
   /// No description provided for @logOut.
   ///

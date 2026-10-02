@@ -33,10 +33,25 @@ class _TermsPolicyScreenState extends State<TermsPolicyScreen> {
   @override
   void initState() {
     super.initState();
-    context.read<DocumentsBloc>().add(const LoadDocumentEvent(
+    _loadDocument();
+  }
+
+  void _loadDocument({bool isRefresh = false}) {
+    context.read<DocumentsBloc>().add(LoadDocumentEvent(
           slug: terms0fService,
           language: 'en',
+          isRefresh: isRefresh,
         ));
+  }
+
+  /// Кружок свайпа крутится, пока запрос не завершится.
+  Future<void> _onRefresh() async {
+    final bloc = context.read<DocumentsBloc>();
+    _loadDocument(isRefresh: true);
+    await bloc.stream.firstWhere(
+      (state) => !state.isRefreshing,
+      orElse: () => bloc.state,
+    );
   }
 
   void _onProceed() {
@@ -103,7 +118,8 @@ class _TermsPolicyScreenState extends State<TermsPolicyScreen> {
                       child: BlocBuilder<DocumentsBloc, DocumentsState>(
                         buildWhen: (previous, current) =>
                             previous.loadDocumentStatus != current.loadDocumentStatus ||
-                            previous.document != current.document,
+                            previous.document != current.document ||
+                            previous.error != current.error,
                         builder: (context, state) {
                           if (state.loadDocumentStatus.isLoading) {
                             return const Center(
@@ -111,12 +127,31 @@ class _TermsPolicyScreenState extends State<TermsPolicyScreen> {
                             );
                           }
                           if (state.loadDocumentStatus.isError) {
-                            return Center(
-                              child: Text(
-                                state.errorMessage ?? '',
-                                style: textStyle.body.sfRBody14.copyWith(
-                                  color: colors.textColors.textGrey800,
-                                ),
+                            final failure = state.error;
+                            // Свайп сверху вниз перезапрашивает документ —
+                            // основной сценарий при потере соединения.
+                            return RefreshIndicator(
+                              onRefresh: _onRefresh,
+                              child: CustomScrollView(
+                                physics: const AlwaysScrollableScrollPhysics(),
+                                slivers: [
+                                  SliverFillRemaining(
+                                    hasScrollBody: false,
+                                    child: Center(
+                                      child: failure != null
+                                          ? FailureView(
+                                              failure: failure,
+                                              onRetry: _loadDocument,
+                                            )
+                                          : Text(
+                                              state.errorMessage ?? '',
+                                              style: textStyle.body.sfRBody14.copyWith(
+                                                color: colors.textColors.textGrey800,
+                                              ),
+                                            ),
+                                    ),
+                                  ),
+                                ],
                               ),
                             );
                           }

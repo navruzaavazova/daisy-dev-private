@@ -18,8 +18,5 @@ class SettingsRouterImpl implements SettingsRouter {
   void navigateToNotifications(BuildContext context) => context.router.push(NotificationsScreenRoute());
 
   @override
-  void navigateToHelpSupport(BuildContext context) {
-    // TODO: навигация на экран Help & Support, когда он будет создан
-    // context.router.push(HelpSupportScreenRoute());
-  }
+  void navigateToHelpSupport(BuildContext context) => context.router.push(HelpSupportScreenRoute());
 }

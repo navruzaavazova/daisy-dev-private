@@ -3,6 +3,7 @@ export 'mark_all_read_result_model.dart';
 export 'mark_read_result_model.dart';
 export 'notification_category.dart';
 export 'notification_group_model.dart';
+export 'notification_grouping.dart';
 export 'notification_id.dart';
 export 'notification_model.dart';
 export 'notifications_page_model.dart';

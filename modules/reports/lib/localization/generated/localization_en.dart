@@ -240,4 +240,57 @@ class L10nEn extends L10n {
     );
     return '$_temp0';
   }
+
+  @override
+  String get exportReportTitle => 'Export Report';
+
+  @override
+  String get exportReportSubtitle => 'PDF for the selected period';
+
+  @override
+  String get downloadToDevice => 'Download to device';
+
+  @override
+  String get shareFile => 'Share file';
+
+  @override
+  String get reportSaved => 'Report saved';
+
+  @override
+  String get reportPdfTitle => 'Daisy Report';
+
+  @override
+  String get reportPdfShareSubject => 'My Daisy report';
+
+  @override
+  String reportPdfGeneratedOn(String date) {
+    return 'Generated on $date';
+  }
+
+  @override
+  String get caloriesTodayLabel => 'Calories Today';
+
+  @override
+  String get timeSaved => 'Time Saved';
+
+  @override
+  String get progress => 'Progress';
+
+  @override
+  String get group => 'Group';
+
+  @override
+  String get interaction => 'Interaction';
+
+  @override
+  String get lastContact => 'Last Contact';
+
+  @override
+  String get dueDate => 'Due';
+
+  @override
+  String get noGroupsYet => 'No groups yet';
+
+  @override
+  String get noGoalsYet => 'No goals yet';
 }

@@ -18,7 +18,10 @@ class ProfileRemoteDataSource {
     return result.data;
   }
 
-  Future<ProfileDto?> editProfile(ProfileRequestDto request) async {
+  Future<ProfileDto?> editProfile(
+    ProfileRequestDto request, {
+    bool removeProfilePicture = false,
+  }) async {
     final Map<String, dynamic> jsonMap = request.toJson();
     final mapToSend = Map<String, dynamic>.from(jsonMap);
 
@@ -26,10 +29,16 @@ class ProfileRemoteDataSource {
       mapToSend.remove('profile_picture');
     }
 
+    final hasNewPicture = jsonMap['profile_picture'] != null;
+
+    // In multipart DRF reads an empty value as null and clears the file field.
+    if (removeProfilePicture && !hasNewPicture) {
+      mapToSend['profile_picture'] = '';
+    }
+
     final finalFormData = FormData.fromMap(mapToSend);
 
-    if (jsonMap.containsKey('profile_picture') &&
-        jsonMap['profile_picture'] != null) {
+    if (hasNewPicture) {
       final String filePath = jsonMap['profile_picture'];
       finalFormData.files.add(MapEntry(
         'profile_picture',

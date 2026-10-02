@@ -9,6 +9,7 @@ class ProfileModelUseCaseParams {
     this.isAppleCalendarEnabled,
     this.isGoogleCalendarEnabled,
     this.timezone,
+    this.removeProfilePicture = false,
   });
 
   final int? user;
@@ -20,4 +21,8 @@ class ProfileModelUseCaseParams {
   final bool? isAppleCalendarEnabled;
   final bool? isGoogleCalendarEnabled;
   final String? timezone;
+
+  /// Clears the current photo on the backend; ignored when [profilePicture]
+  /// carries a new file.
+  final bool removeProfilePicture;
 }
