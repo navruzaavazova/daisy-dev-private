@@ -161,6 +161,7 @@ class _TimeSheetState extends State<_TimeSheet> {
                             count: 12,
                             selected: _hourIndex,
                             label: (i) => '${i + 1}',
+                            looping: true,
                             onChanged: (i) => _onWheelChanged(() => _hourIndex = i),
                           ),
                         ),
@@ -171,6 +172,7 @@ class _TimeSheetState extends State<_TimeSheet> {
                             count: 60,
                             selected: _minuteIndex,
                             label: (i) => i.toString().padLeft(2, '0'),
+                            looping: true,
                             onChanged: (i) => _onWheelChanged(() => _minuteIndex = i),
                           ),
                         ),
@@ -211,6 +213,7 @@ class _Wheel extends StatelessWidget {
     required this.selected,
     required this.label,
     required this.onChanged,
+    this.looping = false,
   });
 
   final FixedExtentScrollController controller;
@@ -220,12 +223,18 @@ class _Wheel extends StatelessWidget {
   final String Function(int index) label;
   final ValueChanged<int> onChanged;
 
+  /// Зацикливать ли барабан. Для часов и минут — да: без этого от «00» вверх
+  /// крутить некуда, и чтобы поставить 45 минут, приходится мотать 45 позиций
+  /// вниз вместо 15 вверх. Для AM/PM зацикливать нечего — там два значения.
+  final bool looping;
+
   @override
   Widget build(BuildContext context) {
     final textStyles = context.themes.textStyles;
 
     return CupertinoPicker(
       scrollController: controller,
+      looping: looping,
       itemExtent: itemExtent,
       diameterRatio: 1.5,
       squeeze: 1.1,
