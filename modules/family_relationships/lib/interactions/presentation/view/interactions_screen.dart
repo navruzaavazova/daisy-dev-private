@@ -59,9 +59,7 @@ class _InteractionsScreenState extends State<InteractionsScreen> {
         builder: (context, state) {
           if (state.status.isLoading) {
             return Center(
-              child: CircularProgressIndicator(
-                color: color.button.bgSecondary,
-              ),
+              child: DaisyLoader(),
             );
           } else if (state.status.isError) {
             return Center(

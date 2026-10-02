@@ -1,7 +1,7 @@
+import 'package:common_base/common_base.dart';
 import 'package:flow_engine/features/relax/relax_flow_data.dart';
 import 'package:flow_engine/features/relax/relax_kind.dart';
 import 'package:flow_engine/submission/flow_submitter.dart';
-import 'package:flutter/material.dart' show TimeOfDay;
 import 'package:leisure_relaxation/leisure_relaxation.dart';
 
 /// Bridges the engine's collected [RelaxData] to `POST /relaxation/sessions/`
@@ -46,10 +46,12 @@ class RelaxSessionSubmitter implements FlowSubmitter<RelaxData> {
     // There is no date step: only a voice intent can supply one, otherwise the
     // session lands on today.
     final day = data.date ?? DateTime.now();
-    final start = _at(day, from);
-    // Локальное время: в UTC его переводит репозиторий.
-    var end = _at(day, to);
-    if (!end.isAfter(start)) end = end.add(const Duration(days: 1));
+    // Локальное время: в UTC его переводит репозиторий. Перенос конца на
+    // следующие сутки жил здесь в одиночку — теперь это общее правило,
+    // одинаковое для задач, отдыха и экрана редактирования.
+    final resolved = DayTimeRange.resolve(day: day, start: from, end: to);
+    final start = resolved.start;
+    final end = resolved.end;
 
     return CreateRelaxationSessionParams(
       title: title,
@@ -67,6 +69,4 @@ class RelaxSessionSubmitter implements FlowSubmitter<RelaxData> {
         RelaxKind.passive => RelaxationKind.passive,
         RelaxKind.hobby => RelaxationKind.hobby,
       };
-
-  DateTime _at(DateTime day, TimeOfDay time) => DateTime(day.year, day.month, day.day, time.hour, time.minute);
 }

@@ -101,7 +101,7 @@ class _PersonDetailViewState extends State<_PersonDetailView> {
           builder: (context, state) {
             if (state.isLoading) {
               return const Center(
-                child: ExcludeSemantics(child: CircularProgressIndicator()),
+                child: ExcludeSemantics(child: DaisyLoader()),
               );
             }
             if (state.status.isError || state.person == null) {
@@ -420,7 +420,7 @@ class _InteractionHistory extends StatelessWidget {
       return Padding(
         padding: EdgeInsets.symmetric(vertical: 24.h),
         child: const Center(
-          child: ExcludeSemantics(child: CircularProgressIndicator()),
+          child: ExcludeSemantics(child: DaisyLoader()),
         ),
       );
     }

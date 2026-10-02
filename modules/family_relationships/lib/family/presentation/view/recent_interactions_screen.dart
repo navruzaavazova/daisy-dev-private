@@ -125,7 +125,7 @@ class _PickerViewState extends State<_PickerView> {
                 builder: (context, state) {
                   if (state.isInitialLoading) {
                     return const Center(
-                      child: ExcludeSemantics(child: CircularProgressIndicator()),
+                      child: ExcludeSemantics(child: DaisyLoader()),
                     );
                   }
                   if (state.status.isError) {

@@ -29,6 +29,19 @@ class _WorkStudyScreenState extends State<WorkStudyScreen> {
   late final PageController _weekController;
   late final DateTime _baseMonday;
   late DateTime _selectedDay;
+
+  /// Выбранный день — это «сегодня», а не дата, которую пользователь выбрал
+  /// сам. Пока это так, после полуночи выбор переезжает на новое «сегодня».
+  ///
+  /// Без этого `_selectedDay` фиксировался один раз в initState: экран живёт в
+  /// стеке, и задача, созданная через «+» после полуночи, получала вчерашнюю
+  /// дату — шаг выбора даты пропускался, а чип честно писал «Yesterday».
+  /// Явно выбранный день (например, пятница для планирования) не трогаем.
+  bool _followsToday = true;
+
+  /// Сворачивание приложения на ночь не проходит через [Updater] — он ловит
+  /// только возврат на экран внутри навигации.
+  late final AppLifecycleListener _lifecycle;
   int _currentPage = 1;
   int _lastStatsTick = 0;
 
@@ -42,6 +55,7 @@ class _WorkStudyScreenState extends State<WorkStudyScreen> {
     final today = DateTime.now();
     _selectedDay = DateTime(today.year, today.month, today.day);
     _baseMonday = WorkWeekStatsCubit.mondayOf(today);
+    _lifecycle = AppLifecycleListener(onResume: _rollToTodayIfFollowing);
     _weekController = PageController(initialPage: _basePage);
     _paginator = TaskPaginationController(
       onLoadMore: () => _fetchForSelectedDay(page: _currentPage + 1),
@@ -61,6 +75,7 @@ class _WorkStudyScreenState extends State<WorkStudyScreen> {
   @override
   void dispose() {
     _paginator.dispose();
+    _lifecycle.dispose();
     _weekController.dispose();
     _notificationRefresh.dispose();
     super.dispose();
@@ -91,8 +106,24 @@ class _WorkStudyScreenState extends State<WorkStudyScreen> {
         );
   }
 
+  static DateTime _todayDate() {
+    final now = DateTime.now();
+    return DateTime(now.year, now.month, now.day);
+  }
+
+  /// Переносит выбор на новое «сегодня», если он за ним следовал, а сутки
+  /// сменились. Возвращает true, если день сменился (и загрузка уже запущена).
+  bool _rollToTodayIfFollowing() {
+    if (!mounted || !_followsToday) return false;
+    final today = _todayDate();
+    if (today == _selectedDay) return false;
+    _onDaySelected(today);
+    return true;
+  }
+
   void _onDaySelected(DateTime day) {
     final normalized = DateTime(day.year, day.month, day.day);
+    _followsToday = normalized == _todayDate();
     if (normalized == _selectedDay) return;
     // setState so the strip repaints the new selection — covers bar taps and a
     // day returned from the calendar screen.
@@ -164,8 +195,11 @@ class _WorkStudyScreenState extends State<WorkStudyScreen> {
   /// this screen (e.g. after creating a task in the flow). Wired to
   /// [Updater.onResume].
   void _refreshOnReturn() {
-    _paginator.release();
-    _fetchForSelectedDay(page: 1);
+    // Если сутки сменились, перенос на «сегодня» сам перезагружает список.
+    if (!_rollToTodayIfFollowing()) {
+      _paginator.release();
+      _fetchForSelectedDay(page: 1);
+    }
     context.read<WorkWeekStatsCubit>().reload(_selectedDay);
     _notificationRefresh.value++;
   }
@@ -240,10 +274,16 @@ class _WorkStudyScreenState extends State<WorkStudyScreen> {
                   sliver: SliverToBoxAdapter(
                     child: _BarsCard(
                       title: _headerTitle(locale.today),
-                      tapPlus: () => widget.router.navigateToTasksInteraction(
-                        context,
-                        initialDate: _selectedDay,
-                      ),
+                      tapPlus: () {
+                        // В момент нажатия, а не по состоянию с момента
+                        // открытия экрана: иначе после полуночи задача
+                        // уезжала на вчера.
+                        _rollToTodayIfFollowing();
+                        widget.router.navigateToTasksInteraction(
+                          context,
+                          initialDate: _selectedDay,
+                        );
+                      },
                       tapCalendar: _openCalendar,
                       weekController: _weekController,
                       basePage: _basePage,
@@ -271,7 +311,7 @@ class _WorkStudyScreenState extends State<WorkStudyScreen> {
                 if (showInitialSpinner)
                   const SliverFillRemaining(
                     hasScrollBody: false,
-                    child: Center(child: CircularProgressIndicator()),
+                    child: Center(child: DaisyLoader()),
                   )
                 else if (state.hasError && tasks.isEmpty)
                   SliverFillRemaining(

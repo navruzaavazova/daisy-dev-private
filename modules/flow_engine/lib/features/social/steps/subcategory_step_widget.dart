@@ -94,7 +94,7 @@ class _SubcategoryStepWidgetState extends State<SubcategoryStepWidget> {
               if (state.isLoading) {
                 return _StatusBox(
                   child: const ExcludeSemantics(
-                    child: CircularProgressIndicator(),
+                    child: DaisyLoader(),
                   ),
                 );
               }

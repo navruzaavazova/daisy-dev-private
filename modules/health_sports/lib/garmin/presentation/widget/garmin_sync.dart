@@ -75,15 +75,7 @@ class _GarminSyncState extends State<GarminSync> {
                     }
                   }
                 } else if (state.status.isError) {
-                  ScaffoldMessenger.of(context).showSnackBar(
-                    SnackBar(
-                      content: const Text(
-                        'An unknown error occurred with server',
-                      ),
-                      backgroundColor: colors.button.bgPrimary,
-                      duration: const Duration(seconds: 3),
-                    ),
-                  );
+                  context.showErrorSnackBar('An unknown error occurred with server');
                 }
               },
               builder: (context, state) {

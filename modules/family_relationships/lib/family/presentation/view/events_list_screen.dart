@@ -128,7 +128,7 @@ class _EventsListScreenState extends State<EventsListScreen> {
                         state.status == Statuses.initial) {
                       return const Center(
                         child: ExcludeSemantics(
-                          child: CircularProgressIndicator(),
+                          child: DaisyLoader(),
                         ),
                       );
                     }
@@ -160,8 +160,7 @@ class _EventsListScreenState extends State<EventsListScreen> {
                               child: SizedBox(
                                 width: 24,
                                 height: 24,
-                                child:
-                                    CircularProgressIndicator(strokeWidth: 2),
+                                child: DaisyLoader.compact(),
                               ),
                             ),
                           ),

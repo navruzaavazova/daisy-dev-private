@@ -440,11 +440,26 @@ class _EditViewState extends State<_EditView> {
 
   int _min(TimeOfDay t) => t.hour * 60 + t.minute;
 
-  /// Combines a picked wall-clock time with the task's existing calendar day
-  /// (local), so only the time changes. Null when unset.
-  DateTime? _combine(TimeOfDay? t) {
+  /// Календарный день задачи, к которому привязано выбранное время.
+  DateTime get _baseDay => (widget.task.startTime ?? widget.task.createdAt).toLocal();
+
+  /// Разворачивает выбранную пару в конкретные моменты. Для ночной задачи
+  /// конец уезжает на следующие сутки — раньше обе точки садились на один
+  /// день, и «22:50 → 07:20» сохранялось с отрицательной длительностью.
+  ({DateTime? start, DateTime? end}) get _resolvedTimes {
+    final start = _start;
+    final end = _end;
+    if (start == null || end == null) {
+      return (start: _combineSingle(start), end: _combineSingle(end));
+    }
+    final r = DayTimeRange.resolve(day: _baseDay, start: start, end: end);
+    return (start: r.start, end: r.end);
+  }
+
+  /// Одиночное время, когда вторая точка не задана: переносить нечего.
+  DateTime? _combineSingle(TimeOfDay? t) {
     if (t == null) return null;
-    final base = (widget.task.startTime ?? widget.task.createdAt).toLocal();
+    final base = _baseDay;
     return DateTime(base.year, base.month, base.day, t.hour, t.minute);
   }
 
@@ -454,7 +469,9 @@ class _EditViewState extends State<_EditView> {
     if (picked != null && mounted) {
       setState(() {
         _start = picked;
-        if (_end != null && _min(_end!) <= _min(picked)) {
+        // Поправляем только полное совпадение: конец раньше начала теперь
+        // означает ночную задачу, а не ошибку.
+        if (_end != null && _min(_end!) == _min(picked)) {
           _end = TimeOfDay(hour: (picked.hour + 1) % 24, minute: picked.minute);
         }
       });
@@ -468,8 +485,10 @@ class _EditViewState extends State<_EditView> {
   }
 
   bool get _timeValid =>
-      _start == null && _end == null ||
-      (_start != null && _end != null && _min(_end!) > _min(_start!));
+      _start == null && _end == null || (_start != null && _end != null && DayTimeRange.isValid(_start!, _end!));
+
+  /// Задача переходит через полночь — валидно, но это надо показать.
+  bool get _overnight => _start != null && _end != null && DayTimeRange.spansMidnight(_start!, _end!);
 
   @override
   Widget build(BuildContext context) {
@@ -538,9 +557,17 @@ class _EditViewState extends State<_EditView> {
           if (!_timeValid) ...[
             SizedBox(height: 8.h),
             Text(
-              'End time must be after the start time.',
+              'Start and end time cannot be the same.',
               style: textStyle.body.sfRBody13.copyWith(
                 color: colors.textColors.textRed400,
+              ),
+            ),
+          ] else if (_overnight) ...[
+            SizedBox(height: 8.h),
+            Text(
+              'Ends the next day',
+              style: textStyle.body.sfRBody13.copyWith(
+                color: colors.textColors.textGrey700,
               ),
             ),
           ],
@@ -561,12 +588,15 @@ class _EditViewState extends State<_EditView> {
           SizedBox(height: 24.h),
           PrimarySolidButton(
             onPressed: _timeValid
-                ? () => widget.onSubmit(
+                ? () {
+                    final times = _resolvedTimes;
+                    widget.onSubmit(
                       widget.controller.text,
-                      _combine(_start),
-                      _combine(_end),
+                      times.start,
+                      times.end,
                       _status,
-                    )
+                    );
+                  }
                 : null,
             isLoading: widget.submitting,
             label: locale.updateTask,

@@ -71,9 +71,7 @@ class _EventsScreenState extends State<EventsScreen> {
           state.eventsList?.next;
           if (state.status.isLoading) {
             return Center(
-              child: CircularProgressIndicator(
-                color: color.button.bgSecondary,
-              ),
+              child: DaisyLoader(),
             );
           } else if (state.status.isError) {
             return Center(

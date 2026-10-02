@@ -1,3 +1,4 @@
+import 'package:common_base/common_base.dart';
 import 'package:actions/tasks/domain/models/models.dart';
 import 'package:actions/tasks/domain/repository/tasks_repository.dart';
 import 'package:flow_engine/features/tasks/task_flow_data.dart';
@@ -38,20 +39,17 @@ class TaskFlowSubmitter implements FlowSubmitter<TaskData> {
       // Timed task: combine the picked wall-clock times with the calendar day
       // as LOCAL instants. The repository serializes with `.toUtc()`, so the
       // user's local time is what lands on the backend/calendar.
-      start = DateTime(
-        dueDate.year,
-        dueDate.month,
-        dueDate.day,
-        startTime.hour,
-        startTime.minute,
+      //
+      // [DayTimeRange] moves the end onto the next day for an overnight task.
+      // Both points used to land on `dueDate`, which gave a night shift a
+      // negative duration — the reason the time step refused to accept one.
+      final resolved = DayTimeRange.resolve(
+        day: dueDate,
+        start: startTime,
+        end: endTime,
       );
-      end = DateTime(
-        dueDate.year,
-        dueDate.month,
-        dueDate.day,
-        endTime.hour,
-        endTime.minute,
-      );
+      start = resolved.start;
+      end = resolved.end;
     } else {
       // Fallback (e.g. preseeded data that never went through the time step):
       // a whole-day block. Built in UTC so the calendar date survives the

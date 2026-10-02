@@ -70,7 +70,7 @@ class _SpinningPetal extends StatefulWidget {
 class _SpinningPetalState extends State<_SpinningPetal> with SingleTickerProviderStateMixin {
   late final AnimationController _spin = AnimationController(
     vsync: this,
-    duration: const Duration(milliseconds: 1800),
+    duration: DaisyLoader.revolution,
   );
 
   bool get _isSpinning => widget.mode == RefreshIndicatorMode.armed || widget.mode == RefreshIndicatorMode.refresh;

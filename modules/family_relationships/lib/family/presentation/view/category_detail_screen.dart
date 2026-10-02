@@ -160,7 +160,7 @@ class _CategoryDetailViewState extends State<_CategoryDetailView> {
         Padding(
           padding: EdgeInsets.only(top: 40.h),
           child: const Center(
-            child: ExcludeSemantics(child: CircularProgressIndicator()),
+            child: ExcludeSemantics(child: DaisyLoader()),
           ),
         ),
       ];
@@ -197,7 +197,7 @@ class _CategoryDetailViewState extends State<_CategoryDetailView> {
         Padding(
           padding: EdgeInsets.symmetric(vertical: 8.h),
           child: const Center(
-            child: ExcludeSemantics(child: CircularProgressIndicator()),
+            child: ExcludeSemantics(child: DaisyLoader()),
           ),
         ),
     ];
