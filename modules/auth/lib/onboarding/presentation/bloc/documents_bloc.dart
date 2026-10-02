@@ -27,7 +27,11 @@ class DocumentsBloc extends BaseBloc<DocumentsEvent, DocumentsState> {
     LoadDocumentEvent event,
     Emitter<DocumentsState> emit,
   ) async {
-    emit(state.copyWith(loadDocumentStatus: Statuses.loading));
+    emit(
+      event.isRefresh
+          ? state.copyWith(isRefreshing: true)
+          : state.copyWith(loadDocumentStatus: Statuses.loading),
+    );
 
     final result = await _getDocumentCurrentUseCase(
       GetDocumentCurrentParams(
@@ -42,12 +46,14 @@ class DocumentsBloc extends BaseBloc<DocumentsEvent, DocumentsState> {
           error: f,
           errorMessage: f.message,
           loadDocumentStatus: Statuses.error,
+          isRefreshing: false,
         ),
       ),
       onSuccess: (document) => emit(
         state.copyWith(
           document: document,
           loadDocumentStatus: Statuses.success,
+          isRefreshing: false,
         ),
       ),
     );

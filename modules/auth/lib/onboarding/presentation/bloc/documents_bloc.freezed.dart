@@ -17,6 +17,7 @@ mixin _$DocumentsState {
   DocumentModel? get document;
   Statuses get loadDocumentStatus;
   Statuses get submitDocumentStatus;
+  bool get isRefreshing;
   Failure? get error;
   String? get errorMessage;
 
@@ -39,6 +40,8 @@ mixin _$DocumentsState {
                 other.loadDocumentStatus == loadDocumentStatus) &&
             (identical(other.submitDocumentStatus, submitDocumentStatus) ||
                 other.submitDocumentStatus == submitDocumentStatus) &&
+            (identical(other.isRefreshing, isRefreshing) ||
+                other.isRefreshing == isRefreshing) &&
             (identical(other.error, error) || other.error == error) &&
             (identical(other.errorMessage, errorMessage) ||
                 other.errorMessage == errorMessage));
@@ -46,11 +49,11 @@ mixin _$DocumentsState {
 
   @override
   int get hashCode => Object.hash(runtimeType, document, loadDocumentStatus,
-      submitDocumentStatus, error, errorMessage);
+      submitDocumentStatus, isRefreshing, error, errorMessage);
 
   @override
   String toString() {
-    return 'DocumentsState(document: $document, loadDocumentStatus: $loadDocumentStatus, submitDocumentStatus: $submitDocumentStatus, error: $error, errorMessage: $errorMessage)';
+    return 'DocumentsState(document: $document, loadDocumentStatus: $loadDocumentStatus, submitDocumentStatus: $submitDocumentStatus, isRefreshing: $isRefreshing, error: $error, errorMessage: $errorMessage)';
   }
 }
 
@@ -64,6 +67,7 @@ abstract mixin class $DocumentsStateCopyWith<$Res> {
       {DocumentModel? document,
       Statuses loadDocumentStatus,
       Statuses submitDocumentStatus,
+      bool isRefreshing,
       Failure? error,
       String? errorMessage});
 }
@@ -84,6 +88,7 @@ class _$DocumentsStateCopyWithImpl<$Res>
     Object? document = freezed,
     Object? loadDocumentStatus = null,
     Object? submitDocumentStatus = null,
+    Object? isRefreshing = null,
     Object? error = freezed,
     Object? errorMessage = freezed,
   }) {
@@ -100,6 +105,10 @@ class _$DocumentsStateCopyWithImpl<$Res>
           ? _self.submitDocumentStatus
           : submitDocumentStatus // ignore: cast_nullable_to_non_nullable
               as Statuses,
+      isRefreshing: null == isRefreshing
+          ? _self.isRefreshing
+          : isRefreshing // ignore: cast_nullable_to_non_nullable
+              as bool,
       error: freezed == error
           ? _self.error
           : error // ignore: cast_nullable_to_non_nullable
@@ -209,6 +218,7 @@ extension DocumentsStatePatterns on DocumentsState {
             DocumentModel? document,
             Statuses loadDocumentStatus,
             Statuses submitDocumentStatus,
+            bool isRefreshing,
             Failure? error,
             String? errorMessage)?
         $default, {
@@ -217,8 +227,13 @@ extension DocumentsStatePatterns on DocumentsState {
     final _that = this;
     switch (_that) {
       case _DocumentsState() when $default != null:
-        return $default(_that.document, _that.loadDocumentStatus,
-            _that.submitDocumentStatus, _that.error, _that.errorMessage);
+        return $default(
+            _that.document,
+            _that.loadDocumentStatus,
+            _that.submitDocumentStatus,
+            _that.isRefreshing,
+            _that.error,
+            _that.errorMessage);
       case _:
         return orElse();
     }
@@ -239,15 +254,25 @@ extension DocumentsStatePatterns on DocumentsState {
 
   @optionalTypeArgs
   TResult when<TResult extends Object?>(
-    TResult Function(DocumentModel? document, Statuses loadDocumentStatus,
-            Statuses submitDocumentStatus, Failure? error, String? errorMessage)
+    TResult Function(
+            DocumentModel? document,
+            Statuses loadDocumentStatus,
+            Statuses submitDocumentStatus,
+            bool isRefreshing,
+            Failure? error,
+            String? errorMessage)
         $default,
   ) {
     final _that = this;
     switch (_that) {
       case _DocumentsState():
-        return $default(_that.document, _that.loadDocumentStatus,
-            _that.submitDocumentStatus, _that.error, _that.errorMessage);
+        return $default(
+            _that.document,
+            _that.loadDocumentStatus,
+            _that.submitDocumentStatus,
+            _that.isRefreshing,
+            _that.error,
+            _that.errorMessage);
       case _:
         throw StateError('Unexpected subclass');
     }
@@ -271,6 +296,7 @@ extension DocumentsStatePatterns on DocumentsState {
             DocumentModel? document,
             Statuses loadDocumentStatus,
             Statuses submitDocumentStatus,
+            bool isRefreshing,
             Failure? error,
             String? errorMessage)?
         $default,
@@ -278,8 +304,13 @@ extension DocumentsStatePatterns on DocumentsState {
     final _that = this;
     switch (_that) {
       case _DocumentsState() when $default != null:
-        return $default(_that.document, _that.loadDocumentStatus,
-            _that.submitDocumentStatus, _that.error, _that.errorMessage);
+        return $default(
+            _that.document,
+            _that.loadDocumentStatus,
+            _that.submitDocumentStatus,
+            _that.isRefreshing,
+            _that.error,
+            _that.errorMessage);
       case _:
         return null;
     }
@@ -293,6 +324,7 @@ class _DocumentsState extends DocumentsState {
       {this.document,
       this.loadDocumentStatus = Statuses.initial,
       this.submitDocumentStatus = Statuses.initial,
+      this.isRefreshing = false,
       this.error,
       this.errorMessage})
       : super._();
@@ -305,6 +337,9 @@ class _DocumentsState extends DocumentsState {
   @override
   @JsonKey()
   final Statuses submitDocumentStatus;
+  @override
+  @JsonKey()
+  final bool isRefreshing;
   @override
   final Failure? error;
   @override
@@ -329,6 +364,8 @@ class _DocumentsState extends DocumentsState {
                 other.loadDocumentStatus == loadDocumentStatus) &&
             (identical(other.submitDocumentStatus, submitDocumentStatus) ||
                 other.submitDocumentStatus == submitDocumentStatus) &&
+            (identical(other.isRefreshing, isRefreshing) ||
+                other.isRefreshing == isRefreshing) &&
             (identical(other.error, error) || other.error == error) &&
             (identical(other.errorMessage, errorMessage) ||
                 other.errorMessage == errorMessage));
@@ -336,11 +373,11 @@ class _DocumentsState extends DocumentsState {
 
   @override
   int get hashCode => Object.hash(runtimeType, document, loadDocumentStatus,
-      submitDocumentStatus, error, errorMessage);
+      submitDocumentStatus, isRefreshing, error, errorMessage);
 
   @override
   String toString() {
-    return 'DocumentsState(document: $document, loadDocumentStatus: $loadDocumentStatus, submitDocumentStatus: $submitDocumentStatus, error: $error, errorMessage: $errorMessage)';
+    return 'DocumentsState(document: $document, loadDocumentStatus: $loadDocumentStatus, submitDocumentStatus: $submitDocumentStatus, isRefreshing: $isRefreshing, error: $error, errorMessage: $errorMessage)';
   }
 }
 
@@ -356,6 +393,7 @@ abstract mixin class _$DocumentsStateCopyWith<$Res>
       {DocumentModel? document,
       Statuses loadDocumentStatus,
       Statuses submitDocumentStatus,
+      bool isRefreshing,
       Failure? error,
       String? errorMessage});
 }
@@ -376,6 +414,7 @@ class __$DocumentsStateCopyWithImpl<$Res>
     Object? document = freezed,
     Object? loadDocumentStatus = null,
     Object? submitDocumentStatus = null,
+    Object? isRefreshing = null,
     Object? error = freezed,
     Object? errorMessage = freezed,
   }) {
@@ -392,6 +431,10 @@ class __$DocumentsStateCopyWithImpl<$Res>
           ? _self.submitDocumentStatus
           : submitDocumentStatus // ignore: cast_nullable_to_non_nullable
               as Statuses,
+      isRefreshing: null == isRefreshing
+          ? _self.isRefreshing
+          : isRefreshing // ignore: cast_nullable_to_non_nullable
+              as bool,
       error: freezed == error
           ? _self.error
           : error // ignore: cast_nullable_to_non_nullable
