@@ -112,13 +112,7 @@ class _AddEventScreenState extends State<AddEventScreen> {
                   ),
                 );
               } else if (state.status.isError) {
-                ScaffoldMessenger.of(context).showSnackBar(
-                  const SnackBar(
-                    content: Text(
-                      "Error sync with  Apple Calendar",
-                    ),
-                  ),
-                );
+                context.showErrorSnackBar("Error sync with Apple Calendar");
               }
             },
           ),

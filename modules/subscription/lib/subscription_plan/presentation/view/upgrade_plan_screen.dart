@@ -42,7 +42,6 @@ class _UpgradePlanScreenState extends State<UpgradePlanScreen> {
               crossAxisAlignment: CrossAxisAlignment.start,
               mainAxisAlignment: MainAxisAlignment.center,
               children: [
-
                 OpportunityContainer(),
                 Spacer(),
                 SwipeToConfirmButton(
@@ -69,9 +68,7 @@ class _UpgradePlanScreenState extends State<UpgradePlanScreen> {
           } else if (state.status.isError) {
             return Text('Error with loading data');
           }
-          return CircularProgressIndicator(
-            color: color.button.bgSecondary,
-          );
+          return DaisyLoader();
         }),
       ),
     );

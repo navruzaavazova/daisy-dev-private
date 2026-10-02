@@ -176,7 +176,7 @@ class _WorkCalendarScreenState extends State<WorkCalendarScreen>
                 if (showInitialSpinner)
                   const SliverFillRemaining(
                     hasScrollBody: false,
-                    child: Center(child: CircularProgressIndicator()),
+                    child: Center(child: DaisyLoader()),
                   )
                 else if (state.hasError && tasks.isEmpty)
                   SliverFillRemaining(

@@ -9,6 +9,7 @@ export 'error/error.dart';
 export 'dropdown/dropdown.dart';
 export 'flower/flower.dart';
 export 'input_field/input_field.dart';
+export 'loader/loader.dart';
 export 'refresh/refresh.dart';
 export 'line/line.dart';
 export 'slider/slider.dart';

@@ -119,14 +119,10 @@ class _SessionsLoading extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final colors = context.themes.colors;
     return SizedBox(
       height: 120.h,
-      child: Center(
-        child: CircularProgressIndicator(
-          color: colors.button.bgSecondary,
-          strokeWidth: 2,
-        ),
+      child: const Center(
+        child: DaisyLoader(),
       ),
     );
   }

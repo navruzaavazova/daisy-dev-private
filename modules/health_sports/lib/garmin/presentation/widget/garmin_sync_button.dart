@@ -28,13 +28,7 @@ class GarminSyncButton extends StatelessWidget {
                 listener: (context, state) {
                   if (state.status.isSuccess) {
                   } else if (state.status.isError) {
-                    ScaffoldMessenger.of(context).showSnackBar(
-                      SnackBar(
-                        content: Text("An unknown error occurred with server"),
-                        backgroundColor: color.button.bgPrimary,
-                        duration: const Duration(seconds: 3),
-                      ),
-                    );
+                    context.showErrorSnackBar("An unknown error occurred with server");
                   }
                 },
                 builder: (context, state) {

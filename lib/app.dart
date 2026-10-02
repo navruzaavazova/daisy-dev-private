@@ -134,6 +134,19 @@ class _AppState extends State<App> with WidgetsBindingObserver {
                   navigatorObservers: () => [AutoRouteObserver()],
                 ),
                 theme: ThemeData(
+                  // Without a colorScheme Material 3 falls back to its purple
+                  // seed (#6750A4), so every component that doesn't pass its own
+                  // colour — progress indicators, switches, sliders, the text
+                  // cursor, selection handles, tab indicators — rendered purple.
+                  // Seeded from the primary button colour so those defaults land
+                  // on the design system's green instead. `fidelity` keeps the
+                  // generated primary on the brand hue rather than drifting it.
+                  colorScheme: ColorScheme.fromSeed(
+                    seedColor: DaisyThemeColors.darkPastelGreen100,
+                    dynamicSchemeVariant: DynamicSchemeVariant.fidelity,
+                    primary: DaisyThemeColors.darkPastelGreen100,
+                    onPrimary: DaisyThemeColors.white,
+                  ),
                   // App-wide neutral scaffold background, so screens don't fall
                   // back to Material 3's tinted default surface. Single source
                   // of truth — screens shouldn't set their own backgroundColor.

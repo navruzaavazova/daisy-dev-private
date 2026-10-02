@@ -177,7 +177,7 @@ class _ConnectionsListView extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     if (state.isInitialLoading) {
-      return const Center(child: CircularProgressIndicator());
+      return const Center(child: DaisyLoader());
     }
 
     if (state.hasError && state.connections.isEmpty) {
@@ -202,7 +202,7 @@ class _ConnectionsListView extends StatelessWidget {
         if (index >= state.connections.length) {
           return Padding(
             padding: EdgeInsets.symmetric(vertical: 16.h),
-            child: const Center(child: CircularProgressIndicator()),
+            child: const Center(child: DaisyLoader()),
           );
         }
         final connection = state.connections[index];

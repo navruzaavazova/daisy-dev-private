@@ -148,7 +148,7 @@ class _GoalsSection extends StatelessWidget {
     if (state.isLoading) {
       return Padding(
         padding: EdgeInsets.symmetric(vertical: 40.h),
-        child: const Center(child: CircularProgressIndicator()),
+        child: const Center(child: DaisyLoader()),
       );
     }
     if (state.hasError) {

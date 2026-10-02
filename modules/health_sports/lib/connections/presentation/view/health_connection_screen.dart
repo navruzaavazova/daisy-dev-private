@@ -49,14 +49,7 @@ class _HealthConnectionState extends State<HealthConnection> {
   }
 
   void _showSyncError(BuildContext context) {
-    final color = context.themes.colors;
-    ScaffoldMessenger.of(context).showSnackBar(
-      SnackBar(
-        content: const Text('An unknown error occurred with server'),
-        backgroundColor: color.button.bgPrimary,
-        duration: const Duration(seconds: 3),
-      ),
-    );
+    context.showErrorSnackBar('An unknown error occurred with server');
   }
 
   void _showDisconnected(BuildContext context) {
