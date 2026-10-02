@@ -5,11 +5,12 @@ import 'package:navigation/navigation.dart';
   replaceInRouteName: 'Wrapper,Route',
 )
 class AppRouter extends RootStackRouter {
+  /// Cupertino по умолчанию — ради свайпа назад от левого края на всех экранах.
+  /// CustomRoute (без свайпа) оставлен только там, где назад идти некуда или
+  /// нельзя: корневые экраны, экраны-результаты и экраны с fadeIn.
   @override
-  RouteType get defaultRouteType => RouteType.material();
+  RouteType get defaultRouteType => const RouteType.cupertino();
 
-  // CustomRoute без transitionsBuilder не даёт свайп назад от левого края.
-  // Где он нужен (модули с дашборда, terms/privacy) — CupertinoRoute.
   @override
   final List<AutoRoute> routes = [
     CustomRoute(
@@ -25,7 +26,7 @@ class AppRouter extends RootStackRouter {
       page: BackAgainScreenRoute.page,
       path: RoutesPath.backAgain,
     ),
-    CustomRoute(
+    AutoRoute(
       page: SignInScreenRoute.page,
       path: RoutesPath.signIn,
     ),
@@ -38,11 +39,11 @@ class AppRouter extends RootStackRouter {
       page: StartScreenRoute.page,
       path: RoutesPath.start,
     ),
-    CustomRoute(
+    AutoRoute(
       page: HomeScreenRoute.page,
       path: RoutesPath.home,
     ),
-    CustomRoute(
+    AutoRoute(
       page: AiSummaryScreenRoute.page,
       path: RoutesPath.aiSummary,
     ),
@@ -50,15 +51,15 @@ class AppRouter extends RootStackRouter {
       page: DashboardScreenRoute.page,
       path: RoutesPath.dashboard,
     ),
-    CustomRoute(
+    AutoRoute(
       page: ForgotPasswordScreenRoute.page,
       path: RoutesPath.forgotPassword,
     ),
-    CustomRoute(
+    AutoRoute(
       page: VerifyOtpScreenRoute.page,
       path: RoutesPath.verifyOtp,
     ),
-    CustomRoute(
+    AutoRoute(
       page: ResetPasswordScreenRoute.page,
       path: RoutesPath.resetPassword,
     ),
@@ -67,7 +68,7 @@ class AppRouter extends RootStackRouter {
       transitionsBuilder: TransitionsBuilders.fadeIn,
       path: RoutesPath.createAccount,
     ),
-    CustomRoute(
+    AutoRoute(
       page: NameIntroScreenRoute.page,
       path: RoutesPath.nameIntro,
     ),
@@ -76,23 +77,23 @@ class AppRouter extends RootStackRouter {
       path: RoutesPath.welcomeUser,
       transitionsBuilder: TransitionsBuilders.fadeIn,
     ),
-    CustomRoute(
+    AutoRoute(
       page: NameFieldScreenRoute.page,
       path: RoutesPath.nameField,
     ),
-    CustomRoute(
+    AutoRoute(
       page: OnboardingVoiceScreenRoute.page,
       path: RoutesPath.onboardingVoice,
     ),
-    CustomRoute(
+    AutoRoute(
       page: InteractScreenRoute.page,
       path: RoutesPath.interact,
     ),
-    CustomRoute(
+    AutoRoute(
       page: SetPasswordScreenRoute.page,
       path: RoutesPath.setPassword,
     ),
-    CustomRoute(
+    AutoRoute(
       page: VerifyScreenRoute.page,
       path: RoutesPath.verify,
     ),
@@ -100,103 +101,103 @@ class AppRouter extends RootStackRouter {
       page: InfoSavedScreenRoute.page,
       path: RoutesPath.infoSaved,
     ),
-    CupertinoRoute(
+    AutoRoute(
       page: WorkStudyScreenRoute.page,
       path: RoutesPath.workStudy,
     ),
-    CustomRoute(
+    AutoRoute(
       page: WorkCalendarScreenRoute.page,
       path: RoutesPath.workCalendar,
     ),
-    CupertinoRoute(
+    AutoRoute(
       page: FamilyScreenRoute.page,
       path: RoutesPath.family,
     ),
-    CustomRoute(
+    AutoRoute(
       page: PlanMeetUpScreenRoute.page,
       path: RoutesPath.planMeetUp,
     ),
-    CustomRoute(
+    AutoRoute(
       page: RecentInteractionsScreenRoute.page,
       path: RoutesPath.recentInteractions,
     ),
-    CustomRoute(
+    AutoRoute(
       page: CategoryDetailScreenRoute.page,
       path: RoutesPath.categoryDetail,
     ),
-    CustomRoute(
+    AutoRoute(
       page: AddPersonScreenRoute.page,
       path: RoutesPath.addPerson,
     ),
-    CustomRoute(
+    AutoRoute(
       page: PersonDetailScreenRoute.page,
       path: RoutesPath.personDetail,
     ),
-    CustomRoute(
+    AutoRoute(
       page: EventDetailScreenRoute.page,
       path: RoutesPath.eventDetail,
     ),
-    CustomRoute(
+    AutoRoute(
       page: EventsListScreenRoute.page,
       path: RoutesPath.eventsList,
     ),
-    CustomRoute(
+    AutoRoute(
       page: AccountOptionsScreenRoute.page,
       path: RoutesPath.accountOptions,
     ),
-    CustomRoute(
+    AutoRoute(
       page: SettingsScreenRoute.page,
       path: RoutesPath.settings,
     ),
-    CupertinoRoute(
+    AutoRoute(
       page: PrivacyPolicyScreenRoute.page,
       path: RoutesPath.privacyPolicy,
     ),
-    CustomRoute(
+    AutoRoute(
       page: HelpSupportScreenRoute.page,
       path: RoutesPath.helpSupport,
     ),
-    CupertinoRoute(
+    AutoRoute(
       page: MoneyScreenRoute.page,
       path: RoutesPath.money,
     ),
-    CupertinoRoute(
+    AutoRoute(
       page: HealthScreenRoute.page,
       path: RoutesPath.health,
     ),
-    CustomRoute(
+    AutoRoute(
       page: HealthConnectionScreenRoute.page,
       path: RoutesPath.healthConnection,
     ),
-    CustomRoute(
+    AutoRoute(
       page: DeviceConnectionScreenRoute.page,
       path: RoutesPath.deviceConnection,
     ),
-    CustomRoute(
+    AutoRoute(
       page: GarminWebViewScreenRoute.page,
       path: RoutesPath.garminWebView,
     ),
-    CustomRoute(
+    AutoRoute(
       page: BluetoothSearchScreenRoute.page,
       path: RoutesPath.bluetoothSearch,
     ),
-    CustomRoute(
+    AutoRoute(
       page: BluetoothPairingScreenRoute.page,
       path: RoutesPath.bluetoothPairing,
     ),
-    CupertinoRoute(
+    AutoRoute(
       page: LeisureScreenRoute.page,
       path: RoutesPath.leisure,
     ),
-    CustomRoute(
+    AutoRoute(
       page: LeisureActivityScreenRoute.page,
       path: RoutesPath.leisureActivity,
     ),
-    CustomRoute(
+    AutoRoute(
       page: UpgradePlanScreenRoute.page,
       path: RoutesPath.upgradePlan,
     ),
-    CustomRoute(
+    AutoRoute(
       page: SubscriptionStatusScreenRoute.page,
       path: RoutesPath.subscriptionStatus,
     ),
@@ -204,79 +205,79 @@ class AppRouter extends RootStackRouter {
       page: PaymentResultScreenRoute.page,
       path: RoutesPath.paymentResult,
     ),
-    CustomRoute(
+    AutoRoute(
       page: HelloDaisyProScreenRoute.page,
       path: RoutesPath.helloDaisyPro,
     ),
-    CustomRoute(
+    AutoRoute(
       page: EventsScreenRoute.page,
       path: RoutesPath.events,
     ),
-    CustomRoute(
+    AutoRoute(
       page: AddEventScreenRoute.page,
       path: RoutesPath.addEvent,
     ),
-    CustomRoute(
+    AutoRoute(
       page: ActivitiesScreenRoute.page,
       path: RoutesPath.activities,
     ),
-    CustomRoute(
+    AutoRoute(
       page: CalendarScreenRoute.page,
       path: RoutesPath.calendar,
     ),
-    CustomRoute(
+    AutoRoute(
       page: InteractionScreenRoute.page,
       path: RoutesPath.interaction,
     ),
-    CustomRoute(
+    AutoRoute(
       page: InteractionsScreenRoute.page,
       path: RoutesPath.interactions,
     ),
-    CustomRoute(
+    AutoRoute(
       page: CreateHealthRecordScreenRoute.page,
       path: RoutesPath.interactions,
     ),
-    CustomRoute(
+    AutoRoute(
       page: HealthRecordsScreenRoute.page,
       path: RoutesPath.interactions,
     ),
-    CustomRoute(
+    AutoRoute(
       page: ReportScreenRoute.page,
       path: RoutesPath.reports,
     ),
-    CustomRoute(
+    AutoRoute(
       page: GoogleCalendarScreenRoute.page,
       path: RoutesPath.googleCalendar,
     ),
-    CustomRoute(
+    AutoRoute(
       page: HealthProviderScreenRoute.page,
       path: RoutesPath.healthProvider,
     ),
-    CustomRoute(
+    AutoRoute(
       page: EditProfileScreenRoute.page,
       path: RoutesPath.editProfile,
     ),
-    CustomRoute(
+    AutoRoute(
       page: VideoScreenRoute.page,
       path: RoutesPath.onboardingVideo,
     ),
-    CustomRoute(
+    AutoRoute(
       page: ListScreenRoute.page,
       path: RoutesPath.onboardingList,
     ),
-    CustomRoute(
+    AutoRoute(
       page: MicAccessScreenRoute.page,
       path: RoutesPath.onboardingMicAccess,
     ),
-    CupertinoRoute(
+    AutoRoute(
       page: TermsPolicyScreenRoute.page,
       path: RoutesPath.onboardingTermsPolicy,
     ),
-    CustomRoute(
+    AutoRoute(
       page: VoiceScreenRoute.page,
       path: RoutesPath.voice,
     ),
-    CustomRoute(
+    AutoRoute(
       page: NotificationsScreenRoute.page,
       path: RoutesPath.notifications,
     ),
