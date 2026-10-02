@@ -28,9 +28,23 @@ class StepSubmitController extends ChangeNotifier {
   /// don't bind at all) never inherits a stale confirm.
   bool get canSubmit => _canSubmit && _boundStep != null && _boundStep == _activeStep;
 
-  /// Host stamps the on-screen step id each build. Cheap and deliberately
-  /// silent — the bar rebuilds with the host, and [canSubmit] re-derives.
-  void setActiveStep(Object? stepId) => _activeStep = stepId;
+  /// Host stamps the on-screen step id each build.
+  ///
+  /// This used to be silent, on the assumption that the confirm bar always
+  /// rebuilds together with the host. It doesn't: the bar listens to this
+  /// controller, so a step that binds while [_activeStep] still holds the
+  /// previous id (or null, which happens on any non-[FlowActive] frame such as
+  /// a submit round-trip) stays hidden until something unrelated rebuilds the
+  /// host. That is the "confirm tick only comes back after you tap into the
+  /// text and out again" report — tapping the field is the unrelated rebuild.
+  ///
+  /// Notifying on an actual change costs one rebuild of the bar and makes the
+  /// state self-correcting. [_notify] already defers when called mid-build.
+  void setActiveStep(Object? stepId) {
+    if (_activeStep == stepId) return;
+    _activeStep = stepId;
+    _notify();
+  }
 
   void bind(
     Object owner,
