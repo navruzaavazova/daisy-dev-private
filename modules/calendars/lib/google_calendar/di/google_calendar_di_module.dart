@@ -16,6 +16,10 @@ class GoogleCalendarDiModule extends BaseDiModule {
       ),
     );
 
+    getIt.registerFactory<GoogleAuthService>(
+      () => GoogleAuthService(crashReporter: getIt<CrashReporter>()),
+    );
+
     getIt.registerFactory<GoogleCalendarRepository>(
       () => GoogleCalendarRepositoryImpl(
         local: getIt<GoogleCalendarLocalDataSource>(),

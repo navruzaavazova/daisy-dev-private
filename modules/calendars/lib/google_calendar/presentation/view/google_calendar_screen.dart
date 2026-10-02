@@ -72,7 +72,7 @@ class _GoogleCalendarScreenState extends State<GoogleCalendarScreen> {
                     ),
                     onPressed: () async {
                       try {
-                        final code = await GoogleAuthService()
+                        final code = await GetIt.I<GoogleAuthService>()
                             .signInAndAuthorizeCalendar();
                         if (!context.mounted) return;
                         if (code != null) {
