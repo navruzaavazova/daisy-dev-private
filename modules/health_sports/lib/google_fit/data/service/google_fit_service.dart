@@ -78,6 +78,20 @@ class GoogleFitService {
   /// независимо от способа чтения.
   static const _types = <HealthDataType>[..._aggregatedTypes, ..._rawTypes];
 
+  /// Суммируемые типы дашборда — без total: калории в покое пользователю не
+  /// показываем. На пустом дне HC досчитывает total по BMR, и карточка сразу
+  /// после подключения показывала ~1200 ккал, хотя человек ничего не делал.
+  static const _dashboardAggregatedTypes = <HealthDataType>[
+    HealthDataType.STEPS,
+    HealthDataType.DISTANCE_DELTA,
+    HealthDataType.ACTIVE_ENERGY_BURNED,
+  ];
+
+  static const _dashboardRawTypes = <HealthDataType>[
+    ..._dashboardAggregatedTypes,
+    ..._rawTypes,
+  ];
+
   /// Слайс агрегации: движок синка складывает данные в часовые бакеты, так что
   /// и агрегат просим часовой.
   static const _hourSeconds = 3600;
@@ -209,9 +223,9 @@ class GoogleFitService {
     required DateTime from,
     required DateTime to,
   }) async {
-    final byType = <HealthDataType, List<ActivityHealthRecord>>{};
+    final records = <ActivityHealthRecord>[];
 
-    for (final type in _aggregatedTypes) {
+    for (final type in _dashboardAggregatedTypes) {
       try {
         final items = await _health.getHealthIntervalDataFromTypes(
           startDate: from,
@@ -219,31 +233,21 @@ class GoogleFitService {
           types: [type],
           interval: _hourSeconds,
         );
-        final records = _toRecords(items);
+        final typeRecords = _toRecords(items);
         // Пустой или нулевой агрегат — это не «за час ничего не было», а
         // молчаливый отказ: getAggregateData на любой ошибке (нет гранта,
         // метрика не поддержана прошивкой) отвечает success(null), и сюда
         // приезжает пустота. Отдать её наружу нельзя — потребитель выбросит
         // сырые записи этого типа и обнулит метрику.
-        final sum = records.fold<double>(
+        final sum = typeRecords.fold<double>(
           0,
           (acc, r) => acc + (readNumericHealthValue(r.value) ?? 0),
         );
-        if (sum > 0) byType[type] = records;
+        if (sum > 0) records.addAll(typeRecords);
       } catch (e, st) {
         _logger.handle(e, st, '[google_fit] aggregate ${type.name} failed');
       }
     }
-
-    // Обе калории сразу отдавать нельзя: [pickCaloriesType] ниже по потоку
-    // выберет active для суммы, но в списке замеров остались бы и строки total.
-    final active = byType.remove(HealthDataType.ACTIVE_ENERGY_BURNED);
-    final total = byType.remove(HealthDataType.TOTAL_CALORIES_BURNED);
-
-    final records = [
-      ...byType.values.expand((e) => e),
-      ...?(active ?? total),
-    ];
 
     _logRecords('aggregate', records, from);
 
@@ -281,7 +285,7 @@ class GoogleFitService {
     final data = <HealthDataPoint>[];
     var failed = 0;
 
-    final rawTypes = aggregateHourly ? _rawTypes : _types;
+    final rawTypes = aggregateHourly ? _rawTypes : _dashboardRawTypes;
     final aggregatedTypes =
         aggregateHourly ? _aggregatedTypes : const <HealthDataType>[];
 
