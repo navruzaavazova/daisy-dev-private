@@ -45,10 +45,6 @@ class _WorkStudyScreenState extends State<WorkStudyScreen> {
   int _currentPage = 1;
   int _lastStatsTick = 0;
 
-  /// Тик пробрасывается в [MainTopBar] → [UnreadCountBadge]; бампаем его в
-  /// [_refreshOnReturn], чтобы счётчик обновился при возврате на экран.
-  final ValueNotifier<int> _notificationRefresh = ValueNotifier<int>(0);
-
   @override
   void initState() {
     super.initState();
@@ -77,7 +73,6 @@ class _WorkStudyScreenState extends State<WorkStudyScreen> {
     _paginator.dispose();
     _lifecycle.dispose();
     _weekController.dispose();
-    _notificationRefresh.dispose();
     super.dispose();
   }
 
@@ -201,7 +196,6 @@ class _WorkStudyScreenState extends State<WorkStudyScreen> {
       _fetchForSelectedDay(page: 1);
     }
     context.read<WorkWeekStatsCubit>().reload(_selectedDay);
-    _notificationRefresh.value++;
   }
 
   @override
@@ -217,7 +211,6 @@ class _WorkStudyScreenState extends State<WorkStudyScreen> {
         onBackPressed: () => widget.router.navigateToBack(context),
         isNotificationEnabled: true,
         onNotificationTap: () => widget.router.navigateToNotifications(context),
-        notificationRefresh: _notificationRefresh,
       ),
       body: SafeArea(
         top: false,
