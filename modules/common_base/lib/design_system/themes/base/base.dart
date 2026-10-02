@@ -1,6 +1,5 @@
 export 'app_theme_colors.dart';
 export 'app_theme_text_styles.dart';
-export 'bar_colors.dart';
 export 'bg_colors.dart';
 export 'button_colors.dart';
 export 'chart_colors.dart';
@@ -18,5 +17,3 @@ export 'petal_colors.dart';
 export 'progress_colors.dart';
 export 'switcher_colors.dart';
 export 'text_colors.dart';
-export 'top_bar.dart';
-export 'user_avatar_colors.dart';

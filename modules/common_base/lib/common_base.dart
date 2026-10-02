@@ -9,7 +9,6 @@ export 'di/di.dart';
 export 'bloc/bloc.dart';
 export 'utils/utils.dart';
 export 'helpers/helpers.dart';
-export 'json_converters/json_converters.dart';
 export 'endpoints.dart';
 export 'flavor.dart';
 export 'gen/gen.dart';
