@@ -93,9 +93,9 @@ class _SettingsScreenState extends State<SettingsScreen> {
                       onTap: () => widget.router.navigateToNotifications(context),
                       title: 'Notifications',
                       subtitle: 'View your notifications feed',
-                      icon: asset.icBell.svg(
-                        width: 24.w,
-                        height: 24.h,
+                      icon: asset.newNotificationIcon.svg(
+                        width: 22.w,
+                        height: 22.h,
                         color: color.bgColors.bgBlack,
                       ),
                     ),
@@ -103,9 +103,9 @@ class _SettingsScreenState extends State<SettingsScreen> {
                       onTap: () => widget.router.navigateToCalendarSync(context),
                       title: 'Calendar Sync',
                       subtitle: 'Sync work tasks & family meet-ups',
-                      icon: asset.icCalendar.svg(
-                        width: 24.w,
-                        height: 24.h,
+                      icon: asset.newReportsIcon.svg(
+                        width: 22.w,
+                        height: 22.h,
                         color: color.bgColors.bgBlack,
                       ),
                     ),
@@ -114,8 +114,8 @@ class _SettingsScreenState extends State<SettingsScreen> {
                       title: 'Privacy Policy',
                       subtitle: 'Read our privacy policy',
                       icon: asset.icPrivacy.svg(
-                        width: 28.w,
-                        height: 28.h,
+                        width: 22.w,
+                        height: 22.h,
                         color: color.bgColors.bgBlack,
                       ),
                     ),
@@ -124,8 +124,8 @@ class _SettingsScreenState extends State<SettingsScreen> {
                       title: 'Help and Support',
                       subtitle: 'FAQ and a direct line to our team',
                       icon: asset.icHeadphone.svg(
-                        width: 24.w,
-                        height: 24.h,
+                         width: 22.w,
+                        height: 22.h,
                         color: color.bgColors.bgBlack,
                       ),
                     ),

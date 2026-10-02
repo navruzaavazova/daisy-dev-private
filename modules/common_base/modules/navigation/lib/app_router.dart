@@ -8,8 +8,10 @@ class AppRouter extends RootStackRouter {
   @override
   RouteType get defaultRouteType => RouteType.material();
 
+  // CustomRoute без transitionsBuilder не даёт свайп назад от левого края.
+  // Где он нужен (модули с дашборда, terms/privacy) — CupertinoRoute.
   @override
-  final List<CustomRoute> routes = [
+  final List<AutoRoute> routes = [
     CustomRoute(
       page: SplashScreenRoute.page,
       initial: true,
@@ -98,7 +100,7 @@ class AppRouter extends RootStackRouter {
       page: InfoSavedScreenRoute.page,
       path: RoutesPath.infoSaved,
     ),
-    CustomRoute(
+    CupertinoRoute(
       page: WorkStudyScreenRoute.page,
       path: RoutesPath.workStudy,
     ),
@@ -106,7 +108,7 @@ class AppRouter extends RootStackRouter {
       page: WorkCalendarScreenRoute.page,
       path: RoutesPath.workCalendar,
     ),
-    CustomRoute(
+    CupertinoRoute(
       page: FamilyScreenRoute.page,
       path: RoutesPath.family,
     ),
@@ -146,7 +148,7 @@ class AppRouter extends RootStackRouter {
       page: SettingsScreenRoute.page,
       path: RoutesPath.settings,
     ),
-    CustomRoute(
+    CupertinoRoute(
       page: PrivacyPolicyScreenRoute.page,
       path: RoutesPath.privacyPolicy,
     ),
@@ -154,11 +156,11 @@ class AppRouter extends RootStackRouter {
       page: HelpSupportScreenRoute.page,
       path: RoutesPath.helpSupport,
     ),
-    CustomRoute(
+    CupertinoRoute(
       page: MoneyScreenRoute.page,
       path: RoutesPath.money,
     ),
-    CustomRoute(
+    CupertinoRoute(
       page: HealthScreenRoute.page,
       path: RoutesPath.health,
     ),
@@ -182,7 +184,7 @@ class AppRouter extends RootStackRouter {
       page: BluetoothPairingScreenRoute.page,
       path: RoutesPath.bluetoothPairing,
     ),
-    CustomRoute(
+    CupertinoRoute(
       page: LeisureScreenRoute.page,
       path: RoutesPath.leisure,
     ),
@@ -266,7 +268,7 @@ class AppRouter extends RootStackRouter {
       page: MicAccessScreenRoute.page,
       path: RoutesPath.onboardingMicAccess,
     ),
-    CustomRoute(
+    CupertinoRoute(
       page: TermsPolicyScreenRoute.page,
       path: RoutesPath.onboardingTermsPolicy,
     ),
