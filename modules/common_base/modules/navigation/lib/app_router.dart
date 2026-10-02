@@ -105,7 +105,8 @@ class AppRouter extends RootStackRouter {
       page: WorkStudyScreenRoute.page,
       path: RoutesPath.workStudy,
     ),
-    AutoRoute(
+    // Календарь work — без cupertino-перехода и свайпа, как было до DA-64.
+    CustomRoute(
       page: WorkCalendarScreenRoute.page,
       path: RoutesPath.workCalendar,
     ),

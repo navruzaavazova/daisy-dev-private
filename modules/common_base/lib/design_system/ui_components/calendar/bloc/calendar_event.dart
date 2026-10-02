@@ -21,3 +21,14 @@ class SelectDateEvent extends CalendarEvent {
 
   final DateTime date;
 }
+
+/// Переключает сетку дней ↔ сетку лет (тап по «месяц год» в хедере).
+class ToggleYearPickerEvent extends CalendarEvent {
+  const ToggleYearPickerEvent();
+}
+
+class SelectYearEvent extends CalendarEvent {
+  const SelectYearEvent(this.year);
+
+  final int year;
+}
