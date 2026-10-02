@@ -495,6 +495,108 @@ abstract class L10n {
   /// In en, this message translates to:
   /// **'{count, plural, =1{1 day ago} other{{count} days ago}}'**
   String daysAgo(int count);
+
+  /// No description provided for @exportReportTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Export Report'**
+  String get exportReportTitle;
+
+  /// No description provided for @exportReportSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'PDF for the selected period'**
+  String get exportReportSubtitle;
+
+  /// No description provided for @downloadToDevice.
+  ///
+  /// In en, this message translates to:
+  /// **'Download to device'**
+  String get downloadToDevice;
+
+  /// No description provided for @shareFile.
+  ///
+  /// In en, this message translates to:
+  /// **'Share file'**
+  String get shareFile;
+
+  /// No description provided for @reportSaved.
+  ///
+  /// In en, this message translates to:
+  /// **'Report saved'**
+  String get reportSaved;
+
+  /// No description provided for @reportPdfTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Daisy Report'**
+  String get reportPdfTitle;
+
+  /// No description provided for @reportPdfShareSubject.
+  ///
+  /// In en, this message translates to:
+  /// **'My Daisy report'**
+  String get reportPdfShareSubject;
+
+  /// No description provided for @reportPdfGeneratedOn.
+  ///
+  /// In en, this message translates to:
+  /// **'Generated on {date}'**
+  String reportPdfGeneratedOn(String date);
+
+  /// No description provided for @caloriesTodayLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Calories Today'**
+  String get caloriesTodayLabel;
+
+  /// No description provided for @timeSaved.
+  ///
+  /// In en, this message translates to:
+  /// **'Time Saved'**
+  String get timeSaved;
+
+  /// No description provided for @progress.
+  ///
+  /// In en, this message translates to:
+  /// **'Progress'**
+  String get progress;
+
+  /// No description provided for @group.
+  ///
+  /// In en, this message translates to:
+  /// **'Group'**
+  String get group;
+
+  /// No description provided for @interaction.
+  ///
+  /// In en, this message translates to:
+  /// **'Interaction'**
+  String get interaction;
+
+  /// No description provided for @lastContact.
+  ///
+  /// In en, this message translates to:
+  /// **'Last Contact'**
+  String get lastContact;
+
+  /// No description provided for @dueDate.
+  ///
+  /// In en, this message translates to:
+  /// **'Due'**
+  String get dueDate;
+
+  /// No description provided for @noGroupsYet.
+  ///
+  /// In en, this message translates to:
+  /// **'No groups yet'**
+  String get noGroupsYet;
+
+  /// No description provided for @noGoalsYet.
+  ///
+  /// In en, this message translates to:
+  /// **'No goals yet'**
+  String get noGoalsYet;
 }
 
 class _L10nDelegate extends LocalizationsDelegate<L10n> {
