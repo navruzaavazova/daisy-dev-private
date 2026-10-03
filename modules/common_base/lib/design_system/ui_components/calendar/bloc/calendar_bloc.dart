@@ -34,6 +34,8 @@ class CalendarBloc extends BaseBloc<CalendarEvent, CalendarState> {
     on<NextMonthEvent>(_onNextMonth);
     on<PreviousMonthEvent>(_onPreviousMonth);
     on<SelectDateEvent>(_onSelectDate);
+    on<ToggleYearPickerEvent>(_onToggleYearPicker);
+    on<SelectYearEvent>(_onSelectYear);
   }
 
   Future<void> _onInit(
@@ -81,6 +83,31 @@ class CalendarBloc extends BaseBloc<CalendarEvent, CalendarState> {
   ) async {
     emit(state.copyWith(
       selectedDate: event.date,
+    ));
+  }
+
+  Future<void> _onToggleYearPicker(
+    ToggleYearPickerEvent event,
+    Emitter<CalendarState> emit,
+  ) async {
+    emit(state.copyWith(
+      isYearPickerVisible: !state.isYearPickerVisible,
+    ));
+  }
+
+  /// Меняется только год: месяц остаётся тем же, сетка возвращается к дням.
+  /// Выбранную дату не трогаем — это лишь навигация по календарю.
+  Future<void> _onSelectYear(
+    SelectYearEvent event,
+    Emitter<CalendarState> emit,
+  ) async {
+    final month = (state.currentMonth ?? DateTime.now()).month;
+    final yearMonth = DateTime(event.year, month);
+
+    emit(state.copyWith(
+      currentMonth: yearMonth,
+      dates: _generateDaysForMonth(yearMonth),
+      isYearPickerVisible: false,
     ));
   }
 }

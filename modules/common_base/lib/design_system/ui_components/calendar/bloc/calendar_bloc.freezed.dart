@@ -17,6 +17,7 @@ mixin _$CalendarState {
   DateTime? get currentMonth;
   List<DateTime>? get dates;
   DateTime? get selectedDate;
+  bool get isYearPickerVisible;
   Failure? get error;
 
   /// Create a copy of CalendarState
@@ -37,16 +38,23 @@ mixin _$CalendarState {
             const DeepCollectionEquality().equals(other.dates, dates) &&
             (identical(other.selectedDate, selectedDate) ||
                 other.selectedDate == selectedDate) &&
+            (identical(other.isYearPickerVisible, isYearPickerVisible) ||
+                other.isYearPickerVisible == isYearPickerVisible) &&
             (identical(other.error, error) || other.error == error));
   }
 
   @override
-  int get hashCode => Object.hash(runtimeType, currentMonth,
-      const DeepCollectionEquality().hash(dates), selectedDate, error);
+  int get hashCode => Object.hash(
+      runtimeType,
+      currentMonth,
+      const DeepCollectionEquality().hash(dates),
+      selectedDate,
+      isYearPickerVisible,
+      error);
 
   @override
   String toString() {
-    return 'CalendarState(currentMonth: $currentMonth, dates: $dates, selectedDate: $selectedDate, error: $error)';
+    return 'CalendarState(currentMonth: $currentMonth, dates: $dates, selectedDate: $selectedDate, isYearPickerVisible: $isYearPickerVisible, error: $error)';
   }
 }
 
@@ -60,6 +68,7 @@ abstract mixin class $CalendarStateCopyWith<$Res> {
       {DateTime? currentMonth,
       List<DateTime>? dates,
       DateTime? selectedDate,
+      bool isYearPickerVisible,
       Failure? error});
 }
 
@@ -79,6 +88,7 @@ class _$CalendarStateCopyWithImpl<$Res>
     Object? currentMonth = freezed,
     Object? dates = freezed,
     Object? selectedDate = freezed,
+    Object? isYearPickerVisible = null,
     Object? error = freezed,
   }) {
     return _then(_self.copyWith(
@@ -94,6 +104,10 @@ class _$CalendarStateCopyWithImpl<$Res>
           ? _self.selectedDate
           : selectedDate // ignore: cast_nullable_to_non_nullable
               as DateTime?,
+      isYearPickerVisible: null == isYearPickerVisible
+          ? _self.isYearPickerVisible
+          : isYearPickerVisible // ignore: cast_nullable_to_non_nullable
+              as bool,
       error: freezed == error
           ? _self.error
           : error // ignore: cast_nullable_to_non_nullable
@@ -196,15 +210,15 @@ extension CalendarStatePatterns on CalendarState {
   @optionalTypeArgs
   TResult maybeWhen<TResult extends Object?>(
     TResult Function(DateTime? currentMonth, List<DateTime>? dates,
-            DateTime? selectedDate, Failure? error)?
+            DateTime? selectedDate, bool isYearPickerVisible, Failure? error)?
         $default, {
     required TResult orElse(),
   }) {
     final _that = this;
     switch (_that) {
       case _CalendarState() when $default != null:
-        return $default(
-            _that.currentMonth, _that.dates, _that.selectedDate, _that.error);
+        return $default(_that.currentMonth, _that.dates, _that.selectedDate,
+            _that.isYearPickerVisible, _that.error);
       case _:
         return orElse();
     }
@@ -226,14 +240,14 @@ extension CalendarStatePatterns on CalendarState {
   @optionalTypeArgs
   TResult when<TResult extends Object?>(
     TResult Function(DateTime? currentMonth, List<DateTime>? dates,
-            DateTime? selectedDate, Failure? error)
+            DateTime? selectedDate, bool isYearPickerVisible, Failure? error)
         $default,
   ) {
     final _that = this;
     switch (_that) {
       case _CalendarState():
-        return $default(
-            _that.currentMonth, _that.dates, _that.selectedDate, _that.error);
+        return $default(_that.currentMonth, _that.dates, _that.selectedDate,
+            _that.isYearPickerVisible, _that.error);
       case _:
         throw StateError('Unexpected subclass');
     }
@@ -254,14 +268,14 @@ extension CalendarStatePatterns on CalendarState {
   @optionalTypeArgs
   TResult? whenOrNull<TResult extends Object?>(
     TResult? Function(DateTime? currentMonth, List<DateTime>? dates,
-            DateTime? selectedDate, Failure? error)?
+            DateTime? selectedDate, bool isYearPickerVisible, Failure? error)?
         $default,
   ) {
     final _that = this;
     switch (_that) {
       case _CalendarState() when $default != null:
-        return $default(
-            _that.currentMonth, _that.dates, _that.selectedDate, _that.error);
+        return $default(_that.currentMonth, _that.dates, _that.selectedDate,
+            _that.isYearPickerVisible, _that.error);
       case _:
         return null;
     }
@@ -275,6 +289,7 @@ class _CalendarState extends CalendarState {
       {this.currentMonth,
       final List<DateTime>? dates,
       this.selectedDate,
+      this.isYearPickerVisible = false,
       this.error})
       : _dates = dates,
         super._();
@@ -293,6 +308,9 @@ class _CalendarState extends CalendarState {
 
   @override
   final DateTime? selectedDate;
+  @override
+  @JsonKey()
+  final bool isYearPickerVisible;
   @override
   final Failure? error;
 
@@ -314,16 +332,23 @@ class _CalendarState extends CalendarState {
             const DeepCollectionEquality().equals(other._dates, _dates) &&
             (identical(other.selectedDate, selectedDate) ||
                 other.selectedDate == selectedDate) &&
+            (identical(other.isYearPickerVisible, isYearPickerVisible) ||
+                other.isYearPickerVisible == isYearPickerVisible) &&
             (identical(other.error, error) || other.error == error));
   }
 
   @override
-  int get hashCode => Object.hash(runtimeType, currentMonth,
-      const DeepCollectionEquality().hash(_dates), selectedDate, error);
+  int get hashCode => Object.hash(
+      runtimeType,
+      currentMonth,
+      const DeepCollectionEquality().hash(_dates),
+      selectedDate,
+      isYearPickerVisible,
+      error);
 
   @override
   String toString() {
-    return 'CalendarState(currentMonth: $currentMonth, dates: $dates, selectedDate: $selectedDate, error: $error)';
+    return 'CalendarState(currentMonth: $currentMonth, dates: $dates, selectedDate: $selectedDate, isYearPickerVisible: $isYearPickerVisible, error: $error)';
   }
 }
 
@@ -339,6 +364,7 @@ abstract mixin class _$CalendarStateCopyWith<$Res>
       {DateTime? currentMonth,
       List<DateTime>? dates,
       DateTime? selectedDate,
+      bool isYearPickerVisible,
       Failure? error});
 }
 
@@ -358,6 +384,7 @@ class __$CalendarStateCopyWithImpl<$Res>
     Object? currentMonth = freezed,
     Object? dates = freezed,
     Object? selectedDate = freezed,
+    Object? isYearPickerVisible = null,
     Object? error = freezed,
   }) {
     return _then(_CalendarState(
@@ -373,6 +400,10 @@ class __$CalendarStateCopyWithImpl<$Res>
           ? _self.selectedDate
           : selectedDate // ignore: cast_nullable_to_non_nullable
               as DateTime?,
+      isYearPickerVisible: null == isYearPickerVisible
+          ? _self.isYearPickerVisible
+          : isYearPickerVisible // ignore: cast_nullable_to_non_nullable
+              as bool,
       error: freezed == error
           ? _self.error
           : error // ignore: cast_nullable_to_non_nullable
