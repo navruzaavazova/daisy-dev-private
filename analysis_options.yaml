@@ -23,6 +23,9 @@ analyzer:
     - '**/*.freezed.dart'
     - 'bricks/*/__brick__/**'
     - 'bricks/*/hooks/**'
+    - build/**
+    - android/**
+    - ios/**
 
   plugins:
     - dart_code_metrics

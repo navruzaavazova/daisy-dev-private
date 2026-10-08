@@ -441,11 +441,57 @@ void main() {
     stubRecordSuccess();
 
     final service = build();
-    final results =
-        await Future.wait([service.sync(force: true), service.sync(force: true)]);
+    final results = await Future.wait(
+        [service.sync(force: true), service.sync(force: true)]);
 
     expect(results.first.status, HealthSyncStatus.completed);
     verify(() => createActivity(any())).called(1);
+  });
+
+  group('только сегодняшние данные', () {
+    test('давний синк не открывает окно в прошлые дни', () async {
+      await store.saveLastSyncAt(DateTime(2026, 7, 15, 10));
+
+      await build().sync(force: true);
+
+      verify(() => source.fetchRecords(
+            start: DateTime(2026, 8, 2),
+            end: _now,
+          )).called(1);
+    });
+
+    test('свежий синк читает с перехлёстом от прошлого', () async {
+      await store.saveLastSyncAt(DateTime(2026, 8, 2, 9));
+
+      await build().sync(force: true);
+
+      verify(() => source.fetchRecords(
+            start: DateTime(2026, 8, 2, 7),
+            end: _now,
+          )).called(1);
+    });
+
+    test('вчерашняя запись, пересекающая окно, не отправляется', () async {
+      await store.saveLastSyncAt(DateTime(2026, 8, 2, 9));
+      when(() => source.fetchRecords(
+            start: any(named: 'start'),
+            end: any(named: 'end'),
+          )).thenAnswer((_) async => [
+            ActivityHealthRecord(
+              id: '',
+              type: 'STEPS',
+              value: NumericHealthValue(numericValue: 300),
+              unit: '',
+              startTime: DateTime(2026, 8, 1, 23, 10),
+              endTime: DateTime(2026, 8, 2, 0, 20),
+            ),
+          ]);
+
+      final result = await build().sync(force: true);
+
+      expect(result.status, HealthSyncStatus.completed);
+      verifyNever(() => createActivity(any()));
+    });
   });
 
   test('пустая выборка просто двигает отметку времени', () async {

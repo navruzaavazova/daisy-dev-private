@@ -454,11 +454,11 @@ abstract class L10n {
   /// **'Your data from'**
   String get yourDataFrom;
 
-  /// No description provided for @heartPressure.
+  /// No description provided for @heartRate.
   ///
   /// In en, this message translates to:
-  /// **'Heart pressure'**
-  String get heartPressure;
+  /// **'Heart rate'**
+  String get heartRate;
 
   /// No description provided for @bloodPressure.
   ///
