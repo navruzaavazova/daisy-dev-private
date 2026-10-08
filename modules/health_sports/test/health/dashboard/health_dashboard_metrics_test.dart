@@ -376,4 +376,93 @@ void main() {
       expect(type, isNull);
     });
   });
+
+  group('Daily Activity — только активное время', () {
+    ActivityHealthRecord workout(
+      HealthWorkoutActivityType type,
+      DateTime start,
+      DateTime end,
+    ) {
+      return ActivityHealthRecord(
+        id: 'w',
+        type: 'WORKOUT',
+        value: WorkoutHealthValue(workoutActivityType: type),
+        unit: '',
+        startTime: start,
+        endTime: end,
+      );
+    }
+
+    test('бакеты шагов круглые сутки без ходьбы не дают «23h»', () {
+      // Garmin Connect: 15-минутные бакеты весь день, по паре десятков шагов.
+      final records = [
+        for (var i = 0; i < 92; i++)
+          _record(
+            type: 'STEPS',
+            start: DateTime(2026, 8, 2).add(Duration(minutes: 15 * i)),
+            end: DateTime(2026, 8, 2).add(Duration(minutes: 15 * (i + 1))),
+            value: 40,
+          ),
+      ];
+
+      expect(_metrics(records).totalActiveDuration, Duration.zero);
+    });
+
+    test('ходьба в темпе считается, перекрытие источников — один раз', () {
+      final metrics = _metrics([
+        // iPhone и Garmin пишут одну и ту же прогулку 10:00–10:30.
+        _record(
+          type: 'STEPS',
+          start: DateTime(2026, 8, 2, 10),
+          end: DateTime(2026, 8, 2, 10, 30),
+          value: 3000,
+        ),
+        _record(
+          type: 'STEPS',
+          start: DateTime(2026, 8, 2, 10, 15),
+          end: DateTime(2026, 8, 2, 10, 30),
+          value: 1500,
+        ),
+      ]);
+
+      expect(metrics.totalActiveDuration, const Duration(minutes: 30));
+    });
+
+    test('тренировка считается, йога и сон — нет', () {
+      final metrics = _metrics([
+        workout(
+          HealthWorkoutActivityType.BIKING,
+          DateTime(2026, 8, 2, 7),
+          DateTime(2026, 8, 2, 8),
+        ),
+        workout(
+          HealthWorkoutActivityType.YOGA,
+          DateTime(2026, 8, 2, 19),
+          DateTime(2026, 8, 2, 20),
+        ),
+        _record(type: 'SLEEP_ASLEEP', start: _sleepStart, end: _sleepEnd),
+      ]);
+
+      expect(metrics.totalActiveDuration, const Duration(hours: 1));
+    });
+
+    test('калории и дистанция активность не дают', () {
+      final metrics = _metrics([
+        _record(
+          type: 'ACTIVE_ENERGY_BURNED',
+          start: DateTime(2026, 8, 2),
+          end: DateTime(2026, 8, 2, 23),
+          value: 900,
+        ),
+        _record(
+          type: 'DISTANCE_WALKING_RUNNING',
+          start: DateTime(2026, 8, 2, 10),
+          end: DateTime(2026, 8, 2, 11),
+          value: 5000,
+        ),
+      ]);
+
+      expect(metrics.totalActiveDuration, Duration.zero);
+    });
+  });
 }

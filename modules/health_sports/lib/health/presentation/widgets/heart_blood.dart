@@ -59,7 +59,7 @@ class HeartBlood extends StatelessWidget {
                         ),
                         Spacer(),
                         Text(
-                          locale.heartPressure,
+                          locale.heartRate,
                           style: textStyle.body.sfRBody16,
                         ),
                         MetricRichText(

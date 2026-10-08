@@ -75,8 +75,8 @@ class HealthBackendSyncService {
   /// прошлого синка. Дедуп по ключу делает перехлёст безвредным.
   static const _lateArrivalOverlap = Duration(hours: 2);
 
-  /// Потолок на прогон: остаток уедет следующим синком. Защита от разовой
-  /// лавины запросов, если пользователь неделю не заходил.
+  /// Потолок на прогон: защита от разовой лавины запросов. Окно — только
+  /// текущие сутки, так что упираться в него не должны.
   static const _maxBucketsPerRun = 50;
 
   /// Категория «здоровье» на бэкенде — ей помечены все импортированные
@@ -127,9 +127,13 @@ class HealthBackendSyncService {
       await _reseedFromBackend(from: startOfToday, to: now);
     }
 
-    final from = lastSyncAt == null
+    // На бэкенд уходят только сегодняшние данные — догонять пропущенные дни
+    // не нужно. Без этой границы после недели без захода на экран окно
+    // открылось бы от прошлого синка, и на сервер уехали бы старые часы.
+    final overlapStart = lastSyncAt?.subtract(_lateArrivalOverlap);
+    final from = overlapStart == null || overlapStart.isBefore(startOfToday)
         ? startOfToday
-        : lastSyncAt.subtract(_lateArrivalOverlap);
+        : overlapStart;
 
     final List<ActivityHealthRecord> records;
     try {
@@ -143,8 +147,11 @@ class HealthBackendSyncService {
       source: _source.source,
       sourceName: _source.sourceName,
     );
+    // Окно режет выборку не до конца: Health Connect отдаёт и записи, лишь
+    // пересекающие его (сон с 23:00 вчера), — их бакет лёг бы во вчерашний час.
     final pending = builder
         .build(records: records, now: now)
+        .where((bucket) => !bucket.startTime.isBefore(startOfToday))
         .where(_hasUnsentMeasurements)
         .toList();
 

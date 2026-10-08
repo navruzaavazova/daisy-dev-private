@@ -10,7 +10,7 @@ class AppleHealthDiModule extends BaseDiModule {
   void initModule(GetIt getIt) {
     if (!getIt.isRegistered<AppleHealthService>()) {
       getIt.registerFactory<AppleHealthService>(
-        () => AppleHealthService(),
+        () => AppleHealthService(logger: getIt<Talker>()),
       );
     }
     if (!getIt.isRegistered<HealthPermissionStorage>()) {
