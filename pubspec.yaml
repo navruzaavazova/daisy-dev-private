@@ -63,6 +63,12 @@ dependencies:
     path: modules/common_base/modules/network/
   tokens:
     path: modules/common_base/modules/tokens/
+  geofence_demo:
+    path: modules/geofence_demo/
+  # Native plugins must be direct deps of the app (see .cursor skill §8).
+  native_geofence: 1.2.1
+  # 14.0.2, not 14.1.1: geolocator >=14.0.3 pulls package_info_plus ^10 (Dart >=3.10).
+  geolocator: 14.0.2
 
 
 dependency_overrides:

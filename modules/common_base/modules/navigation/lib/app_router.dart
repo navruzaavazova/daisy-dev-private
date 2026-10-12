@@ -1,4 +1,5 @@
 import 'package:auto_route/auto_route.dart';
+import 'package:common_base/common_base.dart';
 import 'package:navigation/navigation.dart';
 
 @AutoRouterConfig(
@@ -282,5 +283,12 @@ class AppRouter extends RootStackRouter {
       page: NotificationsScreenRoute.page,
       path: RoutesPath.notifications,
     ),
+    // Hidden demo: registered only with --dart-define=GEOFENCE_DEMO=true.
+    // CustomRoute: no cupertino edge-swipe fighting the map pan gesture.
+    if (FeatureFlags.geofenceDemo)
+      CustomRoute(
+        page: GeofenceDemoScreenRoute.page,
+        path: RoutesPath.geofenceDemo,
+      ),
   ];
 }

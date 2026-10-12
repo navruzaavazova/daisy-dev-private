@@ -87,4 +87,7 @@ abstract class RoutesPath {
   static const String voice = '/voice';
 
   static const String notifications = '/notifications';
+
+  /// Hidden demo, registered only with `FeatureFlags.geofenceDemo`.
+  static const String geofenceDemo = '/geofenceDemo';
 }

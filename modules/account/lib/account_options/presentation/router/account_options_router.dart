@@ -19,4 +19,7 @@ abstract class AccountOptionsRouter {
 
   /// Отчёты и экспорт данных — платная функция, гейт живёт внутри экрана.
   void navigateToReports(BuildContext context);
+
+  /// Hidden geofence demo (FeatureFlags.geofenceDemo).
+  void navigateToGeofenceDemo(BuildContext context);
 }

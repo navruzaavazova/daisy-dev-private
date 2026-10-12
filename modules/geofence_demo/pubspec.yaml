@@ -1,0 +1,35 @@
+name: geofence_demo
+description: "Hidden geofence demo (zones, routes, background notifications). Enabled by --dart-define=GEOFENCE_DEMO=true."
+version: 0.0.1
+publish_to: none
+
+environment:
+  sdk: ">=3.9.0 <4.0.0"
+  flutter: ">=3.35.0"
+
+dependencies:
+  flutter:
+    sdk: flutter
+  common_base:
+    path: ../common_base/
+  flutter_local_notifications: 20.1.0
+  flutter_map: 8.3.2
+  # 14.0.2, not 14.1.1: geolocator >=14.0.3 pulls package_info_plus ^10 (Dart >=3.10).
+  geolocator: 14.0.2
+  intl: 0.20.2
+  latlong2: 0.10.1
+  native_geofence: 1.2.1
+  permission_handler: 12.0.1
+  shared_preferences: 2.5.3
+
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
+  flutter_lints: 5.0.0
+  mocktail: ^1.0.5
+  shared_preferences_platform_interface: ^2.4.1
+  notification:
+    path: ../notification/ # only for the channel id uniqueness test
+
+flutter:
+  uses-material-design: true

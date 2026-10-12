@@ -10,8 +10,12 @@ class AccountOptionsScreen extends StatefulWidget {
   const AccountOptionsScreen({
     super.key,
     required this.router,
+    this.showGeofenceDemo = FeatureFlags.geofenceDemo,
   });
   final AccountOptionsRouter router;
+
+  /// Hidden geofence demo entry. Test seam; defaults to the compile-time flag.
+  final bool showGeofenceDemo;
 
   @override
   State<AccountOptionsScreen> createState() => _AccountOptionsScreenState();
@@ -201,6 +205,10 @@ class _AccountOptionsScreenState extends State<AccountOptionsScreen> {
                           ),
                         ),
                       ),
+                      if (widget.showGeofenceDemo)
+                        GeofenceDemoAccountButton(
+                          onTap: () => widget.router.navigateToGeofenceDemo(context),
+                        ),
                       AccountButton(
                         onTap: () => showDialog(
                           context: context,

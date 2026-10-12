@@ -1,0 +1,6 @@
+<manifest xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools">
+    <!-- Pulled in by androidx.work (native_geofence dep). Without it the long-declared FLN
+         ScheduledNotificationBootReceiver stays inert in prod, as before GEOFENCE_DEMO. -->
+    <uses-permission android:name="android.permission.RECEIVE_BOOT_COMPLETED" tools:node="remove" />
+</manifest>

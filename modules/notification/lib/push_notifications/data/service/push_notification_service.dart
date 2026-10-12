@@ -34,6 +34,9 @@ class PushNotificationService {
   })  : _remoteDataSource = remoteDataSource,
         _localDataSource = localDataSource;
 
+  /// Android channel for DAISY pushes. Other local notification channels (geofence demo) must differ.
+  static const channelId = 'daisy_push';
+
   final FirebaseMessaging _firebaseMessaging = FirebaseMessaging.instance;
   final FlutterLocalNotificationsPlugin _localNotifications = FlutterLocalNotificationsPlugin();
 
@@ -100,7 +103,7 @@ class PushNotificationService {
 
   Future<void> _setupLocalNotifications() async {
     const androidChannel = AndroidNotificationChannel(
-      'daisy_push',
+      channelId,
       'Default',
       description: 'Main notification channel',
       importance: Importance.high,
@@ -152,7 +155,7 @@ class PushNotificationService {
   Future<void> _showLocalNotification(RemoteMessage message) async {
     int id = _getId(message.data['id']);
     const android = AndroidNotificationDetails(
-      'daisy_push',
+      channelId,
       'Default',
       channelDescription: 'Default',
       importance: Importance.max,

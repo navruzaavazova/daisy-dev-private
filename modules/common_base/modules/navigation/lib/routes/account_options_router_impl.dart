@@ -57,4 +57,7 @@ class AccountOptionsRouterImpl implements AccountOptionsRouter {
 
   @override
   void navigateToHelloDaisy(BuildContext context) => context.router.push(HelloDaisyProScreenRoute());
+
+  @override
+  void navigateToGeofenceDemo(BuildContext context) => context.router.push(const GeofenceDemoScreenRoute());
 }
