@@ -291,7 +291,7 @@ class _GeofenceScreenState extends State<GeofenceScreen> with WidgetsBindingObse
               crossAxisAlignment: CrossAxisAlignment.stretch,
               children: [
                 if (c.permissionsState case final p? when !p.readyForBackground)
-                  PermissionBanner(onRequest: c.requestPermissions, onOpenSettings: c.openSettings),
+                  PermissionBanner(state: p, onRequest: c.requestPermissions, onOpenSettings: c.openSettings),
                 // Own builder: route errors don't rebuild the map.
                 ListenableBuilder(
                   listenable: _routes,

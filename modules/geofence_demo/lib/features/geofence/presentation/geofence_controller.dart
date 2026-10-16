@@ -18,9 +18,10 @@ import 'zone_error_text.dart';
 /// The event log lives in `EventLogController`: it is refreshed from the
 /// background isolate and must not rebuild the zone UI.
 class GeofenceController extends ChangeNotifier {
-  GeofenceController({GeofenceRepository? repository, PermissionService? permissions})
+  GeofenceController({GeofenceRepository? repository, PermissionService? permissions, bool? isIos})
     : _repository = repository ?? GeofenceRepository(),
-      _permissions = permissions ?? const PermissionService();
+      _permissions = permissions ?? const PermissionService(),
+      _isIos = isIos ?? defaultTargetPlatform == TargetPlatform.iOS;
 
   static const minRadius = GeofenceZone.minRadiusMeters;
   static const maxRadius = GeofenceZone.maxRadiusMeters;
@@ -29,9 +30,11 @@ class GeofenceController extends ChangeNotifier {
 
   static const _busyText = 'Дождитесь завершения предыдущего действия';
   static const _noDraftText = 'Зона не выбрана на карте';
+  static const _noLocationPermissionText = 'Нет разрешения на геолокацию';
 
   final GeofenceRepository _repository;
   final PermissionService _permissions;
+  final bool _isIos;
 
   List<GeofenceZone> _zones = const [];
   ZoneDraft? _draft;
@@ -167,6 +170,10 @@ class GeofenceController extends ChangeNotifier {
     if (draft == null) return _noDraftText;
     // Non-null: the dialog would close as on success otherwise.
     if (_busy) return _busyText;
+    // iOS reports no error when a region is registered without permission
+    // (the native createGeofence always succeeds), so check here. Android
+    // throws missingLocationPermission from the repository instead.
+    if (_isIos && _permissionsState?.foregroundLocation != true) return _noLocationPermissionText;
     _busy = true;
     _notify();
     try {

@@ -11,6 +11,10 @@ on:
       changelog:
         description: 'What to Test для TestFlight'
         required: false
+      geofence_demo:
+        description: 'DEMO, не для App Store: сборка с GEOFENCE_DEMO=true (без тега v*)'
+        type: boolean
+        default: false
 
 concurrency:
   group: testflight-${{ github.ref }}
@@ -52,6 +56,9 @@ jobs:
       # ---------- версия ----------
       - name: Resolve version
         id: ver
+        env:
+          # На push inputs пустые, поэтому демо включается только ручным запуском.
+          GEOFENCE_DEMO_INPUT: ${{ github.event_name == 'workflow_dispatch' && github.event.inputs.geofence_demo || 'false' }}
         run: |
           NAME="${{ github.event.inputs.build_name }}"
           [[ -n "$NAME" ]] || NAME="${GITHUB_REF_NAME#release/}"
@@ -62,6 +69,14 @@ jobs:
           OFFSET="${{ vars.BUILD_NUMBER_OFFSET || 0 }}"
           echo "build_name=$NAME"                                >> "$GITHUB_OUTPUT"
           echo "build_number=$(( ${{ github.run_number }} + OFFSET ))" >> "$GITHUB_OUTPUT"
+          if [[ "$GEOFENCE_DEMO_INPUT" == "true" ]]; then
+            echo "demo=true"                 >> "$GITHUB_OUTPUT"
+            echo "artifact_suffix=-geofence-demo" >> "$GITHUB_OUTPUT"
+            echo "::notice::Geofence DEMO-сборка: GEOFENCE_DEMO=true, тег v* не ставится."
+          else
+            echo "demo=false"                >> "$GITHUB_OUTPUT"
+            echo "artifact_suffix="          >> "$GITHUB_OUTPUT"
+          fi
 
       # ---------- подпись ----------
       - name: Import distribution certificate
@@ -185,19 +200,24 @@ jobs:
         env:
           ASC_KEY_ID: ${{ secrets.ASC_KEY_ID }}
           ASC_ISSUER_ID: ${{ secrets.ASC_ISSUER_ID }}
+          DEMO_BUILD: ${{ steps.ver.outputs.demo }}
         run: |
           chmod +x scripts/build_ipa.sh
+          # Флаг приходит только из ручного запуска (см. Resolve version); скрипт сам
+          # сверяет маркер в бинаре с режимом сборки до заливки.
+          DEMO_ARG=""
+          if [[ "$DEMO_BUILD" == "true" ]]; then DEMO_ARG="--geofence-demo"; fi
           ./scripts/build_ipa.sh --ci --upload \
             --export-options ios/ExportOptions.plist \
             --build-name   "${{ steps.ver.outputs.build_name }}" \
             --build-number "${{ steps.ver.outputs.build_number }}" \
-            --obfuscate
+            --obfuscate $DEMO_ARG
 
       - name: Upload artifacts
         uses: actions/upload-artifact@v4
         if: always()
         with:
-          name: ios-${{ steps.ver.outputs.build_name }}-${{ steps.ver.outputs.build_number }}
+          name: ios-${{ steps.ver.outputs.build_name }}-${{ steps.ver.outputs.build_number }}${{ steps.ver.outputs.artifact_suffix }}
           path: |
             build/ios/ipa/*.ipa
             build/symbols/**
@@ -205,8 +225,9 @@ jobs:
           retention-days: 30
           if-no-files-found: warn
 
+      # Демо-сборка — не релиз: тег v* за ней не закрепляем.
       - name: Tag successful build
-        if: success()
+        if: success() && steps.ver.outputs.demo != 'true'
         run: |
           TAG="v${{ steps.ver.outputs.build_name }}+${{ steps.ver.outputs.build_number }}"
           git tag "$TAG"

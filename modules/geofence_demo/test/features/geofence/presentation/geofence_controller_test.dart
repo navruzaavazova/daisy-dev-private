@@ -474,7 +474,76 @@ void main() {
     });
   });
 
+  group('iOS', () {
+    const granted = PermissionsState(foregroundLocation: true, backgroundLocation: true, notifications: true);
+
+    late GeofenceController ios;
+
+    setUp(() => ios = GeofenceController(repository: repository, permissions: permissions, isIos: true));
+    tearDown(() => ios.dispose());
+
+    test('saveDraft without foreground location returns a text and skips the repository', () async {
+      await ios.init();
+      ios.startDraft(point);
+
+      final result = await ios.saveDraft('Дом');
+
+      expect(result, 'Нет разрешения на геолокацию');
+      verifyAddZoneNever();
+      expect(ios.draft, isNotNull);
+      expect(ios.busy, isFalse);
+      expect(ios.error, isNull);
+    });
+
+    test('saveDraft works once foreground location is granted', () async {
+      await ios.init();
+      ios.startDraft(point);
+      // Not through init(): with location granted it would call Geolocator.
+      when(() => permissions.current()).thenAnswer((_) async => granted);
+      await ios.onResumed();
+
+      final result = await ios.saveDraft('Дом');
+
+      expect(result, isNull);
+      expect(ios.zones.single.name, 'Дом');
+    });
+
+    test('Android without foreground location still asks the repository', () async {
+      await initWith([]);
+      controller.startDraft(point);
+      whenAddZone().thenThrow(NativeGeofenceException(code: NativeGeofenceErrorCode.missingLocationPermission));
+
+      final result = await controller.saveDraft('Дом');
+
+      expect(result, 'Нет разрешения на геолокацию');
+      verify(
+        () => repository.addZone(
+          name: any(named: 'name'),
+          latitude: any(named: 'latitude'),
+          longitude: any(named: 'longitude'),
+          radiusMeters: any(named: 'radiusMeters'),
+        ),
+      ).called(1);
+    });
+  });
+
   group('misc', () {
+    test('resume replaces the preliminary result of requestAll', () async {
+      // iOS: "Always" is reported as denied while its system prompt is still open.
+      when(() => permissions.requestAll()).thenAnswer(
+        (_) async => const PermissionsState(foregroundLocation: true, backgroundLocation: false, notifications: true),
+      );
+      when(() => permissions.current()).thenAnswer(
+        (_) async => const PermissionsState(foregroundLocation: true, backgroundLocation: true, notifications: true),
+      );
+      await controller.requestPermissions();
+      expect(controller.permissionsState!.readyForBackground, isFalse);
+
+      await controller.onResumed();
+
+      expect(controller.permissionsState!.readyForBackground, isTrue);
+    });
+
     test('resume refreshes permissions and notifies', () async {
       var notified = false;
       controller.addListener(() => notified = true);

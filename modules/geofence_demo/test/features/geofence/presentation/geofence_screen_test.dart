@@ -1,5 +1,6 @@
 import 'dart:isolate';
 
+import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:geofence_demo/core/permissions/permission_service.dart';
@@ -15,6 +16,7 @@ import 'package:geofence_demo/features/geofence/presentation/geofence_controller
 import 'package:geofence_demo/features/geofence/presentation/geofence_screen.dart';
 import 'package:geofence_demo/features/geofence/presentation/route_controller.dart';
 import 'package:geofence_demo/features/geofence/presentation/widgets/error_bar.dart';
+import 'package:geofence_demo/features/geofence/presentation/widgets/permission_banner.dart';
 import 'package:mocktail/mocktail.dart';
 
 class _MockGeofenceRepository extends Mock implements GeofenceRepository {}
@@ -49,16 +51,24 @@ void main() {
 
   late ReceivePort port;
 
-  Future<void> pumpScreen(WidgetTester tester) async {
+  Future<void> pumpScreen(
+    WidgetTester tester, {
+    // Foreground location is off so init() doesn't hit Geolocator.
+    PermissionsState state = const PermissionsState(
+      foregroundLocation: false,
+      backgroundLocation: false,
+      notifications: true,
+    ),
+    PermissionsState? resumedState,
+  }) async {
     tester.view.physicalSize = const Size(800, 1400);
     tester.view.devicePixelRatio = 1;
     addTearDown(tester.view.reset);
 
     final zonesRepo = _MockGeofenceRepository();
     final permissions = _MockPermissions();
-    when(() => permissions.requestAll()).thenAnswer(
-      (_) async => const PermissionsState(foregroundLocation: false, backgroundLocation: false, notifications: true),
-    );
+    when(() => permissions.requestAll()).thenAnswer((_) async => state);
+    when(() => permissions.current()).thenAnswer((_) async => resumedState ?? state);
     when(() => zonesRepo.init()).thenAnswer((_) async => const ReconcileResult());
     when(() => zonesRepo.zones()).thenAnswer((_) async => [zone('home', 'Дом', 69.27), zone('work', 'Работа', 69.36)]);
 
@@ -111,6 +121,65 @@ void main() {
     final badge = tester.widget<Badge>(find.byType(Badge));
     expect(badge.isLabelVisible, isTrue);
     expect(find.descendant(of: find.byType(Badge), matching: find.text('1')), findsOneWidget);
+  });
+
+  group('permission banner', () {
+    testWidgets('Android: generic text', (tester) async {
+      await pumpScreen(tester);
+
+      expect(find.byType(PermissionBanner), findsOneWidget);
+      expect(find.text(permissionHintAndroid), findsOneWidget);
+    });
+
+    testWidgets('iOS: step-by-step text', (tester) async {
+      debugDefaultTargetPlatformOverride = TargetPlatform.iOS;
+      try {
+        await pumpScreen(tester);
+
+        expect(find.text(permissionHintIosForeground), findsOneWidget);
+        expect(find.text(permissionHintAndroid), findsNothing);
+        expect(find.text('Запросить'), findsOneWidget);
+        expect(find.text('Настройки'), findsOneWidget);
+      } finally {
+        debugDefaultTargetPlatformOverride = null;
+      }
+    });
+
+    testWidgets('iOS: reduced accuracy shows the banner although everything else is granted', (tester) async {
+      debugDefaultTargetPlatformOverride = TargetPlatform.iOS;
+      try {
+        // Reported on resume: granting foreground in init() would call Geolocator.
+        await pumpScreen(
+          tester,
+          resumedState: const PermissionsState(
+            foregroundLocation: true,
+            backgroundLocation: true,
+            notifications: true,
+            preciseLocation: false,
+          ),
+        );
+        tester.binding.handleAppLifecycleStateChanged(AppLifecycleState.resumed);
+        await tester.pumpAndSettle();
+
+        expect(find.byType(PermissionBanner), findsOneWidget);
+        expect(find.text(permissionHintIosPrecise), findsOneWidget);
+      } finally {
+        debugDefaultTargetPlatformOverride = null;
+      }
+    });
+
+    testWidgets('hidden once everything is granted', (tester) async {
+      await pumpScreen(
+        tester,
+        resumedState: const PermissionsState(foregroundLocation: true, backgroundLocation: true, notifications: true),
+      );
+      expect(find.byType(PermissionBanner), findsOneWidget);
+
+      tester.binding.handleAppLifecycleStateChanged(AppLifecycleState.resumed);
+      await tester.pumpAndSettle();
+
+      expect(find.byType(PermissionBanner), findsNothing);
+    });
   });
 
   testWidgets('route error is shown in the ErrorBar', (tester) async {

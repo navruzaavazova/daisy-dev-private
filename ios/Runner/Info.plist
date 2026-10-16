@@ -53,6 +53,10 @@
 	<string>We will sync your data with the Apple Health app to give you better insights</string>
 	<key>NSHealthUpdateUsageDescription</key>
 	<string>We will sync your data with the Apple Health app to give you better insights</string>
+	<key>NSLocationAlwaysAndWhenInUseUsageDescription</key>
+	<string>Daisy AI uses your location in the background to notify you when you arrive at or leave places you have saved, even when the app is closed.</string>
+	<key>NSLocationWhenInUseUsageDescription</key>
+	<string>Daisy AI uses your location to show where you are on the map and to set up places you want to be notified about.</string>
 	<key>NSMicrophoneUsageDescription</key>
 	<string>Daisy AI requires access to your microphone to record your voice commands</string>
 	<key>NSPhotoLibraryUsageDescription</key>

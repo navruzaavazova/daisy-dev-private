@@ -6,11 +6,14 @@ import 'package:flutter_local_notifications/flutter_local_notifications.dart';
 /// Safe to use from the geofence background isolate: each isolate gets its own
 /// plugin instance and must call [init] before [show].
 class NotificationService {
-  NotificationService._();
+  NotificationService._() : _plugin = FlutterLocalNotificationsPlugin();
+
+  @visibleForTesting
+  NotificationService.forTesting(this._plugin);
 
   static final instance = NotificationService._();
 
-  final _plugin = FlutterLocalNotificationsPlugin();
+  final FlutterLocalNotificationsPlugin _plugin;
   bool _initialized = false;
 
   /// Must differ from DAISY's push channel (`PushNotificationService.channelId`).
@@ -33,19 +36,22 @@ class NotificationService {
 
   Future<void> init() async {
     if (_initialized) return;
-    _initialized =
-        await _plugin.initialize(
-          settings: const InitializationSettings(
-            android: AndroidInitializationSettings(androidIcon),
-            // Permissions are requested via permission_handler, not here.
-            iOS: DarwinInitializationSettings(
-              requestAlertPermission: false,
-              requestBadgePermission: false,
-              requestSoundPermission: false,
-            ),
-          ),
-        ) ??
-        false;
+    // The result is ignored on purpose: on iOS it means "permissions granted",
+    // which is always false when nothing is requested here. A failed init throws.
+    await _plugin.initialize(
+      settings: const InitializationSettings(
+        android: AndroidInitializationSettings(androidIcon),
+        // Permissions are requested via permission_handler, not here.
+        // defaultPresent* stay at FLN defaults: they are stored app-wide and
+        // must match what DAISY's push service initializes with.
+        iOS: DarwinInitializationSettings(
+          requestAlertPermission: false,
+          requestBadgePermission: false,
+          requestSoundPermission: false,
+        ),
+      ),
+    );
+    _initialized = true;
   }
 
   /// Pass [id] to control which notification replaces which; by default it's

@@ -58,6 +58,7 @@ void main() {
     GeofenceRouteStorage? routesOverride,
     RouteCompletionStorage? completionsOverride,
     GeofenceNotifier? notify,
+    bool suppressInitialExit = false,
   }) => handleGeofenceEvent(
     p,
     logStorage: logOverride ?? logStorage,
@@ -65,6 +66,7 @@ void main() {
     routeStorage: routesOverride ?? routeStorage,
     completionStorage: completionsOverride ?? completionStorage,
     notify: notify ?? ({required id, required title}) async => notifications.add((id: id, title: title)),
+    suppressInitialExit: suppressInitialExit,
     now: () => now,
   );
 
@@ -430,6 +432,134 @@ void main() {
       await handle(params(GeofenceEvent.enter, zoneIds: ['work']), zonesOverride: broken);
 
       expect(titles().last, 'Маршрут пройден за 23 мин');
+    });
+  });
+
+  group('initial exit (iOS)', () {
+    // `now` is 30 s after the zone was created.
+    Future<void> saveFresh(String id, String name, {Duration age = const Duration(seconds: 30)}) => zoneStorage.save(
+      GeofenceZone(
+        id: id,
+        name: name,
+        latitude: 41.3,
+        longitude: 69.2,
+        radiusMeters: 150,
+        createdAt: now.subtract(age),
+      ),
+    );
+
+    test('exit for a just created zone with no log entries is dropped', () async {
+      await saveFresh('fresh', 'Дача');
+
+      final accepted = await handle(params(GeofenceEvent.exit, zoneIds: ['fresh']), suppressInitialExit: true);
+
+      expect(accepted, isEmpty);
+      expect(notifications, isEmpty);
+      expect(await logStorage.load(), isEmpty);
+    });
+
+    test('without the option the same exit is logged and notified', () async {
+      await saveFresh('fresh', 'Дача');
+
+      final accepted = await handle(params(GeofenceEvent.exit, zoneIds: ['fresh']));
+
+      expect(accepted.single.type, GeofenceLogType.exit);
+      expect(titles(), ['Вы вышли из зоны «Дача»']);
+      expect(await logStorage.load(), hasLength(1));
+    });
+
+    test('exit after an enter of the same zone is accepted', () async {
+      await saveFresh('fresh', 'Дача', age: const Duration(seconds: 10));
+      await handle(params(GeofenceEvent.enter, zoneIds: ['fresh']), suppressInitialExit: true);
+      now = now.add(const Duration(seconds: 20));
+
+      final accepted = await handle(params(GeofenceEvent.exit, zoneIds: ['fresh']), suppressInitialExit: true);
+
+      expect(accepted.single.type, GeofenceLogType.exit);
+      expect(titles(), ['Вы вошли в зону «Дача»', 'Вы вышли из зоны «Дача»']);
+    });
+
+    test('exit for a zone older than the window is accepted', () async {
+      await saveFresh('fresh', 'Дача', age: initialExitWindow);
+
+      final accepted = await handle(params(GeofenceEvent.exit, zoneIds: ['fresh']), suppressInitialExit: true);
+
+      expect(accepted.single.type, GeofenceLogType.exit);
+      expect(titles(), ['Вы вышли из зоны «Дача»']);
+    });
+
+    test('enter is never suppressed', () async {
+      await saveFresh('fresh', 'Дача');
+
+      final accepted = await handle(params(GeofenceEvent.enter, zoneIds: ['fresh']), suppressInitialExit: true);
+
+      expect(accepted.single.type, GeofenceLogType.enter);
+      expect(titles(), ['Вы вошли в зону «Дача»']);
+    });
+
+    test('exit for an unknown zone is accepted', () async {
+      final accepted = await handle(params(GeofenceEvent.exit, zoneIds: ['ghost']), suppressInitialExit: true);
+
+      expect(accepted.single.zoneId, 'ghost');
+      expect(titles(), ['Вы вышли из зоны']);
+    });
+
+    test('only the fresh zone of a batch is dropped', () async {
+      await saveFresh('fresh', 'Дача');
+
+      final accepted = await handle(params(GeofenceEvent.exit, zoneIds: ['home', 'fresh']), suppressInitialExit: true);
+
+      expect(accepted.map((e) => e.zoneId), ['home']);
+      expect(titles(), ['Вы вышли из зоны «Дом»']);
+    });
+
+    /// Route home → work. `home` was just created while the user is outside
+    /// of it, so its exit is the initial state report; 10 min later the user
+    /// really enters `work`.
+    Future<void> initialExitThenEnterWork({required bool suppress}) async {
+      await saveFresh('home', 'Дом');
+      await handle(params(GeofenceEvent.exit, zoneIds: ['home']), suppressInitialExit: suppress);
+      now = now.add(const Duration(minutes: 10));
+      await handle(params(GeofenceEvent.enter, zoneIds: ['work']), suppressInitialExit: suppress);
+    }
+
+    test('a dropped exit does not start a route', () async {
+      await initialExitThenEnterWork(suppress: true);
+
+      expect(await completionStorage.load(), isEmpty);
+      expect(titles(), ['Вы вошли в зону «Работа»']);
+    });
+
+    test('control: without the option the same initial exit completes the route', () async {
+      await initialExitThenEnterWork(suppress: false);
+
+      expect((await completionStorage.load()).single.routeId, 'r1');
+      expect(titles(), contains(startsWith('Маршрут «Дом → Работа» пройден')));
+    });
+
+    test('event before createdAt (clock moved back): the exit is not suppressed', () async {
+      await saveFresh('fresh', 'Дача', age: const Duration(seconds: -5));
+
+      final accepted = await handle(params(GeofenceEvent.exit, zoneIds: ['fresh']), suppressInitialExit: true);
+
+      expect(accepted.single.type, GeofenceLogType.exit);
+      expect(titles(), ['Вы вышли из зоны «Дача»']);
+    });
+
+    test('unreadable log: the exit is kept rather than lost', () async {
+      await saveFresh('fresh', 'Дача');
+      final log = _MockLogStorage();
+      when(() => log.load()).thenThrow(Exception('disk'));
+      when(() => log.addAll(any())).thenAnswer((i) async => i.positionalArguments.first as List<GeofenceLogEntry>);
+
+      final accepted = await handle(
+        params(GeofenceEvent.exit, zoneIds: ['fresh']),
+        logOverride: log,
+        suppressInitialExit: true,
+      );
+
+      expect(accepted, hasLength(1));
+      expect(titles(), ['Вы вышли из зоны «Дача»']);
     });
   });
 

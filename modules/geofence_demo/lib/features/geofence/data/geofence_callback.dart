@@ -32,7 +32,8 @@ Future<void> onGeofenceEvent(GeofenceCallbackParams params) async {
   // until removed/reboot. Never log or notify without the flag.
   if (!FeatureFlags.geofenceDemo) return;
 
-  debugPrint('Geofence event: $params');
+  // The marker literal is what scripts/build_ipa.sh looks for in the binary.
+  debugPrint('Geofence event [${FeatureFlags.geofenceDemoMarker}]: $params');
 
   final entries = await handleGeofenceEvent(
     params,
@@ -40,6 +41,7 @@ Future<void> onGeofenceEvent(GeofenceCallbackParams params) async {
     zoneStorage: GeofenceZoneStorage(),
     routeStorage: GeofenceRouteStorage(),
     completionStorage: RouteCompletionStorage(),
+    suppressInitialExit: defaultTargetPlatform == TargetPlatform.iOS,
     notify: ({required id, required title}) async {
       final notifications = NotificationService.instance;
       await notifications.init();
@@ -56,6 +58,12 @@ Future<void> onGeofenceEvent(GeofenceCallbackParams params) async {
 /// One log entry and one notification per zone in [params], then one
 /// notification per route completed by this event. Returns the accepted
 /// (non-duplicate) entries; empty if the event was ignored.
+///
+/// [suppressInitialExit] (iOS): right after a zone is created outside of it,
+/// iOS answers the initial state request with `outside`, which the plugin
+/// reports as an exit. That is not a real crossing and would start routes, so
+/// an exit is dropped while the zone is younger than [initialExitWindow] and
+/// has no log entries yet.
 @visibleForTesting
 Future<List<GeofenceLogEntry>> handleGeofenceEvent(
   GeofenceCallbackParams params, {
@@ -64,6 +72,7 @@ Future<List<GeofenceLogEntry>> handleGeofenceEvent(
   required GeofenceRouteStorage routeStorage,
   required RouteCompletionStorage completionStorage,
   required GeofenceNotifier notify,
+  bool suppressInitialExit = false,
   DateTime Function() now = DateTime.now,
 }) async {
   final type = switch (params.event) {
@@ -89,7 +98,16 @@ Future<List<GeofenceLogEntry>> handleGeofenceEvent(
   // Android may report several zones at once; iOS one per call. An empty list
   // still produces one zone-less entry so the event isn't lost.
   final ids = params.geofences.map((g) => g.id).toSet();
-  final targets = ids.isEmpty ? const <String?>[null] : ids.toList();
+  var targets = ids.isEmpty ? const <String?>[null] : ids.toList();
+
+  if (suppressInitialExit && type == GeofenceLogType.exit) {
+    final initial = await _initialExitZoneIds(targets, zones: zones, at: at, logStorage: logStorage);
+    if (initial.isNotEmpty) {
+      debugPrint('Ignored initial exit for just created zones: $initial');
+      targets = targets.where((id) => !initial.contains(id)).toList();
+      if (targets.isEmpty) return const [];
+    }
+  }
 
   final entries = [
     for (final zoneId in targets)
@@ -141,6 +159,41 @@ Future<List<GeofenceLogEntry>> handleGeofenceEvent(
     }
   }
   return accepted;
+}
+
+/// How long after creation a first exit counts as the initial state report.
+@visibleForTesting
+const initialExitWindow = Duration(seconds: 60);
+
+/// Zones from [targets] whose exit is the answer to the initial state request
+/// rather than a crossing: known, just created and never seen in the log.
+///
+/// If the log can't be read nothing is suppressed: a false exit is better
+/// than a lost real one.
+Future<Set<String>> _initialExitZoneIds(
+  List<String?> targets, {
+  required Map<String, GeofenceZone> zones,
+  required DateTime at,
+  required GeofenceLogStorage logStorage,
+}) async {
+  // A negative age (the clock moved back) says nothing about freshness.
+  bool isFresh(GeofenceZone zone) {
+    final age = at.difference(zone.createdAt);
+    return !age.isNegative && age < initialExitWindow;
+  }
+
+  final fresh = {
+    for (final id in targets.nonNulls)
+      if (zones[id] case final zone? when isFresh(zone)) id,
+  };
+  if (fresh.isEmpty) return fresh;
+  try {
+    final logged = {for (final e in await logStorage.load()) e.zoneId};
+    return fresh.difference(logged);
+  } catch (e, s) {
+    debugPrint('Failed to read the log for the initial exit check: $e\n$s');
+    return const {};
+  }
 }
 
 /// After the zone notifications, so a route failure can't affect them.

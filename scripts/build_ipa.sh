@@ -18,6 +18,7 @@ build_ipa.sh — релизная сборка IPA для App Store Connect.
   --no-clean               пропустить flutter clean
   --pods-update            pod install --repo-update
   --obfuscate              --obfuscate --split-debug-info
+  --geofence-demo          DEMO-сборка, не для App Store: --dart-define=GEOFENCE_DEMO=true
   --validate               altool --validate-app, без заливки
   --upload                 altool --upload-app (подразумевает --validate)
   --ci                     режим CI: без clean, без Transporter/Finder, вывод в GITHUB_OUTPUT
@@ -45,6 +46,10 @@ OBFUSCATE=0
 VALIDATE=0
 UPLOAD=0
 CI_MODE=0
+GEOFENCE_DEMO=0
+# Литерал из FeatureFlags.geofenceDemoMarker (modules/common_base): есть в AOT-снапшоте
+# только при GEOFENCE_DEMO=true.
+GEOFENCE_DEMO_MARKER="DAISY_GEOFENCE_DEMO_BUILD"
 
 log()  { printf "\033[1;34m▸ %s\033[0m\n" "$*"; }
 warn() { printf "\033[1;33m! %s\033[0m\n" "$*" >&2; }
@@ -68,6 +73,7 @@ while [[ $# -gt 0 ]]; do
     --obfuscate)       OBFUSCATE=1; shift ;;
     --validate)        VALIDATE=1; shift ;;
     --upload)          UPLOAD=1; VALIDATE=1; shift ;;
+    --geofence-demo)   GEOFENCE_DEMO=1; shift ;;
     --ci)              CI_MODE=1; CLEAN=0; shift ;;   # раннер и так чистый — clean только жжёт минуты
     -h|--help)         usage; exit 0 ;;
     *)                 fail "Неизвестный аргумент: $1" ;;
@@ -100,6 +106,12 @@ cd "$ROOT"
 # Лучше упасть здесь.
 [[ -f "$ENV_FILE" ]] || fail "Не найден файл окружения '$ENV_FILE' — без него сборка уедет без REVENUECAT_IOS_API_KEY. Укажи --env <файл>."
 grep -q "REVENUECAT_IOS_API_KEY" "$ENV_FILE" || fail "В '$ENV_FILE' нет REVENUECAT_IOS_API_KEY — пейвол в сборке не откроется."
+
+# Демо-флаг включается только явным --geofence-demo. Из файла окружения (в CI это секрет
+# DART_DEFINES_B64) он приходить не должен: иначе обычная сборка молча станет демо.
+if grep -q "GEOFENCE_DEMO" "$ENV_FILE"; then
+  fail "В '$ENV_FILE' встречается GEOFENCE_DEMO — убери его: демо-сборка включается только аргументом --geofence-demo."
+fi
 
 [[ -n "$EXPORT_OPTIONS" && ! -f "$EXPORT_OPTIONS" ]] && fail "Не найден '$EXPORT_OPTIONS'."
 
@@ -278,6 +290,7 @@ fi
 [[ -n "$BUILD_NAME"   ]] && ARGS+=(--build-name "$BUILD_NAME")
 [[ -n "$BUILD_NUMBER" ]] && ARGS+=(--build-number "$BUILD_NUMBER")
 [[ -n "$ENV_FILE"     ]] && ARGS+=(--dart-define-from-file "$ENV_FILE")
+[[ $GEOFENCE_DEMO -eq 1 ]] && ARGS+=(--dart-define=GEOFENCE_DEMO=true)
 if [[ $OBFUSCATE -eq 1 ]]; then
   SYMBOLS="build/symbols/ios-$(date +%Y%m%d-%H%M%S)"
   mkdir -p "$SYMBOLS"
@@ -286,6 +299,19 @@ fi
 
 log "flutter ${ARGS[*]}"
 $FLUTTER "${ARGS[@]}"
+
+# ---------- маркер GEOFENCE_DEMO в бинаре ----------
+# Проверяем собранный бинарь, а не аргументы: в обе стороны и до любой заливки.
+# Демо-сборка без маркера и обычная сборка с маркером — одинаково стоп.
+# Не «strings | grep -q»: при pipefail ранний выход grep даёт ложный отказ.
+ARCHIVE="$(ls -td build/ios/archive/*.xcarchive 2>/dev/null | head -n1 || true)"
+APP_BIN="$ARCHIVE/Products/Applications/Runner.app/Frameworks/App.framework/App"
+[[ -n "$ARCHIVE" && -f "$APP_BIN" ]] || fail "App.framework не найден — не могу проверить маркер GEOFENCE_DEMO."
+HAS_MARKER=0
+LC_ALL=C grep -a -q "$GEOFENCE_DEMO_MARKER" "$APP_BIN" && HAS_MARKER=1
+[[ $HAS_MARKER -eq $GEOFENCE_DEMO ]] \
+  || fail "Маркер GEOFENCE_DEMO в бинаре ($HAS_MARKER) не совпадает с режимом сборки ($GEOFENCE_DEMO)."
+log "Маркер GEOFENCE_DEMO: $([[ $HAS_MARKER -eq 1 ]] && echo "есть (DEMO-сборка)" || echo "нет")"
 
 IPA="$(ls -t build/ios/ipa/*.ipa 2>/dev/null | head -n1)" || true
 [[ -n "${IPA:-}" ]] || fail "IPA не найден в build/ios/ipa — смотри лог экспорта выше."
@@ -306,6 +332,7 @@ if [[ $CI_MODE -eq 1 && -n "${GITHUB_STEP_SUMMARY:-}" ]]; then
     echo "| Версия | ${BUILD_NAME:-—} (${BUILD_NUMBER:-—}) |"
     echo "| IPA | \`$(basename "$IPA")\` — $IPA_SIZE |"
     echo "| Обфускация | $([[ $OBFUSCATE -eq 1 ]] && echo да || echo нет) |"
+    echo "| Geofence demo | $([[ $GEOFENCE_DEMO -eq 1 ]] && echo да || echo нет) |"
   } >> "$GITHUB_STEP_SUMMARY"
 fi
 
