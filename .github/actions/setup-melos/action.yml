@@ -1,0 +1,34 @@
+name: Setup melos
+description: >-
+  melos 6.3.2 + shim fvm + melos bootstrap. Ставится после subosito/flutter-action:
+  скрипты melos.yaml зовут `fvm flutter ...` и ждут sdkPath .fvm/flutter_sdk,
+  а настоящего fvm на раннере нет — SDK уже поставил subosito.
+
+runs:
+  using: composite
+  steps:
+    - name: Install melos
+      shell: bash
+      run: |
+        set -euo pipefail
+        # Точный пин: 8.x ломает `melos run gen`, а 7.x+ не понимает формат melos.yaml
+        dart pub global activate melos 6.3.2
+        echo "$HOME/.pub-cache/bin" >> "$GITHUB_PATH"
+
+    - name: fvm shim
+      shell: bash
+      run: |
+        set -euo pipefail
+        # `fvm <cmd>` → `<cmd>`. Сломается, если в скриптах melos появятся
+        # fvm-специфичные команды (`fvm use` и т. п.) — тогда ставить настоящий fvm.
+        mkdir -p "$RUNNER_TEMP/fvm-shim" .fvm
+        printf '#!/bin/sh\nexec "$@"\n' > "$RUNNER_TEMP/fvm-shim/fvm"
+        chmod +x "$RUNNER_TEMP/fvm-shim/fvm"
+        echo "$RUNNER_TEMP/fvm-shim" >> "$GITHUB_PATH"
+        # sdkPath из melos.yaml; .fvm/ в .gitignore, в git симлинк не попадёт
+        SDK="${FLUTTER_ROOT:-$(dirname "$(dirname "$(command -v flutter)")")}"
+        ln -sfn "$SDK" .fvm/flutter_sdk
+
+    - name: melos bootstrap
+      shell: bash
+      run: melos bootstrap
