@@ -81,6 +81,8 @@ scripts:
     exec:
       concurrency: 5
       failFast: true
+      # Генерация читает .g.dart зависимостей (navigation ← network): без порядка — гонка AssetNotFoundException
+      orderDependents: true
     description: Run the command in the selected module.
     select-package:
       flutter: true
