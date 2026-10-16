@@ -56,8 +56,3 @@ app.*.map.json
 # melos-generated per-package dependency overrides (see tool/melos_pre_bootstrap.sh)
 pubspec_overrides.yaml
 
-# Internal AI-migration working docs / backend specs (not part of the app)
-docs/
-# Личный ИИ-workflow по ролям (.workflow/README.md); settings.json остаётся в git
-/.workflow/
-/.claude/commands/
