@@ -90,6 +90,18 @@ scripts:
       noDependsOn: envied
       ignore: localization
 
+  test:
+    description: Тесты всех модулей, где они есть (CI — джоб module-tests)
+    # Без guard на наличие *_test.dart: melos раскрывает $(...) один раз в корне,
+    # а не в каждом пакете. Пакет с пустой test/ упадёт явно — это и нужно.
+    run: fvm flutter test
+    exec:
+      concurrency: 3
+      # Видеть все красные модули за один прогон, а не первый упавший
+      failFast: false
+    packageFilters:
+      dirExists: test
+
   format:
     description: Форматирование проекта
     run: fvm dart format -l 120 .
