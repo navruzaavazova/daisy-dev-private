@@ -235,19 +235,38 @@ void main() {
     );
 
     blocTest<FlowBloc<RelaxData>, FlowState<RelaxData>>(
-      'an inverted range fails validation on the step that produced it',
+      'a reversed range is an overnight session, not a validation failure',
       build: build,
       act: (bloc) async {
         bloc.start();
         await Future<void>.delayed(Duration.zero);
         bloc.add(const StepCompleted('Reading'));
         await Future<void>.delayed(Duration.zero);
+        // 10:00 -> 09:00 used to fail here. It reads as "ends the next
+        // morning", and the submitter has always moved the end onto the
+        // following day — only this check stood in the way.
         bloc.add(const StepCompleted(TimeRange(from: to, to: from)));
       },
       skip: 2,
       verify: (bloc) {
+        expect(bloc.state, isNot(isA<FlowFailed<RelaxData>>()));
+      },
+    );
+
+    blocTest<FlowBloc<RelaxData>, FlowState<RelaxData>>(
+      'a zero-length range still fails validation on the step that produced it',
+      build: build,
+      act: (bloc) async {
+        bloc.start();
+        await Future<void>.delayed(Duration.zero);
+        bloc.add(const StepCompleted('Reading'));
+        await Future<void>.delayed(Duration.zero);
+        bloc.add(const StepCompleted(TimeRange(from: from, to: from)));
+      },
+      skip: 2,
+      verify: (bloc) {
         final s = bloc.state as FlowFailed<RelaxData>;
-        expect(s.reason, 'End time must be after start time');
+        expect(s.reason, 'Start and end time cannot be the same');
         // FlowBloc pins recovery to the current step for validation failures;
         // `recoveryFor` only applies to ErrorOccurred.
         expect(s.recoveryStep, const TimeRangeStep());

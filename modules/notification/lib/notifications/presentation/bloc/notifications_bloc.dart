@@ -94,7 +94,10 @@ class NotificationsBloc extends BaseBloc<NotificationsEvent, NotificationsState>
         state.copyWith(
           isLoadingMore: false,
           page: page.copyWith(
-            groups: _mergeGroups(state.groups, page.groups),
+            groups: collapseNotificationGroups([
+              ...state.groups,
+              ...page.groups,
+            ]),
           ),
         ),
       ),
@@ -160,34 +163,6 @@ class NotificationsBloc extends BaseBloc<NotificationsEvent, NotificationsState>
         );
       },
     );
-  }
-
-  /// Курсорная пагинация может вернуть ту же группу (`today`, `earlier`),
-  /// что уже есть на экране — тогда дописываем в неё items, а не дублируем
-  /// заголовок группы.
-  List<NotificationGroupModel> _mergeGroups(
-    List<NotificationGroupModel> current,
-    List<NotificationGroupModel> incoming,
-  ) {
-    final merged = [...current];
-
-    for (final group in incoming) {
-      final index = merged.indexWhere((e) => e.key == group.key);
-
-      if (index == -1) {
-        merged.add(group);
-        continue;
-      }
-
-      merged[index] = merged[index].copyWith(
-        items: [
-          ...merged[index].items,
-          ...group.items,
-        ],
-      );
-    }
-
-    return merged;
   }
 
   List<NotificationGroupModel> _updateItems(

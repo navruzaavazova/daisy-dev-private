@@ -34,6 +34,7 @@ class EditProfileBloc extends BaseBloc<EditProfileEvent, EditProfileState> {
       email: event.profile.email,
       dateOfBirth: event.profile.dateOfBirth,
       profilePicture: event.profile.profilePicture,
+      removeProfilePicture: event.profile.removeProfilePicture,
       isAppleCalendarEnabled: event.profile.isAppleCalendarEnabled,
       isGoogleCalendarEnabled: event.profile.isGoogleCalendarEnabled,
       timezone: event.profile.timezone,

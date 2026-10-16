@@ -356,7 +356,7 @@ class _DashboardHealthScreenState extends State<DashboardHealthScreen> {
                   isMeters: true,
                 )
               : FitActivities(
-                  sleep: hasNativeData ? metrics.relaxTime : null,
+                  sleep: hasNativeData ? metrics.sleepTime : null,
                   kcal: hasNativeData ? metrics.kcalBurned : null,
                   steps: hasNativeData ? metrics.steps : null,
                   distance: hasNativeData ? metrics.distance : null,

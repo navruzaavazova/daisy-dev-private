@@ -89,9 +89,7 @@ class _VoiceAssistantSheetState extends State<VoiceAssistantSheet> {
                   ),
                   Padding(
                     padding: EdgeInsets.only(top: 20.h),
-                    child: CircularProgressIndicator(
-                      color: color.button.bgSecondary,
-                    ),
+                    child: DaisyLoader(),
                   ),
                 ],
               );

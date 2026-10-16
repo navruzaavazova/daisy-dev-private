@@ -18,7 +18,7 @@
 		97C147011CF9000F007C117D /* LaunchScreen.storyboard in Resources */ = {isa = PBXBuildFile; fileRef = 97C146FF1CF9000F007C117D /* LaunchScreen.storyboard */; };
 		A23CB93D30078DE4009BE923 /* StoreKit.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = A23CB93C30078DE4009BE923 /* StoreKit.framework */; };
 		A441C9FCBB3F2F1770538707 /* Pods_Runner.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 58542F9B662FC86DA61B38BE /* Pods_Runner.framework */; };
-		D4D1BA4FFF846F2135606BC2 /* (null) in Frameworks */ = {isa = PBXBuildFile; };
+		D4D1BA4FFF846F2135606BC2 /* BuildFile in Frameworks */ = {isa = PBXBuildFile; };
 		E2A56D200B194E853EB14E14 /* GoogleService-Info.plist in Resources */ = {isa = PBXBuildFile; fileRef = D554741A24E6F081081B7766 /* GoogleService-Info.plist */; };
 /* End PBXBuildFile section */
 
@@ -84,7 +84,7 @@
 			buildActionMask = 2147483647;
 			files = (
 				A23CB93D30078DE4009BE923 /* StoreKit.framework in Frameworks */,
-				D4D1BA4FFF846F2135606BC2 /* (null) in Frameworks */,
+				D4D1BA4FFF846F2135606BC2 /* BuildFile in Frameworks */,
 				A441C9FCBB3F2F1770538707 /* Pods_Runner.framework in Frameworks */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
@@ -300,13 +300,9 @@
 			inputFileListPaths = (
 				"${PODS_ROOT}/Target Support Files/Pods-Runner/Pods-Runner-resources-${CONFIGURATION}-input-files.xcfilelist",
 			);
-			inputPaths = (
-			);
 			name = "[CP] Copy Pods Resources";
 			outputFileListPaths = (
 				"${PODS_ROOT}/Target Support Files/Pods-Runner/Pods-Runner-resources-${CONFIGURATION}-output-files.xcfilelist",
-			);
-			outputPaths = (
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 			shellPath = /bin/sh;
@@ -392,13 +388,9 @@
 			inputFileListPaths = (
 				"${PODS_ROOT}/Target Support Files/Pods-Runner/Pods-Runner-frameworks-${CONFIGURATION}-input-files.xcfilelist",
 			);
-			inputPaths = (
-			);
 			name = "[CP] Embed Pods Frameworks";
 			outputFileListPaths = (
 				"${PODS_ROOT}/Target Support Files/Pods-Runner/Pods-Runner-frameworks-${CONFIGURATION}-output-files.xcfilelist",
-			);
-			outputPaths = (
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 			shellPath = /bin/sh;
@@ -539,7 +531,7 @@
 				ASSETCATALOG_COMPILER_INCLUDE_ALL_APPICON_ASSETS = NO;
 				CLANG_ENABLE_MODULES = YES;
 				CODE_SIGN_ENTITLEMENTS = Runner/Runner.entitlements;
-				CURRENT_PROJECT_VERSION = 19;
+				CURRENT_PROJECT_VERSION = 20;
 				DEVELOPMENT_TEAM = FVGYSSUA5A;
 				ENABLE_BITCODE = NO;
 				FLUTTER_BUILD_NUMBER = 19;
@@ -730,7 +722,7 @@
 				ASSETCATALOG_COMPILER_INCLUDE_ALL_APPICON_ASSETS = NO;
 				CLANG_ENABLE_MODULES = YES;
 				CODE_SIGN_ENTITLEMENTS = Runner/RunnerDebug.entitlements;
-				CURRENT_PROJECT_VERSION = 19;
+				CURRENT_PROJECT_VERSION = 20;
 				DEVELOPMENT_TEAM = FVGYSSUA5A;
 				ENABLE_BITCODE = NO;
 				FLUTTER_BUILD_NUMBER = 19;
@@ -759,7 +751,7 @@
 				ASSETCATALOG_COMPILER_INCLUDE_ALL_APPICON_ASSETS = NO;
 				CLANG_ENABLE_MODULES = YES;
 				CODE_SIGN_ENTITLEMENTS = Runner/RunnerRelease.entitlements;
-				CURRENT_PROJECT_VERSION = 19;
+				CURRENT_PROJECT_VERSION = 20;
 				DEVELOPMENT_TEAM = FVGYSSUA5A;
 				ENABLE_BITCODE = NO;
 				FLUTTER_BUILD_NUMBER = 19;

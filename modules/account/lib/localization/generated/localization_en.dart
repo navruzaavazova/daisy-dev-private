@@ -67,7 +67,7 @@ class L10nEn extends L10n {
   String get subscription => 'Subscription';
 
   @override
-  String get export => 'Export';
+  String get reports => 'Reports';
 
   @override
   String get logOut => 'Log out';

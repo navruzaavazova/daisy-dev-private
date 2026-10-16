@@ -62,9 +62,7 @@ class _HealthProviderScreenState extends State<HealthProviderScreen> {
                 builder: (context, state) {
                   if (state.status.isLoading) {
                     return Center(
-                      child: CircularProgressIndicator(
-                        color: color.button.bgSecondary,
-                      ),
+                      child: DaisyLoader(),
                     );
                   } else if (state.status.isSuccess) {
                     final providers = state.providers ?? [];
@@ -107,7 +105,6 @@ class _HealthProviderScreenState extends State<HealthProviderScreen> {
                                 back: () => widget.router.back(context),
                                 isSynced: whoop.isSynced,
                               ),
-                       
                       ],
                     );
                   }

@@ -1,3 +1,4 @@
+import 'package:common_base/common_base.dart';
 import 'package:flow_engine/category_id.dart';
 import 'package:flow_engine/features/tasks/task_flow_data.dart';
 import 'package:flow_engine/flow_definition.dart';
@@ -89,16 +90,15 @@ class TaskFlowDefinition extends FlowDefinition<TaskData> {
   String? validate(FlowStep step, TaskData current, Object payload) {
     return switch (step) {
       TitleStep() when payload is String && payload.trim().isEmpty => 'Title cannot be empty',
-      TaskTimeStep() when payload is TimeRange && !_endAfterStart(payload) => 'End time must be after the start time',
+      TaskTimeStep() when payload is TimeRange && !DayTimeRange.isValid(payload.from, payload.to) =>
+        'Start and end time cannot be the same',
       _ => null,
     };
   }
 
-  bool _endAfterStart(TimeRange range) {
-    final start = range.from.hour * 60 + range.from.minute;
-    final end = range.to.hour * 60 + range.to.minute;
-    return end > start;
-  }
+  // Раньше здесь было `end > start`, из-за чего ночная задача (22:50 → 07:20)
+  // считалась ошибкой ввода. Правило перехода через полночь живёт в
+  // [DayTimeRange]; невалидна теперь только нулевая длительность.
 
   @override
   StepConfig configFor(FlowStep step, TaskData data) => switch (step) {

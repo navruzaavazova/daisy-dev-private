@@ -202,12 +202,8 @@ class _DashboardLoading extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final colors = context.themes.colors;
-    return Center(
-      child: CircularProgressIndicator(
-        color: colors.button.bgSecondary,
-        strokeWidth: 2,
-      ),
+    return const Center(
+      child: DaisyLoader(),
     );
   }
 }

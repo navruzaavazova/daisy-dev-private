@@ -44,6 +44,7 @@ abstract class RoutesPath {
   static const String editProfile = '/editProfile';
   static const String settings = '/settings';
   static const String privacyPolicy = '/privacyPolicy';
+  static const String helpSupport = '/helpSupport';
 
   static const String money = '/money';
   static const String moneyTransaction = '/moneyTransaction';

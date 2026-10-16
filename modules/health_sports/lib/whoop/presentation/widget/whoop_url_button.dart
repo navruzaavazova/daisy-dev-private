@@ -33,23 +33,10 @@ class WhoopUrlButton extends StatelessWidget {
                             mode: LaunchMode.externalApplication);
                       }
                     } else {
-                      ScaffoldMessenger.of(context).showSnackBar(
-                        SnackBar(
-                          content:
-                              Text("An unknown error occurred with the link"),
-                          backgroundColor: color.button.bgPrimary,
-                          duration: const Duration(seconds: 3),
-                        ),
-                      );
+                      context.showErrorSnackBar("An unknown error occurred with the link");
                     }
                   } else if (state.status.isError) {
-                    ScaffoldMessenger.of(context).showSnackBar(
-                      SnackBar(
-                        content: Text("An unknown error occurred with server"),
-                        backgroundColor: color.button.bgPrimary,
-                        duration: const Duration(seconds: 3),
-                      ),
-                    );
+                    context.showErrorSnackBar("An unknown error occurred with server");
                   }
                 },
                 builder: (context, state) {

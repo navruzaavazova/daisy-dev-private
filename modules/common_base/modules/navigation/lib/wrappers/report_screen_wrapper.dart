@@ -27,8 +27,18 @@ class ReportScreenWrapper extends StatelessWidget {
               builder: (_, overviewBloc) {
                 return BlocProvider<ReportsOverviewBloc>(
                   create: (_) => overviewBloc,
-                  child: ReportScreen(
-                    router: ReportRouterImpl(),
+                  // Экспорт в PDF — по той же причине здесь, рядом с
+                  // [ReportsOverviewBloc].
+                  child: BlocDisposer<ExportReportBloc>(
+                    create: (_) => module.get<ExportReportBloc>(),
+                    builder: (_, exportBloc) {
+                      return BlocProvider<ExportReportBloc>(
+                        create: (_) => exportBloc,
+                        child: ReportScreen(
+                          router: ReportRouterImpl(),
+                        ),
+                      );
+                    },
                   ),
                 );
               },

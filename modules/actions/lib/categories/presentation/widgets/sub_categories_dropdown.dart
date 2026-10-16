@@ -44,9 +44,7 @@ class _SubCategoriesDropdownState extends State<SubCategoriesDropdown> {
 
         if (state.status.isLoading) {
           return Center(
-            child: CircularProgressIndicator(
-              color: color.button.bgSecondary,
-            ),
+            child: DaisyLoader.compact(),
           );
         }
 

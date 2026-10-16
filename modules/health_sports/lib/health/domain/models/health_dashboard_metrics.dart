@@ -15,6 +15,7 @@ class HealthDashboardMetrics {
     this.walkingTime = Duration.zero,
     this.runTime = Duration.zero,
     this.relaxTime = Duration.zero,
+    this.sleepTime = Duration.zero,
     this.workoutTime = Duration.zero,
     this.totalActiveDuration = Duration.zero,
     this.activities = const [],
@@ -31,12 +32,18 @@ class HealthDashboardMetrics {
   final double kcalBurned;
   final Duration walkingTime;
   final Duration runTime;
+
+  /// Сон плюс тренировки-отдых (йога, медитация).
   final Duration relaxTime;
+
+  /// Только сон — для карточки сна: йога в ней выглядела бы как лишние часы
+  /// ночи.
+  final Duration sleepTime;
   final Duration workoutTime;
 
-  /// Общее «активное» время за день (union интервалов steps/distance/calories/
-  /// workout, перекрытия считаются один раз). Heart rate, давление, сон и
-  /// скорость не учитываются. Только native.
+  /// Общее активное время за день: union отрезков ходьбы в реальном темпе и
+  /// тренировок, перекрытия считаются один раз. Калории, сон, отдых
+  /// (йога / медитация) и пассивные метрики не учитываются. Только native.
   final Duration totalActiveDuration;
 
   final List<NativeActivityGroup> activities;
@@ -60,9 +67,23 @@ class HealthDashboardMetrics {
     return HealthDashboardMetrics(sourceName: sourceName);
   }
 
+  /// [aggregated] — суммируемые метрики (шаги, дистанция, калории), уже
+  /// посчитанные самим источником по часам.
+  ///
+  /// Если они есть, для этих типов сырые записи игнорируются целиком: платформа
+  /// схлопывает перекрывающиеся замеры от разных приложений и обрезает записи
+  /// по границам окна, а сырая выборка отдаёт запись, начавшуюся вчера,
+  /// целиком — со всем вчерашним расходом внутри.
+  ///
+  /// Подменяем именно записи, а не итоговые числа: иначе заголовок карточки
+  /// показывал бы одно, а список замеров под ним — другое.
+  ///
+  /// Всё остальное (пульс, сон, тренировки, давление) и расчёт интервалов
+  /// по-прежнему идут по сырым записям.
   factory HealthDashboardMetrics.fromRecords({
     required String sourceName,
     required List<ActivityHealthRecord> records,
+    List<ActivityHealthRecord> aggregated = const [],
   }) {
     ActivityHealthRecord? latestHeartRate;
     ActivityHealthRecord? latestSystolic;
@@ -71,8 +92,7 @@ class HealthDashboardMetrics {
     ActivityHealthRecord? latestRespiratory;
     var distanceMeters = 0.0;
     var steps = 0.0;
-    var totalCalories = 0.0;
-    var activeCalories = 0.0;
+    var calories = 0.0;
     var workoutCalories = 0.0;
     var walkingTime = Duration.zero;
     var runTime = Duration.zero;
@@ -96,7 +116,39 @@ class HealthDashboardMetrics {
     final workoutRecords = <NativeActivityRecordItem>[];
     final respiratoryRecords = <NativeActivityRecordItem>[];
 
-    for (final record in records) {
+    // Сырые записи заменяем агрегатом источника — иначе одна запись, начатая
+    // вчера, приедет со всем вчерашним объёмом.
+    //
+    // Замена строго потипная: если источник отдал агрегат только по калориям,
+    // шаги обязаны остаться сырыми. Иначе метрика без агрегата обнулится —
+    // сырые записи выброшены, а замены нет.
+    final replaced = aggregated.map((r) => r.type.toUpperCase()).toSet();
+    // Калории — исключение: тип выбран один (active либо total), но вытеснить
+    // надо оба, иначе сырые записи второго типа доедут до [pickCaloriesType].
+    if (replaced.contains(activeCaloriesType) ||
+        replaced.contains(totalCaloriesType)) {
+      replaced.addAll(const {activeCaloriesType, totalCaloriesType});
+    }
+
+    final source = replaced.isEmpty
+        ? records
+        : [
+            ...records.where((r) => !replaced.contains(r.type.toUpperCase())),
+            ...aggregated,
+          ];
+
+    // Сон приезжает несколькими типами сразу: сессия целиком плюс её же
+    // стадии. Считаем ровно один тип — тем же правилом, что и
+    // [HealthBucketBuilder], иначе карточка разойдётся с тем, что уехало на
+    // бэкенд, и ночь удвоится.
+    final sleepType = pickSleepType(source);
+
+    // Калории — та же история: total и active описывают один и тот же
+    // интервал. Считаем один тип, active приоритетнее (в total зашит базовый
+    // обмен, см. [pickCaloriesType]).
+    final caloriesType = pickCaloriesType(source);
+
+    for (final record in source) {
       final type = record.type.toUpperCase();
       final value = _numericValue(record.value);
 
@@ -150,18 +202,9 @@ class HealthDashboardMetrics {
             stepsTime += record.endTime.difference(record.startTime);
           }
         case 'TOTAL_CALORIES_BURNED':
-          totalCalories += value ?? 0;
-          if (value != null) {
-            calorieRecords.add(NativeActivityRecordItem(
-              valueText: _formatNum(value),
-              unit: 'kcal',
-              timeText: _formatTimeRange(record.startTime, record.endTime),
-            ));
-            calorieTime += record.endTime.difference(record.startTime);
-          }
         case 'ACTIVE_ENERGY_BURNED':
-          activeCalories += value ?? 0;
-          if (value != null) {
+          if (type == caloriesType && value != null) {
+            calories += value;
             calorieRecords.add(NativeActivityRecordItem(
               valueText: _formatNum(value),
               unit: 'kcal',
@@ -201,7 +244,7 @@ class HealthDashboardMetrics {
             workoutTime += workoutDuration;
           }
         default:
-          if (type.startsWith('SLEEP_')) {
+          if (sleepType != null && type == sleepType) {
             final sleepDuration = record.endTime.difference(record.startTime);
             relaxTime += sleepDuration;
             sleepTime += sleepDuration;
@@ -218,11 +261,9 @@ class HealthDashboardMetrics {
     final systolic = _numericValue(latestSystolic?.value);
     final diastolic = _numericValue(latestDiastolic?.value);
     final distanceMiles = _metersToMiles(distanceMeters);
-    final kcalBurned = totalCalories > 0
-        ? totalCalories
-        : activeCalories > 0
-            ? activeCalories
-            : workoutCalories;
+    // Калории тренировки — последний фолбэк: источник может не писать ни
+    // active, ни total, но отдавать расход внутри самой тренировки.
+    final kcalBurned = calories > 0 ? calories : workoutCalories;
 
     final totalActiveDuration = _activeDuration(records);
 
@@ -312,50 +353,66 @@ class HealthDashboardMetrics {
       walkingTime: walkingTime,
       runTime: runTime,
       relaxTime: relaxTime,
+      sleepTime: sleepTime,
       workoutTime: workoutTime,
       totalActiveDuration: totalActiveDuration,
       activities: activities,
     );
   }
 
-  // Общее активное время за день: union интервалов записей шагов, дистанции,
-  // калорий и тренировок. Перекрытия (один период замерен сразу несколькими
-  // типами) считаются один раз. Пассивные метрики (пульс, давление, сон,
-  // скорость) не учитываются.
-  // Калорийные типы НЕ входят: Google Fit / Health Connect отдаёт калории
-  // одной суточной записью (00:00 → сейчас), из-за чего union давал ~24 ч.
-  // Активное время считаем по сегментам шагов / дистанции / тренировок.
-  static const _activeTypes = <String>{
-    'STEPS',
-    'DISTANCE_WALKING_RUNNING',
-    'DISTANCE_DELTA',
-    'WORKOUT',
+  // Общее активное время за день: union отрезков ходьбы и тренировок.
+  // Перекрытия (iPhone и часы пишут один и тот же отрезок) считаются один раз.
+  //
+  // Сам факт записи шагов — ещё не активность: Garmin Connect пишет шаги
+  // 15-минутными бакетами круглые сутки, и union таких бакетов давал «23h»
+  // к вечеру. Поэтому отрезок шагов активен, только если темп на нём похож
+  // на ходьбу — см. [_activeStepsPerMinute].
+  //
+  // Не входят:
+  // - калории — Health Connect отдаёт их одной суточной записью (00:00 →
+  //   сейчас), union давал ~24 ч;
+  // - дистанция — те же отрезки, что и шаги, только без темпа;
+  // - сон и отдых (йога / медитация, см. [_relaxWorkoutTypes]);
+  // - пульс, давление, скорость — пассивные замеры.
+
+  /// Порог темпа, с которого отрезок шагов считается ходьбой. Спокойный шаг —
+  /// около 100 шагов/мин; 60 отсекает бытовые перемещения, размазанные по
+  /// длинному бакету, но не медленную прогулку.
+  static const _activeStepsPerMinute = 60;
+
+  /// Тренировки-отдых: на дашборде они идут в relaxTime, не в активность.
+  static const _relaxWorkoutTypes = <HealthWorkoutActivityType>{
+    HealthWorkoutActivityType.YOGA,
+    HealthWorkoutActivityType.MIND_AND_BODY,
+    HealthWorkoutActivityType.TAI_CHI,
   };
 
-  static Duration _activeDuration(List<ActivityHealthRecord> records) {
-    final intervals = records
-        .where((r) => _activeTypes.contains(r.type.toUpperCase()))
-        .where((r) => r.endTime.isAfter(r.startTime))
-        .map((r) => (start: r.startTime, end: r.endTime))
-        .toList()
-      ..sort((a, b) => a.start.compareTo(b.start));
-    if (intervals.isEmpty) return Duration.zero;
+  static bool _isActive(ActivityHealthRecord record) {
+    final duration = record.endTime.difference(record.startTime);
+    if (duration <= Duration.zero) return false;
 
-    var total = Duration.zero;
-    var curStart = intervals.first.start;
-    var curEnd = intervals.first.end;
-    for (final iv in intervals.skip(1)) {
-      if (iv.start.isAfter(curEnd)) {
-        // Разрыв — закрываем текущий слитый интервал.
-        total += curEnd.difference(curStart);
-        curStart = iv.start;
-        curEnd = iv.end;
-      } else if (iv.end.isAfter(curEnd)) {
-        curEnd = iv.end;
-      }
+    switch (record.type.toUpperCase()) {
+      case 'STEPS':
+        final steps = _numericValue(record.value) ?? 0;
+        final minutes = duration.inSeconds / 60;
+        return steps / minutes >= _activeStepsPerMinute;
+      case 'WORKOUT':
+        final value = record.value;
+        return value is! WorkoutHealthValue ||
+            !_relaxWorkoutTypes.contains(value.workoutActivityType);
+      default:
+        return false;
     }
-    total += curEnd.difference(curStart);
-    return total;
+  }
+
+  static Duration _activeDuration(List<ActivityHealthRecord> records) {
+    return totalDuration(
+      mergeTimeIntervals(
+        records
+            .where(_isActive)
+            .map((r) => (start: r.startTime, end: r.endTime)),
+      ),
+    );
   }
 
   static String _formatNum(double value) {

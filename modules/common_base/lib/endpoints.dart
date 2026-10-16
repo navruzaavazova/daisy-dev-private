@@ -170,7 +170,7 @@ class Endpoints {
   //Garmin
 
   static const garminAuthUrl = '/api/v1/health/garmin/auth-url/';
-  static const garminImportActivities = '/api/ v1/health/garmin/import-activities/';
+  static const garminImportActivities = '/api/v1/health/garmin/import-activities/';
   static const garminSync = '/api/v1/health/garmin/sync/';
   static const garminUnsync = '/api/v1/health/garmin/unsync/';
   static const garminDisconnect = '/api/v1/health/garmin/disconnect/';
@@ -197,4 +197,8 @@ class Endpoints {
   //Example with operations: /api/v1/assistant/drafts/{draft_id}/operations/
   //Example with operation index: /api/v1/assistant/drafts/{draft_id}/operations/{op_index}/
   static const operations = 'operations/';
+
+  //Help & Support
+  static const supportFaq = '/api/v1/support/faq/';
+  static const supportRequests = '/api/v1/support/requests/';
 }

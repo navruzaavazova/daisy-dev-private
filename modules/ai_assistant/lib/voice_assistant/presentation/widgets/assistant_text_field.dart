@@ -103,19 +103,8 @@ class _AssistantTextFieldState extends State<AssistantTextField> with SingleTick
             BlocConsumer<TextCrudBloc, TextCrudState>(
               listener: (context, state) {
                 if (state.status.isError) {
-                  ScaffoldMessenger.of(context)
-                    ..hideCurrentSnackBar()
-                    ..showSnackBar(
-                      SnackBar(
-                        backgroundColor: color.bgColors.bgWarmBlack,
-                        content: Text(
-                          state.error?.message ?? locale.somethingWentWrong,
-                          style: context.themes.textStyles.body.mBody14.copyWith(
-                            color: color.textColors.textWhite,
-                          ),
-                        ),
-                      ),
-                    );
+                  ScaffoldMessenger.of(context).hideCurrentSnackBar();
+                  context.showErrorSnackBar(state.error?.message ?? locale.somethingWentWrong);
                   _shakeController.forward(from: 0);
                 } else if (state.status.isSuccess) {
                   ScaffoldMessenger.of(context)

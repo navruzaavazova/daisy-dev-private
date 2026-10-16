@@ -69,9 +69,30 @@ extension BuildContextEx on BuildContext {
     };
   }
 
-  ScaffoldFeatureController<SnackBar, SnackBarClosedReason>
-      showFailureSnackBar(
+  /// The one on-brand transient error: red, floating, white text.
+  ///
+  /// Prefer this whenever a [Failure] is at hand — the copy is then localized
+  /// and consistent with [FailureView].
+  ScaffoldFeatureController<SnackBar, SnackBarClosedReason> showFailureSnackBar(
     Failure failure, {
+    Duration duration = const Duration(seconds: 4),
+    SnackBarAction? action,
+  }) =>
+      showErrorSnackBar(
+        failureMessage(failure),
+        duration: duration,
+        action: action,
+      );
+
+  /// Same look as [showFailureSnackBar], for the places that only have a
+  /// message — a validation result, a platform error string.
+  ///
+  /// Error snackbars used to be styled per screen: the Material default grey,
+  /// raw `Colors.red` / `Colors.orange`, three different red tokens — and in
+  /// several places `button.bgPrimary`, the same green as a success message.
+  /// Both helpers build from here so the style cannot drift apart again.
+  ScaffoldFeatureController<SnackBar, SnackBarClosedReason> showErrorSnackBar(
+    String message, {
     Duration duration = const Duration(seconds: 4),
     SnackBarAction? action,
   }) {
@@ -82,7 +103,7 @@ extension BuildContextEx on BuildContext {
         behavior: SnackBarBehavior.floating,
         duration: duration,
         content: Text(
-          failureMessage(failure),
+          message,
           style: TextStyle(color: colors.textColors.textWhite),
         ),
         action: action,

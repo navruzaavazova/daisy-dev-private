@@ -36,7 +36,12 @@ class _TitleStepWidgetState extends State<TitleStepWidget> with StepSubmitBindin
   FlowStepContext get stepContext => widget.ctx;
 
   @override
-  bool get canStepSubmit => _meetsWordCount(_controller.text);
+  /// Не подтверждаем, пока голос посимвольно допечатывает заголовок: иначе
+  /// галка загорается после первой буквы, и тап в этот момент отправляет
+  /// обрывок фразы.
+  bool get canStepSubmit => !_isTyping && _meetsWordCount(_controller.text);
+
+  bool get _isTyping => _typewriter?.isActive ?? false;
 
   @override
   void submitStep() => _submit();
@@ -54,6 +59,27 @@ class _TitleStepWidgetState extends State<TitleStepWidget> with StepSubmitBindin
 
     _transcriptSub = widget.ctx.voiceTranscripts?.listen(_handleTranscript);
     initStepSubmit();
+  }
+
+  /// Подхватывает значение, доехавшее до состояния флоу уже после initState.
+  ///
+  /// На голосовом seed'е хост меняет ключ контента и пересоздаёт этот State
+  /// синхронно, а `seedData` до блока доходит следующим кадром — поэтому
+  /// initState успевает прочитать ещё пустые данные, поле остаётся пустым, и
+  /// кнопка подтверждения не загорается. Берём значение только когда поле
+  /// пустое: ручной ввод и анимацию набора не трогаем.
+  @override
+  void didUpdateWidget(TitleStepWidget oldWidget) {
+    super.didUpdateWidget(oldWidget);
+    if (_controller.text.isNotEmpty) return;
+    if (_focus.hasFocus || (_typewriter?.isActive ?? false)) return;
+
+    final data = widget.ctx.data;
+    final seeded = (data is TaskData ? data.title : null) ?? widget.ctx.config.extras['currentTitle'] as String?;
+    if (seeded == null || seeded.isEmpty) return;
+
+    // Слушатель контроллера сам дёрнет syncStepSubmit.
+    _controller.text = seeded;
   }
 
   @override
@@ -85,6 +111,7 @@ class _TitleStepWidgetState extends State<TitleStepWidget> with StepSubmitBindin
     _typewriter = Timer.periodic(const Duration(milliseconds: 28), (t) {
       if (!mounted || i >= chars.length) {
         t.cancel();
+        if (mounted) syncStepSubmit();
         return;
       }
       _controller
@@ -94,11 +121,12 @@ class _TitleStepWidgetState extends State<TitleStepWidget> with StepSubmitBindin
     });
   }
 
-  // A title is considered "real" only once it has the minimum word count.
   // Gates both the CTA and IME-submit so the same rule applies regardless of
-  // how the user tries to submit. Defaults to 3 (tasks); reusing flows can relax
-  // it via the `minWords` extra (e.g. 1 for short meet-up titles).
-  int get _minWordCount => (widget.ctx.config.extras['minWords'] as int?) ?? 3;
+  // how the user tries to submit. Defaults to one word: tasks used to demand
+  // three, so "Laundry" or "Позвонить маме" could never be confirmed and the
+  // tick seemed to appear at random. Meet-ups and relax had already relaxed it
+  // to 1; a flow that really needs more can still raise it via `minWords`.
+  int get _minWordCount => (widget.ctx.config.extras['minWords'] as int?) ?? 1;
 
   bool _meetsWordCount(String text) =>
       text.trim().split(RegExp(r'\s+')).where((w) => w.isNotEmpty).length >= _minWordCount;
@@ -117,7 +145,7 @@ class _TitleStepWidgetState extends State<TitleStepWidget> with StepSubmitBindin
 
   void _submit() {
     final text = _controller.text.trim();
-    if (!_meetsWordCount(text)) return;
+    if (_isTyping || !_meetsWordCount(text)) return;
     _focus.unfocus();
     widget.ctx.onSubmit(text, source: InputSource.keyboard);
   }

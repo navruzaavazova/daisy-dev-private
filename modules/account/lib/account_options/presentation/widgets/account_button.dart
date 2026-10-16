@@ -65,17 +65,16 @@ class AccountButton extends StatelessWidget {
                   spacing: 10.w,
                   children: [
                     CommonContainer(
-                      width: 48.w,
-                      height: 48.h,
+                      width: 48.r,
+                      height: 48.r,
                       borderRadius: 40.r,
                       borderColor: color.button.bgSecondary,
                       bgColor: enabled
                           ? color.button.bgSecondary
                           : color.button.bgSecondary.withValues(alpha: 0.5),
-                      child: Padding(
-                        padding: const EdgeInsets.all(16),
-                        child: icon,
-                      ),
+                      // Center loosens the tight constraints so the icon keeps
+                      // its own size instead of being squeezed by padding
+                      child: Center(child: icon),
                     ),
                     Column(
                       crossAxisAlignment: CrossAxisAlignment.start,

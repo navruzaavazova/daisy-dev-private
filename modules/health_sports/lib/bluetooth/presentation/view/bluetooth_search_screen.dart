@@ -93,12 +93,7 @@ class _BluetoothSearchBody extends StatelessWidget {
           return;
         }
         if (state.connectionError != null) {
-          ScaffoldMessenger.of(context).showSnackBar(
-            SnackBar(
-              content: Text(state.connectionError!),
-              backgroundColor: Colors.red,
-            ),
-          );
+          context.showErrorSnackBar(state.connectionError!);
         }
       },
       builder: (context, state) {
@@ -245,10 +240,7 @@ class _BluetoothSearchBody extends StatelessWidget {
                                     child: SizedBox(
                                       width: 36.w,
                                       height: 36.h,
-                                      child: CircularProgressIndicator(
-                                        strokeWidth: 3,
-                                        color: color.textColors.textBrand900,
-                                      ),
+                                      child: DaisyLoader(),
                                     ),
                                   ),
                                 ),

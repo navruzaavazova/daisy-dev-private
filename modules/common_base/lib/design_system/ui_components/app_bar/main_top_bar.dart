@@ -1,3 +1,4 @@
+import 'package:actions/actions.dart' show Updater;
 import 'package:common_base/common_base.dart';
 import 'package:flutter/material.dart';
 import 'package:notification/notification.dart';
@@ -10,7 +11,6 @@ class MainTopBar extends StatelessWidget implements PreferredSizeWidget {
     this.icon,
     this.isNotificationEnabled = false,
     this.onNotificationTap,
-    this.notificationRefresh,
     this.automaticallyImplyLeading = true,
   });
 
@@ -24,12 +24,9 @@ class MainTopBar extends StatelessWidget implements PreferredSizeWidget {
   /// и так зависит от него) — фича-экраны включают бейдж одним флагом, не
   /// импортируя пакет уведомлений. Навигацию отдаём наружу через
   /// [onNotificationTap], чтобы не вшивать роут в базовый компонент.
+  /// Счётчик сам обновляется при возврате на экран — см. [_NotificationBell].
   final bool isNotificationEnabled;
   final VoidCallback? onNotificationTap;
-
-  /// Прокидывается в [UnreadCountBadge]: по тику этого [Listenable] бейдж
-  /// перезапрашивает счётчик. Экран бьёт по нему в своём resume-хуке.
-  final Listenable? notificationRefresh;
   final bool automaticallyImplyLeading;
 
   // Chrome dimensions are intentionally FIXED (no `.w`/`.h`): the back button,
@@ -157,10 +154,7 @@ class MainTopBar extends StatelessWidget implements PreferredSizeWidget {
                 borderColor: color.button.bgSecondary,
                 bgColor: color.button.bgSub,
                 child: Center(
-                  child: UnreadCountBadge(
-                    onTap: onNotificationTap,
-                    refreshSignal: notificationRefresh,
-                  ),
+                  child: _NotificationBell(onTap: onNotificationTap),
                 ),
               )
             else if (icon != null)
@@ -176,6 +170,40 @@ class MainTopBar extends StatelessWidget implements PreferredSizeWidget {
               const SizedBox(width: _itemSize),
           ],
         ),
+      ),
+    );
+  }
+}
+
+/// [UnreadCountBadge], который сам перезапрашивает счётчик, когда экран снова
+/// становится видимым: после pop экрана уведомлений (или любого другого роута
+/// поверх) и при повторном выборе таба. Экранам не нужно заводить свой
+/// refresh-сигнал и дёргать его в resume-хуке.
+class _NotificationBell extends StatefulWidget {
+  const _NotificationBell({this.onTap});
+
+  final VoidCallback? onTap;
+
+  @override
+  State<_NotificationBell> createState() => _NotificationBellState();
+}
+
+class _NotificationBellState extends State<_NotificationBell> {
+  final ValueNotifier<int> _refresh = ValueNotifier<int>(0);
+
+  @override
+  void dispose() {
+    _refresh.dispose();
+    super.dispose();
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    return Updater(
+      onResume: () => _refresh.value++,
+      child: UnreadCountBadge(
+        onTap: widget.onTap,
+        refreshSignal: _refresh,
       ),
     );
   }

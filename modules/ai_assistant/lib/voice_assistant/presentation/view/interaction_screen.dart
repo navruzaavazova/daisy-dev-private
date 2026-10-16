@@ -487,7 +487,7 @@ class _InteractionViewState<D extends FlowData> extends State<_InteractionView<D
           ),
         FlowSubmitting<D>() => const Padding(
             padding: EdgeInsets.symmetric(vertical: 32),
-            child: Center(child: CircularProgressIndicator()),
+            child: Center(child: DaisyLoader()),
           ),
         // Branded, localized error state. Retry maps to resubmit for submission
         // failures, or restart-from-data for recoverable step failures.

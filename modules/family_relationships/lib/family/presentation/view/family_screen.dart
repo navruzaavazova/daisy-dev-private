@@ -217,7 +217,7 @@ class _ActivityCard extends StatelessWidget {
                 SizedBox(
                   height: 180.h,
                   child: const Center(
-                    child: ExcludeSemantics(child: CircularProgressIndicator()),
+                    child: ExcludeSemantics(child: DaisyLoader()),
                   ),
                 )
               else if (activity.isEmpty)
@@ -485,7 +485,7 @@ class _RelationshipsSection extends StatelessWidget {
           return SizedBox(
             height: 344.h,
             child: const Center(
-              child: ExcludeSemantics(child: CircularProgressIndicator()),
+              child: ExcludeSemantics(child: DaisyLoader()),
             ),
           );
         }
@@ -768,7 +768,7 @@ class _UpcomingEventsView extends StatelessWidget {
             return SizedBox(
               height: 120.h,
               child: const Center(
-                child: ExcludeSemantics(child: CircularProgressIndicator()),
+                child: ExcludeSemantics(child: DaisyLoader()),
               ),
             );
           }

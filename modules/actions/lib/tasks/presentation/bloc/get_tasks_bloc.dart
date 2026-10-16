@@ -70,10 +70,7 @@ class GetTasksBloc extends BaseBloc<GetTasksEvent, GetTasksState> {
         if (isFirstPage || state.tasks == null) {
           emit(state.copyWith(tasks: s, status: Statuses.success));
         } else {
-          final merged = [
-            ...?state.tasks?.results,
-            ...s.results,
-          ];
+          final merged = _mergeById(state.tasks?.results, s.results);
           emit(state.copyWith(
             tasks: s.copyWith(results: merged),
             status: Statuses.success,
@@ -168,16 +165,44 @@ class GetTasksBloc extends BaseBloc<GetTasksEvent, GetTasksState> {
     );
   }
 
+  /// Склеивает страницы, отбрасывая задачи, которые в списке уже есть.
+  ///
+  /// Пагинация идёт по смещению: создание задачи сдвигает все последующие на
+  /// одну позицию, и следующая страница возвращает элемент, уже пришедший в
+  /// предыдущей. Без этой проверки он показывался дважды — а отметка
+  /// «выполнено» искала задачу по первому совпадению id и меняла только одну
+  /// копию, поэтому вторая оставалась в списке невыполненной.
+  static List<TaskModel> _mergeById(
+    List<TaskModel>? existing,
+    List<TaskModel> incoming,
+  ) {
+    final merged = [...?existing];
+    final seen = {for (final task in merged) task.id};
+    for (final task in incoming) {
+      if (seen.add(task.id)) merged.add(task);
+    }
+    return merged;
+  }
+
   TasksListModel _replaceAt(TasksListModel list, int index, TaskModel task) {
     final next = [...list.results];
     next[index] = task;
     return list.copyWith(results: next);
   }
 
+  /// Обновляет **каждое** вхождение задачи, а не первое найденное.
+  ///
+  /// Новые дубликаты отсекает [_mergeById], но у пользователя, открывшего
+  /// приложение до обновления, они уже лежат в списке. Правка по первому
+  /// совпадению оставляла вторую копию в прежнем состоянии — ровно то, что
+  /// выглядело как «выполненная задача не исчезает».
   TasksListModel? _replaceById(TasksListModel? list, int id, TaskModel task) {
     if (list == null) return null;
-    final index = list.results.indexWhere((t) => t.id == id);
-    if (index == -1) return list;
-    return _replaceAt(list, index, task);
+    if (!list.results.any((t) => t.id == id)) return list;
+    return list.copyWith(
+      results: [
+        for (final item in list.results) item.id == id ? task : item,
+      ],
+    );
   }
 }

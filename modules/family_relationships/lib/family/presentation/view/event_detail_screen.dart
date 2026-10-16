@@ -72,7 +72,7 @@ class EventDetailScreen extends StatelessWidget {
         builder: (context, state) {
           if (state.isLoading) {
             return const Center(
-              child: ExcludeSemantics(child: CircularProgressIndicator()),
+              child: ExcludeSemantics(child: DaisyLoader()),
             );
           }
           final event = state.event;
@@ -282,7 +282,13 @@ class _ActionBar extends StatelessWidget {
                         child: SizedBox(
                           width: 22,
                           height: 22,
-                          child: CircularProgressIndicator(strokeWidth: 2),
+                          // В цвет надписи кнопки: без явного цвета спиннер
+                          // берёт primary темы и становится зелёным на
+                          // красной кнопке удаления.
+                          child: CircularProgressIndicator(
+                            strokeWidth: 2,
+                            color: Color(0xffE5484D),
+                          ),
                         ),
                       )
                     : Text(

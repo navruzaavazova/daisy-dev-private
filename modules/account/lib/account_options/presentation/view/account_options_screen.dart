@@ -178,35 +178,9 @@ class _AccountOptionsScreenState extends State<AccountOptionsScreen> {
                           color: color.bgColors.bgBlack,
                         ),
                       ),
-
-                      // TODO: выяснить, нужна ли реализация календаря
-                      // if (Platform.isAndroid)
-                      //   AccountButton(
-                      //     onTap: () => widget.router.navigateToCalendar(context),
-                      //     title: 'Google Calendar',
-                      //     subtitle: 'Google Calendar',
-                      //     icon: ...,
-                      //   ),
-                      // TODO: healthProviders больше не нужен
-                      // AccountButton(
-                      //   onTap: () => widget.router.navigateToHealthProvider(context),
-                      //   title: 'Health Providers',
-                      //   subtitle: 'Health Providers',
-                      //   icon: ...,
-                      // ),
-                      AccountButton(
-                        onTap: _openHelpSupport,
-                        title: locale.healthSupport,
-                        subtitle: locale.healthSupport,
-                        icon: asset.icHeadphone.svg(
-                          width: 24.w,
-                          height: 24.h,
-                          color: color.bgColors.bgBlack,
-                        ),
-                      ),
                       AccountButton(
                         onTap: () => widget.router.navigateToReports(context),
-                        title: locale.export,
+                        title: locale.reports,
                         subtitle: locale.exportYourData,
                         icon: asset.export.svg(
                           width: 24.w,

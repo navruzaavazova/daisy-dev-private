@@ -26,6 +26,7 @@ class ProfileRepositoryImpl implements ProfileRepository {
         isGoogleCalendarEnabled: params.isGoogleCalendarEnabled,
         timezone: params.timezone,
       ),
+      removeProfilePicture: params.removeProfilePicture,
     );
 
     if (result == null) throw Exception('No data found');

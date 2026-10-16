@@ -132,21 +132,7 @@ class _EditEventState extends State<EditEvent> {
                       );
                     } else if (state.editStatus.isError) {
                       widget.back();
-                      ScaffoldMessenger.of(context).showSnackBar(
-                        SnackBar(
-                          content: Text(
-                            locale.eventDidntEdit,
-                            style: TextStyle(
-                              color: color.textColors.textWhite,
-                            ),
-                          ),
-                          behavior: SnackBarBehavior.fixed,
-                          backgroundColor: color.inputField.inputError,
-                          duration: Duration(
-                            seconds: 3,
-                          ),
-                        ),
-                      );
+                      context.showErrorSnackBar(locale.eventDidntEdit);
                     }
                   },
                   builder: (context, state) {

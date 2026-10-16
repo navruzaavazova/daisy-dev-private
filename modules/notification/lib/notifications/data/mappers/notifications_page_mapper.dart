@@ -30,7 +30,9 @@ extension NotificationsPageMapper on NotificationsDataDto {
   NotificationsPageModel toEntity() {
     return NotificationsPageModel(
       unreadCount: unreadCount,
-      groups: groups.map((dto) => dto.toEntity()).toList(),
+      groups: collapseNotificationGroups(
+        groups.map((dto) => dto.toEntity()).toList(),
+      ),
       nextCursor: nextCursor,
       hasMore: hasMore,
     );

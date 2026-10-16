@@ -26,6 +26,15 @@ class _EditProfileScreenState extends State<EditProfileScreen> {
   String? _selectedCountry;
   DateTime? _selectedDate;
 
+  /// Server photo is removed locally and gets cleared on save.
+  bool _isPhotoRemoved = false;
+
+  bool get _hasRemotePhoto =>
+      _currentProfile?.profilePicture?.isNotEmpty ?? false;
+
+  bool get _hasPhoto =>
+      _imageFile != null || (_hasRemotePhoto && !_isPhotoRemoved);
+
   @override
   void initState() {
     super.initState();
@@ -46,7 +55,29 @@ class _EditProfileScreenState extends State<EditProfileScreen> {
     if (pickedFile != null) {
       setState(() {
         _imageFile = File(pickedFile.path);
+        _isPhotoRemoved = false;
       });
+    }
+  }
+
+  void _removeImage() {
+    setState(() {
+      _imageFile = null;
+      _isPhotoRemoved = true;
+    });
+  }
+
+  Future<void> _onAvatarTap() async {
+    if (!_hasPhoto) return _pickImage();
+
+    final action = await showAvatarActionSheet(context);
+    switch (action) {
+      case AvatarAction.pickFromGallery:
+        await _pickImage();
+      case AvatarAction.remove:
+        _removeImage();
+      case null:
+        break;
     }
   }
 
@@ -108,6 +139,7 @@ class _EditProfileScreenState extends State<EditProfileScreen> {
               isGoogleCalendarEnabled: _currentProfile!.isGoogleCalendarEnabled,
               timezone: timezone ?? _currentProfile!.timezone, // Fallback
               profilePicture: _imageFile?.path,
+              removeProfilePicture: _isPhotoRemoved && _hasRemotePhoto,
               dateOfBirth: _dobController.text.isNotEmpty
                   ? _dobController.text
                   : _currentProfile!.dateOfBirth,
@@ -253,10 +285,12 @@ class _EditProfileScreenState extends State<EditProfileScreen> {
               fit: BoxFit.cover,
             ),
           )
-        : ProfileAvatar(imageUrl: _currentProfile?.profilePicture);
+        : ProfileAvatar(
+            imageUrl: _isPhotoRemoved ? null : _currentProfile?.profilePicture,
+          );
 
     return GestureDetector(
-      onTap: _pickImage,
+      onTap: _onAvatarTap,
       child: Stack(
         alignment: Alignment.bottomRight,
         children: [

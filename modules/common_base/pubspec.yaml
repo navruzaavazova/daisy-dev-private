@@ -37,22 +37,14 @@ dependencies:
 
   network:
     path: modules/network/
-  tokens:
-    path: modules/tokens/
-  navigation:
-    path: modules/navigation
+  # Needed by the notification bell in app_bar/main_top_bar.dart (bugFix/DA-64),
+  # which uses `Updater` from actions. This is a real common_base <-> actions
+  # cycle — the clean fix is moving `Updater` (generic, auto_route-only) into
+  # common_base; until then the dependency has to stay declared.
   actions:
     path: ../actions/
-  ai_assistant:
-    path: ../ai_assistant/
-  calendars:
-    path: ../calendars/
-  auth:
-    path: ../auth/
   notification:
     path: ../notification/
-  account:
-    path: ../account/
 
 dev_dependencies:
   flutter_test:

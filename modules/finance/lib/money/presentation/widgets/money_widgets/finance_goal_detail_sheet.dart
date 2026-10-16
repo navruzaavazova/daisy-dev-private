@@ -138,9 +138,8 @@ class _FinanceGoalDetailSheetState extends State<_FinanceGoalDetailSheet> {
   }
 
   void _toast(String message) {
-    ScaffoldMessenger.of(context)
-      ..hideCurrentSnackBar()
-      ..showSnackBar(SnackBar(content: Text(message)));
+    ScaffoldMessenger.of(context).hideCurrentSnackBar();
+    context.showErrorSnackBar(message);
   }
 
   @override

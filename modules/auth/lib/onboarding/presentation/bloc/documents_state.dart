@@ -6,6 +6,7 @@ abstract class DocumentsState with _$DocumentsState {
     DocumentModel? document,
     @Default(Statuses.initial) Statuses loadDocumentStatus,
     @Default(Statuses.initial) Statuses submitDocumentStatus,
+    @Default(false) bool isRefreshing,
     Failure? error,
     String? errorMessage,
   }) = _DocumentsState;
