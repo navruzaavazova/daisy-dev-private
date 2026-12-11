@@ -1,4 +1,5 @@
 import 'package:bloc_test/bloc_test.dart';
+import 'package:flow_engine/features/social/groups/domain/models/social_group.dart';
 import 'package:flow_engine/features/social/meeting_flow_data.dart';
 import 'package:flow_engine/features/social/meeting_flow_definition.dart';
 import 'package:flow_engine/flow_bloc.dart';
@@ -32,8 +33,10 @@ void main() {
       build: build,
       act: (bloc) => bloc.startWithData(MeetingData(
         subcategory: 'family',
+        subcategoryId: 1,
         contacts: [const Contact(id: '1', name: 'A')],
         scheduledDate: DateTime(2026, 5, 1),
+        title: 'Dinner',
         scheduledTime: const TimeOfDay(hour: 18, minute: 0),
       )),
       verify: (bloc) {
@@ -46,6 +49,7 @@ void main() {
       build: build,
       act: (bloc) => bloc.startWithData(const MeetingData(
         subcategory: 'family',
+        subcategoryId: 1,
         contacts: [Contact(id: '1', name: 'A')],
       )),
       verify: (bloc) {
@@ -79,10 +83,13 @@ void main() {
         bloc.start();
         await Future<void>.delayed(Duration.zero);
         bloc
-          ..add(const StepCompleted('family'))
+          ..add(const StepCompleted(SocialGroup(id: 1, name: 'family')))
           ..add(const StepCompleted(Contact(id: '1', name: 'A')))
           ..add(StepCompleted(DateTime(2026, 5, 1)))
-          ..add(const StepCompleted(TimeOfDay(hour: 18, minute: 0)));
+          ..add(const StepCompleted('Dinner'))
+          ..add(const StepCompleted(TimeOfDay(hour: 18, minute: 0)))
+          // После времени флоу заходит в необязательный NotesStep (collectsTrailingOptionalSteps)
+          ..add(const StepSkipped());
       },
       verify: (bloc) {
         final s = bloc.state;
@@ -100,8 +107,10 @@ void main() {
       act: (bloc) async {
         bloc.startWithData(MeetingData(
           subcategory: 'family',
+          subcategoryId: 1,
           contacts: [const Contact(id: '1', name: 'A')],
           scheduledDate: DateTime(2026, 5, 1),
+          title: 'Dinner',
           scheduledTime: const TimeOfDay(hour: 18, minute: 0),
         ));
       },
@@ -181,8 +190,10 @@ void main() {
       act: (bloc) async {
         bloc.startWithData(MeetingData(
           subcategory: 'family',
+          subcategoryId: 1,
           contacts: [const Contact(id: '1', name: 'A')],
           scheduledDate: DateTime(2026, 5, 1),
+          title: 'Dinner',
           scheduledTime: const TimeOfDay(hour: 18, minute: 0),
         ));
         await Future<void>.delayed(Duration.zero);
