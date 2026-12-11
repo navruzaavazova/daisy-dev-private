@@ -15,12 +15,6 @@ and see how balanced your week really is.
 
 </div>
 
-> [!NOTE]
-> This is a private mirror of the `plusfuture/daisyai-frontend` mobile client. The backend is developed
-> by a separate team and is not part of this repository.
-
----
-
 ## Table of contents
 
 - [Screenshots](#screenshots)
